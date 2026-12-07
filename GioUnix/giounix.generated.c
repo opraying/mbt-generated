@@ -301,7 +301,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_giounix_g_file_descriptor_based_get_type(void) {
 
 MOONBIT_FFI_EXPORT int32_t mbt_giounix_g_file_descriptor_based_get_fd(void * self_h) {
   int ret;
-  ret = g_file_descriptor_based_get_fd(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = g_file_descriptor_based_get_fd(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 

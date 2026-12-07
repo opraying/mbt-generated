@@ -340,7 +340,10 @@ MOONBIT_FFI_EXPORT moonbit_string_t mbt_gobject_g_param_spec_get_blurb(void * se
 
 MOONBIT_FFI_EXPORT void * mbt_gobject_g_param_spec_get_default_value(void * self_h) {
   void * ret;
-  ret = g_param_spec_get_default_value(linux_unwrap_boxed(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = g_param_spec_get_default_value(linux_unwrap_boxed(self_h));
+  }
   return linux_wrap_boxed(ret, g_value_get_type(), NULL, NULL, 0);
 }
 
@@ -1079,7 +1082,10 @@ MOONBIT_FFI_EXPORT void * mbt_gobject_g_binding_get_target(void * self_h) {
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gobject_g_binding_get_target_property(void * self_h) {
   const char * ret;
-  ret = g_binding_get_target_property(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = g_binding_get_target_property(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string_nonnull(ret, 0);
 }
 
@@ -1183,7 +1189,10 @@ MOONBIT_FFI_EXPORT void mbt_gobject_g_object_freeze_notify(void * self_h) {
 
 MOONBIT_FFI_EXPORT void mbt_gobject_g_object_get_property(void * self_h, moonbit_string_t arg_0, void * arg_1) {
   MBT_STR_TMP(c_p0, arg_0);
-  g_object_get_property(linux_unwrap_gobject(self_h), c_p0, linux_unwrap_boxed(arg_1));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    g_object_get_property(linux_unwrap_gobject(self_h), c_p0, linux_unwrap_boxed(arg_1));
+  }
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gobject_g_object_is_floating(void * self_h) {

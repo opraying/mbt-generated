@@ -1962,13 +1962,19 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gstvideo_gst_color_balance_get_type(void) {
 
 MOONBIT_FFI_EXPORT int32_t mbt_gstvideo_gst_color_balance_get_balance_type(void * self_h) {
   int ret;
-  ret = gst_color_balance_get_balance_type(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_color_balance_get_balance_type(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gstvideo_gst_color_balance_get_value(void * self_h, void * arg_0) {
   int ret;
-  ret = gst_color_balance_get_value(linux_unwrap_gobject(self_h), linux_unwrap_gobject(arg_0));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_color_balance_get_value(linux_unwrap_gobject(self_h), linux_unwrap_gobject(arg_0));
+  }
   return (int32_t)(ret);
 }
 

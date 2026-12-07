@@ -150,7 +150,10 @@ MOONBIT_FFI_EXPORT void mbt_gdkx11_gdk_x11_display_error_trap_push(void * self_h
 
 MOONBIT_FFI_EXPORT void * mbt_gdkx11_gdk_x11_display_get_default_group(void * self_h) {
   void * ret;
-  ret = gdk_x11_display_get_default_group(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_x11_display_get_default_group(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 

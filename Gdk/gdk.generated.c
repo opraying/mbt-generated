@@ -2014,25 +2014,37 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gdk_device_pad_get_type(void) {
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_device_pad_get_feature_group(void * self_h, int32_t arg_0, int32_t arg_1) {
   int ret;
-  ret = gdk_device_pad_get_feature_group(linux_unwrap_gobject(self_h), arg_0, arg_1);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_device_pad_get_feature_group(linux_unwrap_gobject(self_h), arg_0, arg_1);
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_device_pad_get_group_n_modes(void * self_h, int32_t arg_0) {
   int ret;
-  ret = gdk_device_pad_get_group_n_modes(linux_unwrap_gobject(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_device_pad_get_group_n_modes(linux_unwrap_gobject(self_h), arg_0);
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_device_pad_get_n_features(void * self_h, int32_t arg_0) {
   int ret;
-  ret = gdk_device_pad_get_n_features(linux_unwrap_gobject(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_device_pad_get_n_features(linux_unwrap_gobject(self_h), arg_0);
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_device_pad_get_n_groups(void * self_h) {
   int ret;
-  ret = gdk_device_pad_get_n_groups(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_device_pad_get_n_groups(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -2090,31 +2102,46 @@ MOONBIT_FFI_EXPORT void mbt_gdk_paintable_compute_concrete_size(void * self_h, d
 
 MOONBIT_FFI_EXPORT void * mbt_gdk_paintable_get_current_image(void * self_h) {
   void * ret;
-  ret = gdk_paintable_get_current_image(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_paintable_get_current_image(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_full(ret);
 }
 
 MOONBIT_FFI_EXPORT uint32_t mbt_gdk_paintable_get_flags(void * self_h) {
   unsigned ret;
-  ret = gdk_paintable_get_flags(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_paintable_get_flags(linux_unwrap_gobject(self_h));
+  }
   return (uint32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT double mbt_gdk_paintable_get_intrinsic_aspect_ratio(void * self_h) {
   double ret;
-  ret = gdk_paintable_get_intrinsic_aspect_ratio(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_paintable_get_intrinsic_aspect_ratio(linux_unwrap_gobject(self_h));
+  }
   return (double)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_paintable_get_intrinsic_height(void * self_h) {
   int ret;
-  ret = gdk_paintable_get_intrinsic_height(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_paintable_get_intrinsic_height(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_paintable_get_intrinsic_width(void * self_h) {
   int ret;
-  ret = gdk_paintable_get_intrinsic_width(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_paintable_get_intrinsic_width(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -2154,37 +2181,55 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gdk_popup_get_type(void) {
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_popup_get_autohide(void * self_h) {
   int ret;
-  ret = gdk_popup_get_autohide(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_popup_get_autohide(linux_unwrap_gobject(self_h));
+  }
   return (ret) ? 1 : 0;
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gdk_popup_get_parent(void * self_h) {
   void * ret;
-  ret = gdk_popup_get_parent(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_popup_get_parent(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_popup_get_position_x(void * self_h) {
   int ret;
-  ret = gdk_popup_get_position_x(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_popup_get_position_x(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_popup_get_position_y(void * self_h) {
   int ret;
-  ret = gdk_popup_get_position_y(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_popup_get_position_y(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_popup_get_rect_anchor(void * self_h) {
   int ret;
-  ret = gdk_popup_get_rect_anchor(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_popup_get_rect_anchor(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gdk_popup_get_surface_anchor(void * self_h) {
   int ret;
-  ret = gdk_popup_get_surface_anchor(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_popup_get_surface_anchor(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -2224,7 +2269,10 @@ MOONBIT_FFI_EXPORT void mbt_gdk_toplevel_focus(void * self_h, uint32_t arg_0) {
 
 MOONBIT_FFI_EXPORT uint32_t mbt_gdk_toplevel_get_state(void * self_h) {
   unsigned ret;
-  ret = gdk_toplevel_get_state(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_toplevel_get_state(linux_unwrap_gobject(self_h));
+  }
   return (uint32_t)(ret);
 }
 
@@ -2999,7 +3047,10 @@ MOONBIT_FFI_EXPORT void * mbt_gdk_display_get_clipboard(void * self_h) {
 
 MOONBIT_FFI_EXPORT void * mbt_gdk_display_get_default_seat(void * self_h) {
   void * ret;
-  ret = gdk_display_get_default_seat(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_display_get_default_seat(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -3158,7 +3209,10 @@ MOONBIT_FFI_EXPORT int32_t mbt_gdk_display_translate_key(void * self_h, uint32_t
 
 MOONBIT_FFI_EXPORT void * mbt_gdk_display_get_default(void) {
   void * ret;
-  ret = gdk_display_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_display_get_default();
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -3178,7 +3232,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gdk_display_manager_get_type(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_gdk_display_manager_get_default_display(void * self_h) {
   void * ret;
-  ret = gdk_display_manager_get_default_display(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gdk_display_manager_get_default_display(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 

@@ -283,25 +283,37 @@ MOONBIT_FFI_EXPORT uint64_t mbt_secret_retrievable_get_type(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_secret_retrievable_get_attributes(void * self_h) {
   void * ret;
-  ret = secret_retrievable_get_attributes(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = secret_retrievable_get_attributes(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_boxed(ret, g_hash_table_get_type(), NULL, NULL, 1);
 }
 
 MOONBIT_FFI_EXPORT uint64_t mbt_secret_retrievable_get_created(void * self_h) {
   uint64_t ret;
-  ret = secret_retrievable_get_created(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = secret_retrievable_get_created(linux_unwrap_gobject(self_h));
+  }
   return (uint64_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_secret_retrievable_get_label(void * self_h) {
   const char * ret;
-  ret = secret_retrievable_get_label(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = secret_retrievable_get_label(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string_nonnull(ret, 1);
 }
 
 MOONBIT_FFI_EXPORT uint64_t mbt_secret_retrievable_get_modified(void * self_h) {
   uint64_t ret;
-  ret = secret_retrievable_get_modified(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = secret_retrievable_get_modified(linux_unwrap_gobject(self_h));
+  }
   return (uint64_t)(ret);
 }
 
@@ -363,7 +375,10 @@ MOONBIT_FFI_EXPORT uint32_t mbt_secret_collection_get_flags(void * self_h) {
 
 MOONBIT_FFI_EXPORT void * mbt_secret_collection_get_items(void * self_h) {
   void * ret;
-  ret = secret_collection_get_items(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = secret_collection_get_items(linux_unwrap_gobject(self_h));
+  }
   return linux_glist_to_gobject_array(ret, 0, 1, 1);
 }
 
@@ -932,7 +947,10 @@ MOONBIT_FFI_EXPORT uint32_t mbt_secret_service_get_flags(void * self_h) {
 
 MOONBIT_FFI_EXPORT uint64_t mbt_secret_service_get_item_gtype(void * self_h) {
   size_t ret;
-  ret = secret_service_get_item_gtype(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = secret_service_get_item_gtype(linux_unwrap_gobject(self_h));
+  }
   return (uint64_t)(ret);
 }
 

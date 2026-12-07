@@ -8527,27 +8527,39 @@ MOONBIT_FFI_EXPORT void mbt_gst_child_proxy_child_removed(void * self_h, void * 
 
 MOONBIT_FFI_EXPORT void * mbt_gst_child_proxy_get_child_by_index(void * self_h, uint32_t arg_0) {
   void * ret;
-  ret = gst_child_proxy_get_child_by_index(linux_unwrap_gobject(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_child_proxy_get_child_by_index(linux_unwrap_gobject(self_h), arg_0);
+  }
   return linux_wrap_gobject_full(ret);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gst_child_proxy_get_child_by_name(void * self_h, moonbit_string_t arg_0) {
   MBT_STR_TMP(c_p0, arg_0);
   void * ret;
-  ret = gst_child_proxy_get_child_by_name(linux_unwrap_gobject(self_h), c_p0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_child_proxy_get_child_by_name(linux_unwrap_gobject(self_h), c_p0);
+  }
   return linux_wrap_gobject_full(ret);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gst_child_proxy_get_child_by_name_recurse(void * self_h, moonbit_string_t arg_0) {
   MBT_STR_TMP(c_p0, arg_0);
   void * ret;
-  ret = gst_child_proxy_get_child_by_name_recurse(linux_unwrap_gobject(self_h), c_p0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_child_proxy_get_child_by_name_recurse(linux_unwrap_gobject(self_h), c_p0);
+  }
   return linux_wrap_gobject_full(ret);
 }
 
 MOONBIT_FFI_EXPORT uint32_t mbt_gst_child_proxy_get_children_count(void * self_h) {
   unsigned ret;
-  ret = gst_child_proxy_get_children_count(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_child_proxy_get_children_count(linux_unwrap_gobject(self_h));
+  }
   return (uint32_t)(ret);
 }
 
@@ -8628,19 +8640,28 @@ MOONBIT_FFI_EXPORT moonbit_string_t mbt_gst_preset_get_meta(void * self_h, moonb
 
 MOONBIT_FFI_EXPORT void * mbt_gst_preset_get_preset_names(void * self_h) {
   void * ret;
-  ret = gst_preset_get_preset_names(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_preset_get_preset_names(linux_unwrap_gobject(self_h));
+  }
   return linux_strv_to_mbt_nonnull((char **)(ret), 2);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gst_preset_get_property_names(void * self_h) {
   void * ret;
-  ret = gst_preset_get_property_names(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_preset_get_property_names(linux_unwrap_gobject(self_h));
+  }
   return linux_strv_to_mbt_nonnull((char **)(ret), 2);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gst_preset_is_editable(void * self_h) {
   int ret;
-  ret = gst_preset_is_editable(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_preset_is_editable(linux_unwrap_gobject(self_h));
+  }
   return (ret) ? 1 : 0;
 }
 
@@ -8717,13 +8738,19 @@ MOONBIT_FFI_EXPORT void mbt_gst_tag_setter_add_tag_value(void * self_h, int32_t 
 
 MOONBIT_FFI_EXPORT void * mbt_gst_tag_setter_get_tag_list(void * self_h) {
   void * ret;
-  ret = gst_tag_setter_get_tag_list(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_tag_setter_get_tag_list(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_boxed(ret, gst_tag_list_get_type(), (void *)gst_tag_list_copy, NULL, 0);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gst_tag_setter_get_tag_merge_mode(void * self_h) {
   int ret;
-  ret = gst_tag_setter_get_tag_merge_mode(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_tag_setter_get_tag_merge_mode(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -8754,7 +8781,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gst_toc_setter_get_type(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_gst_toc_setter_get_toc(void * self_h) {
   void * ret;
-  ret = gst_toc_setter_get_toc(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_toc_setter_get_toc(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_boxed(ret, gst_toc_get_type(), NULL, NULL, 1);
 }
 
@@ -8778,19 +8808,28 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gst_uri_handler_get_type(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_gst_uri_handler_get_protocols(void * self_h) {
   void * ret;
-  ret = gst_uri_handler_get_protocols(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_uri_handler_get_protocols(linux_unwrap_gobject(self_h));
+  }
   return linux_strv_to_mbt((char **)(ret), 0);
 }
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gst_uri_handler_get_uri(void * self_h) {
   const char * ret;
-  ret = gst_uri_handler_get_uri(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_uri_handler_get_uri(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string(ret, 1);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gst_uri_handler_get_uri_type(void * self_h) {
   int ret;
-  ret = gst_uri_handler_get_uri_type(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_uri_handler_get_uri_type(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -9671,7 +9710,10 @@ MOONBIT_FFI_EXPORT moonbit_string_t mbt_gst_device_get_display_name(void * self_
 
 MOONBIT_FFI_EXPORT void * mbt_gst_device_get_properties(void * self_h) {
   void * ret;
-  ret = gst_device_get_properties(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_device_get_properties(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_boxed(ret, gst_structure_get_type(), (void *)gst_structure_copy, (void *)gst_structure_free, 1);
 }
 

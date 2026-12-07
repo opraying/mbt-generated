@@ -1699,7 +1699,10 @@ MOONBIT_FFI_EXPORT void * mbt_pango_language_from_string(moonbit_string_t arg_0)
 
 MOONBIT_FFI_EXPORT void * mbt_pango_language_get_default(void) {
   void * ret;
-  ret = pango_language_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = pango_language_get_default();
+  }
   return linux_wrap_boxed(ret, pango_language_get_type(), NULL, NULL, 0);
 }
 

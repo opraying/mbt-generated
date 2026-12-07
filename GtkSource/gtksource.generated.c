@@ -680,7 +680,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtksource_gtk_source_completion_proposal_get_typ
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtksource_gtk_source_completion_proposal_get_typed_text(void * self_h) {
   const char * ret;
-  ret = gtk_source_completion_proposal_get_typed_text(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_source_completion_proposal_get_typed_text(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string(ret, 1);
 }
 
@@ -704,19 +707,28 @@ MOONBIT_FFI_EXPORT void mbt_gtksource_gtk_source_completion_provider_display(voi
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtksource_gtk_source_completion_provider_get_priority(void * self_h, void * arg_0) {
   int ret;
-  ret = gtk_source_completion_provider_get_priority(linux_unwrap_gobject(self_h), linux_unwrap_gobject(arg_0));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_source_completion_provider_get_priority(linux_unwrap_gobject(self_h), linux_unwrap_gobject(arg_0));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtksource_gtk_source_completion_provider_get_title(void * self_h) {
   const char * ret;
-  ret = gtk_source_completion_provider_get_title(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_source_completion_provider_get_title(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string(ret, 1);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtksource_gtk_source_completion_provider_is_trigger(void * self_h, void * arg_0, uint32_t arg_1) {
   int ret;
-  ret = gtk_source_completion_provider_is_trigger(linux_unwrap_gobject(self_h), linux_unwrap_boxed(arg_0), arg_1);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_source_completion_provider_is_trigger(linux_unwrap_gobject(self_h), linux_unwrap_boxed(arg_0), arg_1);
+  }
   return (ret) ? 1 : 0;
 }
 
@@ -782,7 +794,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtksource_gtk_source_indenter_get_type(void) {
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtksource_gtk_source_indenter_is_trigger(void * self_h, void * arg_0, void * arg_1, uint32_t arg_2, uint32_t arg_3) {
   int ret;
-  ret = gtk_source_indenter_is_trigger(linux_unwrap_gobject(self_h), linux_unwrap_gobject(arg_0), linux_unwrap_boxed(arg_1), arg_2, arg_3);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_source_indenter_is_trigger(linux_unwrap_gobject(self_h), linux_unwrap_gobject(arg_0), linux_unwrap_boxed(arg_1), arg_2, arg_3);
+  }
   return (ret) ? 1 : 0;
 }
 
@@ -792,7 +807,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtksource_gtk_source_style_scheme_chooser_get_ty
 
 MOONBIT_FFI_EXPORT void * mbt_gtksource_gtk_source_style_scheme_chooser_get_style_scheme(void * self_h) {
   void * ret;
-  ret = gtk_source_style_scheme_chooser_get_style_scheme(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_source_style_scheme_chooser_get_style_scheme(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -2280,7 +2298,10 @@ MOONBIT_FFI_EXPORT void * mbt_gtksource_gtk_source_language_manager_new(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtksource_gtk_source_language_manager_get_default(void) {
   void * ret;
-  ret = gtk_source_language_manager_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_source_language_manager_get_default();
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -3469,7 +3490,10 @@ MOONBIT_FFI_EXPORT void mbt_gtksource_gtk_source_snippet_manager_set_search_path
 
 MOONBIT_FFI_EXPORT void * mbt_gtksource_gtk_source_snippet_manager_get_default(void) {
   void * ret;
-  ret = gtk_source_snippet_manager_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_source_snippet_manager_get_default();
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -3693,7 +3717,10 @@ MOONBIT_FFI_EXPORT void * mbt_gtksource_gtk_source_style_scheme_manager_new(void
 
 MOONBIT_FFI_EXPORT void * mbt_gtksource_gtk_source_style_scheme_manager_get_default(void) {
   void * ret;
-  ret = gtk_source_style_scheme_manager_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_source_style_scheme_manager_get_default();
+  }
   return linux_wrap_gobject_none(ret);
 }
 

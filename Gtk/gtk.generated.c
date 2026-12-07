@@ -4117,25 +4117,37 @@ MOONBIT_FFI_EXPORT void * mbt_gtk_paper_size_copy(void * self_h) {
 
 MOONBIT_FFI_EXPORT double mbt_gtk_paper_size_get_default_bottom_margin(void * self_h, int32_t arg_0) {
   double ret;
-  ret = gtk_paper_size_get_default_bottom_margin(linux_unwrap_boxed(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_paper_size_get_default_bottom_margin(linux_unwrap_boxed(self_h), arg_0);
+  }
   return (double)(ret);
 }
 
 MOONBIT_FFI_EXPORT double mbt_gtk_paper_size_get_default_left_margin(void * self_h, int32_t arg_0) {
   double ret;
-  ret = gtk_paper_size_get_default_left_margin(linux_unwrap_boxed(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_paper_size_get_default_left_margin(linux_unwrap_boxed(self_h), arg_0);
+  }
   return (double)(ret);
 }
 
 MOONBIT_FFI_EXPORT double mbt_gtk_paper_size_get_default_right_margin(void * self_h, int32_t arg_0) {
   double ret;
-  ret = gtk_paper_size_get_default_right_margin(linux_unwrap_boxed(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_paper_size_get_default_right_margin(linux_unwrap_boxed(self_h), arg_0);
+  }
   return (double)(ret);
 }
 
 MOONBIT_FFI_EXPORT double mbt_gtk_paper_size_get_default_top_margin(void * self_h, int32_t arg_0) {
   double ret;
-  ret = gtk_paper_size_get_default_top_margin(linux_unwrap_boxed(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_paper_size_get_default_top_margin(linux_unwrap_boxed(self_h), arg_0);
+  }
   return (double)(ret);
 }
 
@@ -4213,7 +4225,10 @@ MOONBIT_FFI_EXPORT void mbt_gtk_paper_size_to_key_file(void * self_h, void * arg
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtk_paper_size_get_default(void) {
   const char * ret;
-  ret = gtk_paper_size_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_paper_size_get_default();
+  }
   return linux_utf8_to_string_nonnull(ret, 0);
 }
 
@@ -5290,19 +5305,28 @@ MOONBIT_FFI_EXPORT void mbt_gtk_accessible_announce(void * self_h, moonbit_strin
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_accessible_get_accessible_parent(void * self_h) {
   void * ret;
-  ret = gtk_accessible_get_accessible_parent(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_accessible_get_accessible_parent(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_full(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_accessible_get_accessible_role(void * self_h) {
   int ret;
-  ret = gtk_accessible_get_accessible_role(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_accessible_get_accessible_role(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_accessible_get_at_context(void * self_h) {
   void * ret;
-  ret = gtk_accessible_get_at_context(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_accessible_get_at_context(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_full(ret);
 }
 
@@ -5339,19 +5363,28 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_accessible_get_bounds(void * self_h, uint64_t
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_accessible_get_first_accessible_child(void * self_h) {
   void * ret;
-  ret = gtk_accessible_get_first_accessible_child(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_accessible_get_first_accessible_child(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_full(ret);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_accessible_get_next_accessible_sibling(void * self_h) {
   void * ret;
-  ret = gtk_accessible_get_next_accessible_sibling(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_accessible_get_next_accessible_sibling(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_full(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_accessible_get_platform_state(void * self_h, int32_t arg_0) {
   int ret;
-  ret = gtk_accessible_get_platform_state(linux_unwrap_gobject(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_accessible_get_platform_state(linux_unwrap_gobject(self_h), arg_0);
+  }
   return (ret) ? 1 : 0;
 }
 
@@ -5425,13 +5458,19 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtk_actionable_get_type(void) {
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtk_actionable_get_action_name(void * self_h) {
   const char * ret;
-  ret = gtk_actionable_get_action_name(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_actionable_get_action_name(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string(ret, 0);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_actionable_get_action_target_value(void * self_h) {
   void * ret;
-  ret = gtk_actionable_get_action_target_value(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_actionable_get_action_target_value(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_boxed(ret, 0, (void *)g_variant_ref_sink, (void *)g_variant_unref, 0);
 }
 
@@ -5464,7 +5503,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtk_buildable_get_type(void) {
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtk_buildable_get_buildable_id(void * self_h) {
   const char * ret;
-  ret = gtk_buildable_get_buildable_id(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_buildable_get_buildable_id(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string(ret, 0);
 }
 
@@ -5512,43 +5554,64 @@ MOONBIT_FFI_EXPORT void mbt_gtk_editable_finish_delegate(void * self_h) {
 
 MOONBIT_FFI_EXPORT float mbt_gtk_editable_get_alignment(void * self_h) {
   float ret;
-  ret = gtk_editable_get_alignment(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_editable_get_alignment(linux_unwrap_gobject(self_h));
+  }
   return (float)(ret);
 }
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtk_editable_get_chars(void * self_h, int32_t arg_0, int32_t arg_1) {
   const char * ret;
-  ret = gtk_editable_get_chars(linux_unwrap_gobject(self_h), arg_0, arg_1);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_editable_get_chars(linux_unwrap_gobject(self_h), arg_0, arg_1);
+  }
   return linux_utf8_to_string_nonnull(ret, 1);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_editable_get_delegate(void * self_h) {
   void * ret;
-  ret = gtk_editable_get_delegate(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_editable_get_delegate(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_editable_get_editable(void * self_h) {
   int ret;
-  ret = gtk_editable_get_editable(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_editable_get_editable(linux_unwrap_gobject(self_h));
+  }
   return (ret) ? 1 : 0;
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_editable_get_enable_undo(void * self_h) {
   int ret;
-  ret = gtk_editable_get_enable_undo(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_editable_get_enable_undo(linux_unwrap_gobject(self_h));
+  }
   return (ret) ? 1 : 0;
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_editable_get_max_width_chars(void * self_h) {
   int ret;
-  ret = gtk_editable_get_max_width_chars(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_editable_get_max_width_chars(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_editable_get_position(void * self_h) {
   int ret;
-  ret = gtk_editable_get_position(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_editable_get_position(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -5575,13 +5638,19 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_editable_get_selection_bounds(void * self_h, 
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtk_editable_get_text(void * self_h) {
   const char * ret;
-  ret = gtk_editable_get_text(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_editable_get_text(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string_nonnull(ret, 0);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_editable_get_width_chars(void * self_h) {
   int ret;
-  ret = gtk_editable_get_width_chars(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_editable_get_width_chars(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -5673,13 +5742,19 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtk_native_get_type(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_native_get_renderer(void * self_h) {
   void * ret;
-  ret = gtk_native_get_renderer(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_native_get_renderer(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_native_get_surface(void * self_h) {
   void * ret;
-  ret = gtk_native_get_surface(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_native_get_surface(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -5726,7 +5801,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtk_orientable_get_type(void) {
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_orientable_get_orientation(void * self_h) {
   int ret;
-  ret = gtk_orientable_get_orientation(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_orientable_get_orientation(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -5750,7 +5828,10 @@ MOONBIT_FFI_EXPORT void mbt_gtk_print_operation_preview_end_preview(void * self_
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_print_operation_preview_is_selected(void * self_h, int32_t arg_0) {
   int ret;
-  ret = gtk_print_operation_preview_is_selected(linux_unwrap_gobject(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_print_operation_preview_is_selected(linux_unwrap_gobject(self_h), arg_0);
+  }
   return (ret) ? 1 : 0;
 }
 
@@ -5767,13 +5848,19 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtk_root_get_type(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_root_get_display(void * self_h) {
   void * ret;
-  ret = gtk_root_get_display(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_root_get_display(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_root_get_focus(void * self_h) {
   void * ret;
-  ret = gtk_root_get_focus(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_root_get_focus(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -5803,25 +5890,37 @@ MOONBIT_FFI_EXPORT void * mbt_gtk_scrollable_get_border(void * self_h) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_scrollable_get_hadjustment(void * self_h) {
   void * ret;
-  ret = gtk_scrollable_get_hadjustment(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_scrollable_get_hadjustment(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_scrollable_get_hscroll_policy(void * self_h) {
   int ret;
-  ret = gtk_scrollable_get_hscroll_policy(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_scrollable_get_hscroll_policy(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_scrollable_get_vadjustment(void * self_h) {
   void * ret;
-  ret = gtk_scrollable_get_vadjustment(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_scrollable_get_vadjustment(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_scrollable_get_vscroll_policy(void * self_h) {
   int ret;
-  ret = gtk_scrollable_get_vscroll_policy(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_scrollable_get_vscroll_policy(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -5901,19 +6000,28 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtk_selection_model_get_type(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_selection_model_get_selection(void * self_h) {
   void * ret;
-  ret = gtk_selection_model_get_selection(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_selection_model_get_selection(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_boxed(ret, gtk_bitset_get_type(), (void *)gtk_bitset_ref, (void *)gtk_bitset_unref, 1);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_selection_model_get_selection_in_range(void * self_h, uint32_t arg_0, uint32_t arg_1) {
   void * ret;
-  ret = gtk_selection_model_get_selection_in_range(linux_unwrap_gobject(self_h), arg_0, arg_1);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_selection_model_get_selection_in_range(linux_unwrap_gobject(self_h), arg_0, arg_1);
+  }
   return linux_wrap_boxed(ret, gtk_bitset_get_type(), (void *)gtk_bitset_ref, (void *)gtk_bitset_unref, 1);
 }
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_selection_model_is_selected(void * self_h, uint32_t arg_0) {
   int ret;
-  ret = gtk_selection_model_is_selected(linux_unwrap_gobject(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_selection_model_is_selected(linux_unwrap_gobject(self_h), arg_0);
+  }
   return (ret) ? 1 : 0;
 }
 
@@ -6483,7 +6591,10 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_alert_dialog_get_cancel_button(void * self_h)
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_alert_dialog_get_default_button(void * self_h) {
   int ret;
-  ret = gtk_alert_dialog_get_default_button(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_alert_dialog_get_default_button(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -8260,7 +8371,10 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_column_view_cell_get_focusable(void * self_h)
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_column_view_cell_get_item(void * self_h) {
   void * ret;
-  ret = gtk_column_view_cell_get_item(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_column_view_cell_get_item(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -8459,7 +8573,10 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_column_view_row_get_focusable(void * self_h) 
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_column_view_row_get_item(void * self_h) {
   void * ret;
-  ret = gtk_column_view_row_get_item(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_column_view_row_get_item(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -10594,7 +10711,10 @@ MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtk_file_dialog_get_accept_label(void * 
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_file_dialog_get_default_filter(void * self_h) {
   void * ret;
-  ret = gtk_file_dialog_get_default_filter(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_file_dialog_get_default_filter(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -14124,7 +14244,10 @@ MOONBIT_FFI_EXPORT void * mbt_gtk_layout_manager_get_layout_child(void * self_h,
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_layout_manager_get_request_mode(void * self_h) {
   int ret;
-  ret = gtk_layout_manager_get_request_mode(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_layout_manager_get_request_mode(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -14712,13 +14835,19 @@ MOONBIT_FFI_EXPORT uint32_t mbt_gtk_list_header_get_end(void * self_h) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_list_header_get_item(void * self_h) {
   void * ret;
-  ret = gtk_list_header_get_item(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_list_header_get_item(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
 MOONBIT_FFI_EXPORT uint32_t mbt_gtk_list_header_get_n_items(void * self_h) {
   unsigned ret;
-  ret = gtk_list_header_get_n_items(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_list_header_get_n_items(linux_unwrap_gobject(self_h));
+  }
   return (uint32_t)(ret);
 }
 
@@ -14771,7 +14900,10 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_list_item_get_focusable(void * self_h) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_list_item_get_item(void * self_h) {
   void * ret;
-  ret = gtk_list_item_get_item(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_list_item_get_item(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -17739,7 +17871,10 @@ MOONBIT_FFI_EXPORT void mbt_gtk_print_operation_draw_page_finish(void * self_h) 
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_print_operation_get_default_page_setup(void * self_h) {
   void * ret;
-  ret = gtk_print_operation_get_default_page_setup(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_print_operation_get_default_page_setup(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -18052,7 +18187,10 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_print_settings_get_collate(void * self_h) {
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtk_print_settings_get_default_source(void * self_h) {
   const char * ret;
-  ret = gtk_print_settings_get_default_source(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_print_settings_get_default_source(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string(ret, 0);
 }
 
@@ -18727,7 +18865,10 @@ MOONBIT_FFI_EXPORT uint32_t mbt_gtk_printer_get_capabilities(void * self_h) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_printer_get_default_page_size(void * self_h) {
   void * ret;
-  ret = gtk_printer_get_default_page_size(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_printer_get_default_page_size(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_full(ret);
 }
 
@@ -19248,7 +19389,10 @@ MOONBIT_FFI_EXPORT void * mbt_gtk_recent_manager_new(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_recent_manager_get_default(void) {
   void * ret;
-  ret = gtk_recent_manager_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_recent_manager_get_default();
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -19984,7 +20128,10 @@ MOONBIT_FFI_EXPORT void mbt_gtk_settings_reset_property(void * self_h, moonbit_s
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_settings_get_default(void) {
   void * ret;
-  ret = gtk_settings_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_settings_get_default();
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -23510,7 +23657,10 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_tree_expander_get_indent_for_icon(void * self
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_tree_expander_get_item(void * self_h) {
   void * ret;
-  ret = gtk_tree_expander_get_item(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_tree_expander_get_item(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_full(ret);
 }
 
@@ -23635,7 +23785,10 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_tree_list_row_get_expanded(void * self_h) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_tree_list_row_get_item(void * self_h) {
   void * ret;
-  ret = gtk_tree_list_row_get_item(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_tree_list_row_get_item(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_full(ret);
 }
 
@@ -24390,7 +24543,10 @@ MOONBIT_FFI_EXPORT int32_t mbt_gtk_widget_get_receives_default(void * self_h) {
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_widget_get_request_mode(void * self_h) {
   int ret;
-  ret = gtk_widget_get_request_mode(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_widget_get_request_mode(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
@@ -25061,7 +25217,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gtk_connect_bool_i32_i32_bool_obj(void *wrapped,
 
 MOONBIT_FFI_EXPORT int32_t mbt_gtk_widget_get_default_direction(void) {
   int ret;
-  ret = gtk_widget_get_default_direction();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_widget_get_default_direction();
+  }
   return (int32_t)(ret);
 }
 
@@ -25169,7 +25328,10 @@ MOONBIT_FFI_EXPORT void mbt_gtk_window_get_default_size(void * self_h, uint64_t 
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_window_get_default_widget(void * self_h) {
   void * ret;
-  ret = gtk_window_get_default_widget(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_window_get_default_widget(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -25489,7 +25651,10 @@ MOONBIT_FFI_EXPORT void * mbt_gtk_window_new(void) {
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_gtk_window_get_default_icon_name(void) {
   const char * ret;
-  ret = gtk_window_get_default_icon_name();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_window_get_default_icon_name();
+  }
   return linux_utf8_to_string(ret, 0);
 }
 
@@ -25777,7 +25942,10 @@ MOONBIT_FFI_EXPORT uint32_t mbt_gtk_get_debug_flags(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_gtk_get_default_language(void) {
   void * ret;
-  ret = gtk_get_default_language();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gtk_get_default_language();
+  }
   return linux_wrap_boxed(ret, pango_language_get_type(), NULL, NULL, 0);
 }
 

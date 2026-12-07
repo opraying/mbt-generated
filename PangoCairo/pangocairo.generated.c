@@ -91,7 +91,10 @@ MOONBIT_FFI_EXPORT uint64_t mbt_pangocairo_pango_cairo_font_get_type(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_pangocairo_pango_cairo_font_get_scaled_font(void * self_h) {
   void * ret;
-  ret = pango_cairo_font_get_scaled_font(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = pango_cairo_font_get_scaled_font(linux_unwrap_gobject(self_h));
+  }
   return linux_wrap_boxed(ret, cairo_gobject_scaled_font_get_type(), NULL, NULL, 0);
 }
 
@@ -101,13 +104,19 @@ MOONBIT_FFI_EXPORT uint64_t mbt_pangocairo_pango_cairo_font_map_get_type(void) {
 
 MOONBIT_FFI_EXPORT int32_t mbt_pangocairo_pango_cairo_font_map_get_font_type(void * self_h) {
   int ret;
-  ret = pango_cairo_font_map_get_font_type(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = pango_cairo_font_map_get_font_type(linux_unwrap_gobject(self_h));
+  }
   return (int32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT double mbt_pangocairo_pango_cairo_font_map_get_resolution(void * self_h) {
   double ret;
-  ret = pango_cairo_font_map_get_resolution(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = pango_cairo_font_map_get_resolution(linux_unwrap_gobject(self_h));
+  }
   return (double)(ret);
 }
 
@@ -127,7 +136,10 @@ MOONBIT_FFI_EXPORT void mbt_pangocairo_pango_cairo_font_map_set_resolution(void 
 
 MOONBIT_FFI_EXPORT void * mbt_pangocairo_pango_cairo_font_map_get_default(void) {
   void * ret;
-  ret = pango_cairo_font_map_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = pango_cairo_font_map_get_default();
+  }
   return linux_wrap_gobject_none(ret);
 }
 

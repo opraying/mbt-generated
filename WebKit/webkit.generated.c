@@ -8921,7 +8921,10 @@ MOONBIT_FFI_EXPORT moonbit_string_t mbt_webkit_feature_get_category(void * self_
 
 MOONBIT_FFI_EXPORT int32_t mbt_webkit_feature_get_default_value(void * self_h) {
   int ret;
-  ret = webkit_feature_get_default_value(linux_unwrap_boxed(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_feature_get_default_value(linux_unwrap_boxed(self_h));
+  }
   return (ret) ? 1 : 0;
 }
 
@@ -10019,19 +10022,28 @@ MOONBIT_FFI_EXPORT void * mbt_webkit_context_menu_get_event(void * self_h) {
 
 MOONBIT_FFI_EXPORT void * mbt_webkit_context_menu_get_item_at_position(void * self_h, uint32_t arg_0) {
   void * ret;
-  ret = webkit_context_menu_get_item_at_position(linux_unwrap_gobject(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_context_menu_get_item_at_position(linux_unwrap_gobject(self_h), arg_0);
+  }
   return linux_wrap_gobject_none(ret);
 }
 
 MOONBIT_FFI_EXPORT void * mbt_webkit_context_menu_get_items(void * self_h) {
   void * ret;
-  ret = webkit_context_menu_get_items(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_context_menu_get_items(linux_unwrap_gobject(self_h));
+  }
   return linux_glist_to_gobject_array(ret, 0, 0, 0);
 }
 
 MOONBIT_FFI_EXPORT uint32_t mbt_webkit_context_menu_get_n_items(void * self_h) {
   unsigned ret;
-  ret = webkit_context_menu_get_n_items(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_context_menu_get_n_items(linux_unwrap_gobject(self_h));
+  }
   return (uint32_t)(ret);
 }
 
@@ -11050,7 +11062,10 @@ MOONBIT_FFI_EXPORT void * mbt_webkit_network_session_new_ephemeral(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_webkit_network_session_get_default(void) {
   void * ret;
-  ret = webkit_network_session_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_network_session_get_default();
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -11133,13 +11148,19 @@ MOONBIT_FFI_EXPORT void * mbt_webkit_option_menu_get_event(void * self_h) {
 
 MOONBIT_FFI_EXPORT void * mbt_webkit_option_menu_get_item(void * self_h, uint32_t arg_0) {
   void * ret;
-  ret = webkit_option_menu_get_item(linux_unwrap_gobject(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_option_menu_get_item(linux_unwrap_gobject(self_h), arg_0);
+  }
   return linux_wrap_boxed(ret, webkit_option_menu_item_get_type(), (void *)webkit_option_menu_item_copy, (void *)webkit_option_menu_item_free, 0);
 }
 
 MOONBIT_FFI_EXPORT uint32_t mbt_webkit_option_menu_get_n_items(void * self_h) {
   unsigned ret;
-  ret = webkit_option_menu_get_n_items(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_option_menu_get_n_items(linux_unwrap_gobject(self_h));
+  }
   return (uint32_t)(ret);
 }
 
@@ -11441,25 +11462,37 @@ MOONBIT_FFI_EXPORT moonbit_string_t mbt_webkit_settings_get_cursive_font_family(
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_webkit_settings_get_default_charset(void * self_h) {
   const char * ret;
-  ret = webkit_settings_get_default_charset(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_settings_get_default_charset(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string_nonnull(ret, 0);
 }
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_webkit_settings_get_default_font_family(void * self_h) {
   const char * ret;
-  ret = webkit_settings_get_default_font_family(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_settings_get_default_font_family(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string_nonnull(ret, 0);
 }
 
 MOONBIT_FFI_EXPORT uint32_t mbt_webkit_settings_get_default_font_size(void * self_h) {
   unsigned ret;
-  ret = webkit_settings_get_default_font_size(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_settings_get_default_font_size(linux_unwrap_gobject(self_h));
+  }
   return (uint32_t)(ret);
 }
 
 MOONBIT_FFI_EXPORT uint32_t mbt_webkit_settings_get_default_monospace_font_size(void * self_h) {
   unsigned ret;
-  ret = webkit_settings_get_default_monospace_font_size(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_settings_get_default_monospace_font_size(linux_unwrap_gobject(self_h));
+  }
   return (uint32_t)(ret);
 }
 
@@ -12885,7 +12918,10 @@ MOONBIT_FFI_EXPORT void * mbt_webkit_web_context_new(void) {
 
 MOONBIT_FFI_EXPORT void * mbt_webkit_web_context_get_default(void) {
   void * ret;
-  ret = webkit_web_context_get_default();
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_web_context_get_default();
+  }
   return linux_wrap_gobject_none(ret);
 }
 
@@ -12901,7 +12937,10 @@ MOONBIT_FFI_EXPORT void * mbt_webkit_web_extension_get_action_icon(void * self_h
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_webkit_web_extension_get_default_locale(void * self_h) {
   const char * ret;
-  ret = webkit_web_extension_get_default_locale(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_web_extension_get_default_locale(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string(ret, 0);
 }
 
@@ -13217,7 +13256,10 @@ MOONBIT_FFI_EXPORT moonbit_string_t mbt_webkit_web_view_get_custom_charset(void 
 
 MOONBIT_FFI_EXPORT moonbit_string_t mbt_webkit_web_view_get_default_content_security_policy(void * self_h) {
   const char * ret;
-  ret = webkit_web_view_get_default_content_security_policy(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = webkit_web_view_get_default_content_security_policy(linux_unwrap_gobject(self_h));
+  }
   return linux_utf8_to_string(ret, 0);
 }
 

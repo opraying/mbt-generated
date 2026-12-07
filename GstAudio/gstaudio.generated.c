@@ -813,13 +813,19 @@ MOONBIT_FFI_EXPORT uint64_t mbt_gstaudio_gst_stream_volume_get_type(void) {
 
 MOONBIT_FFI_EXPORT int32_t mbt_gstaudio_gst_stream_volume_get_mute(void * self_h) {
   int ret;
-  ret = gst_stream_volume_get_mute(linux_unwrap_gobject(self_h));
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_stream_volume_get_mute(linux_unwrap_gobject(self_h));
+  }
   return (ret) ? 1 : 0;
 }
 
 MOONBIT_FFI_EXPORT double mbt_gstaudio_gst_stream_volume_get_volume(void * self_h, int32_t arg_0) {
   double ret;
-  ret = gst_stream_volume_get_volume(linux_unwrap_gobject(self_h), arg_0);
+  {
+    LINUX_GIL_RELEASE_SCOPE;
+    ret = gst_stream_volume_get_volume(linux_unwrap_gobject(self_h), arg_0);
+  }
   return (double)(ret);
 }
 
