@@ -2,6 +2,7 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// The delegate method for receiving query results from the NSRunLoop-based queries
 ///
 /// The delegate method called as results are returned from an NSRunLoop-based query.  These results are only partial
@@ -13,14 +14,17 @@
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerydelegate
 pub struct ODQueryDelegate(Object)
 
+///|
 pub fn ODQueryDelegate::from_object(obj : Object) -> ODQueryDelegate {
   ODQueryDelegate(obj)
 }
 
+///|
 pub fn ODQueryDelegate::as_object(self : ODQueryDelegate) -> Object {
   self.0
 }
 
+///|
 pub fn ODQueryDelegate::adopt(p : NullableObject) -> ODQueryDelegate? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -28,54 +32,71 @@ pub fn ODQueryDelegate::adopt(p : NullableObject) -> ODQueryDelegate? {
   }
 }
 
+///|
 pub fn ODQueryDelegate::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODQueryDelegate"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] ODQueryDelegate::cast(x : S) -> ODQueryDelegate? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] ODQueryDelegate::cast(
+  x : S,
+) -> ODQueryDelegate? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODQueryDelegate with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODQueryDelegate with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODQueryDelegate with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODQueryDelegate with fn from_object(obj) {
   ODQueryDelegate::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODQueryDelegate with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODQueryDelegate with fn static_class() {
   ODQueryDelegate::static_class()
 }
 
+///|
 pub extend ODQueryDelegate with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODQueryDelegate with equal(self, other) {
+///|
+pub impl Eq for ODQueryDelegate with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODQueryDelegate with Eq::{equal, not_equal}
 
-pub impl Hash for ODQueryDelegate with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODQueryDelegate with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODQueryDelegate with Hash::{hash_combine, hash}
 
-pub impl Show for ODQueryDelegate with output(self, logger) {
+///|
+pub impl Show for ODQueryDelegate with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODQueryDelegate with Show::{output, to_string}
 
+///|
 pub(open) trait IsODQueryDelegate {
-  as_odquerydelegate(Self) -> ODQueryDelegate
+  fn as_odquerydelegate(Self) -> ODQueryDelegate
 }
 
-pub impl IsODQueryDelegate for ODQueryDelegate with as_odquerydelegate(self) {
+///|
+pub impl IsODQueryDelegate for ODQueryDelegate with fn as_odquerydelegate(self) {
   self
 }
 
+///|
 pub extend ODQueryDelegate with IsODQueryDelegate::{as_odquerydelegate}
 
 ///|
@@ -86,18 +107,22 @@ pub extend ODQueryDelegate with IsODQueryDelegate::{as_odquerydelegate}
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession
 pub struct ODSession(Object)
 
+///|
 pub fn ODSession::from_object(obj : Object) -> ODSession {
   ODSession(obj)
 }
 
+///|
 pub fn ODSession::as_object(self : ODSession) -> Object {
   self.0
 }
 
+///|
 pub fn ODSession::as_nsobject(self : ODSession) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODSession::adopt(p : NullableObject) -> ODSession? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -105,57 +130,73 @@ pub fn ODSession::adopt(p : NullableObject) -> ODSession? {
   }
 }
 
+///|
 pub fn ODSession::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODSession"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] ODSession::cast(x : S) -> ODSession? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODSession with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODSession with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODSession with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODSession with fn from_object(obj) {
   ODSession::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODSession with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODSession with fn static_class() {
   ODSession::static_class()
 }
 
+///|
 pub extend ODSession with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODSession with equal(self, other) {
+///|
+pub impl Eq for ODSession with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODSession with Eq::{equal, not_equal}
 
-pub impl Hash for ODSession with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODSession with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODSession with Hash::{hash_combine}
 
-pub impl Show for ODSession with output(self, logger) {
+///|
+pub impl Show for ODSession with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODSession with Show::{output, to_string}
 
+///|
 pub(open) trait IsODSession {
-  as_odsession(Self) -> ODSession
+  fn as_odsession(Self) -> ODSession
 }
 
-pub impl IsODSession for ODSession with as_odsession(self) {
+///|
+pub impl IsODSession for ODSession with fn as_odsession(self) {
   self
 }
 
+///|
 pub extend ODSession with IsODSession::{as_odsession}
 
-pub impl @Foundation.IsNSObject for ODSession with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODSession with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -168,18 +209,22 @@ pub impl @Foundation.IsNSObject for ODSession with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord
 pub struct ODRecord(Object)
 
+///|
 pub fn ODRecord::from_object(obj : Object) -> ODRecord {
   ODRecord(obj)
 }
 
+///|
 pub fn ODRecord::as_object(self : ODRecord) -> Object {
   self.0
 }
 
+///|
 pub fn ODRecord::as_nsobject(self : ODRecord) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODRecord::adopt(p : NullableObject) -> ODRecord? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -187,57 +232,73 @@ pub fn ODRecord::adopt(p : NullableObject) -> ODRecord? {
   }
 }
 
+///|
 pub fn ODRecord::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODRecord"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] ODRecord::cast(x : S) -> ODRecord? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODRecord with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODRecord with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODRecord with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODRecord with fn from_object(obj) {
   ODRecord::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODRecord with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODRecord with fn static_class() {
   ODRecord::static_class()
 }
 
+///|
 pub extend ODRecord with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODRecord with equal(self, other) {
+///|
+pub impl Eq for ODRecord with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODRecord with Eq::{equal, not_equal}
 
-pub impl Hash for ODRecord with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODRecord with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODRecord with Hash::{hash_combine}
 
-pub impl Show for ODRecord with output(self, logger) {
+///|
+pub impl Show for ODRecord with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODRecord with Show::{output, to_string}
 
+///|
 pub(open) trait IsODRecord {
-  as_odrecord(Self) -> ODRecord
+  fn as_odrecord(Self) -> ODRecord
 }
 
-pub impl IsODRecord for ODRecord with as_odrecord(self) {
+///|
+pub impl IsODRecord for ODRecord with fn as_odrecord(self) {
   self
 }
 
+///|
 pub extend ODRecord with IsODRecord::{as_odrecord}
 
-pub impl @Foundation.IsNSObject for ODRecord with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODRecord with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -249,18 +310,22 @@ pub impl @Foundation.IsNSObject for ODRecord with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode
 pub struct ODNode(Object)
 
+///|
 pub fn ODNode::from_object(obj : Object) -> ODNode {
   ODNode(obj)
 }
 
+///|
 pub fn ODNode::as_object(self : ODNode) -> Object {
   self.0
 }
 
+///|
 pub fn ODNode::as_nsobject(self : ODNode) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODNode::adopt(p : NullableObject) -> ODNode? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -268,57 +333,73 @@ pub fn ODNode::adopt(p : NullableObject) -> ODNode? {
   }
 }
 
+///|
 pub fn ODNode::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODNode"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] ODNode::cast(x : S) -> ODNode? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODNode with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODNode with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODNode with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODNode with fn from_object(obj) {
   ODNode::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODNode with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODNode with fn static_class() {
   ODNode::static_class()
 }
 
+///|
 pub extend ODNode with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODNode with equal(self, other) {
+///|
+pub impl Eq for ODNode with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODNode with Eq::{equal, not_equal}
 
-pub impl Hash for ODNode with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODNode with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODNode with Hash::{hash_combine}
 
-pub impl Show for ODNode with output(self, logger) {
+///|
+pub impl Show for ODNode with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODNode with Show::{output, to_string}
 
+///|
 pub(open) trait IsODNode {
-  as_odnode(Self) -> ODNode
+  fn as_odnode(Self) -> ODNode
 }
 
-pub impl IsODNode for ODNode with as_odnode(self) {
+///|
+pub impl IsODNode for ODNode with fn as_odnode(self) {
   self
 }
 
+///|
 pub extend ODNode with IsODNode::{as_odnode}
 
-pub impl @Foundation.IsNSObject for ODNode with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODNode with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -330,18 +411,22 @@ pub impl @Foundation.IsNSObject for ODNode with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery
 pub struct ODQuery(Object)
 
+///|
 pub fn ODQuery::from_object(obj : Object) -> ODQuery {
   ODQuery(obj)
 }
 
+///|
 pub fn ODQuery::as_object(self : ODQuery) -> Object {
   self.0
 }
 
+///|
 pub fn ODQuery::as_nsobject(self : ODQuery) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODQuery::adopt(p : NullableObject) -> ODQuery? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -349,57 +434,73 @@ pub fn ODQuery::adopt(p : NullableObject) -> ODQuery? {
   }
 }
 
+///|
 pub fn ODQuery::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODQuery"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] ODQuery::cast(x : S) -> ODQuery? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODQuery with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODQuery with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODQuery with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODQuery with fn from_object(obj) {
   ODQuery::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODQuery with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODQuery with fn static_class() {
   ODQuery::static_class()
 }
 
+///|
 pub extend ODQuery with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODQuery with equal(self, other) {
+///|
+pub impl Eq for ODQuery with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODQuery with Eq::{equal, not_equal}
 
-pub impl Hash for ODQuery with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODQuery with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODQuery with Hash::{hash_combine}
 
-pub impl Show for ODQuery with output(self, logger) {
+///|
+pub impl Show for ODQuery with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODQuery with Show::{output, to_string}
 
+///|
 pub(open) trait IsODQuery {
-  as_odquery(Self) -> ODQuery
+  fn as_odquery(Self) -> ODQuery
 }
 
-pub impl IsODQuery for ODQuery with as_odquery(self) {
+///|
+pub impl IsODQuery for ODQuery with fn as_odquery(self) {
   self
 }
 
+///|
 pub extend ODQuery with IsODQuery::{as_odquery}
 
-pub impl @Foundation.IsNSObject for ODQuery with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODQuery with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -407,18 +508,24 @@ pub impl @Foundation.IsNSObject for ODQuery with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration
 pub struct ODConfiguration(Object)
 
+///|
 pub fn ODConfiguration::from_object(obj : Object) -> ODConfiguration {
   ODConfiguration(obj)
 }
 
+///|
 pub fn ODConfiguration::as_object(self : ODConfiguration) -> Object {
   self.0
 }
 
-pub fn ODConfiguration::as_nsobject(self : ODConfiguration) -> @Foundation.NSObject {
+///|
+pub fn ODConfiguration::as_nsobject(
+  self : ODConfiguration,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODConfiguration::adopt(p : NullableObject) -> ODConfiguration? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -426,57 +533,75 @@ pub fn ODConfiguration::adopt(p : NullableObject) -> ODConfiguration? {
   }
 }
 
+///|
 pub fn ODConfiguration::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODConfiguration"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] ODConfiguration::cast(x : S) -> ODConfiguration? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] ODConfiguration::cast(
+  x : S,
+) -> ODConfiguration? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODConfiguration with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODConfiguration with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODConfiguration with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODConfiguration with fn from_object(obj) {
   ODConfiguration::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODConfiguration with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODConfiguration with fn static_class() {
   ODConfiguration::static_class()
 }
 
+///|
 pub extend ODConfiguration with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODConfiguration with equal(self, other) {
+///|
+pub impl Eq for ODConfiguration with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODConfiguration with Eq::{equal, not_equal}
 
-pub impl Hash for ODConfiguration with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODConfiguration with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODConfiguration with Hash::{hash_combine}
 
-pub impl Show for ODConfiguration with output(self, logger) {
+///|
+pub impl Show for ODConfiguration with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODConfiguration with Show::{output, to_string}
 
+///|
 pub(open) trait IsODConfiguration {
-  as_odconfiguration(Self) -> ODConfiguration
+  fn as_odconfiguration(Self) -> ODConfiguration
 }
 
-pub impl IsODConfiguration for ODConfiguration with as_odconfiguration(self) {
+///|
+pub impl IsODConfiguration for ODConfiguration with fn as_odconfiguration(self) {
   self
 }
 
+///|
 pub extend ODConfiguration with IsODConfiguration::{as_odconfiguration}
 
-pub impl @Foundation.IsNSObject for ODConfiguration with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODConfiguration with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -484,18 +609,22 @@ pub impl @Foundation.IsNSObject for ODConfiguration with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings
 pub struct ODMappings(Object)
 
+///|
 pub fn ODMappings::from_object(obj : Object) -> ODMappings {
   ODMappings(obj)
 }
 
+///|
 pub fn ODMappings::as_object(self : ODMappings) -> Object {
   self.0
 }
 
+///|
 pub fn ODMappings::as_nsobject(self : ODMappings) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODMappings::adopt(p : NullableObject) -> ODMappings? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -503,57 +632,73 @@ pub fn ODMappings::adopt(p : NullableObject) -> ODMappings? {
   }
 }
 
+///|
 pub fn ODMappings::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODMappings"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] ODMappings::cast(x : S) -> ODMappings? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODMappings with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODMappings with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODMappings with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODMappings with fn from_object(obj) {
   ODMappings::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODMappings with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODMappings with fn static_class() {
   ODMappings::static_class()
 }
 
+///|
 pub extend ODMappings with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODMappings with equal(self, other) {
+///|
+pub impl Eq for ODMappings with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODMappings with Eq::{equal, not_equal}
 
-pub impl Hash for ODMappings with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODMappings with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODMappings with Hash::{hash_combine}
 
-pub impl Show for ODMappings with output(self, logger) {
+///|
+pub impl Show for ODMappings with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODMappings with Show::{output, to_string}
 
+///|
 pub(open) trait IsODMappings {
-  as_odmappings(Self) -> ODMappings
+  fn as_odmappings(Self) -> ODMappings
 }
 
-pub impl IsODMappings for ODMappings with as_odmappings(self) {
+///|
+pub impl IsODMappings for ODMappings with fn as_odmappings(self) {
   self
 }
 
+///|
 pub extend ODMappings with IsODMappings::{as_odmappings}
 
-pub impl @Foundation.IsNSObject for ODMappings with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODMappings with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -561,18 +706,22 @@ pub impl @Foundation.IsNSObject for ODMappings with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap
 pub struct ODRecordMap(Object)
 
+///|
 pub fn ODRecordMap::from_object(obj : Object) -> ODRecordMap {
   ODRecordMap(obj)
 }
 
+///|
 pub fn ODRecordMap::as_object(self : ODRecordMap) -> Object {
   self.0
 }
 
+///|
 pub fn ODRecordMap::as_nsobject(self : ODRecordMap) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODRecordMap::adopt(p : NullableObject) -> ODRecordMap? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -580,57 +729,73 @@ pub fn ODRecordMap::adopt(p : NullableObject) -> ODRecordMap? {
   }
 }
 
+///|
 pub fn ODRecordMap::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODRecordMap"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] ODRecordMap::cast(x : S) -> ODRecordMap? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODRecordMap with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODRecordMap with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODRecordMap with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODRecordMap with fn from_object(obj) {
   ODRecordMap::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODRecordMap with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODRecordMap with fn static_class() {
   ODRecordMap::static_class()
 }
 
+///|
 pub extend ODRecordMap with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODRecordMap with equal(self, other) {
+///|
+pub impl Eq for ODRecordMap with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODRecordMap with Eq::{equal, not_equal}
 
-pub impl Hash for ODRecordMap with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODRecordMap with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODRecordMap with Hash::{hash_combine}
 
-pub impl Show for ODRecordMap with output(self, logger) {
+///|
+pub impl Show for ODRecordMap with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODRecordMap with Show::{output, to_string}
 
+///|
 pub(open) trait IsODRecordMap {
-  as_odrecordmap(Self) -> ODRecordMap
+  fn as_odrecordmap(Self) -> ODRecordMap
 }
 
-pub impl IsODRecordMap for ODRecordMap with as_odrecordmap(self) {
+///|
+pub impl IsODRecordMap for ODRecordMap with fn as_odrecordmap(self) {
   self
 }
 
+///|
 pub extend ODRecordMap with IsODRecordMap::{as_odrecordmap}
 
-pub impl @Foundation.IsNSObject for ODRecordMap with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODRecordMap with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -638,18 +803,24 @@ pub impl @Foundation.IsNSObject for ODRecordMap with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap
 pub struct ODAttributeMap(Object)
 
+///|
 pub fn ODAttributeMap::from_object(obj : Object) -> ODAttributeMap {
   ODAttributeMap(obj)
 }
 
+///|
 pub fn ODAttributeMap::as_object(self : ODAttributeMap) -> Object {
   self.0
 }
 
-pub fn ODAttributeMap::as_nsobject(self : ODAttributeMap) -> @Foundation.NSObject {
+///|
+pub fn ODAttributeMap::as_nsobject(
+  self : ODAttributeMap,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODAttributeMap::adopt(p : NullableObject) -> ODAttributeMap? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -657,57 +828,75 @@ pub fn ODAttributeMap::adopt(p : NullableObject) -> ODAttributeMap? {
   }
 }
 
+///|
 pub fn ODAttributeMap::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODAttributeMap"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] ODAttributeMap::cast(x : S) -> ODAttributeMap? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] ODAttributeMap::cast(
+  x : S,
+) -> ODAttributeMap? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODAttributeMap with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODAttributeMap with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODAttributeMap with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODAttributeMap with fn from_object(obj) {
   ODAttributeMap::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODAttributeMap with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODAttributeMap with fn static_class() {
   ODAttributeMap::static_class()
 }
 
+///|
 pub extend ODAttributeMap with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODAttributeMap with equal(self, other) {
+///|
+pub impl Eq for ODAttributeMap with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODAttributeMap with Eq::{equal, not_equal}
 
-pub impl Hash for ODAttributeMap with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODAttributeMap with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODAttributeMap with Hash::{hash_combine}
 
-pub impl Show for ODAttributeMap with output(self, logger) {
+///|
+pub impl Show for ODAttributeMap with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODAttributeMap with Show::{output, to_string}
 
+///|
 pub(open) trait IsODAttributeMap {
-  as_odattributemap(Self) -> ODAttributeMap
+  fn as_odattributemap(Self) -> ODAttributeMap
 }
 
-pub impl IsODAttributeMap for ODAttributeMap with as_odattributemap(self) {
+///|
+pub impl IsODAttributeMap for ODAttributeMap with fn as_odattributemap(self) {
   self
 }
 
+///|
 pub extend ODAttributeMap with IsODAttributeMap::{as_odattributemap}
 
-pub impl @Foundation.IsNSObject for ODAttributeMap with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODAttributeMap with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -715,18 +904,22 @@ pub impl @Foundation.IsNSObject for ODAttributeMap with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry
 pub struct ODModuleEntry(Object)
 
+///|
 pub fn ODModuleEntry::from_object(obj : Object) -> ODModuleEntry {
   ODModuleEntry(obj)
 }
 
+///|
 pub fn ODModuleEntry::as_object(self : ODModuleEntry) -> Object {
   self.0
 }
 
+///|
 pub fn ODModuleEntry::as_nsobject(self : ODModuleEntry) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODModuleEntry::adopt(p : NullableObject) -> ODModuleEntry? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -734,57 +927,75 @@ pub fn ODModuleEntry::adopt(p : NullableObject) -> ODModuleEntry? {
   }
 }
 
+///|
 pub fn ODModuleEntry::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODModuleEntry"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] ODModuleEntry::cast(x : S) -> ODModuleEntry? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] ODModuleEntry::cast(
+  x : S,
+) -> ODModuleEntry? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODModuleEntry with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODModuleEntry with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODModuleEntry with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODModuleEntry with fn from_object(obj) {
   ODModuleEntry::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODModuleEntry with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODModuleEntry with fn static_class() {
   ODModuleEntry::static_class()
 }
 
+///|
 pub extend ODModuleEntry with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODModuleEntry with equal(self, other) {
+///|
+pub impl Eq for ODModuleEntry with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODModuleEntry with Eq::{equal, not_equal}
 
-pub impl Hash for ODModuleEntry with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODModuleEntry with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODModuleEntry with Hash::{hash_combine}
 
-pub impl Show for ODModuleEntry with output(self, logger) {
+///|
+pub impl Show for ODModuleEntry with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODModuleEntry with Show::{output, to_string}
 
+///|
 pub(open) trait IsODModuleEntry {
-  as_odmoduleentry(Self) -> ODModuleEntry
+  fn as_odmoduleentry(Self) -> ODModuleEntry
 }
 
-pub impl IsODModuleEntry for ODModuleEntry with as_odmoduleentry(self) {
+///|
+pub impl IsODModuleEntry for ODModuleEntry with fn as_odmoduleentry(self) {
   self
 }
 
+///|
 pub extend ODModuleEntry with IsODModuleEntry::{as_odmoduleentry}
 
-pub impl @Foundation.IsNSObject for ODModuleEntry with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODModuleEntry with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -792,18 +1003,22 @@ pub impl @Foundation.IsNSObject for ODModuleEntry with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/opendirectory/odcontext
 pub struct ODContext(Object)
 
+///|
 pub fn ODContext::from_object(obj : Object) -> ODContext {
   ODContext(obj)
 }
 
+///|
 pub fn ODContext::as_object(self : ODContext) -> Object {
   self.0
 }
 
+///|
 pub fn ODContext::as_nsobject(self : ODContext) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn ODContext::adopt(p : NullableObject) -> ODContext? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -811,69 +1026,97 @@ pub fn ODContext::adopt(p : NullableObject) -> ODContext? {
   }
 }
 
+///|
 pub fn ODContext::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ODContext"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] ODContext::cast(x : S) -> ODContext? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODContext with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODContext with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODContext with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODContext with fn from_object(obj) {
   ODContext::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ODContext with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ODContext with fn static_class() {
   ODContext::static_class()
 }
 
+///|
 pub extend ODContext with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ODContext with equal(self, other) {
+///|
+pub impl Eq for ODContext with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ODContext with Eq::{equal, not_equal}
 
-pub impl Hash for ODContext with hash_combine(self, hasher) {
+///|
+pub impl Hash for ODContext with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ODContext with Hash::{hash_combine}
 
-pub impl Show for ODContext with output(self, logger) {
+///|
+pub impl Show for ODContext with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ODContext with Show::{output, to_string}
 
+///|
 pub(open) trait IsODContext {
-  as_odcontext(Self) -> ODContext
+  fn as_odcontext(Self) -> ODContext
 }
 
-pub impl IsODContext for ODContext with as_odcontext(self) {
+///|
+pub impl IsODContext for ODContext with fn as_odcontext(self) {
   self
 }
 
+///|
 pub extend ODContext with IsODContext::{as_odcontext}
 
-pub impl @Foundation.IsNSObject for ODContext with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ODContext with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerydelegate/query(_:foundresults:error:)
-pub fn ODQueryDelegate::query(self : ODQueryDelegate, in_query : ODQuery, found_results~ : @Foundation.NSArray, error~ : @Foundation.NSError) -> Unit {
+pub fn ODQueryDelegate::query(
+  self : ODQueryDelegate,
+  in_query : ODQuery,
+  found_results~ : @Foundation.NSArray,
+  error~ : @Foundation.NSError,
+) -> Unit {
   let in_results = found_results
   let in_error = error
-  @Objc2Runtime.msg_send_void_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"query:foundResults:error:"), in_query.as_object(), in_results.as_object(), in_error.as_object())
+  @Objc2Runtime.msg_send_void_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"query:foundResults:error:"),
+    in_query.as_object(),
+    in_results.as_object(),
+    in_error.as_object(),
+  )
 }
 
 ///|
+
 ///|
 /// Create an anonymous `NSObject` conforming to `ODQueryDelegate` configured with
 /// `ODQueryDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -881,26 +1124,41 @@ pub fn ODQueryDelegate::query(self : ODQueryDelegate, in_query : ODQuery, found_
 pub fn ODQueryDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> ODQueryDelegate {
-  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("ODQueryDelegate"))
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ODQueryDelegate"),
+  )
   ODQueryDelegate::from_object(
     @Objc2Runtime.nonnull_result(decl.instance(), "ODQueryDelegate::implement"),
   )
 }
+
 ///|
+
 ///|
 /// Implement `-query:foundResults:error:` (protocol `ODQueryDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn ODQueryDelegate::on_found_results(decl : @Objc2Runtime.ClassDecl, f : (ODQueryDelegate, ODQuery, @Foundation.NSArray, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("ODQueryDelegate").with_methods(fn(m) {
+pub fn ODQueryDelegate::on_found_results(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (ODQueryDelegate, ODQuery, @Foundation.NSArray, @Foundation.NSError) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("ODQueryDelegate")
+  .with_methods(fn(m) {
     m.add_void_id_id_id("query:foundResults:error:", fn(me, a0, a1, a2) {
       guard a0 is Some(a0) else { return }
       guard a1 is Some(a1) else { return }
       guard a2 is Some(a2) else { return }
-      f(ODQueryDelegate::from_object(me), ODQuery::from_object(a0), @Foundation.NSArray::from_object(a1), @Foundation.NSError::from_object(a2))
+      f(
+        ODQueryDelegate::from_object(me),
+        ODQuery::from_object(a0),
+        @Foundation.NSArray::from_object(a1),
+        @Foundation.NSError::from_object(a2),
+      )
     })
   })
 }
+
 ///|
 /// Returns a shared instance of a local ODSession
 ///
@@ -909,7 +1167,12 @@ pub fn ODQueryDelegate::on_found_results(decl : @Objc2Runtime.ClassDecl, f : (OD
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/default()
 pub fn ODSession::default_session() -> ODSession? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"defaultSession"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODSession"),
+      @Objc2Runtime.sel_register(b"defaultSession"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODSession::from_object(o))
   }
@@ -930,8 +1193,16 @@ pub fn ODSession::default_session() -> ODSession? {
 ///                 ODSessionProxyPassword       NSString(password)
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/sessionwithoptions:error:
-pub fn ODSession::session_with_options(in_options : @Foundation.NSDictionary) -> ODSession raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_id_error_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"sessionWithOptions:error:"), in_options.as_object(), @Objc2Runtime.Other) {
+pub fn ODSession::session_with_options(
+  in_options : @Foundation.NSDictionary,
+) -> ODSession raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_error_class(
+      @Objc2Runtime.class_get(b"ODSession"),
+      @Objc2Runtime.sel_register(b"sessionWithOptions:error:"),
+      in_options.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODSession::from_object(o))
   }
@@ -954,8 +1225,21 @@ pub fn ODSession::session_with_options(in_options : @Foundation.NSDictionary) ->
 ///                 ODSessionProxyPassword       NSString(password)
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/init(options:)
-pub fn ODSession::init_with_options(self : ODSession, in_options : @Foundation.NSDictionary) -> ODSession raise @Objc2Runtime.CocoaError {
-  let value = ODSession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"initWithOptions:error:"), in_options.as_object(), @Objc2Runtime.Init), "ODSession::initWithOptions:error:"))
+pub fn ODSession::init_with_options(
+  self : ODSession,
+  in_options : @Foundation.NSDictionary,
+) -> ODSession raise @Objc2Runtime.CocoaError {
+  let value = ODSession::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_error(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithOptions:error:"),
+        in_options.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "ODSession::initWithOptions:error:",
+    ),
+  )
   @Objc2Runtime.check_nserror()
   value
 }
@@ -967,8 +1251,15 @@ pub fn ODSession::init_with_options(self : ODSession, in_options : @Foundation.N
 ///             error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/nodenames()
-pub fn ODSession::node_names(self : ODSession) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"nodeNamesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODSession::node_names(
+  self : ODSession,
+) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"nodeNamesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -984,8 +1275,15 @@ pub fn ODSession::node_names(self : ODSession) -> @Foundation.NSArray raise @Obj
 /// that may change with operating system without changing the actual configuration.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/configurationtemplatenames
-pub fn ODSession::configuration_template_names(self : ODSession) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"configurationTemplateNames"), @Objc2Runtime.Other) {
+pub fn ODSession::configuration_template_names(
+  self : ODSession,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"configurationTemplateNames"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -998,8 +1296,15 @@ pub fn ODSession::configuration_template_names(self : ODSession) -> @Foundation.
 /// record/attribute mappings.  Useful if a configuration uses a common layout of mappings for a type of server.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/mappingtemplatenames
-pub fn ODSession::mapping_template_names(self : ODSession) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"mappingTemplateNames"), @Objc2Runtime.Other) {
+pub fn ODSession::mapping_template_names(
+  self : ODSession,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"mappingTemplateNames"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -1007,16 +1312,28 @@ pub fn ODSession::mapping_template_names(self : ODSession) -> @Foundation.NSArra
 
 ///|
 #borrow(obj)
-extern "C" fn odsession_configurationAuthorizationAllowingUserInteraction_error_(obj : Object, allow_interaction : Bool) -> NullableObject = "objc2_ODSession_configurationAuthorizationAllowingUserInteraction_error_"
+extern "C" fn odsession_configurationAuthorizationAllowingUserInteraction_error_(
+  obj : Object,
+  allow_interaction : Bool,
+) -> NullableObject = "objc2_ODSession_configurationAuthorizationAllowingUserInteraction_error_"
 
+///|
 /// Returns an authorization appropriate for managing configurations.
 ///
 /// Returns an authorization appropriate for managing configurations.  If a proxy session is in use this method will return
 /// nil and no error.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/configurationauthorizationallowinguserinteraction(_:)
-pub fn ODSession::configuration_authorization_allowing_user_interaction(self : ODSession, allow_interaction : Bool) -> @SecurityFoundation.SFAuthorization raise @Objc2Runtime.CocoaError {
-  let value = @SecurityFoundation.SFAuthorization::adopt(odsession_configurationAuthorizationAllowingUserInteraction_error_(self.as_object(), allow_interaction))
+pub fn ODSession::configuration_authorization_allowing_user_interaction(
+  self : ODSession,
+  allow_interaction : Bool,
+) -> @SecurityFoundation.SFAuthorization raise @Objc2Runtime.CocoaError {
+  let value = @SecurityFoundation.SFAuthorization::adopt(
+    odsession_configurationAuthorizationAllowingUserInteraction_error_(
+      self.as_object(),
+      allow_interaction,
+    ),
+  )
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
 }
@@ -1027,9 +1344,18 @@ pub fn ODSession::configuration_authorization_allowing_user_interaction(self : O
 /// Reads the configuration for a given nodename.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/configuration(fornodename:)
-pub fn[S : @Foundation.ToNSString] ODSession::configuration_for_nodename(self : ODSession, nodename : S) -> ODConfiguration? {
+pub fn[S : @Foundation.ToNSString] ODSession::configuration_for_nodename(
+  self : ODSession,
+  nodename : S,
+) -> ODConfiguration? {
   let nodename = nodename.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"configurationForNodename:"), nodename.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"configurationForNodename:"),
+      nodename.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODConfiguration::from_object(o))
   }
@@ -1041,8 +1367,19 @@ pub fn[S : @Foundation.ToNSString] ODSession::configuration_for_nodename(self : 
 /// Adds a new configuration to the existing ODSession.  An SFAuthorization can be provided if necessary.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/add(_:authorization:)
-pub fn ODSession::add_configuration(self : ODSession, configuration : ODConfiguration, authorization~ : @SecurityFoundation.SFAuthorization) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"addConfiguration:authorization:error:"), configuration.as_object(), authorization.as_object()))
+pub fn ODSession::add_configuration(
+  self : ODSession,
+  configuration : ODConfiguration,
+  authorization~ : @SecurityFoundation.SFAuthorization,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"addConfiguration:authorization:error:"),
+      configuration.as_object(),
+      authorization.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1052,8 +1389,19 @@ pub fn ODSession::add_configuration(self : ODSession, configuration : ODConfigur
 /// Deletes an existing configuration from the ODSession.  An authorization can be provided if necessary.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/delete(_:authorization:)
-pub fn ODSession::delete_configuration(self : ODSession, configuration : ODConfiguration, authorization~ : @SecurityFoundation.SFAuthorization) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"deleteConfiguration:authorization:error:"), configuration.as_object(), authorization.as_object()))
+pub fn ODSession::delete_configuration(
+  self : ODSession,
+  configuration : ODConfiguration,
+  authorization~ : @SecurityFoundation.SFAuthorization,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"deleteConfiguration:authorization:error:"),
+      configuration.as_object(),
+      authorization.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1063,58 +1411,120 @@ pub fn ODSession::delete_configuration(self : ODSession, configuration : ODConfi
 /// Deletes an existing configuration from the ODSession.  An authorization can be provided if necessary.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsession/deleteconfiguration(withnodename:authorization:)
-pub fn[S : @Foundation.ToNSString] ODSession::delete_configuration_with_nodename(self : ODSession, nodename : S, authorization~ : @SecurityFoundation.SFAuthorization) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODSession::delete_configuration_with_nodename(
+  self : ODSession,
+  nodename : S,
+  authorization~ : @SecurityFoundation.SFAuthorization,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let nodename = nodename.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"deleteConfigurationWithNodename:authorization:error:"), nodename.as_object(), authorization.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(
+        b"deleteConfigurationWithNodename:authorization:error:",
+      ),
+      nodename.as_object(),
+      authorization.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODSession::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODSession::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODSession::init(self : ODSession) -> ODSession {
-  ODSession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODSession::init"))
+  ODSession::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODSession::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODSession::new() -> ODSession {
-  ODSession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODSession::new"))
+  ODSession::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODSession"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODSession::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODSession::alloc() -> ODSession {
-  ODSession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODSession::alloc"))
+  ODSession::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODSession"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODSession::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODSession::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn ODSession::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODSession::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODSession::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODSession"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -1123,145 +1533,246 @@ pub fn ODSession::instance_method_signature_for_selector(a_selector : Sel) -> @F
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODSession::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODSession::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODSession::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODSession::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODSession::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODSession::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODSession::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODSession"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODSession::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODSession"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODSession::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODSession::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODSession::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODSession::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODSession::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODSession::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODSession::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODSession::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODSession::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODSession::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODSession::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODSession"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODSession::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODSession::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODSession::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODSession::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODSession::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODSession::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODSession"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODSession::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODSession::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODSession"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODSession"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `ODSession::alloc()` then `ODSession::init_with_options`.
-pub fn ODSession::new_with_options(in_options : @Foundation.NSDictionary) -> ODSession raise @Objc2Runtime.CocoaError {
+pub fn ODSession::new_with_options(
+  in_options : @Foundation.NSDictionary,
+) -> ODSession raise @Objc2Runtime.CocoaError {
   ODSession::init_with_options(ODSession::alloc(), in_options)
 }
 
@@ -1278,18 +1789,37 @@ pub fn ODSession::new_with_options(in_options : @Foundation.NSDictionary) -> ODS
 ///             associated with the record.  outError is optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setnodecredentials(_:password:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::set_node_credentials(self : ODRecord, in_username : S, password~ : S2) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::set_node_credentials(
+  self : ODRecord,
+  in_username : S,
+  password~ : S2,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let in_username = in_username.to_nsstring()
   let password = password.to_nsstring()
   let in_password = password
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setNodeCredentials:password:error:"), in_username.as_object(), in_password.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setNodeCredentials:password:error:"),
+      in_username.as_object(),
+      in_password.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj, in_record_type, in_type, in_items, out_items, out_context)
-extern "C" fn odrecord_setNodeCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(obj : Object, in_record_type : Object, in_type : Object, in_items : Object, out_items : Object, out_context : Object) -> Bool = "objc2_ODRecord_setNodeCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_"
+extern "C" fn odrecord_setNodeCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(
+  obj : Object,
+  in_record_type : Object,
+  in_type : Object,
+  in_items : Object,
+  out_items : Object,
+  out_context : Object,
+) -> Bool = "objc2_ODRecord_setNodeCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_"
 
+///|
 /// Similar to calling -[ODNode setCredentialsWithRecordType:] except credentials are only set for this particular record's
 ///             node
 ///
@@ -1299,7 +1829,14 @@ extern "C" fn odrecord_setNodeCredentialsWithRecordType_authenticationType_authe
 ///     is optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setnodecredentialswithrecordtype(_:authenticationtype:authenticationitems:continueitems:context:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::set_node_credentials_with_record_type(self : ODRecord, in_record_type : S, authentication_type~ : S2, authentication_items~ : @Foundation.NSArray, continue_items~ : @Objc2Runtime.Out[@Foundation.NSArray], context~ : @Objc2Runtime.Out[@Foundation.NSObject]) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::set_node_credentials_with_record_type(
+  self : ODRecord,
+  in_record_type : S,
+  authentication_type~ : S2,
+  authentication_items~ : @Foundation.NSArray,
+  continue_items~ : @Objc2Runtime.Out[@Foundation.NSArray],
+  context~ : @Objc2Runtime.Out[@Foundation.NSObject],
+) -> Unit raise @Objc2Runtime.CocoaError {
   let in_record_type = in_record_type.to_nsstring()
   let authentication_type = authentication_type.to_nsstring()
   let in_type = authentication_type
@@ -1314,7 +1851,16 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::set_no
     Some(v) => v.as_object()
     None => @Objc2Runtime.object_or_none(None)
   }
-  ignore(odrecord_setNodeCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(self.as_object(), in_record_type.as_object(), in_type.as_object(), in_items.as_object(), objc2_in_0, objc2_in_1))
+  ignore(
+    odrecord_setNodeCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(
+      self.as_object(),
+      in_record_type.as_object(),
+      in_type.as_object(),
+      in_items.as_object(),
+      objc2_in_0,
+      objc2_in_1,
+    ),
+  )
   out_items.val = @Foundation.NSArray::adopt(@Objc2Runtime.take_out_id(0))
   out_context.val = @Foundation.NSObject::adopt(@Objc2Runtime.take_out_id(1))
   @Objc2Runtime.check_nserror()
@@ -1328,9 +1874,18 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::set_no
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setnodecredentialsusingkerberoscache:error:
-pub fn[S : @Foundation.ToNSString] ODRecord::set_node_credentials_using_kerberos_cache(self : ODRecord, in_cache_name : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::set_node_credentials_using_kerberos_cache(
+  self : ODRecord,
+  in_cache_name : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let in_cache_name = in_cache_name.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setNodeCredentialsUsingKerberosCache:error:"), in_cache_name.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setNodeCredentialsUsingKerberosCache:error:"),
+      in_cache_name.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1343,8 +1898,15 @@ pub fn[S : @Foundation.ToNSString] ODRecord::set_node_credentials_using_kerberos
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/passwordpolicyandreturnerror:
-pub fn ODRecord::password_policy(self : ODRecord) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"passwordPolicyAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODRecord::password_policy(
+  self : ODRecord,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"passwordPolicyAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -1359,16 +1921,32 @@ pub fn ODRecord::password_policy(self : ODRecord) -> @Foundation.NSDictionary ra
 ///             error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/verifypassword(_:)
-pub fn[S : @Foundation.ToNSString] ODRecord::verify_password(self : ODRecord, in_password : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::verify_password(
+  self : ODRecord,
+  in_password : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let in_password = in_password.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"verifyPassword:error:"), in_password.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"verifyPassword:error:"),
+      in_password.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj, in_type, in_items, out_items, out_context)
-extern "C" fn odrecord_verifyExtendedWithAuthenticationType_authenticationItems_continueItems_context_error_(obj : Object, in_type : Object, in_items : Object, out_items : Object, out_context : Object) -> Bool = "objc2_ODRecord_verifyExtendedWithAuthenticationType_authenticationItems_continueItems_context_error_"
+extern "C" fn odrecord_verifyExtendedWithAuthenticationType_authenticationItems_continueItems_context_error_(
+  obj : Object,
+  in_type : Object,
+  in_items : Object,
+  out_items : Object,
+  out_context : Object,
+) -> Bool = "objc2_ODRecord_verifyExtendedWithAuthenticationType_authenticationItems_continueItems_context_error_"
 
+///|
 /// Allows use of other OpenDirectory types of authentications
 ///
 /// Allows the caller to use other types of authentications that are available in OpenDirectory, that may
@@ -1378,7 +1956,13 @@ extern "C" fn odrecord_verifyExtendedWithAuthenticationType_authenticationItems_
 ///             parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/verifyextended(withauthenticationtype:authenticationitems:continueitems:context:)
-pub fn[S : @Foundation.ToNSString] ODRecord::verify_extended_with_authentication_type(self : ODRecord, in_type : S, authentication_items~ : @Foundation.NSArray, continue_items~ : @Objc2Runtime.Out[@Foundation.NSArray], context~ : @Objc2Runtime.Out[@Foundation.NSObject]) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::verify_extended_with_authentication_type(
+  self : ODRecord,
+  in_type : S,
+  authentication_items~ : @Foundation.NSArray,
+  continue_items~ : @Objc2Runtime.Out[@Foundation.NSArray],
+  context~ : @Objc2Runtime.Out[@Foundation.NSObject],
+) -> Unit raise @Objc2Runtime.CocoaError {
   let in_type = in_type.to_nsstring()
   let in_items = authentication_items
   let out_items = continue_items
@@ -1391,7 +1975,15 @@ pub fn[S : @Foundation.ToNSString] ODRecord::verify_extended_with_authentication
     Some(v) => v.as_object()
     None => @Objc2Runtime.object_or_none(None)
   }
-  ignore(odrecord_verifyExtendedWithAuthenticationType_authenticationItems_continueItems_context_error_(self.as_object(), in_type.as_object(), in_items.as_object(), objc2_in_0, objc2_in_1))
+  ignore(
+    odrecord_verifyExtendedWithAuthenticationType_authenticationItems_continueItems_context_error_(
+      self.as_object(),
+      in_type.as_object(),
+      in_items.as_object(),
+      objc2_in_0,
+      objc2_in_1,
+    ),
+  )
   out_items.val = @Foundation.NSArray::adopt(@Objc2Runtime.take_out_id(0))
   out_context.val = @Foundation.NSObject::adopt(@Objc2Runtime.take_out_id(1))
   @Objc2Runtime.check_nserror()
@@ -1404,11 +1996,22 @@ pub fn[S : @Foundation.ToNSString] ODRecord::verify_extended_with_authentication
 ///             privileges are in place.  outError is optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/changepassword(_:topassword:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::change_password(self : ODRecord, old_password : S, to_password~ : S2) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::change_password(
+  self : ODRecord,
+  old_password : S,
+  to_password~ : S2,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let old_password = old_password.to_nsstring()
   let to_password = to_password.to_nsstring()
   let new_password = to_password
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"changePassword:toPassword:error:"), old_password.as_object(), new_password.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"changePassword:toPassword:error:"),
+      old_password.as_object(),
+      new_password.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1422,8 +2025,15 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::change
 ///             are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/synchronize()
-pub fn ODRecord::synchronize(self : ODRecord) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"synchronizeAndReturnError:")))
+pub fn ODRecord::synchronize(
+  self : ODRecord,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"synchronizeAndReturnError:"),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1434,7 +2044,11 @@ pub fn ODRecord::synchronize(self : ODRecord) -> Unit raise @Objc2Runtime.CocoaE
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/recordtype
 pub fn ODRecord::record_type(self : ODRecord) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"recordType"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"recordType"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -1444,7 +2058,11 @@ pub fn ODRecord::record_type(self : ODRecord) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/recordname
 pub fn ODRecord::record_name(self : ODRecord) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"recordName"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"recordName"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -1457,8 +2075,17 @@ pub fn ODRecord::record_name(self : ODRecord) -> String? {
 ///             nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/recorddetails(forattributes:)
-pub fn ODRecord::record_details_for_attributes(self : ODRecord, in_attributes : @Foundation.NSArray) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"recordDetailsForAttributes:error:"), in_attributes.as_object(), @Objc2Runtime.Other) {
+pub fn ODRecord::record_details_for_attributes(
+  self : ODRecord,
+  in_attributes : @Foundation.NSArray,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"recordDetailsForAttributes:error:"),
+      in_attributes.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -1473,9 +2100,18 @@ pub fn ODRecord::record_details_for_attributes(self : ODRecord, in_attributes : 
 ///             returned as NSData.  outError is optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/values(forattribute:)
-pub fn[S : @Foundation.ToNSString] ODRecord::values_for_attribute(self : ODRecord, in_attribute : S) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::values_for_attribute(
+  self : ODRecord,
+  in_attribute : S,
+) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
   let in_attribute = in_attribute.to_nsstring()
-  let value = match @Objc2Runtime.msg_send_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"valuesForAttribute:error:"), in_attribute.as_object(), @Objc2Runtime.Other) {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"valuesForAttribute:error:"),
+      in_attribute.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -1490,10 +2126,21 @@ pub fn[S : @Foundation.ToNSString] ODRecord::values_for_attribute(self : ODRecor
 ///       outError is optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setvalue(_:forattribute:)
-pub fn[S : @Foundation.ToNSString] ODRecord::set_value(self : ODRecord, in_value_or_values : @Foundation.NSObject, for_attribute~ : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::set_value(
+  self : ODRecord,
+  in_value_or_values : @Foundation.NSObject,
+  for_attribute~ : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let for_attribute = for_attribute.to_nsstring()
   let in_attribute = for_attribute
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setValue:forAttribute:error:"), in_value_or_values.as_object(), in_attribute.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setValue:forAttribute:error:"),
+      in_value_or_values.as_object(),
+      in_attribute.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1504,9 +2151,18 @@ pub fn[S : @Foundation.ToNSString] ODRecord::set_value(self : ODRecord, in_value
 ///             error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/removevalues(forattribute:)
-pub fn[S : @Foundation.ToNSString] ODRecord::remove_values_for_attribute(self : ODRecord, in_attribute : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::remove_values_for_attribute(
+  self : ODRecord,
+  in_attribute : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let in_attribute = in_attribute.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"removeValuesForAttribute:error:"), in_attribute.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"removeValuesForAttribute:error:"),
+      in_attribute.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1517,10 +2173,21 @@ pub fn[S : @Foundation.ToNSString] ODRecord::remove_values_for_attribute(self : 
 ///             parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/addvalue(_:toattribute:)
-pub fn[S : @Foundation.ToNSString] ODRecord::add_value(self : ODRecord, in_value : @Foundation.NSObject, to_attribute~ : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::add_value(
+  self : ODRecord,
+  in_value : @Foundation.NSObject,
+  to_attribute~ : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let to_attribute = to_attribute.to_nsstring()
   let in_attribute = to_attribute
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"addValue:toAttribute:error:"), in_value.as_object(), in_attribute.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"addValue:toAttribute:error:"),
+      in_value.as_object(),
+      in_attribute.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1531,10 +2198,21 @@ pub fn[S : @Foundation.ToNSString] ODRecord::add_value(self : ODRecord, in_value
 ///             parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/removevalue(_:fromattribute:)
-pub fn[S : @Foundation.ToNSString] ODRecord::remove_value(self : ODRecord, in_value : @Foundation.NSObject, from_attribute~ : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::remove_value(
+  self : ODRecord,
+  in_value : @Foundation.NSObject,
+  from_attribute~ : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let from_attribute = from_attribute.to_nsstring()
   let in_attribute = from_attribute
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"removeValue:fromAttribute:error:"), in_value.as_object(), in_attribute.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"removeValue:fromAttribute:error:"),
+      in_value.as_object(),
+      in_attribute.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1545,8 +2223,15 @@ pub fn[S : @Foundation.ToNSString] ODRecord::remove_value(self : ODRecord, in_va
 ///             released after deletion.  outError is optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/delete()
-pub fn ODRecord::delete_record(self : ODRecord) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"deleteRecordAndReturnError:")))
+pub fn ODRecord::delete_record(
+  self : ODRecord,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"deleteRecordAndReturnError:"),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1558,8 +2243,15 @@ pub fn ODRecord::delete_record(self : ODRecord) -> Unit raise @Objc2Runtime.Coco
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/policies()
-pub fn ODRecord::policies(self : ODRecord) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"policiesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODRecord::policies(
+  self : ODRecord,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"policiesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -1575,8 +2267,15 @@ pub fn ODRecord::policies(self : ODRecord) -> @Foundation.NSDictionary raise @Ob
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/effectivepolicies()
-pub fn ODRecord::effective_policies(self : ODRecord) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"effectivePoliciesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODRecord::effective_policies(
+  self : ODRecord,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"effectivePoliciesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -1594,8 +2293,15 @@ pub fn ODRecord::effective_policies(self : ODRecord) -> @Foundation.NSDictionary
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/supportedpolicies()
-pub fn ODRecord::supported_policies(self : ODRecord) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"supportedPoliciesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODRecord::supported_policies(
+  self : ODRecord,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"supportedPoliciesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -1611,8 +2317,17 @@ pub fn ODRecord::supported_policies(self : ODRecord) -> @Foundation.NSDictionary
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setpolicies(_:)
-pub fn ODRecord::set_policies(self : ODRecord, policies : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setPolicies:error:"), policies.as_object()))
+pub fn ODRecord::set_policies(
+  self : ODRecord,
+  policies : @Foundation.NSDictionary,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setPolicies:error:"),
+      policies.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1624,9 +2339,20 @@ pub fn ODRecord::set_policies(self : ODRecord, policies : @Foundation.NSDictiona
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setpolicy(_:value:)
-pub fn[S : @Foundation.ToNSString] ODRecord::set_policy(self : ODRecord, policy : S, value~ : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::set_policy(
+  self : ODRecord,
+  policy : S,
+  value~ : @Foundation.NSObject,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let policy = policy.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setPolicy:value:error:"), policy.as_object(), value.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setPolicy:value:error:"),
+      policy.as_object(),
+      value.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1638,9 +2364,18 @@ pub fn[S : @Foundation.ToNSString] ODRecord::set_policy(self : ODRecord, policy 
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/removepolicy(_:)
-pub fn[S : @Foundation.ToNSString] ODRecord::remove_policy(self : ODRecord, policy : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::remove_policy(
+  self : ODRecord,
+  policy : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let policy = policy.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"removePolicy:error:"), policy.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"removePolicy:error:"),
+      policy.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1667,10 +2402,21 @@ pub fn[S : @Foundation.ToNSString] ODRecord::remove_policy(self : ODRecord, poli
 /// Returns: a BOOL which signifies if the policy addition succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/addaccountpolicy(_:tocategory:)
-pub fn[S : @Foundation.ToNSString] ODRecord::add_account_policy(self : ODRecord, policy : @Foundation.NSDictionary, to_category~ : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::add_account_policy(
+  self : ODRecord,
+  policy : @Foundation.NSDictionary,
+  to_category~ : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let to_category = to_category.to_nsstring()
   let category = to_category
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"addAccountPolicy:toCategory:error:"), policy.as_object(), category.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"addAccountPolicy:toCategory:error:"),
+      policy.as_object(),
+      category.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1688,10 +2434,21 @@ pub fn[S : @Foundation.ToNSString] ODRecord::add_account_policy(self : ODRecord,
 /// Returns: a BOOL which signifies if the policy removal succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/removeaccountpolicy(_:fromcategory:)
-pub fn[S : @Foundation.ToNSString] ODRecord::remove_account_policy(self : ODRecord, policy : @Foundation.NSDictionary, from_category~ : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::remove_account_policy(
+  self : ODRecord,
+  policy : @Foundation.NSDictionary,
+  from_category~ : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let from_category = from_category.to_nsstring()
   let category = from_category
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"removeAccountPolicy:fromCategory:error:"), policy.as_object(), category.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"removeAccountPolicy:fromCategory:error:"),
+      policy.as_object(),
+      category.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1719,8 +2476,17 @@ pub fn[S : @Foundation.ToNSString] ODRecord::remove_account_policy(self : ODReco
 /// Returns: a BOOL which signifies if the policy set succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setaccountpolicies(_:)
-pub fn ODRecord::set_account_policies(self : ODRecord, policies : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setAccountPolicies:error:"), policies.as_object()))
+pub fn ODRecord::set_account_policies(
+  self : ODRecord,
+  policies : @Foundation.NSDictionary,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setAccountPolicies:error:"),
+      policies.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1740,8 +2506,15 @@ pub fn ODRecord::set_account_policies(self : ODRecord, policies : @Foundation.NS
 ///             setAccountPolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/accountpolicies()
-pub fn ODRecord::account_policies(self : ODRecord) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"accountPoliciesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODRecord::account_policies(
+  self : ODRecord,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"accountPoliciesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -1774,8 +2547,15 @@ pub fn ODRecord::account_policies(self : ODRecord) -> @Foundation.NSDictionary r
 /// Returns: a bool which signifies if the authentication is allowed, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/authenticationallowed()
-pub fn ODRecord::authentication_allowed(self : ODRecord) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"authenticationAllowedAndReturnError:")))
+pub fn ODRecord::authentication_allowed(
+  self : ODRecord,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"authenticationAllowedAndReturnError:"),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1800,9 +2580,18 @@ pub fn ODRecord::authentication_allowed(self : ODRecord) -> Unit raise @Objc2Run
 /// Returns: a BOOL which signifies if the password change is allowed, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/passwordchangeallowed(_:)
-pub fn[S : @Foundation.ToNSString] ODRecord::password_change_allowed(self : ODRecord, new_password : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODRecord::password_change_allowed(
+  self : ODRecord,
+  new_password : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let new_password = new_password.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"passwordChangeAllowed:error:"), new_password.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"passwordChangeAllowed:error:"),
+      new_password.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1823,8 +2612,15 @@ pub fn[S : @Foundation.ToNSString] ODRecord::password_change_allowed(self : ODRe
 ///             specified time.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/willpasswordexpire(_:)
-pub fn ODRecord::will_password_expire(self : ODRecord, will_expire_in : UInt64) -> Bool {
-  @Objc2Runtime.msg_send_bool_i64(self.as_object(), @Objc2Runtime.sel_register(b"willPasswordExpire:"), will_expire_in.reinterpret_as_int64())
+pub fn ODRecord::will_password_expire(
+  self : ODRecord,
+  will_expire_in : UInt64,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"willPasswordExpire:"),
+    will_expire_in.reinterpret_as_int64(),
+  )
 }
 
 ///|
@@ -1845,8 +2641,15 @@ pub fn ODRecord::will_password_expire(self : ODRecord, will_expire_in : UInt64) 
 ///             specified time.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/willauthenticationsexpire(_:)
-pub fn ODRecord::will_authentications_expire(self : ODRecord, will_expire_in : UInt64) -> Bool {
-  @Objc2Runtime.msg_send_bool_i64(self.as_object(), @Objc2Runtime.sel_register(b"willAuthenticationsExpire:"), will_expire_in.reinterpret_as_int64())
+pub fn ODRecord::will_authentications_expire(
+  self : ODRecord,
+  will_expire_in : UInt64,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"willAuthenticationsExpire:"),
+    will_expire_in.reinterpret_as_int64(),
+  )
 }
 
 ///|
@@ -1866,7 +2669,10 @@ pub fn ODRecord::will_authentications_expire(self : ODRecord, will_expire_in : U
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/secondsuntilpasswordexpires
 pub fn ODRecord::seconds_until_password_expires(self : ODRecord) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"secondsUntilPasswordExpires"))
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"secondsUntilPasswordExpires"),
+  )
 }
 
 ///|
@@ -1887,7 +2693,10 @@ pub fn ODRecord::seconds_until_password_expires(self : ODRecord) -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/secondsuntilauthenticationsexpire
 pub fn ODRecord::seconds_until_authentications_expire(self : ODRecord) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"secondsUntilAuthenticationsExpire"))
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"secondsUntilAuthenticationsExpire"),
+  )
 }
 
 ///|
@@ -1898,8 +2707,17 @@ pub fn ODRecord::seconds_until_authentications_expire(self : ODRecord) -> Int64 
 ///             an error will be returned.  outError is optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/addmemberrecord(_:)
-pub fn ODRecord::add_member_record(self : ODRecord, in_record : ODRecord) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"addMemberRecord:error:"), in_record.as_object()))
+pub fn ODRecord::add_member_record(
+  self : ODRecord,
+  in_record : ODRecord,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"addMemberRecord:error:"),
+      in_record.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1911,8 +2729,17 @@ pub fn ODRecord::add_member_record(self : ODRecord, in_record : ODRecord) -> Uni
 ///             an error will be returned.  outError is optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/removememberrecord(_:)
-pub fn ODRecord::remove_member_record(self : ODRecord, in_record : ODRecord) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"removeMemberRecord:error:"), in_record.as_object()))
+pub fn ODRecord::remove_member_record(
+  self : ODRecord,
+  in_record : ODRecord,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"removeMemberRecord:error:"),
+      in_record.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -1924,57 +2751,115 @@ pub fn ODRecord::remove_member_record(self : ODRecord, in_record : ODRecord) -> 
 ///             error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/ismemberrecord(_:)
-pub fn ODRecord::is_member_record(self : ODRecord, in_record : ODRecord) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"isMemberRecord:error:"), in_record.as_object()))
+pub fn ODRecord::is_member_record(
+  self : ODRecord,
+  in_record : ODRecord,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"isMemberRecord:error:"),
+      in_record.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODRecord::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODRecord::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODRecord::init(self : ODRecord) -> ODRecord {
-  ODRecord::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODRecord::init"))
+  ODRecord::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODRecord::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODRecord::new() -> ODRecord {
-  ODRecord::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODRecord::new"))
+  ODRecord::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODRecord"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODRecord::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODRecord::alloc() -> ODRecord {
-  ODRecord::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODRecord::alloc"))
+  ODRecord::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODRecord"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODRecord::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODRecord::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn ODRecord::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODRecord::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODRecord::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODRecord"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -1983,153 +2868,263 @@ pub fn ODRecord::instance_method_signature_for_selector(a_selector : Sel) -> @Fo
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODRecord::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODRecord::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODRecord::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODRecord::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODRecord::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODRecord::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODRecord::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODRecord"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODRecord::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODRecord"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODRecord::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODRecord::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODRecord::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODRecord::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODRecord::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODRecord::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODRecord::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODRecord::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODRecord::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODRecord::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODRecord::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODRecord"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODRecord::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODRecord::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODRecord::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODRecord::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODRecord::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODRecord::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODRecord::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODRecord::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODRecord"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODRecord::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODRecord::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODRecord"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODRecord"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 #borrow(in_session)
-extern "C" fn odnode_nodeWithSession_type_error_(in_session : Object, in_type : Int32) -> NullableObject = "objc2_ODNode_nodeWithSession_type_error_"
+extern "C" fn odnode_nodeWithSession_type_error_(
+  in_session : Object,
+  in_type : Int32,
+) -> NullableObject = "objc2_ODNode_nodeWithSession_type_error_"
 
+///|
 /// Create an autoreleased ODNode of the given type, optionally in a specific session.
 ///
 /// Autoreleased instance of an ODNode with a provided ODSession and ODNodeType.  outError is
 ///             optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/nodewithsession:type:error:
-pub fn ODNode::node_with_session_type(in_session : ODSession, in_type : ODNodeType) -> ODNode raise @Objc2Runtime.CocoaError {
-  let value = ODNode::adopt(odnode_nodeWithSession_type_error_(in_session.as_object(), @Objc2Runtime.enum_to_i32(in_type)))
+pub fn ODNode::node_with_session_type(
+  in_session : ODSession,
+  in_type : ODNodeType,
+) -> ODNode raise @Objc2Runtime.CocoaError {
+  let value = ODNode::adopt(
+    odnode_nodeWithSession_type_error_(
+      in_session.as_object(),
+      @Objc2Runtime.enum_to_i32(in_type),
+    ),
+  )
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
 }
@@ -2141,9 +3136,19 @@ pub fn ODNode::node_with_session_type(in_session : ODSession, in_type : ODNodeTy
 ///             optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/nodewithsession:name:error:
-pub fn[S : @Foundation.ToNSString] ODNode::node_with_session_name(in_session : ODSession, in_name : S) -> ODNode raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::node_with_session_name(
+  in_session : ODSession,
+  in_name : S,
+) -> ODNode raise @Objc2Runtime.CocoaError {
   let in_name = in_name.to_nsstring()
-  let value = match @Objc2Runtime.msg_send_id_id_id_error_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"nodeWithSession:name:error:"), in_session.as_object(), in_name.as_object(), @Objc2Runtime.Other) {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_error_class(
+      @Objc2Runtime.class_get(b"ODNode"),
+      @Objc2Runtime.sel_register(b"nodeWithSession:name:error:"),
+      in_session.as_object(),
+      in_name.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODNode::from_object(o))
   }
@@ -2153,16 +3158,34 @@ pub fn[S : @Foundation.ToNSString] ODNode::node_with_session_name(in_session : O
 
 ///|
 #borrow(obj, in_session)
-extern "C" fn odnode_initWithSession_type_error_(obj : Object, in_session : Object, in_type : Int32) -> NullableObject = "objc2_ODNode_initWithSession_type_error_"
+extern "C" fn odnode_initWithSession_type_error_(
+  obj : Object,
+  in_session : Object,
+  in_type : Int32,
+) -> NullableObject = "objc2_ODNode_initWithSession_type_error_"
 
+///|
 /// Initialize an ODNode instance of the given type, optionally in a specific session.
 ///
 /// initialize instance of an ODNode with a provided ODSession and ODNodeType.  outError is
 ///             optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/init(session:type:)
-pub fn ODNode::init_with_session_type(self : ODNode, in_session : ODSession, in_type : ODNodeType) -> ODNode raise @Objc2Runtime.CocoaError {
-  let value = ODNode::from_object(@Objc2Runtime.nonnull_object(odnode_initWithSession_type_error_(self.as_object(), in_session.as_object(), @Objc2Runtime.enum_to_i32(in_type)), "ODNode::initWithSession:type:error:"))
+pub fn ODNode::init_with_session_type(
+  self : ODNode,
+  in_session : ODSession,
+  in_type : ODNodeType,
+) -> ODNode raise @Objc2Runtime.CocoaError {
+  let value = ODNode::from_object(
+    @Objc2Runtime.nonnull_object(
+      odnode_initWithSession_type_error_(
+        self.as_object(),
+        in_session.as_object(),
+        @Objc2Runtime.enum_to_i32(in_type),
+      ),
+      "ODNode::initWithSession:type:error:",
+    ),
+  )
   @Objc2Runtime.check_nserror()
   value
 }
@@ -2174,9 +3197,24 @@ pub fn ODNode::init_with_session_type(self : ODNode, in_session : ODSession, in_
 ///             parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/init(session:name:)
-pub fn[S : @Foundation.ToNSString] ODNode::init_with_session_name(self : ODNode, in_session : ODSession, in_name : S) -> ODNode raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::init_with_session_name(
+  self : ODNode,
+  in_session : ODSession,
+  in_name : S,
+) -> ODNode raise @Objc2Runtime.CocoaError {
   let in_name = in_name.to_nsstring()
-  let value = ODNode::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"initWithSession:name:error:"), in_session.as_object(), in_name.as_object(), @Objc2Runtime.Init), "ODNode::initWithSession:name:error:"))
+  let value = ODNode::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id_error(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithSession:name:error:"),
+        in_session.as_object(),
+        in_name.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "ODNode::initWithSession:name:error:",
+    ),
+  )
   @Objc2Runtime.check_nserror()
   value
 }
@@ -2189,8 +3227,15 @@ pub fn[S : @Foundation.ToNSString] ODNode::init_with_session_name(self : ODNode,
 ///             details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/subnodenames()
-pub fn ODNode::subnode_names(self : ODNode) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"subnodeNamesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODNode::subnode_names(
+  self : ODNode,
+) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"subnodeNamesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -2206,8 +3251,15 @@ pub fn ODNode::subnode_names(self : ODNode) -> @Foundation.NSArray raise @Objc2R
 ///             OpenDirectory plugin supports.  outError is optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/unreachablesubnodenames()
-pub fn ODNode::unreachable_subnode_names(self : ODNode) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"unreachableSubnodeNamesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODNode::unreachable_subnode_names(
+  self : ODNode,
+) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"unreachableSubnodeNamesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -2222,7 +3274,11 @@ pub fn ODNode::unreachable_subnode_names(self : ODNode) -> @Foundation.NSArray r
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/nodename
 pub fn ODNode::node_name(self : ODNode) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"nodeName"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"nodeName"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -2233,8 +3289,17 @@ pub fn ODNode::node_name(self : ODNode) -> String? {
 ///             nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/nodedetails(forkeys:)
-pub fn ODNode::node_details_for_keys(self : ODNode, in_keys : @Foundation.NSArray) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"nodeDetailsForKeys:error:"), in_keys.as_object(), @Objc2Runtime.Other) {
+pub fn ODNode::node_details_for_keys(
+  self : ODNode,
+  in_keys : @Foundation.NSArray,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"nodeDetailsForKeys:error:"),
+      in_keys.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -2250,8 +3315,15 @@ pub fn ODNode::node_details_for_keys(self : ODNode, in_keys : @Foundation.NSArra
 ///             are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/supportedrecordtypes()
-pub fn ODNode::supported_record_types(self : ODNode) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"supportedRecordTypesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODNode::supported_record_types(
+  self : ODNode,
+) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"supportedRecordTypesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -2267,9 +3339,18 @@ pub fn ODNode::supported_record_types(self : ODNode) -> @Foundation.NSArray rais
 ///             nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/supportedattributes(forrecordtype:)
-pub fn[S : @Foundation.ToNSString] ODNode::supported_attributes_for_record_type(self : ODNode, in_record_type : S) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::supported_attributes_for_record_type(
+  self : ODNode,
+  in_record_type : S,
+) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
   let in_record_type = in_record_type.to_nsstring()
-  let value = match @Objc2Runtime.msg_send_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"supportedAttributesForRecordType:error:"), in_record_type.as_object(), @Objc2Runtime.Other) {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"supportedAttributesForRecordType:error:"),
+      in_record_type.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -2286,20 +3367,47 @@ pub fn[S : @Foundation.ToNSString] ODNode::supported_attributes_for_record_type(
 ///             details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/setcredentialswithrecordtype(_:recordname:password:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] ODNode::set_credentials_with_record_type(self : ODNode, in_record_type : S, record_name~ : S2, password~ : S3) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[
+  S : @Foundation.ToNSString,
+  S2 : @Foundation.ToNSString,
+  S3 : @Foundation.ToNSString,
+] ODNode::set_credentials_with_record_type(
+  self : ODNode,
+  in_record_type : S,
+  record_name~ : S2,
+  password~ : S3,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let in_record_type = in_record_type.to_nsstring()
   let record_name = record_name.to_nsstring()
   let password = password.to_nsstring()
   let in_record_name = record_name
   let in_password = password
-  ignore(@Objc2Runtime.msg_send_bool_id_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setCredentialsWithRecordType:recordName:password:error:"), in_record_type.as_object(), in_record_name.as_object(), in_password.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(
+        b"setCredentialsWithRecordType:recordName:password:error:",
+      ),
+      in_record_type.as_object(),
+      in_record_name.as_object(),
+      in_password.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj, in_record_type, in_type, in_items, out_items, out_context)
-extern "C" fn odnode_setCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(obj : Object, in_record_type : Object, in_type : Object, in_items : Object, out_items : Object, out_context : Object) -> Bool = "objc2_ODNode_setCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_"
+extern "C" fn odnode_setCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(
+  obj : Object,
+  in_record_type : Object,
+  in_type : Object,
+  in_items : Object,
+  out_items : Object,
+  out_context : Object,
+) -> Bool = "objc2_ODNode_setCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_"
 
+///|
 /// Allows use of other OpenDirectory types of authentications to set the credentials for an ODNode
 ///
 /// Allows the caller to use other types of authentications that are available in OpenDirectory, that may
@@ -2308,7 +3416,14 @@ extern "C" fn odnode_setCredentialsWithRecordType_authenticationType_authenticat
 ///     error details is not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/setcredentialswithrecordtype(_:authenticationtype:authenticationitems:continueitems:context:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::set_credentials_with_record_type_authentication_type(self : ODNode, in_record_type : S, in_type : S2, authentication_items~ : @Foundation.NSArray, continue_items~ : @Objc2Runtime.Out[@Foundation.NSArray], context~ : @Objc2Runtime.Out[@Foundation.NSObject]) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::set_credentials_with_record_type_authentication_type(
+  self : ODNode,
+  in_record_type : S,
+  in_type : S2,
+  authentication_items~ : @Foundation.NSArray,
+  continue_items~ : @Objc2Runtime.Out[@Foundation.NSArray],
+  context~ : @Objc2Runtime.Out[@Foundation.NSObject],
+) -> Unit raise @Objc2Runtime.CocoaError {
   let in_record_type = in_record_type.to_nsstring()
   let in_type = in_type.to_nsstring()
   let in_items = authentication_items
@@ -2322,7 +3437,16 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::set_cred
     Some(v) => v.as_object()
     None => @Objc2Runtime.object_or_none(None)
   }
-  ignore(odnode_setCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(self.as_object(), in_record_type.as_object(), in_type.as_object(), in_items.as_object(), objc2_in_0, objc2_in_1))
+  ignore(
+    odnode_setCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(
+      self.as_object(),
+      in_record_type.as_object(),
+      in_type.as_object(),
+      in_items.as_object(),
+      objc2_in_0,
+      objc2_in_1,
+    ),
+  )
   out_items.val = @Foundation.NSArray::adopt(@Objc2Runtime.take_out_id(0))
   out_context.val = @Foundation.NSObject::adopt(@Objc2Runtime.take_out_id(1))
   @Objc2Runtime.check_nserror()
@@ -2336,9 +3460,18 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::set_cred
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/setcredentialsusingkerberoscache:error:
-pub fn[S : @Foundation.ToNSString] ODNode::set_credentials_using_kerberos_cache(self : ODNode, in_cache_name : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::set_credentials_using_kerberos_cache(
+  self : ODNode,
+  in_cache_name : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let in_cache_name = in_cache_name.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setCredentialsUsingKerberosCache:error:"), in_cache_name.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setCredentialsUsingKerberosCache:error:"),
+      in_cache_name.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -2350,12 +3483,27 @@ pub fn[S : @Foundation.ToNSString] ODNode::set_credentials_using_kerberos_cache(
 ///             other attributes.  inAttributes is optional, nil can be passed if no other attributes are to be set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/createrecord(withrecordtype:name:attributes:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::create_record_with_record_type(self : ODNode, in_record_type : S, name~ : S2, attributes~ : @Foundation.NSDictionary) -> ODRecord raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::create_record_with_record_type(
+  self : ODNode,
+  in_record_type : S,
+  name~ : S2,
+  attributes~ : @Foundation.NSDictionary,
+) -> ODRecord raise @Objc2Runtime.CocoaError {
   let in_record_type = in_record_type.to_nsstring()
   let name = name.to_nsstring()
   let in_record_name = name
   let in_attributes = attributes
-  let value = match @Objc2Runtime.msg_send_id_id_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"createRecordWithRecordType:name:attributes:error:"), in_record_type.as_object(), in_record_name.as_object(), in_attributes.as_object(), @Objc2Runtime.Other) {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(
+        b"createRecordWithRecordType:name:attributes:error:",
+      ),
+      in_record_type.as_object(),
+      in_record_name.as_object(),
+      in_attributes.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODRecord::from_object(o))
   }
@@ -2371,12 +3519,25 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::create_r
 ///             to ask for as many attributes that are needed as possible up front.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/record(withrecordtype:name:attributes:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::record_with_record_type(self : ODNode, in_record_type : S, name~ : S2, attributes~ : @Foundation.NSObject) -> ODRecord raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::record_with_record_type(
+  self : ODNode,
+  in_record_type : S,
+  name~ : S2,
+  attributes~ : @Foundation.NSObject,
+) -> ODRecord raise @Objc2Runtime.CocoaError {
   let in_record_type = in_record_type.to_nsstring()
   let name = name.to_nsstring()
   let in_record_name = name
   let in_attributes = attributes
-  let value = match @Objc2Runtime.msg_send_id_id_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"recordWithRecordType:name:attributes:error:"), in_record_type.as_object(), in_record_name.as_object(), in_attributes.as_object(), @Objc2Runtime.Other) {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"recordWithRecordType:name:attributes:error:"),
+      in_record_type.as_object(),
+      in_record_name.as_object(),
+      in_attributes.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODRecord::from_object(o))
   }
@@ -2386,17 +3547,32 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::record_w
 
 ///|
 #borrow(obj, in_send_data)
-extern "C" fn odnode_customCall_sendData_error_(obj : Object, in_custom_code : Int64, in_send_data : Object) -> NullableObject = "objc2_ODNode_customCall_sendData_error_"
+extern "C" fn odnode_customCall_sendData_error_(
+  obj : Object,
+  in_custom_code : Int64,
+  in_send_data : Object,
+) -> NullableObject = "objc2_ODNode_customCall_sendData_error_"
 
+///|
 /// Sends a custom code to the node; input and output data formats are specific to the call.
 ///
 /// Sends a custom code to the node; input and output data formats are specific to the call.  outError is
 ///             optional parameter, nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/customcall(_:send:)
-pub fn ODNode::custom_call(self : ODNode, in_custom_code : Int64, send_data~ : @Foundation.NSData) -> @Foundation.NSData raise @Objc2Runtime.CocoaError {
+pub fn ODNode::custom_call(
+  self : ODNode,
+  in_custom_code : Int64,
+  send_data~ : @Foundation.NSData,
+) -> @Foundation.NSData raise @Objc2Runtime.CocoaError {
   let in_send_data = send_data
-  let value = @Foundation.NSData::adopt(odnode_customCall_sendData_error_(self.as_object(), in_custom_code, in_send_data.as_object()))
+  let value = @Foundation.NSData::adopt(
+    odnode_customCall_sendData_error_(
+      self.as_object(),
+      in_custom_code,
+      in_send_data.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
 }
@@ -2409,9 +3585,20 @@ pub fn ODNode::custom_call(self : ODNode, in_custom_code : Int64, send_data~ : @
 ///     defined by the custom function requested.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/customfunction(_:payload:)
-pub fn[S : @Foundation.ToNSString] ODNode::custom_function(self : ODNode, function : S, payload~ : @Foundation.NSObject) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::custom_function(
+  self : ODNode,
+  function : S,
+  payload~ : @Foundation.NSObject,
+) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   let function = function.to_nsstring()
-  let value = match @Objc2Runtime.msg_send_id_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"customFunction:payload:error:"), function.as_object(), payload.as_object(), @Objc2Runtime.Other) {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"customFunction:payload:error:"),
+      function.as_object(),
+      payload.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSObject::from_object(o))
   }
@@ -2426,7 +3613,12 @@ pub fn[S : @Foundation.ToNSString] ODNode::custom_function(self : ODNode, functi
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/configuration
 pub fn ODNode::configuration(self : ODNode) -> ODConfiguration? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"configuration"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"configuration"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODConfiguration::from_object(o))
   }
@@ -2440,8 +3632,15 @@ pub fn ODNode::configuration(self : ODNode) -> ODConfiguration? {
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/policies()
-pub fn ODNode::policies(self : ODNode) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"policiesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODNode::policies(
+  self : ODNode,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"policiesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -2459,8 +3658,15 @@ pub fn ODNode::policies(self : ODNode) -> @Foundation.NSDictionary raise @Objc2R
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/supportedpolicies()
-pub fn ODNode::supported_policies(self : ODNode) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"supportedPoliciesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODNode::supported_policies(
+  self : ODNode,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"supportedPoliciesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -2476,8 +3682,17 @@ pub fn ODNode::supported_policies(self : ODNode) -> @Foundation.NSDictionary rai
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/setpolicies(_:)
-pub fn ODNode::set_policies(self : ODNode, policies : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setPolicies:error:"), policies.as_object()))
+pub fn ODNode::set_policies(
+  self : ODNode,
+  policies : @Foundation.NSDictionary,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setPolicies:error:"),
+      policies.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -2489,9 +3704,20 @@ pub fn ODNode::set_policies(self : ODNode, policies : @Foundation.NSDictionary) 
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/setpolicy(_:value:)
-pub fn[S : @Foundation.ToNSString] ODNode::set_policy(self : ODNode, policy : S, value~ : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::set_policy(
+  self : ODNode,
+  policy : S,
+  value~ : @Foundation.NSObject,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let policy = policy.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setPolicy:value:error:"), policy.as_object(), value.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setPolicy:value:error:"),
+      policy.as_object(),
+      value.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -2503,9 +3729,18 @@ pub fn[S : @Foundation.ToNSString] ODNode::set_policy(self : ODNode, policy : S,
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/removepolicy(_:)
-pub fn[S : @Foundation.ToNSString] ODNode::remove_policy(self : ODNode, policy : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::remove_policy(
+  self : ODNode,
+  policy : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let policy = policy.to_nsstring()
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"removePolicy:error:"), policy.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"removePolicy:error:"),
+      policy.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -2532,10 +3767,21 @@ pub fn[S : @Foundation.ToNSString] ODNode::remove_policy(self : ODNode, policy :
 /// Returns: a BOOL which signifies if the policy addition succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/addaccountpolicy(_:tocategory:)
-pub fn[S : @Foundation.ToNSString] ODNode::add_account_policy(self : ODNode, policy : @Foundation.NSDictionary, to_category~ : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::add_account_policy(
+  self : ODNode,
+  policy : @Foundation.NSDictionary,
+  to_category~ : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let to_category = to_category.to_nsstring()
   let category = to_category
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"addAccountPolicy:toCategory:error:"), policy.as_object(), category.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"addAccountPolicy:toCategory:error:"),
+      policy.as_object(),
+      category.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -2553,10 +3799,21 @@ pub fn[S : @Foundation.ToNSString] ODNode::add_account_policy(self : ODNode, pol
 /// Returns: a BOOL which signifies if the policy removal succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/removeaccountpolicy(_:fromcategory:)
-pub fn[S : @Foundation.ToNSString] ODNode::remove_account_policy(self : ODNode, policy : @Foundation.NSDictionary, from_category~ : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::remove_account_policy(
+  self : ODNode,
+  policy : @Foundation.NSDictionary,
+  from_category~ : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let from_category = from_category.to_nsstring()
   let category = from_category
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"removeAccountPolicy:fromCategory:error:"), policy.as_object(), category.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"removeAccountPolicy:fromCategory:error:"),
+      policy.as_object(),
+      category.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -2584,8 +3841,17 @@ pub fn[S : @Foundation.ToNSString] ODNode::remove_account_policy(self : ODNode, 
 /// Returns: a BOOL which signifies if the policy set succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/setaccountpolicies(_:)
-pub fn ODNode::set_account_policies(self : ODNode, policies : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setAccountPolicies:error:"), policies.as_object()))
+pub fn ODNode::set_account_policies(
+  self : ODNode,
+  policies : @Foundation.NSDictionary,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"setAccountPolicies:error:"),
+      policies.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -2602,8 +3868,15 @@ pub fn ODNode::set_account_policies(self : ODNode, policies : @Foundation.NSDict
 ///             setAccountPolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/accountpolicies()
-pub fn ODNode::account_policies(self : ODNode) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_object_error(self.as_object(), @Objc2Runtime.sel_register(b"accountPoliciesAndReturnError:"), @Objc2Runtime.Other) {
+pub fn ODNode::account_policies(
+  self : ODNode,
+) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_object_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"accountPoliciesAndReturnError:"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -2632,60 +3905,120 @@ pub fn ODNode::account_policies(self : ODNode) -> @Foundation.NSDictionary raise
 /// Returns: a bool which signifies if the password passes all content policies, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/passwordcontentcheck(_:forrecordname:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::password_content_check(self : ODNode, password : S, for_record_name~ : S2) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::password_content_check(
+  self : ODNode,
+  password : S,
+  for_record_name~ : S2,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let password = password.to_nsstring()
   let for_record_name = for_record_name.to_nsstring()
   let record_name = for_record_name
-  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"passwordContentCheck:forRecordName:error:"), password.as_object(), record_name.as_object()))
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"passwordContentCheck:forRecordName:error:"),
+      password.as_object(),
+      record_name.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODNode::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODNode::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODNode::init(self : ODNode) -> ODNode {
-  ODNode::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODNode::init"))
+  ODNode::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODNode::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODNode::new() -> ODNode {
-  ODNode::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODNode::new"))
+  ODNode::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODNode"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODNode::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODNode::alloc() -> ODNode {
-  ODNode::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODNode::alloc"))
+  ODNode::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODNode"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODNode::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODNode::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn ODNode::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODNode::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODNode::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODNode"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2694,160 +4027,275 @@ pub fn ODNode::instance_method_signature_for_selector(a_selector : Sel) -> @Foun
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODNode::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODNode::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODNode::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODNode::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODNode::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODNode::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODNode::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODNode"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODNode::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODNode"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODNode::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODNode::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODNode::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODNode::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODNode::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODNode::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODNode::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODNode::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODNode::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODNode::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODNode::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODNode"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODNode::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODNode::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODNode::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODNode::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODNode::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODNode::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODNode::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODNode::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODNode"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODNode::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODNode::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODNode"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODNode"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `ODNode::alloc()` then `ODNode::init_with_session_type`.
-pub fn ODNode::new_with_session_type(in_session : ODSession, in_type : ODNodeType) -> ODNode raise @Objc2Runtime.CocoaError {
+pub fn ODNode::new_with_session_type(
+  in_session : ODSession,
+  in_type : ODNodeType,
+) -> ODNode raise @Objc2Runtime.CocoaError {
   ODNode::init_with_session_type(ODNode::alloc(), in_session, in_type)
 }
 
 ///|
+
 ///|
 /// `ODNode::alloc()` then `ODNode::init_with_session_name`.
-pub fn[S : @Foundation.ToNSString] ODNode::new_with_session_name(in_session : ODSession, in_name : S) -> ODNode raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODNode::new_with_session_name(
+  in_session : ODSession,
+  in_name : S,
+) -> ODNode raise @Objc2Runtime.CocoaError {
   let in_name = in_name.to_nsstring()
   ODNode::init_with_session_name(ODNode::alloc(), in_session, in_name)
 }
 
 ///|
 #borrow(in_node, in_record_type_or_list, in_attribute, in_query_value_or_list, in_return_attribute_or_list)
-extern "C" fn odquery_queryWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_(in_node : Object, in_record_type_or_list : Object, in_attribute : Object, in_match_type : Int32, in_query_value_or_list : Object, in_return_attribute_or_list : Object, in_maximum_results : Int64) -> NullableObject = "objc2_ODQuery_queryWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_"
+extern "C" fn odquery_queryWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_(
+  in_node : Object,
+  in_record_type_or_list : Object,
+  in_attribute : Object,
+  in_match_type : Int32,
+  in_query_value_or_list : Object,
+  in_return_attribute_or_list : Object,
+  in_maximum_results : Int64,
+) -> NullableObject = "objc2_ODQuery_queryWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_"
 
+///|
 /// Creates an autoreleased query with the node using the parameters provided
 ///
 /// Creates an autoreleased query with the node using the supplied query parameters.  Some parameters
@@ -2856,7 +4304,15 @@ extern "C" fn odquery_queryWithNode_forRecordTypes_attribute_matchType_queryValu
 ///             nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/querywithnode:forrecordtypes:attribute:matchtype:queryvalues:returnattributes:maximumresults:error:
-pub fn[S : @Foundation.ToNSString] ODQuery::query_with_node(in_node : ODNode, for_record_types~ : @Foundation.NSObject, attribute~ : S, match_type~ : UInt, query_values~ : @Foundation.NSObject, return_attributes~ : @Foundation.NSObject, maximum_results~ : Int64) -> ODQuery raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODQuery::query_with_node(
+  in_node : ODNode,
+  for_record_types~ : @Foundation.NSObject,
+  attribute~ : S,
+  match_type~ : UInt32,
+  query_values~ : @Foundation.NSObject,
+  return_attributes~ : @Foundation.NSObject,
+  maximum_results~ : Int64,
+) -> ODQuery raise @Objc2Runtime.CocoaError {
   let attribute = attribute.to_nsstring()
   let in_record_type_or_list = for_record_types
   let in_attribute = attribute
@@ -2864,15 +4320,35 @@ pub fn[S : @Foundation.ToNSString] ODQuery::query_with_node(in_node : ODNode, fo
   let in_query_value_or_list = query_values
   let in_return_attribute_or_list = return_attributes
   let in_maximum_results = maximum_results
-  let value = ODQuery::adopt(odquery_queryWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_(in_node.as_object(), in_record_type_or_list.as_object(), in_attribute.as_object(), in_match_type.reinterpret_as_int(), in_query_value_or_list.as_object(), in_return_attribute_or_list.as_object(), in_maximum_results))
+  let value = ODQuery::adopt(
+    odquery_queryWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_(
+      in_node.as_object(),
+      in_record_type_or_list.as_object(),
+      in_attribute.as_object(),
+      in_match_type.reinterpret_as_int(),
+      in_query_value_or_list.as_object(),
+      in_return_attribute_or_list.as_object(),
+      in_maximum_results,
+    ),
+  )
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
 }
 
 ///|
 #borrow(obj, in_node, in_record_type_or_list, in_attribute, in_query_value_or_list, in_return_attribute_or_list)
-extern "C" fn odquery_initWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_(obj : Object, in_node : Object, in_record_type_or_list : Object, in_attribute : Object, in_match_type : Int32, in_query_value_or_list : Object, in_return_attribute_or_list : Object, in_maximum_results : Int64) -> NullableObject = "objc2_ODQuery_initWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_"
+extern "C" fn odquery_initWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_(
+  obj : Object,
+  in_node : Object,
+  in_record_type_or_list : Object,
+  in_attribute : Object,
+  in_match_type : Int32,
+  in_query_value_or_list : Object,
+  in_return_attribute_or_list : Object,
+  in_maximum_results : Int64,
+) -> NullableObject = "objc2_ODQuery_initWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_"
 
+///|
 /// Creates a query with the node using the parameters provided
 ///
 /// Creates a query with the node using the supplied query parameters.  Some parameters
@@ -2881,7 +4357,16 @@ extern "C" fn odquery_initWithNode_forRecordTypes_attribute_matchType_queryValue
 ///             nil can be passed if error details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/init(node:forrecordtypes:attribute:matchtype:queryvalues:returnattributes:maximumresults:)
-pub fn[S : @Foundation.ToNSString] ODQuery::init_with_node(self : ODQuery, in_node : ODNode, for_record_types~ : @Foundation.NSObject, attribute~ : S, match_type~ : UInt, query_values~ : @Foundation.NSObject, return_attributes~ : @Foundation.NSObject, maximum_results~ : Int64) -> ODQuery raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODQuery::init_with_node(
+  self : ODQuery,
+  in_node : ODNode,
+  for_record_types~ : @Foundation.NSObject,
+  attribute~ : S,
+  match_type~ : UInt32,
+  query_values~ : @Foundation.NSObject,
+  return_attributes~ : @Foundation.NSObject,
+  maximum_results~ : Int64,
+) -> ODQuery raise @Objc2Runtime.CocoaError {
   let attribute = attribute.to_nsstring()
   let in_record_type_or_list = for_record_types
   let in_attribute = attribute
@@ -2889,15 +4374,33 @@ pub fn[S : @Foundation.ToNSString] ODQuery::init_with_node(self : ODQuery, in_no
   let in_query_value_or_list = query_values
   let in_return_attribute_or_list = return_attributes
   let in_maximum_results = maximum_results
-  let value = ODQuery::from_object(@Objc2Runtime.nonnull_object(odquery_initWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_(self.as_object(), in_node.as_object(), in_record_type_or_list.as_object(), in_attribute.as_object(), in_match_type.reinterpret_as_int(), in_query_value_or_list.as_object(), in_return_attribute_or_list.as_object(), in_maximum_results), "ODQuery::initWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:"))
+  let value = ODQuery::from_object(
+    @Objc2Runtime.nonnull_object(
+      odquery_initWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_(
+        self.as_object(),
+        in_node.as_object(),
+        in_record_type_or_list.as_object(),
+        in_attribute.as_object(),
+        in_match_type.reinterpret_as_int(),
+        in_query_value_or_list.as_object(),
+        in_return_attribute_or_list.as_object(),
+        in_maximum_results,
+      ),
+      "ODQuery::initWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:",
+    ),
+  )
   @Objc2Runtime.check_nserror()
   value
 }
 
 ///|
 #borrow(obj)
-extern "C" fn odquery_resultsAllowingPartial_error_(obj : Object, in_allow_partial_results : Bool) -> NullableObject = "objc2_ODQuery_resultsAllowingPartial_error_"
+extern "C" fn odquery_resultsAllowingPartial_error_(
+  obj : Object,
+  in_allow_partial_results : Bool,
+) -> NullableObject = "objc2_ODQuery_resultsAllowingPartial_error_"
 
+///|
 /// Returns results from a provided ODQuery synchronously
 ///
 /// Returns results from a provided ODQuery synchronously.  Passing NO to inAllowPartialResults
@@ -2906,8 +4409,16 @@ extern "C" fn odquery_resultsAllowingPartial_error_(obj : Object, in_allow_parti
 ///             details are not needed.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/resultsallowingpartial(_:)
-pub fn ODQuery::results_allowing_partial(self : ODQuery, in_allow_partial_results : Bool) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
-  let value = @Foundation.NSArray::adopt(odquery_resultsAllowingPartial_error_(self.as_object(), in_allow_partial_results))
+pub fn ODQuery::results_allowing_partial(
+  self : ODQuery,
+  in_allow_partial_results : Bool,
+) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
+  let value = @Foundation.NSArray::adopt(
+    odquery_resultsAllowingPartial_error_(
+      self.as_object(),
+      in_allow_partial_results,
+    ),
+  )
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
 }
@@ -2919,7 +4430,12 @@ pub fn ODQuery::results_allowing_partial(self : ODQuery, in_allow_partial_result
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/delegate
 pub fn ODQuery::delegate(self : ODQuery) -> ODQueryDelegate? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"delegate"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"delegate"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODQueryDelegate::from_object(o))
   }
@@ -2932,7 +4448,11 @@ pub fn ODQuery::delegate(self : ODQuery) -> ODQueryDelegate? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/delegate
 pub fn ODQuery::set_delegate(self : ODQuery, value : ODQueryDelegate) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDelegate:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDelegate:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -2942,10 +4462,19 @@ pub fn ODQuery::set_delegate(self : ODQuery, value : ODQueryDelegate) -> Unit {
 ///             in advance otherwise results may be lost due to the lack of a receiver.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/schedule(in:formode:)
-pub fn[S : @Foundation.ToNSString] ODQuery::schedule_in_run_loop(self : ODQuery, in_run_loop : @Foundation.NSRunLoop, for_mode~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODQuery::schedule_in_run_loop(
+  self : ODQuery,
+  in_run_loop : @Foundation.NSRunLoop,
+  for_mode~ : S,
+) -> Unit {
   let for_mode = for_mode.to_nsstring()
   let in_mode = for_mode
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"scheduleInRunLoop:forMode:"), in_run_loop.as_object(), in_mode.as_object())
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"scheduleInRunLoop:forMode:"),
+    in_run_loop.as_object(),
+    in_mode.as_object(),
+  )
 }
 
 ///|
@@ -2954,10 +4483,19 @@ pub fn[S : @Foundation.ToNSString] ODQuery::schedule_in_run_loop(self : ODQuery,
 /// Removes the query object from the specified NSRunLoop.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/remove(from:formode:)
-pub fn[S : @Foundation.ToNSString] ODQuery::remove_from_run_loop(self : ODQuery, in_run_loop : @Foundation.NSRunLoop, for_mode~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODQuery::remove_from_run_loop(
+  self : ODQuery,
+  in_run_loop : @Foundation.NSRunLoop,
+  for_mode~ : S,
+) -> Unit {
   let for_mode = for_mode.to_nsstring()
   let in_mode = for_mode
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"removeFromRunLoop:forMode:"), in_run_loop.as_object(), in_mode.as_object())
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"removeFromRunLoop:forMode:"),
+    in_run_loop.as_object(),
+    in_mode.as_object(),
+  )
 }
 
 ///|
@@ -2970,7 +4508,10 @@ pub fn[S : @Foundation.ToNSString] ODQuery::remove_from_run_loop(self : ODQuery,
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/synchronize()
 pub fn ODQuery::synchronize(self : ODQuery) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"synchronize"))
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"synchronize"),
+  )
 }
 
 ///|
@@ -2979,8 +4520,15 @@ pub fn ODQuery::synchronize(self : ODQuery) -> Unit {
 /// The NSOperationQueue on which asynchronous results are delivered to the delegate.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/operationqueue
-pub fn ODQuery::operation_queue(self : ODQuery) -> @Foundation.NSOperationQueue? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"operationQueue"), @Objc2Runtime.Other) {
+pub fn ODQuery::operation_queue(
+  self : ODQuery,
+) -> @Foundation.NSOperationQueue? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"operationQueue"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSOperationQueue::from_object(o))
   }
@@ -2992,56 +4540,112 @@ pub fn ODQuery::operation_queue(self : ODQuery) -> @Foundation.NSOperationQueue?
 /// The NSOperationQueue on which asynchronous results are delivered to the delegate.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquery/operationqueue
-pub fn ODQuery::set_operation_queue(self : ODQuery, value : @Foundation.NSOperationQueue) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setOperationQueue:"), value.as_object())
+pub fn ODQuery::set_operation_queue(
+  self : ODQuery,
+  value : @Foundation.NSOperationQueue,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setOperationQueue:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODQuery::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODQuery::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODQuery::init(self : ODQuery) -> ODQuery {
-  ODQuery::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODQuery::init"))
+  ODQuery::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODQuery::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODQuery::new() -> ODQuery {
-  ODQuery::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODQuery::new"))
+  ODQuery::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODQuery"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODQuery::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODQuery::alloc() -> ODQuery {
-  ODQuery::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODQuery::alloc"))
+  ODQuery::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODQuery"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODQuery::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODQuery::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn ODQuery::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODQuery::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODQuery::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODQuery"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3050,145 +4654,252 @@ pub fn ODQuery::instance_method_signature_for_selector(a_selector : Sel) -> @Fou
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODQuery::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODQuery::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODQuery::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODQuery::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODQuery::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODQuery::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODQuery::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODQuery"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODQuery::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODQuery"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODQuery::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODQuery::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODQuery::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODQuery::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODQuery::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODQuery::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODQuery::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODQuery::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODQuery::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODQuery::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODQuery::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODQuery"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODQuery::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODQuery::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODQuery::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODQuery::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODQuery::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODQuery::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODQuery::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODQuery::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODQuery"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODQuery::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODQuery::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODQuery"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODQuery"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `ODQuery::alloc()` then `ODQuery::init_with_node_for_record_types_attribute_match_type_query_values_return_attributes_maximum_results`.
-pub fn[S : @Foundation.ToNSString] ODQuery::new_with_node(in_node : ODNode, for_record_types~ : @Foundation.NSObject, attribute~ : S, match_type~ : UInt, query_values~ : @Foundation.NSObject, return_attributes~ : @Foundation.NSObject, maximum_results~ : Int64) -> ODQuery raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] ODQuery::new_with_node(
+  in_node : ODNode,
+  for_record_types~ : @Foundation.NSObject,
+  attribute~ : S,
+  match_type~ : UInt32,
+  query_values~ : @Foundation.NSObject,
+  return_attributes~ : @Foundation.NSObject,
+  maximum_results~ : Int64,
+) -> ODQuery raise @Objc2Runtime.CocoaError {
   let attribute = attribute.to_nsstring()
   let in_record_type_or_list = for_record_types
   let in_attribute = attribute
@@ -3196,39 +4907,75 @@ pub fn[S : @Foundation.ToNSString] ODQuery::new_with_node(in_node : ODNode, for_
   let in_query_value_or_list = query_values
   let in_return_attribute_or_list = return_attributes
   let in_maximum_results = maximum_results
-  ODQuery::init_with_node(ODQuery::alloc(), in_node, for_record_types=in_record_type_or_list, attribute=in_attribute, match_type=in_match_type, query_values=in_query_value_or_list, return_attributes=in_return_attribute_or_list, maximum_results=in_maximum_results)
+  ODQuery::init_with_node(
+    ODQuery::alloc(),
+    in_node,
+    for_record_types=in_record_type_or_list,
+    attribute=in_attribute,
+    match_type=in_match_type,
+    query_values=in_query_value_or_list,
+    return_attributes=in_return_attribute_or_list,
+    maximum_results=in_maximum_results,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/nodename-swift.property
 pub fn ODConfiguration::node_name(self : ODConfiguration) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"nodeName"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"nodeName"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/nodename-swift.property
-pub fn[S : @Foundation.ToNSString] ODConfiguration::set_node_name(self : ODConfiguration, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_node_name(
+  self : ODConfiguration,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setNodeName:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setNodeName:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/comment-swift.property
 pub fn ODConfiguration::comment(self : ODConfiguration) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"comment"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"comment"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/comment-swift.property
-pub fn[S : @Foundation.ToNSString] ODConfiguration::set_comment(self : ODConfiguration, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_comment(
+  self : ODConfiguration,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setComment:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setComment:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/defaultmappings-swift.property
 pub fn ODConfiguration::default_mappings(self : ODConfiguration) -> ODMappings? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"defaultMappings"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"defaultMappings"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODMappings::from_object(o))
   }
@@ -3236,27 +4983,52 @@ pub fn ODConfiguration::default_mappings(self : ODConfiguration) -> ODMappings? 
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/defaultmappings-swift.property
-pub fn ODConfiguration::set_default_mappings(self : ODConfiguration, value : ODMappings) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDefaultMappings:"), value.as_object())
+pub fn ODConfiguration::set_default_mappings(
+  self : ODConfiguration,
+  value : ODMappings,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDefaultMappings:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/templatename-swift.property
 pub fn ODConfiguration::template_name(self : ODConfiguration) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"templateName"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"templateName"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/templatename-swift.property
-pub fn[S : @Foundation.ToNSString] ODConfiguration::set_template_name(self : ODConfiguration, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_template_name(
+  self : ODConfiguration,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setTemplateName:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTemplateName:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/virtualsubnodes-swift.property
-pub fn ODConfiguration::virtual_subnodes(self : ODConfiguration) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"virtualSubnodes"), @Objc2Runtime.Other) {
+pub fn ODConfiguration::virtual_subnodes(
+  self : ODConfiguration,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"virtualSubnodes"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -3264,165 +5036,315 @@ pub fn ODConfiguration::virtual_subnodes(self : ODConfiguration) -> @Foundation.
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/virtualsubnodes-swift.property
-pub fn ODConfiguration::set_virtual_subnodes(self : ODConfiguration, value : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setVirtualSubnodes:"), value.as_object())
+pub fn ODConfiguration::set_virtual_subnodes(
+  self : ODConfiguration,
+  value : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setVirtualSubnodes:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/hideregistration-swift.property
 pub fn ODConfiguration::hide_registration(self : ODConfiguration) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"hideRegistration"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"hideRegistration"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/hideregistration-swift.property
-pub fn ODConfiguration::set_hide_registration(self : ODConfiguration, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setHideRegistration:"), value)
+pub fn ODConfiguration::set_hide_registration(
+  self : ODConfiguration,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setHideRegistration:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/preferreddestinationhostname-swift.property
-pub fn ODConfiguration::preferred_destination_host_name(self : ODConfiguration) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"preferredDestinationHostName"), @Objc2Runtime.Other)
+pub fn ODConfiguration::preferred_destination_host_name(
+  self : ODConfiguration,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"preferredDestinationHostName"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/preferreddestinationhostname-swift.property
-pub fn[S : @Foundation.ToNSString] ODConfiguration::set_preferred_destination_host_name(self : ODConfiguration, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_preferred_destination_host_name(
+  self : ODConfiguration,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setPreferredDestinationHostName:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPreferredDestinationHostName:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/preferreddestinationhostport-swift.property
-pub fn ODConfiguration::preferred_destination_host_port(self : ODConfiguration) -> UInt16 {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"preferredDestinationHostPort"))).to_uint16()
+pub fn ODConfiguration::preferred_destination_host_port(
+  self : ODConfiguration,
+) -> UInt16 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"preferredDestinationHostPort"),
+  ).to_uint16()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/preferreddestinationhostport-swift.property
-pub fn ODConfiguration::set_preferred_destination_host_port(self : ODConfiguration, value : UInt16) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setPreferredDestinationHostPort:"), value.to_int())
+pub fn ODConfiguration::set_preferred_destination_host_port(
+  self : ODConfiguration,
+  value : UInt16,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPreferredDestinationHostPort:"),
+    value.to_int(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/trustaccount-swift.property
 pub fn ODConfiguration::trust_account(self : ODConfiguration) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"trustAccount"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"trustAccount"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/trustmetaaccount-swift.property
 pub fn ODConfiguration::trust_meta_account(self : ODConfiguration) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"trustMetaAccount"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"trustMetaAccount"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/trustkerberosprincipal-swift.property
-pub fn ODConfiguration::trust_kerberos_principal(self : ODConfiguration) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"trustKerberosPrincipal"), @Objc2Runtime.Other)
+pub fn ODConfiguration::trust_kerberos_principal(
+  self : ODConfiguration,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"trustKerberosPrincipal"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/trusttype-swift.property
 pub fn ODConfiguration::trust_type(self : ODConfiguration) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"trustType"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"trustType"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/trustusesmutualauthentication-swift.property
-pub fn ODConfiguration::trust_uses_mutual_authentication(self : ODConfiguration) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"trustUsesMutualAuthentication"))
+pub fn ODConfiguration::trust_uses_mutual_authentication(
+  self : ODConfiguration,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"trustUsesMutualAuthentication"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/trustuseskerberoskeytab-swift.property
-pub fn ODConfiguration::trust_uses_kerberos_keytab(self : ODConfiguration) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"trustUsesKerberosKeytab"))
+pub fn ODConfiguration::trust_uses_kerberos_keytab(
+  self : ODConfiguration,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"trustUsesKerberosKeytab"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/trustusessystemkeychain-swift.property
-pub fn ODConfiguration::trust_uses_system_keychain(self : ODConfiguration) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"trustUsesSystemKeychain"))
+pub fn ODConfiguration::trust_uses_system_keychain(
+  self : ODConfiguration,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"trustUsesSystemKeychain"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/packetsigning-swift.property
 pub fn ODConfiguration::packet_signing(self : ODConfiguration) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"packetSigning"))
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"packetSigning"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/packetsigning-swift.property
-pub fn ODConfiguration::set_packet_signing(self : ODConfiguration, value : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setPacketSigning:"), value)
+pub fn ODConfiguration::set_packet_signing(
+  self : ODConfiguration,
+  value : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPacketSigning:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/packetencryption-swift.property
 pub fn ODConfiguration::packet_encryption(self : ODConfiguration) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"packetEncryption"))
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"packetEncryption"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/packetencryption-swift.property
-pub fn ODConfiguration::set_packet_encryption(self : ODConfiguration, value : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setPacketEncryption:"), value)
+pub fn ODConfiguration::set_packet_encryption(
+  self : ODConfiguration,
+  value : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPacketEncryption:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/maninthemiddleprotection-swift.property
-pub fn ODConfiguration::man_in_the_middle_protection(self : ODConfiguration) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"manInTheMiddleProtection"))
+pub fn ODConfiguration::man_in_the_middle_protection(
+  self : ODConfiguration,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"manInTheMiddleProtection"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/maninthemiddleprotection-swift.property
-pub fn ODConfiguration::set_man_in_the_middle_protection(self : ODConfiguration, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setManInTheMiddleProtection:"), value)
+pub fn ODConfiguration::set_man_in_the_middle_protection(
+  self : ODConfiguration,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setManInTheMiddleProtection:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/querytimeoutinseconds-swift.property
-pub fn ODConfiguration::query_timeout_in_seconds(self : ODConfiguration) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"queryTimeoutInSeconds"))
+pub fn ODConfiguration::query_timeout_in_seconds(
+  self : ODConfiguration,
+) -> Int64 {
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"queryTimeoutInSeconds"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/querytimeoutinseconds-swift.property
-pub fn ODConfiguration::set_query_timeout_in_seconds(self : ODConfiguration, value : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setQueryTimeoutInSeconds:"), value)
+pub fn ODConfiguration::set_query_timeout_in_seconds(
+  self : ODConfiguration,
+  value : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setQueryTimeoutInSeconds:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/connectionsetuptimeoutinseconds-swift.property
-pub fn ODConfiguration::connection_setup_timeout_in_seconds(self : ODConfiguration) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"connectionSetupTimeoutInSeconds"))
+pub fn ODConfiguration::connection_setup_timeout_in_seconds(
+  self : ODConfiguration,
+) -> Int64 {
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"connectionSetupTimeoutInSeconds"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/connectionsetuptimeoutinseconds-swift.property
-pub fn ODConfiguration::set_connection_setup_timeout_in_seconds(self : ODConfiguration, value : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setConnectionSetupTimeoutInSeconds:"), value)
+pub fn ODConfiguration::set_connection_setup_timeout_in_seconds(
+  self : ODConfiguration,
+  value : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setConnectionSetupTimeoutInSeconds:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/connectionidletimeoutinseconds-swift.property
-pub fn ODConfiguration::connection_idle_timeout_in_seconds(self : ODConfiguration) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"connectionIdleTimeoutInSeconds"))
+pub fn ODConfiguration::connection_idle_timeout_in_seconds(
+  self : ODConfiguration,
+) -> Int64 {
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"connectionIdleTimeoutInSeconds"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/connectionidletimeoutinseconds-swift.property
-pub fn ODConfiguration::set_connection_idle_timeout_in_seconds(self : ODConfiguration, value : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setConnectionIdleTimeoutInSeconds:"), value)
+pub fn ODConfiguration::set_connection_idle_timeout_in_seconds(
+  self : ODConfiguration,
+  value : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setConnectionIdleTimeoutInSeconds:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/defaultmoduleentries-swift.property
-pub fn ODConfiguration::default_module_entries(self : ODConfiguration) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"defaultModuleEntries"), @Objc2Runtime.Other) {
+pub fn ODConfiguration::default_module_entries(
+  self : ODConfiguration,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"defaultModuleEntries"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -3430,14 +5352,28 @@ pub fn ODConfiguration::default_module_entries(self : ODConfiguration) -> @Found
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/defaultmoduleentries-swift.property
-pub fn ODConfiguration::set_default_module_entries(self : ODConfiguration, value : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDefaultModuleEntries:"), value.as_object())
+pub fn ODConfiguration::set_default_module_entries(
+  self : ODConfiguration,
+  value : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDefaultModuleEntries:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/authenticationmoduleentries-swift.property
-pub fn ODConfiguration::authentication_module_entries(self : ODConfiguration) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"authenticationModuleEntries"), @Objc2Runtime.Other) {
+pub fn ODConfiguration::authentication_module_entries(
+  self : ODConfiguration,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"authenticationModuleEntries"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -3445,14 +5381,28 @@ pub fn ODConfiguration::authentication_module_entries(self : ODConfiguration) ->
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/authenticationmoduleentries-swift.property
-pub fn ODConfiguration::set_authentication_module_entries(self : ODConfiguration, value : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setAuthenticationModuleEntries:"), value.as_object())
+pub fn ODConfiguration::set_authentication_module_entries(
+  self : ODConfiguration,
+  value : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setAuthenticationModuleEntries:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/discoverymoduleentries-swift.property
-pub fn ODConfiguration::discovery_module_entries(self : ODConfiguration) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"discoveryModuleEntries"), @Objc2Runtime.Other) {
+pub fn ODConfiguration::discovery_module_entries(
+  self : ODConfiguration,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"discoveryModuleEntries"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -3460,14 +5410,28 @@ pub fn ODConfiguration::discovery_module_entries(self : ODConfiguration) -> @Fou
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/discoverymoduleentries-swift.property
-pub fn ODConfiguration::set_discovery_module_entries(self : ODConfiguration, value : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDiscoveryModuleEntries:"), value.as_object())
+pub fn ODConfiguration::set_discovery_module_entries(
+  self : ODConfiguration,
+  value : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDiscoveryModuleEntries:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/generalmoduleentries-swift.property
-pub fn ODConfiguration::general_module_entries(self : ODConfiguration) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"generalModuleEntries"), @Objc2Runtime.Other) {
+pub fn ODConfiguration::general_module_entries(
+  self : ODConfiguration,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"generalModuleEntries"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -3475,8 +5439,15 @@ pub fn ODConfiguration::general_module_entries(self : ODConfiguration) -> @Found
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/generalmoduleentries-swift.property
-pub fn ODConfiguration::set_general_module_entries(self : ODConfiguration, value : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setGeneralModuleEntries:"), value.as_object())
+pub fn ODConfiguration::set_general_module_entries(
+  self : ODConfiguration,
+  value : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setGeneralModuleEntries:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -3486,7 +5457,12 @@ pub fn ODConfiguration::set_general_module_entries(self : ODConfiguration, value
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/configuration
 pub fn ODConfiguration::configuration() -> ODConfiguration? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"configuration"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODConfiguration"),
+      @Objc2Runtime.sel_register(b"configuration"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODConfiguration::from_object(o))
   }
@@ -3500,13 +5476,19 @@ pub fn ODConfiguration::configuration() -> ODConfiguration? {
 /// that may not be allowed by many systems.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/suggestedtrustaccount(_:)
-pub fn[S : @Foundation.ToNSString] ODConfiguration::suggested_trust_account(hostname : S) -> String? {
+pub fn[S : @Foundation.ToNSString] ODConfiguration::suggested_trust_account(
+  hostname : S,
+) -> String? {
   let hostname = hostname.to_nsstring()
-  ({
-    match @Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"suggestedTrustAccount:"), hostname.as_object(), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"ODConfiguration"),
+      @Objc2Runtime.sel_register(b"suggestedTrustAccount:"),
+      hostname.as_object(),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -3517,11 +5499,15 @@ pub fn[S : @Foundation.ToNSString] ODConfiguration::suggested_trust_account(host
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/suggestedtrustpassword(_:)
 pub fn ODConfiguration::suggested_trust_password(length : UInt64) -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id_i64_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"suggestedTrustPassword:"), length.reinterpret_as_int64(), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id_i64_class(
+      @Objc2Runtime.class_get(b"ODConfiguration"),
+      @Objc2Runtime.sel_register(b"suggestedTrustPassword:"),
+      length.reinterpret_as_int64(),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -3531,15 +5517,33 @@ pub fn ODConfiguration::suggested_trust_password(length : UInt64) -> String? {
 /// Saves the configuration using the provided authorization.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/save(using:)
-pub fn ODConfiguration::save_using_authorization(self : ODConfiguration, authorization : @SecurityFoundation.SFAuthorization) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"saveUsingAuthorization:error:"), authorization.as_object()))
+pub fn ODConfiguration::save_using_authorization(
+  self : ODConfiguration,
+  authorization : @SecurityFoundation.SFAuthorization,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"saveUsingAuthorization:error:"),
+      authorization.as_object(),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj, trust_type, account, account_password, username, password)
-extern "C" fn odconfiguration_addTrustType_trustAccount_trustPassword_username_password_joinExisting_error_(obj : Object, trust_type : Object, account : Object, account_password : Object, username : Object, password : Object, join : Bool) -> Bool = "objc2_ODConfiguration_addTrustType_trustAccount_trustPassword_username_password_joinExisting_error_"
+extern "C" fn odconfiguration_addTrustType_trustAccount_trustPassword_username_password_joinExisting_error_(
+  obj : Object,
+  trust_type : Object,
+  account : Object,
+  account_password : Object,
+  username : Object,
+  password : Object,
+  join : Bool,
+) -> Bool = "objc2_ODConfiguration_addTrustType_trustAccount_trustPassword_username_password_joinExisting_error_"
 
+///|
 /// Adds a trust account with the provided name and password using the credentials provided by the user.
 ///
 /// Adds a trust account with the provided name and password using the credentials provided by the user.  User can
@@ -3548,7 +5552,21 @@ extern "C" fn odconfiguration_addTrustType_trustAccount_trustPassword_username_p
 /// required, then the configuration can be deleted if necessary upon failure.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/addtrusttype(_:trustaccount:trustpassword:username:password:joinexisting:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString, S4 : @Foundation.ToNSString, S5 : @Foundation.ToNSString] ODConfiguration::add_trust_type(self : ODConfiguration, trust_type : S, trust_account~ : S2, trust_password~ : S3, username~ : S4, password~ : S5, join_existing~ : Bool) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[
+  S : @Foundation.ToNSString,
+  S2 : @Foundation.ToNSString,
+  S3 : @Foundation.ToNSString,
+  S4 : @Foundation.ToNSString,
+  S5 : @Foundation.ToNSString,
+] ODConfiguration::add_trust_type(
+  self : ODConfiguration,
+  trust_type : S,
+  trust_account~ : S2,
+  trust_password~ : S3,
+  username~ : S4,
+  password~ : S5,
+  join_existing~ : Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let trust_type = trust_type.to_nsstring()
   let trust_account = trust_account.to_nsstring()
   let trust_password = trust_password.to_nsstring()
@@ -3557,73 +5575,152 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation
   let account = trust_account
   let account_password = trust_password
   let join = join_existing
-  ignore(odconfiguration_addTrustType_trustAccount_trustPassword_username_password_joinExisting_error_(self.as_object(), trust_type.as_object(), account.as_object(), account_password.as_object(), username.as_object(), password.as_object(), join))
+  ignore(
+    odconfiguration_addTrustType_trustAccount_trustPassword_username_password_joinExisting_error_(
+      self.as_object(),
+      trust_type.as_object(),
+      account.as_object(),
+      account_password.as_object(),
+      username.as_object(),
+      password.as_object(),
+      join,
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj, username, password)
-extern "C" fn odconfiguration_removeTrustUsingUsername_password_deleteTrustAccount_error_(obj : Object, username : Object, password : Object, delete_account : Bool) -> Bool = "objc2_ODConfiguration_removeTrustUsingUsername_password_deleteTrustAccount_error_"
+extern "C" fn odconfiguration_removeTrustUsingUsername_password_deleteTrustAccount_error_(
+  obj : Object,
+  username : Object,
+  password : Object,
+  delete_account : Bool,
+) -> Bool = "objc2_ODConfiguration_removeTrustUsingUsername_password_deleteTrustAccount_error_"
 
+///|
 /// Removes trust using the provided username and password.
 ///
 /// Removes trust using the provided username and password.  The trust account will be removed from the directory only if requested.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odconfiguration/removetrust(usingusername:password:deletetrustaccount:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODConfiguration::remove_trust_using_username(self : ODConfiguration, username : S, password~ : S2, delete_trust_account~ : Bool) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODConfiguration::remove_trust_using_username(
+  self : ODConfiguration,
+  username : S,
+  password~ : S2,
+  delete_trust_account~ : Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let username = username.to_nsstring()
   let password = password.to_nsstring()
   let delete_account = delete_trust_account
-  ignore(odconfiguration_removeTrustUsingUsername_password_deleteTrustAccount_error_(self.as_object(), username.as_object(), password.as_object(), delete_account))
+  ignore(
+    odconfiguration_removeTrustUsingUsername_password_deleteTrustAccount_error_(
+      self.as_object(),
+      username.as_object(),
+      password.as_object(),
+      delete_account,
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODConfiguration::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODConfiguration::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODConfiguration::init(self : ODConfiguration) -> ODConfiguration {
-  ODConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODConfiguration::init"))
+  ODConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODConfiguration::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODConfiguration::new() -> ODConfiguration {
-  ODConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODConfiguration::new"))
+  ODConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODConfiguration"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODConfiguration::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODConfiguration::alloc() -> ODConfiguration {
-  ODConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODConfiguration::alloc"))
+  ODConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODConfiguration"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODConfiguration::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODConfiguration::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn ODConfiguration::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn ODConfiguration::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODConfiguration::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODConfiguration::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODConfiguration"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3632,184 +5729,320 @@ pub fn ODConfiguration::instance_method_signature_for_selector(a_selector : Sel)
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODConfiguration::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODConfiguration::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODConfiguration::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODConfiguration::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODConfiguration::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODConfiguration::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODConfiguration::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODConfiguration"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODConfiguration::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODConfiguration"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODConfiguration::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODConfiguration::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODConfiguration::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODConfiguration::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODConfiguration::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODConfiguration::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODConfiguration::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODConfiguration::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODConfiguration::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODConfiguration::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODConfiguration::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODConfiguration"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODConfiguration::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODConfiguration::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODConfiguration::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODConfiguration::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODConfiguration::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODConfiguration"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODConfiguration::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODConfiguration::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODConfiguration"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODConfiguration"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/comment-swift.property
 pub fn ODMappings::comment(self : ODMappings) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"comment"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"comment"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/comment-swift.property
-pub fn[S : @Foundation.ToNSString] ODMappings::set_comment(self : ODMappings, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODMappings::set_comment(
+  self : ODMappings,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setComment:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setComment:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/templatename-swift.property
 pub fn ODMappings::template_name(self : ODMappings) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"templateName"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"templateName"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/templatename-swift.property
-pub fn[S : @Foundation.ToNSString] ODMappings::set_template_name(self : ODMappings, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODMappings::set_template_name(
+  self : ODMappings,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setTemplateName:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTemplateName:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/identifier-swift.property
 pub fn ODMappings::identifier(self : ODMappings) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"identifier"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"identifier"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/identifier-swift.property
-pub fn[S : @Foundation.ToNSString] ODMappings::set_identifier(self : ODMappings, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODMappings::set_identifier(
+  self : ODMappings,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setIdentifier:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setIdentifier:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/recordtypes-swift.property
 pub fn ODMappings::record_types(self : ODMappings) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"recordTypes"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"recordTypes"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -3818,20 +6051,38 @@ pub fn ODMappings::record_types(self : ODMappings) -> @Foundation.NSArray? {
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/function-swift.property
 pub fn ODMappings::function(self : ODMappings) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"function"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"function"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/function-swift.property
-pub fn[S : @Foundation.ToNSString] ODMappings::set_function(self : ODMappings, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODMappings::set_function(
+  self : ODMappings,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setFunction:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setFunction:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/functionattributes-swift.property
-pub fn ODMappings::function_attributes(self : ODMappings) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"functionAttributes"), @Objc2Runtime.Other) {
+pub fn ODMappings::function_attributes(
+  self : ODMappings,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"functionAttributes"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -3839,8 +6090,15 @@ pub fn ODMappings::function_attributes(self : ODMappings) -> @Foundation.NSArray
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/functionattributes-swift.property
-pub fn ODMappings::set_function_attributes(self : ODMappings, value : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setFunctionAttributes:"), value.as_object())
+pub fn ODMappings::set_function_attributes(
+  self : ODMappings,
+  value : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setFunctionAttributes:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -3850,7 +6108,12 @@ pub fn ODMappings::set_function_attributes(self : ODMappings, value : @Foundatio
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/mappings
 pub fn ODMappings::mappings() -> ODMappings? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"mappings"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODMappings"),
+      @Objc2Runtime.sel_register(b"mappings"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODMappings::from_object(o))
   }
@@ -3862,9 +6125,18 @@ pub fn ODMappings::mappings() -> ODMappings? {
 /// Returns an ODRecordMap associated with the provided recordtype.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/recordmap(forstandardrecordtype:)
-pub fn[S : @Foundation.ToNSString] ODMappings::record_map_for_standard_record_type(self : ODMappings, std_type : S) -> ODRecordMap? {
+pub fn[S : @Foundation.ToNSString] ODMappings::record_map_for_standard_record_type(
+  self : ODMappings,
+  std_type : S,
+) -> ODRecordMap? {
   let std_type = std_type.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"recordMapForStandardRecordType:"), std_type.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"recordMapForStandardRecordType:"),
+      std_type.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODRecordMap::from_object(o))
   }
@@ -3876,58 +6148,118 @@ pub fn[S : @Foundation.ToNSString] ODMappings::record_map_for_standard_record_ty
 /// Sets a particular ODRecordMap for a given standard record type.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmappings/setrecordmap(_:forstandardrecordtype:)
-pub fn[S : @Foundation.ToNSString] ODMappings::set_record_map(self : ODMappings, map : ODRecordMap, for_standard_record_type~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODMappings::set_record_map(
+  self : ODMappings,
+  map : ODRecordMap,
+  for_standard_record_type~ : S,
+) -> Unit {
   let for_standard_record_type = for_standard_record_type.to_nsstring()
   let std_type = for_standard_record_type
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"setRecordMap:forStandardRecordType:"), map.as_object(), std_type.as_object())
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setRecordMap:forStandardRecordType:"),
+    map.as_object(),
+    std_type.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODMappings::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODMappings::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODMappings::init(self : ODMappings) -> ODMappings {
-  ODMappings::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODMappings::init"))
+  ODMappings::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODMappings::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODMappings::new() -> ODMappings {
-  ODMappings::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODMappings::new"))
+  ODMappings::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODMappings"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODMappings::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODMappings::alloc() -> ODMappings {
-  ODMappings::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODMappings::alloc"))
+  ODMappings::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODMappings"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODMappings::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODMappings::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn ODMappings::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn ODMappings::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODMappings::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODMappings::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODMappings"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3936,158 +6268,274 @@ pub fn ODMappings::instance_method_signature_for_selector(a_selector : Sel) -> @
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODMappings::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODMappings::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODMappings::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODMappings::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODMappings::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODMappings::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODMappings::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODMappings"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODMappings::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODMappings"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODMappings::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODMappings::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODMappings::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODMappings::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODMappings::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODMappings::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODMappings::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODMappings::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODMappings::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODMappings::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODMappings::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODMappings"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODMappings::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODMappings::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODMappings::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODMappings::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODMappings::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODMappings::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODMappings::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODMappings::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODMappings"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODMappings::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODMappings::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODMappings"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODMappings"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap/native-swift.property
 pub fn ODRecordMap::native(self : ODRecordMap) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"native"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"native"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap/native-swift.property
-pub fn[S : @Foundation.ToNSString] ODRecordMap::set_native(self : ODRecordMap, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODRecordMap::set_native(
+  self : ODRecordMap,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setNative:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setNative:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap/odpredicate-swift.property
-pub fn ODRecordMap::od_predicate(self : ODRecordMap) -> @Foundation.NSDictionary? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"odPredicate"), @Objc2Runtime.Other) {
+pub fn ODRecordMap::od_predicate(
+  self : ODRecordMap,
+) -> @Foundation.NSDictionary? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"odPredicate"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -4095,14 +6543,26 @@ pub fn ODRecordMap::od_predicate(self : ODRecordMap) -> @Foundation.NSDictionary
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap/odpredicate-swift.property
-pub fn ODRecordMap::set_od_predicate(self : ODRecordMap, value : @Foundation.NSDictionary) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setOdPredicate:"), value.as_object())
+pub fn ODRecordMap::set_od_predicate(
+  self : ODRecordMap,
+  value : @Foundation.NSDictionary,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setOdPredicate:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap/attributes-swift.property
 pub fn ODRecordMap::attributes(self : ODRecordMap) -> @Foundation.NSDictionary? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"attributes"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"attributes"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -4110,8 +6570,15 @@ pub fn ODRecordMap::attributes(self : ODRecordMap) -> @Foundation.NSDictionary? 
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap/standardattributetypes
-pub fn ODRecordMap::standard_attribute_types(self : ODRecordMap) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"standardAttributeTypes"), @Objc2Runtime.Other) {
+pub fn ODRecordMap::standard_attribute_types(
+  self : ODRecordMap,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"standardAttributeTypes"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -4124,7 +6591,12 @@ pub fn ODRecordMap::standard_attribute_types(self : ODRecordMap) -> @Foundation.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap/recordmap
 pub fn ODRecordMap::record_map() -> ODRecordMap? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"recordMap"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODRecordMap"),
+      @Objc2Runtime.sel_register(b"recordMap"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODRecordMap::from_object(o))
   }
@@ -4136,9 +6608,18 @@ pub fn ODRecordMap::record_map() -> ODRecordMap? {
 /// Returns an ODAttributeMap object for the given OD standard attribute.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap/attributemap(forstandardattribute:)
-pub fn[S : @Foundation.ToNSString] ODRecordMap::attribute_map_for_standard_attribute(self : ODRecordMap, standard_attribute : S) -> ODAttributeMap? {
+pub fn[S : @Foundation.ToNSString] ODRecordMap::attribute_map_for_standard_attribute(
+  self : ODRecordMap,
+  standard_attribute : S,
+) -> ODAttributeMap? {
   let standard_attribute = standard_attribute.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"attributeMapForStandardAttribute:"), standard_attribute.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"attributeMapForStandardAttribute:"),
+      standard_attribute.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODAttributeMap::from_object(o))
   }
@@ -4150,58 +6631,118 @@ pub fn[S : @Foundation.ToNSString] ODRecordMap::attribute_map_for_standard_attri
 /// Sets an ODAttributeMap object for a given OD standard attribute.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordmap/setattribute(_:forstandardattribute:)
-pub fn[S : @Foundation.ToNSString] ODRecordMap::set_attribute_map(self : ODRecordMap, attribute_map : ODAttributeMap, for_standard_attribute~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODRecordMap::set_attribute_map(
+  self : ODRecordMap,
+  attribute_map : ODAttributeMap,
+  for_standard_attribute~ : S,
+) -> Unit {
   let for_standard_attribute = for_standard_attribute.to_nsstring()
   let standard_attribute = for_standard_attribute
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"setAttributeMap:forStandardAttribute:"), attribute_map.as_object(), standard_attribute.as_object())
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setAttributeMap:forStandardAttribute:"),
+    attribute_map.as_object(),
+    standard_attribute.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODRecordMap::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODRecordMap::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODRecordMap::init(self : ODRecordMap) -> ODRecordMap {
-  ODRecordMap::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODRecordMap::init"))
+  ODRecordMap::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODRecordMap::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODRecordMap::new() -> ODRecordMap {
-  ODRecordMap::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODRecordMap::new"))
+  ODRecordMap::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODRecordMap"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODRecordMap::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODRecordMap::alloc() -> ODRecordMap {
-  ODRecordMap::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODRecordMap::alloc"))
+  ODRecordMap::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODRecordMap"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODRecordMap::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODRecordMap::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn ODRecordMap::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn ODRecordMap::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODRecordMap::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODRecordMap::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODRecordMap"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4210,171 +6751,300 @@ pub fn ODRecordMap::instance_method_signature_for_selector(a_selector : Sel) -> 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODRecordMap::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODRecordMap::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODRecordMap::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODRecordMap::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODRecordMap::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODRecordMap::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODRecordMap::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODRecordMap"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODRecordMap::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODRecordMap"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODRecordMap::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODRecordMap::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODRecordMap::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODRecordMap::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODRecordMap::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODRecordMap::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODRecordMap::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODRecordMap::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODRecordMap::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODRecordMap::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODRecordMap::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODRecordMap"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODRecordMap::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODRecordMap::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODRecordMap::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODRecordMap::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODRecordMap::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODRecordMap::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODRecordMap::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODRecordMap::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODRecordMap"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODRecordMap::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODRecordMap::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODRecordMap"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODRecordMap"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/customqueryfunction-swift.property
 pub fn ODAttributeMap::custom_query_function(self : ODAttributeMap) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"customQueryFunction"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"customQueryFunction"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/customqueryfunction-swift.property
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_custom_query_function(self : ODAttributeMap, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_custom_query_function(
+  self : ODAttributeMap,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setCustomQueryFunction:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setCustomQueryFunction:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/customtranslationfunction-swift.property
-pub fn ODAttributeMap::custom_translation_function(self : ODAttributeMap) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"customTranslationFunction"), @Objc2Runtime.Other)
+pub fn ODAttributeMap::custom_translation_function(
+  self : ODAttributeMap,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"customTranslationFunction"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/customtranslationfunction-swift.property
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_custom_translation_function(self : ODAttributeMap, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_custom_translation_function(
+  self : ODAttributeMap,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setCustomTranslationFunction:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setCustomTranslationFunction:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/customattributes-swift.property
-pub fn ODAttributeMap::custom_attributes(self : ODAttributeMap) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"customAttributes"), @Objc2Runtime.Other) {
+pub fn ODAttributeMap::custom_attributes(
+  self : ODAttributeMap,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"customAttributes"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -4382,21 +7052,39 @@ pub fn ODAttributeMap::custom_attributes(self : ODAttributeMap) -> @Foundation.N
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/customattributes-swift.property
-pub fn ODAttributeMap::set_custom_attributes(self : ODAttributeMap, value : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setCustomAttributes:"), value.as_object())
+pub fn ODAttributeMap::set_custom_attributes(
+  self : ODAttributeMap,
+  value : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setCustomAttributes:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/value-swift.property
 pub fn ODAttributeMap::value(self : ODAttributeMap) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"value"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"value"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/value-swift.property
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_value(self : ODAttributeMap, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_value(
+  self : ODAttributeMap,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setValue:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setValue:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -4405,9 +7093,17 @@ pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_value(self : ODAttributeM
 /// Returns an initialized and autoreleased ODAttributeMap object with the given value mapped.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/init(value:)
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::attribute_map_with_value(value : S) -> ODAttributeMap? {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::attribute_map_with_value(
+  value : S,
+) -> ODAttributeMap? {
   let value = value.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"attributeMapWithValue:"), value.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"ODAttributeMap"),
+      @Objc2Runtime.sel_register(b"attributeMapWithValue:"),
+      value.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODAttributeMap::from_object(o))
   }
@@ -4419,9 +7115,17 @@ pub fn[S : @Foundation.ToNSString] ODAttributeMap::attribute_map_with_value(valu
 /// Returns an initialized and autoreleased ODAttributeMap object with the given static value.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/init(staticvalue:)
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::attribute_map_with_static_value(static_value : S) -> ODAttributeMap? {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::attribute_map_with_static_value(
+  static_value : S,
+) -> ODAttributeMap? {
   let static_value = static_value.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"attributeMapWithStaticValue:"), static_value.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"ODAttributeMap"),
+      @Objc2Runtime.sel_register(b"attributeMapWithStaticValue:"),
+      static_value.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODAttributeMap::from_object(o))
   }
@@ -4433,9 +7137,16 @@ pub fn[S : @Foundation.ToNSString] ODAttributeMap::attribute_map_with_static_val
 /// Sets a static value that will always be returned for this mapping, i.e., "20".
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/setstaticvalue(_:)
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_static_value(self : ODAttributeMap, static_value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_static_value(
+  self : ODAttributeMap,
+  static_value : S,
+) -> Unit {
   let static_value = static_value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setStaticValue:"), static_value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setStaticValue:"),
+    static_value.as_object(),
+  )
 }
 
 ///|
@@ -4446,57 +7157,115 @@ pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_static_value(self : ODAtt
 /// with "/home/$cn$".
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odattributemap/setvariablesubstitution(_:)
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_variable_substitution(self : ODAttributeMap, variable_substitution : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_variable_substitution(
+  self : ODAttributeMap,
+  variable_substitution : S,
+) -> Unit {
   let variable_substitution = variable_substitution.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setVariableSubstitution:"), variable_substitution.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setVariableSubstitution:"),
+    variable_substitution.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODAttributeMap::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODAttributeMap::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODAttributeMap::init(self : ODAttributeMap) -> ODAttributeMap {
-  ODAttributeMap::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODAttributeMap::init"))
+  ODAttributeMap::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODAttributeMap::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODAttributeMap::new() -> ODAttributeMap {
-  ODAttributeMap::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODAttributeMap::new"))
+  ODAttributeMap::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODAttributeMap"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODAttributeMap::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODAttributeMap::alloc() -> ODAttributeMap {
-  ODAttributeMap::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODAttributeMap::alloc"))
+  ODAttributeMap::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODAttributeMap"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODAttributeMap::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODAttributeMap::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn ODAttributeMap::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn ODAttributeMap::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODAttributeMap::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODAttributeMap::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODAttributeMap"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4505,145 +7274,248 @@ pub fn ODAttributeMap::instance_method_signature_for_selector(a_selector : Sel) 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODAttributeMap::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODAttributeMap::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODAttributeMap::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODAttributeMap::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODAttributeMap::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODAttributeMap::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODAttributeMap::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODAttributeMap"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODAttributeMap::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODAttributeMap"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODAttributeMap::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODAttributeMap::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODAttributeMap::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODAttributeMap::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODAttributeMap::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODAttributeMap::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODAttributeMap::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODAttributeMap::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODAttributeMap::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODAttributeMap"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODAttributeMap::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODAttributeMap::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODAttributeMap::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODAttributeMap::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODAttributeMap"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODAttributeMap::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODAttributeMap::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODAttributeMap"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODAttributeMap"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/mappings-swift.property
 pub fn ODModuleEntry::mappings(self : ODModuleEntry) -> ODMappings? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"mappings"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"mappings"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODMappings::from_object(o))
   }
@@ -4651,14 +7523,28 @@ pub fn ODModuleEntry::mappings(self : ODModuleEntry) -> ODMappings? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/mappings-swift.property
-pub fn ODModuleEntry::set_mappings(self : ODModuleEntry, value : ODMappings) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setMappings:"), value.as_object())
+pub fn ODModuleEntry::set_mappings(
+  self : ODModuleEntry,
+  value : ODMappings,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setMappings:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/supportedoptions-swift.property
-pub fn ODModuleEntry::supported_options(self : ODModuleEntry) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"supportedOptions"), @Objc2Runtime.Other) {
+pub fn ODModuleEntry::supported_options(
+  self : ODModuleEntry,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"supportedOptions"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -4667,40 +7553,73 @@ pub fn ODModuleEntry::supported_options(self : ODModuleEntry) -> @Foundation.NSA
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/name-swift.property
 pub fn ODModuleEntry::name(self : ODModuleEntry) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"name"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"name"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/name-swift.property
-pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_name(self : ODModuleEntry, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_name(
+  self : ODModuleEntry,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setName:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setName:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/xpcservicename-swift.property
 pub fn ODModuleEntry::xpc_service_name(self : ODModuleEntry) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"xpcServiceName"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"xpcServiceName"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/xpcservicename-swift.property
-pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_xpc_service_name(self : ODModuleEntry, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_xpc_service_name(
+  self : ODModuleEntry,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setXpcServiceName:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setXpcServiceName:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/uuidstring-swift.property
 pub fn ODModuleEntry::uuid_string(self : ODModuleEntry) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"uuidString"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"uuidString"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/uuidstring-swift.property
-pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_uuid_string(self : ODModuleEntry, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_uuid_string(
+  self : ODModuleEntry,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setUuidString:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setUuidString:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -4709,10 +7628,20 @@ pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_uuid_string(self : ODModul
 /// Creates a new module entry with a given name and service.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/init(name:xpcservicename:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODModuleEntry::module_entry_with_name(name : S, xpc_service_name~ : S2) -> ODModuleEntry? {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODModuleEntry::module_entry_with_name(
+  name : S,
+  xpc_service_name~ : S2,
+) -> ODModuleEntry? {
   let name = name.to_nsstring()
   let xpc_service_name = xpc_service_name.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"moduleEntryWithName:xpcServiceName:"), name.as_object(), xpc_service_name.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id_class(
+      @Objc2Runtime.class_get(b"ODModuleEntry"),
+      @Objc2Runtime.sel_register(b"moduleEntryWithName:xpcServiceName:"),
+      name.as_object(),
+      xpc_service_name.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(ODModuleEntry::from_object(o))
   }
@@ -4724,9 +7653,18 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODModuleEntry::m
 /// Options are dictated by the module and can be queried via [module supportedOptions].
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/setoption(_:value:)
-pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_option(self : ODModuleEntry, option_name : S, value~ : @Foundation.NSObject) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_option(
+  self : ODModuleEntry,
+  option_name : S,
+  value~ : @Foundation.NSObject,
+) -> Unit {
   let option_name = option_name.to_nsstring()
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"setOption:value:"), option_name.as_object(), value.as_object())
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setOption:value:"),
+    option_name.as_object(),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -4735,9 +7673,18 @@ pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_option(self : ODModuleEntr
 /// Fetches the current setting for the requested option.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odmoduleentry/option(_:)
-pub fn[S : @Foundation.ToNSString] ODModuleEntry::option(self : ODModuleEntry, option_name : S) -> @Foundation.NSObject? {
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::option(
+  self : ODModuleEntry,
+  option_name : S,
+) -> @Foundation.NSObject? {
   let option_name = option_name.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"option:"), option_name.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"option:"),
+      option_name.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSObject::from_object(o))
   }
@@ -4746,49 +7693,100 @@ pub fn[S : @Foundation.ToNSString] ODModuleEntry::option(self : ODModuleEntry, o
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODModuleEntry::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODModuleEntry::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODModuleEntry::init(self : ODModuleEntry) -> ODModuleEntry {
-  ODModuleEntry::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODModuleEntry::init"))
+  ODModuleEntry::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODModuleEntry::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODModuleEntry::new() -> ODModuleEntry {
-  ODModuleEntry::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODModuleEntry::new"))
+  ODModuleEntry::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODModuleEntry"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODModuleEntry::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODModuleEntry::alloc() -> ODModuleEntry {
-  ODModuleEntry::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODModuleEntry::alloc"))
+  ODModuleEntry::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODModuleEntry"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODModuleEntry::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODModuleEntry::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn ODModuleEntry::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn ODModuleEntry::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODModuleEntry::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODModuleEntry::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODModuleEntry"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4797,187 +7795,334 @@ pub fn ODModuleEntry::instance_method_signature_for_selector(a_selector : Sel) -
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODModuleEntry::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODModuleEntry::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODModuleEntry::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODModuleEntry::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODModuleEntry::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODModuleEntry::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODModuleEntry::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODModuleEntry"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODModuleEntry::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODModuleEntry"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODModuleEntry::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODModuleEntry::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODModuleEntry::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODModuleEntry::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODModuleEntry::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODModuleEntry::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODModuleEntry::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODModuleEntry::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODModuleEntry::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODModuleEntry::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODModuleEntry"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODModuleEntry::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODModuleEntry::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODModuleEntry::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODModuleEntry::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODModuleEntry::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODModuleEntry"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODModuleEntry::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODModuleEntry::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODModuleEntry"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODModuleEntry"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ODContext::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ODContext::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn ODContext::init(self : ODContext) -> ODContext {
-  ODContext::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "ODContext::init"))
+  ODContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "ODContext::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn ODContext::new() -> ODContext {
-  ODContext::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "ODContext::new"))
+  ODContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODContext"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "ODContext::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ODContext::alloc() -> ODContext {
-  ODContext::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ODContext::alloc"))
+  ODContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODContext"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ODContext::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn ODContext::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn ODContext::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ODContext::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ODContext::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ODContext"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4986,203 +8131,319 @@ pub fn ODContext::instance_method_signature_for_selector(a_selector : Sel) -> @F
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ODContext::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ODContext::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ODContext::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ODContext::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ODContext::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ODContext::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ODContext::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODContext"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ODContext::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ODContext"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ODContext::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ODContext::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ODContext::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ODContext::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ODContext::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ODContext::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ODContext::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ODContext::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ODContext::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ODContext::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ODContext::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ODContext"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ODContext::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ODContext::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ODContext::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ODContext::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ODContext::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ODContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ODContext::classFallbacksForKeyedArchiver"))
-  }
+pub fn ODContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ODContext"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ODContext::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ODContext::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ODContext"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ODContext"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// C enum `ODNodeType`. Cases are `ODNodeType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct ODNodeType(UInt)
+pub(all) struct ODNodeType(UInt32)
 
+///|
 pub extend ODNodeType with Eq::{equal, not_equal}
 
+///|
 pub extend ODNodeType with Hash::{hash, hash_combine}
 
+///|
 pub extend ODNodeType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend ODNodeType with @debug.Debug::{to_repr}
 
-pub impl Show for ODNodeType with output(self, logger) {
+///|
+pub impl Show for ODNodeType with fn output(self, logger) {
   logger.write_string("ODNodeType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend ODNodeType with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for ODNodeType with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for ODNodeType with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for ODNodeType with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for ODNodeType with fn from_raw(raw) {
   ODNodeType(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend ODNodeType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `ODFrameworkErrors`. Cases are `ODFrameworkErrors::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct ODFrameworkErrors(UInt)
+pub(all) struct ODFrameworkErrors(UInt32)
 
+///|
 pub extend ODFrameworkErrors with Eq::{equal, not_equal}
 
+///|
 pub extend ODFrameworkErrors with Hash::{hash, hash_combine}
 
+///|
 pub extend ODFrameworkErrors with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend ODFrameworkErrors with @debug.Debug::{to_repr}
 
-pub impl Show for ODFrameworkErrors with output(self, logger) {
+///|
+pub impl Show for ODFrameworkErrors with fn output(self, logger) {
   logger.write_string("ODFrameworkErrors(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend ODFrameworkErrors with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for ODFrameworkErrors with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for ODFrameworkErrors with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for ODFrameworkErrors with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for ODFrameworkErrors with fn from_raw(raw) {
   ODFrameworkErrors(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend ODFrameworkErrors with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -5191,8 +8452,9 @@ pub fn ODNodeType::authentication() -> ODNodeType {
   ODNodeType(kODNodeTypeAuthentication)
 }
 
+///|
 /// Raw value of `ODNodeType::authentication()` (usable as a `match` pattern on `.0`).
-pub let kODNodeTypeAuthentication : UInt = 8705U
+pub let kODNodeTypeAuthentication : UInt32 = 8705U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodnodetypecontacts
@@ -5200,8 +8462,9 @@ pub fn ODNodeType::contacts() -> ODNodeType {
   ODNodeType(kODNodeTypeContacts)
 }
 
+///|
 /// Raw value of `ODNodeType::contacts()` (usable as a `match` pattern on `.0`).
-pub let kODNodeTypeContacts : UInt = 8708U
+pub let kODNodeTypeContacts : UInt32 = 8708U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodnodetypenetwork
@@ -5209,8 +8472,9 @@ pub fn ODNodeType::network() -> ODNodeType {
   ODNodeType(kODNodeTypeNetwork)
 }
 
+///|
 /// Raw value of `ODNodeType::network()` (usable as a `match` pattern on `.0`).
-pub let kODNodeTypeNetwork : UInt = 8709U
+pub let kODNodeTypeNetwork : UInt32 = 8709U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodnodetypelocalnodes
@@ -5218,8 +8482,9 @@ pub fn ODNodeType::local_nodes() -> ODNodeType {
   ODNodeType(kODNodeTypeLocalNodes)
 }
 
+///|
 /// Raw value of `ODNodeType::local_nodes()` (usable as a `match` pattern on `.0`).
-pub let kODNodeTypeLocalNodes : UInt = 8704U
+pub let kODNodeTypeLocalNodes : UInt32 = 8704U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodnodetypeconfigure
@@ -5227,60 +8492,61 @@ pub fn ODNodeType::configure() -> ODNodeType {
   ODNodeType(kODNodeTypeConfigure)
 }
 
+///|
 /// Raw value of `ODNodeType::configure()` (usable as a `match` pattern on `.0`).
-pub let kODNodeTypeConfigure : UInt = 8706U
+pub let kODNodeTypeConfigure : UInt32 = 8706U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchany
-pub let kODMatchAny : UInt = 1U
+pub let kODMatchAny : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchequalto
-pub let kODMatchEqualTo : UInt = 8193U
+pub let kODMatchEqualTo : UInt32 = 8193U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchbeginswith
-pub let kODMatchBeginsWith : UInt = 8194U
+pub let kODMatchBeginsWith : UInt32 = 8194U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchcontains
-pub let kODMatchContains : UInt = 8196U
+pub let kODMatchContains : UInt32 = 8196U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchendswith
-pub let kODMatchEndsWith : UInt = 8195U
+pub let kODMatchEndsWith : UInt32 = 8195U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchinsensitiveequalto
-pub let kODMatchInsensitiveEqualTo : UInt = 8449U
+pub let kODMatchInsensitiveEqualTo : UInt32 = 8449U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchinsensitivebeginswith
-pub let kODMatchInsensitiveBeginsWith : UInt = 8450U
+pub let kODMatchInsensitiveBeginsWith : UInt32 = 8450U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchinsensitivecontains
-pub let kODMatchInsensitiveContains : UInt = 8452U
+pub let kODMatchInsensitiveContains : UInt32 = 8452U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchinsensitiveendswith
-pub let kODMatchInsensitiveEndsWith : UInt = 8451U
+pub let kODMatchInsensitiveEndsWith : UInt32 = 8451U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchgreaterthan
-pub let kODMatchGreaterThan : UInt = 8198U
+pub let kODMatchGreaterThan : UInt32 = 8198U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmatchlessthan
-pub let kODMatchLessThan : UInt = 8199U
+pub let kODMatchLessThan : UInt32 = 8199U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodexpirationtimeexpired
-pub let kODExpirationTimeExpired : Int = 0
+pub let kODExpirationTimeExpired : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodexpirationtimeneverexpires
-pub let kODExpirationTimeNeverExpires : Int = -1
+pub let kODExpirationTimeNeverExpires : Int32 = -1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorsuccess
@@ -5288,8 +8554,9 @@ pub fn ODFrameworkErrors::error_success() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorSuccess)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_success()` (usable as a `match` pattern on `.0`).
-pub let kODErrorSuccess : UInt = 0U
+pub let kODErrorSuccess : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorsessionlocalonlydaemoninuse
@@ -5297,8 +8564,9 @@ pub fn ODFrameworkErrors::error_session_local_only_daemon_in_use() -> ODFramewor
   ODFrameworkErrors(kODErrorSessionLocalOnlyDaemonInUse)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_session_local_only_daemon_in_use()` (usable as a `match` pattern on `.0`).
-pub let kODErrorSessionLocalOnlyDaemonInUse : UInt = 1000U
+pub let kODErrorSessionLocalOnlyDaemonInUse : UInt32 = 1000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorsessionnormaldaemoninuse
@@ -5306,8 +8574,9 @@ pub fn ODFrameworkErrors::error_session_normal_daemon_in_use() -> ODFrameworkErr
   ODFrameworkErrors(kODErrorSessionNormalDaemonInUse)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_session_normal_daemon_in_use()` (usable as a `match` pattern on `.0`).
-pub let kODErrorSessionNormalDaemonInUse : UInt = 1001U
+pub let kODErrorSessionNormalDaemonInUse : UInt32 = 1001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorsessiondaemonnotrunning
@@ -5315,8 +8584,9 @@ pub fn ODFrameworkErrors::error_session_daemon_not_running() -> ODFrameworkError
   ODFrameworkErrors(kODErrorSessionDaemonNotRunning)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_session_daemon_not_running()` (usable as a `match` pattern on `.0`).
-pub let kODErrorSessionDaemonNotRunning : UInt = 1002U
+pub let kODErrorSessionDaemonNotRunning : UInt32 = 1002U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorsessiondaemonrefused
@@ -5324,8 +8594,9 @@ pub fn ODFrameworkErrors::error_session_daemon_refused() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorSessionDaemonRefused)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_session_daemon_refused()` (usable as a `match` pattern on `.0`).
-pub let kODErrorSessionDaemonRefused : UInt = 1003U
+pub let kODErrorSessionDaemonRefused : UInt32 = 1003U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorsessionproxycommunicationerror
@@ -5333,8 +8604,9 @@ pub fn ODFrameworkErrors::error_session_proxy_communication_error() -> ODFramewo
   ODFrameworkErrors(kODErrorSessionProxyCommunicationError)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_session_proxy_communication_error()` (usable as a `match` pattern on `.0`).
-pub let kODErrorSessionProxyCommunicationError : UInt = 1100U
+pub let kODErrorSessionProxyCommunicationError : UInt32 = 1100U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorsessionproxyversionmismatch
@@ -5342,8 +8614,9 @@ pub fn ODFrameworkErrors::error_session_proxy_version_mismatch() -> ODFrameworkE
   ODFrameworkErrors(kODErrorSessionProxyVersionMismatch)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_session_proxy_version_mismatch()` (usable as a `match` pattern on `.0`).
-pub let kODErrorSessionProxyVersionMismatch : UInt = 1101U
+pub let kODErrorSessionProxyVersionMismatch : UInt32 = 1101U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorsessionproxyipunreachable
@@ -5351,8 +8624,9 @@ pub fn ODFrameworkErrors::error_session_proxy_ip_unreachable() -> ODFrameworkErr
   ODFrameworkErrors(kODErrorSessionProxyIPUnreachable)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_session_proxy_ip_unreachable()` (usable as a `match` pattern on `.0`).
-pub let kODErrorSessionProxyIPUnreachable : UInt = 1102U
+pub let kODErrorSessionProxyIPUnreachable : UInt32 = 1102U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorsessionproxyunknownhost
@@ -5360,8 +8634,9 @@ pub fn ODFrameworkErrors::error_session_proxy_unknown_host() -> ODFrameworkError
   ODFrameworkErrors(kODErrorSessionProxyUnknownHost)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_session_proxy_unknown_host()` (usable as a `match` pattern on `.0`).
-pub let kODErrorSessionProxyUnknownHost : UInt = 1103U
+pub let kODErrorSessionProxyUnknownHost : UInt32 = 1103U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrornodeunknownname
@@ -5369,8 +8644,9 @@ pub fn ODFrameworkErrors::error_node_unknown_name() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorNodeUnknownName)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_node_unknown_name()` (usable as a `match` pattern on `.0`).
-pub let kODErrorNodeUnknownName : UInt = 2000U
+pub let kODErrorNodeUnknownName : UInt32 = 2000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrornodeunknowntype
@@ -5378,8 +8654,9 @@ pub fn ODFrameworkErrors::error_node_unknown_type() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorNodeUnknownType)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_node_unknown_type()` (usable as a `match` pattern on `.0`).
-pub let kODErrorNodeUnknownType : UInt = 2001U
+pub let kODErrorNodeUnknownType : UInt32 = 2001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrornodedisabled
@@ -5387,8 +8664,9 @@ pub fn ODFrameworkErrors::error_node_disabled() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorNodeDisabled)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_node_disabled()` (usable as a `match` pattern on `.0`).
-pub let kODErrorNodeDisabled : UInt = 2002U
+pub let kODErrorNodeDisabled : UInt32 = 2002U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrornodeconnectionfailed
@@ -5396,8 +8674,9 @@ pub fn ODFrameworkErrors::error_node_connection_failed() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorNodeConnectionFailed)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_node_connection_failed()` (usable as a `match` pattern on `.0`).
-pub let kODErrorNodeConnectionFailed : UInt = 2100U
+pub let kODErrorNodeConnectionFailed : UInt32 = 2100U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrornodeunknownhost
@@ -5405,8 +8684,9 @@ pub fn ODFrameworkErrors::error_node_unknown_host() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorNodeUnknownHost)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_node_unknown_host()` (usable as a `match` pattern on `.0`).
-pub let kODErrorNodeUnknownHost : UInt = 2200U
+pub let kODErrorNodeUnknownHost : UInt32 = 2200U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorquerysynchronize
@@ -5414,8 +8694,9 @@ pub fn ODFrameworkErrors::error_query_synchronize() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorQuerySynchronize)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_query_synchronize()` (usable as a `match` pattern on `.0`).
-pub let kODErrorQuerySynchronize : UInt = 3000U
+pub let kODErrorQuerySynchronize : UInt32 = 3000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorqueryinvalidmatchtype
@@ -5423,8 +8704,9 @@ pub fn ODFrameworkErrors::error_query_invalid_match_type() -> ODFrameworkErrors 
   ODFrameworkErrors(kODErrorQueryInvalidMatchType)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_query_invalid_match_type()` (usable as a `match` pattern on `.0`).
-pub let kODErrorQueryInvalidMatchType : UInt = 3100U
+pub let kODErrorQueryInvalidMatchType : UInt32 = 3100U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorqueryunsupportedmatchtype
@@ -5432,8 +8714,9 @@ pub fn ODFrameworkErrors::error_query_unsupported_match_type() -> ODFrameworkErr
   ODFrameworkErrors(kODErrorQueryUnsupportedMatchType)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_query_unsupported_match_type()` (usable as a `match` pattern on `.0`).
-pub let kODErrorQueryUnsupportedMatchType : UInt = 3101U
+pub let kODErrorQueryUnsupportedMatchType : UInt32 = 3101U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorquerytimeout
@@ -5441,8 +8724,9 @@ pub fn ODFrameworkErrors::error_query_timeout() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorQueryTimeout)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_query_timeout()` (usable as a `match` pattern on `.0`).
-pub let kODErrorQueryTimeout : UInt = 3102U
+pub let kODErrorQueryTimeout : UInt32 = 3102U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordreadonlynode
@@ -5450,8 +8734,9 @@ pub fn ODFrameworkErrors::error_record_read_only_node() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorRecordReadOnlyNode)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_read_only_node()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordReadOnlyNode : UInt = 4000U
+pub let kODErrorRecordReadOnlyNode : UInt32 = 4000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordpermissionerror
@@ -5459,8 +8744,9 @@ pub fn ODFrameworkErrors::error_record_permission_error() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorRecordPermissionError)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_permission_error()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordPermissionError : UInt = 4001U
+pub let kODErrorRecordPermissionError : UInt32 = 4001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordparametererror
@@ -5468,8 +8754,9 @@ pub fn ODFrameworkErrors::error_record_parameter_error() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorRecordParameterError)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_parameter_error()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordParameterError : UInt = 4100U
+pub let kODErrorRecordParameterError : UInt32 = 4100U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordinvalidtype
@@ -5477,8 +8764,9 @@ pub fn ODFrameworkErrors::error_record_invalid_type() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorRecordInvalidType)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_invalid_type()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordInvalidType : UInt = 4101U
+pub let kODErrorRecordInvalidType : UInt32 = 4101U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordalreadyexists
@@ -5486,8 +8774,9 @@ pub fn ODFrameworkErrors::error_record_already_exists() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorRecordAlreadyExists)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_already_exists()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordAlreadyExists : UInt = 4102U
+pub let kODErrorRecordAlreadyExists : UInt32 = 4102U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordtypedisabled
@@ -5495,8 +8784,9 @@ pub fn ODFrameworkErrors::error_record_type_disabled() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorRecordTypeDisabled)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_type_disabled()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordTypeDisabled : UInt = 4103U
+pub let kODErrorRecordTypeDisabled : UInt32 = 4103U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordnolongerexists
@@ -5504,8 +8794,9 @@ pub fn ODFrameworkErrors::error_record_no_longer_exists() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorRecordNoLongerExists)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_no_longer_exists()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordNoLongerExists : UInt = 4104U
+pub let kODErrorRecordNoLongerExists : UInt32 = 4104U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordattributeunknowntype
@@ -5513,8 +8804,9 @@ pub fn ODFrameworkErrors::error_record_attribute_unknown_type() -> ODFrameworkEr
   ODFrameworkErrors(kODErrorRecordAttributeUnknownType)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_attribute_unknown_type()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordAttributeUnknownType : UInt = 4200U
+pub let kODErrorRecordAttributeUnknownType : UInt32 = 4200U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordattributenotfound
@@ -5522,8 +8814,9 @@ pub fn ODFrameworkErrors::error_record_attribute_not_found() -> ODFrameworkError
   ODFrameworkErrors(kODErrorRecordAttributeNotFound)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_attribute_not_found()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordAttributeNotFound : UInt = 4201U
+pub let kODErrorRecordAttributeNotFound : UInt32 = 4201U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordattributevalueschemaerror
@@ -5531,8 +8824,9 @@ pub fn ODFrameworkErrors::error_record_attribute_value_schema_error() -> ODFrame
   ODFrameworkErrors(kODErrorRecordAttributeValueSchemaError)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_attribute_value_schema_error()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordAttributeValueSchemaError : UInt = 4202U
+pub let kODErrorRecordAttributeValueSchemaError : UInt32 = 4202U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorrecordattributevaluenotfound
@@ -5540,8 +8834,9 @@ pub fn ODFrameworkErrors::error_record_attribute_value_not_found() -> ODFramewor
   ODFrameworkErrors(kODErrorRecordAttributeValueNotFound)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_record_attribute_value_not_found()` (usable as a `match` pattern on `.0`).
-pub let kODErrorRecordAttributeValueNotFound : UInt = 4203U
+pub let kODErrorRecordAttributeValueNotFound : UInt32 = 4203U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsinvalid
@@ -5549,8 +8844,9 @@ pub fn ODFrameworkErrors::error_credentials_invalid() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorCredentialsInvalid)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_invalid()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsInvalid : UInt = 5000U
+pub let kODErrorCredentialsInvalid : UInt32 = 5000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsmethodnotsupported
@@ -5558,8 +8854,9 @@ pub fn ODFrameworkErrors::error_credentials_method_not_supported() -> ODFramewor
   ODFrameworkErrors(kODErrorCredentialsMethodNotSupported)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_method_not_supported()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsMethodNotSupported : UInt = 5100U
+pub let kODErrorCredentialsMethodNotSupported : UInt32 = 5100U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsnotauthorized
@@ -5567,8 +8864,9 @@ pub fn ODFrameworkErrors::error_credentials_not_authorized() -> ODFrameworkError
   ODFrameworkErrors(kODErrorCredentialsNotAuthorized)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_not_authorized()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsNotAuthorized : UInt = 5101U
+pub let kODErrorCredentialsNotAuthorized : UInt32 = 5101U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsparametererror
@@ -5576,8 +8874,9 @@ pub fn ODFrameworkErrors::error_credentials_parameter_error() -> ODFrameworkErro
   ODFrameworkErrors(kODErrorCredentialsParameterError)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_parameter_error()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsParameterError : UInt = 5102U
+pub let kODErrorCredentialsParameterError : UInt32 = 5102U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsoperationfailed
@@ -5585,8 +8884,9 @@ pub fn ODFrameworkErrors::error_credentials_operation_failed() -> ODFrameworkErr
   ODFrameworkErrors(kODErrorCredentialsOperationFailed)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_operation_failed()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsOperationFailed : UInt = 5103U
+pub let kODErrorCredentialsOperationFailed : UInt32 = 5103U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsserverunreachable
@@ -5594,8 +8894,9 @@ pub fn ODFrameworkErrors::error_credentials_server_unreachable() -> ODFrameworkE
   ODFrameworkErrors(kODErrorCredentialsServerUnreachable)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_server_unreachable()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsServerUnreachable : UInt = 5200U
+pub let kODErrorCredentialsServerUnreachable : UInt32 = 5200U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsservernotfound
@@ -5603,8 +8904,9 @@ pub fn ODFrameworkErrors::error_credentials_server_not_found() -> ODFrameworkErr
   ODFrameworkErrors(kODErrorCredentialsServerNotFound)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_server_not_found()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsServerNotFound : UInt = 5201U
+pub let kODErrorCredentialsServerNotFound : UInt32 = 5201U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsservererror
@@ -5612,8 +8914,9 @@ pub fn ODFrameworkErrors::error_credentials_server_error() -> ODFrameworkErrors 
   ODFrameworkErrors(kODErrorCredentialsServerError)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_server_error()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsServerError : UInt = 5202U
+pub let kODErrorCredentialsServerError : UInt32 = 5202U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsservertimeout
@@ -5621,8 +8924,9 @@ pub fn ODFrameworkErrors::error_credentials_server_timeout() -> ODFrameworkError
   ODFrameworkErrors(kODErrorCredentialsServerTimeout)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_server_timeout()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsServerTimeout : UInt = 5203U
+pub let kODErrorCredentialsServerTimeout : UInt32 = 5203U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialscontactprimary
@@ -5630,8 +8934,9 @@ pub fn ODFrameworkErrors::error_credentials_contact_primary() -> ODFrameworkErro
   ODFrameworkErrors(kODErrorCredentialsContactPrimary)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_contact_primary()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsContactPrimary : UInt = 5204U
+pub let kODErrorCredentialsContactPrimary : UInt32 = 5204U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odframeworkerrors/koderrorcredentialscontactmaster
@@ -5639,8 +8944,9 @@ pub fn ODFrameworkErrors::error_credentials_contact_master() -> ODFrameworkError
   ODFrameworkErrors(kODErrorCredentialsContactMaster)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_contact_master()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsContactMaster : UInt = 5204U
+pub let kODErrorCredentialsContactMaster : UInt32 = 5204U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsservercommunicationerror
@@ -5648,8 +8954,9 @@ pub fn ODFrameworkErrors::error_credentials_server_communication_error() -> ODFr
   ODFrameworkErrors(kODErrorCredentialsServerCommunicationError)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_server_communication_error()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsServerCommunicationError : UInt = 5205U
+pub let kODErrorCredentialsServerCommunicationError : UInt32 = 5205U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsaccountnotfound
@@ -5657,8 +8964,9 @@ pub fn ODFrameworkErrors::error_credentials_account_not_found() -> ODFrameworkEr
   ODFrameworkErrors(kODErrorCredentialsAccountNotFound)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_account_not_found()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsAccountNotFound : UInt = 5300U
+pub let kODErrorCredentialsAccountNotFound : UInt32 = 5300U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsaccountdisabled
@@ -5666,8 +8974,9 @@ pub fn ODFrameworkErrors::error_credentials_account_disabled() -> ODFrameworkErr
   ODFrameworkErrors(kODErrorCredentialsAccountDisabled)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_account_disabled()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsAccountDisabled : UInt = 5301U
+pub let kODErrorCredentialsAccountDisabled : UInt32 = 5301U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsaccountexpired
@@ -5675,8 +8984,9 @@ pub fn ODFrameworkErrors::error_credentials_account_expired() -> ODFrameworkErro
   ODFrameworkErrors(kODErrorCredentialsAccountExpired)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_account_expired()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsAccountExpired : UInt = 5302U
+pub let kODErrorCredentialsAccountExpired : UInt32 = 5302U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsaccountinactive
@@ -5684,8 +8994,9 @@ pub fn ODFrameworkErrors::error_credentials_account_inactive() -> ODFrameworkErr
   ODFrameworkErrors(kODErrorCredentialsAccountInactive)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_account_inactive()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsAccountInactive : UInt = 5303U
+pub let kODErrorCredentialsAccountInactive : UInt32 = 5303U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsaccounttemporarilylocked
@@ -5693,8 +9004,9 @@ pub fn ODFrameworkErrors::error_credentials_account_temporarily_locked() -> ODFr
   ODFrameworkErrors(kODErrorCredentialsAccountTemporarilyLocked)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_account_temporarily_locked()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsAccountTemporarilyLocked : UInt = 5304U
+pub let kODErrorCredentialsAccountTemporarilyLocked : UInt32 = 5304U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsaccountlocked
@@ -5702,8 +9014,9 @@ pub fn ODFrameworkErrors::error_credentials_account_locked() -> ODFrameworkError
   ODFrameworkErrors(kODErrorCredentialsAccountLocked)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_account_locked()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsAccountLocked : UInt = 5305U
+pub let kODErrorCredentialsAccountLocked : UInt32 = 5305U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialspasswordexpired
@@ -5711,8 +9024,9 @@ pub fn ODFrameworkErrors::error_credentials_password_expired() -> ODFrameworkErr
   ODFrameworkErrors(kODErrorCredentialsPasswordExpired)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_password_expired()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsPasswordExpired : UInt = 5400U
+pub let kODErrorCredentialsPasswordExpired : UInt32 = 5400U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialspasswordchangerequired
@@ -5720,8 +9034,9 @@ pub fn ODFrameworkErrors::error_credentials_password_change_required() -> ODFram
   ODFrameworkErrors(kODErrorCredentialsPasswordChangeRequired)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_password_change_required()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsPasswordChangeRequired : UInt = 5401U
+pub let kODErrorCredentialsPasswordChangeRequired : UInt32 = 5401U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialspasswordqualityfailed
@@ -5729,8 +9044,9 @@ pub fn ODFrameworkErrors::error_credentials_password_quality_failed() -> ODFrame
   ODFrameworkErrors(kODErrorCredentialsPasswordQualityFailed)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_password_quality_failed()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsPasswordQualityFailed : UInt = 5402U
+pub let kODErrorCredentialsPasswordQualityFailed : UInt32 = 5402U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialspasswordtooshort
@@ -5738,8 +9054,9 @@ pub fn ODFrameworkErrors::error_credentials_password_too_short() -> ODFrameworkE
   ODFrameworkErrors(kODErrorCredentialsPasswordTooShort)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_password_too_short()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsPasswordTooShort : UInt = 5403U
+pub let kODErrorCredentialsPasswordTooShort : UInt32 = 5403U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialspasswordtoolong
@@ -5747,8 +9064,9 @@ pub fn ODFrameworkErrors::error_credentials_password_too_long() -> ODFrameworkEr
   ODFrameworkErrors(kODErrorCredentialsPasswordTooLong)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_password_too_long()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsPasswordTooLong : UInt = 5404U
+pub let kODErrorCredentialsPasswordTooLong : UInt32 = 5404U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialspasswordneedsletter
@@ -5756,8 +9074,9 @@ pub fn ODFrameworkErrors::error_credentials_password_needs_letter() -> ODFramewo
   ODFrameworkErrors(kODErrorCredentialsPasswordNeedsLetter)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_password_needs_letter()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsPasswordNeedsLetter : UInt = 5405U
+pub let kODErrorCredentialsPasswordNeedsLetter : UInt32 = 5405U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialspasswordneedsdigit
@@ -5765,8 +9084,9 @@ pub fn ODFrameworkErrors::error_credentials_password_needs_digit() -> ODFramewor
   ODFrameworkErrors(kODErrorCredentialsPasswordNeedsDigit)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_password_needs_digit()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsPasswordNeedsDigit : UInt = 5406U
+pub let kODErrorCredentialsPasswordNeedsDigit : UInt32 = 5406U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialspasswordchangetoosoon
@@ -5774,8 +9094,9 @@ pub fn ODFrameworkErrors::error_credentials_password_change_too_soon() -> ODFram
   ODFrameworkErrors(kODErrorCredentialsPasswordChangeTooSoon)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_password_change_too_soon()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsPasswordChangeTooSoon : UInt = 5407U
+pub let kODErrorCredentialsPasswordChangeTooSoon : UInt32 = 5407U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialspasswordunrecoverable
@@ -5783,8 +9104,9 @@ pub fn ODFrameworkErrors::error_credentials_password_unrecoverable() -> ODFramew
   ODFrameworkErrors(kODErrorCredentialsPasswordUnrecoverable)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_password_unrecoverable()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsPasswordUnrecoverable : UInt = 5408U
+pub let kODErrorCredentialsPasswordUnrecoverable : UInt32 = 5408U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsinvalidlogonhours
@@ -5792,8 +9114,9 @@ pub fn ODFrameworkErrors::error_credentials_invalid_logon_hours() -> ODFramework
   ODFrameworkErrors(kODErrorCredentialsInvalidLogonHours)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_invalid_logon_hours()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsInvalidLogonHours : UInt = 5500U
+pub let kODErrorCredentialsInvalidLogonHours : UInt32 = 5500U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorcredentialsinvalidcomputer
@@ -5801,8 +9124,9 @@ pub fn ODFrameworkErrors::error_credentials_invalid_computer() -> ODFrameworkErr
   ODFrameworkErrors(kODErrorCredentialsInvalidComputer)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_credentials_invalid_computer()` (usable as a `match` pattern on `.0`).
-pub let kODErrorCredentialsInvalidComputer : UInt = 5501U
+pub let kODErrorCredentialsInvalidComputer : UInt32 = 5501U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorpolicyunsupported
@@ -5810,8 +9134,9 @@ pub fn ODFrameworkErrors::error_policy_unsupported() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorPolicyUnsupported)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_policy_unsupported()` (usable as a `match` pattern on `.0`).
-pub let kODErrorPolicyUnsupported : UInt = 6000U
+pub let kODErrorPolicyUnsupported : UInt32 = 6000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorpolicyoutofrange
@@ -5819,8 +9144,9 @@ pub fn ODFrameworkErrors::error_policy_out_of_range() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorPolicyOutOfRange)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_policy_out_of_range()` (usable as a `match` pattern on `.0`).
-pub let kODErrorPolicyOutOfRange : UInt = 6001U
+pub let kODErrorPolicyOutOfRange : UInt32 = 6001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorpluginoperationnotsupported
@@ -5828,8 +9154,9 @@ pub fn ODFrameworkErrors::error_plugin_operation_not_supported() -> ODFrameworkE
   ODFrameworkErrors(kODErrorPluginOperationNotSupported)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_plugin_operation_not_supported()` (usable as a `match` pattern on `.0`).
-pub let kODErrorPluginOperationNotSupported : UInt = 10000U
+pub let kODErrorPluginOperationNotSupported : UInt32 = 10000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorpluginerror
@@ -5837,8 +9164,9 @@ pub fn ODFrameworkErrors::error_plugin_error() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorPluginError)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_plugin_error()` (usable as a `match` pattern on `.0`).
-pub let kODErrorPluginError : UInt = 10001U
+pub let kODErrorPluginError : UInt32 = 10001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrordaemonerror
@@ -5846,8 +9174,9 @@ pub fn ODFrameworkErrors::error_daemon_error() -> ODFrameworkErrors {
   ODFrameworkErrors(kODErrorDaemonError)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_daemon_error()` (usable as a `match` pattern on `.0`).
-pub let kODErrorDaemonError : UInt = 10002U
+pub let kODErrorDaemonError : UInt32 = 10002U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrorpluginoperationtimeout
@@ -5855,40 +9184,42 @@ pub fn ODFrameworkErrors::error_plugin_operation_timeout() -> ODFrameworkErrors 
   ODFrameworkErrors(kODErrorPluginOperationTimeout)
 }
 
+///|
 /// Raw value of `ODFrameworkErrors::error_plugin_operation_timeout()` (usable as a `match` pattern on `.0`).
-pub let kODErrorPluginOperationTimeout : UInt = 10003U
+pub let kODErrorPluginOperationTimeout : UInt32 = 10003U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odpacketsigningdisabled
-pub const ODPacketSigningDisabled : UInt = 0U
+pub const ODPacketSigningDisabled : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odpacketsigningallow
-pub const ODPacketSigningAllow : UInt = 1U
+pub const ODPacketSigningAllow : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odpacketsigningrequired
-pub const ODPacketSigningRequired : UInt = 2U
+pub const ODPacketSigningRequired : UInt32 = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odpacketencryptiondisabled
-pub const ODPacketEncryptionDisabled : UInt = 0U
+pub const ODPacketEncryptionDisabled : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odpacketencryptionallow
-pub const ODPacketEncryptionAllow : UInt = 1U
+pub const ODPacketEncryptionAllow : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odpacketencryptionrequired
-pub const ODPacketEncryptionRequired : UInt = 2U
+pub const ODPacketEncryptionRequired : UInt32 = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odpacketencryptionssl
-pub const ODPacketEncryptionSSL : UInt = 3U
+pub const ODPacketEncryptionSSL : UInt32 = 3U
 
 ///|
 extern "C" fn objc2_ffi_od_context_get_type_id() -> Int64 = "objc2_ODContextGetTypeID"
 
+///|
 /// Standard GetTypeID function support for CF-based objects
 ///
 /// Returns the typeID for the ODContext object
@@ -5898,12 +9229,13 @@ extern "C" fn objc2_ffi_od_context_get_type_id() -> Int64 = "objc2_ODContextGetT
 /// Docs: https://developer.apple.com/documentation/opendirectory/odcontextgettypeid()
 pub fn od_context_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_context_get_type_id", b"ODContextGetTypeID")
-  (objc2_ffi_od_context_get_type_id()).reinterpret_as_uint64()
+  objc2_ffi_od_context_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_od_node_get_type_id() -> Int64 = "objc2_ODNodeGetTypeID"
 
+///|
 /// Standard GetTypeID function support for CF-based objects
 ///
 /// Returns the typeID for the ODNode objects
@@ -5913,13 +9245,18 @@ extern "C" fn objc2_ffi_od_node_get_type_id() -> Int64 = "objc2_ODNodeGetTypeID"
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodegettypeid()
 pub fn od_node_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_node_get_type_id", b"ODNodeGetTypeID")
-  (objc2_ffi_od_node_get_type_id()).reinterpret_as_uint64()
+  objc2_ffi_od_node_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, session)
-extern "C" fn objc2_ffi_od_node_create_with_node_type(allocator : @CoreFoundation.CFAllocator, session : ODSessionRef, node_type : Int32) -> ODNodeRef = "objc2_ODNodeCreateWithNodeType"
+extern "C" fn objc2_ffi_od_node_create_with_node_type(
+  allocator : @CoreFoundation.CFAllocator,
+  session : ODSessionRef,
+  node_type : Int32,
+) -> ODNodeRef = "objc2_ODNodeCreateWithNodeType"
 
+///|
 /// Creates an ODNodeRef based on a specific node type
 ///
 /// Creates an ODNodeRef based on a specific node type
@@ -5934,12 +9271,22 @@ extern "C" fn objc2_ffi_od_node_create_with_node_type(allocator : @CoreFoundatio
 ///             failure.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatewithnodetype(_:_:_:_:)
-fn objc2_ce_od_node_create_with_node_type(allocator? : @CoreFoundation.CFAllocator, session : ODSessionRef, node_type : ODNodeType) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
+fn objc2_ce_od_node_create_with_node_type(
+  allocator? : @CoreFoundation.CFAllocator,
+  session : ODSessionRef,
+  node_type : ODNodeType,
+) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_create_with_node_type(objc2_allocator_raw, session, @Objc2Runtime.enum_to_i32(node_type)))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_create_with_node_type(
+      objc2_allocator_raw,
+      session,
+      @Objc2Runtime.enum_to_i32(node_type),
+    ),
+  )
 }
 
 ///|
@@ -5959,17 +9306,32 @@ fn objc2_ce_od_node_create_with_node_type(allocator? : @CoreFoundation.CFAllocat
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatewithnodetype(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_node_create_with_node_type(allocator? : @CoreFoundation.CFAllocator, session : ODSessionRef, node_type : ODNodeType) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_node_create_with_node_type", b"ODNodeCreateWithNodeType")
-  let objc2_v = objc2_ce_od_node_create_with_node_type(allocator?=allocator, session, node_type)
+pub fn od_node_create_with_node_type(
+  allocator? : @CoreFoundation.CFAllocator,
+  session : ODSessionRef,
+  node_type : ODNodeType,
+) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_node_create_with_node_type", b"ODNodeCreateWithNodeType",
+  )
+  let objc2_v = objc2_ce_od_node_create_with_node_type(
+    allocator?,
+    session,
+    node_type,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(allocator, session, node_name)
-extern "C" fn objc2_ffi_od_node_create_with_name(allocator : @CoreFoundation.CFAllocator, session : ODSessionRef, node_name : @CoreFoundation.CFString) -> ODNodeRef = "objc2_ODNodeCreateWithName"
+extern "C" fn objc2_ffi_od_node_create_with_name(
+  allocator : @CoreFoundation.CFAllocator,
+  session : ODSessionRef,
+  node_name : @CoreFoundation.CFString,
+) -> ODNodeRef = "objc2_ODNodeCreateWithName"
 
+///|
 /// Creates an ODNodeRef based on a partciular node name
 ///
 /// Creates an ODNodeRef based on a particular node name
@@ -5984,12 +9346,18 @@ extern "C" fn objc2_ffi_od_node_create_with_name(allocator : @CoreFoundation.CFA
 ///             error
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatewithname(_:_:_:_:)
-fn objc2_ce_od_node_create_with_name(allocator? : @CoreFoundation.CFAllocator, session : ODSessionRef, node_name : @CoreFoundation.CFString) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
+fn objc2_ce_od_node_create_with_name(
+  allocator? : @CoreFoundation.CFAllocator,
+  session : ODSessionRef,
+  node_name : @CoreFoundation.CFString,
+) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_create_with_name(objc2_allocator_raw, session, node_name))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_create_with_name(objc2_allocator_raw, session, node_name),
+  )
 }
 
 ///|
@@ -6009,18 +9377,32 @@ fn objc2_ce_od_node_create_with_name(allocator? : @CoreFoundation.CFAllocator, s
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatewithname(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString] od_node_create_with_name(allocator? : @CoreFoundation.CFAllocator, session : ODSessionRef, node_name : S) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] od_node_create_with_name(
+  allocator? : @CoreFoundation.CFAllocator,
+  session : ODSessionRef,
+  node_name : S,
+) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError {
   let node_name = node_name.as_cfstring()
-  @Objc2Runtime.require_symbol("od_node_create_with_name", b"ODNodeCreateWithName")
-  let objc2_v = objc2_ce_od_node_create_with_name(allocator?=allocator, session, node_name)
+  @Objc2Runtime.require_symbol(
+    "od_node_create_with_name", b"ODNodeCreateWithName",
+  )
+  let objc2_v = objc2_ce_od_node_create_with_name(
+    allocator?,
+    session,
+    node_name,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(allocator, node)
-extern "C" fn objc2_ffi_od_node_create_copy(allocator : @CoreFoundation.CFAllocator, node : ODNodeRef) -> ODNodeRef = "objc2_ODNodeCreateCopy"
+extern "C" fn objc2_ffi_od_node_create_copy(
+  allocator : @CoreFoundation.CFAllocator,
+  node : ODNodeRef,
+) -> ODNodeRef = "objc2_ODNodeCreateCopy"
 
+///|
 /// Creates a copy, including any remote credentials used for Proxy and/or Node authentication
 ///
 /// Creates a copy of the object including all credentials used for the original.  Can be used for future
@@ -6034,12 +9416,17 @@ extern "C" fn objc2_ffi_od_node_create_copy(allocator : @CoreFoundation.CFAlloca
 /// Returns: a valid ODNodeRef if successful, otherwise returns NULL, with outError set to a CFErrorRef
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatecopy(_:_:_:)
-fn objc2_ce_od_node_create_copy(allocator? : @CoreFoundation.CFAllocator, node : ODNodeRef) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
+fn objc2_ce_od_node_create_copy(
+  allocator? : @CoreFoundation.CFAllocator,
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_create_copy(objc2_allocator_raw, node))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_create_copy(objc2_allocator_raw, node),
+  )
 }
 
 ///|
@@ -6058,17 +9445,23 @@ fn objc2_ce_od_node_create_copy(allocator? : @CoreFoundation.CFAllocator, node :
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatecopy(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_node_create_copy(allocator? : @CoreFoundation.CFAllocator, node : ODNodeRef) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError {
+pub fn od_node_create_copy(
+  allocator? : @CoreFoundation.CFAllocator,
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_node_create_copy", b"ODNodeCreateCopy")
-  let objc2_v = objc2_ce_od_node_create_copy(allocator?=allocator, node)
+  let objc2_v = objc2_ce_od_node_create_copy(allocator?, node)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(node)
-extern "C" fn objc2_ffi_od_node_copy_subnode_names(node : ODNodeRef) -> @CoreFoundation.CFArray = "objc2_ODNodeCopySubnodeNames"
+extern "C" fn objc2_ffi_od_node_copy_subnode_names(
+  node : ODNodeRef,
+) -> @CoreFoundation.CFArray = "objc2_ODNodeCopySubnodeNames"
 
+///|
 /// Returns a CFArray of subnode names for this node, which may contain sub-nodes or search policy nodes
 ///
 /// Returns a CFArray of subnode names for this node, which may contain sub-nodes or search policy nodes.
@@ -6081,7 +9474,9 @@ extern "C" fn objc2_ffi_od_node_copy_subnode_names(node : ODNodeRef) -> @CoreFou
 /// Returns: a CFArrayRef with the list of nodes, otherwise NULL, with outError set to a CFErrorRef
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysubnodenames(_:_:)
-fn objc2_ce_od_node_copy_subnode_names(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+fn objc2_ce_od_node_copy_subnode_names(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_copy_subnode_names(node))
 }
 
@@ -6100,8 +9495,12 @@ fn objc2_ce_od_node_copy_subnode_names(node : ODNodeRef) -> @Objc2Runtime.CFReta
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysubnodenames(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_node_copy_subnode_names(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_node_copy_subnode_names", b"ODNodeCopySubnodeNames")
+pub fn od_node_copy_subnode_names(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_node_copy_subnode_names", b"ODNodeCopySubnodeNames",
+  )
   let objc2_v = objc2_ce_od_node_copy_subnode_names(node)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -6109,8 +9508,11 @@ pub fn od_node_copy_subnode_names(node : ODNodeRef) -> @Objc2Runtime.CFRetained[
 
 ///|
 #borrow(node)
-extern "C" fn objc2_ffi_od_node_copy_unreachable_subnode_names(node : ODNodeRef) -> @CoreFoundation.CFArray = "objc2_ODNodeCopyUnreachableSubnodeNames"
+extern "C" fn objc2_ffi_od_node_copy_unreachable_subnode_names(
+  node : ODNodeRef,
+) -> @CoreFoundation.CFArray = "objc2_ODNodeCopyUnreachableSubnodeNames"
 
+///|
 /// Will return names of subnodes that are not currently reachable.
 ///
 /// Will return names of subnodes that are not currently reachable.  Commonly used with Search policy nodes
@@ -6124,8 +9526,12 @@ extern "C" fn objc2_ffi_od_node_copy_unreachable_subnode_names(node : ODNodeRef)
 /// Returns: a CFArrayRef with the list of unreachable nodes or NULL if no bad nodes
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopyunreachablesubnodenames(_:_:)
-fn objc2_ce_od_node_copy_unreachable_subnode_names(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_copy_unreachable_subnode_names(node))
+fn objc2_ce_od_node_copy_unreachable_subnode_names(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_copy_unreachable_subnode_names(node),
+  )
 }
 
 ///|
@@ -6144,8 +9550,12 @@ fn objc2_ce_od_node_copy_unreachable_subnode_names(node : ODNodeRef) -> @Objc2Ru
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopyunreachablesubnodenames(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_node_copy_unreachable_subnode_names(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_node_copy_unreachable_subnode_names", b"ODNodeCopyUnreachableSubnodeNames")
+pub fn od_node_copy_unreachable_subnode_names(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_node_copy_unreachable_subnode_names", b"ODNodeCopyUnreachableSubnodeNames",
+  )
   let objc2_v = objc2_ce_od_node_copy_unreachable_subnode_names(node)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -6163,12 +9573,18 @@ pub fn od_node_copy_unreachable_subnode_names(node : ODNodeRef) -> @Objc2Runtime
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodegetname(_:)
 #borrow(node)
-pub extern "C" fn od_node_get_name(node : ODNodeRef) -> @CoreFoundation.CFString = "objc2_ODNodeGetName"
+pub extern "C" fn od_node_get_name(
+  node : ODNodeRef,
+) -> @CoreFoundation.CFString = "objc2_ODNodeGetName"
 
 ///|
 #borrow(node, keys)
-extern "C" fn objc2_ffi_od_node_copy_details(node : ODNodeRef, keys : @CoreFoundation.CFArray) -> @CoreFoundation.CFDictionary = "objc2_ODNodeCopyDetails"
+extern "C" fn objc2_ffi_od_node_copy_details(
+  node : ODNodeRef,
+  keys : @CoreFoundation.CFArray,
+) -> @CoreFoundation.CFDictionary = "objc2_ODNodeCopyDetails"
 
+///|
 /// Returns a dictionary with details about the node in dictionary form
 ///
 /// Returns a dictionary with details about the node in dictionary form.
@@ -6182,7 +9598,10 @@ extern "C" fn objc2_ffi_od_node_copy_details(node : ODNodeRef, keys : @CoreFound
 /// Returns: a CFDictionaryRef containing the requested key and values in form of a CFArray
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopydetails(_:_:_:)
-fn objc2_ce_od_node_copy_details(node : ODNodeRef, keys : @CoreFoundation.CFArray) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+fn objc2_ce_od_node_copy_details(
+  node : ODNodeRef,
+  keys : @CoreFoundation.CFArray,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_copy_details(node, keys))
 }
 
@@ -6202,7 +9621,10 @@ fn objc2_ce_od_node_copy_details(node : ODNodeRef, keys : @CoreFoundation.CFArra
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopydetails(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFArray] od_node_copy_details(node : ODNodeRef, keys : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFArray] od_node_copy_details(
+  node : ODNodeRef,
+  keys : S,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   let keys = keys.as_cfarray()
   @Objc2Runtime.require_symbol("od_node_copy_details", b"ODNodeCopyDetails")
   let objc2_v = objc2_ce_od_node_copy_details(node, keys)
@@ -6212,8 +9634,11 @@ pub fn[S : @CoreFoundation.AsCFArray] od_node_copy_details(node : ODNodeRef, key
 
 ///|
 #borrow(node)
-extern "C" fn objc2_ffi_od_node_copy_supported_record_types(node : ODNodeRef) -> @CoreFoundation.CFArray = "objc2_ODNodeCopySupportedRecordTypes"
+extern "C" fn objc2_ffi_od_node_copy_supported_record_types(
+  node : ODNodeRef,
+) -> @CoreFoundation.CFArray = "objc2_ODNodeCopySupportedRecordTypes"
 
+///|
 /// Returns a CFArrayRef of the record types supported by this node.
 ///
 /// Returns a CFArrayRef of the record types supported by this node.  If node does not support the check
@@ -6226,8 +9651,12 @@ extern "C" fn objc2_ffi_od_node_copy_supported_record_types(node : ODNodeRef) ->
 /// Returns: a valid CFArrayRef of CFStrings listing the supported Record types on this node.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysupportedrecordtypes(_:_:)
-fn objc2_ce_od_node_copy_supported_record_types(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_copy_supported_record_types(node))
+fn objc2_ce_od_node_copy_supported_record_types(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_copy_supported_record_types(node),
+  )
 }
 
 ///|
@@ -6245,8 +9674,12 @@ fn objc2_ce_od_node_copy_supported_record_types(node : ODNodeRef) -> @Objc2Runti
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysupportedrecordtypes(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_node_copy_supported_record_types(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_node_copy_supported_record_types", b"ODNodeCopySupportedRecordTypes")
+pub fn od_node_copy_supported_record_types(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_node_copy_supported_record_types", b"ODNodeCopySupportedRecordTypes",
+  )
   let objc2_v = objc2_ce_od_node_copy_supported_record_types(node)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -6254,8 +9687,12 @@ pub fn od_node_copy_supported_record_types(node : ODNodeRef) -> @Objc2Runtime.CF
 
 ///|
 #borrow(node, record_type)
-extern "C" fn objc2_ffi_od_node_copy_supported_attributes(node : ODNodeRef, record_type : Object) -> @CoreFoundation.CFArray = "objc2_ODNodeCopySupportedAttributes"
+extern "C" fn objc2_ffi_od_node_copy_supported_attributes(
+  node : ODNodeRef,
+  record_type : Object,
+) -> @CoreFoundation.CFArray = "objc2_ODNodeCopySupportedAttributes"
 
+///|
 /// Will return a list of attribute types supported for that attribute if possible
 ///
 /// Will return a list of attribute types supported for that attribute if possible.  If no specific
@@ -6270,8 +9707,13 @@ extern "C" fn objc2_ffi_od_node_copy_supported_attributes(node : ODNodeRef, reco
 /// Returns: a valid CFArrayRef of CFStrings listing the attributes supported for the requested record type
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysupportedattributes(_:_:_:)
-fn objc2_ce_od_node_copy_supported_attributes(node : ODNodeRef, record_type : @Foundation.NSString) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_copy_supported_attributes(node, record_type.as_object()))
+fn objc2_ce_od_node_copy_supported_attributes(
+  node : ODNodeRef,
+  record_type : @Foundation.NSString,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_copy_supported_attributes(node, record_type.as_object()),
+  )
 }
 
 ///|
@@ -6291,9 +9733,14 @@ fn objc2_ce_od_node_copy_supported_attributes(node : ODNodeRef, record_type : @F
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysupportedattributes(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString] od_node_copy_supported_attributes(node : ODNodeRef, record_type : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] od_node_copy_supported_attributes(
+  node : ODNodeRef,
+  record_type : S,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let record_type = record_type.to_nsstring()
-  @Objc2Runtime.require_symbol("od_node_copy_supported_attributes", b"ODNodeCopySupportedAttributes")
+  @Objc2Runtime.require_symbol(
+    "od_node_copy_supported_attributes", b"ODNodeCopySupportedAttributes",
+  )
   let objc2_v = objc2_ce_od_node_copy_supported_attributes(node, record_type)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -6301,8 +9748,14 @@ pub fn[S : @Foundation.ToNSString] od_node_copy_supported_attributes(node : ODNo
 
 ///|
 #borrow(node, record_type, record_name, password)
-extern "C" fn objc2_ffi_od_node_set_credentials(node : ODNodeRef, record_type : Object, record_name : @CoreFoundation.CFString, password : @CoreFoundation.CFString) -> Bool = "objc2_ODNodeSetCredentials"
+extern "C" fn objc2_ffi_od_node_set_credentials(
+  node : ODNodeRef,
+  record_type : Object,
+  record_name : @CoreFoundation.CFString,
+  password : @CoreFoundation.CFString,
+) -> Bool = "objc2_ODNodeSetCredentials"
 
+///|
 /// Sets the credentials for interaction with the ODNode
 ///
 /// Sets the credentials for interaction with the ODNode.  Record references, etc. will use these credentials
@@ -6321,8 +9774,18 @@ extern "C" fn objc2_ffi_od_node_set_credentials(node : ODNodeRef, record_type : 
 ///             the previous credentials are used.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetcredentials(_:_:_:_:_:)
-fn objc2_ce_od_node_set_credentials(node : ODNodeRef, record_type : @Foundation.NSString, record_name : @CoreFoundation.CFString, password : @CoreFoundation.CFString) -> Bool {
-  objc2_ffi_od_node_set_credentials(node, record_type.as_object(), record_name, password)
+fn objc2_ce_od_node_set_credentials(
+  node : ODNodeRef,
+  record_type : @Foundation.NSString,
+  record_name : @CoreFoundation.CFString,
+  password : @CoreFoundation.CFString,
+) -> Bool {
+  objc2_ffi_od_node_set_credentials(
+    node,
+    record_type.as_object(),
+    record_name,
+    password,
+  )
 }
 
 ///|
@@ -6346,22 +9809,44 @@ fn objc2_ce_od_node_set_credentials(node : ODNodeRef, record_type : @Foundation.
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetcredentials(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] od_node_set_credentials(node : ODNodeRef, record_type : S, record_name : S2, password : S3) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[
+  S : @Foundation.ToNSString,
+  S2 : @CoreFoundation.AsCFString,
+  S3 : @CoreFoundation.AsCFString,
+] od_node_set_credentials(
+  node : ODNodeRef,
+  record_type : S,
+  record_name : S2,
+  password : S3,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let record_name = record_name.as_cfstring()
   let password = password.as_cfstring()
   let record_type = record_type.to_nsstring()
-  @Objc2Runtime.require_symbol("od_node_set_credentials", b"ODNodeSetCredentials")
-  let objc2_v = objc2_ce_od_node_set_credentials(node, record_type, record_name, password)
+  @Objc2Runtime.require_symbol(
+    "od_node_set_credentials", b"ODNodeSetCredentials",
+  )
+  let objc2_v = objc2_ce_od_node_set_credentials(
+    node, record_type, record_name, password,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(node, record_type, auth_type, auth_items)
-extern "C" fn objc2_multi_od_node_set_credentials_extended(node : ODNodeRef, record_type : Object, auth_type : Object, auth_items : @CoreFoundation.CFArray) -> @CoreFoundation.CFArray = "objc2_ODNodeSetCredentialsExtended"
+extern "C" fn objc2_multi_od_node_set_credentials_extended(
+  node : ODNodeRef,
+  record_type : Object,
+  auth_type : Object,
+  auth_items : @CoreFoundation.CFArray,
+) -> @CoreFoundation.CFArray = "objc2_ODNodeSetCredentialsExtended"
 
-extern "C" fn objc2_lane_od_node_set_credentials_extended_1(idx : Int) -> ODContextRef = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_od_node_set_credentials_extended_1(
+  idx : Int32,
+) -> ODContextRef = "objc2_lane_ptr"
 
+///|
 /// Allows use of other Open Directory types of authentications to set the credentials for an ODNode
 ///
 /// Allows the caller to use other types of authentications that are available in Open Directory, that may
@@ -6383,12 +9868,28 @@ extern "C" fn objc2_lane_od_node_set_credentials_extended_1(idx : Int) -> ODCont
 ///             and outContext set for any needed continuation.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetcredentialsextended(_:_:_:_:_:_:_:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @CoreFoundation.AsCFArray] od_node_set_credentials_extended(node : ODNodeRef, record_type : S, auth_type : S2, auth_items : S3) -> (@CoreFoundation.CFArray, ODContextRef) raise @Objc2Runtime.CocoaError {
+pub fn[
+  S : @Foundation.ToNSString,
+  S2 : @Foundation.ToNSString,
+  S3 : @CoreFoundation.AsCFArray,
+] od_node_set_credentials_extended(
+  node : ODNodeRef,
+  record_type : S,
+  auth_type : S2,
+  auth_items : S3,
+) -> (@CoreFoundation.CFArray, ODContextRef) raise @Objc2Runtime.CocoaError {
   let auth_items = auth_items.as_cfarray()
   let record_type = record_type.to_nsstring()
   let auth_type = auth_type.to_nsstring()
-  @Objc2Runtime.require_symbol("od_node_set_credentials_extended", b"ODNodeSetCredentialsExtended")
-  let r0 = objc2_multi_od_node_set_credentials_extended(node, record_type.as_object(), auth_type.as_object(), auth_items)
+  @Objc2Runtime.require_symbol(
+    "od_node_set_credentials_extended", b"ODNodeSetCredentialsExtended",
+  )
+  let r0 = objc2_multi_od_node_set_credentials_extended(
+    node,
+    record_type.as_object(),
+    auth_type.as_object(),
+    auth_items,
+  )
   (r0, objc2_lane_od_node_set_credentials_extended_1(1))
 }
 
@@ -6401,22 +9902,38 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @CoreFounda
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetcredentialsusingkerberoscache
 #borrow(node, cache_name)
-extern "C" fn objc2_ce_od_node_set_credentials_using_kerberos_cache(node : ODNodeRef, cache_name : @CoreFoundation.CFString) -> Bool = "objc2_ODNodeSetCredentialsUsingKerberosCache"
+extern "C" fn objc2_ce_od_node_set_credentials_using_kerberos_cache(
+  node : ODNodeRef,
+  cache_name : @CoreFoundation.CFString,
+) -> Bool = "objc2_ODNodeSetCredentialsUsingKerberosCache"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString] od_node_set_credentials_using_kerberos_cache(node : ODNodeRef, cache_name : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] od_node_set_credentials_using_kerberos_cache(
+  node : ODNodeRef,
+  cache_name : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let cache_name = cache_name.as_cfstring()
-  @Objc2Runtime.require_symbol("od_node_set_credentials_using_kerberos_cache", b"ODNodeSetCredentialsUsingKerberosCache")
-  let objc2_v = objc2_ce_od_node_set_credentials_using_kerberos_cache(node, cache_name)
+  @Objc2Runtime.require_symbol(
+    "od_node_set_credentials_using_kerberos_cache", b"ODNodeSetCredentialsUsingKerberosCache",
+  )
+  let objc2_v = objc2_ce_od_node_set_credentials_using_kerberos_cache(
+    node, cache_name,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(node, record_type, record_name, attribute_dict)
-extern "C" fn objc2_ffi_od_node_create_record(node : ODNodeRef, record_type : Object, record_name : @CoreFoundation.CFString, attribute_dict : @CoreFoundation.CFDictionary) -> ODRecordRef = "objc2_ODNodeCreateRecord"
+extern "C" fn objc2_ffi_od_node_create_record(
+  node : ODNodeRef,
+  record_type : Object,
+  record_name : @CoreFoundation.CFString,
+  attribute_dict : @CoreFoundation.CFDictionary,
+) -> ODRecordRef = "objc2_ODNodeCreateRecord"
 
+///|
 /// Takes a record and all of the provided attributes and creates the record in the node
 ///
 /// Takes all the provided attributes and type to create an entire record.  The function will assign a
@@ -6437,8 +9954,20 @@ extern "C" fn objc2_ffi_od_node_create_record(node : ODNodeRef, record_type : Ob
 /// Returns: returns a valid ODRecordRef.  If the add fails, outError can be checked for details.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreaterecord(_:_:_:_:_:)
-fn objc2_ce_od_node_create_record(node : ODNodeRef, record_type : @Foundation.NSString, record_name : @CoreFoundation.CFString, attribute_dict : @CoreFoundation.CFDictionary) -> @Objc2Runtime.CFRetained[ODRecordRef]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_create_record(node, record_type.as_object(), record_name, attribute_dict))
+fn objc2_ce_od_node_create_record(
+  node : ODNodeRef,
+  record_type : @Foundation.NSString,
+  record_name : @CoreFoundation.CFString,
+  attribute_dict : @CoreFoundation.CFDictionary,
+) -> @Objc2Runtime.CFRetained[ODRecordRef]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_create_record(
+      node,
+      record_type.as_object(),
+      record_name,
+      attribute_dict,
+    ),
+  )
 }
 
 ///|
@@ -6464,20 +9993,37 @@ fn objc2_ce_od_node_create_record(node : ODNodeRef, record_type : @Foundation.NS
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreaterecord(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFDictionary] od_node_create_record(node : ODNodeRef, record_type : S, record_name : S2, attribute_dict : S3) -> @Objc2Runtime.CFRetained[ODRecordRef]? raise @Objc2Runtime.CocoaError {
+pub fn[
+  S : @Foundation.ToNSString,
+  S2 : @CoreFoundation.AsCFString,
+  S3 : @CoreFoundation.AsCFDictionary,
+] od_node_create_record(
+  node : ODNodeRef,
+  record_type : S,
+  record_name : S2,
+  attribute_dict : S3,
+) -> @Objc2Runtime.CFRetained[ODRecordRef]? raise @Objc2Runtime.CocoaError {
   let record_name = record_name.as_cfstring()
   let attribute_dict = attribute_dict.as_cfdictionary()
   let record_type = record_type.to_nsstring()
   @Objc2Runtime.require_symbol("od_node_create_record", b"ODNodeCreateRecord")
-  let objc2_v = objc2_ce_od_node_create_record(node, record_type, record_name, attribute_dict)
+  let objc2_v = objc2_ce_od_node_create_record(
+    node, record_type, record_name, attribute_dict,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(node, record_type, record_name, attributes)
-extern "C" fn objc2_ffi_od_node_copy_record(node : ODNodeRef, record_type : Object, record_name : @CoreFoundation.CFString, attributes : CFType) -> ODRecordRef = "objc2_ODNodeCopyRecord"
+extern "C" fn objc2_ffi_od_node_copy_record(
+  node : ODNodeRef,
+  record_type : Object,
+  record_name : @CoreFoundation.CFString,
+  attributes : CFType,
+) -> ODRecordRef = "objc2_ODNodeCopyRecord"
 
+///|
 /// Simple API to open / create a references to a particular record on a Node
 ///
 /// Simple API to open / create a references to a particular record on a Node
@@ -6496,8 +10042,20 @@ extern "C" fn objc2_ffi_od_node_copy_record(node : ODNodeRef, record_type : Obje
 ///             If the record is not found, will return NULL with a NULL error.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopyrecord(_:_:_:_:_:)
-fn objc2_ce_od_node_copy_record(node : ODNodeRef, record_type : @Foundation.NSString, record_name : @CoreFoundation.CFString, attributes : CFType) -> @Objc2Runtime.CFRetained[ODRecordRef]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_copy_record(node, record_type.as_object(), record_name, attributes))
+fn objc2_ce_od_node_copy_record(
+  node : ODNodeRef,
+  record_type : @Foundation.NSString,
+  record_name : @CoreFoundation.CFString,
+  attributes : CFType,
+) -> @Objc2Runtime.CFRetained[ODRecordRef]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_copy_record(
+      node,
+      record_type.as_object(),
+      record_name,
+      attributes,
+    ),
+  )
 }
 
 ///|
@@ -6521,20 +10079,36 @@ fn objc2_ce_od_node_copy_record(node : ODNodeRef, record_type : @Foundation.NSSt
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopyrecord(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFString, S3 : @Objc2Runtime.IsCFType] od_node_copy_record(node : ODNodeRef, record_type : S, record_name : S2, attributes : S3) -> @Objc2Runtime.CFRetained[ODRecordRef]? raise @Objc2Runtime.CocoaError {
+pub fn[
+  S : @Foundation.ToNSString,
+  S2 : @CoreFoundation.AsCFString,
+  S3 : @Objc2Runtime.IsCFType,
+] od_node_copy_record(
+  node : ODNodeRef,
+  record_type : S,
+  record_name : S2,
+  attributes : S3,
+) -> @Objc2Runtime.CFRetained[ODRecordRef]? raise @Objc2Runtime.CocoaError {
   let record_name = record_name.as_cfstring()
   let attributes = attributes.as_cftype()
   let record_type = record_type.to_nsstring()
   @Objc2Runtime.require_symbol("od_node_copy_record", b"ODNodeCopyRecord")
-  let objc2_v = objc2_ce_od_node_copy_record(node, record_type, record_name, attributes)
+  let objc2_v = objc2_ce_od_node_copy_record(
+    node, record_type, record_name, attributes,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(node, data)
-extern "C" fn objc2_ffi_od_node_custom_call(node : ODNodeRef, custom_code : Int64, data : @CoreFoundation.CFData) -> @CoreFoundation.CFData = "objc2_ODNodeCustomCall"
+extern "C" fn objc2_ffi_od_node_custom_call(
+  node : ODNodeRef,
+  custom_code : Int64,
+  data : @CoreFoundation.CFData,
+) -> @CoreFoundation.CFData = "objc2_ODNodeCustomCall"
 
+///|
 /// Sends a custom call to a node.
 ///
 /// This will send a custom call to a node along with the specified data, returning the result.
@@ -6548,8 +10122,14 @@ extern "C" fn objc2_ffi_od_node_custom_call(node : ODNodeRef, custom_code : Int6
 /// Returns: a CFDataRef with the result of the operation, otherwise outError can be checked for specific details
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecustomcall(_:_:_:_:)
-fn objc2_ce_od_node_custom_call(node : ODNodeRef, custom_code : Int64, data : @CoreFoundation.CFData) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_custom_call(node, custom_code, data))
+fn objc2_ce_od_node_custom_call(
+  node : ODNodeRef,
+  custom_code : Int64,
+  data : @CoreFoundation.CFData,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_custom_call(node, custom_code, data),
+  )
 }
 
 ///|
@@ -6568,7 +10148,11 @@ fn objc2_ce_od_node_custom_call(node : ODNodeRef, custom_code : Int64, data : @C
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecustomcall(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFData] od_node_custom_call(node : ODNodeRef, custom_code : Int64, data : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] od_node_custom_call(
+  node : ODNodeRef,
+  custom_code : Int64,
+  data : S,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   let data = data.as_cfdata()
   @Objc2Runtime.require_symbol("od_node_custom_call", b"ODNodeCustomCall")
   let objc2_v = objc2_ce_od_node_custom_call(node, custom_code, data)
@@ -6578,8 +10162,13 @@ pub fn[S : @CoreFoundation.AsCFData] od_node_custom_call(node : ODNodeRef, custo
 
 ///|
 #borrow(node, function, payload)
-extern "C" fn objc2_ffi_od_node_custom_function(node : ODNodeRef, function : @CoreFoundation.CFString, payload : CFType) -> CFType = "objc2_ODNodeCustomFunction"
+extern "C" fn objc2_ffi_od_node_custom_function(
+  node : ODNodeRef,
+  function : @CoreFoundation.CFString,
+  payload : CFType,
+) -> CFType = "objc2_ODNodeCustomFunction"
 
+///|
 /// Sends a named custom function call to a node.
 ///
 /// Sends a named custom function call to a node.  Custom functions are defined by the modules that implement them
@@ -6602,8 +10191,14 @@ extern "C" fn objc2_ffi_od_node_custom_function(node : ODNodeRef, function : @Co
 /// Returns a CFType appropriate for the function.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecustomfunction(_:_:_:_:)
-fn objc2_ce_od_node_custom_function(node : ODNodeRef, function : @CoreFoundation.CFString, payload : CFType) -> @Objc2Runtime.CFRetained[CFType]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_custom_function(node, function, payload))
+fn objc2_ce_od_node_custom_function(
+  node : ODNodeRef,
+  function : @CoreFoundation.CFString,
+  payload : CFType,
+) -> @Objc2Runtime.CFRetained[CFType]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_custom_function(node, function, payload),
+  )
 }
 
 ///|
@@ -6631,10 +10226,16 @@ fn objc2_ce_od_node_custom_function(node : ODNodeRef, function : @CoreFoundation
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecustomfunction(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] od_node_custom_function(node : ODNodeRef, function : S, payload : S2) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] od_node_custom_function(
+  node : ODNodeRef,
+  function : S,
+  payload : S2,
+) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
   let function = function.as_cfstring()
   let payload = payload.as_cftype()
-  @Objc2Runtime.require_symbol("od_node_custom_function", b"ODNodeCustomFunction")
+  @Objc2Runtime.require_symbol(
+    "od_node_custom_function", b"ODNodeCustomFunction",
+  )
   let objc2_v = objc2_ce_od_node_custom_function(node, function, payload)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -6642,8 +10243,11 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] od_node_cust
 
 ///|
 #borrow(node)
-extern "C" fn objc2_ffi_od_node_copy_policies(node : ODNodeRef) -> @CoreFoundation.CFDictionary = "objc2_ODNodeCopyPolicies"
+extern "C" fn objc2_ffi_od_node_copy_policies(
+  node : ODNodeRef,
+) -> @CoreFoundation.CFDictionary = "objc2_ODNodeCopyPolicies"
 
+///|
 /// This will copy any policies configured for the node.
 ///
 /// This will copy any policies configured for the node.
@@ -6657,7 +10261,9 @@ extern "C" fn objc2_ffi_od_node_copy_policies(node : ODNodeRef) -> @CoreFoundati
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopypolicies(_:_:)
-fn objc2_ce_od_node_copy_policies(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+fn objc2_ce_od_node_copy_policies(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_copy_policies(node))
 }
 
@@ -6677,7 +10283,9 @@ fn objc2_ce_od_node_copy_policies(node : ODNodeRef) -> @Objc2Runtime.CFRetained[
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopypolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_node_copy_policies(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn od_node_copy_policies(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_node_copy_policies", b"ODNodeCopyPolicies")
   let objc2_v = objc2_ce_od_node_copy_policies(node)
   @Objc2Runtime.check_cferror()
@@ -6686,8 +10294,11 @@ pub fn od_node_copy_policies(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@Core
 
 ///|
 #borrow(node)
-extern "C" fn objc2_ffi_od_node_copy_supported_policies(node : ODNodeRef) -> @CoreFoundation.CFDictionary = "objc2_ODNodeCopySupportedPolicies"
+extern "C" fn objc2_ffi_od_node_copy_supported_policies(
+  node : ODNodeRef,
+) -> @CoreFoundation.CFDictionary = "objc2_ODNodeCopySupportedPolicies"
 
+///|
 /// This will return a dictionary of supported policies.
 ///
 /// This will return a dictionary of supported policies, if appropriate, the value will be the maximum value allowed
@@ -6703,8 +10314,12 @@ extern "C" fn objc2_ffi_od_node_copy_supported_policies(node : ODNodeRef) -> @Co
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysupportedpolicies(_:_:)
-fn objc2_ce_od_node_copy_supported_policies(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_copy_supported_policies(node))
+fn objc2_ce_od_node_copy_supported_policies(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_copy_supported_policies(node),
+  )
 }
 
 ///|
@@ -6725,8 +10340,12 @@ fn objc2_ce_od_node_copy_supported_policies(node : ODNodeRef) -> @Objc2Runtime.C
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysupportedpolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_node_copy_supported_policies(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_node_copy_supported_policies", b"ODNodeCopySupportedPolicies")
+pub fn od_node_copy_supported_policies(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_node_copy_supported_policies", b"ODNodeCopySupportedPolicies",
+  )
   let objc2_v = objc2_ce_od_node_copy_supported_policies(node)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -6748,11 +10367,17 @@ pub fn od_node_copy_supported_policies(node : ODNodeRef) -> @Objc2Runtime.CFReta
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetpolicies(_:_:_:)
 #borrow(node, policies)
-extern "C" fn objc2_ce_od_node_set_policies(node : ODNodeRef, policies : @CoreFoundation.CFDictionary) -> Bool = "objc2_ODNodeSetPolicies"
+extern "C" fn objc2_ce_od_node_set_policies(
+  node : ODNodeRef,
+  policies : @CoreFoundation.CFDictionary,
+) -> Bool = "objc2_ODNodeSetPolicies"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFDictionary] od_node_set_policies(node : ODNodeRef, policies : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] od_node_set_policies(
+  node : ODNodeRef,
+  policies : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policies = policies.as_cfdictionary()
   @Objc2Runtime.require_symbol("od_node_set_policies", b"ODNodeSetPolicies")
   let objc2_v = objc2_ce_od_node_set_policies(node, policies)
@@ -6762,8 +10387,13 @@ pub fn[S : @CoreFoundation.AsCFDictionary] od_node_set_policies(node : ODNodeRef
 
 ///|
 #borrow(node, policy_type, value)
-extern "C" fn objc2_ffi_od_node_set_policy(node : ODNodeRef, policy_type : Object, value : CFType) -> Bool = "objc2_ODNodeSetPolicy"
+extern "C" fn objc2_ffi_od_node_set_policy(
+  node : ODNodeRef,
+  policy_type : Object,
+  value : CFType,
+) -> Bool = "objc2_ODNodeSetPolicy"
 
+///|
 /// This will set a specific policy setting for the node.
 ///
 /// This will set a specific policy setting for the node.
@@ -6779,7 +10409,11 @@ extern "C" fn objc2_ffi_od_node_set_policy(node : ODNodeRef, policy_type : Objec
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetpolicy(_:_:_:_:)
-fn objc2_ce_od_node_set_policy(node : ODNodeRef, policy_type : @Foundation.NSString, value : CFType) -> Bool {
+fn objc2_ce_od_node_set_policy(
+  node : ODNodeRef,
+  policy_type : @Foundation.NSString,
+  value : CFType,
+) -> Bool {
   objc2_ffi_od_node_set_policy(node, policy_type.as_object(), value)
 }
 
@@ -6801,7 +10435,11 @@ fn objc2_ce_od_node_set_policy(node : ODNodeRef, policy_type : @Foundation.NSStr
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetpolicy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_node_set_policy(node : ODNodeRef, policy_type : S, value : S2) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_node_set_policy(
+  node : ODNodeRef,
+  policy_type : S,
+  value : S2,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let value = value.as_cftype()
   let policy_type = policy_type.to_nsstring()
   @Objc2Runtime.require_symbol("od_node_set_policy", b"ODNodeSetPolicy")
@@ -6812,8 +10450,12 @@ pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_node_set_poli
 
 ///|
 #borrow(node, policy_type)
-extern "C" fn objc2_ffi_od_node_remove_policy(node : ODNodeRef, policy_type : Object) -> Bool = "objc2_ODNodeRemovePolicy"
+extern "C" fn objc2_ffi_od_node_remove_policy(
+  node : ODNodeRef,
+  policy_type : Object,
+) -> Bool = "objc2_ODNodeRemovePolicy"
 
+///|
 /// This will remove a specific policy setting from the node.
 ///
 /// This will remove a specific policy setting from the node.
@@ -6828,7 +10470,10 @@ extern "C" fn objc2_ffi_od_node_remove_policy(node : ODNodeRef, policy_type : Ob
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnoderemovepolicy(_:_:_:)
-fn objc2_ce_od_node_remove_policy(node : ODNodeRef, policy_type : @Foundation.NSString) -> Bool {
+fn objc2_ce_od_node_remove_policy(
+  node : ODNodeRef,
+  policy_type : @Foundation.NSString,
+) -> Bool {
   objc2_ffi_od_node_remove_policy(node, policy_type.as_object())
 }
 
@@ -6849,7 +10494,10 @@ fn objc2_ce_od_node_remove_policy(node : ODNodeRef, policy_type : @Foundation.NS
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnoderemovepolicy(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString] od_node_remove_policy(node : ODNodeRef, policy_type : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] od_node_remove_policy(
+  node : ODNodeRef,
+  policy_type : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policy_type = policy_type.to_nsstring()
   @Objc2Runtime.require_symbol("od_node_remove_policy", b"ODNodeRemovePolicy")
   let objc2_v = objc2_ce_od_node_remove_policy(node, policy_type)
@@ -6859,8 +10507,13 @@ pub fn[S : @Foundation.ToNSString] od_node_remove_policy(node : ODNodeRef, polic
 
 ///|
 #borrow(node, policy, category)
-extern "C" fn objc2_ffi_od_node_add_account_policy(node : ODNodeRef, policy : @CoreFoundation.CFDictionary, category : Object) -> Bool = "objc2_ODNodeAddAccountPolicy"
+extern "C" fn objc2_ffi_od_node_add_account_policy(
+  node : ODNodeRef,
+  policy : @CoreFoundation.CFDictionary,
+  category : Object,
+) -> Bool = "objc2_ODNodeAddAccountPolicy"
 
+///|
 /// This will add an account policy to the node for the specified category.
 ///
 /// This will add an account policy to the node for the specified category.
@@ -6884,7 +10537,11 @@ extern "C" fn objc2_ffi_od_node_add_account_policy(node : ODNodeRef, policy : @C
 /// Returns: a bool which signifies if the policy addition succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodeaddaccountpolicy(_:_:_:_:)
-fn objc2_ce_od_node_add_account_policy(node : ODNodeRef, policy : @CoreFoundation.CFDictionary, category : @Foundation.NSString) -> Bool {
+fn objc2_ce_od_node_add_account_policy(
+  node : ODNodeRef,
+  policy : @CoreFoundation.CFDictionary,
+  category : @Foundation.NSString,
+) -> Bool {
   objc2_ffi_od_node_add_account_policy(node, policy, category.as_object())
 }
 
@@ -6914,10 +10571,16 @@ fn objc2_ce_od_node_add_account_policy(node : ODNodeRef, policy : @CoreFoundatio
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodeaddaccountpolicy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_node_add_account_policy(node : ODNodeRef, policy : S2, category : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_node_add_account_policy(
+  node : ODNodeRef,
+  policy : S2,
+  category : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policy = policy.as_cfdictionary()
   let category = category.to_nsstring()
-  @Objc2Runtime.require_symbol("od_node_add_account_policy", b"ODNodeAddAccountPolicy")
+  @Objc2Runtime.require_symbol(
+    "od_node_add_account_policy", b"ODNodeAddAccountPolicy",
+  )
   let objc2_v = objc2_ce_od_node_add_account_policy(node, policy, category)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -6925,8 +10588,13 @@ pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_node_
 
 ///|
 #borrow(node, policy, category)
-extern "C" fn objc2_ffi_od_node_remove_account_policy(node : ODNodeRef, policy : @CoreFoundation.CFDictionary, category : Object) -> Bool = "objc2_ODNodeRemoveAccountPolicy"
+extern "C" fn objc2_ffi_od_node_remove_account_policy(
+  node : ODNodeRef,
+  policy : @CoreFoundation.CFDictionary,
+  category : Object,
+) -> Bool = "objc2_ODNodeRemoveAccountPolicy"
 
+///|
 /// This will remove an account policy from the node for the specified category.
 ///
 /// This will remove an account policy from the node for the specified category.
@@ -6941,7 +10609,11 @@ extern "C" fn objc2_ffi_od_node_remove_account_policy(node : ODNodeRef, policy :
 /// Returns: a bool which signifies if the policy removal succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnoderemoveaccountpolicy(_:_:_:_:)
-fn objc2_ce_od_node_remove_account_policy(node : ODNodeRef, policy : @CoreFoundation.CFDictionary, category : @Foundation.NSString) -> Bool {
+fn objc2_ce_od_node_remove_account_policy(
+  node : ODNodeRef,
+  policy : @CoreFoundation.CFDictionary,
+  category : @Foundation.NSString,
+) -> Bool {
   objc2_ffi_od_node_remove_account_policy(node, policy, category.as_object())
 }
 
@@ -6962,10 +10634,16 @@ fn objc2_ce_od_node_remove_account_policy(node : ODNodeRef, policy : @CoreFounda
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnoderemoveaccountpolicy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_node_remove_account_policy(node : ODNodeRef, policy : S2, category : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_node_remove_account_policy(
+  node : ODNodeRef,
+  policy : S2,
+  category : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policy = policy.as_cfdictionary()
   let category = category.to_nsstring()
-  @Objc2Runtime.require_symbol("od_node_remove_account_policy", b"ODNodeRemoveAccountPolicy")
+  @Objc2Runtime.require_symbol(
+    "od_node_remove_account_policy", b"ODNodeRemoveAccountPolicy",
+  )
   let objc2_v = objc2_ce_od_node_remove_account_policy(node, policy, category)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -6996,13 +10674,21 @@ pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_node_
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetaccountpolicies(_:_:_:)
 #borrow(node, policies)
-extern "C" fn objc2_ce_od_node_set_account_policies(node : ODNodeRef, policies : @CoreFoundation.CFDictionary) -> Bool = "objc2_ODNodeSetAccountPolicies"
+extern "C" fn objc2_ce_od_node_set_account_policies(
+  node : ODNodeRef,
+  policies : @CoreFoundation.CFDictionary,
+) -> Bool = "objc2_ODNodeSetAccountPolicies"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFDictionary] od_node_set_account_policies(node : ODNodeRef, policies : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] od_node_set_account_policies(
+  node : ODNodeRef,
+  policies : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policies = policies.as_cfdictionary()
-  @Objc2Runtime.require_symbol("od_node_set_account_policies", b"ODNodeSetAccountPolicies")
+  @Objc2Runtime.require_symbol(
+    "od_node_set_account_policies", b"ODNodeSetAccountPolicies",
+  )
   let objc2_v = objc2_ce_od_node_set_account_policies(node, policies)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -7010,8 +10696,11 @@ pub fn[S : @CoreFoundation.AsCFDictionary] od_node_set_account_policies(node : O
 
 ///|
 #borrow(node)
-extern "C" fn objc2_ffi_od_node_copy_account_policies(node : ODNodeRef) -> @CoreFoundation.CFDictionary = "objc2_ODNodeCopyAccountPolicies"
+extern "C" fn objc2_ffi_od_node_copy_account_policies(
+  node : ODNodeRef,
+) -> @CoreFoundation.CFDictionary = "objc2_ODNodeCopyAccountPolicies"
 
+///|
 /// This will copy any policies configured for the node.
 ///
 /// This will copy any policies configured for the node.
@@ -7025,7 +10714,9 @@ extern "C" fn objc2_ffi_od_node_copy_account_policies(node : ODNodeRef) -> @Core
 ///             ODNodeSetAccountPolicies().
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopyaccountpolicies(_:_:)
-fn objc2_ce_od_node_copy_account_policies(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+fn objc2_ce_od_node_copy_account_policies(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_node_copy_account_policies(node))
 }
 
@@ -7045,8 +10736,12 @@ fn objc2_ce_od_node_copy_account_policies(node : ODNodeRef) -> @Objc2Runtime.CFR
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopyaccountpolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_node_copy_account_policies(node : ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_node_copy_account_policies", b"ODNodeCopyAccountPolicies")
+pub fn od_node_copy_account_policies(
+  node : ODNodeRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_node_copy_account_policies", b"ODNodeCopyAccountPolicies",
+  )
   let objc2_v = objc2_ce_od_node_copy_account_policies(node)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -7075,15 +10770,27 @@ pub fn od_node_copy_account_policies(node : ODNodeRef) -> @Objc2Runtime.CFRetain
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodepasswordcontentcheck(_:_:_:_:)
 #borrow(node, password, record_name)
-extern "C" fn objc2_ce_od_node_password_content_check(node : ODNodeRef, password : @CoreFoundation.CFString, record_name : @CoreFoundation.CFString) -> Bool = "objc2_ODNodePasswordContentCheck"
+extern "C" fn objc2_ce_od_node_password_content_check(
+  node : ODNodeRef,
+  password : @CoreFoundation.CFString,
+  record_name : @CoreFoundation.CFString,
+) -> Bool = "objc2_ODNodePasswordContentCheck"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_node_password_content_check(node : ODNodeRef, password : S, record_name : S2) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_node_password_content_check(
+  node : ODNodeRef,
+  password : S,
+  record_name : S2,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let password = password.as_cfstring()
   let record_name = record_name.as_cfstring()
-  @Objc2Runtime.require_symbol("od_node_password_content_check", b"ODNodePasswordContentCheck")
-  let objc2_v = objc2_ce_od_node_password_content_check(node, password, record_name)
+  @Objc2Runtime.require_symbol(
+    "od_node_password_content_check", b"ODNodePasswordContentCheck",
+  )
+  let objc2_v = objc2_ce_od_node_password_content_check(
+    node, password, record_name,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -7091,6 +10798,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_node_
 ///|
 extern "C" fn objc2_ffi_od_query_get_type_id() -> Int64 = "objc2_ODQueryGetTypeID"
 
+///|
 /// Standard GetTypeID function support for CF-based objects
 ///
 /// Returns the typeID for the ODQuery object
@@ -7100,13 +10808,23 @@ extern "C" fn objc2_ffi_od_query_get_type_id() -> Int64 = "objc2_ODQueryGetTypeI
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerygettypeid()
 pub fn od_query_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_query_get_type_id", b"ODQueryGetTypeID")
-  (objc2_ffi_od_query_get_type_id()).reinterpret_as_uint64()
+  objc2_ffi_od_query_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, node, record_type_or_list, attribute, query_value_or_list, return_attribute_or_list)
-extern "C" fn objc2_ffi_od_query_create_with_node(allocator : @CoreFoundation.CFAllocator, node : ODNodeRef, record_type_or_list : CFType, attribute : Object, match_type : Int32, query_value_or_list : CFType, return_attribute_or_list : CFType, max_results : Int64) -> ODQueryRef = "objc2_ODQueryCreateWithNode"
+extern "C" fn objc2_ffi_od_query_create_with_node(
+  allocator : @CoreFoundation.CFAllocator,
+  node : ODNodeRef,
+  record_type_or_list : CFType,
+  attribute : Object,
+  match_type : Int32,
+  query_value_or_list : CFType,
+  return_attribute_or_list : CFType,
+  max_results : Int64,
+) -> ODQueryRef = "objc2_ODQueryCreateWithNode"
 
+///|
 /// Creates a query with the node using the parameters provided
 ///
 /// Creates a query with the node using the supplied query parameters.  Some parameters can either be CFString or
@@ -7128,12 +10846,32 @@ extern "C" fn objc2_ffi_od_query_create_with_node(allocator : @CoreFoundation.CF
 ///             ODQueryScheduleWithRunLoop for background behavior
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerycreatewithnode(_:_:_:_:_:_:_:_:_:)
-fn objc2_ce_od_query_create_with_node(allocator? : @CoreFoundation.CFAllocator, node : ODNodeRef, record_type_or_list : CFType, attribute : @Foundation.NSString, match_type : UInt, query_value_or_list : CFType, return_attribute_or_list : CFType, max_results : Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
+fn objc2_ce_od_query_create_with_node(
+  allocator? : @CoreFoundation.CFAllocator,
+  node : ODNodeRef,
+  record_type_or_list : CFType,
+  attribute : @Foundation.NSString,
+  match_type : UInt32,
+  query_value_or_list : CFType,
+  return_attribute_or_list : CFType,
+  max_results : Int64,
+) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_query_create_with_node(objc2_allocator_raw, node, record_type_or_list, attribute.as_object(), match_type.reinterpret_as_int(), query_value_or_list, return_attribute_or_list, max_results))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_query_create_with_node(
+      objc2_allocator_raw,
+      node,
+      record_type_or_list,
+      attribute.as_object(),
+      match_type.reinterpret_as_int(),
+      query_value_or_list,
+      return_attribute_or_list,
+      max_results,
+    ),
+  )
 }
 
 ///|
@@ -7160,21 +10898,56 @@ fn objc2_ce_od_query_create_with_node(allocator? : @CoreFoundation.CFAllocator, 
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerycreatewithnode(_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType, S3 : @Objc2Runtime.IsCFType, S4 : @Objc2Runtime.IsCFType] od_query_create_with_node(allocator? : @CoreFoundation.CFAllocator, node : ODNodeRef, record_type_or_list : S2, attribute : S, match_type : UInt, query_value_or_list : S3, return_attribute_or_list : S4, max_results : Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError {
+pub fn[
+  S : @Foundation.ToNSString,
+  S2 : @Objc2Runtime.IsCFType,
+  S3 : @Objc2Runtime.IsCFType,
+  S4 : @Objc2Runtime.IsCFType,
+] od_query_create_with_node(
+  allocator? : @CoreFoundation.CFAllocator,
+  node : ODNodeRef,
+  record_type_or_list : S2,
+  attribute : S,
+  match_type : UInt32,
+  query_value_or_list : S3,
+  return_attribute_or_list : S4,
+  max_results : Int64,
+) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError {
   let record_type_or_list = record_type_or_list.as_cftype()
   let query_value_or_list = query_value_or_list.as_cftype()
   let return_attribute_or_list = return_attribute_or_list.as_cftype()
   let attribute = attribute.to_nsstring()
-  @Objc2Runtime.require_symbol("od_query_create_with_node", b"ODQueryCreateWithNode")
-  let objc2_v = objc2_ce_od_query_create_with_node(allocator?=allocator, node, record_type_or_list, attribute, match_type, query_value_or_list, return_attribute_or_list, max_results)
+  @Objc2Runtime.require_symbol(
+    "od_query_create_with_node", b"ODQueryCreateWithNode",
+  )
+  let objc2_v = objc2_ce_od_query_create_with_node(
+    allocator?,
+    node,
+    record_type_or_list,
+    attribute,
+    match_type,
+    query_value_or_list,
+    return_attribute_or_list,
+    max_results,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(allocator, record_type_or_list, attribute, query_value_or_list, return_attribute_or_list)
-extern "C" fn objc2_ffi_od_query_create_with_node_type(allocator : @CoreFoundation.CFAllocator, node_type : Int32, record_type_or_list : CFType, attribute : Object, match_type : Int32, query_value_or_list : CFType, return_attribute_or_list : CFType, max_results : Int64) -> ODQueryRef = "objc2_ODQueryCreateWithNodeType"
+extern "C" fn objc2_ffi_od_query_create_with_node_type(
+  allocator : @CoreFoundation.CFAllocator,
+  node_type : Int32,
+  record_type_or_list : CFType,
+  attribute : Object,
+  match_type : Int32,
+  query_value_or_list : CFType,
+  return_attribute_or_list : CFType,
+  max_results : Int64,
+) -> ODQueryRef = "objc2_ODQueryCreateWithNodeType"
 
+///|
 /// Creates a query object that is initialized to a particular node type.
 ///
 /// Creates a query object that is initialized to a particular node type using the supplied
@@ -7197,12 +10970,32 @@ extern "C" fn objc2_ffi_od_query_create_with_node_type(allocator : @CoreFoundati
 ///             behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerycreatewithnodetype(_:_:_:_:_:_:_:_:_:)
-fn objc2_ce_od_query_create_with_node_type(allocator? : @CoreFoundation.CFAllocator, node_type : ODNodeType, record_type_or_list : CFType, attribute : @Foundation.NSString, match_type : UInt, query_value_or_list : CFType, return_attribute_or_list : CFType, max_results : Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
+fn objc2_ce_od_query_create_with_node_type(
+  allocator? : @CoreFoundation.CFAllocator,
+  node_type : ODNodeType,
+  record_type_or_list : CFType,
+  attribute : @Foundation.NSString,
+  match_type : UInt32,
+  query_value_or_list : CFType,
+  return_attribute_or_list : CFType,
+  max_results : Int64,
+) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_query_create_with_node_type(objc2_allocator_raw, @Objc2Runtime.enum_to_i32(node_type), record_type_or_list, attribute.as_object(), match_type.reinterpret_as_int(), query_value_or_list, return_attribute_or_list, max_results))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_query_create_with_node_type(
+      objc2_allocator_raw,
+      @Objc2Runtime.enum_to_i32(node_type),
+      record_type_or_list,
+      attribute.as_object(),
+      match_type.reinterpret_as_int(),
+      query_value_or_list,
+      return_attribute_or_list,
+      max_results,
+    ),
+  )
 }
 
 ///|
@@ -7230,21 +11023,50 @@ fn objc2_ce_od_query_create_with_node_type(allocator? : @CoreFoundation.CFAlloca
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerycreatewithnodetype(_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType, S3 : @Objc2Runtime.IsCFType, S4 : @Objc2Runtime.IsCFType] od_query_create_with_node_type(allocator? : @CoreFoundation.CFAllocator, node_type : ODNodeType, record_type_or_list : S2, attribute : S, match_type : UInt, query_value_or_list : S3, return_attribute_or_list : S4, max_results : Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError {
+pub fn[
+  S : @Foundation.ToNSString,
+  S2 : @Objc2Runtime.IsCFType,
+  S3 : @Objc2Runtime.IsCFType,
+  S4 : @Objc2Runtime.IsCFType,
+] od_query_create_with_node_type(
+  allocator? : @CoreFoundation.CFAllocator,
+  node_type : ODNodeType,
+  record_type_or_list : S2,
+  attribute : S,
+  match_type : UInt32,
+  query_value_or_list : S3,
+  return_attribute_or_list : S4,
+  max_results : Int64,
+) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError {
   let record_type_or_list = record_type_or_list.as_cftype()
   let query_value_or_list = query_value_or_list.as_cftype()
   let return_attribute_or_list = return_attribute_or_list.as_cftype()
   let attribute = attribute.to_nsstring()
-  @Objc2Runtime.require_symbol("od_query_create_with_node_type", b"ODQueryCreateWithNodeType")
-  let objc2_v = objc2_ce_od_query_create_with_node_type(allocator?=allocator, node_type, record_type_or_list, attribute, match_type, query_value_or_list, return_attribute_or_list, max_results)
+  @Objc2Runtime.require_symbol(
+    "od_query_create_with_node_type", b"ODQueryCreateWithNodeType",
+  )
+  let objc2_v = objc2_ce_od_query_create_with_node_type(
+    allocator?,
+    node_type,
+    record_type_or_list,
+    attribute,
+    match_type,
+    query_value_or_list,
+    return_attribute_or_list,
+    max_results,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(query)
-extern "C" fn objc2_ffi_od_query_copy_results(query : ODQueryRef, allow_partial_results : Bool) -> @CoreFoundation.CFArray = "objc2_ODQueryCopyResults"
+extern "C" fn objc2_ffi_od_query_copy_results(
+  query : ODQueryRef,
+  allow_partial_results : Bool,
+) -> @CoreFoundation.CFArray = "objc2_ODQueryCopyResults"
 
+///|
 /// Returns results from a provided ODQueryRef synchronously
 ///
 /// Returns results from a provided ODQueryRef synchronously.  Passing false to inAllowPartialResults
@@ -7262,8 +11084,13 @@ extern "C" fn objc2_ffi_od_query_copy_results(query : ODQueryRef, allow_partial_
 ///             outError should be checked accordingly.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerycopyresults(_:_:_:)
-fn objc2_ce_od_query_copy_results(query : ODQueryRef, allow_partial_results : Bool) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_query_copy_results(query, allow_partial_results))
+fn objc2_ce_od_query_copy_results(
+  query : ODQueryRef,
+  allow_partial_results : Bool,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_query_copy_results(query, allow_partial_results),
+  )
 }
 
 ///|
@@ -7286,7 +11113,10 @@ fn objc2_ce_od_query_copy_results(query : ODQueryRef, allow_partial_results : Bo
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerycopyresults(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_query_copy_results(query : ODQueryRef, allow_partial_results : Bool) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn od_query_copy_results(
+  query : ODQueryRef,
+  allow_partial_results : Bool,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_query_copy_results", b"ODQueryCopyResults")
   let objc2_v = objc2_ce_od_query_copy_results(query, allow_partial_results)
   @Objc2Runtime.check_cferror()
@@ -7321,11 +11151,19 @@ pub extern "C" fn od_query_synchronize(query : ODQueryRef) -> Unit = "objc2_ODQu
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerysetcallback(_:_:_:)
 #borrow(query, callback, user_info)
-pub extern "C" fn od_query_set_callback(query : ODQueryRef, callback : @Objc2Runtime.Ptr, user_info : @Objc2Runtime.Ptr) -> Unit = "objc2_ODQuerySetCallback"
+pub extern "C" fn od_query_set_callback(
+  query : ODQueryRef,
+  callback : @Objc2Runtime.Ptr,
+  user_info : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_ODQuerySetCallback"
 
 ///|
 #borrow(query, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_od_query_schedule_with_run_loop(query : ODQueryRef, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_ODQueryScheduleWithRunLoop"
+extern "C" fn objc2_cfp_od_query_schedule_with_run_loop(
+  query : ODQueryRef,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : @CoreFoundation.CFString,
+) -> Unit = "objc2_ODQueryScheduleWithRunLoop"
 
 ///|
 /// Allows a query to run off of a runloop, though it will spawn a thread to handle the work
@@ -7341,14 +11179,22 @@ extern "C" fn objc2_cfp_od_query_schedule_with_run_loop(query : ODQueryRef, run_
 /// - `runLoopMode`: a CFStringRef with the runloop mode to add the ODQueryRef to
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odqueryschedulewithrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] od_query_schedule_with_run_loop(query : ODQueryRef, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] od_query_schedule_with_run_loop(
+  query : ODQueryRef,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   objc2_cfp_od_query_schedule_with_run_loop(query, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(query, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_od_query_unschedule_from_run_loop(query : ODQueryRef, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_ODQueryUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_od_query_unschedule_from_run_loop(
+  query : ODQueryRef,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : @CoreFoundation.CFString,
+) -> Unit = "objc2_ODQueryUnscheduleFromRunLoop"
 
 ///|
 /// Removes the ODQueryRef from the provided runloop
@@ -7361,15 +11207,23 @@ extern "C" fn objc2_cfp_od_query_unschedule_from_run_loop(query : ODQueryRef, ru
 /// - `runLoopMode`: a CFStringRef of the mode to remove the ODQuery from
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odqueryunschedulefromrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] od_query_unschedule_from_run_loop(query : ODQueryRef, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] od_query_unschedule_from_run_loop(
+  query : ODQueryRef,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   objc2_cfp_od_query_unschedule_from_run_loop(query, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(query, queue)
-extern "C" fn objc2_ffi_od_query_set_dispatch_queue(query : ODQueryRef, queue : Object) -> Unit = "objc2_ODQuerySetDispatchQueue"
+extern "C" fn objc2_ffi_od_query_set_dispatch_queue(
+  query : ODQueryRef,
+  queue : Object,
+) -> Unit = "objc2_ODQuerySetDispatchQueue"
 
+///|
 /// Performs the query and sends the results using the specified dispatch queue
 ///
 /// Schedule the query to run and deliver its results using the specified dispatch queue.
@@ -7381,14 +11235,20 @@ extern "C" fn objc2_ffi_od_query_set_dispatch_queue(query : ODQueryRef, queue : 
 /// - `queue`: a dispatch queue to receive the query results
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerysetdispatchqueue(_:_:)
-pub fn od_query_set_dispatch_queue(query : ODQueryRef, queue : @Dispatch.DispatchQueue) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_query_set_dispatch_queue", b"ODQuerySetDispatchQueue")
+pub fn od_query_set_dispatch_queue(
+  query : ODQueryRef,
+  queue : @Dispatch.DispatchQueue,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_query_set_dispatch_queue", b"ODQuerySetDispatchQueue",
+  )
   objc2_ffi_od_query_set_dispatch_queue(query, queue.as_object())
 }
 
 ///|
 extern "C" fn objc2_ffi_od_record_get_type_id() -> Int64 = "objc2_ODRecordGetTypeID"
 
+///|
 /// Standard GetTypeID function support for CF-based objects
 ///
 /// Returns the typeID for the ODRecord object
@@ -7398,7 +11258,7 @@ extern "C" fn objc2_ffi_od_record_get_type_id() -> Int64 = "objc2_ODRecordGetTyp
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordgettypeid()
 pub fn od_record_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_record_get_type_id", b"ODRecordGetTypeID")
-  (objc2_ffi_od_record_get_type_id()).reinterpret_as_uint64()
+  objc2_ffi_od_record_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
@@ -7424,25 +11284,46 @@ pub fn od_record_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetnodecredentials(_:_:_:_:)
 #borrow(record, username, password)
-extern "C" fn objc2_ce_od_record_set_node_credentials(record : ODRecordRef, username : @CoreFoundation.CFString, password : @CoreFoundation.CFString) -> Bool = "objc2_ODRecordSetNodeCredentials"
+extern "C" fn objc2_ce_od_record_set_node_credentials(
+  record : ODRecordRef,
+  username : @CoreFoundation.CFString,
+  password : @CoreFoundation.CFString,
+) -> Bool = "objc2_ODRecordSetNodeCredentials"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_record_set_node_credentials(record : ODRecordRef, username : S, password : S2) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_record_set_node_credentials(
+  record : ODRecordRef,
+  username : S,
+  password : S2,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let username = username.as_cfstring()
   let password = password.as_cfstring()
-  @Objc2Runtime.require_symbol("od_record_set_node_credentials", b"ODRecordSetNodeCredentials")
-  let objc2_v = objc2_ce_od_record_set_node_credentials(record, username, password)
+  @Objc2Runtime.require_symbol(
+    "od_record_set_node_credentials", b"ODRecordSetNodeCredentials",
+  )
+  let objc2_v = objc2_ce_od_record_set_node_credentials(
+    record, username, password,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(record, record_type, auth_type, auth_items)
-extern "C" fn objc2_multi_od_record_set_node_credentials_extended(record : ODRecordRef, record_type : Object, auth_type : Object, auth_items : @CoreFoundation.CFArray) -> @CoreFoundation.CFArray = "objc2_ODRecordSetNodeCredentialsExtended"
+extern "C" fn objc2_multi_od_record_set_node_credentials_extended(
+  record : ODRecordRef,
+  record_type : Object,
+  auth_type : Object,
+  auth_items : @CoreFoundation.CFArray,
+) -> @CoreFoundation.CFArray = "objc2_ODRecordSetNodeCredentialsExtended"
 
-extern "C" fn objc2_lane_od_record_set_node_credentials_extended_1(idx : Int) -> ODContextRef = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_od_record_set_node_credentials_extended_1(
+  idx : Int32,
+) -> ODContextRef = "objc2_lane_ptr"
 
+///|
 /// Similar to calling ODNodeSetCredentialsExtended except credentials are only set for this particular record's
 ///             node
 ///
@@ -7464,12 +11345,28 @@ extern "C" fn objc2_lane_od_record_set_node_credentials_extended_1(idx : Int) ->
 ///             and outContext set for any needed continuation.  Upon failure the original node will still be intact.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetnodecredentialsextended(_:_:_:_:_:_:_:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @CoreFoundation.AsCFArray] od_record_set_node_credentials_extended(record : ODRecordRef, record_type : S, auth_type : S2, auth_items : S3) -> (@CoreFoundation.CFArray, ODContextRef) raise @Objc2Runtime.CocoaError {
+pub fn[
+  S : @Foundation.ToNSString,
+  S2 : @Foundation.ToNSString,
+  S3 : @CoreFoundation.AsCFArray,
+] od_record_set_node_credentials_extended(
+  record : ODRecordRef,
+  record_type : S,
+  auth_type : S2,
+  auth_items : S3,
+) -> (@CoreFoundation.CFArray, ODContextRef) raise @Objc2Runtime.CocoaError {
   let auth_items = auth_items.as_cfarray()
   let record_type = record_type.to_nsstring()
   let auth_type = auth_type.to_nsstring()
-  @Objc2Runtime.require_symbol("od_record_set_node_credentials_extended", b"ODRecordSetNodeCredentialsExtended")
-  let r0 = objc2_multi_od_record_set_node_credentials_extended(record, record_type.as_object(), auth_type.as_object(), auth_items)
+  @Objc2Runtime.require_symbol(
+    "od_record_set_node_credentials_extended", b"ODRecordSetNodeCredentialsExtended",
+  )
+  let r0 = objc2_multi_od_record_set_node_credentials_extended(
+    record,
+    record_type.as_object(),
+    auth_type.as_object(),
+    auth_items,
+  )
   (r0, objc2_lane_od_record_set_node_credentials_extended_1(1))
 }
 
@@ -7482,22 +11379,36 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @CoreFounda
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetnodecredentialsusingkerberoscache
 #borrow(record, cache_name)
-extern "C" fn objc2_ce_od_record_set_node_credentials_using_kerberos_cache(record : ODRecordRef, cache_name : @CoreFoundation.CFString) -> Bool = "objc2_ODRecordSetNodeCredentialsUsingKerberosCache"
+extern "C" fn objc2_ce_od_record_set_node_credentials_using_kerberos_cache(
+  record : ODRecordRef,
+  cache_name : @CoreFoundation.CFString,
+) -> Bool = "objc2_ODRecordSetNodeCredentialsUsingKerberosCache"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString] od_record_set_node_credentials_using_kerberos_cache(record : ODRecordRef, cache_name : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] od_record_set_node_credentials_using_kerberos_cache(
+  record : ODRecordRef,
+  cache_name : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let cache_name = cache_name.as_cfstring()
-  @Objc2Runtime.require_symbol("od_record_set_node_credentials_using_kerberos_cache", b"ODRecordSetNodeCredentialsUsingKerberosCache")
-  let objc2_v = objc2_ce_od_record_set_node_credentials_using_kerberos_cache(record, cache_name)
+  @Objc2Runtime.require_symbol(
+    "od_record_set_node_credentials_using_kerberos_cache", b"ODRecordSetNodeCredentialsUsingKerberosCache",
+  )
+  let objc2_v = objc2_ce_od_record_set_node_credentials_using_kerberos_cache(
+    record, cache_name,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(allocator, record)
-extern "C" fn objc2_ffi_od_record_copy_password_policy(allocator : @CoreFoundation.CFAllocator, record : ODRecordRef) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyPasswordPolicy"
+extern "C" fn objc2_ffi_od_record_copy_password_policy(
+  allocator : @CoreFoundation.CFAllocator,
+  record : ODRecordRef,
+) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyPasswordPolicy"
 
+///|
 /// Returns a CFDictionaryRef of the effective policy for the user if available
 ///
 /// Returns a CFDictionaryRef of the effective policy for the user if available
@@ -7512,12 +11423,17 @@ extern "C" fn objc2_ffi_od_record_copy_password_policy(allocator : @CoreFoundati
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypasswordpolicy
-fn objc2_ce_od_record_copy_password_policy(allocator? : @CoreFoundation.CFAllocator, record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+fn objc2_ce_od_record_copy_password_policy(
+  allocator? : @CoreFoundation.CFAllocator,
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_record_copy_password_policy(objc2_allocator_raw, record))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_record_copy_password_policy(objc2_allocator_raw, record),
+  )
 }
 
 ///|
@@ -7537,9 +11453,14 @@ fn objc2_ce_od_record_copy_password_policy(allocator? : @CoreFoundation.CFAlloca
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypasswordpolicy
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_copy_password_policy(allocator? : @CoreFoundation.CFAllocator, record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_copy_password_policy", b"ODRecordCopyPasswordPolicy")
-  let objc2_v = objc2_ce_od_record_copy_password_policy(allocator?=allocator, record)
+pub fn od_record_copy_password_policy(
+  allocator? : @CoreFoundation.CFAllocator,
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_copy_password_policy", b"ODRecordCopyPasswordPolicy",
+  )
+  let objc2_v = objc2_ce_od_record_copy_password_policy(allocator?, record)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -7558,13 +11479,21 @@ pub fn od_record_copy_password_policy(allocator? : @CoreFoundation.CFAllocator, 
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordverifypassword(_:_:_:)
 #borrow(record, password)
-extern "C" fn objc2_ce_od_record_verify_password(record : ODRecordRef, password : @CoreFoundation.CFString) -> Bool = "objc2_ODRecordVerifyPassword"
+extern "C" fn objc2_ce_od_record_verify_password(
+  record : ODRecordRef,
+  password : @CoreFoundation.CFString,
+) -> Bool = "objc2_ODRecordVerifyPassword"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString] od_record_verify_password(record : ODRecordRef, password : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] od_record_verify_password(
+  record : ODRecordRef,
+  password : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let password = password.as_cfstring()
-  @Objc2Runtime.require_symbol("od_record_verify_password", b"ODRecordVerifyPassword")
+  @Objc2Runtime.require_symbol(
+    "od_record_verify_password", b"ODRecordVerifyPassword",
+  )
   let objc2_v = objc2_ce_od_record_verify_password(record, password)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -7572,10 +11501,18 @@ pub fn[S : @CoreFoundation.AsCFString] od_record_verify_password(record : ODReco
 
 ///|
 #borrow(record, auth_type, auth_items)
-extern "C" fn objc2_multi_od_record_verify_password_extended(record : ODRecordRef, auth_type : Object, auth_items : @CoreFoundation.CFArray) -> @CoreFoundation.CFArray = "objc2_ODRecordVerifyPasswordExtended"
+extern "C" fn objc2_multi_od_record_verify_password_extended(
+  record : ODRecordRef,
+  auth_type : Object,
+  auth_items : @CoreFoundation.CFArray,
+) -> @CoreFoundation.CFArray = "objc2_ODRecordVerifyPasswordExtended"
 
-extern "C" fn objc2_lane_od_record_verify_password_extended_1(idx : Int) -> ODContextRef = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_od_record_verify_password_extended_1(
+  idx : Int32,
+) -> ODContextRef = "objc2_lane_ptr"
 
+///|
 /// Allows use of other Open Directory types of authentications to verify a record password
 ///
 /// Allows the caller to use other types of authentications that are available in Open Directory, that may
@@ -7595,11 +11532,21 @@ extern "C" fn objc2_lane_od_record_verify_password_extended_1(idx : Int) -> ODCo
 ///             eNotHandledByThisNode or eNotYetImplemented may be returned.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordverifypasswordextended(_:_:_:_:_:_:)
-pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFArray] od_record_verify_password_extended(record : ODRecordRef, auth_type : S, auth_items : S2) -> (@CoreFoundation.CFArray, ODContextRef) raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFArray] od_record_verify_password_extended(
+  record : ODRecordRef,
+  auth_type : S,
+  auth_items : S2,
+) -> (@CoreFoundation.CFArray, ODContextRef) raise @Objc2Runtime.CocoaError {
   let auth_items = auth_items.as_cfarray()
   let auth_type = auth_type.to_nsstring()
-  @Objc2Runtime.require_symbol("od_record_verify_password_extended", b"ODRecordVerifyPasswordExtended")
-  let r0 = objc2_multi_od_record_verify_password_extended(record, auth_type.as_object(), auth_items)
+  @Objc2Runtime.require_symbol(
+    "od_record_verify_password_extended", b"ODRecordVerifyPasswordExtended",
+  )
+  let r0 = objc2_multi_od_record_verify_password_extended(
+    record,
+    auth_type.as_object(),
+    auth_items,
+  )
   (r0, objc2_lane_od_record_verify_password_extended_1(1))
 }
 
@@ -7619,15 +11566,27 @@ pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFArray] od_record_ver
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordchangepassword(_:_:_:_:)
 #borrow(record, old_password, new_password)
-extern "C" fn objc2_ce_od_record_change_password(record : ODRecordRef, old_password : @CoreFoundation.CFString, new_password : @CoreFoundation.CFString) -> Bool = "objc2_ODRecordChangePassword"
+extern "C" fn objc2_ce_od_record_change_password(
+  record : ODRecordRef,
+  old_password : @CoreFoundation.CFString,
+  new_password : @CoreFoundation.CFString,
+) -> Bool = "objc2_ODRecordChangePassword"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_record_change_password(record : ODRecordRef, old_password : S, new_password : S2) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_record_change_password(
+  record : ODRecordRef,
+  old_password : S,
+  new_password : S2,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let old_password = old_password.as_cfstring()
   let new_password = new_password.as_cfstring()
-  @Objc2Runtime.require_symbol("od_record_change_password", b"ODRecordChangePassword")
-  let objc2_v = objc2_ce_od_record_change_password(record, old_password, new_password)
+  @Objc2Runtime.require_symbol(
+    "od_record_change_password", b"ODRecordChangePassword",
+  )
+  let objc2_v = objc2_ce_od_record_change_password(
+    record, old_password, new_password,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -7644,7 +11603,9 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_recor
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordgetrecordtype(_:)
 #borrow(record)
-pub extern "C" fn od_record_get_record_type(record : ODRecordRef) -> @CoreFoundation.CFString = "objc2_ODRecordGetRecordType"
+pub extern "C" fn od_record_get_record_type(
+  record : ODRecordRef,
+) -> @CoreFoundation.CFString = "objc2_ODRecordGetRecordType"
 
 ///|
 /// Returns the official record name of an ODRecordRef
@@ -7659,12 +11620,18 @@ pub extern "C" fn od_record_get_record_type(record : ODRecordRef) -> @CoreFounda
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordgetrecordname(_:)
 #borrow(record)
-pub extern "C" fn od_record_get_record_name(record : ODRecordRef) -> @CoreFoundation.CFString = "objc2_ODRecordGetRecordName"
+pub extern "C" fn od_record_get_record_name(
+  record : ODRecordRef,
+) -> @CoreFoundation.CFString = "objc2_ODRecordGetRecordName"
 
 ///|
 #borrow(record, attribute)
-extern "C" fn objc2_ffi_od_record_copy_values(record : ODRecordRef, attribute : Object) -> @CoreFoundation.CFArray = "objc2_ODRecordCopyValues"
+extern "C" fn objc2_ffi_od_record_copy_values(
+  record : ODRecordRef,
+  attribute : Object,
+) -> @CoreFoundation.CFArray = "objc2_ODRecordCopyValues"
 
+///|
 /// Returns the value of an attribute as an array of CFStringRef or CFDataRef types
 ///
 /// Returns the value of an attribute as an array of CFStringRef or CFDataRef, depending on
@@ -7680,8 +11647,13 @@ extern "C" fn objc2_ffi_od_record_copy_values(record : ODRecordRef, attribute : 
 /// Returns: a CFArrayRef of the attribute requested if possible, or NULL if the attribute doesn't exist
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopyvalues(_:_:_:)
-fn objc2_ce_od_record_copy_values(record : ODRecordRef, attribute : @Foundation.NSString) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_record_copy_values(record, attribute.as_object()))
+fn objc2_ce_od_record_copy_values(
+  record : ODRecordRef,
+  attribute : @Foundation.NSString,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_record_copy_values(record, attribute.as_object()),
+  )
 }
 
 ///|
@@ -7702,7 +11674,10 @@ fn objc2_ce_od_record_copy_values(record : ODRecordRef, attribute : @Foundation.
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopyvalues(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString] od_record_copy_values(record : ODRecordRef, attribute : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] od_record_copy_values(
+  record : ODRecordRef,
+  attribute : S,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let attribute = attribute.to_nsstring()
   @Objc2Runtime.require_symbol("od_record_copy_values", b"ODRecordCopyValues")
   let objc2_v = objc2_ce_od_record_copy_values(record, attribute)
@@ -7712,8 +11687,13 @@ pub fn[S : @Foundation.ToNSString] od_record_copy_values(record : ODRecordRef, a
 
 ///|
 #borrow(record, attribute, value_or_values)
-extern "C" fn objc2_ffi_od_record_set_value(record : ODRecordRef, attribute : Object, value_or_values : CFType) -> Bool = "objc2_ODRecordSetValue"
+extern "C" fn objc2_ffi_od_record_set_value(
+  record : ODRecordRef,
+  attribute : Object,
+  value_or_values : CFType,
+) -> Bool = "objc2_ODRecordSetValue"
 
+///|
 /// Will take a CFDataRef or CFStringRef or a CFArrayRef of either type and set it for the attribute
 ///
 /// Will take a CFDataRef or CFStringRef or a CFArrayRef of either type and set it for the attribute.
@@ -7731,7 +11711,11 @@ extern "C" fn objc2_ffi_od_record_set_value(record : ODRecordRef, attribute : Ob
 /// Returns: returns true on success, otherwise outError can be checked for details
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetvalue(_:_:_:_:)
-fn objc2_ce_od_record_set_value(record : ODRecordRef, attribute : @Foundation.NSString, value_or_values : CFType) -> Bool {
+fn objc2_ce_od_record_set_value(
+  record : ODRecordRef,
+  attribute : @Foundation.NSString,
+  value_or_values : CFType,
+) -> Bool {
   objc2_ffi_od_record_set_value(record, attribute.as_object(), value_or_values)
 }
 
@@ -7755,7 +11739,11 @@ fn objc2_ce_od_record_set_value(record : ODRecordRef, attribute : @Foundation.NS
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetvalue(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_set_value(record : ODRecordRef, attribute : S, value_or_values : S2) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_set_value(
+  record : ODRecordRef,
+  attribute : S,
+  value_or_values : S2,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let value_or_values = value_or_values.as_cftype()
   let attribute = attribute.to_nsstring()
   @Objc2Runtime.require_symbol("od_record_set_value", b"ODRecordSetValue")
@@ -7766,8 +11754,13 @@ pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_set_va
 
 ///|
 #borrow(record, attribute, value)
-extern "C" fn objc2_ffi_od_record_add_value(record : ODRecordRef, attribute : Object, value : CFType) -> Bool = "objc2_ODRecordAddValue"
+extern "C" fn objc2_ffi_od_record_add_value(
+  record : ODRecordRef,
+  attribute : Object,
+  value : CFType,
+) -> Bool = "objc2_ODRecordAddValue"
 
+///|
 /// Adds a value to an attribute
 ///
 /// Adds a value to an attribute.
@@ -7781,7 +11774,11 @@ extern "C" fn objc2_ffi_od_record_add_value(record : ODRecordRef, attribute : Ob
 /// Returns: returns true on success, otherwise outError can be checked for details
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordaddvalue(_:_:_:_:)
-fn objc2_ce_od_record_add_value(record : ODRecordRef, attribute : @Foundation.NSString, value : CFType) -> Bool {
+fn objc2_ce_od_record_add_value(
+  record : ODRecordRef,
+  attribute : @Foundation.NSString,
+  value : CFType,
+) -> Bool {
   objc2_ffi_od_record_add_value(record, attribute.as_object(), value)
 }
 
@@ -7801,7 +11798,11 @@ fn objc2_ce_od_record_add_value(record : ODRecordRef, attribute : @Foundation.NS
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordaddvalue(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_add_value(record : ODRecordRef, attribute : S, value : S2) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_add_value(
+  record : ODRecordRef,
+  attribute : S,
+  value : S2,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let value = value.as_cftype()
   let attribute = attribute.to_nsstring()
   @Objc2Runtime.require_symbol("od_record_add_value", b"ODRecordAddValue")
@@ -7812,8 +11813,13 @@ pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_add_va
 
 ///|
 #borrow(record, attribute, value)
-extern "C" fn objc2_ffi_od_record_remove_value(record : ODRecordRef, attribute : Object, value : CFType) -> Bool = "objc2_ODRecordRemoveValue"
+extern "C" fn objc2_ffi_od_record_remove_value(
+  record : ODRecordRef,
+  attribute : Object,
+  value : CFType,
+) -> Bool = "objc2_ODRecordRemoveValue"
 
+///|
 /// Removes a particular value from an attribute.
 ///
 /// Removes a particular value from an attribute.
@@ -7828,7 +11834,11 @@ extern "C" fn objc2_ffi_od_record_remove_value(record : ODRecordRef, attribute :
 /// Returns: returns true on success, otherwise outError can be checked for details
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordremovevalue(_:_:_:_:)
-fn objc2_ce_od_record_remove_value(record : ODRecordRef, attribute : @Foundation.NSString, value : CFType) -> Bool {
+fn objc2_ce_od_record_remove_value(
+  record : ODRecordRef,
+  attribute : @Foundation.NSString,
+  value : CFType,
+) -> Bool {
   objc2_ffi_od_record_remove_value(record, attribute.as_object(), value)
 }
 
@@ -7849,7 +11859,11 @@ fn objc2_ce_od_record_remove_value(record : ODRecordRef, attribute : @Foundation
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordremovevalue(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_remove_value(record : ODRecordRef, attribute : S, value : S2) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_remove_value(
+  record : ODRecordRef,
+  attribute : S,
+  value : S2,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let value = value.as_cftype()
   let attribute = attribute.to_nsstring()
   @Objc2Runtime.require_symbol("od_record_remove_value", b"ODRecordRemoveValue")
@@ -7860,8 +11874,12 @@ pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_remove
 
 ///|
 #borrow(record, attributes)
-extern "C" fn objc2_ffi_od_record_copy_details(record : ODRecordRef, attributes : @CoreFoundation.CFArray) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyDetails"
+extern "C" fn objc2_ffi_od_record_copy_details(
+  record : ODRecordRef,
+  attributes : @CoreFoundation.CFArray,
+) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyDetails"
 
+///|
 /// Returns the attributes and values in the form of a key-value pair set for this record.
 ///
 /// Returns the attributes and values in the form of a key-value pair set for this record.  The key is a
@@ -7879,8 +11897,13 @@ extern "C" fn objc2_ffi_od_record_copy_details(record : ODRecordRef, attributes 
 /// Returns: a CFDictionaryRef of the attributes for the record
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopydetails(_:_:_:)
-fn objc2_ce_od_record_copy_details(record : ODRecordRef, attributes : @CoreFoundation.CFArray) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_record_copy_details(record, attributes))
+fn objc2_ce_od_record_copy_details(
+  record : ODRecordRef,
+  attributes : @CoreFoundation.CFArray,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_record_copy_details(record, attributes),
+  )
 }
 
 ///|
@@ -7903,7 +11926,10 @@ fn objc2_ce_od_record_copy_details(record : ODRecordRef, attributes : @CoreFound
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopydetails(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFArray] od_record_copy_details(record : ODRecordRef, attributes : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFArray] od_record_copy_details(
+  record : ODRecordRef,
+  attributes : S,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   let attributes = attributes.as_cfarray()
   @Objc2Runtime.require_symbol("od_record_copy_details", b"ODRecordCopyDetails")
   let objc2_v = objc2_ce_od_record_copy_details(record, attributes)
@@ -7929,7 +11955,9 @@ extern "C" fn objc2_ce_od_record_synchronize(record : ODRecordRef) -> Bool = "ob
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_synchronize(record : ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn od_record_synchronize(
+  record : ODRecordRef,
+) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_record_synchronize", b"ODRecordSynchronize")
   let objc2_v = objc2_ce_od_record_synchronize(record)
   @Objc2Runtime.check_cferror()
@@ -7954,7 +11982,9 @@ extern "C" fn objc2_ce_od_record_delete(record : ODRecordRef) -> Bool = "objc2_O
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_delete(record : ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn od_record_delete(
+  record : ODRecordRef,
+) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_record_delete", b"ODRecordDelete")
   let objc2_v = objc2_ce_od_record_delete(record)
   @Objc2Runtime.check_cferror()
@@ -7978,11 +12008,17 @@ pub fn od_record_delete(record : ODRecordRef) -> Bool raise @Objc2Runtime.CocoaE
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordaddmember(_:_:_:)
 #borrow(group, member_)
-extern "C" fn objc2_ce_od_record_add_member(group : ODRecordRef, member_ : ODRecordRef) -> Bool = "objc2_ODRecordAddMember"
+extern "C" fn objc2_ce_od_record_add_member(
+  group : ODRecordRef,
+  member_ : ODRecordRef,
+) -> Bool = "objc2_ODRecordAddMember"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_add_member(group : ODRecordRef, member_ : ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn od_record_add_member(
+  group : ODRecordRef,
+  member_ : ODRecordRef,
+) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_record_add_member", b"ODRecordAddMember")
   let objc2_v = objc2_ce_od_record_add_member(group, member_)
   @Objc2Runtime.check_cferror()
@@ -8004,12 +12040,20 @@ pub fn od_record_add_member(group : ODRecordRef, member_ : ODRecordRef) -> Bool 
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordremovemember(_:_:_:)
 #borrow(group, member_)
-extern "C" fn objc2_ce_od_record_remove_member(group : ODRecordRef, member_ : ODRecordRef) -> Bool = "objc2_ODRecordRemoveMember"
+extern "C" fn objc2_ce_od_record_remove_member(
+  group : ODRecordRef,
+  member_ : ODRecordRef,
+) -> Bool = "objc2_ODRecordRemoveMember"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_remove_member(group : ODRecordRef, member_ : ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_remove_member", b"ODRecordRemoveMember")
+pub fn od_record_remove_member(
+  group : ODRecordRef,
+  member_ : ODRecordRef,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_remove_member", b"ODRecordRemoveMember",
+  )
   let objc2_v = objc2_ce_od_record_remove_member(group, member_)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8031,12 +12075,20 @@ pub fn od_record_remove_member(group : ODRecordRef, member_ : ODRecordRef) -> Bo
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcontainsmember(_:_:_:)
 #borrow(group, member_)
-extern "C" fn objc2_ce_od_record_contains_member(group : ODRecordRef, member_ : ODRecordRef) -> Bool = "objc2_ODRecordContainsMember"
+extern "C" fn objc2_ce_od_record_contains_member(
+  group : ODRecordRef,
+  member_ : ODRecordRef,
+) -> Bool = "objc2_ODRecordContainsMember"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_contains_member(group : ODRecordRef, member_ : ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_contains_member", b"ODRecordContainsMember")
+pub fn od_record_contains_member(
+  group : ODRecordRef,
+  member_ : ODRecordRef,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_contains_member", b"ODRecordContainsMember",
+  )
   let objc2_v = objc2_ce_od_record_contains_member(group, member_)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8044,8 +12096,11 @@ pub fn od_record_contains_member(group : ODRecordRef, member_ : ODRecordRef) -> 
 
 ///|
 #borrow(record)
-extern "C" fn objc2_ffi_od_record_copy_policies(record : ODRecordRef) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyPolicies"
+extern "C" fn objc2_ffi_od_record_copy_policies(
+  record : ODRecordRef,
+) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyPolicies"
 
+///|
 /// This will copy any policies configured for the record.
 ///
 /// This will copy any policies configured for the record.
@@ -8059,7 +12114,9 @@ extern "C" fn objc2_ffi_od_record_copy_policies(record : ODRecordRef) -> @CoreFo
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypolicies(_:_:)
-fn objc2_ce_od_record_copy_policies(record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+fn objc2_ce_od_record_copy_policies(
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_record_copy_policies(record))
 }
 
@@ -8079,8 +12136,12 @@ fn objc2_ce_od_record_copy_policies(record : ODRecordRef) -> @Objc2Runtime.CFRet
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_copy_policies(record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_copy_policies", b"ODRecordCopyPolicies")
+pub fn od_record_copy_policies(
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_copy_policies", b"ODRecordCopyPolicies",
+  )
   let objc2_v = objc2_ce_od_record_copy_policies(record)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8088,8 +12149,11 @@ pub fn od_record_copy_policies(record : ODRecordRef) -> @Objc2Runtime.CFRetained
 
 ///|
 #borrow(record)
-extern "C" fn objc2_ffi_od_record_copy_effective_policies(record : ODRecordRef) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyEffectivePolicies"
+extern "C" fn objc2_ffi_od_record_copy_effective_policies(
+  record : ODRecordRef,
+) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyEffectivePolicies"
 
+///|
 /// This will copy the effective policies for the record (merging any node-level policies).
 ///
 /// This will copy the effective policies for the record (merging any node-level policies).
@@ -8103,8 +12167,12 @@ extern "C" fn objc2_ffi_od_record_copy_effective_policies(record : ODRecordRef) 
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopyeffectivepolicies(_:_:)
-fn objc2_ce_od_record_copy_effective_policies(record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_record_copy_effective_policies(record))
+fn objc2_ce_od_record_copy_effective_policies(
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_record_copy_effective_policies(record),
+  )
 }
 
 ///|
@@ -8123,8 +12191,12 @@ fn objc2_ce_od_record_copy_effective_policies(record : ODRecordRef) -> @Objc2Run
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopyeffectivepolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_copy_effective_policies(record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_copy_effective_policies", b"ODRecordCopyEffectivePolicies")
+pub fn od_record_copy_effective_policies(
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_copy_effective_policies", b"ODRecordCopyEffectivePolicies",
+  )
   let objc2_v = objc2_ce_od_record_copy_effective_policies(record)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8132,8 +12204,11 @@ pub fn od_record_copy_effective_policies(record : ODRecordRef) -> @Objc2Runtime.
 
 ///|
 #borrow(record)
-extern "C" fn objc2_ffi_od_record_copy_supported_policies(record : ODRecordRef) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopySupportedPolicies"
+extern "C" fn objc2_ffi_od_record_copy_supported_policies(
+  record : ODRecordRef,
+) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopySupportedPolicies"
 
+///|
 /// This will return a dictionary of supported policies.
 ///
 /// This will return a dictionary of supported policies, if appropriate, the value will be the maximum value allowed
@@ -8149,8 +12224,12 @@ extern "C" fn objc2_ffi_od_record_copy_supported_policies(record : ODRecordRef) 
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopysupportedpolicies(_:_:)
-fn objc2_ce_od_record_copy_supported_policies(record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_record_copy_supported_policies(record))
+fn objc2_ce_od_record_copy_supported_policies(
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_record_copy_supported_policies(record),
+  )
 }
 
 ///|
@@ -8171,8 +12250,12 @@ fn objc2_ce_od_record_copy_supported_policies(record : ODRecordRef) -> @Objc2Run
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopysupportedpolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_copy_supported_policies(record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_copy_supported_policies", b"ODRecordCopySupportedPolicies")
+pub fn od_record_copy_supported_policies(
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_copy_supported_policies", b"ODRecordCopySupportedPolicies",
+  )
   let objc2_v = objc2_ce_od_record_copy_supported_policies(record)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8194,11 +12277,17 @@ pub fn od_record_copy_supported_policies(record : ODRecordRef) -> @Objc2Runtime.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetpolicies(_:_:_:)
 #borrow(record, policies)
-extern "C" fn objc2_ce_od_record_set_policies(record : ODRecordRef, policies : @CoreFoundation.CFDictionary) -> Bool = "objc2_ODRecordSetPolicies"
+extern "C" fn objc2_ce_od_record_set_policies(
+  record : ODRecordRef,
+  policies : @CoreFoundation.CFDictionary,
+) -> Bool = "objc2_ODRecordSetPolicies"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFDictionary] od_record_set_policies(record : ODRecordRef, policies : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] od_record_set_policies(
+  record : ODRecordRef,
+  policies : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policies = policies.as_cfdictionary()
   @Objc2Runtime.require_symbol("od_record_set_policies", b"ODRecordSetPolicies")
   let objc2_v = objc2_ce_od_record_set_policies(record, policies)
@@ -8208,8 +12297,13 @@ pub fn[S : @CoreFoundation.AsCFDictionary] od_record_set_policies(record : ODRec
 
 ///|
 #borrow(record, policy, value)
-extern "C" fn objc2_ffi_od_record_set_policy(record : ODRecordRef, policy : Object, value : CFType) -> Bool = "objc2_ODRecordSetPolicy"
+extern "C" fn objc2_ffi_od_record_set_policy(
+  record : ODRecordRef,
+  policy : Object,
+  value : CFType,
+) -> Bool = "objc2_ODRecordSetPolicy"
 
+///|
 /// This will set a specific policy setting for the record.
 ///
 /// This will set a specific policy setting for the record.
@@ -8225,7 +12319,11 @@ extern "C" fn objc2_ffi_od_record_set_policy(record : ODRecordRef, policy : Obje
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetpolicy(_:_:_:_:)
-fn objc2_ce_od_record_set_policy(record : ODRecordRef, policy : @Foundation.NSString, value : CFType) -> Bool {
+fn objc2_ce_od_record_set_policy(
+  record : ODRecordRef,
+  policy : @Foundation.NSString,
+  value : CFType,
+) -> Bool {
   objc2_ffi_od_record_set_policy(record, policy.as_object(), value)
 }
 
@@ -8247,7 +12345,11 @@ fn objc2_ce_od_record_set_policy(record : ODRecordRef, policy : @Foundation.NSSt
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetpolicy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_set_policy(record : ODRecordRef, policy : S, value : S2) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_set_policy(
+  record : ODRecordRef,
+  policy : S,
+  value : S2,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let value = value.as_cftype()
   let policy = policy.to_nsstring()
   @Objc2Runtime.require_symbol("od_record_set_policy", b"ODRecordSetPolicy")
@@ -8258,8 +12360,12 @@ pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_set_po
 
 ///|
 #borrow(record, policy)
-extern "C" fn objc2_ffi_od_record_remove_policy(record : ODRecordRef, policy : Object) -> Bool = "objc2_ODRecordRemovePolicy"
+extern "C" fn objc2_ffi_od_record_remove_policy(
+  record : ODRecordRef,
+  policy : Object,
+) -> Bool = "objc2_ODRecordRemovePolicy"
 
+///|
 /// This will remove a specific policy setting from the record.
 ///
 /// This will remove a specific policy setting from the record.
@@ -8274,7 +12380,10 @@ extern "C" fn objc2_ffi_od_record_remove_policy(record : ODRecordRef, policy : O
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordremovepolicy(_:_:_:)
-fn objc2_ce_od_record_remove_policy(record : ODRecordRef, policy : @Foundation.NSString) -> Bool {
+fn objc2_ce_od_record_remove_policy(
+  record : ODRecordRef,
+  policy : @Foundation.NSString,
+) -> Bool {
   objc2_ffi_od_record_remove_policy(record, policy.as_object())
 }
 
@@ -8295,9 +12404,14 @@ fn objc2_ce_od_record_remove_policy(record : ODRecordRef, policy : @Foundation.N
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordremovepolicy(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString] od_record_remove_policy(record : ODRecordRef, policy : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] od_record_remove_policy(
+  record : ODRecordRef,
+  policy : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policy = policy.to_nsstring()
-  @Objc2Runtime.require_symbol("od_record_remove_policy", b"ODRecordRemovePolicy")
+  @Objc2Runtime.require_symbol(
+    "od_record_remove_policy", b"ODRecordRemovePolicy",
+  )
   let objc2_v = objc2_ce_od_record_remove_policy(record, policy)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8305,8 +12419,13 @@ pub fn[S : @Foundation.ToNSString] od_record_remove_policy(record : ODRecordRef,
 
 ///|
 #borrow(record, policy, category)
-extern "C" fn objc2_ffi_od_record_add_account_policy(record : ODRecordRef, policy : @CoreFoundation.CFDictionary, category : Object) -> Bool = "objc2_ODRecordAddAccountPolicy"
+extern "C" fn objc2_ffi_od_record_add_account_policy(
+  record : ODRecordRef,
+  policy : @CoreFoundation.CFDictionary,
+  category : Object,
+) -> Bool = "objc2_ODRecordAddAccountPolicy"
 
+///|
 /// This will add an account policy to the record for the specified category.
 ///
 /// This will add an account policy to the record for the specified category.
@@ -8330,7 +12449,11 @@ extern "C" fn objc2_ffi_od_record_add_account_policy(record : ODRecordRef, polic
 /// Returns: a bool which signifies if the policy addition succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordaddaccountpolicy(_:_:_:_:)
-fn objc2_ce_od_record_add_account_policy(record : ODRecordRef, policy : @CoreFoundation.CFDictionary, category : @Foundation.NSString) -> Bool {
+fn objc2_ce_od_record_add_account_policy(
+  record : ODRecordRef,
+  policy : @CoreFoundation.CFDictionary,
+  category : @Foundation.NSString,
+) -> Bool {
   objc2_ffi_od_record_add_account_policy(record, policy, category.as_object())
 }
 
@@ -8360,10 +12483,16 @@ fn objc2_ce_od_record_add_account_policy(record : ODRecordRef, policy : @CoreFou
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordaddaccountpolicy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_record_add_account_policy(record : ODRecordRef, policy : S2, category : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_record_add_account_policy(
+  record : ODRecordRef,
+  policy : S2,
+  category : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policy = policy.as_cfdictionary()
   let category = category.to_nsstring()
-  @Objc2Runtime.require_symbol("od_record_add_account_policy", b"ODRecordAddAccountPolicy")
+  @Objc2Runtime.require_symbol(
+    "od_record_add_account_policy", b"ODRecordAddAccountPolicy",
+  )
   let objc2_v = objc2_ce_od_record_add_account_policy(record, policy, category)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8371,8 +12500,13 @@ pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_recor
 
 ///|
 #borrow(record, policy, category)
-extern "C" fn objc2_ffi_od_record_remove_account_policy(record : ODRecordRef, policy : @CoreFoundation.CFDictionary, category : Object) -> Bool = "objc2_ODRecordRemoveAccountPolicy"
+extern "C" fn objc2_ffi_od_record_remove_account_policy(
+  record : ODRecordRef,
+  policy : @CoreFoundation.CFDictionary,
+  category : Object,
+) -> Bool = "objc2_ODRecordRemoveAccountPolicy"
 
+///|
 /// This will remove an account policy from the record for the specified category.
 ///
 /// This will remove an account policy from the record for the specified category.
@@ -8387,8 +12521,16 @@ extern "C" fn objc2_ffi_od_record_remove_account_policy(record : ODRecordRef, po
 /// Returns: a bool which signifies if the policy removal succeeded, otherwise error is set.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordremoveaccountpolicy(_:_:_:_:)
-fn objc2_ce_od_record_remove_account_policy(record : ODRecordRef, policy : @CoreFoundation.CFDictionary, category : @Foundation.NSString) -> Bool {
-  objc2_ffi_od_record_remove_account_policy(record, policy, category.as_object())
+fn objc2_ce_od_record_remove_account_policy(
+  record : ODRecordRef,
+  policy : @CoreFoundation.CFDictionary,
+  category : @Foundation.NSString,
+) -> Bool {
+  objc2_ffi_od_record_remove_account_policy(
+    record,
+    policy,
+    category.as_object(),
+  )
 }
 
 ///|
@@ -8408,11 +12550,19 @@ fn objc2_ce_od_record_remove_account_policy(record : ODRecordRef, policy : @Core
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordremoveaccountpolicy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_record_remove_account_policy(record : ODRecordRef, policy : S2, category : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_record_remove_account_policy(
+  record : ODRecordRef,
+  policy : S2,
+  category : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policy = policy.as_cfdictionary()
   let category = category.to_nsstring()
-  @Objc2Runtime.require_symbol("od_record_remove_account_policy", b"ODRecordRemoveAccountPolicy")
-  let objc2_v = objc2_ce_od_record_remove_account_policy(record, policy, category)
+  @Objc2Runtime.require_symbol(
+    "od_record_remove_account_policy", b"ODRecordRemoveAccountPolicy",
+  )
+  let objc2_v = objc2_ce_od_record_remove_account_policy(
+    record, policy, category,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -8443,13 +12593,21 @@ pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_recor
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetaccountpolicies(_:_:_:)
 #borrow(record, policies)
-extern "C" fn objc2_ce_od_record_set_account_policies(record : ODRecordRef, policies : @CoreFoundation.CFDictionary) -> Bool = "objc2_ODRecordSetAccountPolicies"
+extern "C" fn objc2_ce_od_record_set_account_policies(
+  record : ODRecordRef,
+  policies : @CoreFoundation.CFDictionary,
+) -> Bool = "objc2_ODRecordSetAccountPolicies"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFDictionary] od_record_set_account_policies(record : ODRecordRef, policies : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] od_record_set_account_policies(
+  record : ODRecordRef,
+  policies : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let policies = policies.as_cfdictionary()
-  @Objc2Runtime.require_symbol("od_record_set_account_policies", b"ODRecordSetAccountPolicies")
+  @Objc2Runtime.require_symbol(
+    "od_record_set_account_policies", b"ODRecordSetAccountPolicies",
+  )
   let objc2_v = objc2_ce_od_record_set_account_policies(record, policies)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8457,8 +12615,11 @@ pub fn[S : @CoreFoundation.AsCFDictionary] od_record_set_account_policies(record
 
 ///|
 #borrow(record)
-extern "C" fn objc2_ffi_od_record_copy_account_policies(record : ODRecordRef) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyAccountPolicies"
+extern "C" fn objc2_ffi_od_record_copy_account_policies(
+  record : ODRecordRef,
+) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyAccountPolicies"
 
+///|
 /// This will copy any policies configured for the record.
 ///
 /// This will copy any policies configured for the record.  Does not
@@ -8473,8 +12634,12 @@ extern "C" fn objc2_ffi_od_record_copy_account_policies(record : ODRecordRef) ->
 ///             ODRecordSetAccountPolicies().
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopyaccountpolicies(_:_:)
-fn objc2_ce_od_record_copy_account_policies(record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_record_copy_account_policies(record))
+fn objc2_ce_od_record_copy_account_policies(
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_record_copy_account_policies(record),
+  )
 }
 
 ///|
@@ -8494,8 +12659,12 @@ fn objc2_ce_od_record_copy_account_policies(record : ODRecordRef) -> @Objc2Runti
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopyaccountpolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_copy_account_policies(record : ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_copy_account_policies", b"ODRecordCopyAccountPolicies")
+pub fn od_record_copy_account_policies(
+  record : ODRecordRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_copy_account_policies", b"ODRecordCopyAccountPolicies",
+  )
   let objc2_v = objc2_ce_od_record_copy_account_policies(record)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8528,12 +12697,18 @@ pub fn od_record_copy_account_policies(record : ODRecordRef) -> @Objc2Runtime.CF
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordauthenticationallowed(_:_:)
 #borrow(record)
-extern "C" fn objc2_ce_od_record_authentication_allowed(record : ODRecordRef) -> Bool = "objc2_ODRecordAuthenticationAllowed"
+extern "C" fn objc2_ce_od_record_authentication_allowed(
+  record : ODRecordRef,
+) -> Bool = "objc2_ODRecordAuthenticationAllowed"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_record_authentication_allowed(record : ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_authentication_allowed", b"ODRecordAuthenticationAllowed")
+pub fn od_record_authentication_allowed(
+  record : ODRecordRef,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_authentication_allowed", b"ODRecordAuthenticationAllowed",
+  )
   let objc2_v = objc2_ce_od_record_authentication_allowed(record)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8562,13 +12737,21 @@ pub fn od_record_authentication_allowed(record : ODRecordRef) -> Bool raise @Obj
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordpasswordchangeallowed(_:_:_:)
 #borrow(record, new_password)
-extern "C" fn objc2_ce_od_record_password_change_allowed(record : ODRecordRef, new_password : @CoreFoundation.CFString) -> Bool = "objc2_ODRecordPasswordChangeAllowed"
+extern "C" fn objc2_ce_od_record_password_change_allowed(
+  record : ODRecordRef,
+  new_password : @CoreFoundation.CFString,
+) -> Bool = "objc2_ODRecordPasswordChangeAllowed"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString] od_record_password_change_allowed(record : ODRecordRef, new_password : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] od_record_password_change_allowed(
+  record : ODRecordRef,
+  new_password : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let new_password = new_password.as_cfstring()
-  @Objc2Runtime.require_symbol("od_record_password_change_allowed", b"ODRecordPasswordChangeAllowed")
+  @Objc2Runtime.require_symbol(
+    "od_record_password_change_allowed", b"ODRecordPasswordChangeAllowed",
+  )
   let objc2_v = objc2_ce_od_record_password_change_allowed(record, new_password)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -8576,8 +12759,12 @@ pub fn[S : @CoreFoundation.AsCFString] od_record_password_change_allowed(record 
 
 ///|
 #borrow(record)
-extern "C" fn objc2_ffi_od_record_will_password_expire(record : ODRecordRef, will_expire_in : Int64) -> Bool = "objc2_ODRecordWillPasswordExpire"
+extern "C" fn objc2_ffi_od_record_will_password_expire(
+  record : ODRecordRef,
+  will_expire_in : Int64,
+) -> Bool = "objc2_ODRecordWillPasswordExpire"
 
+///|
 /// Determines if the password will expire within the specified time.
 ///
 /// Determines if the password will expire (i.e. need to be changed)
@@ -8595,15 +12782,27 @@ extern "C" fn objc2_ffi_od_record_will_password_expire(record : ODRecordRef, wil
 ///             specified time.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordwillpasswordexpire(_:_:)
-pub fn od_record_will_password_expire(record : ODRecordRef, will_expire_in : UInt64) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_will_password_expire", b"ODRecordWillPasswordExpire")
-  objc2_ffi_od_record_will_password_expire(record, will_expire_in.reinterpret_as_int64())
+pub fn od_record_will_password_expire(
+  record : ODRecordRef,
+  will_expire_in : UInt64,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_will_password_expire", b"ODRecordWillPasswordExpire",
+  )
+  objc2_ffi_od_record_will_password_expire(
+    record,
+    will_expire_in.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(record)
-extern "C" fn objc2_ffi_od_record_will_authentications_expire(record : ODRecordRef, will_expire_in : Int64) -> Bool = "objc2_ODRecordWillAuthenticationsExpire"
+extern "C" fn objc2_ffi_od_record_will_authentications_expire(
+  record : ODRecordRef,
+  will_expire_in : Int64,
+) -> Bool = "objc2_ODRecordWillAuthenticationsExpire"
 
+///|
 /// Determines if authentications will expire within the specified time.
 ///
 /// Determines if authentications will expire (i.e. session and/or
@@ -8621,9 +12820,17 @@ extern "C" fn objc2_ffi_od_record_will_authentications_expire(record : ODRecordR
 ///             specified time.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordwillauthenticationsexpire(_:_:)
-pub fn od_record_will_authentications_expire(record : ODRecordRef, will_expire_in : UInt64) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_record_will_authentications_expire", b"ODRecordWillAuthenticationsExpire")
-  objc2_ffi_od_record_will_authentications_expire(record, will_expire_in.reinterpret_as_int64())
+pub fn od_record_will_authentications_expire(
+  record : ODRecordRef,
+  will_expire_in : UInt64,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_record_will_authentications_expire", b"ODRecordWillAuthenticationsExpire",
+  )
+  objc2_ffi_od_record_will_authentications_expire(
+    record,
+    will_expire_in.reinterpret_as_int64(),
+  )
 }
 
 ///|
@@ -8646,7 +12853,9 @@ pub fn od_record_will_authentications_expire(record : ODRecordRef, will_expire_i
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsecondsuntilpasswordexpires(_:)
 #borrow(record)
-pub extern "C" fn od_record_seconds_until_password_expires(record : ODRecordRef) -> Int64 = "objc2_ODRecordSecondsUntilPasswordExpires"
+pub extern "C" fn od_record_seconds_until_password_expires(
+  record : ODRecordRef,
+) -> Int64 = "objc2_ODRecordSecondsUntilPasswordExpires"
 
 ///|
 /// Determines how many seconds until authentications expire.
@@ -8668,11 +12877,14 @@ pub extern "C" fn od_record_seconds_until_password_expires(record : ODRecordRef)
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsecondsuntilauthenticationsexpire(_:)
 #borrow(record)
-pub extern "C" fn od_record_seconds_until_authentications_expire(record : ODRecordRef) -> Int64 = "objc2_ODRecordSecondsUntilAuthenticationsExpire"
+pub extern "C" fn od_record_seconds_until_authentications_expire(
+  record : ODRecordRef,
+) -> Int64 = "objc2_ODRecordSecondsUntilAuthenticationsExpire"
 
 ///|
 extern "C" fn objc2_ffi_od_session_get_type_id() -> Int64 = "objc2_ODSessionGetTypeID"
 
+///|
 /// Standard GetTypeID function support for CF-based objects
 ///
 /// Returns the typeID for ODSession objects
@@ -8682,13 +12894,17 @@ extern "C" fn objc2_ffi_od_session_get_type_id() -> Int64 = "objc2_ODSessionGetT
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessiongettypeid()
 pub fn od_session_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("od_session_get_type_id", b"ODSessionGetTypeID")
-  (objc2_ffi_od_session_get_type_id()).reinterpret_as_uint64()
+  objc2_ffi_od_session_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, options)
-extern "C" fn objc2_ffi_od_session_create(allocator : @CoreFoundation.CFAllocator, options : @CoreFoundation.CFDictionary) -> ODSessionRef = "objc2_ODSessionCreate"
+extern "C" fn objc2_ffi_od_session_create(
+  allocator : @CoreFoundation.CFAllocator,
+  options : @CoreFoundation.CFDictionary,
+) -> ODSessionRef = "objc2_ODSessionCreate"
 
+///|
 /// Creates an ODSession object to be passed to ODNode functions
 ///
 /// Creates an ODSession object to be passed to ODNode functions.
@@ -8712,12 +12928,17 @@ extern "C" fn objc2_ffi_od_session_create(allocator : @CoreFoundation.CFAllocato
 ///             get error details
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessioncreate(_:_:_:)
-fn objc2_ce_od_session_create(allocator? : @CoreFoundation.CFAllocator, options : @CoreFoundation.CFDictionary) -> @Objc2Runtime.CFRetained[ODSessionRef]? {
+fn objc2_ce_od_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  options : @CoreFoundation.CFDictionary,
+) -> @Objc2Runtime.CFRetained[ODSessionRef]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_session_create(objc2_allocator_raw, options))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_session_create(objc2_allocator_raw, options),
+  )
 }
 
 ///|
@@ -8746,18 +12967,25 @@ fn objc2_ce_od_session_create(allocator? : @CoreFoundation.CFAllocator, options 
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessioncreate(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFDictionary] od_session_create(allocator? : @CoreFoundation.CFAllocator, options : S) -> @Objc2Runtime.CFRetained[ODSessionRef]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] od_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  options : S,
+) -> @Objc2Runtime.CFRetained[ODSessionRef]? raise @Objc2Runtime.CocoaError {
   let options = options.as_cfdictionary()
   @Objc2Runtime.require_symbol("od_session_create", b"ODSessionCreate")
-  let objc2_v = objc2_ce_od_session_create(allocator?=allocator, options)
+  let objc2_v = objc2_ce_od_session_create(allocator?, options)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(allocator, session)
-extern "C" fn objc2_ffi_od_session_copy_node_names(allocator : @CoreFoundation.CFAllocator, session : ODSessionRef) -> @CoreFoundation.CFArray = "objc2_ODSessionCopyNodeNames"
+extern "C" fn objc2_ffi_od_session_copy_node_names(
+  allocator : @CoreFoundation.CFAllocator,
+  session : ODSessionRef,
+) -> @CoreFoundation.CFArray = "objc2_ODSessionCopyNodeNames"
 
+///|
 /// Returns the node names that are registered on this ODSession
 ///
 /// Returns the node names that are registered on this ODSession
@@ -8770,12 +12998,17 @@ extern "C" fn objc2_ffi_od_session_copy_node_names(allocator : @CoreFoundation.C
 /// Returns: a valid CFArrayRef of node names that can be opened on the session reference
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessioncopynodenames(_:_:_:)
-fn objc2_ce_od_session_copy_node_names(allocator? : @CoreFoundation.CFAllocator, session : ODSessionRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+fn objc2_ce_od_session_copy_node_names(
+  allocator? : @CoreFoundation.CFAllocator,
+  session : ODSessionRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_od_session_copy_node_names(objc2_allocator_raw, session))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_session_copy_node_names(objc2_allocator_raw, session),
+  )
 }
 
 ///|
@@ -8793,9 +13026,14 @@ fn objc2_ce_od_session_copy_node_names(allocator? : @CoreFoundation.CFAllocator,
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessioncopynodenames(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn od_session_copy_node_names(allocator? : @CoreFoundation.CFAllocator, session : ODSessionRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("od_session_copy_node_names", b"ODSessionCopyNodeNames")
-  let objc2_v = objc2_ce_od_session_copy_node_names(allocator?=allocator, session)
+pub fn od_session_copy_node_names(
+  allocator? : @CoreFoundation.CFAllocator,
+  session : ODSessionRef,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "od_session_copy_node_names", b"ODSessionCopyNodeNames",
+  )
+  let objc2_v = objc2_ce_od_session_copy_node_names(allocator?, session)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -8803,7 +13041,9 @@ pub fn od_session_copy_node_names(allocator? : @CoreFoundation.CFAllocator, sess
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odframeworkerrordomain
 pub fn od_framework_error_domain() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"ODFrameworkErrorDomain"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"ODFrameworkErrorDomain"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -8813,7 +13053,9 @@ pub fn od_framework_error_domain() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessionproxyaddress
 pub fn od_session_proxy_address() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"ODSessionProxyAddress"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"ODSessionProxyAddress"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -8824,7 +13066,9 @@ pub fn od_session_proxy_address() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessionproxyport
 pub fn od_session_proxy_port() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"ODSessionProxyPort"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"ODSessionProxyPort"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -8834,7 +13078,9 @@ pub fn od_session_proxy_port() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessionproxyusername
 pub fn od_session_proxy_username() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"ODSessionProxyUsername"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"ODSessionProxyUsername"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -8844,25 +13090,36 @@ pub fn od_session_proxy_username() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessionproxypassword
 pub fn od_session_proxy_password() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"ODSessionProxyPassword"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"ODSessionProxyPassword"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odtrusttypejoined
 pub fn od_trust_type_joined() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"ODTrustTypeJoined"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"ODTrustTypeJoined")).map(fn(
+      objc2_s,
+    ) {
+      @Objc2Runtime.nsstring_to_string(objc2_s.as_object())
+    },
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odtrusttypeusingcredentials
 pub fn od_trust_type_using_credentials() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"ODTrustTypeUsingCredentials"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"ODTrustTypeUsingCredentials"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/odtrusttypeanonymous
 pub fn od_trust_type_anonymous() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"ODTrustTypeAnonymous"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"ODTrustTypeAnonymous"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -8872,7 +13129,11 @@ pub fn od_trust_type_anonymous() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/koderrordomainframework
 pub fn k_od_error_domain_framework() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODErrorDomainFramework").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODErrorDomainFramework").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8882,7 +13143,11 @@ pub fn k_od_error_domain_framework() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodsessionproxyaddress
 pub fn k_od_session_proxy_address() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODSessionProxyAddress").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODSessionProxyAddress").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8893,7 +13158,11 @@ pub fn k_od_session_proxy_address() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodsessionproxyport
 pub fn k_od_session_proxy_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODSessionProxyPort").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODSessionProxyPort").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8903,7 +13172,11 @@ pub fn k_od_session_proxy_port() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodsessionproxyusername
 pub fn k_od_session_proxy_username() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODSessionProxyUsername").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODSessionProxyUsername").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8913,7 +13186,11 @@ pub fn k_od_session_proxy_username() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodsessionproxypassword
 pub fn k_od_session_proxy_password() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODSessionProxyPassword").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODSessionProxyPassword").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8923,7 +13200,11 @@ pub fn k_od_session_proxy_password() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmoduleconfigoptionquerytimeout
 pub fn k_od_module_config_option_query_timeout() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODModuleConfigOptionQueryTimeout").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODModuleConfigOptionQueryTimeout").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8933,7 +13214,11 @@ pub fn k_od_module_config_option_query_timeout() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmoduleconfigoptionconnectionsetuptimeout
 pub fn k_od_module_config_option_connection_setup_timeout() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODModuleConfigOptionConnectionSetupTimeout").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODModuleConfigOptionConnectionSetupTimeout").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8943,7 +13228,11 @@ pub fn k_od_module_config_option_connection_setup_timeout() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmoduleconfigoptionconnectionidledisconnect
 pub fn k_od_module_config_option_connection_idle_disconnect() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODModuleConfigOptionConnectionIdleDisconnect").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODModuleConfigOptionConnectionIdleDisconnect").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8953,7 +13242,11 @@ pub fn k_od_module_config_option_connection_idle_disconnect() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmoduleconfigoptionpacketsigning
 pub fn k_od_module_config_option_packet_signing() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODModuleConfigOptionPacketSigning").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODModuleConfigOptionPacketSigning").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8963,7 +13256,11 @@ pub fn k_od_module_config_option_packet_signing() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmoduleconfigoptionpacketencryption
 pub fn k_od_module_config_option_packet_encryption() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODModuleConfigOptionPacketEncryption").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODModuleConfigOptionPacketEncryption").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8973,7 +13270,11 @@ pub fn k_od_module_config_option_packet_encryption() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodmoduleconfigoptionmaninthemiddle
 pub fn k_od_module_config_option_man_in_the_middle() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODModuleConfigOptionManInTheMiddle").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODModuleConfigOptionManInTheMiddle").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8986,7 +13287,11 @@ pub fn k_od_module_config_option_man_in_the_middle() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodnodeoptionsqueryskippedsubnode
 pub fn k_od_node_options_query_skipped_subnode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kODNodeOptionsQuerySkippedSubnode").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODNodeOptionsQuerySkippedSubnode").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -8996,7 +13301,9 @@ pub fn k_od_node_options_query_skipped_subnode() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeattributetypes
 pub fn k_od_record_type_attribute_types() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeAttributeTypes"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeAttributeTypes"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9006,7 +13313,9 @@ pub fn k_od_record_type_attribute_types() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeafpserver
 pub fn k_od_record_type_afp_server() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeAFPServer"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeAFPServer"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9016,7 +13325,9 @@ pub fn k_od_record_type_afp_server() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypealiases
 pub fn k_od_record_type_aliases() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeAliases"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeAliases"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9026,7 +13337,9 @@ pub fn k_od_record_type_aliases() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeaugments
 pub fn k_od_record_type_augments() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeAugments"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeAugments"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9036,7 +13349,9 @@ pub fn k_od_record_type_augments() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeautomount
 pub fn k_od_record_type_automount() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeAutomount"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeAutomount"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9046,7 +13361,9 @@ pub fn k_od_record_type_automount() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeautomountmap
 pub fn k_od_record_type_automount_map() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeAutomountMap"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeAutomountMap"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9056,7 +13373,9 @@ pub fn k_od_record_type_automount_map() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeautoserversetup
 pub fn k_od_record_type_auto_server_setup() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeAutoServerSetup"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeAutoServerSetup"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9066,7 +13385,9 @@ pub fn k_od_record_type_auto_server_setup() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypebootp
 pub fn k_od_record_type_bootp() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeBootp"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeBootp"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9076,7 +13397,9 @@ pub fn k_od_record_type_bootp() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypecertificateauthorities
 pub fn k_od_record_type_certificate_authorities() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeCertificateAuthorities"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeCertificateAuthorities"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9086,7 +13409,9 @@ pub fn k_od_record_type_certificate_authorities() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypecomputerlists
 pub fn k_od_record_type_computer_lists() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeComputerLists"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeComputerLists"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9096,7 +13421,9 @@ pub fn k_od_record_type_computer_lists() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypecomputergroups
 pub fn k_od_record_type_computer_groups() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeComputerGroups"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeComputerGroups"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9106,7 +13433,9 @@ pub fn k_od_record_type_computer_groups() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypecomputers
 pub fn k_od_record_type_computers() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeComputers"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeComputers"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9116,7 +13445,9 @@ pub fn k_od_record_type_computers() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeconfiguration
 pub fn k_od_record_type_configuration() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeConfiguration"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeConfiguration"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9126,7 +13457,9 @@ pub fn k_od_record_type_configuration() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeethernets
 pub fn k_od_record_type_ethernets() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeEthernets"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeEthernets"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9137,7 +13470,9 @@ pub fn k_od_record_type_ethernets() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypefilemakerservers
 pub fn k_od_record_type_file_maker_servers() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeFileMakerServers"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeFileMakerServers"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9147,7 +13482,9 @@ pub fn k_od_record_type_file_maker_servers() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeftpserver
 pub fn k_od_record_type_ftp_server() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeFTPServer"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeFTPServer"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9157,7 +13494,9 @@ pub fn k_od_record_type_ftp_server() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypegroups
 pub fn k_od_record_type_groups() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeGroups"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeGroups"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9167,7 +13506,9 @@ pub fn k_od_record_type_groups() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypehostservices
 pub fn k_od_record_type_host_services() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeHostServices"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeHostServices"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9177,7 +13518,9 @@ pub fn k_od_record_type_host_services() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypehosts
 pub fn k_od_record_type_hosts() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeHosts"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeHosts"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9187,7 +13530,9 @@ pub fn k_od_record_type_hosts() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeldapserver
 pub fn k_od_record_type_ldap_server() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeLDAPServer"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeLDAPServer"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9197,7 +13542,9 @@ pub fn k_od_record_type_ldap_server() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypelocations
 pub fn k_od_record_type_locations() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeLocations"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeLocations"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9207,7 +13554,9 @@ pub fn k_od_record_type_locations() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypemounts
 pub fn k_od_record_type_mounts() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeMounts"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeMounts"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9217,7 +13566,12 @@ pub fn k_od_record_type_mounts() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypenfs
 pub fn k_od_record_type_nfs() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeNFS"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeNFS")).map(fn(
+      objc2_s,
+    ) {
+      @Objc2Runtime.nsstring_to_string(objc2_s.as_object())
+    },
+  )
 }
 
 ///|
@@ -9227,7 +13581,9 @@ pub fn k_od_record_type_nfs() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypenetdomains
 pub fn k_od_record_type_net_domains() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeNetDomains"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeNetDomains"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9237,7 +13593,9 @@ pub fn k_od_record_type_net_domains() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypenetgroups
 pub fn k_od_record_type_net_groups() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeNetGroups"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeNetGroups"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9247,7 +13605,9 @@ pub fn k_od_record_type_net_groups() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypenetworks
 pub fn k_od_record_type_networks() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeNetworks"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeNetworks"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9257,7 +13617,9 @@ pub fn k_od_record_type_networks() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypepeople
 pub fn k_od_record_type_people() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypePeople"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypePeople"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9267,7 +13629,9 @@ pub fn k_od_record_type_people() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypepresetcomputers
 pub fn k_od_record_type_preset_computers() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetComputers"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetComputers"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9277,7 +13641,9 @@ pub fn k_od_record_type_preset_computers() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypepresetcomputergroups
 pub fn k_od_record_type_preset_computer_groups() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetComputerGroups"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetComputerGroups"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9287,7 +13653,9 @@ pub fn k_od_record_type_preset_computer_groups() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypepresetcomputerlists
 pub fn k_od_record_type_preset_computer_lists() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetComputerLists"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetComputerLists"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9297,7 +13665,9 @@ pub fn k_od_record_type_preset_computer_lists() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypepresetgroups
 pub fn k_od_record_type_preset_groups() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetGroups"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetGroups"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9307,7 +13677,9 @@ pub fn k_od_record_type_preset_groups() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypepresetusers
 pub fn k_od_record_type_preset_users() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetUsers"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypePresetUsers"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9317,7 +13689,9 @@ pub fn k_od_record_type_preset_users() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeprintservice
 pub fn k_od_record_type_print_service() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypePrintService"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypePrintService"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9327,7 +13701,9 @@ pub fn k_od_record_type_print_service() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeprintserviceuser
 pub fn k_od_record_type_print_service_user() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypePrintServiceUser"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypePrintServiceUser"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9337,7 +13713,9 @@ pub fn k_od_record_type_print_service_user() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeprinters
 pub fn k_od_record_type_printers() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypePrinters"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypePrinters"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9347,7 +13725,9 @@ pub fn k_od_record_type_printers() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeprotocols
 pub fn k_od_record_type_protocols() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeProtocols"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeProtocols"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9357,7 +13737,9 @@ pub fn k_od_record_type_protocols() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeqtsserver
 pub fn k_od_record_type_qts_server() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeQTSServer"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeQTSServer"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9367,7 +13749,9 @@ pub fn k_od_record_type_qts_server() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypequeryinformation
 pub fn k_od_record_type_query_information() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeQueryInformation"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeQueryInformation"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9377,7 +13761,9 @@ pub fn k_od_record_type_query_information() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtyperecordtypes
 pub fn k_od_record_type_record_types() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeRecordTypes"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeRecordTypes"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9387,7 +13773,9 @@ pub fn k_od_record_type_record_types() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtyperesources
 pub fn k_od_record_type_resources() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeResources"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeResources"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9397,7 +13785,12 @@ pub fn k_od_record_type_resources() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtyperpc
 pub fn k_od_record_type_rpc() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeRPC"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeRPC")).map(fn(
+      objc2_s,
+    ) {
+      @Objc2Runtime.nsstring_to_string(objc2_s.as_object())
+    },
+  )
 }
 
 ///|
@@ -9407,7 +13800,9 @@ pub fn k_od_record_type_rpc() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypesmbserver
 pub fn k_od_record_type_smb_server() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeSMBServer"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeSMBServer"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9417,7 +13812,9 @@ pub fn k_od_record_type_smb_server() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeserver
 pub fn k_od_record_type_server() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeServer"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeServer"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9427,7 +13824,9 @@ pub fn k_od_record_type_server() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeservices
 pub fn k_od_record_type_services() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeServices"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeServices"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9437,7 +13836,9 @@ pub fn k_od_record_type_services() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypesharepoints
 pub fn k_od_record_type_share_points() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeSharePoints"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeSharePoints"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9447,7 +13848,9 @@ pub fn k_od_record_type_share_points() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypeusers
 pub fn k_od_record_type_users() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeUsers"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeUsers"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9457,7 +13860,9 @@ pub fn k_od_record_type_users() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodrecordtypewebserver
 pub fn k_od_record_type_web_server() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODRecordTypeWebServer"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODRecordTypeWebServer"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9467,7 +13872,9 @@ pub fn k_od_record_type_web_server() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeallattributes
 pub fn k_od_attribute_type_all_attributes() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAllAttributes"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAllAttributes"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9477,7 +13884,9 @@ pub fn k_od_attribute_type_all_attributes() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypestandardonly
 pub fn k_od_attribute_type_standard_only() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeStandardOnly"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeStandardOnly"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9487,7 +13896,9 @@ pub fn k_od_attribute_type_standard_only() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenativeonly
 pub fn k_od_attribute_type_native_only() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNativeOnly"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNativeOnly"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9497,7 +13908,9 @@ pub fn k_od_attribute_type_native_only() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemetaambiguousname
 pub fn k_od_attribute_type_meta_ambiguous_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaAmbiguousName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaAmbiguousName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9507,7 +13920,9 @@ pub fn k_od_attribute_type_meta_ambiguous_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemetaaugmentedattributes
 pub fn k_od_attribute_type_meta_augmented_attributes() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaAugmentedAttributes"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaAugmentedAttributes"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9517,7 +13932,9 @@ pub fn k_od_attribute_type_meta_augmented_attributes() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemetarecordname
 pub fn k_od_attribute_type_meta_record_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaRecordName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaRecordName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9527,7 +13944,9 @@ pub fn k_od_attribute_type_meta_record_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeadminlimits
 pub fn k_od_attribute_type_admin_limits() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAdminLimits"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAdminLimits"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9540,7 +13959,9 @@ pub fn k_od_attribute_type_admin_limits() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypealtsecurityidentities
 pub fn k_od_attribute_type_alt_security_identities() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAltSecurityIdentities"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAltSecurityIdentities"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9550,7 +13971,9 @@ pub fn k_od_attribute_type_alt_security_identities() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeauthenticationhint
 pub fn k_od_attribute_type_authentication_hint() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthenticationHint"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthenticationHint"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9560,7 +13983,9 @@ pub fn k_od_attribute_type_authentication_hint() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypealltypes
 pub fn k_od_attribute_type_all_types() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAllTypes"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAllTypes"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9573,7 +13998,9 @@ pub fn k_od_attribute_type_all_types() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeauthorityrevocationlist
 pub fn k_od_attribute_type_authority_revocation_list() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthorityRevocationList"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthorityRevocationList"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9584,7 +14011,9 @@ pub fn k_od_attribute_type_authority_revocation_list() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypebirthday
 pub fn k_od_attribute_type_birthday() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeBirthday"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeBirthday"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9596,7 +14025,9 @@ pub fn k_od_attribute_type_birthday() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecacertificate
 pub fn k_od_attribute_type_ca_certificate() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCACertificate"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCACertificate"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9608,7 +14039,9 @@ pub fn k_od_attribute_type_ca_certificate() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecapacity
 pub fn k_od_attribute_type_capacity() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCapacity"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCapacity"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9620,7 +14053,9 @@ pub fn k_od_attribute_type_capacity() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecertificaterevocationlist
 pub fn k_od_attribute_type_certificate_revocation_list() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCertificateRevocationList"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCertificateRevocationList"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9630,7 +14065,9 @@ pub fn k_od_attribute_type_certificate_revocation_list() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecomment
 pub fn k_od_attribute_type_comment() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeComment"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeComment"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9641,7 +14078,9 @@ pub fn k_od_attribute_type_comment() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecontactguid
 pub fn k_od_attribute_type_contact_guid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeContactGUID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeContactGUID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9652,7 +14091,9 @@ pub fn k_od_attribute_type_contact_guid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecontactperson
 pub fn k_od_attribute_type_contact_person() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeContactPerson"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeContactPerson"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9663,7 +14104,9 @@ pub fn k_od_attribute_type_contact_person() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecreationtimestamp
 pub fn k_od_attribute_type_creation_timestamp() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCreationTimestamp"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCreationTimestamp"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9676,7 +14119,9 @@ pub fn k_od_attribute_type_creation_timestamp() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecrosscertificatepair
 pub fn k_od_attribute_type_cross_certificate_pair() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCrossCertificatePair"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCrossCertificatePair"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9686,7 +14131,9 @@ pub fn k_od_attribute_type_cross_certificate_pair() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypedatastamp
 pub fn k_od_attribute_type_data_stamp() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDataStamp"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDataStamp"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9696,7 +14143,9 @@ pub fn k_od_attribute_type_data_stamp() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypefullname
 pub fn k_od_attribute_type_full_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFullName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFullName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9706,7 +14155,9 @@ pub fn k_od_attribute_type_full_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypednsdomain
 pub fn k_od_attribute_type_dns_domain() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDNSDomain"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDNSDomain"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9716,7 +14167,9 @@ pub fn k_od_attribute_type_dns_domain() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypednsnameserver
 pub fn k_od_attribute_type_dns_name_server() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDNSNameServer"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDNSNameServer"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9727,7 +14180,9 @@ pub fn k_od_attribute_type_dns_name_server() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeenetaddress
 pub fn k_od_attribute_type_e_net_address() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeENetAddress"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeENetAddress"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9737,7 +14192,9 @@ pub fn k_od_attribute_type_e_net_address() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeexpire
 pub fn k_od_attribute_type_expire() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeExpire"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeExpire"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9747,7 +14204,9 @@ pub fn k_od_attribute_type_expire() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypefirstname
 pub fn k_od_attribute_type_first_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFirstName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFirstName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9759,7 +14218,9 @@ pub fn k_od_attribute_type_first_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeguid
 pub fn k_od_attribute_type_guid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGUID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGUID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9770,7 +14231,9 @@ pub fn k_od_attribute_type_guid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypehardwareuuid
 pub fn k_od_attribute_type_hardware_uuid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHardwareUUID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHardwareUUID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9781,7 +14244,9 @@ pub fn k_od_attribute_type_hardware_uuid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypehomedirectoryquota
 pub fn k_od_attribute_type_home_directory_quota() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomeDirectoryQuota"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomeDirectoryQuota"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9793,7 +14258,9 @@ pub fn k_od_attribute_type_home_directory_quota() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypehomedirectorysoftquota
 pub fn k_od_attribute_type_home_directory_soft_quota() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomeDirectorySoftQuota"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomeDirectorySoftQuota"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9804,7 +14271,9 @@ pub fn k_od_attribute_type_home_directory_soft_quota() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypehomelocowner
 pub fn k_od_attribute_type_home_loc_owner() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomeLocOwner"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomeLocOwner"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9814,7 +14283,9 @@ pub fn k_od_attribute_type_home_loc_owner() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeinternetalias
 pub fn k_od_attribute_type_internet_alias() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeInternetAlias"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeInternetAlias"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9824,7 +14295,9 @@ pub fn k_od_attribute_type_internet_alias() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypekdcconfigdata
 pub fn k_od_attribute_type_kdc_config_data() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKDCConfigData"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKDCConfigData"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9834,7 +14307,9 @@ pub fn k_od_attribute_type_kdc_config_data() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypekerberosservices
 pub fn k_od_attribute_type_kerberos_services() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKerberosServices"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKerberosServices"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9844,7 +14319,9 @@ pub fn k_od_attribute_type_kerberos_services() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypelastname
 pub fn k_od_attribute_type_last_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLastName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLastName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9854,7 +14331,9 @@ pub fn k_od_attribute_type_last_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeldapsearchbasesuffix
 pub fn k_od_attribute_type_ldap_search_base_suffix() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLDAPSearchBaseSuffix"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLDAPSearchBaseSuffix"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9866,7 +14345,9 @@ pub fn k_od_attribute_type_ldap_search_base_suffix() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypelocation
 pub fn k_od_attribute_type_location() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLocation"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLocation"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9876,7 +14357,9 @@ pub fn k_od_attribute_type_location() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemapguid
 pub fn k_od_attribute_type_map_guid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMapGUID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMapGUID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9886,7 +14369,9 @@ pub fn k_od_attribute_type_map_guid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemcxflags
 pub fn k_od_attribute_type_mcx_flags() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMCXFlags"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMCXFlags"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9896,7 +14381,9 @@ pub fn k_od_attribute_type_mcx_flags() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemcxsettings
 pub fn k_od_attribute_type_mcx_settings() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMCXSettings"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMCXSettings"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9906,7 +14393,9 @@ pub fn k_od_attribute_type_mcx_settings() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemailattribute
 pub fn k_od_attribute_type_mail_attribute() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMailAttribute"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMailAttribute"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9917,7 +14406,9 @@ pub fn k_od_attribute_type_mail_attribute() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemetaautomountmap
 pub fn k_od_attribute_type_meta_automount_map() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaAutomountMap"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaAutomountMap"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9927,7 +14418,9 @@ pub fn k_od_attribute_type_meta_automount_map() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemiddlename
 pub fn k_od_attribute_type_middle_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMiddleName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMiddleName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9938,7 +14431,9 @@ pub fn k_od_attribute_type_middle_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemodificationtimestamp
 pub fn k_od_attribute_type_modification_timestamp() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeModificationTimestamp"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeModificationTimestamp"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9948,7 +14443,9 @@ pub fn k_od_attribute_type_modification_timestamp() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenfshomedirectory
 pub fn k_od_attribute_type_nfs_home_directory() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNFSHomeDirectory"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNFSHomeDirectory"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9958,7 +14455,9 @@ pub fn k_od_attribute_type_nfs_home_directory() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenote
 pub fn k_od_attribute_type_note() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNote"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNote"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9969,7 +14468,9 @@ pub fn k_od_attribute_type_note() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeoperatingsystem
 pub fn k_od_attribute_type_operating_system() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOperatingSystem"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOperatingSystem"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9980,7 +14481,9 @@ pub fn k_od_attribute_type_operating_system() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeoperatingsystemversion
 pub fn k_od_attribute_type_operating_system_version() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOperatingSystemVersion"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOperatingSystemVersion"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -9991,7 +14494,9 @@ pub fn k_od_attribute_type_operating_system_version() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeowner
 pub fn k_od_attribute_type_owner() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOwner"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOwner"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10002,7 +14507,9 @@ pub fn k_od_attribute_type_owner() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeownerguid
 pub fn k_od_attribute_type_owner_guid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOwnerGUID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOwnerGUID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10012,7 +14519,9 @@ pub fn k_od_attribute_type_owner_guid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepassword
 pub fn k_od_attribute_type_password() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePassword"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePassword"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10022,7 +14531,9 @@ pub fn k_od_attribute_type_password() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepasswordplus
 pub fn k_od_attribute_type_password_plus() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePasswordPlus"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePasswordPlus"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10033,7 +14544,9 @@ pub fn k_od_attribute_type_password_plus() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepasswordpolicyoptions
 pub fn k_od_attribute_type_password_policy_options() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePasswordPolicyOptions"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePasswordPolicyOptions"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10043,7 +14556,9 @@ pub fn k_od_attribute_type_password_policy_options() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepasswordserverlist
 pub fn k_od_attribute_type_password_server_list() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePasswordServerList"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePasswordServerList"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10055,7 +14570,9 @@ pub fn k_od_attribute_type_password_server_list() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepasswordserverlocation
 pub fn k_od_attribute_type_password_server_location() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePasswordServerLocation"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePasswordServerLocation"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10066,7 +14583,9 @@ pub fn k_od_attribute_type_password_server_location() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepicture
 pub fn k_od_attribute_type_picture() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePicture"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePicture"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10078,7 +14597,9 @@ pub fn k_od_attribute_type_picture() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeport
 pub fn k_od_attribute_type_port() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePort"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePort"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10090,7 +14611,9 @@ pub fn k_od_attribute_type_port() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepresetuserisadmin
 pub fn k_od_attribute_type_preset_user_is_admin() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePresetUserIsAdmin"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePresetUserIsAdmin"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10101,7 +14624,9 @@ pub fn k_od_attribute_type_preset_user_is_admin() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprimarycomputerguid
 pub fn k_od_attribute_type_primary_computer_guid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryComputerGUID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryComputerGUID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10111,7 +14636,9 @@ pub fn k_od_attribute_type_primary_computer_guid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprimarycomputerlist
 pub fn k_od_attribute_type_primary_computer_list() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryComputerList"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryComputerList"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10124,7 +14651,9 @@ pub fn k_od_attribute_type_primary_computer_list() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprimarygroupid
 pub fn k_od_attribute_type_primary_group_id() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryGroupID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryGroupID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10135,7 +14664,9 @@ pub fn k_od_attribute_type_primary_group_id() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprinter1284deviceid
 pub fn k_od_attribute_type_printer1284_device_id() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinter1284DeviceID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinter1284DeviceID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10145,7 +14676,9 @@ pub fn k_od_attribute_type_printer1284_device_id() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprinterlprhost
 pub fn k_od_attribute_type_printer_lpr_host() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterLPRHost"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterLPRHost"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10155,7 +14688,9 @@ pub fn k_od_attribute_type_printer_lpr_host() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprinterlprqueue
 pub fn k_od_attribute_type_printer_lpr_queue() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterLPRQueue"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterLPRQueue"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10168,7 +14703,9 @@ pub fn k_od_attribute_type_printer_lpr_queue() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprintermakeandmodel
 pub fn k_od_attribute_type_printer_make_and_model() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterMakeAndModel"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterMakeAndModel"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10178,7 +14715,9 @@ pub fn k_od_attribute_type_printer_make_and_model() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprintertype
 pub fn k_od_attribute_type_printer_type() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterType"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterType"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10191,7 +14730,9 @@ pub fn k_od_attribute_type_printer_type() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprinteruri
 pub fn k_od_attribute_type_printer_uri() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterURI"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterURI"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10203,7 +14744,9 @@ pub fn k_od_attribute_type_printer_uri() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprinterxrisupported
 pub fn k_od_attribute_type_printer_xri_supported() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterXRISupported"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrinterXRISupported"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10213,7 +14756,9 @@ pub fn k_od_attribute_type_printer_xri_supported() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprintserviceinfotext
 pub fn k_od_attribute_type_print_service_info_text() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrintServiceInfoText"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrintServiceInfoText"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10223,7 +14768,9 @@ pub fn k_od_attribute_type_print_service_info_text() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprintserviceinfoxml
 pub fn k_od_attribute_type_print_service_info_xml() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrintServiceInfoXML"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrintServiceInfoXML"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10235,7 +14782,9 @@ pub fn k_od_attribute_type_print_service_info_xml() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprintserviceuserdata
 pub fn k_od_attribute_type_print_service_user_data() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrintServiceUserData"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrintServiceUserData"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10245,7 +14794,9 @@ pub fn k_od_attribute_type_print_service_user_data() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperealuserid
 pub fn k_od_attribute_type_real_user_id() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRealUserID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRealUserID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10257,7 +14808,9 @@ pub fn k_od_attribute_type_real_user_id() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperelativednprefix
 pub fn k_od_attribute_type_relative_dn_prefix() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRelativeDNPrefix"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRelativeDNPrefix"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10267,7 +14820,9 @@ pub fn k_od_attribute_type_relative_dn_prefix() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbacctflags
 pub fn k_od_attribute_type_smb_acct_flags() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBAcctFlags"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBAcctFlags"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10277,7 +14832,9 @@ pub fn k_od_attribute_type_smb_acct_flags() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbgrouprid
 pub fn k_od_attribute_type_smb_group_rid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBGroupRID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBGroupRID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10287,7 +14844,9 @@ pub fn k_od_attribute_type_smb_group_rid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbhome
 pub fn k_od_attribute_type_smb_home() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBHome"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBHome"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10297,7 +14856,9 @@ pub fn k_od_attribute_type_smb_home() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbhomedrive
 pub fn k_od_attribute_type_smb_home_drive() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBHomeDrive"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBHomeDrive"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10307,7 +14868,9 @@ pub fn k_od_attribute_type_smb_home_drive() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbkickofftime
 pub fn k_od_attribute_type_smb_kickoff_time() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBKickoffTime"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBKickoffTime"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10317,7 +14880,9 @@ pub fn k_od_attribute_type_smb_kickoff_time() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmblogofftime
 pub fn k_od_attribute_type_smb_logoff_time() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBLogoffTime"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBLogoffTime"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10327,7 +14892,9 @@ pub fn k_od_attribute_type_smb_logoff_time() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmblogontime
 pub fn k_od_attribute_type_smb_logon_time() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBLogonTime"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBLogonTime"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10340,7 +14907,9 @@ pub fn k_od_attribute_type_smb_logon_time() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbprimarygroupsid
 pub fn k_od_attribute_type_smb_primary_group_sid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBPrimaryGroupSID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBPrimaryGroupSID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10350,7 +14919,9 @@ pub fn k_od_attribute_type_smb_primary_group_sid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbpwdlastset
 pub fn k_od_attribute_type_smbpwd_last_set() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBPWDLastSet"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBPWDLastSet"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10360,7 +14931,9 @@ pub fn k_od_attribute_type_smbpwd_last_set() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbprofilepath
 pub fn k_od_attribute_type_smb_profile_path() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBProfilePath"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBProfilePath"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10370,7 +14943,9 @@ pub fn k_od_attribute_type_smb_profile_path() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbrid
 pub fn k_od_attribute_type_smbrid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBRID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBRID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10380,7 +14955,9 @@ pub fn k_od_attribute_type_smbrid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbscriptpath
 pub fn k_od_attribute_type_smb_script_path() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBScriptPath"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBScriptPath"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10392,7 +14969,9 @@ pub fn k_od_attribute_type_smb_script_path() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbsid
 pub fn k_od_attribute_type_smbsid() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBSID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBSID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10402,7 +14981,9 @@ pub fn k_od_attribute_type_smbsid() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesmbuserworkstations
 pub fn k_od_attribute_type_smb_user_workstations() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBUserWorkstations"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSMBUserWorkstations"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10415,7 +14996,9 @@ pub fn k_od_attribute_type_smb_user_workstations() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeservicetype
 pub fn k_od_attribute_type_service_type() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeServiceType"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeServiceType"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10425,7 +15008,9 @@ pub fn k_od_attribute_type_service_type() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesetupadvertising
 pub fn k_od_attribute_type_setup_advertising() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSetupAdvertising"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSetupAdvertising"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10435,7 +15020,9 @@ pub fn k_od_attribute_type_setup_advertising() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesetupautoregister
 pub fn k_od_attribute_type_setup_auto_register() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSetupAutoRegister"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSetupAutoRegister"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10445,7 +15032,9 @@ pub fn k_od_attribute_type_setup_auto_register() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesetuplocation
 pub fn k_od_attribute_type_setup_location() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSetupLocation"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSetupLocation"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10455,7 +15044,9 @@ pub fn k_od_attribute_type_setup_location() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesetupoccupation
 pub fn k_od_attribute_type_setup_occupation() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSetupOccupation"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSetupOccupation"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10466,7 +15057,9 @@ pub fn k_od_attribute_type_setup_occupation() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypetimetolive
 pub fn k_od_attribute_type_time_to_live() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTimeToLive"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTimeToLive"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10476,7 +15069,9 @@ pub fn k_od_attribute_type_time_to_live() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypetrustinformation
 pub fn k_od_attribute_type_trust_information() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTrustInformation"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTrustInformation"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10487,7 +15082,9 @@ pub fn k_od_attribute_type_trust_information() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeuniqueid
 pub fn k_od_attribute_type_unique_id() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUniqueID"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUniqueID"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10500,7 +15097,9 @@ pub fn k_od_attribute_type_unique_id() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeusercertificate
 pub fn k_od_attribute_type_user_certificate() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUserCertificate"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUserCertificate"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10512,7 +15111,9 @@ pub fn k_od_attribute_type_user_certificate() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeuserpkcs12data
 pub fn k_od_attribute_type_user_pkcs12_data() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUserPKCS12Data"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUserPKCS12Data"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10522,7 +15123,9 @@ pub fn k_od_attribute_type_user_pkcs12_data() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeusershell
 pub fn k_od_attribute_type_user_shell() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUserShell"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUserShell"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10536,7 +15139,9 @@ pub fn k_od_attribute_type_user_shell() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeusersmimecertificate
 pub fn k_od_attribute_type_user_smime_certificate() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUserSMIMECertificate"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeUserSMIMECertificate"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10546,7 +15151,9 @@ pub fn k_od_attribute_type_user_smime_certificate() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypevfsdumpfreq
 pub fn k_od_attribute_type_vfs_dump_freq() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSDumpFreq"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSDumpFreq"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10556,7 +15163,9 @@ pub fn k_od_attribute_type_vfs_dump_freq() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypevfslinkdir
 pub fn k_od_attribute_type_vfs_link_dir() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSLinkDir"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSLinkDir"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10566,7 +15175,9 @@ pub fn k_od_attribute_type_vfs_link_dir() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypevfspassno
 pub fn k_od_attribute_type_vfs_pass_no() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSPassNo"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSPassNo"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10576,7 +15187,9 @@ pub fn k_od_attribute_type_vfs_pass_no() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypevfstype
 pub fn k_od_attribute_type_vfs_type() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSType"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSType"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10588,7 +15201,9 @@ pub fn k_od_attribute_type_vfs_type() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypewebloguri
 pub fn k_od_attribute_type_weblog_uri() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeWeblogURI"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeWeblogURI"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10598,7 +15213,9 @@ pub fn k_od_attribute_type_weblog_uri() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypexmlplist
 pub fn k_od_attribute_type_xml_plist() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeXMLPlist"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeXMLPlist"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10609,7 +15226,9 @@ pub fn k_od_attribute_type_xml_plist() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprotocolnumber
 pub fn k_od_attribute_type_protocol_number() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProtocolNumber"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProtocolNumber"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10620,7 +15239,9 @@ pub fn k_od_attribute_type_protocol_number() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperpcnumber
 pub fn k_od_attribute_type_rpc_number() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRPCNumber"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRPCNumber"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10631,7 +15252,9 @@ pub fn k_od_attribute_type_rpc_number() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenetworknumber
 pub fn k_od_attribute_type_network_number() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNetworkNumber"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNetworkNumber"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10641,7 +15264,9 @@ pub fn k_od_attribute_type_network_number() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeaccesscontrolentry
 pub fn k_od_attribute_type_access_control_entry() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAccessControlEntry"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAccessControlEntry"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10651,7 +15276,9 @@ pub fn k_od_attribute_type_access_control_entry() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeaddressline1
 pub fn k_od_attribute_type_address_line1() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAddressLine1"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAddressLine1"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10661,7 +15288,9 @@ pub fn k_od_attribute_type_address_line1() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeaddressline2
 pub fn k_od_attribute_type_address_line2() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAddressLine2"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAddressLine2"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10671,7 +15300,9 @@ pub fn k_od_attribute_type_address_line2() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeaddressline3
 pub fn k_od_attribute_type_address_line3() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAddressLine3"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAddressLine3"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10681,7 +15312,9 @@ pub fn k_od_attribute_type_address_line3() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeareacode
 pub fn k_od_attribute_type_area_code() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAreaCode"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAreaCode"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10703,7 +15336,9 @@ pub fn k_od_attribute_type_area_code() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeauthenticationauthority
 pub fn k_od_attribute_type_authentication_authority() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthenticationAuthority"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthenticationAuthority"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10715,7 +15350,9 @@ pub fn k_od_attribute_type_authentication_authority() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeautomountinformation
 pub fn k_od_attribute_type_automount_information() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAutomountInformation"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAutomountInformation"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10725,7 +15362,9 @@ pub fn k_od_attribute_type_automount_information() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypebootparams
 pub fn k_od_attribute_type_boot_params() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeBootParams"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeBootParams"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10737,7 +15376,9 @@ pub fn k_od_attribute_type_boot_params() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypebuilding
 pub fn k_od_attribute_type_building() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeBuilding"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeBuilding"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10747,7 +15388,9 @@ pub fn k_od_attribute_type_building() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeserviceslocator
 pub fn k_od_attribute_type_services_locator() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeServicesLocator"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeServicesLocator"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10759,7 +15402,9 @@ pub fn k_od_attribute_type_services_locator() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecity
 pub fn k_od_attribute_type_city() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCity"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCity"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10770,7 +15415,9 @@ pub fn k_od_attribute_type_city() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecompany
 pub fn k_od_attribute_type_company() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCompany"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCompany"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10780,7 +15427,9 @@ pub fn k_od_attribute_type_company() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecomputers
 pub fn k_od_attribute_type_computers() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeComputers"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeComputers"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10792,7 +15441,9 @@ pub fn k_od_attribute_type_computers() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecountry
 pub fn k_od_attribute_type_country() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCountry"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCountry"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10804,7 +15455,9 @@ pub fn k_od_attribute_type_country() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypedepartment
 pub fn k_od_attribute_type_department() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDepartment"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDepartment"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10814,7 +15467,9 @@ pub fn k_od_attribute_type_department() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypednsname
 pub fn k_od_attribute_type_dns_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDNSName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDNSName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10824,7 +15479,9 @@ pub fn k_od_attribute_type_dns_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeemailaddress
 pub fn k_od_attribute_type_e_mail_address() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeEMailAddress"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeEMailAddress"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10836,7 +15493,9 @@ pub fn k_od_attribute_type_e_mail_address() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeemailcontacts
 pub fn k_od_attribute_type_e_mail_contacts() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeEMailContacts"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeEMailContacts"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10848,7 +15507,9 @@ pub fn k_od_attribute_type_e_mail_contacts() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypefaxnumber
 pub fn k_od_attribute_type_fax_number() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFaxNumber"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFaxNumber"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10858,7 +15519,9 @@ pub fn k_od_attribute_type_fax_number() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypegroup
 pub fn k_od_attribute_type_group() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGroup"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGroup"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10868,7 +15531,9 @@ pub fn k_od_attribute_type_group() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypegroupmembers
 pub fn k_od_attribute_type_group_members() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGroupMembers"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGroupMembers"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10878,7 +15543,9 @@ pub fn k_od_attribute_type_group_members() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypegroupmembership
 pub fn k_od_attribute_type_group_membership() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGroupMembership"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGroupMembership"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10889,7 +15556,9 @@ pub fn k_od_attribute_type_group_membership() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypegroupservices
 pub fn k_od_attribute_type_group_services() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGroupServices"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeGroupServices"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10899,7 +15568,9 @@ pub fn k_od_attribute_type_group_services() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypehomephonenumber
 pub fn k_od_attribute_type_home_phone_number() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomePhoneNumber"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomePhoneNumber"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10909,7 +15580,9 @@ pub fn k_od_attribute_type_home_phone_number() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypehtml
 pub fn k_od_attribute_type_html() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHTML"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHTML"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10919,7 +15592,9 @@ pub fn k_od_attribute_type_html() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypehomedirectory
 pub fn k_od_attribute_type_home_directory() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomeDirectory"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeHomeDirectory"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10932,7 +15607,9 @@ pub fn k_od_attribute_type_home_directory() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeimhandle
 pub fn k_od_attribute_type_im_handle() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeIMHandle"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeIMHandle"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10942,7 +15619,9 @@ pub fn k_od_attribute_type_im_handle() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeipaddress
 pub fn k_od_attribute_type_ip_address() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeIPAddress"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeIPAddress"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10956,7 +15635,9 @@ pub fn k_od_attribute_type_ip_address() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeipaddressandenetaddress
 pub fn k_od_attribute_type_ip_address_and_e_net_address() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeIPAddressAndENetAddress"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeIPAddressAndENetAddress"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10967,7 +15648,9 @@ pub fn k_od_attribute_type_ip_address_and_e_net_address() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeipv6address
 pub fn k_od_attribute_type_i_pv6_address() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeIPv6Address"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeIPv6Address"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10979,7 +15662,9 @@ pub fn k_od_attribute_type_i_pv6_address() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypejpegphoto
 pub fn k_od_attribute_type_jpeg_photo() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeJPEGPhoto"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeJPEGPhoto"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -10991,7 +15676,9 @@ pub fn k_od_attribute_type_jpeg_photo() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypejobtitle
 pub fn k_od_attribute_type_job_title() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeJobTitle"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeJobTitle"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11001,7 +15688,9 @@ pub fn k_od_attribute_type_job_title() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypekdcauthkey
 pub fn k_od_attribute_type_kdc_auth_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKDCAuthKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKDCAuthKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11011,7 +15700,9 @@ pub fn k_od_attribute_type_kdc_auth_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypekeywords
 pub fn k_od_attribute_type_keywords() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKeywords"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKeywords"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11021,7 +15712,9 @@ pub fn k_od_attribute_type_keywords() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeldapreadreplicas
 pub fn k_od_attribute_type_ldap_read_replicas() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLDAPReadReplicas"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLDAPReadReplicas"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11031,7 +15724,9 @@ pub fn k_od_attribute_type_ldap_read_replicas() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeldapwritereplicas
 pub fn k_od_attribute_type_ldap_write_replicas() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLDAPWriteReplicas"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLDAPWriteReplicas"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11043,7 +15738,9 @@ pub fn k_od_attribute_type_ldap_write_replicas() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemapcoordinates
 pub fn k_od_attribute_type_map_coordinates() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMapCoordinates"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMapCoordinates"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11055,7 +15752,9 @@ pub fn k_od_attribute_type_map_coordinates() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemapuri
 pub fn k_od_attribute_type_map_uri() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMapURI"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMapURI"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11065,7 +15764,9 @@ pub fn k_od_attribute_type_map_uri() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemime
 pub fn k_od_attribute_type_mime() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMIME"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMIME"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11077,7 +15778,9 @@ pub fn k_od_attribute_type_mime() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemobilenumber
 pub fn k_od_attribute_type_mobile_number() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMobileNumber"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMobileNumber"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11087,7 +15790,9 @@ pub fn k_od_attribute_type_mobile_number() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenestedgroups
 pub fn k_od_attribute_type_nested_groups() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNestedGroups"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNestedGroups"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11098,7 +15803,9 @@ pub fn k_od_attribute_type_nested_groups() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenetgroups
 pub fn k_od_attribute_type_net_groups() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNetGroups"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNetGroups"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11110,7 +15817,9 @@ pub fn k_od_attribute_type_net_groups() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenickname
 pub fn k_od_attribute_type_nick_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNickName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNickName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11120,7 +15829,9 @@ pub fn k_od_attribute_type_nick_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeorganizationinfo
 pub fn k_od_attribute_type_organization_info() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOrganizationInfo"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOrganizationInfo"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11130,7 +15841,9 @@ pub fn k_od_attribute_type_organization_info() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeorganizationname
 pub fn k_od_attribute_type_organization_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOrganizationName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOrganizationName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11142,7 +15855,9 @@ pub fn k_od_attribute_type_organization_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepagernumber
 pub fn k_od_attribute_type_pager_number() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePagerNumber"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePagerNumber"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11154,7 +15869,9 @@ pub fn k_od_attribute_type_pager_number() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypephonecontacts
 pub fn k_od_attribute_type_phone_contacts() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePhoneContacts"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePhoneContacts"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11164,7 +15881,9 @@ pub fn k_od_attribute_type_phone_contacts() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypephonenumber
 pub fn k_od_attribute_type_phone_number() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePhoneNumber"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePhoneNumber"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11174,7 +15893,9 @@ pub fn k_od_attribute_type_phone_number() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepgppublickey
 pub fn k_od_attribute_type_pgp_public_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePGPPublicKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePGPPublicKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11184,7 +15905,9 @@ pub fn k_od_attribute_type_pgp_public_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepostaladdress
 pub fn k_od_attribute_type_postal_address() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePostalAddress"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePostalAddress"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11195,7 +15918,9 @@ pub fn k_od_attribute_type_postal_address() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepostaladdresscontacts
 pub fn k_od_attribute_type_postal_address_contacts() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePostalAddressContacts"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePostalAddressContacts"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11205,7 +15930,9 @@ pub fn k_od_attribute_type_postal_address_contacts() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepostalcode
 pub fn k_od_attribute_type_postal_code() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePostalCode"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePostalCode"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11218,7 +15945,9 @@ pub fn k_od_attribute_type_postal_code() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenameprefix
 pub fn k_od_attribute_type_name_prefix() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNamePrefix"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNamePrefix"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11226,7 +15955,9 @@ pub fn k_od_attribute_type_name_prefix() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprofiles
 pub fn k_od_attribute_type_profiles() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProfiles"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProfiles"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11234,7 +15965,9 @@ pub fn k_od_attribute_type_profiles() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprofilestimestamp
 pub fn k_od_attribute_type_profiles_timestamp() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProfilesTimestamp"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProfilesTimestamp"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11244,7 +15977,9 @@ pub fn k_od_attribute_type_profiles_timestamp() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprotocols
 pub fn k_od_attribute_type_protocols() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProtocols"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProtocols"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11254,7 +15989,9 @@ pub fn k_od_attribute_type_protocols() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperecordname
 pub fn k_od_attribute_type_record_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRecordName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRecordName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11266,7 +16003,9 @@ pub fn k_od_attribute_type_record_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperelationships
 pub fn k_od_attribute_type_relationships() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRelationships"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRelationships"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11276,7 +16015,9 @@ pub fn k_od_attribute_type_relationships() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperesourceinfo
 pub fn k_od_attribute_type_resource_info() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeResourceInfo"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeResourceInfo"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11288,7 +16029,9 @@ pub fn k_od_attribute_type_resource_info() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperesourcetype
 pub fn k_od_attribute_type_resource_type() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeResourceType"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeResourceType"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11298,7 +16041,9 @@ pub fn k_od_attribute_type_resource_type() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypestate
 pub fn k_od_attribute_type_state() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeState"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeState"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11310,7 +16055,9 @@ pub fn k_od_attribute_type_state() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypestreet
 pub fn k_od_attribute_type_street() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeStreet"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeStreet"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11323,7 +16070,9 @@ pub fn k_od_attribute_type_street() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenamesuffix
 pub fn k_od_attribute_type_name_suffix() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNameSuffix"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNameSuffix"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11333,7 +16082,9 @@ pub fn k_od_attribute_type_name_suffix() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeurl
 pub fn k_od_attribute_type_url() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeURL"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeURL"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11343,7 +16094,9 @@ pub fn k_od_attribute_type_url() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypevfsopts
 pub fn k_od_attribute_type_vfs_opts() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSOpts"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVFSOpts"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11353,7 +16106,9 @@ pub fn k_od_attribute_type_vfs_opts() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypealias
 pub fn k_od_attribute_type_alias() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAlias"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAlias"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11363,7 +16118,9 @@ pub fn k_od_attribute_type_alias() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeauthcredential
 pub fn k_od_attribute_type_auth_credential() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthCredential"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthCredential"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11373,7 +16130,9 @@ pub fn k_od_attribute_type_auth_credential() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecopytimestamp
 pub fn k_od_attribute_type_copy_timestamp() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCopyTimestamp"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCopyTimestamp"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11383,7 +16142,9 @@ pub fn k_od_attribute_type_copy_timestamp() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypedaterecordcreated
 pub fn k_od_attribute_type_date_record_created() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDateRecordCreated"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDateRecordCreated"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11393,7 +16154,9 @@ pub fn k_od_attribute_type_date_record_created() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypekerberosrealm
 pub fn k_od_attribute_type_kerberos_realm() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKerberosRealm"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeKerberosRealm"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11403,7 +16166,9 @@ pub fn k_od_attribute_type_kerberos_realm() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypentdomaincomputeraccount
 pub fn k_od_attribute_type_nt_domain_computer_account() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNTDomainComputerAccount"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNTDomainComputerAccount"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11413,7 +16178,9 @@ pub fn k_od_attribute_type_nt_domain_computer_account() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeoriginalhomedirectory
 pub fn k_od_attribute_type_original_home_directory() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOriginalHomeDirectory"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOriginalHomeDirectory"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11423,7 +16190,9 @@ pub fn k_od_attribute_type_original_home_directory() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeoriginalnfshomedirectory
 pub fn k_od_attribute_type_original_nfs_home_directory() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOriginalNFSHomeDirectory"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOriginalNFSHomeDirectory"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11433,7 +16202,9 @@ pub fn k_od_attribute_type_original_nfs_home_directory() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeoriginalnodename
 pub fn k_od_attribute_type_original_node_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOriginalNodeName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeOriginalNodeName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11443,7 +16214,9 @@ pub fn k_od_attribute_type_original_node_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprimaryntdomain
 pub fn k_od_attribute_type_primary_nt_domain() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryNTDomain"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryNTDomain"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11453,7 +16226,9 @@ pub fn k_od_attribute_type_primary_nt_domain() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepwdagingpolicy
 pub fn k_od_attribute_type_pwd_aging_policy() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePwdAgingPolicy"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePwdAgingPolicy"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11466,7 +16241,9 @@ pub fn k_od_attribute_type_pwd_aging_policy() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypereadonlynode
 pub fn k_od_attribute_type_read_only_node() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeReadOnlyNode"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeReadOnlyNode"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11476,7 +16253,9 @@ pub fn k_od_attribute_type_read_only_node() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypetimepackage
 pub fn k_od_attribute_type_time_package() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTimePackage"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTimePackage"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11486,7 +16265,9 @@ pub fn k_od_attribute_type_time_package() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypetotalsize
 pub fn k_od_attribute_type_total_size() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTotalSize"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTotalSize"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11496,7 +16277,9 @@ pub fn k_od_attribute_type_total_size() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeauthmethod
 pub fn k_od_attribute_type_auth_method() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthMethod"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAuthMethod"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11506,7 +16289,9 @@ pub fn k_od_attribute_type_auth_method() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypemetanodelocation
 pub fn k_od_attribute_type_meta_node_location() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaNodeLocation"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeMetaNodeLocation"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11518,7 +16303,9 @@ pub fn k_od_attribute_type_meta_node_location() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenodepath
 pub fn k_od_attribute_type_node_path() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodePath"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodePath"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11531,7 +16318,9 @@ pub fn k_od_attribute_type_node_path() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeplugininfo
 pub fn k_od_attribute_type_plug_in_info() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePlugInInfo"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePlugInInfo"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11541,7 +16330,9 @@ pub fn k_od_attribute_type_plug_in_info() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperecordtype
 pub fn k_od_attribute_type_record_type() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRecordType"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRecordType"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11551,7 +16342,9 @@ pub fn k_od_attribute_type_record_type() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeschema
 pub fn k_od_attribute_type_schema() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSchema"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSchema"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11563,7 +16356,9 @@ pub fn k_od_attribute_type_schema() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesubnodes
 pub fn k_od_attribute_type_sub_nodes() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSubNodes"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSubNodes"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11577,7 +16372,9 @@ pub fn k_od_attribute_type_sub_nodes() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenetgrouptriplet
 pub fn k_od_attribute_type_net_group_triplet() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNetGroupTriplet"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNetGroupTriplet"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11587,7 +16384,9 @@ pub fn k_od_attribute_type_net_group_triplet() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesearchpath
 pub fn k_od_attribute_type_search_path() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSearchPath"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSearchPath"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11597,7 +16396,9 @@ pub fn k_od_attribute_type_search_path() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypesearchpolicy
 pub fn k_od_attribute_type_search_policy() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSearchPolicy"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeSearchPolicy"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11607,7 +16408,9 @@ pub fn k_od_attribute_type_search_policy() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeautomaticsearchpath
 pub fn k_od_attribute_type_automatic_search_path() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAutomaticSearchPath"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAutomaticSearchPath"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11617,7 +16420,9 @@ pub fn k_od_attribute_type_automatic_search_path() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypelocalonlysearchpath
 pub fn k_od_attribute_type_local_only_search_path() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLocalOnlySearchPath"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLocalOnlySearchPath"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11627,7 +16432,9 @@ pub fn k_od_attribute_type_local_only_search_path() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecustomsearchpath
 pub fn k_od_attribute_type_custom_search_path() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCustomSearchPath"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCustomSearchPath"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11637,7 +16444,9 @@ pub fn k_od_attribute_type_custom_search_path() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenodeoptions
 pub fn k_od_attribute_type_node_options() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodeOptions"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodeOptions"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11647,43 +16456,57 @@ pub fn k_od_attribute_type_node_options() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenodesaslrealm
 pub fn k_od_attribute_type_node_sasl_realm() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodeSASLRealm"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodeSASLRealm"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeadvertisedservices
 pub fn k_od_attribute_type_advertised_services() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAdvertisedServices"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAdvertisedServices"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypelocalerelay
 pub fn k_od_attribute_type_locale_relay() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLocaleRelay"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLocaleRelay"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypelocalesubnets
 pub fn k_od_attribute_type_locale_subnets() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLocaleSubnets"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeLocaleSubnets"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenetworkinterfaces
 pub fn k_od_attribute_type_network_interfaces() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNetworkInterfaces"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNetworkInterfaces"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeparentlocales
 pub fn k_od_attribute_type_parent_locales() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeParentLocales"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeParentLocales"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprimarylocale
 pub fn k_od_attribute_type_primary_locale() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryLocale"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePrimaryLocale"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11693,7 +16516,9 @@ pub fn k_od_attribute_type_primary_locale() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypebuildversion
 pub fn k_od_attribute_type_build_version() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeBuildVersion"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeBuildVersion"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11703,7 +16528,9 @@ pub fn k_od_attribute_type_build_version() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeconfigavailable
 pub fn k_od_attribute_type_config_available() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeConfigAvailable"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeConfigAvailable"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11713,7 +16540,9 @@ pub fn k_od_attribute_type_config_available() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeconfigfile
 pub fn k_od_attribute_type_config_file() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeConfigFile"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeConfigFile"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11723,7 +16552,9 @@ pub fn k_od_attribute_type_config_file() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypecorefwversion
 pub fn k_od_attribute_type_core_fw_version() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCoreFWVersion"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeCoreFWVersion"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11733,7 +16564,9 @@ pub fn k_od_attribute_type_core_fw_version() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypefunctionalstate
 pub fn k_od_attribute_type_functional_state() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFunctionalState"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFunctionalState"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11743,7 +16576,9 @@ pub fn k_od_attribute_type_functional_state() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypefwversion
 pub fn k_od_attribute_type_fw_version() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFWVersion"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeFWVersion"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11753,7 +16588,9 @@ pub fn k_od_attribute_type_fw_version() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepluginindex
 pub fn k_od_attribute_type_plugin_index() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePluginIndex"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePluginIndex"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11765,7 +16602,9 @@ pub fn k_od_attribute_type_plugin_index() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenumtablelist
 pub fn k_od_attribute_type_num_table_list() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNumTableList"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNumTableList"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11775,7 +16614,9 @@ pub fn k_od_attribute_type_num_table_list() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeversion
 pub fn k_od_attribute_type_version() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVersion"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeVersion"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11785,7 +16626,9 @@ pub fn k_od_attribute_type_version() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypepidvalue
 pub fn k_od_attribute_type_pid_value() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypePIDValue"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypePIDValue"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11795,7 +16638,9 @@ pub fn k_od_attribute_type_pid_value() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeprocessname
 pub fn k_od_attribute_type_process_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProcessName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeProcessName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11805,7 +16650,9 @@ pub fn k_od_attribute_type_process_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypetotalrefcount
 pub fn k_od_attribute_type_total_ref_count() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTotalRefCount"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeTotalRefCount"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11815,7 +16662,9 @@ pub fn k_od_attribute_type_total_ref_count() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypedirrefcount
 pub fn k_od_attribute_type_dir_ref_count() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDirRefCount"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDirRefCount"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11825,7 +16674,9 @@ pub fn k_od_attribute_type_dir_ref_count() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenoderefcount
 pub fn k_od_attribute_type_node_ref_count() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodeRefCount"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodeRefCount"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11835,7 +16686,9 @@ pub fn k_od_attribute_type_node_ref_count() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperecrefcount
 pub fn k_od_attribute_type_rec_ref_count() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRecRefCount"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRecRefCount"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11845,7 +16698,9 @@ pub fn k_od_attribute_type_rec_ref_count() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeattrlistrefcount
 pub fn k_od_attribute_type_attr_list_ref_count() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAttrListRefCount"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAttrListRefCount"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11855,7 +16710,9 @@ pub fn k_od_attribute_type_attr_list_ref_count() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeattrlistvaluerefcount
 pub fn k_od_attribute_type_attr_list_value_ref_count() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAttrListValueRefCount"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAttrListValueRefCount"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11865,7 +16722,9 @@ pub fn k_od_attribute_type_attr_list_value_ref_count() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypedirrefs
 pub fn k_od_attribute_type_dir_refs() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDirRefs"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeDirRefs"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11875,7 +16734,9 @@ pub fn k_od_attribute_type_dir_refs() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypenoderefs
 pub fn k_od_attribute_type_node_refs() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodeRefs"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeNodeRefs"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11885,7 +16746,9 @@ pub fn k_od_attribute_type_node_refs() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetyperecrefs
 pub fn k_od_attribute_type_rec_refs() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRecRefs"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeRecRefs"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11895,7 +16758,9 @@ pub fn k_od_attribute_type_rec_refs() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeattrlistrefs
 pub fn k_od_attribute_type_attr_list_refs() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAttrListRefs"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAttrListRefs"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11905,7 +16770,9 @@ pub fn k_od_attribute_type_attr_list_refs() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodattributetypeattrlistvaluerefs
 pub fn k_od_attribute_type_attr_list_value_refs() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAttrListValueRefs"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAttributeTypeAttrListValueRefs"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11923,7 +16790,9 @@ pub fn k_od_attribute_type_attr_list_value_refs() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtype2wayrandom
 pub fn k_od_authentication_type2_way_random() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationType2WayRandom"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationType2WayRandom"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11939,7 +16808,9 @@ pub fn k_od_authentication_type2_way_random() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtype2wayrandomchangepasswd
 pub fn k_od_authentication_type2_way_random_change_passwd() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationType2WayRandomChangePasswd"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationType2WayRandomChangePasswd"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11954,7 +16825,9 @@ pub fn k_od_authentication_type2_way_random_change_passwd() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypeapop
 pub fn k_od_authentication_type_apop() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeAPOP"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeAPOP"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11969,7 +16842,9 @@ pub fn k_od_authentication_type_apop() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypecram_md5
 pub fn k_od_authentication_type_cram_md5() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeCRAM_MD5"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeCRAM_MD5"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11984,7 +16859,9 @@ pub fn k_od_authentication_type_cram_md5() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypechangepasswd
 pub fn k_od_authentication_type_change_passwd() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeChangePasswd"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeChangePasswd"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -11998,7 +16875,9 @@ pub fn k_od_authentication_type_change_passwd() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypecleartext
 pub fn k_od_authentication_type_clear_text() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeClearText"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeClearText"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12012,7 +16891,9 @@ pub fn k_od_authentication_type_clear_text() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypecleartextreadonly
 pub fn k_od_authentication_type_clear_text_read_only() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeClearTextReadOnly"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeClearTextReadOnly"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12030,7 +16911,9 @@ pub fn k_od_authentication_type_clear_text_read_only() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypecrypt
 pub fn k_od_authentication_type_crypt() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeCrypt"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeCrypt"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12046,7 +16929,9 @@ pub fn k_od_authentication_type_crypt() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypedigest_md5
 pub fn k_od_authentication_type_digest_md5() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeDIGEST_MD5"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeDIGEST_MD5"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12062,7 +16947,9 @@ pub fn k_od_authentication_type_digest_md5() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypedeleteuser
 pub fn k_od_authentication_type_delete_user() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeDeleteUser"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeDeleteUser"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12077,7 +16964,9 @@ pub fn k_od_authentication_type_delete_user() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypegeteffectivepolicy
 pub fn k_od_authentication_type_get_effective_policy() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetEffectivePolicy"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetEffectivePolicy"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12093,7 +16982,9 @@ pub fn k_od_authentication_type_get_effective_policy() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypegetglobalpolicy
 pub fn k_od_authentication_type_get_global_policy() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetGlobalPolicy"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetGlobalPolicy"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12106,7 +16997,9 @@ pub fn k_od_authentication_type_get_global_policy() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypegetkerberosprincipal
 pub fn k_od_authentication_type_get_kerberos_principal() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetKerberosPrincipal"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetKerberosPrincipal"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12127,7 +17020,9 @@ pub fn k_od_authentication_type_get_kerberos_principal() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypegetpolicy
 pub fn k_od_authentication_type_get_policy() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetPolicy"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetPolicy"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12144,7 +17039,9 @@ pub fn k_od_authentication_type_get_policy() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypegetuserdata
 pub fn k_od_authentication_type_get_user_data() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetUserData"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetUserData"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12161,7 +17058,9 @@ pub fn k_od_authentication_type_get_user_data() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypegetusername
 pub fn k_od_authentication_type_get_user_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetUserName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeGetUserName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12175,7 +17074,9 @@ pub fn k_od_authentication_type_get_user_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypekerberostickets
 pub fn k_od_authentication_type_kerberos_tickets() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeKerberosTickets"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeKerberosTickets"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12190,7 +17091,9 @@ pub fn k_od_authentication_type_kerberos_tickets() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypemppeprimarykeys
 pub fn k_od_authentication_type_mppe_primary_keys() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeMPPEPrimaryKeys"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeMPPEPrimaryKeys"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12198,7 +17101,9 @@ pub fn k_od_authentication_type_mppe_primary_keys() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypemppemasterkeys
 pub fn k_od_authentication_type_mppe_master_keys() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeMPPEMasterKeys"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeMPPEMasterKeys"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12219,7 +17124,9 @@ pub fn k_od_authentication_type_mppe_master_keys() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypemschap2
 pub fn k_od_authentication_type_mschap2() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeMSCHAP2"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeMSCHAP2"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12238,7 +17145,9 @@ pub fn k_od_authentication_type_mschap2() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypentlmv2
 pub fn k_od_authentication_type_ntl_mv2() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNTLMv2"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNTLMv2"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12261,7 +17170,9 @@ pub fn k_od_authentication_type_ntl_mv2() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypentlmv2withsessionkey
 pub fn k_od_authentication_type_ntl_mv2_with_session_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNTLMv2WithSessionKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNTLMv2WithSessionKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12278,7 +17189,9 @@ pub fn k_od_authentication_type_ntl_mv2_with_session_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypenewuser
 pub fn k_od_authentication_type_new_user() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNewUser"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNewUser"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12296,7 +17209,9 @@ pub fn k_od_authentication_type_new_user() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypenewuserwithpolicy
 pub fn k_od_authentication_type_new_user_with_policy() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNewUserWithPolicy"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNewUserWithPolicy"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12312,7 +17227,9 @@ pub fn k_od_authentication_type_new_user_with_policy() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypenodenativecleartextok
 pub fn k_od_authentication_type_node_native_clear_text_ok() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNodeNativeClearTextOK"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNodeNativeClearTextOK"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12328,7 +17245,9 @@ pub fn k_od_authentication_type_node_native_clear_text_ok() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypenodenativenocleartext
 pub fn k_od_authentication_type_node_native_no_clear_text() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNodeNativeNoClearText"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeNodeNativeNoClearText"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12345,7 +17264,9 @@ pub fn k_od_authentication_type_node_native_no_clear_text() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypereadsecurehash
 pub fn k_od_authentication_type_read_secure_hash() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeReadSecureHash"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeReadSecureHash"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12361,7 +17282,9 @@ pub fn k_od_authentication_type_read_secure_hash() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesmbntv2usersessionkey
 pub fn k_od_authentication_type_smbn_tv2_user_session_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMBNTv2UserSessionKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMBNTv2UserSessionKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12375,7 +17298,11 @@ pub fn k_od_authentication_type_smbn_tv2_user_session_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesmbworkstationcredentialsessionkey
 pub fn k_od_authentication_type_smb_workstation_credential_session_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMBWorkstationCredentialSessionKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"kODAuthenticationTypeSMBWorkstationCredentialSessionKey",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12390,7 +17317,9 @@ pub fn k_od_authentication_type_smb_workstation_credential_session_key() -> Stri
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesmb_lm_key
 pub fn k_od_authentication_type_smb_lm_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMB_LM_Key"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMB_LM_Key"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12405,7 +17334,9 @@ pub fn k_od_authentication_type_smb_lm_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesmb_nt_key
 pub fn k_od_authentication_type_smb_nt_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMB_NT_Key"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMB_NT_Key"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12422,7 +17353,9 @@ pub fn k_od_authentication_type_smb_nt_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesmb_nt_usersessionkey
 pub fn k_od_authentication_type_smb_nt_user_session_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMB_NT_UserSessionKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMB_NT_UserSessionKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12442,7 +17375,11 @@ pub fn k_od_authentication_type_smb_nt_user_session_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesmb_nt_withusersessionkey
 pub fn k_od_authentication_type_smb_nt_with_user_session_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSMB_NT_WithUserSessionKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"kODAuthenticationTypeSMB_NT_WithUserSessionKey",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12456,7 +17393,9 @@ pub fn k_od_authentication_type_smb_nt_with_user_session_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesecurehash
 pub fn k_od_authentication_type_secure_hash() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSecureHash"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSecureHash"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12470,7 +17409,11 @@ pub fn k_od_authentication_type_secure_hash() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetcertificatehashascurrent
 pub fn k_od_authentication_type_set_certificate_hash_as_current() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetCertificateHashAsCurrent"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"kODAuthenticationTypeSetCertificateHashAsCurrent",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12485,7 +17428,9 @@ pub fn k_od_authentication_type_set_certificate_hash_as_current() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetglobalpolicy
 pub fn k_od_authentication_type_set_global_policy() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetGlobalPolicy"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetGlobalPolicy"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12502,7 +17447,9 @@ pub fn k_od_authentication_type_set_global_policy() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetlmhash
 pub fn k_od_authentication_type_set_lm_hash() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetLMHash"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetLMHash"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12519,7 +17466,9 @@ pub fn k_od_authentication_type_set_lm_hash() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetnthash
 pub fn k_od_authentication_type_set_nt_hash() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetNTHash"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetNTHash"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12535,7 +17484,9 @@ pub fn k_od_authentication_type_set_nt_hash() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetpassword
 pub fn k_od_authentication_type_set_password() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetPassword"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetPassword"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12549,7 +17500,9 @@ pub fn k_od_authentication_type_set_password() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetpasswordascurrent
 pub fn k_od_authentication_type_set_password_as_current() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetPasswordAsCurrent"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetPasswordAsCurrent"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12565,7 +17518,9 @@ pub fn k_od_authentication_type_set_password_as_current() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetpolicy
 pub fn k_od_authentication_type_set_policy() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetPolicy"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetPolicy"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12579,7 +17534,9 @@ pub fn k_od_authentication_type_set_policy() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetpolicyascurrent
 pub fn k_od_authentication_type_set_policy_as_current() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetPolicyAsCurrent"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetPolicyAsCurrent"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12596,7 +17553,9 @@ pub fn k_od_authentication_type_set_policy_as_current() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetuserdata
 pub fn k_od_authentication_type_set_user_data() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetUserData"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetUserData"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12613,7 +17572,9 @@ pub fn k_od_authentication_type_set_user_data() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetusername
 pub fn k_od_authentication_type_set_user_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetUserName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetUserName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12627,7 +17588,9 @@ pub fn k_od_authentication_type_set_user_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypesetworkstationpassword
 pub fn k_od_authentication_type_set_workstation_password() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetWorkstationPassword"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeSetWorkstationPassword"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12640,7 +17603,9 @@ pub fn k_od_authentication_type_set_workstation_password() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypewithauthorizationref
 pub fn k_od_authentication_type_with_authorization_ref() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeWithAuthorizationRef"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeWithAuthorizationRef"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12654,7 +17619,9 @@ pub fn k_od_authentication_type_with_authorization_ref() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodauthenticationtypewritesecurehash
 pub fn k_od_authentication_type_write_secure_hash() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeWriteSecureHash"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODAuthenticationTypeWriteSecureHash"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12664,7 +17631,9 @@ pub fn k_od_authentication_type_write_secure_hash() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordcannotbeaccountname
 pub fn k_od_policy_type_password_cannot_be_account_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordCannotBeAccountName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordCannotBeAccountName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12674,7 +17643,9 @@ pub fn k_od_policy_type_password_cannot_be_account_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordchangerequired
 pub fn k_od_policy_type_password_change_required() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordChangeRequired"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordChangeRequired"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12685,7 +17656,9 @@ pub fn k_od_policy_type_password_change_required() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordhistory
 pub fn k_od_policy_type_password_history() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordHistory"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordHistory"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12695,7 +17668,11 @@ pub fn k_od_policy_type_password_history() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordminimumnumberofcharacters
 pub fn k_od_policy_type_password_minimum_number_of_characters() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordMinimumNumberOfCharacters"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"kODPolicyTypePasswordMinimumNumberOfCharacters",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12705,7 +17682,11 @@ pub fn k_od_policy_type_password_minimum_number_of_characters() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordmaximumnumberofcharacters
 pub fn k_od_policy_type_password_maximum_number_of_characters() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordMaximumNumberOfCharacters"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"kODPolicyTypePasswordMaximumNumberOfCharacters",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12715,7 +17696,9 @@ pub fn k_od_policy_type_password_maximum_number_of_characters() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordmaximumageinminutes
 pub fn k_od_policy_type_password_maximum_age_in_minutes() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordMaximumAgeInMinutes"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordMaximumAgeInMinutes"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12727,7 +17710,9 @@ pub fn k_od_policy_type_password_maximum_age_in_minutes() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordrequiresalpha
 pub fn k_od_policy_type_password_requires_alpha() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordRequiresAlpha"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordRequiresAlpha"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12737,7 +17722,9 @@ pub fn k_od_policy_type_password_requires_alpha() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordrequiresmixedcase
 pub fn k_od_policy_type_password_requires_mixed_case() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordRequiresMixedCase"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordRequiresMixedCase"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12749,7 +17736,9 @@ pub fn k_od_policy_type_password_requires_mixed_case() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordrequiresnumeric
 pub fn k_od_policy_type_password_requires_numeric() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordRequiresNumeric"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordRequiresNumeric"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12761,7 +17750,9 @@ pub fn k_od_policy_type_password_requires_numeric() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordrequiressymbol
 pub fn k_od_policy_type_password_requires_symbol() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordRequiresSymbol"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordRequiresSymbol"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12772,7 +17763,9 @@ pub fn k_od_policy_type_password_requires_symbol() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypepasswordselfmodification
 pub fn k_od_policy_type_password_self_modification() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordSelfModification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypePasswordSelfModification"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12782,7 +17775,9 @@ pub fn k_od_policy_type_password_self_modification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypeaccountexpiresondate
 pub fn k_od_policy_type_account_expires_on_date() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypeAccountExpiresOnDate"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypeAccountExpiresOnDate"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12792,7 +17787,9 @@ pub fn k_od_policy_type_account_expires_on_date() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypeaccountmaximumfailedlogins
 pub fn k_od_policy_type_account_maximum_failed_logins() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypeAccountMaximumFailedLogins"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypeAccountMaximumFailedLogins"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12804,7 +17801,11 @@ pub fn k_od_policy_type_account_maximum_failed_logins() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypeaccountmaximumminutesuntildisabled
 pub fn k_od_policy_type_account_maximum_minutes_until_disabled() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypeAccountMaximumMinutesUntilDisabled"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"kODPolicyTypeAccountMaximumMinutesUntilDisabled",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12814,7 +17815,11 @@ pub fn k_od_policy_type_account_maximum_minutes_until_disabled() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypeaccountminutesuntilfailedloginreset
 pub fn k_od_policy_type_account_minutes_until_failed_login_reset() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypeAccountMinutesUntilFailedLoginReset"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"kODPolicyTypeAccountMinutesUntilFailedLoginReset",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12824,7 +17829,9 @@ pub fn k_od_policy_type_account_minutes_until_failed_login_reset() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicytypeaccountmaximumminutesofnonuse
 pub fn k_od_policy_type_account_maximum_minutes_of_non_use() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyTypeAccountMaximumMinutesOfNonUse"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyTypeAccountMaximumMinutesOfNonUse"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12837,7 +17844,9 @@ pub fn k_od_policy_type_account_maximum_minutes_of_non_use() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicykeyidentifier
 pub fn k_od_policy_key_identifier() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyKeyIdentifier"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyKeyIdentifier"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12851,7 +17860,9 @@ pub fn k_od_policy_key_identifier() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicykeyparameters
 pub fn k_od_policy_key_parameters() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyKeyParameters"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyKeyParameters"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12865,7 +17876,9 @@ pub fn k_od_policy_key_parameters() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicykeycontent
 pub fn k_od_policy_key_content() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyKeyContent"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyKeyContent"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12885,7 +17898,9 @@ pub fn k_od_policy_key_content() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicykeycontentdescription
 pub fn k_od_policy_key_content_description() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyKeyContentDescription"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyKeyContentDescription"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12902,7 +17917,9 @@ pub fn k_od_policy_key_content_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicykeyevaluationdetails
 pub fn k_od_policy_key_evaluation_details() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyKeyEvaluationDetails"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyKeyEvaluationDetails"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12915,7 +17932,9 @@ pub fn k_od_policy_key_evaluation_details() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicykeypolicysatisfied
 pub fn k_od_policy_key_policy_satisfied() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyKeyPolicySatisfied"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyKeyPolicySatisfied"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12930,7 +17949,9 @@ pub fn k_od_policy_key_policy_satisfied() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicycategoryauthentication
 pub fn k_od_policy_category_authentication() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyCategoryAuthentication"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyCategoryAuthentication"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12945,7 +17966,9 @@ pub fn k_od_policy_category_authentication() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicycategorypasswordcontent
 pub fn k_od_policy_category_password_content() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyCategoryPasswordContent"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyCategoryPasswordContent"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12955,7 +17978,9 @@ pub fn k_od_policy_category_password_content() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicycategorypasswordchange
 pub fn k_od_policy_category_password_change() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyCategoryPasswordChange"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyCategoryPasswordChange"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12969,7 +17994,9 @@ pub fn k_od_policy_category_password_change() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributerecordname
 pub fn k_od_policy_attribute_record_name() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeRecordName"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeRecordName"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -12985,7 +18012,9 @@ pub fn k_od_policy_attribute_record_name() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributerecordtype
 pub fn k_od_policy_attribute_record_type() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeRecordType"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeRecordType"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13000,7 +18029,9 @@ pub fn k_od_policy_attribute_record_type() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributepassword
 pub fn k_od_policy_attribute_password() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributePassword"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributePassword"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13016,7 +18047,9 @@ pub fn k_od_policy_attribute_password() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributepasswordhashes
 pub fn k_od_policy_attribute_password_hashes() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributePasswordHashes"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributePasswordHashes"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13033,7 +18066,9 @@ pub fn k_od_policy_attribute_password_hashes() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributepasswordhistory
 pub fn k_od_policy_attribute_password_history() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributePasswordHistory"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributePasswordHistory"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13046,7 +18081,9 @@ pub fn k_od_policy_attribute_password_history() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributepasswordhistorydepth
 pub fn k_od_policy_attribute_password_history_depth() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributePasswordHistoryDepth"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributePasswordHistoryDepth"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13064,7 +18101,9 @@ pub fn k_od_policy_attribute_password_history_depth() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributecurrentdate
 pub fn k_od_policy_attribute_current_date() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCurrentDate"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCurrentDate"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13092,7 +18131,9 @@ pub fn k_od_policy_attribute_current_date() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributecurrenttime
 pub fn k_od_policy_attribute_current_time() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCurrentTime"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCurrentTime"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13115,7 +18156,9 @@ pub fn k_od_policy_attribute_current_time() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributecurrenttimeofday
 pub fn k_od_policy_attribute_current_time_of_day() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCurrentTimeOfDay"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCurrentTimeOfDay"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13141,7 +18184,9 @@ pub fn k_od_policy_attribute_current_time_of_day() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributecurrentdayofweek
 pub fn k_od_policy_attribute_current_day_of_week() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCurrentDayOfWeek"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCurrentDayOfWeek"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13158,7 +18203,9 @@ pub fn k_od_policy_attribute_current_day_of_week() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributefailedauthentications
 pub fn k_od_policy_attribute_failed_authentications() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeFailedAuthentications"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeFailedAuthentications"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13178,7 +18225,11 @@ pub fn k_od_policy_attribute_failed_authentications() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributemaximumfailedauthentications
 pub fn k_od_policy_attribute_maximum_failed_authentications() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeMaximumFailedAuthentications"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"kODPolicyAttributeMaximumFailedAuthentications",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13195,7 +18246,11 @@ pub fn k_od_policy_attribute_maximum_failed_authentications() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributelastfailedauthenticationtime
 pub fn k_od_policy_attribute_last_failed_authentication_time() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeLastFailedAuthenticationTime"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"kODPolicyAttributeLastFailedAuthenticationTime",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13219,7 +18274,9 @@ pub fn k_od_policy_attribute_last_failed_authentication_time() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributelastauthenticationtime
 pub fn k_od_policy_attribute_last_authentication_time() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeLastAuthenticationTime"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeLastAuthenticationTime"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13245,7 +18302,9 @@ pub fn k_od_policy_attribute_last_authentication_time() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributelastpasswordchangetime
 pub fn k_od_policy_attribute_last_password_change_time() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeLastPasswordChangeTime"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeLastPasswordChangeTime"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13276,7 +18335,9 @@ pub fn k_od_policy_attribute_last_password_change_time() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributenewpasswordrequiredtime
 pub fn k_od_policy_attribute_new_password_required_time() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeNewPasswordRequiredTime"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeNewPasswordRequiredTime"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13303,7 +18364,9 @@ pub fn k_od_policy_attribute_new_password_required_time() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributecreationtime
 pub fn k_od_policy_attribute_creation_time() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCreationTime"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeCreationTime"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13332,7 +18395,9 @@ pub fn k_od_policy_attribute_creation_time() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributeexpireseveryndays
 pub fn k_od_policy_attribute_expires_every_n_days() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeExpiresEveryNDays"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeExpiresEveryNDays"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13356,7 +18421,9 @@ pub fn k_od_policy_attribute_expires_every_n_days() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributeenableondate
 pub fn k_od_policy_attribute_enable_on_date() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeEnableOnDate"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeEnableOnDate"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13380,7 +18447,9 @@ pub fn k_od_policy_attribute_enable_on_date() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributeexpiresondate
 pub fn k_od_policy_attribute_expires_on_date() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeExpiresOnDate"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeExpiresOnDate"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13408,7 +18477,9 @@ pub fn k_od_policy_attribute_expires_on_date() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributeenableondayofweek
 pub fn k_od_policy_attribute_enable_on_day_of_week() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeEnableOnDayOfWeek"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeEnableOnDayOfWeek"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13426,7 +18497,9 @@ pub fn k_od_policy_attribute_enable_on_day_of_week() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributeexpiresondayofweek
 pub fn k_od_policy_attribute_expires_on_day_of_week() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeExpiresOnDayOfWeek"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeExpiresOnDayOfWeek"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13453,7 +18526,9 @@ pub fn k_od_policy_attribute_expires_on_day_of_week() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributeenableattimeofday
 pub fn k_od_policy_attribute_enable_at_time_of_day() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeEnableAtTimeOfDay"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeEnableAtTimeOfDay"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13471,7 +18546,9 @@ pub fn k_od_policy_attribute_enable_at_time_of_day() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributeexpiresattimeofday
 pub fn k_od_policy_attribute_expires_at_time_of_day() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeExpiresAtTimeOfDay"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeExpiresAtTimeOfDay"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13502,7 +18579,9 @@ pub fn k_od_policy_attribute_expires_at_time_of_day() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodpolicyattributedaysuntilexpiration
 pub fn k_od_policy_attribute_days_until_expiration() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeDaysUntilExpiration"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kODPolicyAttributeDaysUntilExpiration"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -13514,7 +18593,12 @@ pub fn k_od_policy_attribute_days_until_expiration() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodbackoffseconds
 pub fn k_od_back_off_seconds() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODBackOffSeconds"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kODBackOffSeconds")).map(fn(
+      objc2_s,
+    ) {
+      @Objc2Runtime.nsstring_to_string(objc2_s.as_object())
+    },
+  )
 }
 
 ///|
@@ -13524,7 +18608,11 @@ pub fn k_od_back_off_seconds() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/kodsessiondefault
 pub fn k_od_session_default() -> ODSessionRef? {
-  adopt_odsessionref(ODSessionRef::from_ptr(@Objc2Runtime.symbol_cf(b"kODSessionDefault").as_ptr()))
+  adopt_odsessionref(
+    ODSessionRef::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kODSessionDefault").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -13740,7 +18828,9 @@ pub fn od_record_set_node_credentials_extended_available() -> Bool {
 ///|
 /// Whether `od_record_set_node_credentials_using_kerberos_cache` is available on the running OS.
 pub fn od_record_set_node_credentials_using_kerberos_cache_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ODRecordSetNodeCredentialsUsingKerberosCache")
+  @Objc2Runtime.symbol_available(
+    b"ODRecordSetNodeCredentialsUsingKerberosCache",
+  )
 }
 
 ///|

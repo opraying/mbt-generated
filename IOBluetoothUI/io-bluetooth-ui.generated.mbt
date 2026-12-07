@@ -2,6 +2,7 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// A NSWindowController subclass to display a window to initiate pairing to other bluetooth devices.
 ///
 /// Implementation of a window controller to return a NSArray of selected bluetooth devices.  This
@@ -11,106 +12,186 @@
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller
 pub struct IOBluetoothDeviceSelectorController(Object)
 
-pub fn IOBluetoothDeviceSelectorController::from_object(obj : Object) -> IOBluetoothDeviceSelectorController {
+///|
+pub fn IOBluetoothDeviceSelectorController::from_object(
+  obj : Object,
+) -> IOBluetoothDeviceSelectorController {
   IOBluetoothDeviceSelectorController(obj)
 }
 
-pub fn IOBluetoothDeviceSelectorController::as_object(self : IOBluetoothDeviceSelectorController) -> Object {
+///|
+pub fn IOBluetoothDeviceSelectorController::as_object(
+  self : IOBluetoothDeviceSelectorController,
+) -> Object {
   self.0
 }
 
-pub fn IOBluetoothDeviceSelectorController::as_nswindowcontroller(self : IOBluetoothDeviceSelectorController) -> @AppKit.NSWindowController {
+///|
+pub fn IOBluetoothDeviceSelectorController::as_nswindowcontroller(
+  self : IOBluetoothDeviceSelectorController,
+) -> @AppKit.NSWindowController {
   @AppKit.NSWindowController::from_object(self.0)
 }
 
-pub fn IOBluetoothDeviceSelectorController::as_nsresponder(self : IOBluetoothDeviceSelectorController) -> @AppKit.NSResponder {
+///|
+pub fn IOBluetoothDeviceSelectorController::as_nsresponder(
+  self : IOBluetoothDeviceSelectorController,
+) -> @AppKit.NSResponder {
   @AppKit.NSResponder::from_object(self.0)
 }
 
-pub fn IOBluetoothDeviceSelectorController::as_nsobject(self : IOBluetoothDeviceSelectorController) -> @Foundation.NSObject {
+///|
+pub fn IOBluetoothDeviceSelectorController::as_nsobject(
+  self : IOBluetoothDeviceSelectorController,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn IOBluetoothDeviceSelectorController::adopt(p : NullableObject) -> IOBluetoothDeviceSelectorController? {
+///|
+pub fn IOBluetoothDeviceSelectorController::adopt(
+  p : NullableObject,
+) -> IOBluetoothDeviceSelectorController? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(IOBluetoothDeviceSelectorController::from_object(o))
   }
 }
 
+///|
 pub fn IOBluetoothDeviceSelectorController::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothDeviceSelectorController::cast(x : S) -> IOBluetoothDeviceSelectorController? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothDeviceSelectorController::cast(
+  x : S,
+) -> IOBluetoothDeviceSelectorController? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothDeviceSelectorController with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothDeviceSelectorController with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothDeviceSelectorController with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothDeviceSelectorController with fn from_object(
+  obj,
+) {
   IOBluetoothDeviceSelectorController::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothDeviceSelectorController with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothDeviceSelectorController with fn static_class() {
   IOBluetoothDeviceSelectorController::static_class()
 }
 
-pub extend IOBluetoothDeviceSelectorController with @Objc2Runtime.ObjCObject::{tap}
+///|
+pub extend IOBluetoothDeviceSelectorController with @Objc2Runtime.ObjCObject::{
+  tap,
+}
 
-pub impl Eq for IOBluetoothDeviceSelectorController with equal(self, other) {
+///|
+pub impl Eq for IOBluetoothDeviceSelectorController with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend IOBluetoothDeviceSelectorController with Eq::{equal, not_equal}
 
-pub impl Hash for IOBluetoothDeviceSelectorController with hash_combine(self, hasher) {
+///|
+pub impl Hash for IOBluetoothDeviceSelectorController with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothDeviceSelectorController with Hash::{hash_combine}
 
-pub impl Show for IOBluetoothDeviceSelectorController with output(self, logger) {
+///|
+pub impl Show for IOBluetoothDeviceSelectorController with fn output(
+  self,
+  logger,
+) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothDeviceSelectorController with Show::{output, to_string}
 
-pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothDeviceSelectorController with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothDeviceSelectorController with fn mtm(
+  _self,
+) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
-pub extend IOBluetoothDeviceSelectorController with @Objc2Runtime.MainThreadOnly::{mtm}
-
-pub fn IOBluetoothDeviceSelectorController::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothDeviceSelectorController {
-  @Objc2Runtime.nonnull_result(mtm.new_instance(), "IOBluetoothDeviceSelectorController::new")
+///|
+pub extend IOBluetoothDeviceSelectorController with @Objc2Runtime.MainThreadOnly::{
+  mtm,
 }
 
-pub fn IOBluetoothDeviceSelectorController::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothDeviceSelectorController {
-  @Objc2Runtime.nonnull_result(mtm.alloc(), "IOBluetoothDeviceSelectorController::alloc")
+///|
+pub fn IOBluetoothDeviceSelectorController::new_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothDeviceSelectorController {
+  @Objc2Runtime.nonnull_result(
+    mtm.new_instance(),
+    "IOBluetoothDeviceSelectorController::new",
+  )
 }
 
+///|
+pub fn IOBluetoothDeviceSelectorController::alloc_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothDeviceSelectorController {
+  @Objc2Runtime.nonnull_result(
+    mtm.alloc(),
+    "IOBluetoothDeviceSelectorController::alloc",
+  )
+}
+
+///|
 pub(open) trait IsIOBluetoothDeviceSelectorController {
-  as_iobluetoothdeviceselectorcontroller(Self) -> IOBluetoothDeviceSelectorController
+  fn as_iobluetoothdeviceselectorcontroller(Self) -> IOBluetoothDeviceSelectorController
 }
 
-pub impl IsIOBluetoothDeviceSelectorController for IOBluetoothDeviceSelectorController with as_iobluetoothdeviceselectorcontroller(self) {
+///|
+pub impl IsIOBluetoothDeviceSelectorController for IOBluetoothDeviceSelectorController with fn as_iobluetoothdeviceselectorcontroller(
+  self,
+) {
   self
 }
 
-pub extend IOBluetoothDeviceSelectorController with IsIOBluetoothDeviceSelectorController::{as_iobluetoothdeviceselectorcontroller}
+///|
+pub extend IOBluetoothDeviceSelectorController with IsIOBluetoothDeviceSelectorController::{
+  as_iobluetoothdeviceselectorcontroller,
+}
 
-pub impl @AppKit.IsNSWindowController for IOBluetoothDeviceSelectorController with as_nswindowcontroller(self) {
+///|
+pub impl @AppKit.IsNSWindowController for IOBluetoothDeviceSelectorController with fn as_nswindowcontroller(
+  self,
+) {
   self.as_nswindowcontroller()
 }
 
-pub impl @AppKit.IsNSResponder for IOBluetoothDeviceSelectorController with as_nsresponder(self) {
+///|
+pub impl @AppKit.IsNSResponder for IOBluetoothDeviceSelectorController with fn as_nsresponder(
+  self,
+) {
   self.as_nsresponder()
 }
 
-pub impl @Foundation.IsNSObject for IOBluetoothDeviceSelectorController with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for IOBluetoothDeviceSelectorController with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -125,106 +206,179 @@ pub impl @Foundation.IsNSObject for IOBluetoothDeviceSelectorController with as_
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller
 pub struct IOBluetoothPairingController(Object)
 
-pub fn IOBluetoothPairingController::from_object(obj : Object) -> IOBluetoothPairingController {
+///|
+pub fn IOBluetoothPairingController::from_object(
+  obj : Object,
+) -> IOBluetoothPairingController {
   IOBluetoothPairingController(obj)
 }
 
-pub fn IOBluetoothPairingController::as_object(self : IOBluetoothPairingController) -> Object {
+///|
+pub fn IOBluetoothPairingController::as_object(
+  self : IOBluetoothPairingController,
+) -> Object {
   self.0
 }
 
-pub fn IOBluetoothPairingController::as_nswindowcontroller(self : IOBluetoothPairingController) -> @AppKit.NSWindowController {
+///|
+pub fn IOBluetoothPairingController::as_nswindowcontroller(
+  self : IOBluetoothPairingController,
+) -> @AppKit.NSWindowController {
   @AppKit.NSWindowController::from_object(self.0)
 }
 
-pub fn IOBluetoothPairingController::as_nsresponder(self : IOBluetoothPairingController) -> @AppKit.NSResponder {
+///|
+pub fn IOBluetoothPairingController::as_nsresponder(
+  self : IOBluetoothPairingController,
+) -> @AppKit.NSResponder {
   @AppKit.NSResponder::from_object(self.0)
 }
 
-pub fn IOBluetoothPairingController::as_nsobject(self : IOBluetoothPairingController) -> @Foundation.NSObject {
+///|
+pub fn IOBluetoothPairingController::as_nsobject(
+  self : IOBluetoothPairingController,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn IOBluetoothPairingController::adopt(p : NullableObject) -> IOBluetoothPairingController? {
+///|
+pub fn IOBluetoothPairingController::adopt(
+  p : NullableObject,
+) -> IOBluetoothPairingController? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(IOBluetoothPairingController::from_object(o))
   }
 }
 
+///|
 pub fn IOBluetoothPairingController::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothPairingController::cast(x : S) -> IOBluetoothPairingController? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothPairingController::cast(
+  x : S,
+) -> IOBluetoothPairingController? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothPairingController with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothPairingController with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothPairingController with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothPairingController with fn from_object(
+  obj,
+) {
   IOBluetoothPairingController::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothPairingController with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothPairingController with fn static_class() {
   IOBluetoothPairingController::static_class()
 }
 
+///|
 pub extend IOBluetoothPairingController with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for IOBluetoothPairingController with equal(self, other) {
+///|
+pub impl Eq for IOBluetoothPairingController with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend IOBluetoothPairingController with Eq::{equal, not_equal}
 
-pub impl Hash for IOBluetoothPairingController with hash_combine(self, hasher) {
+///|
+pub impl Hash for IOBluetoothPairingController with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothPairingController with Hash::{hash_combine}
 
-pub impl Show for IOBluetoothPairingController with output(self, logger) {
+///|
+pub impl Show for IOBluetoothPairingController with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothPairingController with Show::{output, to_string}
 
-pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothPairingController with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothPairingController with fn mtm(
+  _self,
+) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
+///|
 pub extend IOBluetoothPairingController with @Objc2Runtime.MainThreadOnly::{mtm}
 
-pub fn IOBluetoothPairingController::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothPairingController {
-  @Objc2Runtime.nonnull_result(mtm.new_instance(), "IOBluetoothPairingController::new")
+///|
+pub fn IOBluetoothPairingController::new_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothPairingController {
+  @Objc2Runtime.nonnull_result(
+    mtm.new_instance(),
+    "IOBluetoothPairingController::new",
+  )
 }
 
-pub fn IOBluetoothPairingController::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothPairingController {
-  @Objc2Runtime.nonnull_result(mtm.alloc(), "IOBluetoothPairingController::alloc")
+///|
+pub fn IOBluetoothPairingController::alloc_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothPairingController {
+  @Objc2Runtime.nonnull_result(
+    mtm.alloc(),
+    "IOBluetoothPairingController::alloc",
+  )
 }
 
+///|
 pub(open) trait IsIOBluetoothPairingController {
-  as_iobluetoothpairingcontroller(Self) -> IOBluetoothPairingController
+  fn as_iobluetoothpairingcontroller(Self) -> IOBluetoothPairingController
 }
 
-pub impl IsIOBluetoothPairingController for IOBluetoothPairingController with as_iobluetoothpairingcontroller(self) {
+///|
+pub impl IsIOBluetoothPairingController for IOBluetoothPairingController with fn as_iobluetoothpairingcontroller(
+  self,
+) {
   self
 }
 
-pub extend IOBluetoothPairingController with IsIOBluetoothPairingController::{as_iobluetoothpairingcontroller}
+///|
+pub extend IOBluetoothPairingController with IsIOBluetoothPairingController::{
+  as_iobluetoothpairingcontroller,
+}
 
-pub impl @AppKit.IsNSWindowController for IOBluetoothPairingController with as_nswindowcontroller(self) {
+///|
+pub impl @AppKit.IsNSWindowController for IOBluetoothPairingController with fn as_nswindowcontroller(
+  self,
+) {
   self.as_nswindowcontroller()
 }
 
-pub impl @AppKit.IsNSResponder for IOBluetoothPairingController with as_nsresponder(self) {
+///|
+pub impl @AppKit.IsNSResponder for IOBluetoothPairingController with fn as_nsresponder(
+  self,
+) {
   self.as_nsresponder()
 }
 
-pub impl @Foundation.IsNSObject for IOBluetoothPairingController with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for IOBluetoothPairingController with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -241,106 +395,186 @@ pub impl @Foundation.IsNSObject for IOBluetoothPairingController with as_nsobjec
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller
 pub struct IOBluetoothServiceBrowserController(Object)
 
-pub fn IOBluetoothServiceBrowserController::from_object(obj : Object) -> IOBluetoothServiceBrowserController {
+///|
+pub fn IOBluetoothServiceBrowserController::from_object(
+  obj : Object,
+) -> IOBluetoothServiceBrowserController {
   IOBluetoothServiceBrowserController(obj)
 }
 
-pub fn IOBluetoothServiceBrowserController::as_object(self : IOBluetoothServiceBrowserController) -> Object {
+///|
+pub fn IOBluetoothServiceBrowserController::as_object(
+  self : IOBluetoothServiceBrowserController,
+) -> Object {
   self.0
 }
 
-pub fn IOBluetoothServiceBrowserController::as_nswindowcontroller(self : IOBluetoothServiceBrowserController) -> @AppKit.NSWindowController {
+///|
+pub fn IOBluetoothServiceBrowserController::as_nswindowcontroller(
+  self : IOBluetoothServiceBrowserController,
+) -> @AppKit.NSWindowController {
   @AppKit.NSWindowController::from_object(self.0)
 }
 
-pub fn IOBluetoothServiceBrowserController::as_nsresponder(self : IOBluetoothServiceBrowserController) -> @AppKit.NSResponder {
+///|
+pub fn IOBluetoothServiceBrowserController::as_nsresponder(
+  self : IOBluetoothServiceBrowserController,
+) -> @AppKit.NSResponder {
   @AppKit.NSResponder::from_object(self.0)
 }
 
-pub fn IOBluetoothServiceBrowserController::as_nsobject(self : IOBluetoothServiceBrowserController) -> @Foundation.NSObject {
+///|
+pub fn IOBluetoothServiceBrowserController::as_nsobject(
+  self : IOBluetoothServiceBrowserController,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn IOBluetoothServiceBrowserController::adopt(p : NullableObject) -> IOBluetoothServiceBrowserController? {
+///|
+pub fn IOBluetoothServiceBrowserController::adopt(
+  p : NullableObject,
+) -> IOBluetoothServiceBrowserController? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(IOBluetoothServiceBrowserController::from_object(o))
   }
 }
 
+///|
 pub fn IOBluetoothServiceBrowserController::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothServiceBrowserController::cast(x : S) -> IOBluetoothServiceBrowserController? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothServiceBrowserController::cast(
+  x : S,
+) -> IOBluetoothServiceBrowserController? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothServiceBrowserController with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothServiceBrowserController with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothServiceBrowserController with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothServiceBrowserController with fn from_object(
+  obj,
+) {
   IOBluetoothServiceBrowserController::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothServiceBrowserController with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothServiceBrowserController with fn static_class() {
   IOBluetoothServiceBrowserController::static_class()
 }
 
-pub extend IOBluetoothServiceBrowserController with @Objc2Runtime.ObjCObject::{tap}
+///|
+pub extend IOBluetoothServiceBrowserController with @Objc2Runtime.ObjCObject::{
+  tap,
+}
 
-pub impl Eq for IOBluetoothServiceBrowserController with equal(self, other) {
+///|
+pub impl Eq for IOBluetoothServiceBrowserController with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend IOBluetoothServiceBrowserController with Eq::{equal, not_equal}
 
-pub impl Hash for IOBluetoothServiceBrowserController with hash_combine(self, hasher) {
+///|
+pub impl Hash for IOBluetoothServiceBrowserController with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothServiceBrowserController with Hash::{hash_combine}
 
-pub impl Show for IOBluetoothServiceBrowserController with output(self, logger) {
+///|
+pub impl Show for IOBluetoothServiceBrowserController with fn output(
+  self,
+  logger,
+) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothServiceBrowserController with Show::{output, to_string}
 
-pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothServiceBrowserController with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothServiceBrowserController with fn mtm(
+  _self,
+) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
-pub extend IOBluetoothServiceBrowserController with @Objc2Runtime.MainThreadOnly::{mtm}
-
-pub fn IOBluetoothServiceBrowserController::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothServiceBrowserController {
-  @Objc2Runtime.nonnull_result(mtm.new_instance(), "IOBluetoothServiceBrowserController::new")
+///|
+pub extend IOBluetoothServiceBrowserController with @Objc2Runtime.MainThreadOnly::{
+  mtm,
 }
 
-pub fn IOBluetoothServiceBrowserController::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothServiceBrowserController {
-  @Objc2Runtime.nonnull_result(mtm.alloc(), "IOBluetoothServiceBrowserController::alloc")
+///|
+pub fn IOBluetoothServiceBrowserController::new_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothServiceBrowserController {
+  @Objc2Runtime.nonnull_result(
+    mtm.new_instance(),
+    "IOBluetoothServiceBrowserController::new",
+  )
 }
 
+///|
+pub fn IOBluetoothServiceBrowserController::alloc_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothServiceBrowserController {
+  @Objc2Runtime.nonnull_result(
+    mtm.alloc(),
+    "IOBluetoothServiceBrowserController::alloc",
+  )
+}
+
+///|
 pub(open) trait IsIOBluetoothServiceBrowserController {
-  as_iobluetoothservicebrowsercontroller(Self) -> IOBluetoothServiceBrowserController
+  fn as_iobluetoothservicebrowsercontroller(Self) -> IOBluetoothServiceBrowserController
 }
 
-pub impl IsIOBluetoothServiceBrowserController for IOBluetoothServiceBrowserController with as_iobluetoothservicebrowsercontroller(self) {
+///|
+pub impl IsIOBluetoothServiceBrowserController for IOBluetoothServiceBrowserController with fn as_iobluetoothservicebrowsercontroller(
+  self,
+) {
   self
 }
 
-pub extend IOBluetoothServiceBrowserController with IsIOBluetoothServiceBrowserController::{as_iobluetoothservicebrowsercontroller}
+///|
+pub extend IOBluetoothServiceBrowserController with IsIOBluetoothServiceBrowserController::{
+  as_iobluetoothservicebrowsercontroller,
+}
 
-pub impl @AppKit.IsNSWindowController for IOBluetoothServiceBrowserController with as_nswindowcontroller(self) {
+///|
+pub impl @AppKit.IsNSWindowController for IOBluetoothServiceBrowserController with fn as_nswindowcontroller(
+  self,
+) {
   self.as_nswindowcontroller()
 }
 
-pub impl @AppKit.IsNSResponder for IOBluetoothServiceBrowserController with as_nsresponder(self) {
+///|
+pub impl @AppKit.IsNSResponder for IOBluetoothServiceBrowserController with fn as_nsresponder(
+  self,
+) {
   self.as_nsresponder()
 }
 
-pub impl @Foundation.IsNSObject for IOBluetoothServiceBrowserController with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for IOBluetoothServiceBrowserController with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -350,106 +584,183 @@ pub impl @Foundation.IsNSObject for IOBluetoothServiceBrowserController with as_
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller
 pub struct IOBluetoothObjectPushUIController(Object)
 
-pub fn IOBluetoothObjectPushUIController::from_object(obj : Object) -> IOBluetoothObjectPushUIController {
+///|
+pub fn IOBluetoothObjectPushUIController::from_object(
+  obj : Object,
+) -> IOBluetoothObjectPushUIController {
   IOBluetoothObjectPushUIController(obj)
 }
 
-pub fn IOBluetoothObjectPushUIController::as_object(self : IOBluetoothObjectPushUIController) -> Object {
+///|
+pub fn IOBluetoothObjectPushUIController::as_object(
+  self : IOBluetoothObjectPushUIController,
+) -> Object {
   self.0
 }
 
-pub fn IOBluetoothObjectPushUIController::as_nswindowcontroller(self : IOBluetoothObjectPushUIController) -> @AppKit.NSWindowController {
+///|
+pub fn IOBluetoothObjectPushUIController::as_nswindowcontroller(
+  self : IOBluetoothObjectPushUIController,
+) -> @AppKit.NSWindowController {
   @AppKit.NSWindowController::from_object(self.0)
 }
 
-pub fn IOBluetoothObjectPushUIController::as_nsresponder(self : IOBluetoothObjectPushUIController) -> @AppKit.NSResponder {
+///|
+pub fn IOBluetoothObjectPushUIController::as_nsresponder(
+  self : IOBluetoothObjectPushUIController,
+) -> @AppKit.NSResponder {
   @AppKit.NSResponder::from_object(self.0)
 }
 
-pub fn IOBluetoothObjectPushUIController::as_nsobject(self : IOBluetoothObjectPushUIController) -> @Foundation.NSObject {
+///|
+pub fn IOBluetoothObjectPushUIController::as_nsobject(
+  self : IOBluetoothObjectPushUIController,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn IOBluetoothObjectPushUIController::adopt(p : NullableObject) -> IOBluetoothObjectPushUIController? {
+///|
+pub fn IOBluetoothObjectPushUIController::adopt(
+  p : NullableObject,
+) -> IOBluetoothObjectPushUIController? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(IOBluetoothObjectPushUIController::from_object(o))
   }
 }
 
+///|
 pub fn IOBluetoothObjectPushUIController::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothObjectPushUIController::cast(x : S) -> IOBluetoothObjectPushUIController? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothObjectPushUIController::cast(
+  x : S,
+) -> IOBluetoothObjectPushUIController? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothObjectPushUIController with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothObjectPushUIController with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothObjectPushUIController with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothObjectPushUIController with fn from_object(
+  obj,
+) {
   IOBluetoothObjectPushUIController::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothObjectPushUIController with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothObjectPushUIController with fn static_class() {
   IOBluetoothObjectPushUIController::static_class()
 }
 
-pub extend IOBluetoothObjectPushUIController with @Objc2Runtime.ObjCObject::{tap}
+///|
+pub extend IOBluetoothObjectPushUIController with @Objc2Runtime.ObjCObject::{
+  tap,
+}
 
-pub impl Eq for IOBluetoothObjectPushUIController with equal(self, other) {
+///|
+pub impl Eq for IOBluetoothObjectPushUIController with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend IOBluetoothObjectPushUIController with Eq::{equal, not_equal}
 
-pub impl Hash for IOBluetoothObjectPushUIController with hash_combine(self, hasher) {
+///|
+pub impl Hash for IOBluetoothObjectPushUIController with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothObjectPushUIController with Hash::{hash_combine}
 
-pub impl Show for IOBluetoothObjectPushUIController with output(self, logger) {
+///|
+pub impl Show for IOBluetoothObjectPushUIController with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothObjectPushUIController with Show::{output, to_string}
 
-pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothObjectPushUIController with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothObjectPushUIController with fn mtm(
+  _self,
+) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
-pub extend IOBluetoothObjectPushUIController with @Objc2Runtime.MainThreadOnly::{mtm}
-
-pub fn IOBluetoothObjectPushUIController::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothObjectPushUIController {
-  @Objc2Runtime.nonnull_result(mtm.new_instance(), "IOBluetoothObjectPushUIController::new")
+///|
+pub extend IOBluetoothObjectPushUIController with @Objc2Runtime.MainThreadOnly::{
+  mtm,
 }
 
-pub fn IOBluetoothObjectPushUIController::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothObjectPushUIController {
-  @Objc2Runtime.nonnull_result(mtm.alloc(), "IOBluetoothObjectPushUIController::alloc")
+///|
+pub fn IOBluetoothObjectPushUIController::new_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothObjectPushUIController {
+  @Objc2Runtime.nonnull_result(
+    mtm.new_instance(),
+    "IOBluetoothObjectPushUIController::new",
+  )
 }
 
+///|
+pub fn IOBluetoothObjectPushUIController::alloc_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothObjectPushUIController {
+  @Objc2Runtime.nonnull_result(
+    mtm.alloc(),
+    "IOBluetoothObjectPushUIController::alloc",
+  )
+}
+
+///|
 pub(open) trait IsIOBluetoothObjectPushUIController {
-  as_iobluetoothobjectpushuicontroller(Self) -> IOBluetoothObjectPushUIController
+  fn as_iobluetoothobjectpushuicontroller(Self) -> IOBluetoothObjectPushUIController
 }
 
-pub impl IsIOBluetoothObjectPushUIController for IOBluetoothObjectPushUIController with as_iobluetoothobjectpushuicontroller(self) {
+///|
+pub impl IsIOBluetoothObjectPushUIController for IOBluetoothObjectPushUIController with fn as_iobluetoothobjectpushuicontroller(
+  self,
+) {
   self
 }
 
-pub extend IOBluetoothObjectPushUIController with IsIOBluetoothObjectPushUIController::{as_iobluetoothobjectpushuicontroller}
+///|
+pub extend IOBluetoothObjectPushUIController with IsIOBluetoothObjectPushUIController::{
+  as_iobluetoothobjectpushuicontroller,
+}
 
-pub impl @AppKit.IsNSWindowController for IOBluetoothObjectPushUIController with as_nswindowcontroller(self) {
+///|
+pub impl @AppKit.IsNSWindowController for IOBluetoothObjectPushUIController with fn as_nswindowcontroller(
+  self,
+) {
   self.as_nswindowcontroller()
 }
 
-pub impl @AppKit.IsNSResponder for IOBluetoothObjectPushUIController with as_nsresponder(self) {
+///|
+pub impl @AppKit.IsNSResponder for IOBluetoothObjectPushUIController with fn as_nsresponder(
+  self,
+) {
   self.as_nsresponder()
 }
 
-pub impl @Foundation.IsNSObject for IOBluetoothObjectPushUIController with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for IOBluetoothObjectPushUIController with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -457,106 +768,171 @@ pub impl @Foundation.IsNSObject for IOBluetoothObjectPushUIController with as_ns
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay
 pub struct IOBluetoothPasskeyDisplay(Object)
 
-pub fn IOBluetoothPasskeyDisplay::from_object(obj : Object) -> IOBluetoothPasskeyDisplay {
+///|
+pub fn IOBluetoothPasskeyDisplay::from_object(
+  obj : Object,
+) -> IOBluetoothPasskeyDisplay {
   IOBluetoothPasskeyDisplay(obj)
 }
 
-pub fn IOBluetoothPasskeyDisplay::as_object(self : IOBluetoothPasskeyDisplay) -> Object {
+///|
+pub fn IOBluetoothPasskeyDisplay::as_object(
+  self : IOBluetoothPasskeyDisplay,
+) -> Object {
   self.0
 }
 
-pub fn IOBluetoothPasskeyDisplay::as_nsview(self : IOBluetoothPasskeyDisplay) -> @AppKit.NSView {
+///|
+pub fn IOBluetoothPasskeyDisplay::as_nsview(
+  self : IOBluetoothPasskeyDisplay,
+) -> @AppKit.NSView {
   @AppKit.NSView::from_object(self.0)
 }
 
-pub fn IOBluetoothPasskeyDisplay::as_nsresponder(self : IOBluetoothPasskeyDisplay) -> @AppKit.NSResponder {
+///|
+pub fn IOBluetoothPasskeyDisplay::as_nsresponder(
+  self : IOBluetoothPasskeyDisplay,
+) -> @AppKit.NSResponder {
   @AppKit.NSResponder::from_object(self.0)
 }
 
-pub fn IOBluetoothPasskeyDisplay::as_nsobject(self : IOBluetoothPasskeyDisplay) -> @Foundation.NSObject {
+///|
+pub fn IOBluetoothPasskeyDisplay::as_nsobject(
+  self : IOBluetoothPasskeyDisplay,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn IOBluetoothPasskeyDisplay::adopt(p : NullableObject) -> IOBluetoothPasskeyDisplay? {
+///|
+pub fn IOBluetoothPasskeyDisplay::adopt(
+  p : NullableObject,
+) -> IOBluetoothPasskeyDisplay? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(IOBluetoothPasskeyDisplay::from_object(o))
   }
 }
 
+///|
 pub fn IOBluetoothPasskeyDisplay::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothPasskeyDisplay::cast(x : S) -> IOBluetoothPasskeyDisplay? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothPasskeyDisplay::cast(
+  x : S,
+) -> IOBluetoothPasskeyDisplay? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothPasskeyDisplay with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothPasskeyDisplay with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothPasskeyDisplay with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothPasskeyDisplay with fn from_object(
+  obj,
+) {
   IOBluetoothPasskeyDisplay::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothPasskeyDisplay with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothPasskeyDisplay with fn static_class() {
   IOBluetoothPasskeyDisplay::static_class()
 }
 
+///|
 pub extend IOBluetoothPasskeyDisplay with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for IOBluetoothPasskeyDisplay with equal(self, other) {
+///|
+pub impl Eq for IOBluetoothPasskeyDisplay with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend IOBluetoothPasskeyDisplay with Eq::{equal, not_equal}
 
-pub impl Hash for IOBluetoothPasskeyDisplay with hash_combine(self, hasher) {
+///|
+pub impl Hash for IOBluetoothPasskeyDisplay with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothPasskeyDisplay with Hash::{hash_combine}
 
-pub impl Show for IOBluetoothPasskeyDisplay with output(self, logger) {
+///|
+pub impl Show for IOBluetoothPasskeyDisplay with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothPasskeyDisplay with Show::{output, to_string}
 
-pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothPasskeyDisplay with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothPasskeyDisplay with fn mtm(
+  _self,
+) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
+///|
 pub extend IOBluetoothPasskeyDisplay with @Objc2Runtime.MainThreadOnly::{mtm}
 
-pub fn IOBluetoothPasskeyDisplay::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothPasskeyDisplay {
-  @Objc2Runtime.nonnull_result(mtm.new_instance(), "IOBluetoothPasskeyDisplay::new")
+///|
+pub fn IOBluetoothPasskeyDisplay::new_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothPasskeyDisplay {
+  @Objc2Runtime.nonnull_result(
+    mtm.new_instance(),
+    "IOBluetoothPasskeyDisplay::new",
+  )
 }
 
-pub fn IOBluetoothPasskeyDisplay::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothPasskeyDisplay {
+///|
+pub fn IOBluetoothPasskeyDisplay::alloc_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothPasskeyDisplay {
   @Objc2Runtime.nonnull_result(mtm.alloc(), "IOBluetoothPasskeyDisplay::alloc")
 }
 
+///|
 pub(open) trait IsIOBluetoothPasskeyDisplay {
-  as_iobluetoothpasskeydisplay(Self) -> IOBluetoothPasskeyDisplay
+  fn as_iobluetoothpasskeydisplay(Self) -> IOBluetoothPasskeyDisplay
 }
 
-pub impl IsIOBluetoothPasskeyDisplay for IOBluetoothPasskeyDisplay with as_iobluetoothpasskeydisplay(self) {
+///|
+pub impl IsIOBluetoothPasskeyDisplay for IOBluetoothPasskeyDisplay with fn as_iobluetoothpasskeydisplay(
+  self,
+) {
   self
 }
 
-pub extend IOBluetoothPasskeyDisplay with IsIOBluetoothPasskeyDisplay::{as_iobluetoothpasskeydisplay}
+///|
+pub extend IOBluetoothPasskeyDisplay with IsIOBluetoothPasskeyDisplay::{
+  as_iobluetoothpasskeydisplay,
+}
 
-pub impl @AppKit.IsNSView for IOBluetoothPasskeyDisplay with as_nsview(self) {
+///|
+pub impl @AppKit.IsNSView for IOBluetoothPasskeyDisplay with fn as_nsview(self) {
   self.as_nsview()
 }
 
-pub impl @AppKit.IsNSResponder for IOBluetoothPasskeyDisplay with as_nsresponder(self) {
+///|
+pub impl @AppKit.IsNSResponder for IOBluetoothPasskeyDisplay with fn as_nsresponder(
+  self,
+) {
   self.as_nsresponder()
 }
 
-pub impl @Foundation.IsNSObject for IOBluetoothPasskeyDisplay with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for IOBluetoothPasskeyDisplay with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -564,114 +940,212 @@ pub impl @Foundation.IsNSObject for IOBluetoothPasskeyDisplay with as_nsobject(s
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothaccessibilityignoredtextfieldcell
 pub struct IOBluetoothAccessibilityIgnoredTextFieldCell(Object)
 
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(obj : Object) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+///|
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(
+  obj : Object,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
   IOBluetoothAccessibilityIgnoredTextFieldCell(obj)
 }
 
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_object(self : IOBluetoothAccessibilityIgnoredTextFieldCell) -> Object {
+///|
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_object(
+  self : IOBluetoothAccessibilityIgnoredTextFieldCell,
+) -> Object {
   self.0
 }
 
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nstextfieldcell(self : IOBluetoothAccessibilityIgnoredTextFieldCell) -> @AppKit.NSTextFieldCell {
+///|
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nstextfieldcell(
+  self : IOBluetoothAccessibilityIgnoredTextFieldCell,
+) -> @AppKit.NSTextFieldCell {
   @AppKit.NSTextFieldCell::from_object(self.0)
 }
 
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nsactioncell(self : IOBluetoothAccessibilityIgnoredTextFieldCell) -> @AppKit.NSActionCell {
+///|
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nsactioncell(
+  self : IOBluetoothAccessibilityIgnoredTextFieldCell,
+) -> @AppKit.NSActionCell {
   @AppKit.NSActionCell::from_object(self.0)
 }
 
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nscell(self : IOBluetoothAccessibilityIgnoredTextFieldCell) -> @AppKit.NSCell {
+///|
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nscell(
+  self : IOBluetoothAccessibilityIgnoredTextFieldCell,
+) -> @AppKit.NSCell {
   @AppKit.NSCell::from_object(self.0)
 }
 
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nsobject(self : IOBluetoothAccessibilityIgnoredTextFieldCell) -> @Foundation.NSObject {
+///|
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nsobject(
+  self : IOBluetoothAccessibilityIgnoredTextFieldCell,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::adopt(p : NullableObject) -> IOBluetoothAccessibilityIgnoredTextFieldCell? {
+///|
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::adopt(
+  p : NullableObject,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
-    Some(o) => Some(IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(o))
+    Some(o) =>
+      Some(IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(o))
   }
 }
 
+///|
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothAccessibilityIgnoredTextFieldCell::cast(x : S) -> IOBluetoothAccessibilityIgnoredTextFieldCell? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothAccessibilityIgnoredTextFieldCell::cast(
+  x : S,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredTextFieldCell with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredTextFieldCell with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredTextFieldCell with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredTextFieldCell with fn from_object(
+  obj,
+) {
   IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredTextFieldCell with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredTextFieldCell with fn static_class() {
   IOBluetoothAccessibilityIgnoredTextFieldCell::static_class()
 }
 
-pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with @Objc2Runtime.ObjCObject::{tap}
+///|
+pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with @Objc2Runtime.ObjCObject::{
+  tap,
+}
 
-pub impl Eq for IOBluetoothAccessibilityIgnoredTextFieldCell with equal(self, other) {
+///|
+pub impl Eq for IOBluetoothAccessibilityIgnoredTextFieldCell with fn equal(
+  self,
+  other,
+) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with Eq::{equal, not_equal}
+///|
+pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with Eq::{
+  equal,
+  not_equal,
+}
 
-pub impl Hash for IOBluetoothAccessibilityIgnoredTextFieldCell with hash_combine(self, hasher) {
+///|
+pub impl Hash for IOBluetoothAccessibilityIgnoredTextFieldCell with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with Hash::{hash_combine}
+///|
+pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with Hash::{
+  hash_combine,
+}
 
-pub impl Show for IOBluetoothAccessibilityIgnoredTextFieldCell with output(self, logger) {
+///|
+pub impl Show for IOBluetoothAccessibilityIgnoredTextFieldCell with fn output(
+  self,
+  logger,
+) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with Show::{output, to_string}
+///|
+pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with Show::{
+  output,
+  to_string,
+}
 
-pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothAccessibilityIgnoredTextFieldCell with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothAccessibilityIgnoredTextFieldCell with fn mtm(
+  _self,
+) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
-pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with @Objc2Runtime.MainThreadOnly::{mtm}
-
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
-  @Objc2Runtime.nonnull_result(mtm.new_instance(), "IOBluetoothAccessibilityIgnoredTextFieldCell::new")
+///|
+pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with @Objc2Runtime.MainThreadOnly::{
+  mtm,
 }
 
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
-  @Objc2Runtime.nonnull_result(mtm.alloc(), "IOBluetoothAccessibilityIgnoredTextFieldCell::alloc")
+///|
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+  @Objc2Runtime.nonnull_result(
+    mtm.new_instance(),
+    "IOBluetoothAccessibilityIgnoredTextFieldCell::new",
+  )
 }
 
+///|
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::alloc_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+  @Objc2Runtime.nonnull_result(
+    mtm.alloc(),
+    "IOBluetoothAccessibilityIgnoredTextFieldCell::alloc",
+  )
+}
+
+///|
 pub(open) trait IsIOBluetoothAccessibilityIgnoredTextFieldCell {
-  as_iobluetoothaccessibilityignoredtextfieldcell(Self) -> IOBluetoothAccessibilityIgnoredTextFieldCell
+  fn as_iobluetoothaccessibilityignoredtextfieldcell(Self) -> IOBluetoothAccessibilityIgnoredTextFieldCell
 }
 
-pub impl IsIOBluetoothAccessibilityIgnoredTextFieldCell for IOBluetoothAccessibilityIgnoredTextFieldCell with as_iobluetoothaccessibilityignoredtextfieldcell(self) {
+///|
+pub impl IsIOBluetoothAccessibilityIgnoredTextFieldCell for IOBluetoothAccessibilityIgnoredTextFieldCell with fn as_iobluetoothaccessibilityignoredtextfieldcell(
+  self,
+) {
   self
 }
 
-pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with IsIOBluetoothAccessibilityIgnoredTextFieldCell::{as_iobluetoothaccessibilityignoredtextfieldcell}
+///|
+pub extend IOBluetoothAccessibilityIgnoredTextFieldCell with IsIOBluetoothAccessibilityIgnoredTextFieldCell::{
+  as_iobluetoothaccessibilityignoredtextfieldcell,
+}
 
-pub impl @AppKit.IsNSTextFieldCell for IOBluetoothAccessibilityIgnoredTextFieldCell with as_nstextfieldcell(self) {
+///|
+pub impl @AppKit.IsNSTextFieldCell for IOBluetoothAccessibilityIgnoredTextFieldCell with fn as_nstextfieldcell(
+  self,
+) {
   self.as_nstextfieldcell()
 }
 
-pub impl @AppKit.IsNSActionCell for IOBluetoothAccessibilityIgnoredTextFieldCell with as_nsactioncell(self) {
+///|
+pub impl @AppKit.IsNSActionCell for IOBluetoothAccessibilityIgnoredTextFieldCell with fn as_nsactioncell(
+  self,
+) {
   self.as_nsactioncell()
 }
 
-pub impl @AppKit.IsNSCell for IOBluetoothAccessibilityIgnoredTextFieldCell with as_nscell(self) {
+///|
+pub impl @AppKit.IsNSCell for IOBluetoothAccessibilityIgnoredTextFieldCell with fn as_nscell(
+  self,
+) {
   self.as_nscell()
 }
 
-pub impl @Foundation.IsNSObject for IOBluetoothAccessibilityIgnoredTextFieldCell with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for IOBluetoothAccessibilityIgnoredTextFieldCell with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -679,106 +1153,192 @@ pub impl @Foundation.IsNSObject for IOBluetoothAccessibilityIgnoredTextFieldCell
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothaccessibilityignoredimagecell
 pub struct IOBluetoothAccessibilityIgnoredImageCell(Object)
 
-pub fn IOBluetoothAccessibilityIgnoredImageCell::from_object(obj : Object) -> IOBluetoothAccessibilityIgnoredImageCell {
+///|
+pub fn IOBluetoothAccessibilityIgnoredImageCell::from_object(
+  obj : Object,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
   IOBluetoothAccessibilityIgnoredImageCell(obj)
 }
 
-pub fn IOBluetoothAccessibilityIgnoredImageCell::as_object(self : IOBluetoothAccessibilityIgnoredImageCell) -> Object {
+///|
+pub fn IOBluetoothAccessibilityIgnoredImageCell::as_object(
+  self : IOBluetoothAccessibilityIgnoredImageCell,
+) -> Object {
   self.0
 }
 
-pub fn IOBluetoothAccessibilityIgnoredImageCell::as_nsimagecell(self : IOBluetoothAccessibilityIgnoredImageCell) -> @AppKit.NSImageCell {
+///|
+pub fn IOBluetoothAccessibilityIgnoredImageCell::as_nsimagecell(
+  self : IOBluetoothAccessibilityIgnoredImageCell,
+) -> @AppKit.NSImageCell {
   @AppKit.NSImageCell::from_object(self.0)
 }
 
-pub fn IOBluetoothAccessibilityIgnoredImageCell::as_nscell(self : IOBluetoothAccessibilityIgnoredImageCell) -> @AppKit.NSCell {
+///|
+pub fn IOBluetoothAccessibilityIgnoredImageCell::as_nscell(
+  self : IOBluetoothAccessibilityIgnoredImageCell,
+) -> @AppKit.NSCell {
   @AppKit.NSCell::from_object(self.0)
 }
 
-pub fn IOBluetoothAccessibilityIgnoredImageCell::as_nsobject(self : IOBluetoothAccessibilityIgnoredImageCell) -> @Foundation.NSObject {
+///|
+pub fn IOBluetoothAccessibilityIgnoredImageCell::as_nsobject(
+  self : IOBluetoothAccessibilityIgnoredImageCell,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn IOBluetoothAccessibilityIgnoredImageCell::adopt(p : NullableObject) -> IOBluetoothAccessibilityIgnoredImageCell? {
+///|
+pub fn IOBluetoothAccessibilityIgnoredImageCell::adopt(
+  p : NullableObject,
+) -> IOBluetoothAccessibilityIgnoredImageCell? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(IOBluetoothAccessibilityIgnoredImageCell::from_object(o))
   }
 }
 
+///|
 pub fn IOBluetoothAccessibilityIgnoredImageCell::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothAccessibilityIgnoredImageCell::cast(x : S) -> IOBluetoothAccessibilityIgnoredImageCell? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothAccessibilityIgnoredImageCell::cast(
+  x : S,
+) -> IOBluetoothAccessibilityIgnoredImageCell? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredImageCell with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredImageCell with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredImageCell with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredImageCell with fn from_object(
+  obj,
+) {
   IOBluetoothAccessibilityIgnoredImageCell::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredImageCell with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredImageCell with fn static_class() {
   IOBluetoothAccessibilityIgnoredImageCell::static_class()
 }
 
-pub extend IOBluetoothAccessibilityIgnoredImageCell with @Objc2Runtime.ObjCObject::{tap}
+///|
+pub extend IOBluetoothAccessibilityIgnoredImageCell with @Objc2Runtime.ObjCObject::{
+  tap,
+}
 
-pub impl Eq for IOBluetoothAccessibilityIgnoredImageCell with equal(self, other) {
+///|
+pub impl Eq for IOBluetoothAccessibilityIgnoredImageCell with fn equal(
+  self,
+  other,
+) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend IOBluetoothAccessibilityIgnoredImageCell with Eq::{equal, not_equal}
 
-pub impl Hash for IOBluetoothAccessibilityIgnoredImageCell with hash_combine(self, hasher) {
+///|
+pub impl Hash for IOBluetoothAccessibilityIgnoredImageCell with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend IOBluetoothAccessibilityIgnoredImageCell with Hash::{hash_combine}
 
-pub impl Show for IOBluetoothAccessibilityIgnoredImageCell with output(self, logger) {
+///|
+pub impl Show for IOBluetoothAccessibilityIgnoredImageCell with fn output(
+  self,
+  logger,
+) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-pub extend IOBluetoothAccessibilityIgnoredImageCell with Show::{output, to_string}
+///|
+pub extend IOBluetoothAccessibilityIgnoredImageCell with Show::{
+  output,
+  to_string,
+}
 
-pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothAccessibilityIgnoredImageCell with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothAccessibilityIgnoredImageCell with fn mtm(
+  _self,
+) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
-pub extend IOBluetoothAccessibilityIgnoredImageCell with @Objc2Runtime.MainThreadOnly::{mtm}
-
-pub fn IOBluetoothAccessibilityIgnoredImageCell::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothAccessibilityIgnoredImageCell {
-  @Objc2Runtime.nonnull_result(mtm.new_instance(), "IOBluetoothAccessibilityIgnoredImageCell::new")
+///|
+pub extend IOBluetoothAccessibilityIgnoredImageCell with @Objc2Runtime.MainThreadOnly::{
+  mtm,
 }
 
-pub fn IOBluetoothAccessibilityIgnoredImageCell::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> IOBluetoothAccessibilityIgnoredImageCell {
-  @Objc2Runtime.nonnull_result(mtm.alloc(), "IOBluetoothAccessibilityIgnoredImageCell::alloc")
+///|
+pub fn IOBluetoothAccessibilityIgnoredImageCell::new_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
+  @Objc2Runtime.nonnull_result(
+    mtm.new_instance(),
+    "IOBluetoothAccessibilityIgnoredImageCell::new",
+  )
 }
 
+///|
+pub fn IOBluetoothAccessibilityIgnoredImageCell::alloc_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
+  @Objc2Runtime.nonnull_result(
+    mtm.alloc(),
+    "IOBluetoothAccessibilityIgnoredImageCell::alloc",
+  )
+}
+
+///|
 pub(open) trait IsIOBluetoothAccessibilityIgnoredImageCell {
-  as_iobluetoothaccessibilityignoredimagecell(Self) -> IOBluetoothAccessibilityIgnoredImageCell
+  fn as_iobluetoothaccessibilityignoredimagecell(Self) -> IOBluetoothAccessibilityIgnoredImageCell
 }
 
-pub impl IsIOBluetoothAccessibilityIgnoredImageCell for IOBluetoothAccessibilityIgnoredImageCell with as_iobluetoothaccessibilityignoredimagecell(self) {
+///|
+pub impl IsIOBluetoothAccessibilityIgnoredImageCell for IOBluetoothAccessibilityIgnoredImageCell with fn as_iobluetoothaccessibilityignoredimagecell(
+  self,
+) {
   self
 }
 
-pub extend IOBluetoothAccessibilityIgnoredImageCell with IsIOBluetoothAccessibilityIgnoredImageCell::{as_iobluetoothaccessibilityignoredimagecell}
+///|
+pub extend IOBluetoothAccessibilityIgnoredImageCell with IsIOBluetoothAccessibilityIgnoredImageCell::{
+  as_iobluetoothaccessibilityignoredimagecell,
+}
 
-pub impl @AppKit.IsNSImageCell for IOBluetoothAccessibilityIgnoredImageCell with as_nsimagecell(self) {
+///|
+pub impl @AppKit.IsNSImageCell for IOBluetoothAccessibilityIgnoredImageCell with fn as_nsimagecell(
+  self,
+) {
   self.as_nsimagecell()
 }
 
-pub impl @AppKit.IsNSCell for IOBluetoothAccessibilityIgnoredImageCell with as_nscell(self) {
+///|
+pub impl @AppKit.IsNSCell for IOBluetoothAccessibilityIgnoredImageCell with fn as_nscell(
+  self,
+) {
   self.as_nscell()
 }
 
-pub impl @Foundation.IsNSObject for IOBluetoothAccessibilityIgnoredImageCell with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for IOBluetoothAccessibilityIgnoredImageCell with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -791,7 +1351,12 @@ pub impl @Foundation.IsNSObject for IOBluetoothAccessibilityIgnoredImageCell wit
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/deviceselector()
 pub fn IOBluetoothDeviceSelectorController::device_selector() -> IOBluetoothDeviceSelectorController? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"deviceSelector"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+      @Objc2Runtime.sel_register(b"deviceSelector"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(IOBluetoothDeviceSelectorController::from_object(o))
   }
@@ -812,14 +1377,26 @@ pub fn IOBluetoothDeviceSelectorController::device_selector() -> IOBluetoothDevi
 ///       used in a modal session.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/runmodal()
-pub fn IOBluetoothDeviceSelectorController::run_modal(self : IOBluetoothDeviceSelectorController) -> Int32 {
-  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"runModal"))
+pub fn IOBluetoothDeviceSelectorController::run_modal(
+  self : IOBluetoothDeviceSelectorController,
+) -> Int32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"runModal"),
+  )
 }
 
 ///|
 #borrow(obj, sheet_window, modal_delegate, did_end_selector, context_info)
-extern "C" fn iobluetoothdeviceselectorcontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(obj : Object, sheet_window : Object, modal_delegate : Object, did_end_selector : Sel, context_info : Bytes) -> Int32 = "objc2_IOBluetoothDeviceSelectorController_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_"
+extern "C" fn iobluetoothdeviceselectorcontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(
+  obj : Object,
+  sheet_window : Object,
+  modal_delegate : Object,
+  did_end_selector : Sel,
+  context_info : Bytes,
+) -> Int32 = "objc2_IOBluetoothDeviceSelectorController_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_"
 
+///|
 /// Runs the device selector panel as a sheet on the target window.
 ///
 /// This function works the same way as -[NSApplication beginSheet:modalForWindow:modalDelegate:didEndSelector:contextInfo:].
@@ -840,8 +1417,20 @@ extern "C" fn iobluetoothdeviceselectorcontroller_beginSheetModalForWindow_modal
 /// Returns: Returns kIOReturnSuccess if the sheet modal session was started.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/beginsheetmodal(for:modaldelegate:didend:contextinfo:)
-pub fn IOBluetoothDeviceSelectorController::begin_sheet_modal_for_window(self : IOBluetoothDeviceSelectorController, sheet_window : @AppKit.NSWindow, modal_delegate~ : @Foundation.NSObject, did_end_selector~ : Sel, context_info~ : Bytes) -> Int32 {
-  iobluetoothdeviceselectorcontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(self.as_object(), sheet_window.as_object(), modal_delegate.as_object(), did_end_selector, context_info)
+pub fn IOBluetoothDeviceSelectorController::begin_sheet_modal_for_window(
+  self : IOBluetoothDeviceSelectorController,
+  sheet_window : @AppKit.NSWindow,
+  modal_delegate~ : @Foundation.NSObject,
+  did_end_selector~ : Sel,
+  context_info~ : Bytes,
+) -> Int32 {
+  iobluetoothdeviceselectorcontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(
+    self.as_object(),
+    sheet_window.as_object(),
+    modal_delegate.as_object(),
+    did_end_selector,
+    context_info,
+  )
 }
 
 ///|
@@ -858,8 +1447,15 @@ pub fn IOBluetoothDeviceSelectorController::begin_sheet_modal_for_window(self : 
 ///       the panel, nil will be returned.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/getresults()
-pub fn IOBluetoothDeviceSelectorController::get_results(self : IOBluetoothDeviceSelectorController) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"getResults"), @Objc2Runtime.Other) {
+pub fn IOBluetoothDeviceSelectorController::get_results(
+  self : IOBluetoothDeviceSelectorController,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"getResults"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -879,8 +1475,15 @@ pub fn IOBluetoothDeviceSelectorController::get_results(self : IOBluetoothDevice
 /// - `options`: Options to control the panel's behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/setoptions(_:)
-pub fn IOBluetoothDeviceSelectorController::set_options(self : IOBluetoothDeviceSelectorController, options : IOBluetoothServiceBrowserControllerOptions) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setOptions:"), @Objc2Runtime.enum_to_i32(options))
+pub fn IOBluetoothDeviceSelectorController::set_options(
+  self : IOBluetoothDeviceSelectorController,
+  options : IOBluetoothServiceBrowserControllerOptions,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setOptions:"),
+    @Objc2Runtime.enum_to_i32(options),
+  )
 }
 
 ///|
@@ -891,14 +1494,26 @@ pub fn IOBluetoothDeviceSelectorController::set_options(self : IOBluetoothDevice
 /// Returns: Returns the option bits set by setOptions:
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/getoptions()
-pub fn IOBluetoothDeviceSelectorController::get_options(self : IOBluetoothDeviceSelectorController) -> IOBluetoothServiceBrowserControllerOptions {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"getOptions"))) : IOBluetoothServiceBrowserControllerOptions)
+pub fn IOBluetoothDeviceSelectorController::get_options(
+  self : IOBluetoothDeviceSelectorController,
+) -> IOBluetoothServiceBrowserControllerOptions {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"getOptions"),
+      ),
+    ) : IOBluetoothServiceBrowserControllerOptions)
 }
 
 ///|
 #borrow(obj, search_attributes)
-extern "C" fn iobluetoothdeviceselectorcontroller_setSearchAttributes_(obj : Object, search_attributes : @Objc2Runtime.Ptr) -> Unit = "objc2_IOBluetoothDeviceSelectorController_setSearchAttributes_"
+extern "C" fn iobluetoothdeviceselectorcontroller_setSearchAttributes_(
+  obj : Object,
+  search_attributes : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_IOBluetoothDeviceSelectorController_setSearchAttributes_"
 
+///|
 /// Sets the search attributes that control the panel's search/inquiry behavior.
 ///
 /// The device search attributes control the inquiry behavior of the panel.  They allow only devices
@@ -911,14 +1526,23 @@ extern "C" fn iobluetoothdeviceselectorcontroller_setSearchAttributes_(obj : Obj
 /// - `searchAttributes`: Attributes to control the panel's inquiry behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/setsearchattributes(_:)
-pub fn IOBluetoothDeviceSelectorController::set_search_attributes(self : IOBluetoothDeviceSelectorController, search_attributes : @Objc2Runtime.Ptr) -> Unit {
-  iobluetoothdeviceselectorcontroller_setSearchAttributes_(self.as_object(), search_attributes)
+pub fn IOBluetoothDeviceSelectorController::set_search_attributes(
+  self : IOBluetoothDeviceSelectorController,
+  search_attributes : @Objc2Runtime.Ptr,
+) -> Unit {
+  iobluetoothdeviceselectorcontroller_setSearchAttributes_(
+    self.as_object(),
+    search_attributes,
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn iobluetoothdeviceselectorcontroller_getSearchAttributes(obj : Object) -> @Objc2Runtime.Ptr = "objc2_IOBluetoothDeviceSelectorController_getSearchAttributes"
+extern "C" fn iobluetoothdeviceselectorcontroller_getSearchAttributes(
+  obj : Object,
+) -> @Objc2Runtime.Ptr = "objc2_IOBluetoothDeviceSelectorController_getSearchAttributes"
 
+///|
 /// Returns the search attributes that control the panel's search/inquiry behavior.
 ///
 /// NOTE: This method is only available in Mac OS X 10.2.4 (Bluetooth v1.1) or later.
@@ -926,7 +1550,9 @@ extern "C" fn iobluetoothdeviceselectorcontroller_getSearchAttributes(obj : Obje
 /// Returns: Returns the search attributes set by setSearchAttributes:
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/getsearchattributes()
-pub fn IOBluetoothDeviceSelectorController::get_search_attributes(self : IOBluetoothDeviceSelectorController) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothDeviceSelectorController::get_search_attributes(
+  self : IOBluetoothDeviceSelectorController,
+) -> @Objc2Runtime.Ptr {
   iobluetoothdeviceselectorcontroller_getSearchAttributes(self.as_object())
 }
 
@@ -948,8 +1574,15 @@ pub fn IOBluetoothDeviceSelectorController::get_search_attributes(self : IOBluet
 /// - `allowedUUID`: UUID that a device may contain to be selected
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/addalloweduuid(_:)
-pub fn IOBluetoothDeviceSelectorController::add_allowed_uuid(self : IOBluetoothDeviceSelectorController, allowed_uuid : @IOBluetooth.IOBluetoothSDPUUID) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"addAllowedUUID:"), allowed_uuid.as_object())
+pub fn IOBluetoothDeviceSelectorController::add_allowed_uuid(
+  self : IOBluetoothDeviceSelectorController,
+  allowed_uuid : @IOBluetooth.IOBluetoothSDPUUID,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"addAllowedUUID:"),
+    allowed_uuid.as_object(),
+  )
 }
 
 ///|
@@ -970,8 +1603,15 @@ pub fn IOBluetoothDeviceSelectorController::add_allowed_uuid(self : IOBluetoothD
 /// - `allowedUUIDArray`: An NSArray of UUIDs that all must be present in a device for it to be selectable.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/addalloweduuidarray(_:)
-pub fn IOBluetoothDeviceSelectorController::add_allowed_uuid_array(self : IOBluetoothDeviceSelectorController, allowed_uuid_array : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"addAllowedUUIDArray:"), allowed_uuid_array.as_object())
+pub fn IOBluetoothDeviceSelectorController::add_allowed_uuid_array(
+  self : IOBluetoothDeviceSelectorController,
+  allowed_uuid_array : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"addAllowedUUIDArray:"),
+    allowed_uuid_array.as_object(),
+  )
 }
 
 ///|
@@ -980,8 +1620,13 @@ pub fn IOBluetoothDeviceSelectorController::add_allowed_uuid_array(self : IOBlue
 /// NOTE: This method is only available in Mac OS X 10.2.4 (Bluetooth v1.1) or later.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/clearalloweduuids()
-pub fn IOBluetoothDeviceSelectorController::clear_allowed_uuids(self : IOBluetoothDeviceSelectorController) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"clearAllowedUUIDs"))
+pub fn IOBluetoothDeviceSelectorController::clear_allowed_uuids(
+  self : IOBluetoothDeviceSelectorController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"clearAllowedUUIDs"),
+  )
 }
 
 ///|
@@ -995,9 +1640,16 @@ pub fn IOBluetoothDeviceSelectorController::clear_allowed_uuids(self : IOBluetoo
 /// - `windowTitle`: Title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/settitle(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_title(self : IOBluetoothDeviceSelectorController, window_title : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_title(
+  self : IOBluetoothDeviceSelectorController,
+  window_title : S,
+) -> Unit {
   let window_title = window_title.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setTitle:"), window_title.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTitle:"),
+    window_title.as_object(),
+  )
 }
 
 ///|
@@ -1008,8 +1660,14 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_titl
 /// Returns: Returns the title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/gettitle()
-pub fn IOBluetoothDeviceSelectorController::get_title(self : IOBluetoothDeviceSelectorController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getTitle"), @Objc2Runtime.Other)
+pub fn IOBluetoothDeviceSelectorController::get_title(
+  self : IOBluetoothDeviceSelectorController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getTitle"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -1023,9 +1681,16 @@ pub fn IOBluetoothDeviceSelectorController::get_title(self : IOBluetoothDeviceSe
 /// - `headerText`: String that appears in the description section of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/setheader(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_header(self : IOBluetoothDeviceSelectorController, header_text : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_header(
+  self : IOBluetoothDeviceSelectorController,
+  header_text : S,
+) -> Unit {
   let header_text = header_text.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setHeader:"), header_text.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setHeader:"),
+    header_text.as_object(),
+  )
 }
 
 ///|
@@ -1036,8 +1701,14 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_head
 /// Returns: Returns the header text of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/getheader()
-pub fn IOBluetoothDeviceSelectorController::get_header(self : IOBluetoothDeviceSelectorController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getHeader"), @Objc2Runtime.Other)
+pub fn IOBluetoothDeviceSelectorController::get_header(
+  self : IOBluetoothDeviceSelectorController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getHeader"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -1051,9 +1722,16 @@ pub fn IOBluetoothDeviceSelectorController::get_header(self : IOBluetoothDeviceS
 /// - `descriptionText`: String that appears in the description section of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/setdescriptiontext(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_description_text(self : IOBluetoothDeviceSelectorController, description_text : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_description_text(
+  self : IOBluetoothDeviceSelectorController,
+  description_text : S,
+) -> Unit {
   let description_text = description_text.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDescriptionText:"), description_text.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDescriptionText:"),
+    description_text.as_object(),
+  )
 }
 
 ///|
@@ -1064,8 +1742,14 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_desc
 /// Returns: Returns the description text of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/getdescriptiontext()
-pub fn IOBluetoothDeviceSelectorController::get_description_text(self : IOBluetoothDeviceSelectorController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getDescriptionText"), @Objc2Runtime.Other)
+pub fn IOBluetoothDeviceSelectorController::get_description_text(
+  self : IOBluetoothDeviceSelectorController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getDescriptionText"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -1079,9 +1763,16 @@ pub fn IOBluetoothDeviceSelectorController::get_description_text(self : IOBlueto
 /// - `prompt`: String that appears in the default/select button in the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/setprompt(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_prompt(self : IOBluetoothDeviceSelectorController, prompt : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_prompt(
+  self : IOBluetoothDeviceSelectorController,
+  prompt : S,
+) -> Unit {
   let prompt = prompt.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setPrompt:"), prompt.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPrompt:"),
+    prompt.as_object(),
+  )
 }
 
 ///|
@@ -1092,8 +1783,14 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_prom
 /// Returns: Returns the default button title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/getprompt()
-pub fn IOBluetoothDeviceSelectorController::get_prompt(self : IOBluetoothDeviceSelectorController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getPrompt"), @Objc2Runtime.Other)
+pub fn IOBluetoothDeviceSelectorController::get_prompt(
+  self : IOBluetoothDeviceSelectorController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getPrompt"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -1107,9 +1804,16 @@ pub fn IOBluetoothDeviceSelectorController::get_prompt(self : IOBluetoothDeviceS
 /// - `prompt`: String that appears in the default/cancel button in the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/setcancel(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_cancel(self : IOBluetoothDeviceSelectorController, prompt : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_cancel(
+  self : IOBluetoothDeviceSelectorController,
+  prompt : S,
+) -> Unit {
   let prompt = prompt.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setCancel:"), prompt.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setCancel:"),
+    prompt.as_object(),
+  )
 }
 
 ///|
@@ -1120,23 +1824,53 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_canc
 /// Returns: Returns the default cancel button title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothdeviceselectorcontroller/getcancel()
-pub fn IOBluetoothDeviceSelectorController::get_cancel(self : IOBluetoothDeviceSelectorController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getCancel"), @Objc2Runtime.Other)
+pub fn IOBluetoothDeviceSelectorController::get_cancel(
+  self : IOBluetoothDeviceSelectorController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getCancel"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(window:)
-pub fn IOBluetoothDeviceSelectorController::init_with_window(self : IOBluetoothDeviceSelectorController, window : @AppKit.NSWindow?) -> IOBluetoothDeviceSelectorController {
-  IOBluetoothDeviceSelectorController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindow:"), @Objc2Runtime.object_or_none(match window {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Init), "IOBluetoothDeviceSelectorController::initWithWindow:"))
+pub fn IOBluetoothDeviceSelectorController::init_with_window(
+  self : IOBluetoothDeviceSelectorController,
+  window : @AppKit.NSWindow?,
+) -> IOBluetoothDeviceSelectorController {
+  IOBluetoothDeviceSelectorController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindow:"),
+        @Objc2Runtime.object_or_none(
+          match window {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothDeviceSelectorController::initWithWindow:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(coder:)
-pub fn IOBluetoothDeviceSelectorController::init_with_coder(self : IOBluetoothDeviceSelectorController, coder : @Foundation.NSCoder) -> IOBluetoothDeviceSelectorController? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init) {
+pub fn IOBluetoothDeviceSelectorController::init_with_coder(
+  self : IOBluetoothDeviceSelectorController,
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothDeviceSelectorController? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"initWithCoder:"),
+      coder.as_object(),
+      @Objc2Runtime.Init,
+    ) {
     None => None
     Some(o) => Some(IOBluetoothDeviceSelectorController::from_object(o))
   }
@@ -1144,87 +1878,206 @@ pub fn IOBluetoothDeviceSelectorController::init_with_coder(self : IOBluetoothDe
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibname:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::init_with_window_nib_name(self : IOBluetoothDeviceSelectorController, window_nib_name : S) -> IOBluetoothDeviceSelectorController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::init_with_window_nib_name(
+  self : IOBluetoothDeviceSelectorController,
+  window_nib_name : S,
+) -> IOBluetoothDeviceSelectorController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothDeviceSelectorController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibName:"), window_nib_name.as_object(), @Objc2Runtime.Init), "IOBluetoothDeviceSelectorController::initWithWindowNibName:"))
+  IOBluetoothDeviceSelectorController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibName:"),
+        window_nib_name.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothDeviceSelectorController::initWithWindowNibName:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibname:owner:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::init_with_window_nib_name_owner(self : IOBluetoothDeviceSelectorController, window_nib_name : S, owner : @Foundation.NSObject) -> IOBluetoothDeviceSelectorController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::init_with_window_nib_name_owner(
+  self : IOBluetoothDeviceSelectorController,
+  window_nib_name : S,
+  owner : @Foundation.NSObject,
+) -> IOBluetoothDeviceSelectorController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothDeviceSelectorController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibName:owner:"), window_nib_name.as_object(), owner.as_object(), @Objc2Runtime.Init), "IOBluetoothDeviceSelectorController::initWithWindowNibName:owner:"))
+  IOBluetoothDeviceSelectorController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibName:owner:"),
+        window_nib_name.as_object(),
+        owner.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothDeviceSelectorController::initWithWindowNibName:owner:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibpath:owner:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::init_with_window_nib_path(self : IOBluetoothDeviceSelectorController, window_nib_path : S, owner~ : @Foundation.NSObject) -> IOBluetoothDeviceSelectorController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::init_with_window_nib_path(
+  self : IOBluetoothDeviceSelectorController,
+  window_nib_path : S,
+  owner~ : @Foundation.NSObject,
+) -> IOBluetoothDeviceSelectorController {
   let window_nib_path = window_nib_path.to_nsstring()
-  IOBluetoothDeviceSelectorController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibPath:owner:"), window_nib_path.as_object(), owner.as_object(), @Objc2Runtime.Init), "IOBluetoothDeviceSelectorController::initWithWindowNibPath:owner:"))
+  IOBluetoothDeviceSelectorController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibPath:owner:"),
+        window_nib_path.as_object(),
+        owner.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothDeviceSelectorController::initWithWindowNibPath:owner:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
-pub fn IOBluetoothDeviceSelectorController::init(self : IOBluetoothDeviceSelectorController) -> IOBluetoothDeviceSelectorController {
-  IOBluetoothDeviceSelectorController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "IOBluetoothDeviceSelectorController::init"))
+pub fn IOBluetoothDeviceSelectorController::init(
+  self : IOBluetoothDeviceSelectorController,
+) -> IOBluetoothDeviceSelectorController {
+  IOBluetoothDeviceSelectorController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothDeviceSelectorController::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
-pub fn IOBluetoothDeviceSelectorController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"restorableStateKeyPaths"), @Objc2Runtime.Other), "IOBluetoothDeviceSelectorController::restorableStateKeyPaths"))
-  }
+pub fn IOBluetoothDeviceSelectorController::restorable_state_key_paths() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+        @Objc2Runtime.sel_register(b"restorableStateKeyPaths"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothDeviceSelectorController::restorableStateKeyPaths",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::allowed_classes_for_restorable_state_key_path(key_path : S) -> @Foundation.NSArray {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::allowed_classes_for_restorable_state_key_path(
+  key_path : S,
+) -> @Foundation.NSArray {
   let key_path = key_path.to_nsstring()
-  @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"), key_path.as_object(), @Objc2Runtime.Other), "IOBluetoothDeviceSelectorController::allowedClassesForRestorableStateKeyPath:"))
+  @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+        @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"),
+        key_path.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothDeviceSelectorController::allowedClassesForRestorableStateKeyPath:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn IOBluetoothDeviceSelectorController::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn IOBluetoothDeviceSelectorController::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn IOBluetoothDeviceSelectorController::new() -> IOBluetoothDeviceSelectorController {
-  IOBluetoothDeviceSelectorController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "IOBluetoothDeviceSelectorController::new"))
+  IOBluetoothDeviceSelectorController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "IOBluetoothDeviceSelectorController::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn IOBluetoothDeviceSelectorController::alloc() -> IOBluetoothDeviceSelectorController {
-  IOBluetoothDeviceSelectorController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "IOBluetoothDeviceSelectorController::alloc"))
+  IOBluetoothDeviceSelectorController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "IOBluetoothDeviceSelectorController::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn IOBluetoothDeviceSelectorController::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn IOBluetoothDeviceSelectorController::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn IOBluetoothDeviceSelectorController::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn IOBluetoothDeviceSelectorController::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn IOBluetoothDeviceSelectorController::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn IOBluetoothDeviceSelectorController::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -1232,178 +2085,318 @@ pub fn IOBluetoothDeviceSelectorController::instance_method_signature_for_select
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn IOBluetoothDeviceSelectorController::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn IOBluetoothDeviceSelectorController::is_subclass_of_class(
+  a_class : Class,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn IOBluetoothDeviceSelectorController::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+pub fn IOBluetoothDeviceSelectorController::resolve_class_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn IOBluetoothDeviceSelectorController::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+pub fn IOBluetoothDeviceSelectorController::resolve_instance_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn IOBluetoothDeviceSelectorController::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn IOBluetoothDeviceSelectorController::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn IOBluetoothDeviceSelectorController::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn IOBluetoothDeviceSelectorController::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn IOBluetoothDeviceSelectorController::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn IOBluetoothDeviceSelectorController::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn IOBluetoothDeviceSelectorController::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+pub fn IOBluetoothDeviceSelectorController::set_version(
+  a_version : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn IOBluetoothDeviceSelectorController::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn IOBluetoothDeviceSelectorController::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn IOBluetoothDeviceSelectorController::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn IOBluetoothDeviceSelectorController::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn IOBluetoothDeviceSelectorController::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn IOBluetoothDeviceSelectorController::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "IOBluetoothDeviceSelectorController::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothDeviceSelectorController::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn IOBluetoothDeviceSelectorController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "IOBluetoothDeviceSelectorController::classFallbacksForKeyedArchiver"))
-  }
+pub fn IOBluetoothDeviceSelectorController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothDeviceSelectorController::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn IOBluetoothDeviceSelectorController::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothDeviceSelectorController"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothDeviceSelectorController::alloc()` then `IOBluetoothDeviceSelectorController::init_with_window`.
-pub fn IOBluetoothDeviceSelectorController::new_with_window(window : @AppKit.NSWindow?) -> IOBluetoothDeviceSelectorController {
-  IOBluetoothDeviceSelectorController::init_with_window(IOBluetoothDeviceSelectorController::alloc(), window)
+pub fn IOBluetoothDeviceSelectorController::new_with_window(
+  window : @AppKit.NSWindow?,
+) -> IOBluetoothDeviceSelectorController {
+  IOBluetoothDeviceSelectorController::init_with_window(
+    IOBluetoothDeviceSelectorController::alloc(),
+    window,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothDeviceSelectorController::alloc()` then `IOBluetoothDeviceSelectorController::init_with_coder`.
-pub fn IOBluetoothDeviceSelectorController::new_with_coder(coder : @Foundation.NSCoder) -> IOBluetoothDeviceSelectorController? {
-  IOBluetoothDeviceSelectorController::init_with_coder(IOBluetoothDeviceSelectorController::alloc(), coder)
+pub fn IOBluetoothDeviceSelectorController::new_with_coder(
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothDeviceSelectorController? {
+  IOBluetoothDeviceSelectorController::init_with_coder(
+    IOBluetoothDeviceSelectorController::alloc(),
+    coder,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothDeviceSelectorController::alloc()` then `IOBluetoothDeviceSelectorController::init_with_window_nib_name`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with_window_nib_name(window_nib_name : S) -> IOBluetoothDeviceSelectorController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with_window_nib_name(
+  window_nib_name : S,
+) -> IOBluetoothDeviceSelectorController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothDeviceSelectorController::init_with_window_nib_name(IOBluetoothDeviceSelectorController::alloc(), window_nib_name)
+  IOBluetoothDeviceSelectorController::init_with_window_nib_name(
+    IOBluetoothDeviceSelectorController::alloc(),
+    window_nib_name,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothDeviceSelectorController::alloc()` then `IOBluetoothDeviceSelectorController::init_with_window_nib_name_owner`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with_window_nib_name_owner(window_nib_name : S, owner : @Foundation.NSObject) -> IOBluetoothDeviceSelectorController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with_window_nib_name_owner(
+  window_nib_name : S,
+  owner : @Foundation.NSObject,
+) -> IOBluetoothDeviceSelectorController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothDeviceSelectorController::init_with_window_nib_name_owner(IOBluetoothDeviceSelectorController::alloc(), window_nib_name, owner)
+  IOBluetoothDeviceSelectorController::init_with_window_nib_name_owner(
+    IOBluetoothDeviceSelectorController::alloc(),
+    window_nib_name,
+    owner,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothDeviceSelectorController::alloc()` then `IOBluetoothDeviceSelectorController::init_with_window_nib_path_owner`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with_window_nib_path(window_nib_path : S, owner~ : @Foundation.NSObject) -> IOBluetoothDeviceSelectorController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with_window_nib_path(
+  window_nib_path : S,
+  owner~ : @Foundation.NSObject,
+) -> IOBluetoothDeviceSelectorController {
   let window_nib_path = window_nib_path.to_nsstring()
-  IOBluetoothDeviceSelectorController::init_with_window_nib_path(IOBluetoothDeviceSelectorController::alloc(), window_nib_path, owner=owner)
+  IOBluetoothDeviceSelectorController::init_with_window_nib_path(
+    IOBluetoothDeviceSelectorController::alloc(),
+    window_nib_path,
+    owner~,
+  )
 }
 
 ///|
@@ -1416,7 +2409,12 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/pairingcontroller
 pub fn IOBluetoothPairingController::pairing_controller() -> IOBluetoothPairingController? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"pairingController"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+      @Objc2Runtime.sel_register(b"pairingController"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(IOBluetoothPairingController::from_object(o))
   }
@@ -1438,8 +2436,13 @@ pub fn IOBluetoothPairingController::pairing_controller() -> IOBluetoothPairingC
 ///       used in a modal session.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/runmodal()
-pub fn IOBluetoothPairingController::run_modal(self : IOBluetoothPairingController) -> Int32 {
-  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"runModal"))
+pub fn IOBluetoothPairingController::run_modal(
+  self : IOBluetoothPairingController,
+) -> Int32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"runModal"),
+  )
 }
 
 ///|
@@ -1456,8 +2459,15 @@ pub fn IOBluetoothPairingController::run_modal(self : IOBluetoothPairingControll
 ///       the panel, nil will be returned.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/getresults()
-pub fn IOBluetoothPairingController::get_results(self : IOBluetoothPairingController) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"getResults"), @Objc2Runtime.Other) {
+pub fn IOBluetoothPairingController::get_results(
+  self : IOBluetoothPairingController,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"getResults"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -1477,8 +2487,15 @@ pub fn IOBluetoothPairingController::get_results(self : IOBluetoothPairingContro
 /// - `options`: Options to control the panel's behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/setoptions(_:)
-pub fn IOBluetoothPairingController::set_options(self : IOBluetoothPairingController, options : IOBluetoothServiceBrowserControllerOptions) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setOptions:"), @Objc2Runtime.enum_to_i32(options))
+pub fn IOBluetoothPairingController::set_options(
+  self : IOBluetoothPairingController,
+  options : IOBluetoothServiceBrowserControllerOptions,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setOptions:"),
+    @Objc2Runtime.enum_to_i32(options),
+  )
 }
 
 ///|
@@ -1489,14 +2506,26 @@ pub fn IOBluetoothPairingController::set_options(self : IOBluetoothPairingContro
 /// Returns: Returns the option bits set by setOptions:
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/getoptions()
-pub fn IOBluetoothPairingController::get_options(self : IOBluetoothPairingController) -> IOBluetoothServiceBrowserControllerOptions {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"getOptions"))) : IOBluetoothServiceBrowserControllerOptions)
+pub fn IOBluetoothPairingController::get_options(
+  self : IOBluetoothPairingController,
+) -> IOBluetoothServiceBrowserControllerOptions {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"getOptions"),
+      ),
+    ) : IOBluetoothServiceBrowserControllerOptions)
 }
 
 ///|
 #borrow(obj, search_attributes)
-extern "C" fn iobluetoothpairingcontroller_setSearchAttributes_(obj : Object, search_attributes : @Objc2Runtime.Ptr) -> Unit = "objc2_IOBluetoothPairingController_setSearchAttributes_"
+extern "C" fn iobluetoothpairingcontroller_setSearchAttributes_(
+  obj : Object,
+  search_attributes : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_IOBluetoothPairingController_setSearchAttributes_"
 
+///|
 /// Sets the search attributes that control the panel's search/inquiry behavior.
 ///
 /// The device search attributes control the inquiry behavior of the panel.  They allow only devices
@@ -1509,14 +2538,23 @@ extern "C" fn iobluetoothpairingcontroller_setSearchAttributes_(obj : Object, se
 /// - `searchAttributes`: Attributes to control the panel's inquiry behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/setsearchattributes(_:)
-pub fn IOBluetoothPairingController::set_search_attributes(self : IOBluetoothPairingController, search_attributes : @Objc2Runtime.Ptr) -> Unit {
-  iobluetoothpairingcontroller_setSearchAttributes_(self.as_object(), search_attributes)
+pub fn IOBluetoothPairingController::set_search_attributes(
+  self : IOBluetoothPairingController,
+  search_attributes : @Objc2Runtime.Ptr,
+) -> Unit {
+  iobluetoothpairingcontroller_setSearchAttributes_(
+    self.as_object(),
+    search_attributes,
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn iobluetoothpairingcontroller_getSearchAttributes(obj : Object) -> @Objc2Runtime.Ptr = "objc2_IOBluetoothPairingController_getSearchAttributes"
+extern "C" fn iobluetoothpairingcontroller_getSearchAttributes(
+  obj : Object,
+) -> @Objc2Runtime.Ptr = "objc2_IOBluetoothPairingController_getSearchAttributes"
 
+///|
 /// Returns the search attributes that control the panel's search/inquiry behavior.
 ///
 /// NOTE: This method is only available in Mac OS X 10.2.4 (Bluetooth v1.1) or later.
@@ -1524,7 +2562,9 @@ extern "C" fn iobluetoothpairingcontroller_getSearchAttributes(obj : Object) -> 
 /// Returns: Returns the search attributes set by setSearchAttributes:
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/getsearchattributes()
-pub fn IOBluetoothPairingController::get_search_attributes(self : IOBluetoothPairingController) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothPairingController::get_search_attributes(
+  self : IOBluetoothPairingController,
+) -> @Objc2Runtime.Ptr {
   iobluetoothpairingcontroller_getSearchAttributes(self.as_object())
 }
 
@@ -1546,8 +2586,15 @@ pub fn IOBluetoothPairingController::get_search_attributes(self : IOBluetoothPai
 /// - `allowedUUID`: UUID that a device may contain to be selected
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/addalloweduuid(_:)
-pub fn IOBluetoothPairingController::add_allowed_uuid(self : IOBluetoothPairingController, allowed_uuid : @IOBluetooth.IOBluetoothSDPUUID) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"addAllowedUUID:"), allowed_uuid.as_object())
+pub fn IOBluetoothPairingController::add_allowed_uuid(
+  self : IOBluetoothPairingController,
+  allowed_uuid : @IOBluetooth.IOBluetoothSDPUUID,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"addAllowedUUID:"),
+    allowed_uuid.as_object(),
+  )
 }
 
 ///|
@@ -1568,8 +2615,15 @@ pub fn IOBluetoothPairingController::add_allowed_uuid(self : IOBluetoothPairingC
 /// - `allowedUUIDArray`: An NSArray of UUIDs that all must be present in a device for it to be selectable.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/addalloweduuidarray(_:)
-pub fn IOBluetoothPairingController::add_allowed_uuid_array(self : IOBluetoothPairingController, allowed_uuid_array : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"addAllowedUUIDArray:"), allowed_uuid_array.as_object())
+pub fn IOBluetoothPairingController::add_allowed_uuid_array(
+  self : IOBluetoothPairingController,
+  allowed_uuid_array : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"addAllowedUUIDArray:"),
+    allowed_uuid_array.as_object(),
+  )
 }
 
 ///|
@@ -1578,8 +2632,13 @@ pub fn IOBluetoothPairingController::add_allowed_uuid_array(self : IOBluetoothPa
 /// NOTE: This method is only available in Mac OS X 10.2.4 (Bluetooth v1.1) or later.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/clearalloweduuids()
-pub fn IOBluetoothPairingController::clear_allowed_uuids(self : IOBluetoothPairingController) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"clearAllowedUUIDs"))
+pub fn IOBluetoothPairingController::clear_allowed_uuids(
+  self : IOBluetoothPairingController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"clearAllowedUUIDs"),
+  )
 }
 
 ///|
@@ -1593,9 +2652,16 @@ pub fn IOBluetoothPairingController::clear_allowed_uuids(self : IOBluetoothPairi
 /// - `windowTitle`: Title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/settitle(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_title(self : IOBluetoothPairingController, window_title : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_title(
+  self : IOBluetoothPairingController,
+  window_title : S,
+) -> Unit {
   let window_title = window_title.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setTitle:"), window_title.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTitle:"),
+    window_title.as_object(),
+  )
 }
 
 ///|
@@ -1606,8 +2672,14 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_title(self 
 /// Returns: Returns the title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/gettitle()
-pub fn IOBluetoothPairingController::get_title(self : IOBluetoothPairingController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getTitle"), @Objc2Runtime.Other)
+pub fn IOBluetoothPairingController::get_title(
+  self : IOBluetoothPairingController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getTitle"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -1621,9 +2693,16 @@ pub fn IOBluetoothPairingController::get_title(self : IOBluetoothPairingControll
 /// - `descriptionText`: String that appears in the description section of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/setdescriptiontext(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_description_text(self : IOBluetoothPairingController, description_text : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_description_text(
+  self : IOBluetoothPairingController,
+  description_text : S,
+) -> Unit {
   let description_text = description_text.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDescriptionText:"), description_text.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDescriptionText:"),
+    description_text.as_object(),
+  )
 }
 
 ///|
@@ -1634,8 +2713,14 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_description
 /// Returns: Returns the description text of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/getdescriptiontext()
-pub fn IOBluetoothPairingController::get_description_text(self : IOBluetoothPairingController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getDescriptionText"), @Objc2Runtime.Other)
+pub fn IOBluetoothPairingController::get_description_text(
+  self : IOBluetoothPairingController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getDescriptionText"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -1649,9 +2734,16 @@ pub fn IOBluetoothPairingController::get_description_text(self : IOBluetoothPair
 /// - `prompt`: String that appears in the default/select button in the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/setprompt(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_prompt(self : IOBluetoothPairingController, prompt : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_prompt(
+  self : IOBluetoothPairingController,
+  prompt : S,
+) -> Unit {
   let prompt = prompt.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setPrompt:"), prompt.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPrompt:"),
+    prompt.as_object(),
+  )
 }
 
 ///|
@@ -1662,23 +2754,53 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_prompt(self
 /// Returns: Returns the default button title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpairingcontroller/getprompt()
-pub fn IOBluetoothPairingController::get_prompt(self : IOBluetoothPairingController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getPrompt"), @Objc2Runtime.Other)
+pub fn IOBluetoothPairingController::get_prompt(
+  self : IOBluetoothPairingController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getPrompt"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(window:)
-pub fn IOBluetoothPairingController::init_with_window(self : IOBluetoothPairingController, window : @AppKit.NSWindow?) -> IOBluetoothPairingController {
-  IOBluetoothPairingController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindow:"), @Objc2Runtime.object_or_none(match window {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Init), "IOBluetoothPairingController::initWithWindow:"))
+pub fn IOBluetoothPairingController::init_with_window(
+  self : IOBluetoothPairingController,
+  window : @AppKit.NSWindow?,
+) -> IOBluetoothPairingController {
+  IOBluetoothPairingController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindow:"),
+        @Objc2Runtime.object_or_none(
+          match window {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothPairingController::initWithWindow:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(coder:)
-pub fn IOBluetoothPairingController::init_with_coder(self : IOBluetoothPairingController, coder : @Foundation.NSCoder) -> IOBluetoothPairingController? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init) {
+pub fn IOBluetoothPairingController::init_with_coder(
+  self : IOBluetoothPairingController,
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothPairingController? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"initWithCoder:"),
+      coder.as_object(),
+      @Objc2Runtime.Init,
+    ) {
     None => None
     Some(o) => Some(IOBluetoothPairingController::from_object(o))
   }
@@ -1686,87 +2808,206 @@ pub fn IOBluetoothPairingController::init_with_coder(self : IOBluetoothPairingCo
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibname:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::init_with_window_nib_name(self : IOBluetoothPairingController, window_nib_name : S) -> IOBluetoothPairingController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::init_with_window_nib_name(
+  self : IOBluetoothPairingController,
+  window_nib_name : S,
+) -> IOBluetoothPairingController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothPairingController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibName:"), window_nib_name.as_object(), @Objc2Runtime.Init), "IOBluetoothPairingController::initWithWindowNibName:"))
+  IOBluetoothPairingController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibName:"),
+        window_nib_name.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothPairingController::initWithWindowNibName:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibname:owner:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::init_with_window_nib_name_owner(self : IOBluetoothPairingController, window_nib_name : S, owner : @Foundation.NSObject) -> IOBluetoothPairingController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::init_with_window_nib_name_owner(
+  self : IOBluetoothPairingController,
+  window_nib_name : S,
+  owner : @Foundation.NSObject,
+) -> IOBluetoothPairingController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothPairingController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibName:owner:"), window_nib_name.as_object(), owner.as_object(), @Objc2Runtime.Init), "IOBluetoothPairingController::initWithWindowNibName:owner:"))
+  IOBluetoothPairingController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibName:owner:"),
+        window_nib_name.as_object(),
+        owner.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothPairingController::initWithWindowNibName:owner:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibpath:owner:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::init_with_window_nib_path(self : IOBluetoothPairingController, window_nib_path : S, owner~ : @Foundation.NSObject) -> IOBluetoothPairingController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::init_with_window_nib_path(
+  self : IOBluetoothPairingController,
+  window_nib_path : S,
+  owner~ : @Foundation.NSObject,
+) -> IOBluetoothPairingController {
   let window_nib_path = window_nib_path.to_nsstring()
-  IOBluetoothPairingController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibPath:owner:"), window_nib_path.as_object(), owner.as_object(), @Objc2Runtime.Init), "IOBluetoothPairingController::initWithWindowNibPath:owner:"))
+  IOBluetoothPairingController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibPath:owner:"),
+        window_nib_path.as_object(),
+        owner.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothPairingController::initWithWindowNibPath:owner:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
-pub fn IOBluetoothPairingController::init(self : IOBluetoothPairingController) -> IOBluetoothPairingController {
-  IOBluetoothPairingController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "IOBluetoothPairingController::init"))
+pub fn IOBluetoothPairingController::init(
+  self : IOBluetoothPairingController,
+) -> IOBluetoothPairingController {
+  IOBluetoothPairingController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothPairingController::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
-pub fn IOBluetoothPairingController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"restorableStateKeyPaths"), @Objc2Runtime.Other), "IOBluetoothPairingController::restorableStateKeyPaths"))
-  }
+pub fn IOBluetoothPairingController::restorable_state_key_paths() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+        @Objc2Runtime.sel_register(b"restorableStateKeyPaths"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothPairingController::restorableStateKeyPaths",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::allowed_classes_for_restorable_state_key_path(key_path : S) -> @Foundation.NSArray {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::allowed_classes_for_restorable_state_key_path(
+  key_path : S,
+) -> @Foundation.NSArray {
   let key_path = key_path.to_nsstring()
-  @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"), key_path.as_object(), @Objc2Runtime.Other), "IOBluetoothPairingController::allowedClassesForRestorableStateKeyPath:"))
+  @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+        @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"),
+        key_path.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothPairingController::allowedClassesForRestorableStateKeyPath:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn IOBluetoothPairingController::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn IOBluetoothPairingController::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn IOBluetoothPairingController::new() -> IOBluetoothPairingController {
-  IOBluetoothPairingController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "IOBluetoothPairingController::new"))
+  IOBluetoothPairingController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "IOBluetoothPairingController::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn IOBluetoothPairingController::alloc() -> IOBluetoothPairingController {
-  IOBluetoothPairingController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "IOBluetoothPairingController::alloc"))
+  IOBluetoothPairingController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "IOBluetoothPairingController::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn IOBluetoothPairingController::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn IOBluetoothPairingController::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn IOBluetoothPairingController::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn IOBluetoothPairingController::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn IOBluetoothPairingController::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn IOBluetoothPairingController::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -1774,178 +3015,312 @@ pub fn IOBluetoothPairingController::instance_method_signature_for_selector(a_se
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn IOBluetoothPairingController::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn IOBluetoothPairingController::is_subclass_of_class(
+  a_class : Class,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn IOBluetoothPairingController::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn IOBluetoothPairingController::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn IOBluetoothPairingController::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn IOBluetoothPairingController::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn IOBluetoothPairingController::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn IOBluetoothPairingController::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn IOBluetoothPairingController::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn IOBluetoothPairingController::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn IOBluetoothPairingController::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn IOBluetoothPairingController::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn IOBluetoothPairingController::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn IOBluetoothPairingController::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn IOBluetoothPairingController::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn IOBluetoothPairingController::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn IOBluetoothPairingController::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "IOBluetoothPairingController::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothPairingController::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn IOBluetoothPairingController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "IOBluetoothPairingController::classFallbacksForKeyedArchiver"))
-  }
+pub fn IOBluetoothPairingController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothPairingController::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn IOBluetoothPairingController::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothPairingController"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPairingController"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothPairingController::alloc()` then `IOBluetoothPairingController::init_with_window`.
-pub fn IOBluetoothPairingController::new_with_window(window : @AppKit.NSWindow?) -> IOBluetoothPairingController {
-  IOBluetoothPairingController::init_with_window(IOBluetoothPairingController::alloc(), window)
+pub fn IOBluetoothPairingController::new_with_window(
+  window : @AppKit.NSWindow?,
+) -> IOBluetoothPairingController {
+  IOBluetoothPairingController::init_with_window(
+    IOBluetoothPairingController::alloc(),
+    window,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothPairingController::alloc()` then `IOBluetoothPairingController::init_with_coder`.
-pub fn IOBluetoothPairingController::new_with_coder(coder : @Foundation.NSCoder) -> IOBluetoothPairingController? {
-  IOBluetoothPairingController::init_with_coder(IOBluetoothPairingController::alloc(), coder)
+pub fn IOBluetoothPairingController::new_with_coder(
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothPairingController? {
+  IOBluetoothPairingController::init_with_coder(
+    IOBluetoothPairingController::alloc(),
+    coder,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothPairingController::alloc()` then `IOBluetoothPairingController::init_with_window_nib_name`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window_nib_name(window_nib_name : S) -> IOBluetoothPairingController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window_nib_name(
+  window_nib_name : S,
+) -> IOBluetoothPairingController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothPairingController::init_with_window_nib_name(IOBluetoothPairingController::alloc(), window_nib_name)
+  IOBluetoothPairingController::init_with_window_nib_name(
+    IOBluetoothPairingController::alloc(),
+    window_nib_name,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothPairingController::alloc()` then `IOBluetoothPairingController::init_with_window_nib_name_owner`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window_nib_name_owner(window_nib_name : S, owner : @Foundation.NSObject) -> IOBluetoothPairingController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window_nib_name_owner(
+  window_nib_name : S,
+  owner : @Foundation.NSObject,
+) -> IOBluetoothPairingController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothPairingController::init_with_window_nib_name_owner(IOBluetoothPairingController::alloc(), window_nib_name, owner)
+  IOBluetoothPairingController::init_with_window_nib_name_owner(
+    IOBluetoothPairingController::alloc(),
+    window_nib_name,
+    owner,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothPairingController::alloc()` then `IOBluetoothPairingController::init_with_window_nib_path_owner`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window_nib_path(window_nib_path : S, owner~ : @Foundation.NSObject) -> IOBluetoothPairingController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window_nib_path(
+  window_nib_path : S,
+  owner~ : @Foundation.NSObject,
+) -> IOBluetoothPairingController {
   let window_nib_path = window_nib_path.to_nsstring()
-  IOBluetoothPairingController::init_with_window_nib_path(IOBluetoothPairingController::alloc(), window_nib_path, owner=owner)
+  IOBluetoothPairingController::init_with_window_nib_path(
+    IOBluetoothPairingController::alloc(),
+    window_nib_path,
+    owner~,
+  )
 }
 
 ///|
@@ -1957,8 +3332,16 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window
 /// Returns: a new instance of the IOBluetoothServiceBrowserController Controller, nil if unsuccessful.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/init(_:)
-pub fn IOBluetoothServiceBrowserController::service_browser_controller(in_options : IOBluetoothServiceBrowserControllerOptions) -> IOBluetoothServiceBrowserController? {
-  match @Objc2Runtime.msg_send_id_i32_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"serviceBrowserController:"), @Objc2Runtime.enum_to_i32(in_options), @Objc2Runtime.Other) {
+pub fn IOBluetoothServiceBrowserController::service_browser_controller(
+  in_options : IOBluetoothServiceBrowserControllerOptions,
+) -> IOBluetoothServiceBrowserController? {
+  match
+    @Objc2Runtime.msg_send_id_i32_class(
+      @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+      @Objc2Runtime.sel_register(b"serviceBrowserController:"),
+      @Objc2Runtime.enum_to_i32(in_options),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(IOBluetoothServiceBrowserController::from_object(o))
   }
@@ -1966,8 +3349,12 @@ pub fn IOBluetoothServiceBrowserController::service_browser_controller(in_option
 
 ///|
 #borrow(out_record)
-extern "C" fn iobluetoothservicebrowsercontroller_browseDevices_options_(out_record : Object, in_options : Int32) -> Int32 = "objc2_IOBluetoothServiceBrowserController_browseDevices_options_"
+extern "C" fn iobluetoothservicebrowsercontroller_browseDevices_options_(
+  out_record : Object,
+  in_options : Int32,
+) -> Int32 = "objc2_IOBluetoothServiceBrowserController_browseDevices_options_"
 
+///|
 /// ***WARNING*** This method has been deprecated in favor of -setOptions:, -runModal and -getResults.
 ///
 /// Parameters:
@@ -1986,21 +3373,34 @@ extern "C" fn iobluetoothservicebrowsercontroller_browseDevices_options_(out_rec
 /// Deprecated: macOS 10.5 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/browsedevices:options:
-pub fn IOBluetoothServiceBrowserController::browse_devices(out_record : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord], options~ : IOBluetoothServiceBrowserControllerOptions) -> Int32 {
+pub fn IOBluetoothServiceBrowserController::browse_devices(
+  out_record : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord],
+  options~ : IOBluetoothServiceBrowserControllerOptions,
+) -> Int32 {
   let in_options = options
   let objc2_in_0 = match out_record.val {
     Some(v) => v.as_object()
     None => @Objc2Runtime.object_or_none(None)
   }
-  let objc2_ret = iobluetoothservicebrowsercontroller_browseDevices_options_(objc2_in_0, @Objc2Runtime.enum_to_i32(in_options))
-  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(@Objc2Runtime.take_out_id(0))
+  let objc2_ret = iobluetoothservicebrowsercontroller_browseDevices_options_(
+    objc2_in_0,
+    @Objc2Runtime.enum_to_i32(in_options),
+  )
+  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(
+    @Objc2Runtime.take_out_id(0),
+  )
   objc2_ret
 }
 
 ///|
 #borrow(out_record, in_window)
-extern "C" fn iobluetoothservicebrowsercontroller_browseDevicesAsSheetForWindow_options_window_(out_record : Object, in_options : Int32, in_window : Object) -> Int32 = "objc2_IOBluetoothServiceBrowserController_browseDevicesAsSheetForWindow_options_window_"
+extern "C" fn iobluetoothservicebrowsercontroller_browseDevicesAsSheetForWindow_options_window_(
+  out_record : Object,
+  in_options : Int32,
+  in_window : Object,
+) -> Int32 = "objc2_IOBluetoothServiceBrowserController_browseDevicesAsSheetForWindow_options_window_"
 
+///|
 /// ***WARNING*** This method has been deprecated in favor of - beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:.
 ///
 /// Parameters:
@@ -2017,22 +3417,35 @@ extern "C" fn iobluetoothservicebrowsercontroller_browseDevicesAsSheetForWindow_
 /// Deprecated: macOS 10.5 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/browsedevicesassheetforwindow:options:window:
-pub fn IOBluetoothServiceBrowserController::browse_devices_as_sheet_for_window(out_record : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord], options~ : IOBluetoothServiceBrowserControllerOptions, window~ : @AppKit.NSWindow) -> Int32 {
+pub fn IOBluetoothServiceBrowserController::browse_devices_as_sheet_for_window(
+  out_record : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord],
+  options~ : IOBluetoothServiceBrowserControllerOptions,
+  window~ : @AppKit.NSWindow,
+) -> Int32 {
   let in_options = options
   let in_window = window
   let objc2_in_0 = match out_record.val {
     Some(v) => v.as_object()
     None => @Objc2Runtime.object_or_none(None)
   }
-  let objc2_ret = iobluetoothservicebrowsercontroller_browseDevicesAsSheetForWindow_options_window_(objc2_in_0, @Objc2Runtime.enum_to_i32(in_options), in_window.as_object())
-  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(@Objc2Runtime.take_out_id(0))
+  let objc2_ret = iobluetoothservicebrowsercontroller_browseDevicesAsSheetForWindow_options_window_(
+    objc2_in_0,
+    @Objc2Runtime.enum_to_i32(in_options),
+    in_window.as_object(),
+  )
+  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(
+    @Objc2Runtime.take_out_id(0),
+  )
   objc2_ret
 }
 
 ///|
 #borrow(service_browser_controller_ref)
-extern "C" fn iobluetoothservicebrowsercontroller_withServiceBrowserControllerRef_(service_browser_controller_ref : IOBluetoothServiceBrowserControllerRef) -> NullableObject = "objc2_IOBluetoothServiceBrowserController_withServiceBrowserControllerRef_"
+extern "C" fn iobluetoothservicebrowsercontroller_withServiceBrowserControllerRef_(
+  service_browser_controller_ref : IOBluetoothServiceBrowserControllerRef,
+) -> NullableObject = "objc2_IOBluetoothServiceBrowserController_withServiceBrowserControllerRef_"
 
+///|
 /// Method call to convert an IOBluetoothServiceBrowserControllerRef into an IOBluetoothServiceBrowserController *.
 ///
 /// Parameters:
@@ -2041,27 +3454,44 @@ extern "C" fn iobluetoothservicebrowsercontroller_withServiceBrowserControllerRe
 /// Returns: Returns the IOBluetoothServiceBrowserController * for the given IOBluetoothServiceBrowserControllerRef.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/withservicebrowsercontrollerref(_:)
-pub fn IOBluetoothServiceBrowserController::with_service_browser_controller_ref(service_browser_controller_ref : IOBluetoothServiceBrowserControllerRef) -> IOBluetoothServiceBrowserController? {
-  IOBluetoothServiceBrowserController::adopt(iobluetoothservicebrowsercontroller_withServiceBrowserControllerRef_(service_browser_controller_ref))
+pub fn IOBluetoothServiceBrowserController::with_service_browser_controller_ref(
+  service_browser_controller_ref : IOBluetoothServiceBrowserControllerRef,
+) -> IOBluetoothServiceBrowserController? {
+  IOBluetoothServiceBrowserController::adopt(
+    iobluetoothservicebrowsercontroller_withServiceBrowserControllerRef_(
+      service_browser_controller_ref,
+    ),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn iobluetoothservicebrowsercontroller_getServiceBrowserControllerRef(obj : Object) -> IOBluetoothServiceBrowserControllerRef = "objc2_IOBluetoothServiceBrowserController_getServiceBrowserControllerRef"
+extern "C" fn iobluetoothservicebrowsercontroller_getServiceBrowserControllerRef(
+  obj : Object,
+) -> IOBluetoothServiceBrowserControllerRef = "objc2_IOBluetoothServiceBrowserController_getServiceBrowserControllerRef"
 
+///|
 /// Returns an IOBluetoothServiceBrowserControllerRef representation of the target IOBluetoothServiceBrowserController object.
 ///
 /// Returns: Returns an IOBluetoothServiceBrowserControllerRef representation of the target IOBluetoothServiceBrowserController object.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/getref()
-pub fn IOBluetoothServiceBrowserController::get_service_browser_controller_ref(self : IOBluetoothServiceBrowserController) -> IOBluetoothServiceBrowserControllerRef {
-  iobluetoothservicebrowsercontroller_getServiceBrowserControllerRef(self.as_object())
+pub fn IOBluetoothServiceBrowserController::get_service_browser_controller_ref(
+  self : IOBluetoothServiceBrowserController,
+) -> IOBluetoothServiceBrowserControllerRef {
+  iobluetoothservicebrowsercontroller_getServiceBrowserControllerRef(
+    self.as_object(),
+  )
 }
 
 ///|
 #borrow(obj, out_record)
-extern "C" fn iobluetoothservicebrowsercontroller_discover_(obj : Object, out_record : Object) -> Int32 = "objc2_IOBluetoothServiceBrowserController_discover_"
+extern "C" fn iobluetoothservicebrowsercontroller_discover_(
+  obj : Object,
+  out_record : Object,
+) -> Int32 = "objc2_IOBluetoothServiceBrowserController_discover_"
 
+///|
 /// Invoke an already created window controller to display, and run the modal dialog.
 ///
 /// ***WARNING*** This method has been deprecated in favor of -runModal and -getResults.
@@ -2078,20 +3508,33 @@ extern "C" fn iobluetoothservicebrowsercontroller_discover_(obj : Object, out_re
 /// Deprecated: macOS 10.5 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/discover:
-pub fn IOBluetoothServiceBrowserController::discover(self : IOBluetoothServiceBrowserController, out_record : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord]) -> Int32 {
+pub fn IOBluetoothServiceBrowserController::discover(
+  self : IOBluetoothServiceBrowserController,
+  out_record : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord],
+) -> Int32 {
   let objc2_in_0 = match out_record.val {
     Some(v) => v.as_object()
     None => @Objc2Runtime.object_or_none(None)
   }
-  let objc2_ret = iobluetoothservicebrowsercontroller_discover_(self.as_object(), objc2_in_0)
-  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(@Objc2Runtime.take_out_id(0))
+  let objc2_ret = iobluetoothservicebrowsercontroller_discover_(
+    self.as_object(),
+    objc2_in_0,
+  )
+  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(
+    @Objc2Runtime.take_out_id(0),
+  )
   objc2_ret
 }
 
 ///|
 #borrow(obj, sheet_window, out_record)
-extern "C" fn iobluetoothservicebrowsercontroller_discoverAsSheetForWindow_withRecord_(obj : Object, sheet_window : Object, out_record : Object) -> Int32 = "objc2_IOBluetoothServiceBrowserController_discoverAsSheetForWindow_withRecord_"
+extern "C" fn iobluetoothservicebrowsercontroller_discoverAsSheetForWindow_withRecord_(
+  obj : Object,
+  sheet_window : Object,
+  out_record : Object,
+) -> Int32 = "objc2_IOBluetoothServiceBrowserController_discoverAsSheetForWindow_withRecord_"
 
+///|
 /// Invoke an already created window controller to display, and run the modal dialog.
 ///
 /// ***WARNING*** This method has been deprecated in favor of -beginSheetModalForWindow:... and -getResults.
@@ -2109,21 +3552,37 @@ extern "C" fn iobluetoothservicebrowsercontroller_discoverAsSheetForWindow_withR
 /// Deprecated: macOS 10.5 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/discoverassheetforwindow:withrecord:
-pub fn IOBluetoothServiceBrowserController::discover_as_sheet_for_window(self : IOBluetoothServiceBrowserController, sheet_window : @AppKit.NSWindow, with_record~ : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord]) -> Int32 {
+pub fn IOBluetoothServiceBrowserController::discover_as_sheet_for_window(
+  self : IOBluetoothServiceBrowserController,
+  sheet_window : @AppKit.NSWindow,
+  with_record~ : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord],
+) -> Int32 {
   let out_record = with_record
   let objc2_in_0 = match out_record.val {
     Some(v) => v.as_object()
     None => @Objc2Runtime.object_or_none(None)
   }
-  let objc2_ret = iobluetoothservicebrowsercontroller_discoverAsSheetForWindow_withRecord_(self.as_object(), sheet_window.as_object(), objc2_in_0)
-  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(@Objc2Runtime.take_out_id(0))
+  let objc2_ret = iobluetoothservicebrowsercontroller_discoverAsSheetForWindow_withRecord_(
+    self.as_object(),
+    sheet_window.as_object(),
+    objc2_in_0,
+  )
+  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(
+    @Objc2Runtime.take_out_id(0),
+  )
   objc2_ret
 }
 
 ///|
 #borrow(obj, device_attributes, service_array, out_record)
-extern "C" fn iobluetoothservicebrowsercontroller_discoverWithDeviceAttributes_serviceList_serviceRecord_(obj : Object, device_attributes : @Objc2Runtime.Ptr, service_array : Object, out_record : Object) -> Int32 = "objc2_IOBluetoothServiceBrowserController_discoverWithDeviceAttributes_serviceList_serviceRecord_"
+extern "C" fn iobluetoothservicebrowsercontroller_discoverWithDeviceAttributes_serviceList_serviceRecord_(
+  obj : Object,
+  device_attributes : @Objc2Runtime.Ptr,
+  service_array : Object,
+  out_record : Object,
+) -> Int32 = "objc2_IOBluetoothServiceBrowserController_discoverWithDeviceAttributes_serviceList_serviceRecord_"
 
+///|
 /// Invoke an already created window controller to display, and run the modal dialog.
 ///
 /// ***WARNING*** This method has been deprecated in favor of -setSearchAttributes:, -addAllowedUUID:, -runModal and -getResults.
@@ -2145,15 +3604,27 @@ extern "C" fn iobluetoothservicebrowsercontroller_discoverWithDeviceAttributes_s
 /// Deprecated: macOS 10.5 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/discoverwithdeviceattributes:servicelist:servicerecord:
-pub fn IOBluetoothServiceBrowserController::discover_with_device_attributes(self : IOBluetoothServiceBrowserController, device_attributes : @Objc2Runtime.Ptr, service_list~ : @Foundation.NSArray, service_record~ : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord]) -> Int32 {
+pub fn IOBluetoothServiceBrowserController::discover_with_device_attributes(
+  self : IOBluetoothServiceBrowserController,
+  device_attributes : @Objc2Runtime.Ptr,
+  service_list~ : @Foundation.NSArray,
+  service_record~ : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord],
+) -> Int32 {
   let service_array = service_list
   let out_record = service_record
   let objc2_in_0 = match out_record.val {
     Some(v) => v.as_object()
     None => @Objc2Runtime.object_or_none(None)
   }
-  let objc2_ret = iobluetoothservicebrowsercontroller_discoverWithDeviceAttributes_serviceList_serviceRecord_(self.as_object(), device_attributes, service_array.as_object(), objc2_in_0)
-  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(@Objc2Runtime.take_out_id(0))
+  let objc2_ret = iobluetoothservicebrowsercontroller_discoverWithDeviceAttributes_serviceList_serviceRecord_(
+    self.as_object(),
+    device_attributes,
+    service_array.as_object(),
+    objc2_in_0,
+  )
+  out_record.val = @IOBluetooth.IOBluetoothSDPServiceRecord::adopt(
+    @Objc2Runtime.take_out_id(0),
+  )
   objc2_ret
 }
 
@@ -2168,8 +3639,15 @@ pub fn IOBluetoothServiceBrowserController::discover_with_device_attributes(self
 /// This method will set the options for the browser to new values.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/setoptions(_:)
-pub fn IOBluetoothServiceBrowserController::set_options(self : IOBluetoothServiceBrowserController, in_options : IOBluetoothServiceBrowserControllerOptions) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setOptions:"), @Objc2Runtime.enum_to_i32(in_options))
+pub fn IOBluetoothServiceBrowserController::set_options(
+  self : IOBluetoothServiceBrowserController,
+  in_options : IOBluetoothServiceBrowserControllerOptions,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setOptions:"),
+    @Objc2Runtime.enum_to_i32(in_options),
+  )
 }
 
 ///|
@@ -2188,14 +3666,26 @@ pub fn IOBluetoothServiceBrowserController::set_options(self : IOBluetoothServic
 ///       used in a modal session.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/runmodal()
-pub fn IOBluetoothServiceBrowserController::run_modal(self : IOBluetoothServiceBrowserController) -> Int32 {
-  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"runModal"))
+pub fn IOBluetoothServiceBrowserController::run_modal(
+  self : IOBluetoothServiceBrowserController,
+) -> Int32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"runModal"),
+  )
 }
 
 ///|
 #borrow(obj, sheet_window, modal_delegate, did_end_selector, context_info)
-extern "C" fn iobluetoothservicebrowsercontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(obj : Object, sheet_window : Object, modal_delegate : Object, did_end_selector : Sel, context_info : Bytes) -> Int32 = "objc2_IOBluetoothServiceBrowserController_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_"
+extern "C" fn iobluetoothservicebrowsercontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(
+  obj : Object,
+  sheet_window : Object,
+  modal_delegate : Object,
+  did_end_selector : Sel,
+  context_info : Bytes,
+) -> Int32 = "objc2_IOBluetoothServiceBrowserController_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_"
 
+///|
 /// Runs the service browser panel as a sheet on the target window.
 ///
 /// This function works the same way as -[NSApplication beginSheet:modalForWindow:modalDelegate:didEndSelector:contextInfo:].
@@ -2216,8 +3706,20 @@ extern "C" fn iobluetoothservicebrowsercontroller_beginSheetModalForWindow_modal
 /// Returns: Returns kIOReturnSuccess if the sheet modal session was started.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/beginsheetmodal(for:modaldelegate:didend:contextinfo:)
-pub fn IOBluetoothServiceBrowserController::begin_sheet_modal_for_window(self : IOBluetoothServiceBrowserController, sheet_window : @AppKit.NSWindow, modal_delegate~ : @Foundation.NSObject, did_end_selector~ : Sel, context_info~ : Bytes) -> Int32 {
-  iobluetoothservicebrowsercontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(self.as_object(), sheet_window.as_object(), modal_delegate.as_object(), did_end_selector, context_info)
+pub fn IOBluetoothServiceBrowserController::begin_sheet_modal_for_window(
+  self : IOBluetoothServiceBrowserController,
+  sheet_window : @AppKit.NSWindow,
+  modal_delegate~ : @Foundation.NSObject,
+  did_end_selector~ : Sel,
+  context_info~ : Bytes,
+) -> Int32 {
+  iobluetoothservicebrowsercontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(
+    self.as_object(),
+    sheet_window.as_object(),
+    modal_delegate.as_object(),
+    did_end_selector,
+    context_info,
+  )
 }
 
 ///|
@@ -2234,8 +3736,15 @@ pub fn IOBluetoothServiceBrowserController::begin_sheet_modal_for_window(self : 
 ///       the panel, nil will be returned.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/getresults()
-pub fn IOBluetoothServiceBrowserController::get_results(self : IOBluetoothServiceBrowserController) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"getResults"), @Objc2Runtime.Other) {
+pub fn IOBluetoothServiceBrowserController::get_results(
+  self : IOBluetoothServiceBrowserController,
+) -> @Foundation.NSArray? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"getResults"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -2249,14 +3758,26 @@ pub fn IOBluetoothServiceBrowserController::get_results(self : IOBluetoothServic
 /// Returns: Returns the option bits set by setOptions:
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/getoptions()
-pub fn IOBluetoothServiceBrowserController::get_options(self : IOBluetoothServiceBrowserController) -> IOBluetoothServiceBrowserControllerOptions {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"getOptions"))) : IOBluetoothServiceBrowserControllerOptions)
+pub fn IOBluetoothServiceBrowserController::get_options(
+  self : IOBluetoothServiceBrowserController,
+) -> IOBluetoothServiceBrowserControllerOptions {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"getOptions"),
+      ),
+    ) : IOBluetoothServiceBrowserControllerOptions)
 }
 
 ///|
 #borrow(obj, search_attributes)
-extern "C" fn iobluetoothservicebrowsercontroller_setSearchAttributes_(obj : Object, search_attributes : @Objc2Runtime.Ptr) -> Unit = "objc2_IOBluetoothServiceBrowserController_setSearchAttributes_"
+extern "C" fn iobluetoothservicebrowsercontroller_setSearchAttributes_(
+  obj : Object,
+  search_attributes : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_IOBluetoothServiceBrowserController_setSearchAttributes_"
 
+///|
 /// Sets the search attributes that control the panel's search/inquiry behavior.
 ///
 /// The device search attributes control the inquiry behavior of the panel.  They allow only devices
@@ -2269,14 +3790,23 @@ extern "C" fn iobluetoothservicebrowsercontroller_setSearchAttributes_(obj : Obj
 /// - `searchAttributes`: Attributes to control the panel's inquiry behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/setsearchattributes(_:)
-pub fn IOBluetoothServiceBrowserController::set_search_attributes(self : IOBluetoothServiceBrowserController, search_attributes : @Objc2Runtime.Ptr) -> Unit {
-  iobluetoothservicebrowsercontroller_setSearchAttributes_(self.as_object(), search_attributes)
+pub fn IOBluetoothServiceBrowserController::set_search_attributes(
+  self : IOBluetoothServiceBrowserController,
+  search_attributes : @Objc2Runtime.Ptr,
+) -> Unit {
+  iobluetoothservicebrowsercontroller_setSearchAttributes_(
+    self.as_object(),
+    search_attributes,
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn iobluetoothservicebrowsercontroller_getSearchAttributes(obj : Object) -> @Objc2Runtime.Ptr = "objc2_IOBluetoothServiceBrowserController_getSearchAttributes"
+extern "C" fn iobluetoothservicebrowsercontroller_getSearchAttributes(
+  obj : Object,
+) -> @Objc2Runtime.Ptr = "objc2_IOBluetoothServiceBrowserController_getSearchAttributes"
 
+///|
 /// Returns the search attributes that control the panel's search/inquiry behavior.
 ///
 /// NOTE: This method is only available in Mac OS X 10.2.4 (Bluetooth v1.1) or later.
@@ -2284,7 +3814,9 @@ extern "C" fn iobluetoothservicebrowsercontroller_getSearchAttributes(obj : Obje
 /// Returns: Returns the search attributes set by setSearchAttributes:
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/getsearchattributes()
-pub fn IOBluetoothServiceBrowserController::get_search_attributes(self : IOBluetoothServiceBrowserController) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothServiceBrowserController::get_search_attributes(
+  self : IOBluetoothServiceBrowserController,
+) -> @Objc2Runtime.Ptr {
   iobluetoothservicebrowsercontroller_getSearchAttributes(self.as_object())
 }
 
@@ -2306,8 +3838,15 @@ pub fn IOBluetoothServiceBrowserController::get_search_attributes(self : IOBluet
 /// - `allowedUUID`: UUID that a device may contain to be selected
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/addalloweduuid(_:)
-pub fn IOBluetoothServiceBrowserController::add_allowed_uuid(self : IOBluetoothServiceBrowserController, allowed_uuid : @IOBluetooth.IOBluetoothSDPUUID) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"addAllowedUUID:"), allowed_uuid.as_object())
+pub fn IOBluetoothServiceBrowserController::add_allowed_uuid(
+  self : IOBluetoothServiceBrowserController,
+  allowed_uuid : @IOBluetooth.IOBluetoothSDPUUID,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"addAllowedUUID:"),
+    allowed_uuid.as_object(),
+  )
 }
 
 ///|
@@ -2328,8 +3867,15 @@ pub fn IOBluetoothServiceBrowserController::add_allowed_uuid(self : IOBluetoothS
 /// - `allowedUUIDArray`: An NSArray of UUIDs that all must be present in a device for it to be selectable.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/addalloweduuidarray(_:)
-pub fn IOBluetoothServiceBrowserController::add_allowed_uuid_array(self : IOBluetoothServiceBrowserController, allowed_uuid_array : @Foundation.NSArray) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"addAllowedUUIDArray:"), allowed_uuid_array.as_object())
+pub fn IOBluetoothServiceBrowserController::add_allowed_uuid_array(
+  self : IOBluetoothServiceBrowserController,
+  allowed_uuid_array : @Foundation.NSArray,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"addAllowedUUIDArray:"),
+    allowed_uuid_array.as_object(),
+  )
 }
 
 ///|
@@ -2338,8 +3884,13 @@ pub fn IOBluetoothServiceBrowserController::add_allowed_uuid_array(self : IOBlue
 /// NOTE: This method is only available in Mac OS X 10.2.4 (Bluetooth v1.1) or later.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/clearalloweduuids()
-pub fn IOBluetoothServiceBrowserController::clear_allowed_uuids(self : IOBluetoothServiceBrowserController) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"clearAllowedUUIDs"))
+pub fn IOBluetoothServiceBrowserController::clear_allowed_uuids(
+  self : IOBluetoothServiceBrowserController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"clearAllowedUUIDs"),
+  )
 }
 
 ///|
@@ -2353,9 +3904,16 @@ pub fn IOBluetoothServiceBrowserController::clear_allowed_uuids(self : IOBluetoo
 /// - `windowTitle`: Title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/settitle(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_title(self : IOBluetoothServiceBrowserController, window_title : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_title(
+  self : IOBluetoothServiceBrowserController,
+  window_title : S,
+) -> Unit {
   let window_title = window_title.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setTitle:"), window_title.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTitle:"),
+    window_title.as_object(),
+  )
 }
 
 ///|
@@ -2366,8 +3924,14 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_titl
 /// Returns: Returns the title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/gettitle()
-pub fn IOBluetoothServiceBrowserController::get_title(self : IOBluetoothServiceBrowserController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getTitle"), @Objc2Runtime.Other)
+pub fn IOBluetoothServiceBrowserController::get_title(
+  self : IOBluetoothServiceBrowserController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getTitle"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -2381,9 +3945,16 @@ pub fn IOBluetoothServiceBrowserController::get_title(self : IOBluetoothServiceB
 /// - `descriptionText`: String that appears in the description section of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/setdescriptiontext(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_description_text(self : IOBluetoothServiceBrowserController, description_text : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_description_text(
+  self : IOBluetoothServiceBrowserController,
+  description_text : S,
+) -> Unit {
   let description_text = description_text.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDescriptionText:"), description_text.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDescriptionText:"),
+    description_text.as_object(),
+  )
 }
 
 ///|
@@ -2394,8 +3965,14 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_desc
 /// Returns: Returns the description text of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/getdescriptiontext()
-pub fn IOBluetoothServiceBrowserController::get_description_text(self : IOBluetoothServiceBrowserController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getDescriptionText"), @Objc2Runtime.Other)
+pub fn IOBluetoothServiceBrowserController::get_description_text(
+  self : IOBluetoothServiceBrowserController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getDescriptionText"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -2409,9 +3986,16 @@ pub fn IOBluetoothServiceBrowserController::get_description_text(self : IOBlueto
 /// - `prompt`: String that appears in the default/select button in the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/setprompt(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_prompt(self : IOBluetoothServiceBrowserController, prompt : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_prompt(
+  self : IOBluetoothServiceBrowserController,
+  prompt : S,
+) -> Unit {
   let prompt = prompt.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setPrompt:"), prompt.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPrompt:"),
+    prompt.as_object(),
+  )
 }
 
 ///|
@@ -2422,23 +4006,53 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_prom
 /// Returns: Returns the default button title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/getprompt()
-pub fn IOBluetoothServiceBrowserController::get_prompt(self : IOBluetoothServiceBrowserController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getPrompt"), @Objc2Runtime.Other)
+pub fn IOBluetoothServiceBrowserController::get_prompt(
+  self : IOBluetoothServiceBrowserController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getPrompt"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(window:)
-pub fn IOBluetoothServiceBrowserController::init_with_window(self : IOBluetoothServiceBrowserController, window : @AppKit.NSWindow?) -> IOBluetoothServiceBrowserController {
-  IOBluetoothServiceBrowserController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindow:"), @Objc2Runtime.object_or_none(match window {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Init), "IOBluetoothServiceBrowserController::initWithWindow:"))
+pub fn IOBluetoothServiceBrowserController::init_with_window(
+  self : IOBluetoothServiceBrowserController,
+  window : @AppKit.NSWindow?,
+) -> IOBluetoothServiceBrowserController {
+  IOBluetoothServiceBrowserController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindow:"),
+        @Objc2Runtime.object_or_none(
+          match window {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothServiceBrowserController::initWithWindow:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(coder:)
-pub fn IOBluetoothServiceBrowserController::init_with_coder(self : IOBluetoothServiceBrowserController, coder : @Foundation.NSCoder) -> IOBluetoothServiceBrowserController? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init) {
+pub fn IOBluetoothServiceBrowserController::init_with_coder(
+  self : IOBluetoothServiceBrowserController,
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothServiceBrowserController? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"initWithCoder:"),
+      coder.as_object(),
+      @Objc2Runtime.Init,
+    ) {
     None => None
     Some(o) => Some(IOBluetoothServiceBrowserController::from_object(o))
   }
@@ -2446,87 +4060,206 @@ pub fn IOBluetoothServiceBrowserController::init_with_coder(self : IOBluetoothSe
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibname:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::init_with_window_nib_name(self : IOBluetoothServiceBrowserController, window_nib_name : S) -> IOBluetoothServiceBrowserController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::init_with_window_nib_name(
+  self : IOBluetoothServiceBrowserController,
+  window_nib_name : S,
+) -> IOBluetoothServiceBrowserController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothServiceBrowserController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibName:"), window_nib_name.as_object(), @Objc2Runtime.Init), "IOBluetoothServiceBrowserController::initWithWindowNibName:"))
+  IOBluetoothServiceBrowserController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibName:"),
+        window_nib_name.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothServiceBrowserController::initWithWindowNibName:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibname:owner:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::init_with_window_nib_name_owner(self : IOBluetoothServiceBrowserController, window_nib_name : S, owner : @Foundation.NSObject) -> IOBluetoothServiceBrowserController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::init_with_window_nib_name_owner(
+  self : IOBluetoothServiceBrowserController,
+  window_nib_name : S,
+  owner : @Foundation.NSObject,
+) -> IOBluetoothServiceBrowserController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothServiceBrowserController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibName:owner:"), window_nib_name.as_object(), owner.as_object(), @Objc2Runtime.Init), "IOBluetoothServiceBrowserController::initWithWindowNibName:owner:"))
+  IOBluetoothServiceBrowserController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibName:owner:"),
+        window_nib_name.as_object(),
+        owner.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothServiceBrowserController::initWithWindowNibName:owner:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibpath:owner:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::init_with_window_nib_path(self : IOBluetoothServiceBrowserController, window_nib_path : S, owner~ : @Foundation.NSObject) -> IOBluetoothServiceBrowserController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::init_with_window_nib_path(
+  self : IOBluetoothServiceBrowserController,
+  window_nib_path : S,
+  owner~ : @Foundation.NSObject,
+) -> IOBluetoothServiceBrowserController {
   let window_nib_path = window_nib_path.to_nsstring()
-  IOBluetoothServiceBrowserController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibPath:owner:"), window_nib_path.as_object(), owner.as_object(), @Objc2Runtime.Init), "IOBluetoothServiceBrowserController::initWithWindowNibPath:owner:"))
+  IOBluetoothServiceBrowserController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibPath:owner:"),
+        window_nib_path.as_object(),
+        owner.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothServiceBrowserController::initWithWindowNibPath:owner:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
-pub fn IOBluetoothServiceBrowserController::init(self : IOBluetoothServiceBrowserController) -> IOBluetoothServiceBrowserController {
-  IOBluetoothServiceBrowserController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "IOBluetoothServiceBrowserController::init"))
+pub fn IOBluetoothServiceBrowserController::init(
+  self : IOBluetoothServiceBrowserController,
+) -> IOBluetoothServiceBrowserController {
+  IOBluetoothServiceBrowserController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothServiceBrowserController::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
-pub fn IOBluetoothServiceBrowserController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"restorableStateKeyPaths"), @Objc2Runtime.Other), "IOBluetoothServiceBrowserController::restorableStateKeyPaths"))
-  }
+pub fn IOBluetoothServiceBrowserController::restorable_state_key_paths() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+        @Objc2Runtime.sel_register(b"restorableStateKeyPaths"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothServiceBrowserController::restorableStateKeyPaths",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::allowed_classes_for_restorable_state_key_path(key_path : S) -> @Foundation.NSArray {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::allowed_classes_for_restorable_state_key_path(
+  key_path : S,
+) -> @Foundation.NSArray {
   let key_path = key_path.to_nsstring()
-  @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"), key_path.as_object(), @Objc2Runtime.Other), "IOBluetoothServiceBrowserController::allowedClassesForRestorableStateKeyPath:"))
+  @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+        @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"),
+        key_path.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothServiceBrowserController::allowedClassesForRestorableStateKeyPath:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn IOBluetoothServiceBrowserController::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn IOBluetoothServiceBrowserController::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn IOBluetoothServiceBrowserController::new() -> IOBluetoothServiceBrowserController {
-  IOBluetoothServiceBrowserController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "IOBluetoothServiceBrowserController::new"))
+  IOBluetoothServiceBrowserController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "IOBluetoothServiceBrowserController::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn IOBluetoothServiceBrowserController::alloc() -> IOBluetoothServiceBrowserController {
-  IOBluetoothServiceBrowserController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "IOBluetoothServiceBrowserController::alloc"))
+  IOBluetoothServiceBrowserController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "IOBluetoothServiceBrowserController::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn IOBluetoothServiceBrowserController::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn IOBluetoothServiceBrowserController::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn IOBluetoothServiceBrowserController::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn IOBluetoothServiceBrowserController::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn IOBluetoothServiceBrowserController::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn IOBluetoothServiceBrowserController::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2534,178 +4267,318 @@ pub fn IOBluetoothServiceBrowserController::instance_method_signature_for_select
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn IOBluetoothServiceBrowserController::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn IOBluetoothServiceBrowserController::is_subclass_of_class(
+  a_class : Class,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn IOBluetoothServiceBrowserController::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+pub fn IOBluetoothServiceBrowserController::resolve_class_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn IOBluetoothServiceBrowserController::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+pub fn IOBluetoothServiceBrowserController::resolve_instance_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn IOBluetoothServiceBrowserController::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn IOBluetoothServiceBrowserController::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn IOBluetoothServiceBrowserController::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn IOBluetoothServiceBrowserController::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn IOBluetoothServiceBrowserController::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn IOBluetoothServiceBrowserController::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn IOBluetoothServiceBrowserController::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+pub fn IOBluetoothServiceBrowserController::set_version(
+  a_version : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn IOBluetoothServiceBrowserController::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn IOBluetoothServiceBrowserController::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn IOBluetoothServiceBrowserController::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn IOBluetoothServiceBrowserController::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn IOBluetoothServiceBrowserController::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn IOBluetoothServiceBrowserController::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "IOBluetoothServiceBrowserController::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothServiceBrowserController::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn IOBluetoothServiceBrowserController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "IOBluetoothServiceBrowserController::classFallbacksForKeyedArchiver"))
-  }
+pub fn IOBluetoothServiceBrowserController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothServiceBrowserController::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn IOBluetoothServiceBrowserController::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothServiceBrowserController"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothServiceBrowserController::alloc()` then `IOBluetoothServiceBrowserController::init_with_window`.
-pub fn IOBluetoothServiceBrowserController::new_with_window(window : @AppKit.NSWindow?) -> IOBluetoothServiceBrowserController {
-  IOBluetoothServiceBrowserController::init_with_window(IOBluetoothServiceBrowserController::alloc(), window)
+pub fn IOBluetoothServiceBrowserController::new_with_window(
+  window : @AppKit.NSWindow?,
+) -> IOBluetoothServiceBrowserController {
+  IOBluetoothServiceBrowserController::init_with_window(
+    IOBluetoothServiceBrowserController::alloc(),
+    window,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothServiceBrowserController::alloc()` then `IOBluetoothServiceBrowserController::init_with_coder`.
-pub fn IOBluetoothServiceBrowserController::new_with_coder(coder : @Foundation.NSCoder) -> IOBluetoothServiceBrowserController? {
-  IOBluetoothServiceBrowserController::init_with_coder(IOBluetoothServiceBrowserController::alloc(), coder)
+pub fn IOBluetoothServiceBrowserController::new_with_coder(
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothServiceBrowserController? {
+  IOBluetoothServiceBrowserController::init_with_coder(
+    IOBluetoothServiceBrowserController::alloc(),
+    coder,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothServiceBrowserController::alloc()` then `IOBluetoothServiceBrowserController::init_with_window_nib_name`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with_window_nib_name(window_nib_name : S) -> IOBluetoothServiceBrowserController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with_window_nib_name(
+  window_nib_name : S,
+) -> IOBluetoothServiceBrowserController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothServiceBrowserController::init_with_window_nib_name(IOBluetoothServiceBrowserController::alloc(), window_nib_name)
+  IOBluetoothServiceBrowserController::init_with_window_nib_name(
+    IOBluetoothServiceBrowserController::alloc(),
+    window_nib_name,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothServiceBrowserController::alloc()` then `IOBluetoothServiceBrowserController::init_with_window_nib_name_owner`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with_window_nib_name_owner(window_nib_name : S, owner : @Foundation.NSObject) -> IOBluetoothServiceBrowserController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with_window_nib_name_owner(
+  window_nib_name : S,
+  owner : @Foundation.NSObject,
+) -> IOBluetoothServiceBrowserController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothServiceBrowserController::init_with_window_nib_name_owner(IOBluetoothServiceBrowserController::alloc(), window_nib_name, owner)
+  IOBluetoothServiceBrowserController::init_with_window_nib_name_owner(
+    IOBluetoothServiceBrowserController::alloc(),
+    window_nib_name,
+    owner,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothServiceBrowserController::alloc()` then `IOBluetoothServiceBrowserController::init_with_window_nib_path_owner`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with_window_nib_path(window_nib_path : S, owner~ : @Foundation.NSObject) -> IOBluetoothServiceBrowserController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with_window_nib_path(
+  window_nib_path : S,
+  owner~ : @Foundation.NSObject,
+) -> IOBluetoothServiceBrowserController {
   let window_nib_path = window_nib_path.to_nsstring()
-  IOBluetoothServiceBrowserController::init_with_window_nib_path(IOBluetoothServiceBrowserController::alloc(), window_nib_path, owner=owner)
+  IOBluetoothServiceBrowserController::init_with_window_nib_path(
+    IOBluetoothServiceBrowserController::alloc(),
+    window_nib_path,
+    owner~,
+  )
 }
 
 ///|
@@ -2728,10 +4601,29 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with
 /// Returns: An IOBluetoothObjectPushUIController object on success, nil on fail.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/init(objectpushwith:withfiles:delegate:)
-pub fn IOBluetoothObjectPushUIController::init_object_push_with_bluetooth_device(self : IOBluetoothObjectPushUIController, in_device : @IOBluetooth.IOBluetoothDevice, with_files~ : @Foundation.NSArray, delegate~ : @Foundation.NSObject) -> IOBluetoothObjectPushUIController {
+pub fn IOBluetoothObjectPushUIController::init_object_push_with_bluetooth_device(
+  self : IOBluetoothObjectPushUIController,
+  in_device : @IOBluetooth.IOBluetoothDevice,
+  with_files~ : @Foundation.NSArray,
+  delegate~ : @Foundation.NSObject,
+) -> IOBluetoothObjectPushUIController {
   let in_files = with_files
   let in_delegate = delegate
-  IOBluetoothObjectPushUIController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initObjectPushWithBluetoothDevice:withFiles:delegate:"), in_device.as_object(), in_files.as_object(), in_delegate.as_object(), @Objc2Runtime.Init), "IOBluetoothObjectPushUIController::initObjectPushWithBluetoothDevice:withFiles:delegate:"))
+  IOBluetoothObjectPushUIController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(
+          b"initObjectPushWithBluetoothDevice:withFiles:delegate:",
+        ),
+        in_device.as_object(),
+        in_files.as_object(),
+        in_delegate.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothObjectPushUIController::initObjectPushWithBluetoothDevice:withFiles:delegate:",
+    ),
+  )
 }
 
 ///|
@@ -2744,8 +4636,13 @@ pub fn IOBluetoothObjectPushUIController::init_object_push_with_bluetooth_device
 /// Returns: The call will stall in this method until the modal session is complete.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/runmodal()
-pub fn IOBluetoothObjectPushUIController::run_modal(self : IOBluetoothObjectPushUIController) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"runModal"))
+pub fn IOBluetoothObjectPushUIController::run_modal(
+  self : IOBluetoothObjectPushUIController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"runModal"),
+  )
 }
 
 ///|
@@ -2757,14 +4654,26 @@ pub fn IOBluetoothObjectPushUIController::run_modal(self : IOBluetoothObjectPush
 /// Returns: The method will return immediately.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/runpanel()
-pub fn IOBluetoothObjectPushUIController::run_panel(self : IOBluetoothObjectPushUIController) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"runPanel"))
+pub fn IOBluetoothObjectPushUIController::run_panel(
+  self : IOBluetoothObjectPushUIController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"runPanel"),
+  )
 }
 
 ///|
 #borrow(obj, sheet_window, modal_delegate, did_end_selector, context_info)
-extern "C" fn iobluetoothobjectpushuicontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(obj : Object, sheet_window : Object, modal_delegate : Object, did_end_selector : Sel, context_info : Bytes) -> Int32 = "objc2_IOBluetoothObjectPushUIController_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_"
+extern "C" fn iobluetoothobjectpushuicontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(
+  obj : Object,
+  sheet_window : Object,
+  modal_delegate : Object,
+  did_end_selector : Sel,
+  context_info : Bytes,
+) -> Int32 = "objc2_IOBluetoothObjectPushUIController_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_"
 
+///|
 /// Runs the  transfer UI as a sheet on the target window.
 ///
 /// This function works the same way as -[NSApplication beginSheet:modalForWindow:modalDelegate:didEndSelector:contextInfo:].
@@ -2784,8 +4693,20 @@ extern "C" fn iobluetoothobjectpushuicontroller_beginSheetModalForWindow_modalDe
 /// Returns: Returns kIOReturnSuccess if the sheet modal session was started.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/beginsheetmodal(for:modaldelegate:didend:contextinfo:)
-pub fn IOBluetoothObjectPushUIController::begin_sheet_modal_for_window(self : IOBluetoothObjectPushUIController, sheet_window : @AppKit.NSWindow, modal_delegate~ : @Foundation.NSObject, did_end_selector~ : Sel, context_info~ : Bytes) -> Int32 {
-  iobluetoothobjectpushuicontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(self.as_object(), sheet_window.as_object(), modal_delegate.as_object(), did_end_selector, context_info)
+pub fn IOBluetoothObjectPushUIController::begin_sheet_modal_for_window(
+  self : IOBluetoothObjectPushUIController,
+  sheet_window : @AppKit.NSWindow,
+  modal_delegate~ : @Foundation.NSObject,
+  did_end_selector~ : Sel,
+  context_info~ : Bytes,
+) -> Int32 {
+  iobluetoothobjectpushuicontroller_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(
+    self.as_object(),
+    sheet_window.as_object(),
+    modal_delegate.as_object(),
+    did_end_selector,
+    context_info,
+  )
 }
 
 ///|
@@ -2797,8 +4718,13 @@ pub fn IOBluetoothObjectPushUIController::begin_sheet_modal_for_window(self : IO
 /// Returns: The method will return immediately.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/stop()
-pub fn IOBluetoothObjectPushUIController::stop(self : IOBluetoothObjectPushUIController) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"stop"))
+pub fn IOBluetoothObjectPushUIController::stop(
+  self : IOBluetoothObjectPushUIController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"stop"),
+  )
 }
 
 ///|
@@ -2810,9 +4736,16 @@ pub fn IOBluetoothObjectPushUIController::stop(self : IOBluetoothObjectPushUICon
 /// - `windowTitle`: Title of the device selector panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/settitle(_:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::set_title(self : IOBluetoothObjectPushUIController, window_title : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::set_title(
+  self : IOBluetoothObjectPushUIController,
+  window_title : S,
+) -> Unit {
   let window_title = window_title.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setTitle:"), window_title.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTitle:"),
+    window_title.as_object(),
+  )
 }
 
 ///|
@@ -2821,8 +4754,14 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::set_title(
 /// Returns: Returns the title of the transfer panel.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/gettitle()
-pub fn IOBluetoothObjectPushUIController::get_title(self : IOBluetoothObjectPushUIController) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"getTitle"), @Objc2Runtime.Other)
+pub fn IOBluetoothObjectPushUIController::get_title(
+  self : IOBluetoothObjectPushUIController,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"getTitle"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -2836,8 +4775,15 @@ pub fn IOBluetoothObjectPushUIController::get_title(self : IOBluetoothObjectPush
 /// - `image`: Image to use as the icon.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/seticonimage(_:)
-pub fn IOBluetoothObjectPushUIController::set_icon_image(self : IOBluetoothObjectPushUIController, image : @AppKit.NSImage) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setIconImage:"), image.as_object())
+pub fn IOBluetoothObjectPushUIController::set_icon_image(
+  self : IOBluetoothObjectPushUIController,
+  image : @AppKit.NSImage,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setIconImage:"),
+    image.as_object(),
+  )
 }
 
 ///|
@@ -2846,8 +4792,15 @@ pub fn IOBluetoothObjectPushUIController::set_icon_image(self : IOBluetoothObjec
 /// Returns: The remote device of the transfer.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/getdevice()
-pub fn IOBluetoothObjectPushUIController::get_device(self : IOBluetoothObjectPushUIController) -> @IOBluetooth.IOBluetoothDevice? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"getDevice"), @Objc2Runtime.Other) {
+pub fn IOBluetoothObjectPushUIController::get_device(
+  self : IOBluetoothObjectPushUIController,
+) -> @IOBluetooth.IOBluetoothDevice? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"getDevice"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@IOBluetooth.IOBluetoothDevice::from_object(o))
   }
@@ -2859,23 +4812,52 @@ pub fn IOBluetoothObjectPushUIController::get_device(self : IOBluetoothObjectPus
 /// Returns: The state of the transfer
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothobjectpushuicontroller/istransferinprogress()
-pub fn IOBluetoothObjectPushUIController::is_transfer_in_progress(self : IOBluetoothObjectPushUIController) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isTransferInProgress"))
+pub fn IOBluetoothObjectPushUIController::is_transfer_in_progress(
+  self : IOBluetoothObjectPushUIController,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isTransferInProgress"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(window:)
-pub fn IOBluetoothObjectPushUIController::init_with_window(self : IOBluetoothObjectPushUIController, window : @AppKit.NSWindow?) -> IOBluetoothObjectPushUIController {
-  IOBluetoothObjectPushUIController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindow:"), @Objc2Runtime.object_or_none(match window {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Init), "IOBluetoothObjectPushUIController::initWithWindow:"))
+pub fn IOBluetoothObjectPushUIController::init_with_window(
+  self : IOBluetoothObjectPushUIController,
+  window : @AppKit.NSWindow?,
+) -> IOBluetoothObjectPushUIController {
+  IOBluetoothObjectPushUIController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindow:"),
+        @Objc2Runtime.object_or_none(
+          match window {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothObjectPushUIController::initWithWindow:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(coder:)
-pub fn IOBluetoothObjectPushUIController::init_with_coder(self : IOBluetoothObjectPushUIController, coder : @Foundation.NSCoder) -> IOBluetoothObjectPushUIController? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init) {
+pub fn IOBluetoothObjectPushUIController::init_with_coder(
+  self : IOBluetoothObjectPushUIController,
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothObjectPushUIController? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"initWithCoder:"),
+      coder.as_object(),
+      @Objc2Runtime.Init,
+    ) {
     None => None
     Some(o) => Some(IOBluetoothObjectPushUIController::from_object(o))
   }
@@ -2883,87 +4865,206 @@ pub fn IOBluetoothObjectPushUIController::init_with_coder(self : IOBluetoothObje
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibname:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::init_with_window_nib_name(self : IOBluetoothObjectPushUIController, window_nib_name : S) -> IOBluetoothObjectPushUIController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::init_with_window_nib_name(
+  self : IOBluetoothObjectPushUIController,
+  window_nib_name : S,
+) -> IOBluetoothObjectPushUIController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothObjectPushUIController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibName:"), window_nib_name.as_object(), @Objc2Runtime.Init), "IOBluetoothObjectPushUIController::initWithWindowNibName:"))
+  IOBluetoothObjectPushUIController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibName:"),
+        window_nib_name.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothObjectPushUIController::initWithWindowNibName:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibname:owner:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::init_with_window_nib_name_owner(self : IOBluetoothObjectPushUIController, window_nib_name : S, owner : @Foundation.NSObject) -> IOBluetoothObjectPushUIController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::init_with_window_nib_name_owner(
+  self : IOBluetoothObjectPushUIController,
+  window_nib_name : S,
+  owner : @Foundation.NSObject,
+) -> IOBluetoothObjectPushUIController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothObjectPushUIController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibName:owner:"), window_nib_name.as_object(), owner.as_object(), @Objc2Runtime.Init), "IOBluetoothObjectPushUIController::initWithWindowNibName:owner:"))
+  IOBluetoothObjectPushUIController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibName:owner:"),
+        window_nib_name.as_object(),
+        owner.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothObjectPushUIController::initWithWindowNibName:owner:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowcontroller/init(windownibpath:owner:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::init_with_window_nib_path(self : IOBluetoothObjectPushUIController, window_nib_path : S, owner~ : @Foundation.NSObject) -> IOBluetoothObjectPushUIController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::init_with_window_nib_path(
+  self : IOBluetoothObjectPushUIController,
+  window_nib_path : S,
+  owner~ : @Foundation.NSObject,
+) -> IOBluetoothObjectPushUIController {
   let window_nib_path = window_nib_path.to_nsstring()
-  IOBluetoothObjectPushUIController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithWindowNibPath:owner:"), window_nib_path.as_object(), owner.as_object(), @Objc2Runtime.Init), "IOBluetoothObjectPushUIController::initWithWindowNibPath:owner:"))
+  IOBluetoothObjectPushUIController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithWindowNibPath:owner:"),
+        window_nib_path.as_object(),
+        owner.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothObjectPushUIController::initWithWindowNibPath:owner:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
-pub fn IOBluetoothObjectPushUIController::init(self : IOBluetoothObjectPushUIController) -> IOBluetoothObjectPushUIController {
-  IOBluetoothObjectPushUIController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "IOBluetoothObjectPushUIController::init"))
+pub fn IOBluetoothObjectPushUIController::init(
+  self : IOBluetoothObjectPushUIController,
+) -> IOBluetoothObjectPushUIController {
+  IOBluetoothObjectPushUIController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothObjectPushUIController::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
-pub fn IOBluetoothObjectPushUIController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"restorableStateKeyPaths"), @Objc2Runtime.Other), "IOBluetoothObjectPushUIController::restorableStateKeyPaths"))
-  }
+pub fn IOBluetoothObjectPushUIController::restorable_state_key_paths() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+        @Objc2Runtime.sel_register(b"restorableStateKeyPaths"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothObjectPushUIController::restorableStateKeyPaths",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::allowed_classes_for_restorable_state_key_path(key_path : S) -> @Foundation.NSArray {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::allowed_classes_for_restorable_state_key_path(
+  key_path : S,
+) -> @Foundation.NSArray {
   let key_path = key_path.to_nsstring()
-  @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"), key_path.as_object(), @Objc2Runtime.Other), "IOBluetoothObjectPushUIController::allowedClassesForRestorableStateKeyPath:"))
+  @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+        @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"),
+        key_path.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothObjectPushUIController::allowedClassesForRestorableStateKeyPath:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn IOBluetoothObjectPushUIController::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn IOBluetoothObjectPushUIController::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn IOBluetoothObjectPushUIController::new() -> IOBluetoothObjectPushUIController {
-  IOBluetoothObjectPushUIController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "IOBluetoothObjectPushUIController::new"))
+  IOBluetoothObjectPushUIController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "IOBluetoothObjectPushUIController::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn IOBluetoothObjectPushUIController::alloc() -> IOBluetoothObjectPushUIController {
-  IOBluetoothObjectPushUIController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "IOBluetoothObjectPushUIController::alloc"))
+  IOBluetoothObjectPushUIController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "IOBluetoothObjectPushUIController::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn IOBluetoothObjectPushUIController::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn IOBluetoothObjectPushUIController::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn IOBluetoothObjectPushUIController::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn IOBluetoothObjectPushUIController::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn IOBluetoothObjectPushUIController::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn IOBluetoothObjectPushUIController::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2971,228 +5072,422 @@ pub fn IOBluetoothObjectPushUIController::instance_method_signature_for_selector
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn IOBluetoothObjectPushUIController::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn IOBluetoothObjectPushUIController::is_subclass_of_class(
+  a_class : Class,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn IOBluetoothObjectPushUIController::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+pub fn IOBluetoothObjectPushUIController::resolve_class_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn IOBluetoothObjectPushUIController::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+pub fn IOBluetoothObjectPushUIController::resolve_instance_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn IOBluetoothObjectPushUIController::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn IOBluetoothObjectPushUIController::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn IOBluetoothObjectPushUIController::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn IOBluetoothObjectPushUIController::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn IOBluetoothObjectPushUIController::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn IOBluetoothObjectPushUIController::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn IOBluetoothObjectPushUIController::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+pub fn IOBluetoothObjectPushUIController::set_version(
+  a_version : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn IOBluetoothObjectPushUIController::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn IOBluetoothObjectPushUIController::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn IOBluetoothObjectPushUIController::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn IOBluetoothObjectPushUIController::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn IOBluetoothObjectPushUIController::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn IOBluetoothObjectPushUIController::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "IOBluetoothObjectPushUIController::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothObjectPushUIController::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn IOBluetoothObjectPushUIController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "IOBluetoothObjectPushUIController::classFallbacksForKeyedArchiver"))
-  }
+pub fn IOBluetoothObjectPushUIController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothObjectPushUIController::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn IOBluetoothObjectPushUIController::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothObjectPushUIController"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothObjectPushUIController::alloc()` then `IOBluetoothObjectPushUIController::init_object_push_with_bluetooth_device_with_files_delegate`.
-pub fn IOBluetoothObjectPushUIController::new_object_push_with_bluetooth_device_with_files_delegate(in_device : @IOBluetooth.IOBluetoothDevice, in_files : @Foundation.NSArray, in_delegate : @Foundation.NSObject) -> IOBluetoothObjectPushUIController {
-  IOBluetoothObjectPushUIController::init_object_push_with_bluetooth_device(IOBluetoothObjectPushUIController::alloc(), in_device, with_files=in_files, delegate=in_delegate)
+pub fn IOBluetoothObjectPushUIController::new_object_push_with_bluetooth_device_with_files_delegate(
+  in_device : @IOBluetooth.IOBluetoothDevice,
+  in_files : @Foundation.NSArray,
+  in_delegate : @Foundation.NSObject,
+) -> IOBluetoothObjectPushUIController {
+  IOBluetoothObjectPushUIController::init_object_push_with_bluetooth_device(
+    IOBluetoothObjectPushUIController::alloc(),
+    in_device,
+    with_files=in_files,
+    delegate=in_delegate,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothObjectPushUIController::alloc()` then `IOBluetoothObjectPushUIController::init_with_window`.
-pub fn IOBluetoothObjectPushUIController::new_with_window(window : @AppKit.NSWindow?) -> IOBluetoothObjectPushUIController {
-  IOBluetoothObjectPushUIController::init_with_window(IOBluetoothObjectPushUIController::alloc(), window)
+pub fn IOBluetoothObjectPushUIController::new_with_window(
+  window : @AppKit.NSWindow?,
+) -> IOBluetoothObjectPushUIController {
+  IOBluetoothObjectPushUIController::init_with_window(
+    IOBluetoothObjectPushUIController::alloc(),
+    window,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothObjectPushUIController::alloc()` then `IOBluetoothObjectPushUIController::init_with_coder`.
-pub fn IOBluetoothObjectPushUIController::new_with_coder(coder : @Foundation.NSCoder) -> IOBluetoothObjectPushUIController? {
-  IOBluetoothObjectPushUIController::init_with_coder(IOBluetoothObjectPushUIController::alloc(), coder)
+pub fn IOBluetoothObjectPushUIController::new_with_coder(
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothObjectPushUIController? {
+  IOBluetoothObjectPushUIController::init_with_coder(
+    IOBluetoothObjectPushUIController::alloc(),
+    coder,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothObjectPushUIController::alloc()` then `IOBluetoothObjectPushUIController::init_with_window_nib_name`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::new_with_window_nib_name(window_nib_name : S) -> IOBluetoothObjectPushUIController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::new_with_window_nib_name(
+  window_nib_name : S,
+) -> IOBluetoothObjectPushUIController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothObjectPushUIController::init_with_window_nib_name(IOBluetoothObjectPushUIController::alloc(), window_nib_name)
+  IOBluetoothObjectPushUIController::init_with_window_nib_name(
+    IOBluetoothObjectPushUIController::alloc(),
+    window_nib_name,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothObjectPushUIController::alloc()` then `IOBluetoothObjectPushUIController::init_with_window_nib_name_owner`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::new_with_window_nib_name_owner(window_nib_name : S, owner : @Foundation.NSObject) -> IOBluetoothObjectPushUIController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::new_with_window_nib_name_owner(
+  window_nib_name : S,
+  owner : @Foundation.NSObject,
+) -> IOBluetoothObjectPushUIController {
   let window_nib_name = window_nib_name.to_nsstring()
-  IOBluetoothObjectPushUIController::init_with_window_nib_name_owner(IOBluetoothObjectPushUIController::alloc(), window_nib_name, owner)
+  IOBluetoothObjectPushUIController::init_with_window_nib_name_owner(
+    IOBluetoothObjectPushUIController::alloc(),
+    window_nib_name,
+    owner,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothObjectPushUIController::alloc()` then `IOBluetoothObjectPushUIController::init_with_window_nib_path_owner`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::new_with_window_nib_path(window_nib_path : S, owner~ : @Foundation.NSObject) -> IOBluetoothObjectPushUIController {
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::new_with_window_nib_path(
+  window_nib_path : S,
+  owner~ : @Foundation.NSObject,
+) -> IOBluetoothObjectPushUIController {
   let window_nib_path = window_nib_path.to_nsstring()
-  IOBluetoothObjectPushUIController::init_with_window_nib_path(IOBluetoothObjectPushUIController::alloc(), window_nib_path, owner=owner)
+  IOBluetoothObjectPushUIController::init_with_window_nib_path(
+    IOBluetoothObjectPushUIController::alloc(),
+    window_nib_path,
+    owner~,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/usepasskeynotificaitons
-pub fn IOBluetoothPasskeyDisplay::use_passkey_notificaitons(self : IOBluetoothPasskeyDisplay) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"usePasskeyNotificaitons"))
+pub fn IOBluetoothPasskeyDisplay::use_passkey_notificaitons(
+  self : IOBluetoothPasskeyDisplay,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"usePasskeyNotificaitons"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/usepasskeynotificaitons
-pub fn IOBluetoothPasskeyDisplay::set_use_passkey_notificaitons(self : IOBluetoothPasskeyDisplay, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setUsePasskeyNotificaitons:"), value)
+pub fn IOBluetoothPasskeyDisplay::set_use_passkey_notificaitons(
+  self : IOBluetoothPasskeyDisplay,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setUsePasskeyNotificaitons:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/isincomingrequest-swift.property
-pub fn IOBluetoothPasskeyDisplay::is_incoming_request(self : IOBluetoothPasskeyDisplay) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isIncomingRequest"))
+pub fn IOBluetoothPasskeyDisplay::is_incoming_request(
+  self : IOBluetoothPasskeyDisplay,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isIncomingRequest"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/isincomingrequest-swift.property
-pub fn IOBluetoothPasskeyDisplay::set_is_incoming_request(self : IOBluetoothPasskeyDisplay, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setIsIncomingRequest:"), value)
+pub fn IOBluetoothPasskeyDisplay::set_is_incoming_request(
+  self : IOBluetoothPasskeyDisplay,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setIsIncomingRequest:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/passkey-swift.property
-pub fn IOBluetoothPasskeyDisplay::passkey(self : IOBluetoothPasskeyDisplay) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"passkey"), @Objc2Runtime.Other)
+pub fn IOBluetoothPasskeyDisplay::passkey(
+  self : IOBluetoothPasskeyDisplay,
+) -> String? {
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"passkey"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/passkey-swift.property
-pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey(self : IOBluetoothPasskeyDisplay, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey(
+  self : IOBluetoothPasskeyDisplay,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setPasskey:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPasskey:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/returnimage
-pub fn IOBluetoothPasskeyDisplay::return_image(self : IOBluetoothPasskeyDisplay) -> @AppKit.NSImage? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"returnImage"), @Objc2Runtime.Other) {
+pub fn IOBluetoothPasskeyDisplay::return_image(
+  self : IOBluetoothPasskeyDisplay,
+) -> @AppKit.NSImage? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"returnImage"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@AppKit.NSImage::from_object(o))
   }
@@ -3200,14 +5495,28 @@ pub fn IOBluetoothPasskeyDisplay::return_image(self : IOBluetoothPasskeyDisplay)
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/returnimage
-pub fn IOBluetoothPasskeyDisplay::set_return_image(self : IOBluetoothPasskeyDisplay, value : @AppKit.NSImage) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setReturnImage:"), value.as_object())
+pub fn IOBluetoothPasskeyDisplay::set_return_image(
+  self : IOBluetoothPasskeyDisplay,
+  value : @AppKit.NSImage,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setReturnImage:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/returnhighlightimage
-pub fn IOBluetoothPasskeyDisplay::return_highlight_image(self : IOBluetoothPasskeyDisplay) -> @AppKit.NSImage? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"returnHighlightImage"), @Objc2Runtime.Other) {
+pub fn IOBluetoothPasskeyDisplay::return_highlight_image(
+  self : IOBluetoothPasskeyDisplay,
+) -> @AppKit.NSImage? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"returnHighlightImage"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@AppKit.NSImage::from_object(o))
   }
@@ -3215,14 +5524,28 @@ pub fn IOBluetoothPasskeyDisplay::return_highlight_image(self : IOBluetoothPassk
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/returnhighlightimage
-pub fn IOBluetoothPasskeyDisplay::set_return_highlight_image(self : IOBluetoothPasskeyDisplay, value : @AppKit.NSImage) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setReturnHighlightImage:"), value.as_object())
+pub fn IOBluetoothPasskeyDisplay::set_return_highlight_image(
+  self : IOBluetoothPasskeyDisplay,
+  value : @AppKit.NSImage,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setReturnHighlightImage:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/centeredview
-pub fn IOBluetoothPasskeyDisplay::centered_view(self : IOBluetoothPasskeyDisplay) -> @AppKit.NSView? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"centeredView"), @Objc2Runtime.Other) {
+pub fn IOBluetoothPasskeyDisplay::centered_view(
+  self : IOBluetoothPasskeyDisplay,
+) -> @AppKit.NSView? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"centeredView"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@AppKit.NSView::from_object(o))
   }
@@ -3230,14 +5553,28 @@ pub fn IOBluetoothPasskeyDisplay::centered_view(self : IOBluetoothPasskeyDisplay
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/centeredview
-pub fn IOBluetoothPasskeyDisplay::set_centered_view(self : IOBluetoothPasskeyDisplay, value : @AppKit.NSView) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setCenteredView:"), value.as_object())
+pub fn IOBluetoothPasskeyDisplay::set_centered_view(
+  self : IOBluetoothPasskeyDisplay,
+  value : @AppKit.NSView,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setCenteredView:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/backgroundimageconstraint
-pub fn IOBluetoothPasskeyDisplay::background_image_constraint(self : IOBluetoothPasskeyDisplay) -> @AppKit.NSLayoutConstraint? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"backgroundImageConstraint"), @Objc2Runtime.Other) {
+pub fn IOBluetoothPasskeyDisplay::background_image_constraint(
+  self : IOBluetoothPasskeyDisplay,
+) -> @AppKit.NSLayoutConstraint? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"backgroundImageConstraint"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@AppKit.NSLayoutConstraint::from_object(o))
   }
@@ -3245,14 +5582,26 @@ pub fn IOBluetoothPasskeyDisplay::background_image_constraint(self : IOBluetooth
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/backgroundimageconstraint
-pub fn IOBluetoothPasskeyDisplay::set_background_image_constraint(self : IOBluetoothPasskeyDisplay, value : @AppKit.NSLayoutConstraint) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setBackgroundImageConstraint:"), value.as_object())
+pub fn IOBluetoothPasskeyDisplay::set_background_image_constraint(
+  self : IOBluetoothPasskeyDisplay,
+  value : @AppKit.NSLayoutConstraint,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setBackgroundImageConstraint:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/shareddisplayview()
 pub fn IOBluetoothPasskeyDisplay::shared_display_view() -> IOBluetoothPasskeyDisplay? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"sharedDisplayView"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+      @Objc2Runtime.sel_register(b"sharedDisplayView"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(IOBluetoothPasskeyDisplay::from_object(o))
   }
@@ -3260,75 +5609,142 @@ pub fn IOBluetoothPasskeyDisplay::shared_display_view() -> IOBluetoothPasskeyDis
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/setpasskey(_:for:usingssp:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_for_device(self : IOBluetoothPasskeyDisplay, in_string : S, device : @IOBluetooth.IOBluetoothDevice, using_ssp~ : Bool) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_for_device(
+  self : IOBluetoothPasskeyDisplay,
+  in_string : S,
+  device : @IOBluetooth.IOBluetoothDevice,
+  using_ssp~ : Bool,
+) -> Unit {
   let in_string = in_string.to_nsstring()
   let is_ssp = using_ssp
-  @Objc2Runtime.msg_send_void_id_id_bool(self.as_object(), @Objc2Runtime.sel_register(b"setPasskey:forDevice:usingSSP:"), in_string.as_object(), device.as_object(), is_ssp)
+  @Objc2Runtime.msg_send_void_id_id_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPasskey:forDevice:usingSSP:"),
+    in_string.as_object(),
+    device.as_object(),
+    is_ssp,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/advancepasskeyindicator()
-pub fn IOBluetoothPasskeyDisplay::advance_passkey_indicator(self : IOBluetoothPasskeyDisplay) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"advancePasskeyIndicator"))
+pub fn IOBluetoothPasskeyDisplay::advance_passkey_indicator(
+  self : IOBluetoothPasskeyDisplay,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"advancePasskeyIndicator"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/retreatpasskeyindicator()
-pub fn IOBluetoothPasskeyDisplay::retreat_passkey_indicator(self : IOBluetoothPasskeyDisplay) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"retreatPasskeyIndicator"))
+pub fn IOBluetoothPasskeyDisplay::retreat_passkey_indicator(
+  self : IOBluetoothPasskeyDisplay,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"retreatPasskeyIndicator"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/resetpasskeyindicator()
-pub fn IOBluetoothPasskeyDisplay::reset_passkey_indicator(self : IOBluetoothPasskeyDisplay) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"resetPasskeyIndicator"))
+pub fn IOBluetoothPasskeyDisplay::reset_passkey_indicator(
+  self : IOBluetoothPasskeyDisplay,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"resetPasskeyIndicator"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/setupuifordevice:
-pub fn IOBluetoothPasskeyDisplay::setup_ui_for_device(self : IOBluetoothPasskeyDisplay, device : @IOBluetooth.IOBluetoothDevice) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setupUIForDevice:"), device.as_object())
+pub fn IOBluetoothPasskeyDisplay::setup_ui_for_device(
+  self : IOBluetoothPasskeyDisplay,
+  device : @IOBluetooth.IOBluetoothDevice,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setupUIForDevice:"),
+    device.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/setupuiforsspdevice:
-pub fn IOBluetoothPasskeyDisplay::setup_ui_for_ssp_device(self : IOBluetoothPasskeyDisplay, device : @IOBluetooth.IOBluetoothDevice) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setupUIForSSPDevice:"), device.as_object())
+pub fn IOBluetoothPasskeyDisplay::setup_ui_for_ssp_device(
+  self : IOBluetoothPasskeyDisplay,
+  device : @IOBluetooth.IOBluetoothDevice,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setupUIForSSPDevice:"),
+    device.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/setpasskeystring:
-pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_string(self : IOBluetoothPasskeyDisplay, in_string : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_string(
+  self : IOBluetoothPasskeyDisplay,
+  in_string : S,
+) -> Unit {
   let in_string = in_string.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setPasskeyString:"), in_string.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPasskeyString:"),
+    in_string.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/setpasskeyindicatorenabled:
-pub fn IOBluetoothPasskeyDisplay::set_passkey_indicator_enabled(self : IOBluetoothPasskeyDisplay, in_enabled : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setPasskeyIndicatorEnabled:"), in_enabled)
+pub fn IOBluetoothPasskeyDisplay::set_passkey_indicator_enabled(
+  self : IOBluetoothPasskeyDisplay,
+  in_enabled : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPasskeyIndicatorEnabled:"),
+    in_enabled,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/resetall
-pub fn IOBluetoothPasskeyDisplay::reset_all(self : IOBluetoothPasskeyDisplay) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"resetAll"))
+pub fn IOBluetoothPasskeyDisplay::reset_all(
+  self : IOBluetoothPasskeyDisplay,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"resetAll"),
+  )
 }
 
 ///|
-pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::default_animation_for_key(key : S) -> @Foundation.NSObject? {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::default_animation_for_key(
+  key : S,
+) -> @Foundation.NSObject? {
   let key = key.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"defaultAnimationForKey:"), key.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+      @Objc2Runtime.sel_register(b"defaultAnimationForKey:"),
+      key.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSObject::from_object(o))
   }
@@ -3336,14 +5752,39 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::default_animation_
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(frame:)
-pub fn IOBluetoothPasskeyDisplay::init_with_frame(self : IOBluetoothPasskeyDisplay, frame_rect : @CoreFoundation.CGRect) -> IOBluetoothPasskeyDisplay {
-  IOBluetoothPasskeyDisplay::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_d4(self.as_object(), @Objc2Runtime.sel_register(b"initWithFrame:"), frame_rect.origin.x, frame_rect.origin.y, frame_rect.size.width, frame_rect.size.height, @Objc2Runtime.Init), "IOBluetoothPasskeyDisplay::initWithFrame:"))
+pub fn IOBluetoothPasskeyDisplay::init_with_frame(
+  self : IOBluetoothPasskeyDisplay,
+  frame_rect : @CoreFoundation.CGRect,
+) -> IOBluetoothPasskeyDisplay {
+  IOBluetoothPasskeyDisplay::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_d4(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithFrame:"),
+        frame_rect.origin.x,
+        frame_rect.origin.y,
+        frame_rect.size.width,
+        frame_rect.size.height,
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothPasskeyDisplay::initWithFrame:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(coder:)
-pub fn IOBluetoothPasskeyDisplay::init_with_coder(self : IOBluetoothPasskeyDisplay, coder : @Foundation.NSCoder) -> IOBluetoothPasskeyDisplay? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init) {
+pub fn IOBluetoothPasskeyDisplay::init_with_coder(
+  self : IOBluetoothPasskeyDisplay,
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothPasskeyDisplay? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"initWithCoder:"),
+      coder.as_object(),
+      @Objc2Runtime.Init,
+    ) {
     None => None
     Some(o) => Some(IOBluetoothPasskeyDisplay::from_object(o))
   }
@@ -3352,7 +5793,12 @@ pub fn IOBluetoothPasskeyDisplay::init_with_coder(self : IOBluetoothPasskeyDispl
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/focusview
 pub fn IOBluetoothPasskeyDisplay::focus_view() -> @AppKit.NSView? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"focusView"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+      @Objc2Runtime.sel_register(b"focusView"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@AppKit.NSView::from_object(o))
   }
@@ -3361,7 +5807,12 @@ pub fn IOBluetoothPasskeyDisplay::focus_view() -> @AppKit.NSView? {
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultmenu
 pub fn IOBluetoothPasskeyDisplay::default_menu() -> @AppKit.NSMenu? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"defaultMenu"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+      @Objc2Runtime.sel_register(b"defaultMenu"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@AppKit.NSMenu::from_object(o))
   }
@@ -3370,83 +5821,171 @@ pub fn IOBluetoothPasskeyDisplay::default_menu() -> @AppKit.NSMenu? {
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/iscompatiblewithresponsivescrolling
 pub fn IOBluetoothPasskeyDisplay::is_compatible_with_responsive_scrolling() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"isCompatibleWithResponsiveScrolling"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"isCompatibleWithResponsiveScrolling"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultfocusringtype
 pub fn IOBluetoothPasskeyDisplay::default_focus_ring_type() -> @AppKit.NSFocusRingType {
-  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"defaultFocusRingType"))) : @AppKit.NSFocusRingType)
+  (
+    @Objc2Runtime.enum_from_i64(
+      @Objc2Runtime.msg_send_i64_class(
+        @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+        @Objc2Runtime.sel_register(b"defaultFocusRingType"),
+      ),
+    ) : @AppKit.NSFocusRingType)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/requiresconstraintbasedlayout
 pub fn IOBluetoothPasskeyDisplay::requires_constraint_based_layout() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"requiresConstraintBasedLayout"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"requiresConstraintBasedLayout"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
-pub fn IOBluetoothPasskeyDisplay::init(self : IOBluetoothPasskeyDisplay) -> IOBluetoothPasskeyDisplay {
-  IOBluetoothPasskeyDisplay::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "IOBluetoothPasskeyDisplay::init"))
+pub fn IOBluetoothPasskeyDisplay::init(
+  self : IOBluetoothPasskeyDisplay,
+) -> IOBluetoothPasskeyDisplay {
+  IOBluetoothPasskeyDisplay::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothPasskeyDisplay::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
-pub fn IOBluetoothPasskeyDisplay::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"restorableStateKeyPaths"), @Objc2Runtime.Other), "IOBluetoothPasskeyDisplay::restorableStateKeyPaths"))
-  }
+pub fn IOBluetoothPasskeyDisplay::restorable_state_key_paths() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+        @Objc2Runtime.sel_register(b"restorableStateKeyPaths"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothPasskeyDisplay::restorableStateKeyPaths",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::allowed_classes_for_restorable_state_key_path(key_path : S) -> @Foundation.NSArray {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::allowed_classes_for_restorable_state_key_path(
+  key_path : S,
+) -> @Foundation.NSArray {
   let key_path = key_path.to_nsstring()
-  @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"), key_path.as_object(), @Objc2Runtime.Other), "IOBluetoothPasskeyDisplay::allowedClassesForRestorableStateKeyPath:"))
+  @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+        @Objc2Runtime.sel_register(b"allowedClassesForRestorableStateKeyPath:"),
+        key_path.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothPasskeyDisplay::allowedClassesForRestorableStateKeyPath:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn IOBluetoothPasskeyDisplay::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn IOBluetoothPasskeyDisplay::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn IOBluetoothPasskeyDisplay::new() -> IOBluetoothPasskeyDisplay {
-  IOBluetoothPasskeyDisplay::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "IOBluetoothPasskeyDisplay::new"))
+  IOBluetoothPasskeyDisplay::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "IOBluetoothPasskeyDisplay::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn IOBluetoothPasskeyDisplay::alloc() -> IOBluetoothPasskeyDisplay {
-  IOBluetoothPasskeyDisplay::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "IOBluetoothPasskeyDisplay::alloc"))
+  IOBluetoothPasskeyDisplay::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "IOBluetoothPasskeyDisplay::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn IOBluetoothPasskeyDisplay::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn IOBluetoothPasskeyDisplay::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn IOBluetoothPasskeyDisplay::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn IOBluetoothPasskeyDisplay::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn IOBluetoothPasskeyDisplay::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn IOBluetoothPasskeyDisplay::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3455,199 +5994,387 @@ pub fn IOBluetoothPasskeyDisplay::instance_method_signature_for_selector(a_selec
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn IOBluetoothPasskeyDisplay::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn IOBluetoothPasskeyDisplay::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn IOBluetoothPasskeyDisplay::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn IOBluetoothPasskeyDisplay::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn IOBluetoothPasskeyDisplay::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn IOBluetoothPasskeyDisplay::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn IOBluetoothPasskeyDisplay::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn IOBluetoothPasskeyDisplay::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn IOBluetoothPasskeyDisplay::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn IOBluetoothPasskeyDisplay::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn IOBluetoothPasskeyDisplay::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn IOBluetoothPasskeyDisplay::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn IOBluetoothPasskeyDisplay::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn IOBluetoothPasskeyDisplay::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn IOBluetoothPasskeyDisplay::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn IOBluetoothPasskeyDisplay::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "IOBluetoothPasskeyDisplay::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothPasskeyDisplay::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn IOBluetoothPasskeyDisplay::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "IOBluetoothPasskeyDisplay::classFallbacksForKeyedArchiver"))
-  }
+pub fn IOBluetoothPasskeyDisplay::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothPasskeyDisplay::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn IOBluetoothPasskeyDisplay::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothPasskeyDisplay"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothPasskeyDisplay::alloc()` then `IOBluetoothPasskeyDisplay::init_with_frame`.
-pub fn IOBluetoothPasskeyDisplay::new_with_frame(frame_rect : @CoreFoundation.CGRect) -> IOBluetoothPasskeyDisplay {
-  IOBluetoothPasskeyDisplay::init_with_frame(IOBluetoothPasskeyDisplay::alloc(), frame_rect)
+pub fn IOBluetoothPasskeyDisplay::new_with_frame(
+  frame_rect : @CoreFoundation.CGRect,
+) -> IOBluetoothPasskeyDisplay {
+  IOBluetoothPasskeyDisplay::init_with_frame(
+    IOBluetoothPasskeyDisplay::alloc(),
+    frame_rect,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothPasskeyDisplay::alloc()` then `IOBluetoothPasskeyDisplay::init_with_coder`.
-pub fn IOBluetoothPasskeyDisplay::new_with_coder(coder : @Foundation.NSCoder) -> IOBluetoothPasskeyDisplay? {
-  IOBluetoothPasskeyDisplay::init_with_coder(IOBluetoothPasskeyDisplay::alloc(), coder)
+pub fn IOBluetoothPasskeyDisplay::new_with_coder(
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothPasskeyDisplay? {
+  IOBluetoothPasskeyDisplay::init_with_coder(
+    IOBluetoothPasskeyDisplay::alloc(),
+    coder,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nstextfieldcell/init(textcell:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::init_text_cell(self : IOBluetoothAccessibilityIgnoredTextFieldCell, string : S) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::init_text_cell(
+  self : IOBluetoothAccessibilityIgnoredTextFieldCell,
+  string : S,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
   let string = string.to_nsstring()
-  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initTextCell:"), string.as_object(), @Objc2Runtime.Init), "IOBluetoothAccessibilityIgnoredTextFieldCell::initTextCell:"))
+  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initTextCell:"),
+        string.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothAccessibilityIgnoredTextFieldCell::initTextCell:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nstextfieldcell/init(coder:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::init_with_coder(self : IOBluetoothAccessibilityIgnoredTextFieldCell, coder : @Foundation.NSCoder) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
-  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init), "IOBluetoothAccessibilityIgnoredTextFieldCell::initWithCoder:"))
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::init_with_coder(
+  self : IOBluetoothAccessibilityIgnoredTextFieldCell,
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithCoder:"),
+        coder.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothAccessibilityIgnoredTextFieldCell::initWithCoder:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/init()
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::init(self : IOBluetoothAccessibilityIgnoredTextFieldCell) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
-  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "IOBluetoothAccessibilityIgnoredTextFieldCell::init"))
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::init(
+  self : IOBluetoothAccessibilityIgnoredTextFieldCell,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothAccessibilityIgnoredTextFieldCell::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/init(imagecell:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::init_image_cell(self : IOBluetoothAccessibilityIgnoredTextFieldCell, image? : @AppKit.NSImage) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
-  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initImageCell:"), @Objc2Runtime.object_or_none(match image {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Init), "IOBluetoothAccessibilityIgnoredTextFieldCell::initImageCell:"))
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::init_image_cell(
+  self : IOBluetoothAccessibilityIgnoredTextFieldCell,
+  image? : @AppKit.NSImage,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initImageCell:"),
+        @Objc2Runtime.object_or_none(
+          match image {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothAccessibilityIgnoredTextFieldCell::initImageCell:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/preferstrackinguntilmouseup
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::prefers_tracking_until_mouse_up() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"prefersTrackingUntilMouseUp"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"prefersTrackingUntilMouseUp"),
+  )
 }
 
 ///|
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::_bullet_string_for_string_bullet_character(string : S, bullet_char : UInt16) -> String {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::_bullet_string_for_string_bullet_character(
+  string : S,
+  bullet_char : UInt16,
+) -> String {
   let string = string.to_nsstring()
-  @Objc2Runtime.nsstring_to_string((@Foundation.NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_i32_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"_bulletStringForString:bulletCharacter:"), string.as_object(), bullet_char.to_int(), @Objc2Runtime.Other), "IOBluetoothAccessibilityIgnoredTextFieldCell::_bulletStringForString:bulletCharacter:"))).as_object())
+  @Objc2Runtime.nsstring_to_string(
+    @Foundation.NSString::from_object(
+      @Objc2Runtime.nonnull_result(
+        @Objc2Runtime.msg_send_id_id_i32_class(
+          @Objc2Runtime.class_get(
+            b"IOBluetoothAccessibilityIgnoredTextFieldCell",
+          ),
+          @Objc2Runtime.sel_register(b"_bulletStringForString:bulletCharacter:"),
+          string.as_object(),
+          bullet_char.to_int(),
+          @Objc2Runtime.Other,
+        ),
+        "IOBluetoothAccessibilityIgnoredTextFieldCell::_bulletStringForString:bulletCharacter:",
+      ),
+    ).as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/defaultmenu
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::default_menu() -> @AppKit.NSMenu? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"defaultMenu"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+      @Objc2Runtime.sel_register(b"defaultMenu"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@AppKit.NSMenu::from_object(o))
   }
@@ -3656,49 +6383,99 @@ pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::default_menu() -> @AppKit.N
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/defaultfocusringtype
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::default_focus_ring_type() -> @AppKit.NSFocusRingType {
-  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"defaultFocusRingType"))) : @AppKit.NSFocusRingType)
+  (
+    @Objc2Runtime.enum_from_i64(
+      @Objc2Runtime.msg_send_i64_class(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+        @Objc2Runtime.sel_register(b"defaultFocusRingType"),
+      ),
+    ) : @AppKit.NSFocusRingType)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new() -> IOBluetoothAccessibilityIgnoredTextFieldCell {
-  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "IOBluetoothAccessibilityIgnoredTextFieldCell::new"))
+  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "IOBluetoothAccessibilityIgnoredTextFieldCell::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::alloc() -> IOBluetoothAccessibilityIgnoredTextFieldCell {
-  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "IOBluetoothAccessibilityIgnoredTextFieldCell::alloc"))
+  IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "IOBluetoothAccessibilityIgnoredTextFieldCell::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3706,208 +6483,408 @@ pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::instance_method_signature_f
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::is_subclass_of_class(
+  a_class : Class,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::resolve_class_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::resolve_instance_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::set_version(
+  a_version : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "IOBluetoothAccessibilityIgnoredTextFieldCell::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothAccessibilityIgnoredTextFieldCell::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "IOBluetoothAccessibilityIgnoredTextFieldCell::classFallbacksForKeyedArchiver"))
-  }
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothAccessibilityIgnoredTextFieldCell::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredTextFieldCell"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothAccessibilityIgnoredTextFieldCell::alloc()` then `IOBluetoothAccessibilityIgnoredTextFieldCell::init_text_cell`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::new_text_cell(string : S) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::new_text_cell(
+  string : S,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
   let string = string.to_nsstring()
-  IOBluetoothAccessibilityIgnoredTextFieldCell::init_text_cell(IOBluetoothAccessibilityIgnoredTextFieldCell::alloc(), string)
+  IOBluetoothAccessibilityIgnoredTextFieldCell::init_text_cell(
+    IOBluetoothAccessibilityIgnoredTextFieldCell::alloc(),
+    string,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothAccessibilityIgnoredTextFieldCell::alloc()` then `IOBluetoothAccessibilityIgnoredTextFieldCell::init_with_coder`.
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new_with_coder(coder : @Foundation.NSCoder) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
-  IOBluetoothAccessibilityIgnoredTextFieldCell::init_with_coder(IOBluetoothAccessibilityIgnoredTextFieldCell::alloc(), coder)
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new_with_coder(
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+  IOBluetoothAccessibilityIgnoredTextFieldCell::init_with_coder(
+    IOBluetoothAccessibilityIgnoredTextFieldCell::alloc(),
+    coder,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothAccessibilityIgnoredTextFieldCell::alloc()` then `IOBluetoothAccessibilityIgnoredTextFieldCell::init_image_cell`.
-pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new_image_cell(image? : @AppKit.NSImage) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
-  IOBluetoothAccessibilityIgnoredTextFieldCell::init_image_cell(IOBluetoothAccessibilityIgnoredTextFieldCell::alloc(), image?=image)
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new_image_cell(
+  image? : @AppKit.NSImage,
+) -> IOBluetoothAccessibilityIgnoredTextFieldCell {
+  IOBluetoothAccessibilityIgnoredTextFieldCell::init_image_cell(
+    IOBluetoothAccessibilityIgnoredTextFieldCell::alloc(),
+    image?,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/init()
-pub fn IOBluetoothAccessibilityIgnoredImageCell::init(self : IOBluetoothAccessibilityIgnoredImageCell) -> IOBluetoothAccessibilityIgnoredImageCell {
-  IOBluetoothAccessibilityIgnoredImageCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "IOBluetoothAccessibilityIgnoredImageCell::init"))
+pub fn IOBluetoothAccessibilityIgnoredImageCell::init(
+  self : IOBluetoothAccessibilityIgnoredImageCell,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
+  IOBluetoothAccessibilityIgnoredImageCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothAccessibilityIgnoredImageCell::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/init(textcell:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::init_text_cell(self : IOBluetoothAccessibilityIgnoredImageCell, string : S) -> IOBluetoothAccessibilityIgnoredImageCell {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::init_text_cell(
+  self : IOBluetoothAccessibilityIgnoredImageCell,
+  string : S,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
   let string = string.to_nsstring()
-  IOBluetoothAccessibilityIgnoredImageCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initTextCell:"), string.as_object(), @Objc2Runtime.Init), "IOBluetoothAccessibilityIgnoredImageCell::initTextCell:"))
+  IOBluetoothAccessibilityIgnoredImageCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initTextCell:"),
+        string.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothAccessibilityIgnoredImageCell::initTextCell:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/init(imagecell:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::init_image_cell(self : IOBluetoothAccessibilityIgnoredImageCell, image? : @AppKit.NSImage) -> IOBluetoothAccessibilityIgnoredImageCell {
-  IOBluetoothAccessibilityIgnoredImageCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initImageCell:"), @Objc2Runtime.object_or_none(match image {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Init), "IOBluetoothAccessibilityIgnoredImageCell::initImageCell:"))
+pub fn IOBluetoothAccessibilityIgnoredImageCell::init_image_cell(
+  self : IOBluetoothAccessibilityIgnoredImageCell,
+  image? : @AppKit.NSImage,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
+  IOBluetoothAccessibilityIgnoredImageCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initImageCell:"),
+        @Objc2Runtime.object_or_none(
+          match image {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothAccessibilityIgnoredImageCell::initImageCell:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/init(coder:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::init_with_coder(self : IOBluetoothAccessibilityIgnoredImageCell, coder : @Foundation.NSCoder) -> IOBluetoothAccessibilityIgnoredImageCell {
-  IOBluetoothAccessibilityIgnoredImageCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init), "IOBluetoothAccessibilityIgnoredImageCell::initWithCoder:"))
+pub fn IOBluetoothAccessibilityIgnoredImageCell::init_with_coder(
+  self : IOBluetoothAccessibilityIgnoredImageCell,
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
+  IOBluetoothAccessibilityIgnoredImageCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithCoder:"),
+        coder.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "IOBluetoothAccessibilityIgnoredImageCell::initWithCoder:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/preferstrackinguntilmouseup
 pub fn IOBluetoothAccessibilityIgnoredImageCell::prefers_tracking_until_mouse_up() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"prefersTrackingUntilMouseUp"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"prefersTrackingUntilMouseUp"),
+  )
 }
 
 ///|
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::_bullet_string_for_string_bullet_character(string : S, bullet_char : UInt16) -> String {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::_bullet_string_for_string_bullet_character(
+  string : S,
+  bullet_char : UInt16,
+) -> String {
   let string = string.to_nsstring()
-  @Objc2Runtime.nsstring_to_string((@Foundation.NSString::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_i32_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"_bulletStringForString:bulletCharacter:"), string.as_object(), bullet_char.to_int(), @Objc2Runtime.Other), "IOBluetoothAccessibilityIgnoredImageCell::_bulletStringForString:bulletCharacter:"))).as_object())
+  @Objc2Runtime.nsstring_to_string(
+    @Foundation.NSString::from_object(
+      @Objc2Runtime.nonnull_result(
+        @Objc2Runtime.msg_send_id_id_i32_class(
+          @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+          @Objc2Runtime.sel_register(b"_bulletStringForString:bulletCharacter:"),
+          string.as_object(),
+          bullet_char.to_int(),
+          @Objc2Runtime.Other,
+        ),
+        "IOBluetoothAccessibilityIgnoredImageCell::_bulletStringForString:bulletCharacter:",
+      ),
+    ).as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/defaultmenu
 pub fn IOBluetoothAccessibilityIgnoredImageCell::default_menu() -> @AppKit.NSMenu? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"defaultMenu"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+      @Objc2Runtime.sel_register(b"defaultMenu"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@AppKit.NSMenu::from_object(o))
   }
@@ -3916,49 +6893,99 @@ pub fn IOBluetoothAccessibilityIgnoredImageCell::default_menu() -> @AppKit.NSMen
 ///|
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/defaultfocusringtype
 pub fn IOBluetoothAccessibilityIgnoredImageCell::default_focus_ring_type() -> @AppKit.NSFocusRingType {
-  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"defaultFocusRingType"))) : @AppKit.NSFocusRingType)
+  (
+    @Objc2Runtime.enum_from_i64(
+      @Objc2Runtime.msg_send_i64_class(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+        @Objc2Runtime.sel_register(b"defaultFocusRingType"),
+      ),
+    ) : @AppKit.NSFocusRingType)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn IOBluetoothAccessibilityIgnoredImageCell::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn IOBluetoothAccessibilityIgnoredImageCell::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn IOBluetoothAccessibilityIgnoredImageCell::new() -> IOBluetoothAccessibilityIgnoredImageCell {
-  IOBluetoothAccessibilityIgnoredImageCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "IOBluetoothAccessibilityIgnoredImageCell::new"))
+  IOBluetoothAccessibilityIgnoredImageCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "IOBluetoothAccessibilityIgnoredImageCell::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn IOBluetoothAccessibilityIgnoredImageCell::alloc() -> IOBluetoothAccessibilityIgnoredImageCell {
-  IOBluetoothAccessibilityIgnoredImageCell::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "IOBluetoothAccessibilityIgnoredImageCell::alloc"))
+  IOBluetoothAccessibilityIgnoredImageCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "IOBluetoothAccessibilityIgnoredImageCell::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn IOBluetoothAccessibilityIgnoredImageCell::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn IOBluetoothAccessibilityIgnoredImageCell::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn IOBluetoothAccessibilityIgnoredImageCell::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn IOBluetoothAccessibilityIgnoredImageCell::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3966,260 +6993,451 @@ pub fn IOBluetoothAccessibilityIgnoredImageCell::instance_method_signature_for_s
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn IOBluetoothAccessibilityIgnoredImageCell::is_subclass_of_class(
+  a_class : Class,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+pub fn IOBluetoothAccessibilityIgnoredImageCell::resolve_class_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+pub fn IOBluetoothAccessibilityIgnoredImageCell::resolve_instance_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn IOBluetoothAccessibilityIgnoredImageCell::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn IOBluetoothAccessibilityIgnoredImageCell::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn IOBluetoothAccessibilityIgnoredImageCell::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn IOBluetoothAccessibilityIgnoredImageCell::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn IOBluetoothAccessibilityIgnoredImageCell::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn IOBluetoothAccessibilityIgnoredImageCell::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+pub fn IOBluetoothAccessibilityIgnoredImageCell::set_version(
+  a_version : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn IOBluetoothAccessibilityIgnoredImageCell::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn IOBluetoothAccessibilityIgnoredImageCell::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn IOBluetoothAccessibilityIgnoredImageCell::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn IOBluetoothAccessibilityIgnoredImageCell::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn IOBluetoothAccessibilityIgnoredImageCell::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "IOBluetoothAccessibilityIgnoredImageCell::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothAccessibilityIgnoredImageCell::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn IOBluetoothAccessibilityIgnoredImageCell::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "IOBluetoothAccessibilityIgnoredImageCell::classFallbacksForKeyedArchiver"))
-  }
+pub fn IOBluetoothAccessibilityIgnoredImageCell::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "IOBluetoothAccessibilityIgnoredImageCell::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn IOBluetoothAccessibilityIgnoredImageCell::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"IOBluetoothAccessibilityIgnoredImageCell"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothAccessibilityIgnoredImageCell::alloc()` then `IOBluetoothAccessibilityIgnoredImageCell::init_text_cell`.
-pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::new_text_cell(string : S) -> IOBluetoothAccessibilityIgnoredImageCell {
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::new_text_cell(
+  string : S,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
   let string = string.to_nsstring()
-  IOBluetoothAccessibilityIgnoredImageCell::init_text_cell(IOBluetoothAccessibilityIgnoredImageCell::alloc(), string)
+  IOBluetoothAccessibilityIgnoredImageCell::init_text_cell(
+    IOBluetoothAccessibilityIgnoredImageCell::alloc(),
+    string,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothAccessibilityIgnoredImageCell::alloc()` then `IOBluetoothAccessibilityIgnoredImageCell::init_image_cell`.
-pub fn IOBluetoothAccessibilityIgnoredImageCell::new_image_cell(image? : @AppKit.NSImage) -> IOBluetoothAccessibilityIgnoredImageCell {
-  IOBluetoothAccessibilityIgnoredImageCell::init_image_cell(IOBluetoothAccessibilityIgnoredImageCell::alloc(), image?=image)
+pub fn IOBluetoothAccessibilityIgnoredImageCell::new_image_cell(
+  image? : @AppKit.NSImage,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
+  IOBluetoothAccessibilityIgnoredImageCell::init_image_cell(
+    IOBluetoothAccessibilityIgnoredImageCell::alloc(),
+    image?,
+  )
 }
 
 ///|
+
 ///|
 /// `IOBluetoothAccessibilityIgnoredImageCell::alloc()` then `IOBluetoothAccessibilityIgnoredImageCell::init_with_coder`.
-pub fn IOBluetoothAccessibilityIgnoredImageCell::new_with_coder(coder : @Foundation.NSCoder) -> IOBluetoothAccessibilityIgnoredImageCell {
-  IOBluetoothAccessibilityIgnoredImageCell::init_with_coder(IOBluetoothAccessibilityIgnoredImageCell::alloc(), coder)
+pub fn IOBluetoothAccessibilityIgnoredImageCell::new_with_coder(
+  coder : @Foundation.NSCoder,
+) -> IOBluetoothAccessibilityIgnoredImageCell {
+  IOBluetoothAccessibilityIgnoredImageCell::init_with_coder(
+    IOBluetoothAccessibilityIgnoredImageCell::alloc(),
+    coder,
+  )
 }
 
 ///|
 /// C enum `IOBluetoothServiceBrowserControllerOptions`. Cases are `IOBluetoothServiceBrowserControllerOptions::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct IOBluetoothServiceBrowserControllerOptions(UInt)
+pub(all) struct IOBluetoothServiceBrowserControllerOptions(UInt32)
 
-pub extend IOBluetoothServiceBrowserControllerOptions with Eq::{equal, not_equal}
+///|
+pub extend IOBluetoothServiceBrowserControllerOptions with Eq::{
+  equal,
+  not_equal,
+}
 
-pub extend IOBluetoothServiceBrowserControllerOptions with Hash::{hash, hash_combine}
+///|
+pub extend IOBluetoothServiceBrowserControllerOptions with Hash::{
+  hash,
+  hash_combine,
+}
 
-pub extend IOBluetoothServiceBrowserControllerOptions with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend IOBluetoothServiceBrowserControllerOptions with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
-pub extend IOBluetoothServiceBrowserControllerOptions with @debug.Debug::{to_repr}
+///|
+pub extend IOBluetoothServiceBrowserControllerOptions with @debug.Debug::{
+  to_repr,
+}
 
-pub impl Show for IOBluetoothServiceBrowserControllerOptions with output(self, logger) {
+///|
+pub impl Show for IOBluetoothServiceBrowserControllerOptions with fn output(
+  self,
+  logger,
+) {
   logger.write_string("IOBluetoothServiceBrowserControllerOptions(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-pub extend IOBluetoothServiceBrowserControllerOptions with Show::{output, to_string}
+///|
+pub extend IOBluetoothServiceBrowserControllerOptions with Show::{
+  output,
+  to_string,
+}
 
-pub impl @Objc2Runtime.CEnum for IOBluetoothServiceBrowserControllerOptions with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for IOBluetoothServiceBrowserControllerOptions with fn to_raw(
+  self,
+) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for IOBluetoothServiceBrowserControllerOptions with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for IOBluetoothServiceBrowserControllerOptions with fn from_raw(
+  raw,
+) {
   IOBluetoothServiceBrowserControllerOptions(raw.to_int().reinterpret_as_uint())
 }
 
-pub extend IOBluetoothServiceBrowserControllerOptions with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend IOBluetoothServiceBrowserControllerOptions with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// C enum `BluetoothKeyboardReturnType`. Cases are `BluetoothKeyboardReturnType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct BluetoothKeyboardReturnType(UInt)
+pub(all) struct BluetoothKeyboardReturnType(UInt32)
 
+///|
 pub extend BluetoothKeyboardReturnType with Eq::{equal, not_equal}
 
+///|
 pub extend BluetoothKeyboardReturnType with Hash::{hash, hash_combine}
 
-pub extend BluetoothKeyboardReturnType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend BluetoothKeyboardReturnType with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend BluetoothKeyboardReturnType with @debug.Debug::{to_repr}
 
-pub impl Show for BluetoothKeyboardReturnType with output(self, logger) {
+///|
+pub impl Show for BluetoothKeyboardReturnType with fn output(self, logger) {
   logger.write_string("BluetoothKeyboardReturnType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend BluetoothKeyboardReturnType with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for BluetoothKeyboardReturnType with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for BluetoothKeyboardReturnType with fn to_raw(
+  self,
+) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for BluetoothKeyboardReturnType with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for BluetoothKeyboardReturnType with fn from_raw(
+  raw,
+) {
   BluetoothKeyboardReturnType(raw.to_int().reinterpret_as_uint())
 }
 
-pub extend BluetoothKeyboardReturnType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend BluetoothKeyboardReturnType with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/kiobluetoothservicebrowsercontrolleroptionsnone
 pub fn IOBluetoothServiceBrowserControllerOptions::none() -> IOBluetoothServiceBrowserControllerOptions {
-  IOBluetoothServiceBrowserControllerOptions(kIOBluetoothServiceBrowserControllerOptionsNone)
+  IOBluetoothServiceBrowserControllerOptions(
+    kIOBluetoothServiceBrowserControllerOptionsNone,
+  )
 }
 
+///|
 /// Raw value of `IOBluetoothServiceBrowserControllerOptions::none()` (usable as a `match` pattern on `.0`).
-pub let kIOBluetoothServiceBrowserControllerOptionsNone : UInt = 0U
+pub let kIOBluetoothServiceBrowserControllerOptionsNone : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/kiobluetoothservicebrowsercontrolleroptionsautostartinquiry
 pub fn IOBluetoothServiceBrowserControllerOptions::auto_start_inquiry() -> IOBluetoothServiceBrowserControllerOptions {
-  IOBluetoothServiceBrowserControllerOptions(kIOBluetoothServiceBrowserControllerOptionsAutoStartInquiry)
+  IOBluetoothServiceBrowserControllerOptions(
+    kIOBluetoothServiceBrowserControllerOptionsAutoStartInquiry,
+  )
 }
 
+///|
 /// Raw value of `IOBluetoothServiceBrowserControllerOptions::auto_start_inquiry()` (usable as a `match` pattern on `.0`).
-pub let kIOBluetoothServiceBrowserControllerOptionsAutoStartInquiry : UInt = 1U
+pub let kIOBluetoothServiceBrowserControllerOptionsAutoStartInquiry : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/kiobluetoothservicebrowsercontrolleroptionsdisconnectwhendone
 pub fn IOBluetoothServiceBrowserControllerOptions::disconnect_when_done() -> IOBluetoothServiceBrowserControllerOptions {
-  IOBluetoothServiceBrowserControllerOptions(kIOBluetoothServiceBrowserControllerOptionsDisconnectWhenDone)
+  IOBluetoothServiceBrowserControllerOptions(
+    kIOBluetoothServiceBrowserControllerOptionsDisconnectWhenDone,
+  )
 }
 
+///|
 /// Raw value of `IOBluetoothServiceBrowserControllerOptions::disconnect_when_done()` (usable as a `match` pattern on `.0`).
-pub let kIOBluetoothServiceBrowserControllerOptionsDisconnectWhenDone : UInt = 2U
+pub let kIOBluetoothServiceBrowserControllerOptionsDisconnectWhenDone : UInt32 = 2U
 
 ///|
-pub let kIOBluetoothUISuccess : Int = -1000
+pub let kIOBluetoothUISuccess : Int32 = -1000
 
 ///|
-pub let kIOBluetoothUIUserCanceledErr : Int = -1001
+pub let kIOBluetoothUIUserCanceledErr : Int32 = -1001
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/kbluetoothkeyboardansireturn
@@ -4227,8 +7445,9 @@ pub fn BluetoothKeyboardReturnType::ansi_return() -> BluetoothKeyboardReturnType
   BluetoothKeyboardReturnType(kBluetoothKeyboardANSIReturn)
 }
 
+///|
 /// Raw value of `BluetoothKeyboardReturnType::ansi_return()` (usable as a `match` pattern on `.0`).
-pub let kBluetoothKeyboardANSIReturn : UInt = 0U
+pub let kBluetoothKeyboardANSIReturn : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/kbluetoothkeyboardisoreturn
@@ -4236,8 +7455,9 @@ pub fn BluetoothKeyboardReturnType::iso_return() -> BluetoothKeyboardReturnType 
   BluetoothKeyboardReturnType(kBluetoothKeyboardISOReturn)
 }
 
+///|
 /// Raw value of `BluetoothKeyboardReturnType::iso_return()` (usable as a `match` pattern on `.0`).
-pub let kBluetoothKeyboardISOReturn : UInt = 1U
+pub let kBluetoothKeyboardISOReturn : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/kbluetoothkeyboardjisreturn
@@ -4245,8 +7465,9 @@ pub fn BluetoothKeyboardReturnType::jis_return() -> BluetoothKeyboardReturnType 
   BluetoothKeyboardReturnType(kBluetoothKeyboardJISReturn)
 }
 
+///|
 /// Raw value of `BluetoothKeyboardReturnType::jis_return()` (usable as a `match` pattern on `.0`).
-pub let kBluetoothKeyboardJISReturn : UInt = 2U
+pub let kBluetoothKeyboardJISReturn : UInt32 = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/kbluetoothkeyboardnoreturn
@@ -4254,28 +7475,47 @@ pub fn BluetoothKeyboardReturnType::no_return() -> BluetoothKeyboardReturnType {
   BluetoothKeyboardReturnType(kBluetoothKeyboardNoReturn)
 }
 
+///|
 /// Raw value of `BluetoothKeyboardReturnType::no_return()` (usable as a `match` pattern on `.0`).
-pub let kBluetoothKeyboardNoReturn : UInt = 3U
+pub let kBluetoothKeyboardNoReturn : UInt32 = 3U
 
 ///|
 #borrow(cancel_button_title, description_text)
-extern "C" fn objc2_cfp_io_bluetooth_validate_hardware_with_description_status(cancel_button_title : @CoreFoundation.CFString, description_text : @CoreFoundation.CFString) -> Int32 = "objc2_IOBluetoothValidateHardwareWithDescription"
+extern "C" fn objc2_cfp_io_bluetooth_validate_hardware_with_description_status(
+  cancel_button_title : @CoreFoundation.CFString,
+  description_text : @CoreFoundation.CFString,
+) -> Int32 = "objc2_IOBluetoothValidateHardwareWithDescription"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothvalidatehardwarewithdescription(_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] io_bluetooth_validate_hardware_with_description_status(cancel_button_title : S, description_text : S2) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] io_bluetooth_validate_hardware_with_description_status(
+  cancel_button_title : S,
+  description_text : S2,
+) -> Int32 {
   let cancel_button_title = cancel_button_title.as_cfstring()
   let description_text = description_text.as_cfstring()
-  objc2_cfp_io_bluetooth_validate_hardware_with_description_status(cancel_button_title, description_text)
+  objc2_cfp_io_bluetooth_validate_hardware_with_description_status(
+    cancel_button_title, description_text,
+  )
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `IOReturn`; `io_bluetooth_validate_hardware_with_description_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] io_bluetooth_validate_hardware_with_description(cancel_button_title : S, description_text : S2) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] io_bluetooth_validate_hardware_with_description(
+  cancel_button_title : S,
+  description_text : S2,
+) -> Unit raise {
   let cancel_button_title = cancel_button_title.as_cfstring()
   let description_text = description_text.as_cfstring()
-  @Objc2Runtime.require_symbol("io_bluetooth_validate_hardware_with_description", b"IOBluetoothValidateHardwareWithDescription")
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::IOReturn, io_bluetooth_validate_hardware_with_description_status(cancel_button_title, description_text))
+  @Objc2Runtime.require_symbol(
+    "io_bluetooth_validate_hardware_with_description", b"IOBluetoothValidateHardwareWithDescription",
+  )
+  @Objc2Runtime.check_status(
+    @Objc2Runtime.StatusKind::IOReturn,
+    io_bluetooth_validate_hardware_with_description_status(
+      cancel_button_title, description_text,
+    ),
+  )
 }
 
 ///|

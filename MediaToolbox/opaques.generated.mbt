@@ -11,10 +11,14 @@ pub extern "C" fn null_mtaudioprocessingtap() -> MTAudioProcessingTap = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mtaudioprocessingtap_is_null(p : MTAudioProcessingTap) -> Bool = "objc2_is_null"
+extern "C" fn objc2_mtaudioprocessingtap_is_null(
+  p : MTAudioProcessingTap,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_mtaudioprocessingtap(p : MTAudioProcessingTap) -> MTAudioProcessingTap? {
+pub fn adopt_mtaudioprocessingtap(
+  p : MTAudioProcessingTap,
+) -> MTAudioProcessingTap? {
   if objc2_mtaudioprocessingtap_is_null(p) {
     None
   } else {
@@ -24,43 +28,61 @@ pub fn adopt_mtaudioprocessingtap(p : MTAudioProcessingTap) -> MTAudioProcessing
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mtaudioprocessingtap_to_ptr(p : MTAudioProcessingTap) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_mtaudioprocessingtap_to_ptr(
+  p : MTAudioProcessingTap,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mtaudioprocessingtap_from_ptr(p : @Objc2Runtime.Ptr) -> MTAudioProcessingTap = "objc2_assume_object"
+extern "C" fn objc2_mtaudioprocessingtap_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> MTAudioProcessingTap = "objc2_assume_object"
 
 ///|
-pub fn MTAudioProcessingTap::as_ptr(self : MTAudioProcessingTap) -> @Objc2Runtime.Ptr {
+pub fn MTAudioProcessingTap::as_ptr(
+  self : MTAudioProcessingTap,
+) -> @Objc2Runtime.Ptr {
   objc2_mtaudioprocessingtap_to_ptr(self)
 }
 
 ///|
-pub fn MTAudioProcessingTap::from_ptr(p : @Objc2Runtime.Ptr) -> MTAudioProcessingTap {
+pub fn MTAudioProcessingTap::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> MTAudioProcessingTap {
   objc2_mtaudioprocessingtap_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mtaudioprocessingtap_to_cftype(p : MTAudioProcessingTap) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_mtaudioprocessingtap_to_cftype(
+  p : MTAudioProcessingTap,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mtaudioprocessingtap_from_cftype(p : @Objc2Runtime.CFType) -> MTAudioProcessingTap = "objc2_assume_object"
+extern "C" fn objc2_mtaudioprocessingtap_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> MTAudioProcessingTap = "objc2_assume_object"
 
 ///|
-pub fn MTAudioProcessingTap::as_cftype(self : MTAudioProcessingTap) -> @Objc2Runtime.CFType {
+pub fn MTAudioProcessingTap::as_cftype(
+  self : MTAudioProcessingTap,
+) -> @Objc2Runtime.CFType {
   objc2_mtaudioprocessingtap_to_cftype(self)
 }
 
 ///|
-pub fn MTAudioProcessingTap::from_cftype(cf : @Objc2Runtime.CFType) -> MTAudioProcessingTap {
+pub fn MTAudioProcessingTap::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> MTAudioProcessingTap {
   objc2_mtaudioprocessingtap_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a MTAudioProcessingTap (`MTAudioProcessingTapGetTypeID`).
-pub fn MTAudioProcessingTap::try_from_cftype(cf : @Objc2Runtime.CFType) -> MTAudioProcessingTap? {
+pub fn MTAudioProcessingTap::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> MTAudioProcessingTap? {
   if @Objc2Runtime.cf_is_type(cf, b"MTAudioProcessingTapGetTypeID") {
     Some(objc2_mtaudioprocessingtap_from_cftype(cf))
   } else {
@@ -69,30 +91,33 @@ pub fn MTAudioProcessingTap::try_from_cftype(cf : @Objc2Runtime.CFType) -> MTAud
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for MTAudioProcessingTap with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for MTAudioProcessingTap with fn as_cftype(self) {
   objc2_mtaudioprocessingtap_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for MTAudioProcessingTap with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for MTAudioProcessingTap with fn from_cftype(cf) {
   objc2_mtaudioprocessingtap_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_mtaudioprocessingtap_retained(p : MTAudioProcessingTap) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
+pub fn adopt_mtaudioprocessingtap_retained(
+  p : MTAudioProcessingTap,
+) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_mtaudioprocessingtap(p : MTAudioProcessingTap) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
+pub fn retain_mtaudioprocessingtap(
+  p : MTAudioProcessingTap,
+) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for MTAudioProcessingTap with equal(self, other) {
+pub impl Eq for MTAudioProcessingTap with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend MTAudioProcessingTap with Eq::{equal, not_equal}
-

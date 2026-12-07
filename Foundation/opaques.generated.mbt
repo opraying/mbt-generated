@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -14,10 +17,14 @@ pub extern "C" fn null_nsappleeventmanagersuspensionid() -> NSAppleEventManagerS
 
 ///|
 #borrow(p)
-extern "C" fn objc2_nsappleeventmanagersuspensionid_is_null(p : NSAppleEventManagerSuspensionID) -> Bool = "objc2_is_null"
+extern "C" fn objc2_nsappleeventmanagersuspensionid_is_null(
+  p : NSAppleEventManagerSuspensionID,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_nsappleeventmanagersuspensionid(p : NSAppleEventManagerSuspensionID) -> NSAppleEventManagerSuspensionID? {
+pub fn adopt_nsappleeventmanagersuspensionid(
+  p : NSAppleEventManagerSuspensionID,
+) -> NSAppleEventManagerSuspensionID? {
   if objc2_nsappleeventmanagersuspensionid_is_null(p) {
     None
   } else {
@@ -27,36 +34,47 @@ pub fn adopt_nsappleeventmanagersuspensionid(p : NSAppleEventManagerSuspensionID
 
 ///|
 #borrow(p)
-extern "C" fn objc2_nsappleeventmanagersuspensionid_to_ptr(p : NSAppleEventManagerSuspensionID) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_nsappleeventmanagersuspensionid_to_ptr(
+  p : NSAppleEventManagerSuspensionID,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_nsappleeventmanagersuspensionid_from_ptr(p : @Objc2Runtime.Ptr) -> NSAppleEventManagerSuspensionID = "objc2_assume_object"
+extern "C" fn objc2_nsappleeventmanagersuspensionid_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> NSAppleEventManagerSuspensionID = "objc2_assume_object"
 
 ///|
-pub fn NSAppleEventManagerSuspensionID::as_ptr(self : NSAppleEventManagerSuspensionID) -> @Objc2Runtime.Ptr {
+pub fn NSAppleEventManagerSuspensionID::as_ptr(
+  self : NSAppleEventManagerSuspensionID,
+) -> @Objc2Runtime.Ptr {
   objc2_nsappleeventmanagersuspensionid_to_ptr(self)
 }
 
 ///|
-pub fn NSAppleEventManagerSuspensionID::from_ptr(p : @Objc2Runtime.Ptr) -> NSAppleEventManagerSuspensionID {
+pub fn NSAppleEventManagerSuspensionID::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> NSAppleEventManagerSuspensionID {
   objc2_nsappleeventmanagersuspensionid_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_nsappleeventmanagersuspensionid_to_nsappleeventmanagersuspension(p : NSAppleEventManagerSuspensionID) -> @Objc2Runtime.NSAppleEventManagerSuspension = "objc2_assume_object"
+extern "C" fn objc2_nsappleeventmanagersuspensionid_to_nsappleeventmanagersuspension(
+  p : NSAppleEventManagerSuspensionID,
+) -> @Objc2Runtime.NSAppleEventManagerSuspension = "objc2_assume_object"
 
 ///|
-pub fn NSAppleEventManagerSuspensionID::as_nsappleeventmanagersuspension(self : NSAppleEventManagerSuspensionID) -> @Objc2Runtime.NSAppleEventManagerSuspension {
+pub fn NSAppleEventManagerSuspensionID::as_nsappleeventmanagersuspension(
+  self : NSAppleEventManagerSuspensionID,
+) -> @Objc2Runtime.NSAppleEventManagerSuspension {
   objc2_nsappleeventmanagersuspensionid_to_nsappleeventmanagersuspension(self)
 }
 
 ///|
-pub impl Eq for NSAppleEventManagerSuspensionID with equal(self, other) {
+pub impl Eq for NSAppleEventManagerSuspensionID with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend NSAppleEventManagerSuspensionID with Eq::{equal, not_equal}
-

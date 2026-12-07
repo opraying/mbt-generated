@@ -2,17 +2,21 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glknamedeffect
 pub struct GLKNamedEffect(Object)
 
+///|
 pub fn GLKNamedEffect::from_object(obj : Object) -> GLKNamedEffect {
   GLKNamedEffect(obj)
 }
 
+///|
 pub fn GLKNamedEffect::as_object(self : GLKNamedEffect) -> Object {
   self.0
 }
 
+///|
 pub fn GLKNamedEffect::adopt(p : NullableObject) -> GLKNamedEffect? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -20,68 +24,88 @@ pub fn GLKNamedEffect::adopt(p : NullableObject) -> GLKNamedEffect? {
   }
 }
 
+///|
 pub fn GLKNamedEffect::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKNamedEffect"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKNamedEffect::cast(x : S) -> GLKNamedEffect? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKNamedEffect::cast(
+  x : S,
+) -> GLKNamedEffect? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKNamedEffect with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKNamedEffect with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKNamedEffect with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKNamedEffect with fn from_object(obj) {
   GLKNamedEffect::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKNamedEffect with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKNamedEffect with fn static_class() {
   GLKNamedEffect::static_class()
 }
 
+///|
 pub extend GLKNamedEffect with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKNamedEffect with equal(self, other) {
+///|
+pub impl Eq for GLKNamedEffect with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKNamedEffect with Eq::{equal, not_equal}
 
-pub impl Hash for GLKNamedEffect with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKNamedEffect with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKNamedEffect with Hash::{hash_combine, hash}
 
-pub impl Show for GLKNamedEffect with output(self, logger) {
+///|
+pub impl Show for GLKNamedEffect with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKNamedEffect with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKNamedEffect {
-  as_glknamedeffect(Self) -> GLKNamedEffect
+  fn as_glknamedeffect(Self) -> GLKNamedEffect
 }
 
-pub impl IsGLKNamedEffect for GLKNamedEffect with as_glknamedeffect(self) {
+///|
+pub impl IsGLKNamedEffect for GLKNamedEffect with fn as_glknamedeffect(self) {
   self
 }
 
+///|
 pub extend GLKNamedEffect with IsGLKNamedEffect::{as_glknamedeffect}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdelegate
 pub struct GLKViewDelegate(Object)
 
+///|
 pub fn GLKViewDelegate::from_object(obj : Object) -> GLKViewDelegate {
   GLKViewDelegate(obj)
 }
 
+///|
 pub fn GLKViewDelegate::as_object(self : GLKViewDelegate) -> Object {
   self.0
 }
 
+///|
 pub fn GLKViewDelegate::adopt(p : NullableObject) -> GLKViewDelegate? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -89,124 +113,177 @@ pub fn GLKViewDelegate::adopt(p : NullableObject) -> GLKViewDelegate? {
   }
 }
 
+///|
 pub fn GLKViewDelegate::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKViewDelegate"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKViewDelegate::cast(x : S) -> GLKViewDelegate? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKViewDelegate::cast(
+  x : S,
+) -> GLKViewDelegate? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKViewDelegate with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKViewDelegate with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKViewDelegate with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKViewDelegate with fn from_object(obj) {
   GLKViewDelegate::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKViewDelegate with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKViewDelegate with fn static_class() {
   GLKViewDelegate::static_class()
 }
 
+///|
 pub extend GLKViewDelegate with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKViewDelegate with equal(self, other) {
+///|
+pub impl Eq for GLKViewDelegate with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKViewDelegate with Eq::{equal, not_equal}
 
-pub impl Hash for GLKViewDelegate with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKViewDelegate with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKViewDelegate with Hash::{hash_combine, hash}
 
-pub impl Show for GLKViewDelegate with output(self, logger) {
+///|
+pub impl Show for GLKViewDelegate with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKViewDelegate with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKViewDelegate {
-  as_glkviewdelegate(Self) -> GLKViewDelegate
+  fn as_glkviewdelegate(Self) -> GLKViewDelegate
 }
 
-pub impl IsGLKViewDelegate for GLKViewDelegate with as_glkviewdelegate(self) {
+///|
+pub impl IsGLKViewDelegate for GLKViewDelegate with fn as_glkviewdelegate(self) {
   self
 }
 
+///|
 pub extend GLKViewDelegate with IsGLKViewDelegate::{as_glkviewdelegate}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontrollerdelegate
 pub struct GLKViewControllerDelegate(Object)
 
-pub fn GLKViewControllerDelegate::from_object(obj : Object) -> GLKViewControllerDelegate {
+///|
+pub fn GLKViewControllerDelegate::from_object(
+  obj : Object,
+) -> GLKViewControllerDelegate {
   GLKViewControllerDelegate(obj)
 }
 
-pub fn GLKViewControllerDelegate::as_object(self : GLKViewControllerDelegate) -> Object {
+///|
+pub fn GLKViewControllerDelegate::as_object(
+  self : GLKViewControllerDelegate,
+) -> Object {
   self.0
 }
 
-pub fn GLKViewControllerDelegate::adopt(p : NullableObject) -> GLKViewControllerDelegate? {
+///|
+pub fn GLKViewControllerDelegate::adopt(
+  p : NullableObject,
+) -> GLKViewControllerDelegate? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(GLKViewControllerDelegate::from_object(o))
   }
 }
 
+///|
 pub fn GLKViewControllerDelegate::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKViewControllerDelegate"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"GLKViewControllerDelegate"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKViewControllerDelegate::cast(x : S) -> GLKViewControllerDelegate? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKViewControllerDelegate::cast(
+  x : S,
+) -> GLKViewControllerDelegate? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKViewControllerDelegate with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKViewControllerDelegate with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKViewControllerDelegate with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKViewControllerDelegate with fn from_object(
+  obj,
+) {
   GLKViewControllerDelegate::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKViewControllerDelegate with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKViewControllerDelegate with fn static_class() {
   GLKViewControllerDelegate::static_class()
 }
 
+///|
 pub extend GLKViewControllerDelegate with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKViewControllerDelegate with equal(self, other) {
+///|
+pub impl Eq for GLKViewControllerDelegate with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKViewControllerDelegate with Eq::{equal, not_equal}
 
-pub impl Hash for GLKViewControllerDelegate with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKViewControllerDelegate with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKViewControllerDelegate with Hash::{hash_combine, hash}
 
-pub impl Show for GLKViewControllerDelegate with output(self, logger) {
+///|
+pub impl Show for GLKViewControllerDelegate with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKViewControllerDelegate with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKViewControllerDelegate {
-  as_glkviewcontrollerdelegate(Self) -> GLKViewControllerDelegate
+  fn as_glkviewcontrollerdelegate(Self) -> GLKViewControllerDelegate
 }
 
-pub impl IsGLKViewControllerDelegate for GLKViewControllerDelegate with as_glkviewcontrollerdelegate(self) {
+///|
+pub impl IsGLKViewControllerDelegate for GLKViewControllerDelegate with fn as_glkviewcontrollerdelegate(
+  self,
+) {
   self
 }
 
-pub extend GLKViewControllerDelegate with IsGLKViewControllerDelegate::{as_glkviewcontrollerdelegate}
+///|
+pub extend GLKViewControllerDelegate with IsGLKViewControllerDelegate::{
+  as_glkviewcontrollerdelegate,
+}
 
 ///|
 /// Allocator passed to MDLAsset init method to load vertex and index data directly into OpenGL buffer object
@@ -214,80 +291,123 @@ pub extend GLKViewControllerDelegate with IsGLKViewControllerDelegate::{as_glkvi
 /// Docs: https://developer.apple.com/documentation/glkit/glkmeshbufferallocator
 pub struct GLKMeshBufferAllocator(Object)
 
-pub fn GLKMeshBufferAllocator::from_object(obj : Object) -> GLKMeshBufferAllocator {
+///|
+pub fn GLKMeshBufferAllocator::from_object(
+  obj : Object,
+) -> GLKMeshBufferAllocator {
   GLKMeshBufferAllocator(obj)
 }
 
-pub fn GLKMeshBufferAllocator::as_object(self : GLKMeshBufferAllocator) -> Object {
+///|
+pub fn GLKMeshBufferAllocator::as_object(
+  self : GLKMeshBufferAllocator,
+) -> Object {
   self.0
 }
 
-pub fn GLKMeshBufferAllocator::as_nsobject(self : GLKMeshBufferAllocator) -> @Foundation.NSObject {
+///|
+pub fn GLKMeshBufferAllocator::as_nsobject(
+  self : GLKMeshBufferAllocator,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn GLKMeshBufferAllocator::as_mdlmeshbufferallocator(self : GLKMeshBufferAllocator) -> @ModelIO.MDLMeshBufferAllocator {
+///|
+pub fn GLKMeshBufferAllocator::as_mdlmeshbufferallocator(
+  self : GLKMeshBufferAllocator,
+) -> @ModelIO.MDLMeshBufferAllocator {
   @ModelIO.MDLMeshBufferAllocator::from_object(self.as_object())
 }
 
-pub fn GLKMeshBufferAllocator::adopt(p : NullableObject) -> GLKMeshBufferAllocator? {
+///|
+pub fn GLKMeshBufferAllocator::adopt(
+  p : NullableObject,
+) -> GLKMeshBufferAllocator? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(GLKMeshBufferAllocator::from_object(o))
   }
 }
 
+///|
 pub fn GLKMeshBufferAllocator::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKMeshBufferAllocator::cast(x : S) -> GLKMeshBufferAllocator? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKMeshBufferAllocator::cast(
+  x : S,
+) -> GLKMeshBufferAllocator? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKMeshBufferAllocator with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKMeshBufferAllocator with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKMeshBufferAllocator with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKMeshBufferAllocator with fn from_object(
+  obj,
+) {
   GLKMeshBufferAllocator::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKMeshBufferAllocator with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKMeshBufferAllocator with fn static_class() {
   GLKMeshBufferAllocator::static_class()
 }
 
+///|
 pub extend GLKMeshBufferAllocator with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKMeshBufferAllocator with equal(self, other) {
+///|
+pub impl Eq for GLKMeshBufferAllocator with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKMeshBufferAllocator with Eq::{equal, not_equal}
 
-pub impl Hash for GLKMeshBufferAllocator with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKMeshBufferAllocator with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKMeshBufferAllocator with Hash::{hash_combine}
 
-pub impl Show for GLKMeshBufferAllocator with output(self, logger) {
+///|
+pub impl Show for GLKMeshBufferAllocator with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKMeshBufferAllocator with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKMeshBufferAllocator {
-  as_glkmeshbufferallocator(Self) -> GLKMeshBufferAllocator
+  fn as_glkmeshbufferallocator(Self) -> GLKMeshBufferAllocator
 }
 
-pub impl IsGLKMeshBufferAllocator for GLKMeshBufferAllocator with as_glkmeshbufferallocator(self) {
+///|
+pub impl IsGLKMeshBufferAllocator for GLKMeshBufferAllocator with fn as_glkmeshbufferallocator(
+  self,
+) {
   self
 }
 
-pub extend GLKMeshBufferAllocator with IsGLKMeshBufferAllocator::{as_glkmeshbufferallocator}
+///|
+pub extend GLKMeshBufferAllocator with IsGLKMeshBufferAllocator::{
+  as_glkmeshbufferallocator,
+}
 
-pub impl @Foundation.IsNSObject for GLKMeshBufferAllocator with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKMeshBufferAllocator with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -299,22 +419,29 @@ pub impl @Foundation.IsNSObject for GLKMeshBufferAllocator with as_nsobject(self
 /// Docs: https://developer.apple.com/documentation/glkit/glkmeshbuffer
 pub struct GLKMeshBuffer(Object)
 
+///|
 pub fn GLKMeshBuffer::from_object(obj : Object) -> GLKMeshBuffer {
   GLKMeshBuffer(obj)
 }
 
+///|
 pub fn GLKMeshBuffer::as_object(self : GLKMeshBuffer) -> Object {
   self.0
 }
 
+///|
 pub fn GLKMeshBuffer::as_nsobject(self : GLKMeshBuffer) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn GLKMeshBuffer::as_mdlmeshbuffer(self : GLKMeshBuffer) -> @ModelIO.MDLMeshBuffer {
+///|
+pub fn GLKMeshBuffer::as_mdlmeshbuffer(
+  self : GLKMeshBuffer,
+) -> @ModelIO.MDLMeshBuffer {
   @ModelIO.MDLMeshBuffer::from_object(self.as_object())
 }
 
+///|
 pub fn GLKMeshBuffer::adopt(p : NullableObject) -> GLKMeshBuffer? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -322,57 +449,75 @@ pub fn GLKMeshBuffer::adopt(p : NullableObject) -> GLKMeshBuffer? {
   }
 }
 
+///|
 pub fn GLKMeshBuffer::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKMeshBuffer::cast(x : S) -> GLKMeshBuffer? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKMeshBuffer::cast(
+  x : S,
+) -> GLKMeshBuffer? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKMeshBuffer with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKMeshBuffer with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKMeshBuffer with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKMeshBuffer with fn from_object(obj) {
   GLKMeshBuffer::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKMeshBuffer with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKMeshBuffer with fn static_class() {
   GLKMeshBuffer::static_class()
 }
 
+///|
 pub extend GLKMeshBuffer with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKMeshBuffer with equal(self, other) {
+///|
+pub impl Eq for GLKMeshBuffer with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKMeshBuffer with Eq::{equal, not_equal}
 
-pub impl Hash for GLKMeshBuffer with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKMeshBuffer with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKMeshBuffer with Hash::{hash_combine}
 
-pub impl Show for GLKMeshBuffer with output(self, logger) {
+///|
+pub impl Show for GLKMeshBuffer with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKMeshBuffer with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKMeshBuffer {
-  as_glkmeshbuffer(Self) -> GLKMeshBuffer
+  fn as_glkmeshbuffer(Self) -> GLKMeshBuffer
 }
 
-pub impl IsGLKMeshBuffer for GLKMeshBuffer with as_glkmeshbuffer(self) {
+///|
+pub impl IsGLKMeshBuffer for GLKMeshBuffer with fn as_glkmeshbuffer(self) {
   self
 }
 
+///|
 pub extend GLKMeshBuffer with IsGLKMeshBuffer::{as_glkmeshbuffer}
 
-pub impl @Foundation.IsNSObject for GLKMeshBuffer with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKMeshBuffer with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -380,18 +525,22 @@ pub impl @Foundation.IsNSObject for GLKMeshBuffer with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/glkit/glksubmesh
 pub struct GLKSubmesh(Object)
 
+///|
 pub fn GLKSubmesh::from_object(obj : Object) -> GLKSubmesh {
   GLKSubmesh(obj)
 }
 
+///|
 pub fn GLKSubmesh::as_object(self : GLKSubmesh) -> Object {
   self.0
 }
 
+///|
 pub fn GLKSubmesh::as_nsobject(self : GLKSubmesh) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn GLKSubmesh::adopt(p : NullableObject) -> GLKSubmesh? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -399,57 +548,73 @@ pub fn GLKSubmesh::adopt(p : NullableObject) -> GLKSubmesh? {
   }
 }
 
+///|
 pub fn GLKSubmesh::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKSubmesh"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] GLKSubmesh::cast(x : S) -> GLKSubmesh? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKSubmesh with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKSubmesh with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKSubmesh with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKSubmesh with fn from_object(obj) {
   GLKSubmesh::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKSubmesh with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKSubmesh with fn static_class() {
   GLKSubmesh::static_class()
 }
 
+///|
 pub extend GLKSubmesh with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKSubmesh with equal(self, other) {
+///|
+pub impl Eq for GLKSubmesh with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKSubmesh with Eq::{equal, not_equal}
 
-pub impl Hash for GLKSubmesh with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKSubmesh with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKSubmesh with Hash::{hash_combine}
 
-pub impl Show for GLKSubmesh with output(self, logger) {
+///|
+pub impl Show for GLKSubmesh with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKSubmesh with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKSubmesh {
-  as_glksubmesh(Self) -> GLKSubmesh
+  fn as_glksubmesh(Self) -> GLKSubmesh
 }
 
-pub impl IsGLKSubmesh for GLKSubmesh with as_glksubmesh(self) {
+///|
+pub impl IsGLKSubmesh for GLKSubmesh with fn as_glksubmesh(self) {
   self
 }
 
+///|
 pub extend GLKSubmesh with IsGLKSubmesh::{as_glksubmesh}
 
-pub impl @Foundation.IsNSObject for GLKSubmesh with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKSubmesh with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -457,18 +622,22 @@ pub impl @Foundation.IsNSObject for GLKSubmesh with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/glkit/glkmesh
 pub struct GLKMesh(Object)
 
+///|
 pub fn GLKMesh::from_object(obj : Object) -> GLKMesh {
   GLKMesh(obj)
 }
 
+///|
 pub fn GLKMesh::as_object(self : GLKMesh) -> Object {
   self.0
 }
 
+///|
 pub fn GLKMesh::as_nsobject(self : GLKMesh) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn GLKMesh::adopt(p : NullableObject) -> GLKMesh? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -476,57 +645,73 @@ pub fn GLKMesh::adopt(p : NullableObject) -> GLKMesh? {
   }
 }
 
+///|
 pub fn GLKMesh::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKMesh"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] GLKMesh::cast(x : S) -> GLKMesh? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKMesh with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKMesh with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKMesh with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKMesh with fn from_object(obj) {
   GLKMesh::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKMesh with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKMesh with fn static_class() {
   GLKMesh::static_class()
 }
 
+///|
 pub extend GLKMesh with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKMesh with equal(self, other) {
+///|
+pub impl Eq for GLKMesh with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKMesh with Eq::{equal, not_equal}
 
-pub impl Hash for GLKMesh with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKMesh with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKMesh with Hash::{hash_combine}
 
-pub impl Show for GLKMesh with output(self, logger) {
+///|
+pub impl Show for GLKMesh with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKMesh with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKMesh {
-  as_glkmesh(Self) -> GLKMesh
+  fn as_glkmesh(Self) -> GLKMesh
 }
 
-pub impl IsGLKMesh for GLKMesh with as_glkmesh(self) {
+///|
+pub impl IsGLKMesh for GLKMesh with fn as_glkmesh(self) {
   self
 }
 
+///|
 pub extend GLKMesh with IsGLKMesh::{as_glkmesh}
 
-pub impl @Foundation.IsNSObject for GLKMesh with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKMesh with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -534,18 +719,24 @@ pub impl @Foundation.IsNSObject for GLKMesh with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectproperty
 pub struct GLKEffectProperty(Object)
 
+///|
 pub fn GLKEffectProperty::from_object(obj : Object) -> GLKEffectProperty {
   GLKEffectProperty(obj)
 }
 
+///|
 pub fn GLKEffectProperty::as_object(self : GLKEffectProperty) -> Object {
   self.0
 }
 
-pub fn GLKEffectProperty::as_nsobject(self : GLKEffectProperty) -> @Foundation.NSObject {
+///|
+pub fn GLKEffectProperty::as_nsobject(
+  self : GLKEffectProperty,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn GLKEffectProperty::adopt(p : NullableObject) -> GLKEffectProperty? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -553,57 +744,77 @@ pub fn GLKEffectProperty::adopt(p : NullableObject) -> GLKEffectProperty? {
   }
 }
 
+///|
 pub fn GLKEffectProperty::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKEffectProperty"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectProperty::cast(x : S) -> GLKEffectProperty? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectProperty::cast(
+  x : S,
+) -> GLKEffectProperty? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectProperty with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectProperty with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectProperty with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectProperty with fn from_object(obj) {
   GLKEffectProperty::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectProperty with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectProperty with fn static_class() {
   GLKEffectProperty::static_class()
 }
 
+///|
 pub extend GLKEffectProperty with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKEffectProperty with equal(self, other) {
+///|
+pub impl Eq for GLKEffectProperty with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKEffectProperty with Eq::{equal, not_equal}
 
-pub impl Hash for GLKEffectProperty with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKEffectProperty with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKEffectProperty with Hash::{hash_combine}
 
-pub impl Show for GLKEffectProperty with output(self, logger) {
+///|
+pub impl Show for GLKEffectProperty with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKEffectProperty with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKEffectProperty {
-  as_glkeffectproperty(Self) -> GLKEffectProperty
+  fn as_glkeffectproperty(Self) -> GLKEffectProperty
 }
 
-pub impl IsGLKEffectProperty for GLKEffectProperty with as_glkeffectproperty(self) {
+///|
+pub impl IsGLKEffectProperty for GLKEffectProperty with fn as_glkeffectproperty(
+  self,
+) {
   self
 }
 
+///|
 pub extend GLKEffectProperty with IsGLKEffectProperty::{as_glkeffectproperty}
 
-pub impl @Foundation.IsNSObject for GLKEffectProperty with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKEffectProperty with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -611,84 +822,132 @@ pub impl @Foundation.IsNSObject for GLKEffectProperty with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytransform
 pub struct GLKEffectPropertyTransform(Object)
 
-pub fn GLKEffectPropertyTransform::from_object(obj : Object) -> GLKEffectPropertyTransform {
+///|
+pub fn GLKEffectPropertyTransform::from_object(
+  obj : Object,
+) -> GLKEffectPropertyTransform {
   GLKEffectPropertyTransform(obj)
 }
 
-pub fn GLKEffectPropertyTransform::as_object(self : GLKEffectPropertyTransform) -> Object {
+///|
+pub fn GLKEffectPropertyTransform::as_object(
+  self : GLKEffectPropertyTransform,
+) -> Object {
   self.0
 }
 
-pub fn GLKEffectPropertyTransform::as_glkeffectproperty(self : GLKEffectPropertyTransform) -> GLKEffectProperty {
+///|
+pub fn GLKEffectPropertyTransform::as_glkeffectproperty(
+  self : GLKEffectPropertyTransform,
+) -> GLKEffectProperty {
   GLKEffectProperty::from_object(self.0)
 }
 
-pub fn GLKEffectPropertyTransform::as_nsobject(self : GLKEffectPropertyTransform) -> @Foundation.NSObject {
+///|
+pub fn GLKEffectPropertyTransform::as_nsobject(
+  self : GLKEffectPropertyTransform,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn GLKEffectPropertyTransform::adopt(p : NullableObject) -> GLKEffectPropertyTransform? {
+///|
+pub fn GLKEffectPropertyTransform::adopt(
+  p : NullableObject,
+) -> GLKEffectPropertyTransform? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(GLKEffectPropertyTransform::from_object(o))
   }
 }
 
+///|
 pub fn GLKEffectPropertyTransform::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyTransform::cast(x : S) -> GLKEffectPropertyTransform? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyTransform::cast(
+  x : S,
+) -> GLKEffectPropertyTransform? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTransform with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTransform with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTransform with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTransform with fn from_object(
+  obj,
+) {
   GLKEffectPropertyTransform::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTransform with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTransform with fn static_class() {
   GLKEffectPropertyTransform::static_class()
 }
 
+///|
 pub extend GLKEffectPropertyTransform with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKEffectPropertyTransform with equal(self, other) {
+///|
+pub impl Eq for GLKEffectPropertyTransform with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKEffectPropertyTransform with Eq::{equal, not_equal}
 
-pub impl Hash for GLKEffectPropertyTransform with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKEffectPropertyTransform with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyTransform with Hash::{hash_combine}
 
-pub impl Show for GLKEffectPropertyTransform with output(self, logger) {
+///|
+pub impl Show for GLKEffectPropertyTransform with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyTransform with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKEffectPropertyTransform {
-  as_glkeffectpropertytransform(Self) -> GLKEffectPropertyTransform
+  fn as_glkeffectpropertytransform(Self) -> GLKEffectPropertyTransform
 }
 
-pub impl IsGLKEffectPropertyTransform for GLKEffectPropertyTransform with as_glkeffectpropertytransform(self) {
+///|
+pub impl IsGLKEffectPropertyTransform for GLKEffectPropertyTransform with fn as_glkeffectpropertytransform(
+  self,
+) {
   self
 }
 
-pub extend GLKEffectPropertyTransform with IsGLKEffectPropertyTransform::{as_glkeffectpropertytransform}
+///|
+pub extend GLKEffectPropertyTransform with IsGLKEffectPropertyTransform::{
+  as_glkeffectpropertytransform,
+}
 
-pub impl IsGLKEffectProperty for GLKEffectPropertyTransform with as_glkeffectproperty(self) {
+///|
+pub impl IsGLKEffectProperty for GLKEffectPropertyTransform with fn as_glkeffectproperty(
+  self,
+) {
   self.as_glkeffectproperty()
 }
 
-pub impl @Foundation.IsNSObject for GLKEffectPropertyTransform with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKEffectPropertyTransform with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -696,84 +955,130 @@ pub impl @Foundation.IsNSObject for GLKEffectPropertyTransform with as_nsobject(
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight
 pub struct GLKEffectPropertyLight(Object)
 
-pub fn GLKEffectPropertyLight::from_object(obj : Object) -> GLKEffectPropertyLight {
+///|
+pub fn GLKEffectPropertyLight::from_object(
+  obj : Object,
+) -> GLKEffectPropertyLight {
   GLKEffectPropertyLight(obj)
 }
 
-pub fn GLKEffectPropertyLight::as_object(self : GLKEffectPropertyLight) -> Object {
+///|
+pub fn GLKEffectPropertyLight::as_object(
+  self : GLKEffectPropertyLight,
+) -> Object {
   self.0
 }
 
-pub fn GLKEffectPropertyLight::as_glkeffectproperty(self : GLKEffectPropertyLight) -> GLKEffectProperty {
+///|
+pub fn GLKEffectPropertyLight::as_glkeffectproperty(
+  self : GLKEffectPropertyLight,
+) -> GLKEffectProperty {
   GLKEffectProperty::from_object(self.0)
 }
 
-pub fn GLKEffectPropertyLight::as_nsobject(self : GLKEffectPropertyLight) -> @Foundation.NSObject {
+///|
+pub fn GLKEffectPropertyLight::as_nsobject(
+  self : GLKEffectPropertyLight,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn GLKEffectPropertyLight::adopt(p : NullableObject) -> GLKEffectPropertyLight? {
+///|
+pub fn GLKEffectPropertyLight::adopt(
+  p : NullableObject,
+) -> GLKEffectPropertyLight? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(GLKEffectPropertyLight::from_object(o))
   }
 }
 
+///|
 pub fn GLKEffectPropertyLight::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyLight::cast(x : S) -> GLKEffectPropertyLight? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyLight::cast(
+  x : S,
+) -> GLKEffectPropertyLight? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyLight with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyLight with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyLight with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyLight with fn from_object(
+  obj,
+) {
   GLKEffectPropertyLight::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyLight with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyLight with fn static_class() {
   GLKEffectPropertyLight::static_class()
 }
 
+///|
 pub extend GLKEffectPropertyLight with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKEffectPropertyLight with equal(self, other) {
+///|
+pub impl Eq for GLKEffectPropertyLight with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKEffectPropertyLight with Eq::{equal, not_equal}
 
-pub impl Hash for GLKEffectPropertyLight with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKEffectPropertyLight with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyLight with Hash::{hash_combine}
 
-pub impl Show for GLKEffectPropertyLight with output(self, logger) {
+///|
+pub impl Show for GLKEffectPropertyLight with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyLight with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKEffectPropertyLight {
-  as_glkeffectpropertylight(Self) -> GLKEffectPropertyLight
+  fn as_glkeffectpropertylight(Self) -> GLKEffectPropertyLight
 }
 
-pub impl IsGLKEffectPropertyLight for GLKEffectPropertyLight with as_glkeffectpropertylight(self) {
+///|
+pub impl IsGLKEffectPropertyLight for GLKEffectPropertyLight with fn as_glkeffectpropertylight(
+  self,
+) {
   self
 }
 
-pub extend GLKEffectPropertyLight with IsGLKEffectPropertyLight::{as_glkeffectpropertylight}
+///|
+pub extend GLKEffectPropertyLight with IsGLKEffectPropertyLight::{
+  as_glkeffectpropertylight,
+}
 
-pub impl IsGLKEffectProperty for GLKEffectPropertyLight with as_glkeffectproperty(self) {
+///|
+pub impl IsGLKEffectProperty for GLKEffectPropertyLight with fn as_glkeffectproperty(
+  self,
+) {
   self.as_glkeffectproperty()
 }
 
-pub impl @Foundation.IsNSObject for GLKEffectPropertyLight with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKEffectPropertyLight with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -781,84 +1086,132 @@ pub impl @Foundation.IsNSObject for GLKEffectPropertyLight with as_nsobject(self
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial
 pub struct GLKEffectPropertyMaterial(Object)
 
-pub fn GLKEffectPropertyMaterial::from_object(obj : Object) -> GLKEffectPropertyMaterial {
+///|
+pub fn GLKEffectPropertyMaterial::from_object(
+  obj : Object,
+) -> GLKEffectPropertyMaterial {
   GLKEffectPropertyMaterial(obj)
 }
 
-pub fn GLKEffectPropertyMaterial::as_object(self : GLKEffectPropertyMaterial) -> Object {
+///|
+pub fn GLKEffectPropertyMaterial::as_object(
+  self : GLKEffectPropertyMaterial,
+) -> Object {
   self.0
 }
 
-pub fn GLKEffectPropertyMaterial::as_glkeffectproperty(self : GLKEffectPropertyMaterial) -> GLKEffectProperty {
+///|
+pub fn GLKEffectPropertyMaterial::as_glkeffectproperty(
+  self : GLKEffectPropertyMaterial,
+) -> GLKEffectProperty {
   GLKEffectProperty::from_object(self.0)
 }
 
-pub fn GLKEffectPropertyMaterial::as_nsobject(self : GLKEffectPropertyMaterial) -> @Foundation.NSObject {
+///|
+pub fn GLKEffectPropertyMaterial::as_nsobject(
+  self : GLKEffectPropertyMaterial,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn GLKEffectPropertyMaterial::adopt(p : NullableObject) -> GLKEffectPropertyMaterial? {
+///|
+pub fn GLKEffectPropertyMaterial::adopt(
+  p : NullableObject,
+) -> GLKEffectPropertyMaterial? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(GLKEffectPropertyMaterial::from_object(o))
   }
 }
 
+///|
 pub fn GLKEffectPropertyMaterial::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyMaterial::cast(x : S) -> GLKEffectPropertyMaterial? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyMaterial::cast(
+  x : S,
+) -> GLKEffectPropertyMaterial? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyMaterial with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyMaterial with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyMaterial with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyMaterial with fn from_object(
+  obj,
+) {
   GLKEffectPropertyMaterial::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyMaterial with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyMaterial with fn static_class() {
   GLKEffectPropertyMaterial::static_class()
 }
 
+///|
 pub extend GLKEffectPropertyMaterial with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKEffectPropertyMaterial with equal(self, other) {
+///|
+pub impl Eq for GLKEffectPropertyMaterial with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKEffectPropertyMaterial with Eq::{equal, not_equal}
 
-pub impl Hash for GLKEffectPropertyMaterial with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKEffectPropertyMaterial with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyMaterial with Hash::{hash_combine}
 
-pub impl Show for GLKEffectPropertyMaterial with output(self, logger) {
+///|
+pub impl Show for GLKEffectPropertyMaterial with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyMaterial with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKEffectPropertyMaterial {
-  as_glkeffectpropertymaterial(Self) -> GLKEffectPropertyMaterial
+  fn as_glkeffectpropertymaterial(Self) -> GLKEffectPropertyMaterial
 }
 
-pub impl IsGLKEffectPropertyMaterial for GLKEffectPropertyMaterial with as_glkeffectpropertymaterial(self) {
+///|
+pub impl IsGLKEffectPropertyMaterial for GLKEffectPropertyMaterial with fn as_glkeffectpropertymaterial(
+  self,
+) {
   self
 }
 
-pub extend GLKEffectPropertyMaterial with IsGLKEffectPropertyMaterial::{as_glkeffectpropertymaterial}
+///|
+pub extend GLKEffectPropertyMaterial with IsGLKEffectPropertyMaterial::{
+  as_glkeffectpropertymaterial,
+}
 
-pub impl IsGLKEffectProperty for GLKEffectPropertyMaterial with as_glkeffectproperty(self) {
+///|
+pub impl IsGLKEffectProperty for GLKEffectPropertyMaterial with fn as_glkeffectproperty(
+  self,
+) {
   self.as_glkeffectproperty()
 }
 
-pub impl @Foundation.IsNSObject for GLKEffectPropertyMaterial with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKEffectPropertyMaterial with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -866,84 +1219,132 @@ pub impl @Foundation.IsNSObject for GLKEffectPropertyMaterial with as_nsobject(s
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytexture
 pub struct GLKEffectPropertyTexture(Object)
 
-pub fn GLKEffectPropertyTexture::from_object(obj : Object) -> GLKEffectPropertyTexture {
+///|
+pub fn GLKEffectPropertyTexture::from_object(
+  obj : Object,
+) -> GLKEffectPropertyTexture {
   GLKEffectPropertyTexture(obj)
 }
 
-pub fn GLKEffectPropertyTexture::as_object(self : GLKEffectPropertyTexture) -> Object {
+///|
+pub fn GLKEffectPropertyTexture::as_object(
+  self : GLKEffectPropertyTexture,
+) -> Object {
   self.0
 }
 
-pub fn GLKEffectPropertyTexture::as_glkeffectproperty(self : GLKEffectPropertyTexture) -> GLKEffectProperty {
+///|
+pub fn GLKEffectPropertyTexture::as_glkeffectproperty(
+  self : GLKEffectPropertyTexture,
+) -> GLKEffectProperty {
   GLKEffectProperty::from_object(self.0)
 }
 
-pub fn GLKEffectPropertyTexture::as_nsobject(self : GLKEffectPropertyTexture) -> @Foundation.NSObject {
+///|
+pub fn GLKEffectPropertyTexture::as_nsobject(
+  self : GLKEffectPropertyTexture,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn GLKEffectPropertyTexture::adopt(p : NullableObject) -> GLKEffectPropertyTexture? {
+///|
+pub fn GLKEffectPropertyTexture::adopt(
+  p : NullableObject,
+) -> GLKEffectPropertyTexture? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(GLKEffectPropertyTexture::from_object(o))
   }
 }
 
+///|
 pub fn GLKEffectPropertyTexture::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyTexture::cast(x : S) -> GLKEffectPropertyTexture? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyTexture::cast(
+  x : S,
+) -> GLKEffectPropertyTexture? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTexture with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTexture with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTexture with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTexture with fn from_object(
+  obj,
+) {
   GLKEffectPropertyTexture::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTexture with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTexture with fn static_class() {
   GLKEffectPropertyTexture::static_class()
 }
 
+///|
 pub extend GLKEffectPropertyTexture with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKEffectPropertyTexture with equal(self, other) {
+///|
+pub impl Eq for GLKEffectPropertyTexture with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKEffectPropertyTexture with Eq::{equal, not_equal}
 
-pub impl Hash for GLKEffectPropertyTexture with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKEffectPropertyTexture with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyTexture with Hash::{hash_combine}
 
-pub impl Show for GLKEffectPropertyTexture with output(self, logger) {
+///|
+pub impl Show for GLKEffectPropertyTexture with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyTexture with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKEffectPropertyTexture {
-  as_glkeffectpropertytexture(Self) -> GLKEffectPropertyTexture
+  fn as_glkeffectpropertytexture(Self) -> GLKEffectPropertyTexture
 }
 
-pub impl IsGLKEffectPropertyTexture for GLKEffectPropertyTexture with as_glkeffectpropertytexture(self) {
+///|
+pub impl IsGLKEffectPropertyTexture for GLKEffectPropertyTexture with fn as_glkeffectpropertytexture(
+  self,
+) {
   self
 }
 
-pub extend GLKEffectPropertyTexture with IsGLKEffectPropertyTexture::{as_glkeffectpropertytexture}
+///|
+pub extend GLKEffectPropertyTexture with IsGLKEffectPropertyTexture::{
+  as_glkeffectpropertytexture,
+}
 
-pub impl IsGLKEffectProperty for GLKEffectPropertyTexture with as_glkeffectproperty(self) {
+///|
+pub impl IsGLKEffectProperty for GLKEffectPropertyTexture with fn as_glkeffectproperty(
+  self,
+) {
   self.as_glkeffectproperty()
 }
 
-pub impl @Foundation.IsNSObject for GLKEffectPropertyTexture with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKEffectPropertyTexture with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -951,22 +1352,31 @@ pub impl @Foundation.IsNSObject for GLKEffectPropertyTexture with as_nsobject(se
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog
 pub struct GLKEffectPropertyFog(Object)
 
+///|
 pub fn GLKEffectPropertyFog::from_object(obj : Object) -> GLKEffectPropertyFog {
   GLKEffectPropertyFog(obj)
 }
 
+///|
 pub fn GLKEffectPropertyFog::as_object(self : GLKEffectPropertyFog) -> Object {
   self.0
 }
 
-pub fn GLKEffectPropertyFog::as_glkeffectproperty(self : GLKEffectPropertyFog) -> GLKEffectProperty {
+///|
+pub fn GLKEffectPropertyFog::as_glkeffectproperty(
+  self : GLKEffectPropertyFog,
+) -> GLKEffectProperty {
   GLKEffectProperty::from_object(self.0)
 }
 
-pub fn GLKEffectPropertyFog::as_nsobject(self : GLKEffectPropertyFog) -> @Foundation.NSObject {
+///|
+pub fn GLKEffectPropertyFog::as_nsobject(
+  self : GLKEffectPropertyFog,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn GLKEffectPropertyFog::adopt(p : NullableObject) -> GLKEffectPropertyFog? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -974,61 +1384,92 @@ pub fn GLKEffectPropertyFog::adopt(p : NullableObject) -> GLKEffectPropertyFog? 
   }
 }
 
+///|
 pub fn GLKEffectPropertyFog::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyFog::cast(x : S) -> GLKEffectPropertyFog? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyFog::cast(
+  x : S,
+) -> GLKEffectPropertyFog? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyFog with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyFog with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyFog with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyFog with fn from_object(
+  obj,
+) {
   GLKEffectPropertyFog::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyFog with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyFog with fn static_class() {
   GLKEffectPropertyFog::static_class()
 }
 
+///|
 pub extend GLKEffectPropertyFog with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKEffectPropertyFog with equal(self, other) {
+///|
+pub impl Eq for GLKEffectPropertyFog with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKEffectPropertyFog with Eq::{equal, not_equal}
 
-pub impl Hash for GLKEffectPropertyFog with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKEffectPropertyFog with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyFog with Hash::{hash_combine}
 
-pub impl Show for GLKEffectPropertyFog with output(self, logger) {
+///|
+pub impl Show for GLKEffectPropertyFog with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKEffectPropertyFog with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKEffectPropertyFog {
-  as_glkeffectpropertyfog(Self) -> GLKEffectPropertyFog
+  fn as_glkeffectpropertyfog(Self) -> GLKEffectPropertyFog
 }
 
-pub impl IsGLKEffectPropertyFog for GLKEffectPropertyFog with as_glkeffectpropertyfog(self) {
+///|
+pub impl IsGLKEffectPropertyFog for GLKEffectPropertyFog with fn as_glkeffectpropertyfog(
+  self,
+) {
   self
 }
 
-pub extend GLKEffectPropertyFog with IsGLKEffectPropertyFog::{as_glkeffectpropertyfog}
+///|
+pub extend GLKEffectPropertyFog with IsGLKEffectPropertyFog::{
+  as_glkeffectpropertyfog,
+}
 
-pub impl IsGLKEffectProperty for GLKEffectPropertyFog with as_glkeffectproperty(self) {
+///|
+pub impl IsGLKEffectProperty for GLKEffectPropertyFog with fn as_glkeffectproperty(
+  self,
+) {
   self.as_glkeffectproperty()
 }
 
-pub impl @Foundation.IsNSObject for GLKEffectPropertyFog with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKEffectPropertyFog with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -1036,22 +1477,27 @@ pub impl @Foundation.IsNSObject for GLKEffectPropertyFog with as_nsobject(self) 
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect
 pub struct GLKBaseEffect(Object)
 
+///|
 pub fn GLKBaseEffect::from_object(obj : Object) -> GLKBaseEffect {
   GLKBaseEffect(obj)
 }
 
+///|
 pub fn GLKBaseEffect::as_object(self : GLKBaseEffect) -> Object {
   self.0
 }
 
+///|
 pub fn GLKBaseEffect::as_nsobject(self : GLKBaseEffect) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn GLKBaseEffect::as_glknamedeffect(self : GLKBaseEffect) -> GLKNamedEffect {
   GLKNamedEffect::from_object(self.as_object())
 }
 
+///|
 pub fn GLKBaseEffect::adopt(p : NullableObject) -> GLKBaseEffect? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1059,57 +1505,75 @@ pub fn GLKBaseEffect::adopt(p : NullableObject) -> GLKBaseEffect? {
   }
 }
 
+///|
 pub fn GLKBaseEffect::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKBaseEffect"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKBaseEffect::cast(x : S) -> GLKBaseEffect? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKBaseEffect::cast(
+  x : S,
+) -> GLKBaseEffect? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKBaseEffect with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKBaseEffect with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKBaseEffect with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKBaseEffect with fn from_object(obj) {
   GLKBaseEffect::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKBaseEffect with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKBaseEffect with fn static_class() {
   GLKBaseEffect::static_class()
 }
 
+///|
 pub extend GLKBaseEffect with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKBaseEffect with equal(self, other) {
+///|
+pub impl Eq for GLKBaseEffect with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKBaseEffect with Eq::{equal, not_equal}
 
-pub impl Hash for GLKBaseEffect with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKBaseEffect with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKBaseEffect with Hash::{hash_combine}
 
-pub impl Show for GLKBaseEffect with output(self, logger) {
+///|
+pub impl Show for GLKBaseEffect with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKBaseEffect with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKBaseEffect {
-  as_glkbaseeffect(Self) -> GLKBaseEffect
+  fn as_glkbaseeffect(Self) -> GLKBaseEffect
 }
 
-pub impl IsGLKBaseEffect for GLKBaseEffect with as_glkbaseeffect(self) {
+///|
+pub impl IsGLKBaseEffect for GLKBaseEffect with fn as_glkbaseeffect(self) {
   self
 }
 
+///|
 pub extend GLKBaseEffect with IsGLKBaseEffect::{as_glkbaseeffect}
 
-pub impl @Foundation.IsNSObject for GLKBaseEffect with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKBaseEffect with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1117,88 +1581,137 @@ pub impl @Foundation.IsNSObject for GLKBaseEffect with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/glkit/glkreflectionmapeffect
 pub struct GLKReflectionMapEffect(Object)
 
-pub fn GLKReflectionMapEffect::from_object(obj : Object) -> GLKReflectionMapEffect {
+///|
+pub fn GLKReflectionMapEffect::from_object(
+  obj : Object,
+) -> GLKReflectionMapEffect {
   GLKReflectionMapEffect(obj)
 }
 
-pub fn GLKReflectionMapEffect::as_object(self : GLKReflectionMapEffect) -> Object {
+///|
+pub fn GLKReflectionMapEffect::as_object(
+  self : GLKReflectionMapEffect,
+) -> Object {
   self.0
 }
 
-pub fn GLKReflectionMapEffect::as_glkbaseeffect(self : GLKReflectionMapEffect) -> GLKBaseEffect {
+///|
+pub fn GLKReflectionMapEffect::as_glkbaseeffect(
+  self : GLKReflectionMapEffect,
+) -> GLKBaseEffect {
   GLKBaseEffect::from_object(self.0)
 }
 
-pub fn GLKReflectionMapEffect::as_nsobject(self : GLKReflectionMapEffect) -> @Foundation.NSObject {
+///|
+pub fn GLKReflectionMapEffect::as_nsobject(
+  self : GLKReflectionMapEffect,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn GLKReflectionMapEffect::as_glknamedeffect(self : GLKReflectionMapEffect) -> GLKNamedEffect {
+///|
+pub fn GLKReflectionMapEffect::as_glknamedeffect(
+  self : GLKReflectionMapEffect,
+) -> GLKNamedEffect {
   GLKNamedEffect::from_object(self.as_object())
 }
 
-pub fn GLKReflectionMapEffect::adopt(p : NullableObject) -> GLKReflectionMapEffect? {
+///|
+pub fn GLKReflectionMapEffect::adopt(
+  p : NullableObject,
+) -> GLKReflectionMapEffect? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(GLKReflectionMapEffect::from_object(o))
   }
 }
 
+///|
 pub fn GLKReflectionMapEffect::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKReflectionMapEffect::cast(x : S) -> GLKReflectionMapEffect? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKReflectionMapEffect::cast(
+  x : S,
+) -> GLKReflectionMapEffect? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKReflectionMapEffect with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKReflectionMapEffect with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKReflectionMapEffect with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKReflectionMapEffect with fn from_object(
+  obj,
+) {
   GLKReflectionMapEffect::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKReflectionMapEffect with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKReflectionMapEffect with fn static_class() {
   GLKReflectionMapEffect::static_class()
 }
 
+///|
 pub extend GLKReflectionMapEffect with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKReflectionMapEffect with equal(self, other) {
+///|
+pub impl Eq for GLKReflectionMapEffect with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKReflectionMapEffect with Eq::{equal, not_equal}
 
-pub impl Hash for GLKReflectionMapEffect with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKReflectionMapEffect with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKReflectionMapEffect with Hash::{hash_combine}
 
-pub impl Show for GLKReflectionMapEffect with output(self, logger) {
+///|
+pub impl Show for GLKReflectionMapEffect with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKReflectionMapEffect with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKReflectionMapEffect {
-  as_glkreflectionmapeffect(Self) -> GLKReflectionMapEffect
+  fn as_glkreflectionmapeffect(Self) -> GLKReflectionMapEffect
 }
 
-pub impl IsGLKReflectionMapEffect for GLKReflectionMapEffect with as_glkreflectionmapeffect(self) {
+///|
+pub impl IsGLKReflectionMapEffect for GLKReflectionMapEffect with fn as_glkreflectionmapeffect(
+  self,
+) {
   self
 }
 
-pub extend GLKReflectionMapEffect with IsGLKReflectionMapEffect::{as_glkreflectionmapeffect}
+///|
+pub extend GLKReflectionMapEffect with IsGLKReflectionMapEffect::{
+  as_glkreflectionmapeffect,
+}
 
-pub impl IsGLKBaseEffect for GLKReflectionMapEffect with as_glkbaseeffect(self) {
+///|
+pub impl IsGLKBaseEffect for GLKReflectionMapEffect with fn as_glkbaseeffect(
+  self,
+) {
   self.as_glkbaseeffect()
 }
 
-pub impl @Foundation.IsNSObject for GLKReflectionMapEffect with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKReflectionMapEffect with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -1206,22 +1719,31 @@ pub impl @Foundation.IsNSObject for GLKReflectionMapEffect with as_nsobject(self
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect
 pub struct GLKSkyboxEffect(Object)
 
+///|
 pub fn GLKSkyboxEffect::from_object(obj : Object) -> GLKSkyboxEffect {
   GLKSkyboxEffect(obj)
 }
 
+///|
 pub fn GLKSkyboxEffect::as_object(self : GLKSkyboxEffect) -> Object {
   self.0
 }
 
-pub fn GLKSkyboxEffect::as_nsobject(self : GLKSkyboxEffect) -> @Foundation.NSObject {
+///|
+pub fn GLKSkyboxEffect::as_nsobject(
+  self : GLKSkyboxEffect,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn GLKSkyboxEffect::as_glknamedeffect(self : GLKSkyboxEffect) -> GLKNamedEffect {
+///|
+pub fn GLKSkyboxEffect::as_glknamedeffect(
+  self : GLKSkyboxEffect,
+) -> GLKNamedEffect {
   GLKNamedEffect::from_object(self.as_object())
 }
 
+///|
 pub fn GLKSkyboxEffect::adopt(p : NullableObject) -> GLKSkyboxEffect? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1229,57 +1751,75 @@ pub fn GLKSkyboxEffect::adopt(p : NullableObject) -> GLKSkyboxEffect? {
   }
 }
 
+///|
 pub fn GLKSkyboxEffect::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKSkyboxEffect::cast(x : S) -> GLKSkyboxEffect? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKSkyboxEffect::cast(
+  x : S,
+) -> GLKSkyboxEffect? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKSkyboxEffect with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKSkyboxEffect with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKSkyboxEffect with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKSkyboxEffect with fn from_object(obj) {
   GLKSkyboxEffect::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKSkyboxEffect with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKSkyboxEffect with fn static_class() {
   GLKSkyboxEffect::static_class()
 }
 
+///|
 pub extend GLKSkyboxEffect with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKSkyboxEffect with equal(self, other) {
+///|
+pub impl Eq for GLKSkyboxEffect with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKSkyboxEffect with Eq::{equal, not_equal}
 
-pub impl Hash for GLKSkyboxEffect with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKSkyboxEffect with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKSkyboxEffect with Hash::{hash_combine}
 
-pub impl Show for GLKSkyboxEffect with output(self, logger) {
+///|
+pub impl Show for GLKSkyboxEffect with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKSkyboxEffect with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKSkyboxEffect {
-  as_glkskyboxeffect(Self) -> GLKSkyboxEffect
+  fn as_glkskyboxeffect(Self) -> GLKSkyboxEffect
 }
 
-pub impl IsGLKSkyboxEffect for GLKSkyboxEffect with as_glkskyboxeffect(self) {
+///|
+pub impl IsGLKSkyboxEffect for GLKSkyboxEffect with fn as_glkskyboxeffect(self) {
   self
 }
 
+///|
 pub extend GLKSkyboxEffect with IsGLKSkyboxEffect::{as_glkskyboxeffect}
 
-pub impl @Foundation.IsNSObject for GLKSkyboxEffect with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKSkyboxEffect with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1287,18 +1827,24 @@ pub impl @Foundation.IsNSObject for GLKSkyboxEffect with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo
 pub struct GLKTextureInfo(Object)
 
+///|
 pub fn GLKTextureInfo::from_object(obj : Object) -> GLKTextureInfo {
   GLKTextureInfo(obj)
 }
 
+///|
 pub fn GLKTextureInfo::as_object(self : GLKTextureInfo) -> Object {
   self.0
 }
 
-pub fn GLKTextureInfo::as_nsobject(self : GLKTextureInfo) -> @Foundation.NSObject {
+///|
+pub fn GLKTextureInfo::as_nsobject(
+  self : GLKTextureInfo,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn GLKTextureInfo::adopt(p : NullableObject) -> GLKTextureInfo? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1306,57 +1852,75 @@ pub fn GLKTextureInfo::adopt(p : NullableObject) -> GLKTextureInfo? {
   }
 }
 
+///|
 pub fn GLKTextureInfo::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKTextureInfo"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKTextureInfo::cast(x : S) -> GLKTextureInfo? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKTextureInfo::cast(
+  x : S,
+) -> GLKTextureInfo? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKTextureInfo with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKTextureInfo with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKTextureInfo with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKTextureInfo with fn from_object(obj) {
   GLKTextureInfo::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKTextureInfo with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKTextureInfo with fn static_class() {
   GLKTextureInfo::static_class()
 }
 
+///|
 pub extend GLKTextureInfo with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKTextureInfo with equal(self, other) {
+///|
+pub impl Eq for GLKTextureInfo with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKTextureInfo with Eq::{equal, not_equal}
 
-pub impl Hash for GLKTextureInfo with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKTextureInfo with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKTextureInfo with Hash::{hash_combine}
 
-pub impl Show for GLKTextureInfo with output(self, logger) {
+///|
+pub impl Show for GLKTextureInfo with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKTextureInfo with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKTextureInfo {
-  as_glktextureinfo(Self) -> GLKTextureInfo
+  fn as_glktextureinfo(Self) -> GLKTextureInfo
 }
 
-pub impl IsGLKTextureInfo for GLKTextureInfo with as_glktextureinfo(self) {
+///|
+pub impl IsGLKTextureInfo for GLKTextureInfo with fn as_glktextureinfo(self) {
   self
 }
 
+///|
 pub extend GLKTextureInfo with IsGLKTextureInfo::{as_glktextureinfo}
 
-pub impl @Foundation.IsNSObject for GLKTextureInfo with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKTextureInfo with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1364,18 +1928,24 @@ pub impl @Foundation.IsNSObject for GLKTextureInfo with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader
 pub struct GLKTextureLoader(Object)
 
+///|
 pub fn GLKTextureLoader::from_object(obj : Object) -> GLKTextureLoader {
   GLKTextureLoader(obj)
 }
 
+///|
 pub fn GLKTextureLoader::as_object(self : GLKTextureLoader) -> Object {
   self.0
 }
 
-pub fn GLKTextureLoader::as_nsobject(self : GLKTextureLoader) -> @Foundation.NSObject {
+///|
+pub fn GLKTextureLoader::as_nsobject(
+  self : GLKTextureLoader,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn GLKTextureLoader::adopt(p : NullableObject) -> GLKTextureLoader? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1383,57 +1953,77 @@ pub fn GLKTextureLoader::adopt(p : NullableObject) -> GLKTextureLoader? {
   }
 }
 
+///|
 pub fn GLKTextureLoader::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKTextureLoader"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKTextureLoader::cast(x : S) -> GLKTextureLoader? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKTextureLoader::cast(
+  x : S,
+) -> GLKTextureLoader? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKTextureLoader with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKTextureLoader with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKTextureLoader with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKTextureLoader with fn from_object(obj) {
   GLKTextureLoader::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKTextureLoader with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKTextureLoader with fn static_class() {
   GLKTextureLoader::static_class()
 }
 
+///|
 pub extend GLKTextureLoader with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKTextureLoader with equal(self, other) {
+///|
+pub impl Eq for GLKTextureLoader with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKTextureLoader with Eq::{equal, not_equal}
 
-pub impl Hash for GLKTextureLoader with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKTextureLoader with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKTextureLoader with Hash::{hash_combine}
 
-pub impl Show for GLKTextureLoader with output(self, logger) {
+///|
+pub impl Show for GLKTextureLoader with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKTextureLoader with Show::{output, to_string}
 
+///|
 pub(open) trait IsGLKTextureLoader {
-  as_glktextureloader(Self) -> GLKTextureLoader
+  fn as_glktextureloader(Self) -> GLKTextureLoader
 }
 
-pub impl IsGLKTextureLoader for GLKTextureLoader with as_glktextureloader(self) {
+///|
+pub impl IsGLKTextureLoader for GLKTextureLoader with fn as_glktextureloader(
+  self,
+) {
   self
 }
 
+///|
 pub extend GLKTextureLoader with IsGLKTextureLoader::{as_glktextureloader}
 
-pub impl @Foundation.IsNSObject for GLKTextureLoader with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKTextureLoader with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1441,30 +2031,37 @@ pub impl @Foundation.IsNSObject for GLKTextureLoader with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/glkit/glkview
 pub struct GLKView(Object)
 
+///|
 pub fn GLKView::from_object(obj : Object) -> GLKView {
   GLKView(obj)
 }
 
+///|
 pub fn GLKView::as_object(self : GLKView) -> Object {
   self.0
 }
 
+///|
 pub fn GLKView::as_uiview(self : GLKView) -> @UIKit.UIView {
   @UIKit.UIView::from_object(self.0)
 }
 
+///|
 pub fn GLKView::as_uiresponder(self : GLKView) -> @UIKit.UIResponder {
   @UIKit.UIResponder::from_object(self.0)
 }
 
+///|
 pub fn GLKView::as_nsobject(self : GLKView) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn GLKView::as_nscoding(self : GLKView) -> @Foundation.NSCoding {
   @Foundation.NSCoding::from_object(self.as_object())
 }
 
+///|
 pub fn GLKView::adopt(p : NullableObject) -> GLKView? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1472,79 +2069,101 @@ pub fn GLKView::adopt(p : NullableObject) -> GLKView? {
   }
 }
 
+///|
 pub fn GLKView::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKView"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] GLKView::cast(x : S) -> GLKView? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKView with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKView with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKView with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKView with fn from_object(obj) {
   GLKView::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKView with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKView with fn static_class() {
   GLKView::static_class()
 }
 
+///|
 pub extend GLKView with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKView with equal(self, other) {
+///|
+pub impl Eq for GLKView with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKView with Eq::{equal, not_equal}
 
-pub impl Hash for GLKView with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKView with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKView with Hash::{hash_combine}
 
-pub impl Show for GLKView with output(self, logger) {
+///|
+pub impl Show for GLKView with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKView with Show::{output, to_string}
 
-pub impl @Objc2Runtime.MainThreadOnly for GLKView with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for GLKView with fn mtm(_self) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
+///|
 pub extend GLKView with @Objc2Runtime.MainThreadOnly::{mtm}
 
+///|
 pub fn GLKView::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> GLKView {
   @Objc2Runtime.nonnull_result(mtm.new_instance(), "GLKView::new")
 }
 
+///|
 pub fn GLKView::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> GLKView {
   @Objc2Runtime.nonnull_result(mtm.alloc(), "GLKView::alloc")
 }
 
+///|
 pub(open) trait IsGLKView {
-  as_glkview(Self) -> GLKView
+  fn as_glkview(Self) -> GLKView
 }
 
-pub impl IsGLKView for GLKView with as_glkview(self) {
+///|
+pub impl IsGLKView for GLKView with fn as_glkview(self) {
   self
 }
 
+///|
 pub extend GLKView with IsGLKView::{as_glkview}
 
-pub impl @UIKit.IsUIView for GLKView with as_uiview(self) {
+///|
+pub impl @UIKit.IsUIView for GLKView with fn as_uiview(self) {
   self.as_uiview()
 }
 
-pub impl @UIKit.IsUIResponder for GLKView with as_uiresponder(self) {
+///|
+pub impl @UIKit.IsUIResponder for GLKView with fn as_uiresponder(self) {
   self.as_uiresponder()
 }
 
-pub impl @Foundation.IsNSObject for GLKView with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKView with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1552,34 +2171,52 @@ pub impl @Foundation.IsNSObject for GLKView with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller
 pub struct GLKViewController(Object)
 
+///|
 pub fn GLKViewController::from_object(obj : Object) -> GLKViewController {
   GLKViewController(obj)
 }
 
+///|
 pub fn GLKViewController::as_object(self : GLKViewController) -> Object {
   self.0
 }
 
-pub fn GLKViewController::as_uiviewcontroller(self : GLKViewController) -> @UIKit.UIViewController {
+///|
+pub fn GLKViewController::as_uiviewcontroller(
+  self : GLKViewController,
+) -> @UIKit.UIViewController {
   @UIKit.UIViewController::from_object(self.0)
 }
 
-pub fn GLKViewController::as_uiresponder(self : GLKViewController) -> @UIKit.UIResponder {
+///|
+pub fn GLKViewController::as_uiresponder(
+  self : GLKViewController,
+) -> @UIKit.UIResponder {
   @UIKit.UIResponder::from_object(self.0)
 }
 
-pub fn GLKViewController::as_nsobject(self : GLKViewController) -> @Foundation.NSObject {
+///|
+pub fn GLKViewController::as_nsobject(
+  self : GLKViewController,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn GLKViewController::as_nscoding(self : GLKViewController) -> @Foundation.NSCoding {
+///|
+pub fn GLKViewController::as_nscoding(
+  self : GLKViewController,
+) -> @Foundation.NSCoding {
   @Foundation.NSCoding::from_object(self.as_object())
 }
 
-pub fn GLKViewController::as_glkviewdelegate(self : GLKViewController) -> GLKViewDelegate {
+///|
+pub fn GLKViewController::as_glkviewdelegate(
+  self : GLKViewController,
+) -> GLKViewDelegate {
   GLKViewDelegate::from_object(self.as_object())
 }
 
+///|
 pub fn GLKViewController::adopt(p : NullableObject) -> GLKViewController? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1587,89 +2224,125 @@ pub fn GLKViewController::adopt(p : NullableObject) -> GLKViewController? {
   }
 }
 
+///|
 pub fn GLKViewController::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"GLKViewController"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] GLKViewController::cast(x : S) -> GLKViewController? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] GLKViewController::cast(
+  x : S,
+) -> GLKViewController? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKViewController with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKViewController with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKViewController with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKViewController with fn from_object(obj) {
   GLKViewController::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for GLKViewController with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for GLKViewController with fn static_class() {
   GLKViewController::static_class()
 }
 
+///|
 pub extend GLKViewController with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for GLKViewController with equal(self, other) {
+///|
+pub impl Eq for GLKViewController with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend GLKViewController with Eq::{equal, not_equal}
 
-pub impl Hash for GLKViewController with hash_combine(self, hasher) {
+///|
+pub impl Hash for GLKViewController with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend GLKViewController with Hash::{hash_combine}
 
-pub impl Show for GLKViewController with output(self, logger) {
+///|
+pub impl Show for GLKViewController with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend GLKViewController with Show::{output, to_string}
 
-pub impl @Objc2Runtime.MainThreadOnly for GLKViewController with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for GLKViewController with fn mtm(_self) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
+///|
 pub extend GLKViewController with @Objc2Runtime.MainThreadOnly::{mtm}
 
-pub fn GLKViewController::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> GLKViewController {
+///|
+pub fn GLKViewController::new_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> GLKViewController {
   @Objc2Runtime.nonnull_result(mtm.new_instance(), "GLKViewController::new")
 }
 
-pub fn GLKViewController::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> GLKViewController {
+///|
+pub fn GLKViewController::alloc_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> GLKViewController {
   @Objc2Runtime.nonnull_result(mtm.alloc(), "GLKViewController::alloc")
 }
 
+///|
 pub(open) trait IsGLKViewController {
-  as_glkviewcontroller(Self) -> GLKViewController
+  fn as_glkviewcontroller(Self) -> GLKViewController
 }
 
-pub impl IsGLKViewController for GLKViewController with as_glkviewcontroller(self) {
+///|
+pub impl IsGLKViewController for GLKViewController with fn as_glkviewcontroller(
+  self,
+) {
   self
 }
 
+///|
 pub extend GLKViewController with IsGLKViewController::{as_glkviewcontroller}
 
-pub impl @UIKit.IsUIViewController for GLKViewController with as_uiviewcontroller(self) {
+///|
+pub impl @UIKit.IsUIViewController for GLKViewController with fn as_uiviewcontroller(
+  self,
+) {
   self.as_uiviewcontroller()
 }
 
-pub impl @UIKit.IsUIResponder for GLKViewController with as_uiresponder(self) {
+///|
+pub impl @UIKit.IsUIResponder for GLKViewController with fn as_uiresponder(self) {
   self.as_uiresponder()
 }
 
-pub impl @Foundation.IsNSObject for GLKViewController with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for GLKViewController with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glknamedeffect/preparetodraw()
 pub fn GLKNamedEffect::prepare_to_draw(self : GLKNamedEffect) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"prepareToDraw"))
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"prepareToDraw"),
+  )
 }
 
 ///|
+
 ///|
 /// Create an anonymous `NSObject` conforming to `GLKNamedEffect` configured with
 /// `GLKNamedEffect::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -1677,31 +2350,52 @@ pub fn GLKNamedEffect::prepare_to_draw(self : GLKNamedEffect) -> Unit {
 pub fn GLKNamedEffect::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> GLKNamedEffect {
-  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("GLKNamedEffect"))
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GLKNamedEffect"),
+  )
   GLKNamedEffect::from_object(
     @Objc2Runtime.nonnull_result(decl.instance(), "GLKNamedEffect::implement"),
   )
 }
+
 ///|
+
 ///|
 /// Implement `-prepareToDraw` (protocol `GLKNamedEffect`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn GLKNamedEffect::on_prepare_to_draw(decl : @Objc2Runtime.ClassDecl, f : (GLKNamedEffect) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("GLKNamedEffect").with_methods(fn(m) {
-    m.add_void("prepareToDraw", fn(me) {
-      f(GLKNamedEffect::from_object(me))
-    })
+pub fn GLKNamedEffect::on_prepare_to_draw(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (GLKNamedEffect) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("GLKNamedEffect")
+  .with_methods(fn(m) {
+    m.add_void("prepareToDraw", fn(me) { f(GLKNamedEffect::from_object(me)) })
   })
-}
-///|
-/// Docs: https://developer.apple.com/documentation/glkit/glkviewdelegate/glkview(_:drawin:)
-pub fn GLKViewDelegate::glk_view(self : GLKViewDelegate, view : GLKView, draw_in_rect~ : @CoreFoundation.CGRect) -> Unit {
-  let rect = draw_in_rect
-  @Objc2Runtime.msg_send_void_id_d4(self.as_object(), @Objc2Runtime.sel_register(b"glkView:drawInRect:"), view.as_object(), rect.origin.x, rect.origin.y, rect.size.width, rect.size.height)
 }
 
 ///|
+/// Docs: https://developer.apple.com/documentation/glkit/glkviewdelegate/glkview(_:drawin:)
+pub fn GLKViewDelegate::glk_view(
+  self : GLKViewDelegate,
+  view : GLKView,
+  draw_in_rect~ : @CoreFoundation.CGRect,
+) -> Unit {
+  let rect = draw_in_rect
+  @Objc2Runtime.msg_send_void_id_d4(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"glkView:drawInRect:"),
+    view.as_object(),
+    rect.origin.x,
+    rect.origin.y,
+    rect.size.width,
+    rect.size.height,
+  )
+}
+
+///|
+
 ///|
 /// Create an anonymous `NSObject` conforming to `GLKViewDelegate` configured with
 /// `GLKViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -1709,38 +2403,69 @@ pub fn GLKViewDelegate::glk_view(self : GLKViewDelegate, view : GLKView, draw_in
 pub fn GLKViewDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> GLKViewDelegate {
-  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("GLKViewDelegate"))
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GLKViewDelegate"),
+  )
   GLKViewDelegate::from_object(
     @Objc2Runtime.nonnull_result(decl.instance(), "GLKViewDelegate::implement"),
   )
 }
+
 ///|
+
 ///|
 /// Implement `-glkView:drawInRect:` (protocol `GLKViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn GLKViewDelegate::on_draw_in_rect(decl : @Objc2Runtime.ClassDecl, f : (GLKViewDelegate, GLKView, @CoreFoundation.CGRect) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("GLKViewDelegate").with_methods(fn(m) {
+pub fn GLKViewDelegate::on_draw_in_rect(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (GLKViewDelegate, GLKView, @CoreFoundation.CGRect) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("GLKViewDelegate")
+  .with_methods(fn(m) {
     m.add_void_id_rect("glkView:drawInRect:", fn(me, a0, a1x, a1y, a1w, a1h) {
       guard a0 is Some(a0) else { return }
-      f(GLKViewDelegate::from_object(me), GLKView::from_object(a0), @CoreFoundation.CGRect::new(a1x, a1y, a1w, a1h))
+      f(
+        GLKViewDelegate::from_object(me),
+        GLKView::from_object(a0),
+        @CoreFoundation.CGRect::new(a1x, a1y, a1w, a1h),
+      )
     })
   })
 }
+
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontrollerdelegate/glkviewcontrollerupdate(_:)
-pub fn GLKViewControllerDelegate::glk_view_controller_update(self : GLKViewControllerDelegate, controller : GLKViewController) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"glkViewControllerUpdate:"), controller.as_object())
+pub fn GLKViewControllerDelegate::glk_view_controller_update(
+  self : GLKViewControllerDelegate,
+  controller : GLKViewController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"glkViewControllerUpdate:"),
+    controller.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontrollerdelegate/glkviewcontroller(_:willpause:)
-pub fn GLKViewControllerDelegate::glk_view_controller(self : GLKViewControllerDelegate, controller : GLKViewController, will_pause~ : Bool) -> Unit {
+pub fn GLKViewControllerDelegate::glk_view_controller(
+  self : GLKViewControllerDelegate,
+  controller : GLKViewController,
+  will_pause~ : Bool,
+) -> Unit {
   let pause = will_pause
-  @Objc2Runtime.msg_send_void_id_bool(self.as_object(), @Objc2Runtime.sel_register(b"glkViewController:willPause:"), controller.as_object(), pause)
+  @Objc2Runtime.msg_send_void_id_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"glkViewController:willPause:"),
+    controller.as_object(),
+    pause,
+  )
 }
 
 ///|
+
 ///|
 /// Create an anonymous `NSObject` conforming to `GLKViewControllerDelegate` configured with
 /// `GLKViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -1748,31 +2473,53 @@ pub fn GLKViewControllerDelegate::glk_view_controller(self : GLKViewControllerDe
 pub fn GLKViewControllerDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> GLKViewControllerDelegate {
-  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("GLKViewControllerDelegate"))
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GLKViewControllerDelegate"),
+  )
   GLKViewControllerDelegate::from_object(
-    @Objc2Runtime.nonnull_result(decl.instance(), "GLKViewControllerDelegate::implement"),
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GLKViewControllerDelegate::implement",
+    ),
   )
 }
+
 ///|
+
 ///|
 /// Implement `-glkViewControllerUpdate:` (protocol `GLKViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn GLKViewControllerDelegate::on_glk_view_controller_update(decl : @Objc2Runtime.ClassDecl, f : (GLKViewControllerDelegate, GLKViewController) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("GLKViewControllerDelegate").with_methods(fn(m) {
+pub fn GLKViewControllerDelegate::on_glk_view_controller_update(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (GLKViewControllerDelegate, GLKViewController) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("GLKViewControllerDelegate")
+  .with_methods(fn(m) {
     m.add_void_id("glkViewControllerUpdate:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
-      f(GLKViewControllerDelegate::from_object(me), GLKViewController::from_object(a0))
+      f(
+        GLKViewControllerDelegate::from_object(me),
+        GLKViewController::from_object(a0),
+      )
     })
   })
 }
+
 ///|
+
 ///|
 /// Implement `-glkViewController:willPause:` (protocol `GLKViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@B`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn GLKViewControllerDelegate::on_will_pause(decl : @Objc2Runtime.ClassDecl, f : (GLKViewControllerDelegate, GLKViewController, Bool) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("GLKViewControllerDelegate").with_methods(fn(m) {
+pub fn GLKViewControllerDelegate::on_will_pause(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (GLKViewControllerDelegate, GLKViewController, Bool) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("GLKViewControllerDelegate")
+  .with_methods(fn(m) {
     m.add_invocation("glkViewController:willPause:", b"v@:@B", fn(me, inv) {
       guard inv.arg_object(0) is Some(a0) else { return }
       let a0 = GLKViewController::from_object(a0)
@@ -1780,12 +2527,16 @@ pub fn GLKViewControllerDelegate::on_will_pause(decl : @Objc2Runtime.ClassDecl, 
     })
   })
 }
+
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKMeshBufferAllocator::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -1793,15 +2544,29 @@ pub fn GLKMeshBufferAllocator::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKMeshBufferAllocator::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn GLKMeshBufferAllocator::init(self : GLKMeshBufferAllocator) -> GLKMeshBufferAllocator {
-  GLKMeshBufferAllocator::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKMeshBufferAllocator::init"))
+pub fn GLKMeshBufferAllocator::init(
+  self : GLKMeshBufferAllocator,
+) -> GLKMeshBufferAllocator {
+  GLKMeshBufferAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKMeshBufferAllocator::init",
+    ),
+  )
 }
 
 ///|
@@ -1809,7 +2574,16 @@ pub fn GLKMeshBufferAllocator::init(self : GLKMeshBufferAllocator) -> GLKMeshBuf
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKMeshBufferAllocator::new() -> GLKMeshBufferAllocator {
-  GLKMeshBufferAllocator::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKMeshBufferAllocator::new"))
+  GLKMeshBufferAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKMeshBufferAllocator::new",
+    ),
+  )
 }
 
 ///|
@@ -1817,31 +2591,60 @@ pub fn GLKMeshBufferAllocator::new() -> GLKMeshBufferAllocator {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKMeshBufferAllocator::alloc() -> GLKMeshBufferAllocator {
-  GLKMeshBufferAllocator::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKMeshBufferAllocator::alloc"))
+  GLKMeshBufferAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKMeshBufferAllocator::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKMeshBufferAllocator::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKMeshBufferAllocator::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKMeshBufferAllocator::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKMeshBufferAllocator::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKMeshBufferAllocator::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKMeshBufferAllocator::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -1852,7 +2655,11 @@ pub fn GLKMeshBufferAllocator::instance_method_signature_for_selector(a_selector
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKMeshBufferAllocator::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -1860,7 +2667,11 @@ pub fn GLKMeshBufferAllocator::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKMeshBufferAllocator::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -1868,7 +2679,11 @@ pub fn GLKMeshBufferAllocator::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKMeshBufferAllocator::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -1876,7 +2691,10 @@ pub fn GLKMeshBufferAllocator::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKMeshBufferAllocator::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -1884,7 +2702,10 @@ pub fn GLKMeshBufferAllocator::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKMeshBufferAllocator::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -1892,7 +2713,10 @@ pub fn GLKMeshBufferAllocator::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKMeshBufferAllocator::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -1900,11 +2724,14 @@ pub fn GLKMeshBufferAllocator::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKMeshBufferAllocator::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -1913,11 +2740,14 @@ pub fn GLKMeshBufferAllocator::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKMeshBufferAllocator::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -1926,7 +2756,10 @@ pub fn GLKMeshBufferAllocator::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKMeshBufferAllocator::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -1934,27 +2767,51 @@ pub fn GLKMeshBufferAllocator::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKMeshBufferAllocator::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKMeshBufferAllocator::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKMeshBufferAllocator::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKMeshBufferAllocator::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKMeshBufferAllocator::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -1962,7 +2819,10 @@ pub fn GLKMeshBufferAllocator::cancel_previous_perform_requests_with_target(a_ta
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKMeshBufferAllocator::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -1970,18 +2830,31 @@ pub fn GLKMeshBufferAllocator::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKMeshBufferAllocator::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKMeshBufferAllocator::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMeshBufferAllocator::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -1989,29 +2862,54 @@ pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::key_paths_for_values_
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKMeshBufferAllocator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKMeshBufferAllocator::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKMeshBufferAllocator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMeshBufferAllocator::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -2020,7 +2918,10 @@ pub fn GLKMeshBufferAllocator::class_fallbacks_for_keyed_archiver() -> @Foundati
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKMeshBufferAllocator::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKMeshBufferAllocator"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKMeshBufferAllocator"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -2030,7 +2931,10 @@ pub fn GLKMeshBufferAllocator::class_for_keyed_unarchiver() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmeshbuffer/length
 pub fn GLKMeshBuffer::length(self : GLKMeshBuffer) -> UInt64 {
-  (@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"length"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"length"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -2042,7 +2946,16 @@ pub fn GLKMeshBuffer::length(self : GLKMeshBuffer) -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmeshbuffer/allocator
 pub fn GLKMeshBuffer::allocator(self : GLKMeshBuffer) -> GLKMeshBufferAllocator {
-  GLKMeshBufferAllocator::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"allocator"), @Objc2Runtime.Other), "GLKMeshBuffer::allocator"))
+  GLKMeshBufferAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"allocator"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMeshBuffer::allocator",
+    ),
+  )
 }
 
 ///|
@@ -2053,8 +2966,11 @@ pub fn GLKMeshBuffer::allocator(self : GLKMeshBuffer) -> GLKMeshBufferAllocator 
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmeshbuffer/glbuffername
-pub fn GLKMeshBuffer::gl_buffer_name(self : GLKMeshBuffer) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"glBufferName"))).reinterpret_as_uint()
+pub fn GLKMeshBuffer::gl_buffer_name(self : GLKMeshBuffer) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"glBufferName"),
+  ).reinterpret_as_uint()
 }
 
 ///|
@@ -2064,7 +2980,10 @@ pub fn GLKMeshBuffer::gl_buffer_name(self : GLKMeshBuffer) -> UInt {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmeshbuffer/offset
 pub fn GLKMeshBuffer::offset(self : GLKMeshBuffer) -> UInt64 {
-  (@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"offset"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"offset"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -2076,7 +2995,12 @@ pub fn GLKMeshBuffer::offset(self : GLKMeshBuffer) -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmeshbuffer/zone
 pub fn GLKMeshBuffer::zone(self : GLKMeshBuffer) -> @ModelIO.MDLMeshBufferZone? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"zone"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"zone"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@ModelIO.MDLMeshBufferZone::from_object(o))
   }
@@ -2089,7 +3013,13 @@ pub fn GLKMeshBuffer::zone(self : GLKMeshBuffer) -> @ModelIO.MDLMeshBufferZone? 
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmeshbuffer/type
 pub fn GLKMeshBuffer::type_(self : GLKMeshBuffer) -> @ModelIO.MDLMeshBufferType {
-  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"type"))) : @ModelIO.MDLMeshBufferType)
+  (
+    @Objc2Runtime.enum_from_i64(
+      @Objc2Runtime.msg_send_i64(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"type"),
+      ),
+    ) : @ModelIO.MDLMeshBufferType)
 }
 
 ///|
@@ -2097,7 +3027,10 @@ pub fn GLKMeshBuffer::type_(self : GLKMeshBuffer) -> @ModelIO.MDLMeshBufferType 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKMeshBuffer::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -2105,7 +3038,10 @@ pub fn GLKMeshBuffer::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKMeshBuffer::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -2113,7 +3049,16 @@ pub fn GLKMeshBuffer::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn GLKMeshBuffer::init(self : GLKMeshBuffer) -> GLKMeshBuffer {
-  GLKMeshBuffer::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKMeshBuffer::init"))
+  GLKMeshBuffer::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKMeshBuffer::init",
+    ),
+  )
 }
 
 ///|
@@ -2121,7 +3066,16 @@ pub fn GLKMeshBuffer::init(self : GLKMeshBuffer) -> GLKMeshBuffer {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKMeshBuffer::new() -> GLKMeshBuffer {
-  GLKMeshBuffer::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKMeshBuffer::new"))
+  GLKMeshBuffer::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKMeshBuffer::new",
+    ),
+  )
 }
 
 ///|
@@ -2129,7 +3083,16 @@ pub fn GLKMeshBuffer::new() -> GLKMeshBuffer {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKMeshBuffer::alloc() -> GLKMeshBuffer {
-  GLKMeshBuffer::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKMeshBuffer::alloc"))
+  GLKMeshBuffer::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKMeshBuffer::alloc",
+    ),
+  )
 }
 
 ///|
@@ -2137,23 +3100,41 @@ pub fn GLKMeshBuffer::alloc() -> GLKMeshBuffer {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn GLKMeshBuffer::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKMeshBuffer::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKMeshBuffer::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKMeshBuffer::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKMeshBuffer::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2164,7 +3145,11 @@ pub fn GLKMeshBuffer::instance_method_signature_for_selector(a_selector : Sel) -
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKMeshBuffer::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -2172,7 +3157,11 @@ pub fn GLKMeshBuffer::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKMeshBuffer::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -2180,7 +3169,11 @@ pub fn GLKMeshBuffer::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKMeshBuffer::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -2188,7 +3181,10 @@ pub fn GLKMeshBuffer::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKMeshBuffer::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -2196,7 +3192,10 @@ pub fn GLKMeshBuffer::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKMeshBuffer::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -2204,7 +3203,10 @@ pub fn GLKMeshBuffer::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKMeshBuffer::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -2212,11 +3214,14 @@ pub fn GLKMeshBuffer::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKMeshBuffer::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -2225,11 +3230,14 @@ pub fn GLKMeshBuffer::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKMeshBuffer::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -2238,7 +3246,10 @@ pub fn GLKMeshBuffer::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKMeshBuffer::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -2246,27 +3257,51 @@ pub fn GLKMeshBuffer::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKMeshBuffer::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKMeshBuffer::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKMeshBuffer::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKMeshBuffer::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKMeshBuffer::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -2274,7 +3309,10 @@ pub fn GLKMeshBuffer::cancel_previous_perform_requests_with_target(a_target : @F
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKMeshBuffer::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -2282,18 +3320,31 @@ pub fn GLKMeshBuffer::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKMeshBuffer::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKMeshBuffer::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMeshBuffer::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -2301,29 +3352,54 @@ pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::key_paths_for_values_affecting
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKMeshBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKMeshBuffer::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKMeshBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMeshBuffer::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -2332,7 +3408,10 @@ pub fn GLKMeshBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKMeshBuffer::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKMeshBuffer"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKMeshBuffer"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -2343,8 +3422,11 @@ pub fn GLKMeshBuffer::class_for_keyed_unarchiver() -> Class {
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glksubmesh/type
-pub fn GLKSubmesh::type_(self : GLKSubmesh) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"type"))).reinterpret_as_uint()
+pub fn GLKSubmesh::type_(self : GLKSubmesh) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"type"),
+  ).reinterpret_as_uint()
 }
 
 ///|
@@ -2355,8 +3437,11 @@ pub fn GLKSubmesh::type_(self : GLKSubmesh) -> UInt {
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glksubmesh/mode
-pub fn GLKSubmesh::mode(self : GLKSubmesh) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"mode"))).reinterpret_as_uint()
+pub fn GLKSubmesh::mode(self : GLKSubmesh) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"mode"),
+  ).reinterpret_as_uint()
 }
 
 ///|
@@ -2368,7 +3453,10 @@ pub fn GLKSubmesh::mode(self : GLKSubmesh) -> UInt {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glksubmesh/elementcount
 pub fn GLKSubmesh::element_count(self : GLKSubmesh) -> Int32 {
-  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"elementCount"))
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"elementCount"),
+  )
 }
 
 ///|
@@ -2380,7 +3468,16 @@ pub fn GLKSubmesh::element_count(self : GLKSubmesh) -> Int32 {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glksubmesh/elementbuffer
 pub fn GLKSubmesh::element_buffer(self : GLKSubmesh) -> GLKMeshBuffer {
-  GLKMeshBuffer::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"elementBuffer"), @Objc2Runtime.Other), "GLKSubmesh::elementBuffer"))
+  GLKMeshBuffer::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"elementBuffer"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKSubmesh::elementBuffer",
+    ),
+  )
 }
 
 ///|
@@ -2392,7 +3489,12 @@ pub fn GLKSubmesh::element_buffer(self : GLKSubmesh) -> GLKMeshBuffer {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glksubmesh/mesh
 pub fn GLKSubmesh::mesh(self : GLKSubmesh) -> GLKMesh? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"mesh"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"mesh"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(GLKMesh::from_object(o))
   }
@@ -2407,7 +3509,12 @@ pub fn GLKSubmesh::mesh(self : GLKSubmesh) -> GLKMesh? {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glksubmesh/name
 pub fn GLKSubmesh::name(self : GLKSubmesh) -> String {
-  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"name"), @Objc2Runtime.Other, "GLKSubmesh::name")
+  @Objc2Runtime.msg_send_str_nonnull(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"name"),
+    @Objc2Runtime.Other,
+    "GLKSubmesh::name",
+  )
 }
 
 ///|
@@ -2415,7 +3522,10 @@ pub fn GLKSubmesh::name(self : GLKSubmesh) -> String {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKSubmesh::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -2423,7 +3533,10 @@ pub fn GLKSubmesh::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKSubmesh::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -2431,7 +3544,16 @@ pub fn GLKSubmesh::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKSubmesh::new() -> GLKSubmesh {
-  GLKSubmesh::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKSubmesh::new"))
+  GLKSubmesh::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKSubmesh"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKSubmesh::new",
+    ),
+  )
 }
 
 ///|
@@ -2439,7 +3561,16 @@ pub fn GLKSubmesh::new() -> GLKSubmesh {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKSubmesh::alloc() -> GLKSubmesh {
-  GLKSubmesh::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKSubmesh::alloc"))
+  GLKSubmesh::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKSubmesh"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKSubmesh::alloc",
+    ),
+  )
 }
 
 ///|
@@ -2447,23 +3578,41 @@ pub fn GLKSubmesh::alloc() -> GLKSubmesh {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn GLKSubmesh::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKSubmesh::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKSubmesh::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKSubmesh::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKSubmesh::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKSubmesh"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2474,7 +3623,11 @@ pub fn GLKSubmesh::instance_method_signature_for_selector(a_selector : Sel) -> @
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKSubmesh::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -2482,7 +3635,11 @@ pub fn GLKSubmesh::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKSubmesh::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -2490,7 +3647,11 @@ pub fn GLKSubmesh::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKSubmesh::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -2498,7 +3659,10 @@ pub fn GLKSubmesh::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKSubmesh::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -2506,7 +3670,10 @@ pub fn GLKSubmesh::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKSubmesh::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -2514,7 +3681,10 @@ pub fn GLKSubmesh::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKSubmesh::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -2522,11 +3692,14 @@ pub fn GLKSubmesh::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKSubmesh::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKSubmesh"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -2535,11 +3708,14 @@ pub fn GLKSubmesh::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKSubmesh::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKSubmesh"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -2548,7 +3724,10 @@ pub fn GLKSubmesh::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKSubmesh::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -2556,27 +3735,51 @@ pub fn GLKSubmesh::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKSubmesh::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKSubmesh::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKSubmesh::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKSubmesh::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKSubmesh::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -2584,7 +3787,10 @@ pub fn GLKSubmesh::cancel_previous_perform_requests_with_target(a_target : @Foun
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKSubmesh::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -2592,18 +3798,31 @@ pub fn GLKSubmesh::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKSubmesh::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKSubmesh::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKSubmesh::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKSubmesh::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKSubmesh"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKSubmesh::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -2611,29 +3830,54 @@ pub fn[S : @Foundation.ToNSString] GLKSubmesh::key_paths_for_values_affecting_va
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKSubmesh::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKSubmesh::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKSubmesh::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKSubmesh::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKSubmesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKSubmesh::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKSubmesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKSubmesh"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKSubmesh::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -2642,7 +3886,10 @@ pub fn GLKSubmesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKSubmesh::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKSubmesh"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKSubmesh"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -2657,8 +3904,17 @@ pub fn GLKSubmesh::class_for_keyed_unarchiver() -> Class {
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmesh/init(mesh:)
-pub fn GLKMesh::init_with_mesh(self : GLKMesh, mesh : @ModelIO.MDLMesh) -> GLKMesh raise @Objc2Runtime.CocoaError {
-  let value = match @Objc2Runtime.msg_send_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"initWithMesh:error:"), mesh.as_object(), @Objc2Runtime.Init) {
+pub fn GLKMesh::init_with_mesh(
+  self : GLKMesh,
+  mesh : @ModelIO.MDLMesh,
+) -> GLKMesh raise @Objc2Runtime.CocoaError {
+  let value = match
+    @Objc2Runtime.msg_send_id_id_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"initWithMesh:error:"),
+      mesh.as_object(),
+      @Objc2Runtime.Init,
+    ) {
     None => None
     Some(o) => Some(GLKMesh::from_object(o))
   }
@@ -2668,8 +3924,12 @@ pub fn GLKMesh::init_with_mesh(self : GLKMesh, mesh : @ModelIO.MDLMesh) -> GLKMe
 
 ///|
 #borrow(asset, source_meshes)
-extern "C" fn glkmesh_newMeshesFromAsset_sourceMeshes_error_(asset : Object, source_meshes : Object) -> NullableObject = "objc2_GLKMesh_newMeshesFromAsset_sourceMeshes_error_"
+extern "C" fn glkmesh_newMeshesFromAsset_sourceMeshes_error_(
+  asset : Object,
+  source_meshes : Object,
+) -> NullableObject = "objc2_GLKMesh_newMeshesFromAsset_sourceMeshes_error_"
 
+///|
 /// Initialize all meshes in a Model I/O asset.
 ///
 /// Returns: An array of GLKit meshes built an asset
@@ -2684,18 +3944,28 @@ extern "C" fn glkmesh_newMeshesFromAsset_sourceMeshes_error_(asset : Object, sou
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmesh/newmeshes(from:sourcemeshes:)
-pub fn GLKMesh::new_meshes_from_asset(asset : @ModelIO.MDLAsset, source_meshes~ : @Objc2Runtime.Out[@Foundation.NSArray]) -> @Foundation.NSArrayOf[GLKMesh] raise @Objc2Runtime.CocoaError {
+pub fn GLKMesh::new_meshes_from_asset(
+  asset : @ModelIO.MDLAsset,
+  source_meshes~ : @Objc2Runtime.Out[@Foundation.NSArray],
+) -> @Foundation.NSArrayOf[GLKMesh] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray? = {
     let objc2_in_0 = match source_meshes.val {
       Some(v) => v.as_object()
       None => @Objc2Runtime.object_or_none(None)
     }
-    let value = @Foundation.NSArray::adopt(glkmesh_newMeshesFromAsset_sourceMeshes_error_(asset.as_object(), objc2_in_0))
+    let value = @Foundation.NSArray::adopt(
+      glkmesh_newMeshesFromAsset_sourceMeshes_error_(
+        asset.as_object(),
+        objc2_in_0,
+      ),
+    )
     source_meshes.val = @Foundation.NSArray::adopt(@Objc2Runtime.take_out_id(0))
     @Objc2Runtime.check_nserror()
     value
   }
-  @Objc2Runtime.nil_result(objc2_untyped.map(fn(a) { @Foundation.NSArrayOf::from_nsarray(a) }))
+  @Objc2Runtime.nil_result(
+    objc2_untyped.map(fn(a) { @Foundation.NSArrayOf::from_nsarray(a) }),
+  )
 }
 
 ///|
@@ -2705,7 +3975,10 @@ pub fn GLKMesh::new_meshes_from_asset(asset : @ModelIO.MDLAsset, source_meshes~ 
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmesh/vertexcount
 pub fn GLKMesh::vertex_count(self : GLKMesh) -> UInt64 {
-  (@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"vertexCount"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"vertexCount"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -2714,10 +3987,19 @@ pub fn GLKMesh::vertex_count(self : GLKMesh) -> UInt64 {
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmesh/vertexbuffers
-pub fn GLKMesh::vertex_buffers(self : GLKMesh) -> @Foundation.NSArrayOf[GLKMeshBuffer] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"vertexBuffers"), @Objc2Runtime.Other), "GLKMesh::vertexBuffers"))
-  }
+pub fn GLKMesh::vertex_buffers(
+  self : GLKMesh,
+) -> @Foundation.NSArrayOf[GLKMeshBuffer] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"vertexBuffers"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMesh::vertexBuffers",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -2729,8 +4011,19 @@ pub fn GLKMesh::vertex_buffers(self : GLKMesh) -> @Foundation.NSArrayOf[GLKMeshB
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmesh/vertexdescriptor
-pub fn GLKMesh::vertex_descriptor(self : GLKMesh) -> @ModelIO.MDLVertexDescriptor {
-  @ModelIO.MDLVertexDescriptor::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"vertexDescriptor"), @Objc2Runtime.Other), "GLKMesh::vertexDescriptor"))
+pub fn GLKMesh::vertex_descriptor(
+  self : GLKMesh,
+) -> @ModelIO.MDLVertexDescriptor {
+  @ModelIO.MDLVertexDescriptor::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"vertexDescriptor"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMesh::vertexDescriptor",
+    ),
+  )
 }
 
 ///|
@@ -2742,9 +4035,16 @@ pub fn GLKMesh::vertex_descriptor(self : GLKMesh) -> @ModelIO.MDLVertexDescripto
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmesh/submeshes
 pub fn GLKMesh::submeshes(self : GLKMesh) -> @Foundation.NSArrayOf[GLKSubmesh] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"submeshes"), @Objc2Runtime.Other), "GLKMesh::submeshes"))
-  }
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"submeshes"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMesh::submeshes",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -2757,7 +4057,12 @@ pub fn GLKMesh::submeshes(self : GLKMesh) -> @Foundation.NSArrayOf[GLKSubmesh] {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkmesh/name
 pub fn GLKMesh::name(self : GLKMesh) -> String {
-  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"name"), @Objc2Runtime.Other, "GLKMesh::name")
+  @Objc2Runtime.msg_send_str_nonnull(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"name"),
+    @Objc2Runtime.Other,
+    "GLKMesh::name",
+  )
 }
 
 ///|
@@ -2765,7 +4070,10 @@ pub fn GLKMesh::name(self : GLKMesh) -> String {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKMesh::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -2773,7 +4081,10 @@ pub fn GLKMesh::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKMesh::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -2781,7 +4092,16 @@ pub fn GLKMesh::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKMesh::new() -> GLKMesh {
-  GLKMesh::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKMesh::new"))
+  GLKMesh::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKMesh"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKMesh::new",
+    ),
+  )
 }
 
 ///|
@@ -2789,7 +4109,16 @@ pub fn GLKMesh::new() -> GLKMesh {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKMesh::alloc() -> GLKMesh {
-  GLKMesh::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKMesh::alloc"))
+  GLKMesh::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKMesh"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKMesh::alloc",
+    ),
+  )
 }
 
 ///|
@@ -2797,7 +4126,11 @@ pub fn GLKMesh::alloc() -> GLKMesh {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn GLKMesh::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
@@ -2805,15 +4138,27 @@ pub fn GLKMesh::instances_respond_to_selector(a_selector : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn GLKMesh::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKMesh::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKMesh::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKMesh"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2824,7 +4169,11 @@ pub fn GLKMesh::instance_method_signature_for_selector(a_selector : Sel) -> @Fou
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKMesh::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -2832,7 +4181,11 @@ pub fn GLKMesh::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKMesh::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -2840,7 +4193,11 @@ pub fn GLKMesh::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKMesh::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -2848,7 +4205,10 @@ pub fn GLKMesh::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKMesh::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -2856,7 +4216,10 @@ pub fn GLKMesh::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKMesh::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -2864,7 +4227,10 @@ pub fn GLKMesh::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKMesh::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -2872,11 +4238,14 @@ pub fn GLKMesh::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKMesh::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKMesh"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -2885,11 +4254,14 @@ pub fn GLKMesh::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKMesh::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKMesh"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -2898,7 +4270,10 @@ pub fn GLKMesh::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKMesh::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -2906,27 +4281,51 @@ pub fn GLKMesh::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKMesh::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKMesh::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKMesh::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKMesh::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKMesh::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -2934,7 +4333,10 @@ pub fn GLKMesh::cancel_previous_perform_requests_with_target(a_target : @Foundat
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKMesh::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -2942,18 +4344,31 @@ pub fn GLKMesh::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKMesh::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKMesh::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKMesh::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKMesh::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKMesh"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMesh::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -2961,29 +4376,54 @@ pub fn[S : @Foundation.ToNSString] GLKMesh::key_paths_for_values_affecting_value
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKMesh::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKMesh::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKMesh::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKMesh::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKMesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKMesh::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKMesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKMesh"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKMesh::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -2992,13 +4432,19 @@ pub fn GLKMesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@F
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKMesh::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKMesh"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKMesh"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `GLKMesh::alloc()` then `GLKMesh::init_with_mesh`.
-pub fn GLKMesh::new_with_mesh(mesh : @ModelIO.MDLMesh) -> GLKMesh raise @Objc2Runtime.CocoaError {
+pub fn GLKMesh::new_with_mesh(
+  mesh : @ModelIO.MDLMesh,
+) -> GLKMesh raise @Objc2Runtime.CocoaError {
   GLKMesh::init_with_mesh(GLKMesh::alloc(), mesh)
 }
 
@@ -3007,7 +4453,10 @@ pub fn GLKMesh::new_with_mesh(mesh : @ModelIO.MDLMesh) -> GLKMesh raise @Objc2Ru
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKEffectProperty::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -3015,7 +4464,10 @@ pub fn GLKEffectProperty::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKEffectProperty::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -3023,7 +4475,16 @@ pub fn GLKEffectProperty::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn GLKEffectProperty::init(self : GLKEffectProperty) -> GLKEffectProperty {
-  GLKEffectProperty::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKEffectProperty::init"))
+  GLKEffectProperty::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKEffectProperty::init",
+    ),
+  )
 }
 
 ///|
@@ -3031,7 +4492,16 @@ pub fn GLKEffectProperty::init(self : GLKEffectProperty) -> GLKEffectProperty {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKEffectProperty::new() -> GLKEffectProperty {
-  GLKEffectProperty::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKEffectProperty::new"))
+  GLKEffectProperty::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectProperty"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKEffectProperty::new",
+    ),
+  )
 }
 
 ///|
@@ -3039,31 +4509,60 @@ pub fn GLKEffectProperty::new() -> GLKEffectProperty {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKEffectProperty::alloc() -> GLKEffectProperty {
-  GLKEffectProperty::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKEffectProperty::alloc"))
+  GLKEffectProperty::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectProperty"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKEffectProperty::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKEffectProperty::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKEffectProperty::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKEffectProperty::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKEffectProperty::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKEffectProperty::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKEffectProperty::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKEffectProperty"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3074,7 +4573,11 @@ pub fn GLKEffectProperty::instance_method_signature_for_selector(a_selector : Se
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKEffectProperty::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -3082,7 +4585,11 @@ pub fn GLKEffectProperty::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKEffectProperty::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -3090,7 +4597,11 @@ pub fn GLKEffectProperty::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKEffectProperty::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -3098,7 +4609,10 @@ pub fn GLKEffectProperty::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKEffectProperty::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -3106,7 +4620,10 @@ pub fn GLKEffectProperty::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKEffectProperty::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -3114,7 +4631,10 @@ pub fn GLKEffectProperty::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKEffectProperty::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -3122,11 +4642,14 @@ pub fn GLKEffectProperty::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKEffectProperty::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectProperty"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -3135,11 +4658,14 @@ pub fn GLKEffectProperty::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKEffectProperty::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectProperty"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -3148,7 +4674,10 @@ pub fn GLKEffectProperty::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKEffectProperty::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -3156,27 +4685,51 @@ pub fn GLKEffectProperty::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKEffectProperty::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKEffectProperty::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKEffectProperty::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKEffectProperty::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKEffectProperty::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -3184,7 +4737,10 @@ pub fn GLKEffectProperty::cancel_previous_perform_requests_with_target(a_target 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKEffectProperty::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -3192,18 +4748,31 @@ pub fn GLKEffectProperty::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKEffectProperty::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectProperty::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKEffectProperty::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKEffectProperty::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKEffectProperty"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectProperty::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -3211,29 +4780,54 @@ pub fn[S : @Foundation.ToNSString] GLKEffectProperty::key_paths_for_values_affec
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectProperty::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKEffectProperty::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKEffectProperty::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKEffectProperty::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKEffectProperty::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKEffectProperty::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKEffectProperty::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectProperty"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectProperty::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -3242,65 +4836,279 @@ pub fn GLKEffectProperty::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKEffectProperty::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectProperty"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectProperty"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertytransform_modelviewMatrix_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyTransform_modelviewMatrix_pack"
+extern "C" fn glkeffectpropertytransform_modelviewMatrix_pack(
+  obj : Object,
+) -> Double = "objc2_GLKEffectPropertyTransform_modelviewMatrix_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytransform/modelviewmatrix
-pub fn GLKEffectPropertyTransform::modelview_matrix(self : GLKEffectPropertyTransform) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
-  let objc2_v0 = glkeffectpropertytransform_modelviewMatrix_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
+pub fn GLKEffectPropertyTransform::modelview_matrix(
+  self : GLKEffectPropertyTransform,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
+  let objc2_v0 = glkeffectpropertytransform_modelviewMatrix_pack(
+    self.as_object(),
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+    @Objc2Runtime.lane_f64(9),
+    @Objc2Runtime.lane_f64(10),
+    @Objc2Runtime.lane_f64(11),
+    @Objc2Runtime.lane_f64(12),
+    @Objc2Runtime.lane_f64(13),
+    @Objc2Runtime.lane_f64(14),
+    @Objc2Runtime.lane_f64(15),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertytransform_setModelviewMatrix_(obj : Object, f0 : Double, f1 : Double, f2 : Double, f3 : Double, f4 : Double, f5 : Double, f6 : Double, f7 : Double, f8 : Double, f9 : Double, f10 : Double, f11 : Double, f12 : Double, f13 : Double, f14 : Double, f15 : Double) -> Unit = "objc2_GLKEffectPropertyTransform_setModelviewMatrix_"
+extern "C" fn glkeffectpropertytransform_setModelviewMatrix_(
+  obj : Object,
+  f0 : Double,
+  f1 : Double,
+  f2 : Double,
+  f3 : Double,
+  f4 : Double,
+  f5 : Double,
+  f6 : Double,
+  f7 : Double,
+  f8 : Double,
+  f9 : Double,
+  f10 : Double,
+  f11 : Double,
+  f12 : Double,
+  f13 : Double,
+  f14 : Double,
+  f15 : Double,
+) -> Unit = "objc2_GLKEffectPropertyTransform_setModelviewMatrix_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytransform/modelviewmatrix
-pub fn GLKEffectPropertyTransform::set_modelview_matrix(self : GLKEffectPropertyTransform, value : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertytransform_setModelviewMatrix_(self.as_object(), value.0, value.1, value.2, value.3, value.4, value.5, value.6, value.7, value.8, value.9, value.10, value.11, value.12, value.13, value.14, value.15)
+pub fn GLKEffectPropertyTransform::set_modelview_matrix(
+  self : GLKEffectPropertyTransform,
+  value : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> Unit {
+  glkeffectpropertytransform_setModelviewMatrix_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+    value.4,
+    value.5,
+    value.6,
+    value.7,
+    value.8,
+    value.9,
+    value.10,
+    value.11,
+    value.12,
+    value.13,
+    value.14,
+    value.15,
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertytransform_projectionMatrix_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyTransform_projectionMatrix_pack"
+extern "C" fn glkeffectpropertytransform_projectionMatrix_pack(
+  obj : Object,
+) -> Double = "objc2_GLKEffectPropertyTransform_projectionMatrix_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytransform/projectionmatrix
-pub fn GLKEffectPropertyTransform::projection_matrix(self : GLKEffectPropertyTransform) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
-  let objc2_v0 = glkeffectpropertytransform_projectionMatrix_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
+pub fn GLKEffectPropertyTransform::projection_matrix(
+  self : GLKEffectPropertyTransform,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
+  let objc2_v0 = glkeffectpropertytransform_projectionMatrix_pack(
+    self.as_object(),
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+    @Objc2Runtime.lane_f64(9),
+    @Objc2Runtime.lane_f64(10),
+    @Objc2Runtime.lane_f64(11),
+    @Objc2Runtime.lane_f64(12),
+    @Objc2Runtime.lane_f64(13),
+    @Objc2Runtime.lane_f64(14),
+    @Objc2Runtime.lane_f64(15),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertytransform_setProjectionMatrix_(obj : Object, f0 : Double, f1 : Double, f2 : Double, f3 : Double, f4 : Double, f5 : Double, f6 : Double, f7 : Double, f8 : Double, f9 : Double, f10 : Double, f11 : Double, f12 : Double, f13 : Double, f14 : Double, f15 : Double) -> Unit = "objc2_GLKEffectPropertyTransform_setProjectionMatrix_"
+extern "C" fn glkeffectpropertytransform_setProjectionMatrix_(
+  obj : Object,
+  f0 : Double,
+  f1 : Double,
+  f2 : Double,
+  f3 : Double,
+  f4 : Double,
+  f5 : Double,
+  f6 : Double,
+  f7 : Double,
+  f8 : Double,
+  f9 : Double,
+  f10 : Double,
+  f11 : Double,
+  f12 : Double,
+  f13 : Double,
+  f14 : Double,
+  f15 : Double,
+) -> Unit = "objc2_GLKEffectPropertyTransform_setProjectionMatrix_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytransform/projectionmatrix
-pub fn GLKEffectPropertyTransform::set_projection_matrix(self : GLKEffectPropertyTransform, value : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertytransform_setProjectionMatrix_(self.as_object(), value.0, value.1, value.2, value.3, value.4, value.5, value.6, value.7, value.8, value.9, value.10, value.11, value.12, value.13, value.14, value.15)
+pub fn GLKEffectPropertyTransform::set_projection_matrix(
+  self : GLKEffectPropertyTransform,
+  value : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> Unit {
+  glkeffectpropertytransform_setProjectionMatrix_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+    value.4,
+    value.5,
+    value.6,
+    value.7,
+    value.8,
+    value.9,
+    value.10,
+    value.11,
+    value.12,
+    value.13,
+    value.14,
+    value.15,
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertytransform_normalMatrix_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyTransform_normalMatrix_pack"
+extern "C" fn glkeffectpropertytransform_normalMatrix_pack(
+  obj : Object,
+) -> Double = "objc2_GLKEffectPropertyTransform_normalMatrix_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytransform/normalmatrix
-pub fn GLKEffectPropertyTransform::normal_matrix(self : GLKEffectPropertyTransform) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn GLKEffectPropertyTransform::normal_matrix(
+  self : GLKEffectPropertyTransform,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertytransform_normalMatrix_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+  )
 }
 
 ///|
@@ -3308,7 +5116,10 @@ pub fn GLKEffectPropertyTransform::normal_matrix(self : GLKEffectPropertyTransfo
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKEffectPropertyTransform::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -3316,15 +5127,29 @@ pub fn GLKEffectPropertyTransform::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKEffectPropertyTransform::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn GLKEffectPropertyTransform::init(self : GLKEffectPropertyTransform) -> GLKEffectPropertyTransform {
-  GLKEffectPropertyTransform::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKEffectPropertyTransform::init"))
+pub fn GLKEffectPropertyTransform::init(
+  self : GLKEffectPropertyTransform,
+) -> GLKEffectPropertyTransform {
+  GLKEffectPropertyTransform::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKEffectPropertyTransform::init",
+    ),
+  )
 }
 
 ///|
@@ -3332,7 +5157,16 @@ pub fn GLKEffectPropertyTransform::init(self : GLKEffectPropertyTransform) -> GL
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKEffectPropertyTransform::new() -> GLKEffectPropertyTransform {
-  GLKEffectPropertyTransform::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKEffectPropertyTransform::new"))
+  GLKEffectPropertyTransform::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKEffectPropertyTransform::new",
+    ),
+  )
 }
 
 ///|
@@ -3340,31 +5174,60 @@ pub fn GLKEffectPropertyTransform::new() -> GLKEffectPropertyTransform {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKEffectPropertyTransform::alloc() -> GLKEffectPropertyTransform {
-  GLKEffectPropertyTransform::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKEffectPropertyTransform::alloc"))
+  GLKEffectPropertyTransform::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKEffectPropertyTransform::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKEffectPropertyTransform::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKEffectPropertyTransform::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKEffectPropertyTransform::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKEffectPropertyTransform::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKEffectPropertyTransform::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKEffectPropertyTransform::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3374,8 +5237,14 @@ pub fn GLKEffectPropertyTransform::instance_method_signature_for_selector(a_sele
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn GLKEffectPropertyTransform::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn GLKEffectPropertyTransform::is_subclass_of_class(
+  a_class : Class,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -3383,7 +5252,11 @@ pub fn GLKEffectPropertyTransform::is_subclass_of_class(a_class : Class) -> Bool
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKEffectPropertyTransform::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -3391,7 +5264,11 @@ pub fn GLKEffectPropertyTransform::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKEffectPropertyTransform::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -3399,7 +5276,10 @@ pub fn GLKEffectPropertyTransform::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKEffectPropertyTransform::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -3407,7 +5287,10 @@ pub fn GLKEffectPropertyTransform::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKEffectPropertyTransform::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -3415,7 +5298,10 @@ pub fn GLKEffectPropertyTransform::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKEffectPropertyTransform::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -3423,11 +5309,14 @@ pub fn GLKEffectPropertyTransform::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKEffectPropertyTransform::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -3436,11 +5325,14 @@ pub fn GLKEffectPropertyTransform::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKEffectPropertyTransform::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -3449,7 +5341,10 @@ pub fn GLKEffectPropertyTransform::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKEffectPropertyTransform::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -3457,27 +5352,51 @@ pub fn GLKEffectPropertyTransform::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKEffectPropertyTransform::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKEffectPropertyTransform::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKEffectPropertyTransform::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKEffectPropertyTransform::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKEffectPropertyTransform::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -3485,7 +5404,10 @@ pub fn GLKEffectPropertyTransform::cancel_previous_perform_requests_with_target(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKEffectPropertyTransform::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -3493,18 +5415,31 @@ pub fn GLKEffectPropertyTransform::access_instance_variables_directly() -> Bool 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKEffectPropertyTransform::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKEffectPropertyTransform::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyTransform::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -3512,29 +5447,54 @@ pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::key_paths_for_val
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKEffectPropertyTransform::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKEffectPropertyTransform::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKEffectPropertyTransform::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyTransform::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -3543,7 +5503,10 @@ pub fn GLKEffectPropertyTransform::class_fallbacks_for_keyed_archiver() -> @Foun
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKEffectPropertyTransform::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTransform"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTransform"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -3551,226 +5514,427 @@ pub fn GLKEffectPropertyTransform::class_for_keyed_unarchiver() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/enabled
 pub fn GLKEffectPropertyLight::enabled(self : GLKEffectPropertyLight) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"enabled"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"enabled"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/enabled
-pub fn GLKEffectPropertyLight::set_enabled(self : GLKEffectPropertyLight, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setEnabled:"), value)
+pub fn GLKEffectPropertyLight::set_enabled(
+  self : GLKEffectPropertyLight,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setEnabled:"),
+    value,
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkeffectpropertylight_position_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyLight_position_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/position
-pub fn GLKEffectPropertyLight::position(self : GLKEffectPropertyLight) -> (Double, Double, Double, Double) {
+pub fn GLKEffectPropertyLight::position(
+  self : GLKEffectPropertyLight,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertylight_position_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertylight_setPosition_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKEffectPropertyLight_setPosition_"
+extern "C" fn glkeffectpropertylight_setPosition_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKEffectPropertyLight_setPosition_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/position
-pub fn GLKEffectPropertyLight::set_position(self : GLKEffectPropertyLight, value : (Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertylight_setPosition_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKEffectPropertyLight::set_position(
+  self : GLKEffectPropertyLight,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkeffectpropertylight_setPosition_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkeffectpropertylight_ambientColor_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyLight_ambientColor_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/ambientcolor
-pub fn GLKEffectPropertyLight::ambient_color(self : GLKEffectPropertyLight) -> (Double, Double, Double, Double) {
+pub fn GLKEffectPropertyLight::ambient_color(
+  self : GLKEffectPropertyLight,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertylight_ambientColor_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertylight_setAmbientColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKEffectPropertyLight_setAmbientColor_"
+extern "C" fn glkeffectpropertylight_setAmbientColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKEffectPropertyLight_setAmbientColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/ambientcolor
-pub fn GLKEffectPropertyLight::set_ambient_color(self : GLKEffectPropertyLight, value : (Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertylight_setAmbientColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKEffectPropertyLight::set_ambient_color(
+  self : GLKEffectPropertyLight,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkeffectpropertylight_setAmbientColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkeffectpropertylight_diffuseColor_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyLight_diffuseColor_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/diffusecolor
-pub fn GLKEffectPropertyLight::diffuse_color(self : GLKEffectPropertyLight) -> (Double, Double, Double, Double) {
+pub fn GLKEffectPropertyLight::diffuse_color(
+  self : GLKEffectPropertyLight,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertylight_diffuseColor_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertylight_setDiffuseColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKEffectPropertyLight_setDiffuseColor_"
+extern "C" fn glkeffectpropertylight_setDiffuseColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKEffectPropertyLight_setDiffuseColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/diffusecolor
-pub fn GLKEffectPropertyLight::set_diffuse_color(self : GLKEffectPropertyLight, value : (Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertylight_setDiffuseColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKEffectPropertyLight::set_diffuse_color(
+  self : GLKEffectPropertyLight,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkeffectpropertylight_setDiffuseColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkeffectpropertylight_specularColor_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyLight_specularColor_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/specularcolor
-pub fn GLKEffectPropertyLight::specular_color(self : GLKEffectPropertyLight) -> (Double, Double, Double, Double) {
+pub fn GLKEffectPropertyLight::specular_color(
+  self : GLKEffectPropertyLight,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertylight_specularColor_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertylight_setSpecularColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKEffectPropertyLight_setSpecularColor_"
+extern "C" fn glkeffectpropertylight_setSpecularColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKEffectPropertyLight_setSpecularColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/specularcolor
-pub fn GLKEffectPropertyLight::set_specular_color(self : GLKEffectPropertyLight, value : (Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertylight_setSpecularColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKEffectPropertyLight::set_specular_color(
+  self : GLKEffectPropertyLight,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkeffectpropertylight_setSpecularColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkeffectpropertylight_spotDirection_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyLight_spotDirection_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/spotdirection
-pub fn GLKEffectPropertyLight::spot_direction(self : GLKEffectPropertyLight) -> (Double, Double, Double) {
+pub fn GLKEffectPropertyLight::spot_direction(
+  self : GLKEffectPropertyLight,
+) -> (Double, Double, Double) {
   let objc2_v0 = glkeffectpropertylight_spotDirection_pack(self.as_object())
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2))
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertylight_setSpotDirection_(obj : Object, x : Double, y : Double, z : Double) -> Unit = "objc2_GLKEffectPropertyLight_setSpotDirection_"
+extern "C" fn glkeffectpropertylight_setSpotDirection_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+) -> Unit = "objc2_GLKEffectPropertyLight_setSpotDirection_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/spotdirection
-pub fn GLKEffectPropertyLight::set_spot_direction(self : GLKEffectPropertyLight, value : (Double, Double, Double)) -> Unit {
-  glkeffectpropertylight_setSpotDirection_(self.as_object(), value.0, value.1, value.2)
+pub fn GLKEffectPropertyLight::set_spot_direction(
+  self : GLKEffectPropertyLight,
+  value : (Double, Double, Double),
+) -> Unit {
+  glkeffectpropertylight_setSpotDirection_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/spotexponent
-pub fn GLKEffectPropertyLight::spot_exponent(self : GLKEffectPropertyLight) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"spotExponent"))
+pub fn GLKEffectPropertyLight::spot_exponent(
+  self : GLKEffectPropertyLight,
+) -> Double {
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"spotExponent"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/spotexponent
-pub fn GLKEffectPropertyLight::set_spot_exponent(self : GLKEffectPropertyLight, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setSpotExponent:"), value)
+pub fn GLKEffectPropertyLight::set_spot_exponent(
+  self : GLKEffectPropertyLight,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setSpotExponent:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/spotcutoff
-pub fn GLKEffectPropertyLight::spot_cutoff(self : GLKEffectPropertyLight) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"spotCutoff"))
+pub fn GLKEffectPropertyLight::spot_cutoff(
+  self : GLKEffectPropertyLight,
+) -> Double {
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"spotCutoff"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/spotcutoff
-pub fn GLKEffectPropertyLight::set_spot_cutoff(self : GLKEffectPropertyLight, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setSpotCutoff:"), value)
+pub fn GLKEffectPropertyLight::set_spot_cutoff(
+  self : GLKEffectPropertyLight,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setSpotCutoff:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/constantattenuation
-pub fn GLKEffectPropertyLight::constant_attenuation(self : GLKEffectPropertyLight) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"constantAttenuation"))
+pub fn GLKEffectPropertyLight::constant_attenuation(
+  self : GLKEffectPropertyLight,
+) -> Double {
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"constantAttenuation"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/constantattenuation
-pub fn GLKEffectPropertyLight::set_constant_attenuation(self : GLKEffectPropertyLight, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setConstantAttenuation:"), value)
+pub fn GLKEffectPropertyLight::set_constant_attenuation(
+  self : GLKEffectPropertyLight,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setConstantAttenuation:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/linearattenuation
-pub fn GLKEffectPropertyLight::linear_attenuation(self : GLKEffectPropertyLight) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"linearAttenuation"))
+pub fn GLKEffectPropertyLight::linear_attenuation(
+  self : GLKEffectPropertyLight,
+) -> Double {
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"linearAttenuation"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/linearattenuation
-pub fn GLKEffectPropertyLight::set_linear_attenuation(self : GLKEffectPropertyLight, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setLinearAttenuation:"), value)
+pub fn GLKEffectPropertyLight::set_linear_attenuation(
+  self : GLKEffectPropertyLight,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setLinearAttenuation:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/quadraticattenuation
-pub fn GLKEffectPropertyLight::quadratic_attenuation(self : GLKEffectPropertyLight) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"quadraticAttenuation"))
+pub fn GLKEffectPropertyLight::quadratic_attenuation(
+  self : GLKEffectPropertyLight,
+) -> Double {
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"quadraticAttenuation"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/quadraticattenuation
-pub fn GLKEffectPropertyLight::set_quadratic_attenuation(self : GLKEffectPropertyLight, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setQuadraticAttenuation:"), value)
+pub fn GLKEffectPropertyLight::set_quadratic_attenuation(
+  self : GLKEffectPropertyLight,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setQuadraticAttenuation:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/transform
-pub fn GLKEffectPropertyLight::transform(self : GLKEffectPropertyLight) -> GLKEffectPropertyTransform {
-  GLKEffectPropertyTransform::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"transform"), @Objc2Runtime.Other), "GLKEffectPropertyLight::transform"))
+pub fn GLKEffectPropertyLight::transform(
+  self : GLKEffectPropertyLight,
+) -> GLKEffectPropertyTransform {
+  GLKEffectPropertyTransform::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"transform"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyLight::transform",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertylight/transform
-pub fn GLKEffectPropertyLight::set_transform(self : GLKEffectPropertyLight, value : GLKEffectPropertyTransform) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setTransform:"), value.as_object())
+pub fn GLKEffectPropertyLight::set_transform(
+  self : GLKEffectPropertyLight,
+  value : GLKEffectPropertyTransform,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTransform:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -3778,7 +5942,10 @@ pub fn GLKEffectPropertyLight::set_transform(self : GLKEffectPropertyLight, valu
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKEffectPropertyLight::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -3786,15 +5953,29 @@ pub fn GLKEffectPropertyLight::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKEffectPropertyLight::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn GLKEffectPropertyLight::init(self : GLKEffectPropertyLight) -> GLKEffectPropertyLight {
-  GLKEffectPropertyLight::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKEffectPropertyLight::init"))
+pub fn GLKEffectPropertyLight::init(
+  self : GLKEffectPropertyLight,
+) -> GLKEffectPropertyLight {
+  GLKEffectPropertyLight::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKEffectPropertyLight::init",
+    ),
+  )
 }
 
 ///|
@@ -3802,7 +5983,16 @@ pub fn GLKEffectPropertyLight::init(self : GLKEffectPropertyLight) -> GLKEffectP
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKEffectPropertyLight::new() -> GLKEffectPropertyLight {
-  GLKEffectPropertyLight::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKEffectPropertyLight::new"))
+  GLKEffectPropertyLight::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKEffectPropertyLight::new",
+    ),
+  )
 }
 
 ///|
@@ -3810,31 +6000,60 @@ pub fn GLKEffectPropertyLight::new() -> GLKEffectPropertyLight {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKEffectPropertyLight::alloc() -> GLKEffectPropertyLight {
-  GLKEffectPropertyLight::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKEffectPropertyLight::alloc"))
+  GLKEffectPropertyLight::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKEffectPropertyLight::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKEffectPropertyLight::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKEffectPropertyLight::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKEffectPropertyLight::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKEffectPropertyLight::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKEffectPropertyLight::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKEffectPropertyLight::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3845,7 +6064,11 @@ pub fn GLKEffectPropertyLight::instance_method_signature_for_selector(a_selector
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKEffectPropertyLight::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -3853,7 +6076,11 @@ pub fn GLKEffectPropertyLight::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKEffectPropertyLight::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -3861,7 +6088,11 @@ pub fn GLKEffectPropertyLight::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKEffectPropertyLight::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -3869,7 +6100,10 @@ pub fn GLKEffectPropertyLight::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKEffectPropertyLight::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -3877,7 +6111,10 @@ pub fn GLKEffectPropertyLight::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKEffectPropertyLight::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -3885,7 +6122,10 @@ pub fn GLKEffectPropertyLight::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKEffectPropertyLight::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -3893,11 +6133,14 @@ pub fn GLKEffectPropertyLight::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKEffectPropertyLight::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -3906,11 +6149,14 @@ pub fn GLKEffectPropertyLight::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKEffectPropertyLight::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -3919,7 +6165,10 @@ pub fn GLKEffectPropertyLight::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKEffectPropertyLight::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -3927,27 +6176,51 @@ pub fn GLKEffectPropertyLight::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKEffectPropertyLight::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKEffectPropertyLight::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKEffectPropertyLight::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKEffectPropertyLight::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKEffectPropertyLight::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -3955,7 +6228,10 @@ pub fn GLKEffectPropertyLight::cancel_previous_perform_requests_with_target(a_ta
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKEffectPropertyLight::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -3963,18 +6239,31 @@ pub fn GLKEffectPropertyLight::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKEffectPropertyLight::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKEffectPropertyLight::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyLight::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -3982,29 +6271,54 @@ pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::key_paths_for_values_
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKEffectPropertyLight::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKEffectPropertyLight::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKEffectPropertyLight::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyLight::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -4013,115 +6327,234 @@ pub fn GLKEffectPropertyLight::class_fallbacks_for_keyed_archiver() -> @Foundati
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKEffectPropertyLight::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyLight"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyLight"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertymaterial_ambientColor_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyMaterial_ambientColor_pack"
+extern "C" fn glkeffectpropertymaterial_ambientColor_pack(
+  obj : Object,
+) -> Double = "objc2_GLKEffectPropertyMaterial_ambientColor_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/ambientcolor
-pub fn GLKEffectPropertyMaterial::ambient_color(self : GLKEffectPropertyMaterial) -> (Double, Double, Double, Double) {
+pub fn GLKEffectPropertyMaterial::ambient_color(
+  self : GLKEffectPropertyMaterial,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertymaterial_ambientColor_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertymaterial_setAmbientColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKEffectPropertyMaterial_setAmbientColor_"
+extern "C" fn glkeffectpropertymaterial_setAmbientColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKEffectPropertyMaterial_setAmbientColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/ambientcolor
-pub fn GLKEffectPropertyMaterial::set_ambient_color(self : GLKEffectPropertyMaterial, value : (Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertymaterial_setAmbientColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKEffectPropertyMaterial::set_ambient_color(
+  self : GLKEffectPropertyMaterial,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkeffectpropertymaterial_setAmbientColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertymaterial_diffuseColor_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyMaterial_diffuseColor_pack"
+extern "C" fn glkeffectpropertymaterial_diffuseColor_pack(
+  obj : Object,
+) -> Double = "objc2_GLKEffectPropertyMaterial_diffuseColor_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/diffusecolor
-pub fn GLKEffectPropertyMaterial::diffuse_color(self : GLKEffectPropertyMaterial) -> (Double, Double, Double, Double) {
+pub fn GLKEffectPropertyMaterial::diffuse_color(
+  self : GLKEffectPropertyMaterial,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertymaterial_diffuseColor_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertymaterial_setDiffuseColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKEffectPropertyMaterial_setDiffuseColor_"
+extern "C" fn glkeffectpropertymaterial_setDiffuseColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKEffectPropertyMaterial_setDiffuseColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/diffusecolor
-pub fn GLKEffectPropertyMaterial::set_diffuse_color(self : GLKEffectPropertyMaterial, value : (Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertymaterial_setDiffuseColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKEffectPropertyMaterial::set_diffuse_color(
+  self : GLKEffectPropertyMaterial,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkeffectpropertymaterial_setDiffuseColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertymaterial_specularColor_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyMaterial_specularColor_pack"
+extern "C" fn glkeffectpropertymaterial_specularColor_pack(
+  obj : Object,
+) -> Double = "objc2_GLKEffectPropertyMaterial_specularColor_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/specularcolor
-pub fn GLKEffectPropertyMaterial::specular_color(self : GLKEffectPropertyMaterial) -> (Double, Double, Double, Double) {
+pub fn GLKEffectPropertyMaterial::specular_color(
+  self : GLKEffectPropertyMaterial,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertymaterial_specularColor_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertymaterial_setSpecularColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKEffectPropertyMaterial_setSpecularColor_"
+extern "C" fn glkeffectpropertymaterial_setSpecularColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKEffectPropertyMaterial_setSpecularColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/specularcolor
-pub fn GLKEffectPropertyMaterial::set_specular_color(self : GLKEffectPropertyMaterial, value : (Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertymaterial_setSpecularColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKEffectPropertyMaterial::set_specular_color(
+  self : GLKEffectPropertyMaterial,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkeffectpropertymaterial_setSpecularColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertymaterial_emissiveColor_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyMaterial_emissiveColor_pack"
+extern "C" fn glkeffectpropertymaterial_emissiveColor_pack(
+  obj : Object,
+) -> Double = "objc2_GLKEffectPropertyMaterial_emissiveColor_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/emissivecolor
-pub fn GLKEffectPropertyMaterial::emissive_color(self : GLKEffectPropertyMaterial) -> (Double, Double, Double, Double) {
+pub fn GLKEffectPropertyMaterial::emissive_color(
+  self : GLKEffectPropertyMaterial,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertymaterial_emissiveColor_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertymaterial_setEmissiveColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKEffectPropertyMaterial_setEmissiveColor_"
+extern "C" fn glkeffectpropertymaterial_setEmissiveColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKEffectPropertyMaterial_setEmissiveColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/emissivecolor
-pub fn GLKEffectPropertyMaterial::set_emissive_color(self : GLKEffectPropertyMaterial, value : (Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertymaterial_setEmissiveColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKEffectPropertyMaterial::set_emissive_color(
+  self : GLKEffectPropertyMaterial,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkeffectpropertymaterial_setEmissiveColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/shininess
-pub fn GLKEffectPropertyMaterial::shininess(self : GLKEffectPropertyMaterial) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"shininess"))
+pub fn GLKEffectPropertyMaterial::shininess(
+  self : GLKEffectPropertyMaterial,
+) -> Double {
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"shininess"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertymaterial/shininess
-pub fn GLKEffectPropertyMaterial::set_shininess(self : GLKEffectPropertyMaterial, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setShininess:"), value)
+pub fn GLKEffectPropertyMaterial::set_shininess(
+  self : GLKEffectPropertyMaterial,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setShininess:"),
+    value,
+  )
 }
 
 ///|
@@ -4129,7 +6562,10 @@ pub fn GLKEffectPropertyMaterial::set_shininess(self : GLKEffectPropertyMaterial
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKEffectPropertyMaterial::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -4137,15 +6573,29 @@ pub fn GLKEffectPropertyMaterial::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKEffectPropertyMaterial::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn GLKEffectPropertyMaterial::init(self : GLKEffectPropertyMaterial) -> GLKEffectPropertyMaterial {
-  GLKEffectPropertyMaterial::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKEffectPropertyMaterial::init"))
+pub fn GLKEffectPropertyMaterial::init(
+  self : GLKEffectPropertyMaterial,
+) -> GLKEffectPropertyMaterial {
+  GLKEffectPropertyMaterial::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKEffectPropertyMaterial::init",
+    ),
+  )
 }
 
 ///|
@@ -4153,7 +6603,16 @@ pub fn GLKEffectPropertyMaterial::init(self : GLKEffectPropertyMaterial) -> GLKE
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKEffectPropertyMaterial::new() -> GLKEffectPropertyMaterial {
-  GLKEffectPropertyMaterial::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKEffectPropertyMaterial::new"))
+  GLKEffectPropertyMaterial::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKEffectPropertyMaterial::new",
+    ),
+  )
 }
 
 ///|
@@ -4161,31 +6620,60 @@ pub fn GLKEffectPropertyMaterial::new() -> GLKEffectPropertyMaterial {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKEffectPropertyMaterial::alloc() -> GLKEffectPropertyMaterial {
-  GLKEffectPropertyMaterial::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKEffectPropertyMaterial::alloc"))
+  GLKEffectPropertyMaterial::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKEffectPropertyMaterial::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKEffectPropertyMaterial::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKEffectPropertyMaterial::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKEffectPropertyMaterial::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKEffectPropertyMaterial::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKEffectPropertyMaterial::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKEffectPropertyMaterial::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4196,7 +6684,11 @@ pub fn GLKEffectPropertyMaterial::instance_method_signature_for_selector(a_selec
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKEffectPropertyMaterial::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -4204,7 +6696,11 @@ pub fn GLKEffectPropertyMaterial::is_subclass_of_class(a_class : Class) -> Bool 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKEffectPropertyMaterial::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -4212,7 +6708,11 @@ pub fn GLKEffectPropertyMaterial::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKEffectPropertyMaterial::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -4220,7 +6720,10 @@ pub fn GLKEffectPropertyMaterial::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKEffectPropertyMaterial::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -4228,7 +6731,10 @@ pub fn GLKEffectPropertyMaterial::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKEffectPropertyMaterial::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -4236,7 +6742,10 @@ pub fn GLKEffectPropertyMaterial::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKEffectPropertyMaterial::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -4244,11 +6753,14 @@ pub fn GLKEffectPropertyMaterial::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKEffectPropertyMaterial::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -4257,11 +6769,14 @@ pub fn GLKEffectPropertyMaterial::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKEffectPropertyMaterial::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -4270,7 +6785,10 @@ pub fn GLKEffectPropertyMaterial::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKEffectPropertyMaterial::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -4278,27 +6796,51 @@ pub fn GLKEffectPropertyMaterial::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKEffectPropertyMaterial::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKEffectPropertyMaterial::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKEffectPropertyMaterial::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKEffectPropertyMaterial::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKEffectPropertyMaterial::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -4306,7 +6848,10 @@ pub fn GLKEffectPropertyMaterial::cancel_previous_perform_requests_with_target(a
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKEffectPropertyMaterial::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -4314,18 +6859,31 @@ pub fn GLKEffectPropertyMaterial::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKEffectPropertyMaterial::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKEffectPropertyMaterial::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyMaterial::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -4333,29 +6891,54 @@ pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::key_paths_for_valu
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKEffectPropertyMaterial::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKEffectPropertyMaterial::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKEffectPropertyMaterial::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyMaterial::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -4364,71 +6947,128 @@ pub fn GLKEffectPropertyMaterial::class_fallbacks_for_keyed_archiver() -> @Found
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKEffectPropertyMaterial::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyMaterial"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytexture/enabled
-pub fn GLKEffectPropertyTexture::enabled(self : GLKEffectPropertyTexture) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"enabled"))
+pub fn GLKEffectPropertyTexture::enabled(
+  self : GLKEffectPropertyTexture,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"enabled"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytexture/enabled
-pub fn GLKEffectPropertyTexture::set_enabled(self : GLKEffectPropertyTexture, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setEnabled:"), value)
+pub fn GLKEffectPropertyTexture::set_enabled(
+  self : GLKEffectPropertyTexture,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setEnabled:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytexture/name
-pub fn GLKEffectPropertyTexture::name(self : GLKEffectPropertyTexture) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"name"))).reinterpret_as_uint()
+pub fn GLKEffectPropertyTexture::name(
+  self : GLKEffectPropertyTexture,
+) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"name"),
+  ).reinterpret_as_uint()
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytexture/name
-pub fn GLKEffectPropertyTexture::set_name(self : GLKEffectPropertyTexture, value : UInt) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setName:"), value.reinterpret_as_int())
+pub fn GLKEffectPropertyTexture::set_name(
+  self : GLKEffectPropertyTexture,
+  value : UInt32,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setName:"),
+    value.reinterpret_as_int(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytexture/target
-pub fn GLKEffectPropertyTexture::target(self : GLKEffectPropertyTexture) -> GLKTextureTarget {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"target"))) : GLKTextureTarget)
+pub fn GLKEffectPropertyTexture::target(
+  self : GLKEffectPropertyTexture,
+) -> GLKTextureTarget {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"target"),
+      ),
+    ) : GLKTextureTarget)
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytexture/target
-pub fn GLKEffectPropertyTexture::set_target(self : GLKEffectPropertyTexture, value : GLKTextureTarget) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setTarget:"), @Objc2Runtime.enum_to_i32(value))
+pub fn GLKEffectPropertyTexture::set_target(
+  self : GLKEffectPropertyTexture,
+  value : GLKTextureTarget,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTarget:"),
+    @Objc2Runtime.enum_to_i32(value),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytexture/envmode
-pub fn GLKEffectPropertyTexture::env_mode(self : GLKEffectPropertyTexture) -> GLKTextureEnvMode {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"envMode"))) : GLKTextureEnvMode)
+pub fn GLKEffectPropertyTexture::env_mode(
+  self : GLKEffectPropertyTexture,
+) -> GLKTextureEnvMode {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"envMode"),
+      ),
+    ) : GLKTextureEnvMode)
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertytexture/envmode
-pub fn GLKEffectPropertyTexture::set_env_mode(self : GLKEffectPropertyTexture, value : GLKTextureEnvMode) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setEnvMode:"), @Objc2Runtime.enum_to_i32(value))
+pub fn GLKEffectPropertyTexture::set_env_mode(
+  self : GLKEffectPropertyTexture,
+  value : GLKTextureEnvMode,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setEnvMode:"),
+    @Objc2Runtime.enum_to_i32(value),
+  )
 }
 
 ///|
@@ -4436,7 +7076,10 @@ pub fn GLKEffectPropertyTexture::set_env_mode(self : GLKEffectPropertyTexture, v
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKEffectPropertyTexture::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -4444,15 +7087,29 @@ pub fn GLKEffectPropertyTexture::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKEffectPropertyTexture::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn GLKEffectPropertyTexture::init(self : GLKEffectPropertyTexture) -> GLKEffectPropertyTexture {
-  GLKEffectPropertyTexture::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKEffectPropertyTexture::init"))
+pub fn GLKEffectPropertyTexture::init(
+  self : GLKEffectPropertyTexture,
+) -> GLKEffectPropertyTexture {
+  GLKEffectPropertyTexture::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKEffectPropertyTexture::init",
+    ),
+  )
 }
 
 ///|
@@ -4460,7 +7117,16 @@ pub fn GLKEffectPropertyTexture::init(self : GLKEffectPropertyTexture) -> GLKEff
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKEffectPropertyTexture::new() -> GLKEffectPropertyTexture {
-  GLKEffectPropertyTexture::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKEffectPropertyTexture::new"))
+  GLKEffectPropertyTexture::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKEffectPropertyTexture::new",
+    ),
+  )
 }
 
 ///|
@@ -4468,31 +7134,60 @@ pub fn GLKEffectPropertyTexture::new() -> GLKEffectPropertyTexture {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKEffectPropertyTexture::alloc() -> GLKEffectPropertyTexture {
-  GLKEffectPropertyTexture::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKEffectPropertyTexture::alloc"))
+  GLKEffectPropertyTexture::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKEffectPropertyTexture::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKEffectPropertyTexture::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKEffectPropertyTexture::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKEffectPropertyTexture::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKEffectPropertyTexture::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKEffectPropertyTexture::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKEffectPropertyTexture::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4503,7 +7198,11 @@ pub fn GLKEffectPropertyTexture::instance_method_signature_for_selector(a_select
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKEffectPropertyTexture::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -4511,7 +7210,11 @@ pub fn GLKEffectPropertyTexture::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKEffectPropertyTexture::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -4519,7 +7222,11 @@ pub fn GLKEffectPropertyTexture::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKEffectPropertyTexture::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -4527,7 +7234,10 @@ pub fn GLKEffectPropertyTexture::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKEffectPropertyTexture::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -4535,7 +7245,10 @@ pub fn GLKEffectPropertyTexture::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKEffectPropertyTexture::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -4543,7 +7256,10 @@ pub fn GLKEffectPropertyTexture::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKEffectPropertyTexture::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -4551,11 +7267,14 @@ pub fn GLKEffectPropertyTexture::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKEffectPropertyTexture::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -4564,11 +7283,14 @@ pub fn GLKEffectPropertyTexture::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKEffectPropertyTexture::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -4577,7 +7299,10 @@ pub fn GLKEffectPropertyTexture::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKEffectPropertyTexture::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -4585,27 +7310,51 @@ pub fn GLKEffectPropertyTexture::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKEffectPropertyTexture::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKEffectPropertyTexture::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKEffectPropertyTexture::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKEffectPropertyTexture::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKEffectPropertyTexture::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -4613,7 +7362,10 @@ pub fn GLKEffectPropertyTexture::cancel_previous_perform_requests_with_target(a_
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKEffectPropertyTexture::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -4621,18 +7373,31 @@ pub fn GLKEffectPropertyTexture::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKEffectPropertyTexture::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKEffectPropertyTexture::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyTexture::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -4640,29 +7405,54 @@ pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::key_paths_for_value
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKEffectPropertyTexture::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKEffectPropertyTexture::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKEffectPropertyTexture::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyTexture::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -4671,7 +7461,10 @@ pub fn GLKEffectPropertyTexture::class_fallbacks_for_keyed_archiver() -> @Founda
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKEffectPropertyTexture::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyTexture"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyTexture"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -4679,15 +7472,25 @@ pub fn GLKEffectPropertyTexture::class_for_keyed_unarchiver() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/enabled
 pub fn GLKEffectPropertyFog::enabled(self : GLKEffectPropertyFog) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"enabled"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"enabled"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/enabled
-pub fn GLKEffectPropertyFog::set_enabled(self : GLKEffectPropertyFog, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setEnabled:"), value)
+pub fn GLKEffectPropertyFog::set_enabled(
+  self : GLKEffectPropertyFog,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setEnabled:"),
+    value,
+  )
 }
 
 ///|
@@ -4695,38 +7498,72 @@ pub fn GLKEffectPropertyFog::set_enabled(self : GLKEffectPropertyFog, value : Bo
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/mode
 pub fn GLKEffectPropertyFog::mode(self : GLKEffectPropertyFog) -> Int32 {
-  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"mode"))
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"mode"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/mode
-pub fn GLKEffectPropertyFog::set_mode(self : GLKEffectPropertyFog, value : Int32) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setMode:"), value)
+pub fn GLKEffectPropertyFog::set_mode(
+  self : GLKEffectPropertyFog,
+  value : Int32,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setMode:"),
+    value,
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkeffectpropertyfog_color_pack(obj : Object) -> Double = "objc2_GLKEffectPropertyFog_color_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/color
-pub fn GLKEffectPropertyFog::color(self : GLKEffectPropertyFog) -> (Double, Double, Double, Double) {
+pub fn GLKEffectPropertyFog::color(
+  self : GLKEffectPropertyFog,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkeffectpropertyfog_color_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkeffectpropertyfog_setColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKEffectPropertyFog_setColor_"
+extern "C" fn glkeffectpropertyfog_setColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKEffectPropertyFog_setColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/color
-pub fn GLKEffectPropertyFog::set_color(self : GLKEffectPropertyFog, value : (Double, Double, Double, Double)) -> Unit {
-  glkeffectpropertyfog_setColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKEffectPropertyFog::set_color(
+  self : GLKEffectPropertyFog,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkeffectpropertyfog_setColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
@@ -4734,15 +7571,25 @@ pub fn GLKEffectPropertyFog::set_color(self : GLKEffectPropertyFog, value : (Dou
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/density
 pub fn GLKEffectPropertyFog::density(self : GLKEffectPropertyFog) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"density"))
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"density"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/density
-pub fn GLKEffectPropertyFog::set_density(self : GLKEffectPropertyFog, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setDensity:"), value)
+pub fn GLKEffectPropertyFog::set_density(
+  self : GLKEffectPropertyFog,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDensity:"),
+    value,
+  )
 }
 
 ///|
@@ -4750,15 +7597,25 @@ pub fn GLKEffectPropertyFog::set_density(self : GLKEffectPropertyFog, value : Do
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/start
 pub fn GLKEffectPropertyFog::start(self : GLKEffectPropertyFog) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"start"))
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"start"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/start
-pub fn GLKEffectPropertyFog::set_start(self : GLKEffectPropertyFog, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setStart:"), value)
+pub fn GLKEffectPropertyFog::set_start(
+  self : GLKEffectPropertyFog,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setStart:"),
+    value,
+  )
 }
 
 ///|
@@ -4766,15 +7623,25 @@ pub fn GLKEffectPropertyFog::set_start(self : GLKEffectPropertyFog, value : Doub
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/end
 pub fn GLKEffectPropertyFog::end(self : GLKEffectPropertyFog) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"end"))
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"end"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkeffectpropertyfog/end
-pub fn GLKEffectPropertyFog::set_end(self : GLKEffectPropertyFog, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setEnd:"), value)
+pub fn GLKEffectPropertyFog::set_end(
+  self : GLKEffectPropertyFog,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setEnd:"),
+    value,
+  )
 }
 
 ///|
@@ -4782,7 +7649,10 @@ pub fn GLKEffectPropertyFog::set_end(self : GLKEffectPropertyFog, value : Double
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKEffectPropertyFog::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -4790,15 +7660,29 @@ pub fn GLKEffectPropertyFog::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKEffectPropertyFog::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn GLKEffectPropertyFog::init(self : GLKEffectPropertyFog) -> GLKEffectPropertyFog {
-  GLKEffectPropertyFog::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKEffectPropertyFog::init"))
+pub fn GLKEffectPropertyFog::init(
+  self : GLKEffectPropertyFog,
+) -> GLKEffectPropertyFog {
+  GLKEffectPropertyFog::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKEffectPropertyFog::init",
+    ),
+  )
 }
 
 ///|
@@ -4806,7 +7690,16 @@ pub fn GLKEffectPropertyFog::init(self : GLKEffectPropertyFog) -> GLKEffectPrope
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKEffectPropertyFog::new() -> GLKEffectPropertyFog {
-  GLKEffectPropertyFog::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKEffectPropertyFog::new"))
+  GLKEffectPropertyFog::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKEffectPropertyFog::new",
+    ),
+  )
 }
 
 ///|
@@ -4814,31 +7707,60 @@ pub fn GLKEffectPropertyFog::new() -> GLKEffectPropertyFog {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKEffectPropertyFog::alloc() -> GLKEffectPropertyFog {
-  GLKEffectPropertyFog::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKEffectPropertyFog::alloc"))
+  GLKEffectPropertyFog::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKEffectPropertyFog::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKEffectPropertyFog::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKEffectPropertyFog::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKEffectPropertyFog::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKEffectPropertyFog::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKEffectPropertyFog::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKEffectPropertyFog::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4849,7 +7771,11 @@ pub fn GLKEffectPropertyFog::instance_method_signature_for_selector(a_selector :
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKEffectPropertyFog::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -4857,7 +7783,11 @@ pub fn GLKEffectPropertyFog::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKEffectPropertyFog::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -4865,7 +7795,11 @@ pub fn GLKEffectPropertyFog::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKEffectPropertyFog::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -4873,7 +7807,10 @@ pub fn GLKEffectPropertyFog::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKEffectPropertyFog::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -4881,7 +7818,10 @@ pub fn GLKEffectPropertyFog::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKEffectPropertyFog::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -4889,7 +7829,10 @@ pub fn GLKEffectPropertyFog::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKEffectPropertyFog::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -4897,11 +7840,14 @@ pub fn GLKEffectPropertyFog::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKEffectPropertyFog::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -4910,11 +7856,14 @@ pub fn GLKEffectPropertyFog::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKEffectPropertyFog::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -4923,7 +7872,10 @@ pub fn GLKEffectPropertyFog::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKEffectPropertyFog::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -4931,27 +7883,51 @@ pub fn GLKEffectPropertyFog::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKEffectPropertyFog::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKEffectPropertyFog::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKEffectPropertyFog::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKEffectPropertyFog::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKEffectPropertyFog::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -4959,7 +7935,10 @@ pub fn GLKEffectPropertyFog::cancel_previous_perform_requests_with_target(a_targ
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKEffectPropertyFog::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -4967,18 +7946,31 @@ pub fn GLKEffectPropertyFog::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKEffectPropertyFog::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKEffectPropertyFog::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyFog::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -4986,29 +7978,54 @@ pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::key_paths_for_values_af
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKEffectPropertyFog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKEffectPropertyFog::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKEffectPropertyFog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKEffectPropertyFog::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -5017,7 +8034,10 @@ pub fn GLKEffectPropertyFog::class_fallbacks_for_keyed_archiver() -> @Foundation
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKEffectPropertyFog::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKEffectPropertyFog"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKEffectPropertyFog"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -5025,7 +8045,10 @@ pub fn GLKEffectPropertyFog::class_for_keyed_unarchiver() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/preparetodraw()
 pub fn GLKBaseEffect::prepare_to_draw(self : GLKBaseEffect) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"prepareToDraw"))
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"prepareToDraw"),
+  )
 }
 
 ///|
@@ -5033,15 +8056,25 @@ pub fn GLKBaseEffect::prepare_to_draw(self : GLKBaseEffect) -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/colormaterialenabled
 pub fn GLKBaseEffect::color_material_enabled(self : GLKBaseEffect) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"colorMaterialEnabled"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"colorMaterialEnabled"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/colormaterialenabled
-pub fn GLKBaseEffect::set_color_material_enabled(self : GLKBaseEffect, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setColorMaterialEnabled:"), value)
+pub fn GLKBaseEffect::set_color_material_enabled(
+  self : GLKBaseEffect,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setColorMaterialEnabled:"),
+    value,
+  )
 }
 
 ///|
@@ -5049,15 +8082,25 @@ pub fn GLKBaseEffect::set_color_material_enabled(self : GLKBaseEffect, value : B
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/lightmodeltwosided
 pub fn GLKBaseEffect::light_model_two_sided(self : GLKBaseEffect) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"lightModelTwoSided"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"lightModelTwoSided"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/lightmodeltwosided
-pub fn GLKBaseEffect::set_light_model_two_sided(self : GLKBaseEffect, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setLightModelTwoSided:"), value)
+pub fn GLKBaseEffect::set_light_model_two_sided(
+  self : GLKBaseEffect,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setLightModelTwoSided:"),
+    value,
+  )
 }
 
 ///|
@@ -5065,23 +8108,44 @@ pub fn GLKBaseEffect::set_light_model_two_sided(self : GLKBaseEffect, value : Bo
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/useconstantcolor
 pub fn GLKBaseEffect::use_constant_color(self : GLKBaseEffect) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"useConstantColor"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"useConstantColor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/useconstantcolor
-pub fn GLKBaseEffect::set_use_constant_color(self : GLKBaseEffect, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setUseConstantColor:"), value)
+pub fn GLKBaseEffect::set_use_constant_color(
+  self : GLKBaseEffect,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setUseConstantColor:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/transform
-pub fn GLKBaseEffect::transform(self : GLKBaseEffect) -> GLKEffectPropertyTransform {
-  GLKEffectPropertyTransform::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"transform"), @Objc2Runtime.Other), "GLKBaseEffect::transform"))
+pub fn GLKBaseEffect::transform(
+  self : GLKBaseEffect,
+) -> GLKEffectPropertyTransform {
+  GLKEffectPropertyTransform::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"transform"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::transform",
+    ),
+  )
 }
 
 ///|
@@ -5089,7 +8153,16 @@ pub fn GLKBaseEffect::transform(self : GLKBaseEffect) -> GLKEffectPropertyTransf
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/light0
 pub fn GLKBaseEffect::light0(self : GLKBaseEffect) -> GLKEffectPropertyLight {
-  GLKEffectPropertyLight::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"light0"), @Objc2Runtime.Other), "GLKBaseEffect::light0"))
+  GLKEffectPropertyLight::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"light0"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::light0",
+    ),
+  )
 }
 
 ///|
@@ -5097,7 +8170,16 @@ pub fn GLKBaseEffect::light0(self : GLKBaseEffect) -> GLKEffectPropertyLight {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/light1
 pub fn GLKBaseEffect::light1(self : GLKBaseEffect) -> GLKEffectPropertyLight {
-  GLKEffectPropertyLight::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"light1"), @Objc2Runtime.Other), "GLKBaseEffect::light1"))
+  GLKEffectPropertyLight::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"light1"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::light1",
+    ),
+  )
 }
 
 ///|
@@ -5105,7 +8187,16 @@ pub fn GLKBaseEffect::light1(self : GLKBaseEffect) -> GLKEffectPropertyLight {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/light2
 pub fn GLKBaseEffect::light2(self : GLKBaseEffect) -> GLKEffectPropertyLight {
-  GLKEffectPropertyLight::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"light2"), @Objc2Runtime.Other), "GLKBaseEffect::light2"))
+  GLKEffectPropertyLight::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"light2"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::light2",
+    ),
+  )
 }
 
 ///|
@@ -5113,74 +8204,149 @@ pub fn GLKBaseEffect::light2(self : GLKBaseEffect) -> GLKEffectPropertyLight {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/lightingtype
 pub fn GLKBaseEffect::lighting_type(self : GLKBaseEffect) -> GLKLightingType {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"lightingType"))) : GLKLightingType)
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"lightingType"),
+      ),
+    ) : GLKLightingType)
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/lightingtype
-pub fn GLKBaseEffect::set_lighting_type(self : GLKBaseEffect, value : GLKLightingType) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setLightingType:"), @Objc2Runtime.enum_to_i32(value))
+pub fn GLKBaseEffect::set_lighting_type(
+  self : GLKBaseEffect,
+  value : GLKLightingType,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setLightingType:"),
+    @Objc2Runtime.enum_to_i32(value),
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkbaseeffect_lightModelAmbientColor_pack(obj : Object) -> Double = "objc2_GLKBaseEffect_lightModelAmbientColor_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/lightmodelambientcolor
-pub fn GLKBaseEffect::light_model_ambient_color(self : GLKBaseEffect) -> (Double, Double, Double, Double) {
+pub fn GLKBaseEffect::light_model_ambient_color(
+  self : GLKBaseEffect,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkbaseeffect_lightModelAmbientColor_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkbaseeffect_setLightModelAmbientColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKBaseEffect_setLightModelAmbientColor_"
+extern "C" fn glkbaseeffect_setLightModelAmbientColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKBaseEffect_setLightModelAmbientColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/lightmodelambientcolor
-pub fn GLKBaseEffect::set_light_model_ambient_color(self : GLKBaseEffect, value : (Double, Double, Double, Double)) -> Unit {
-  glkbaseeffect_setLightModelAmbientColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKBaseEffect::set_light_model_ambient_color(
+  self : GLKBaseEffect,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkbaseeffect_setLightModelAmbientColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/material
-pub fn GLKBaseEffect::material(self : GLKBaseEffect) -> GLKEffectPropertyMaterial {
-  GLKEffectPropertyMaterial::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"material"), @Objc2Runtime.Other), "GLKBaseEffect::material"))
+pub fn GLKBaseEffect::material(
+  self : GLKBaseEffect,
+) -> GLKEffectPropertyMaterial {
+  GLKEffectPropertyMaterial::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"material"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::material",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/texture2d0
-pub fn GLKBaseEffect::texture2d0(self : GLKBaseEffect) -> GLKEffectPropertyTexture {
-  GLKEffectPropertyTexture::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"texture2d0"), @Objc2Runtime.Other), "GLKBaseEffect::texture2d0"))
+pub fn GLKBaseEffect::texture2d0(
+  self : GLKBaseEffect,
+) -> GLKEffectPropertyTexture {
+  GLKEffectPropertyTexture::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"texture2d0"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::texture2d0",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/texture2d1
-pub fn GLKBaseEffect::texture2d1(self : GLKBaseEffect) -> GLKEffectPropertyTexture {
-  GLKEffectPropertyTexture::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"texture2d1"), @Objc2Runtime.Other), "GLKBaseEffect::texture2d1"))
+pub fn GLKBaseEffect::texture2d1(
+  self : GLKBaseEffect,
+) -> GLKEffectPropertyTexture {
+  GLKEffectPropertyTexture::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"texture2d1"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::texture2d1",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/textureorder
-pub fn GLKBaseEffect::texture_order(self : GLKBaseEffect) -> @Foundation.NSArrayOf[GLKEffectPropertyTexture]? {
-  let objc2_untyped : @Foundation.NSArray? = {
-    match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"textureOrder"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSArray::from_object(o))
-    }
+pub fn GLKBaseEffect::texture_order(
+  self : GLKBaseEffect,
+) -> @Foundation.NSArrayOf[GLKEffectPropertyTexture]? {
+  let objc2_untyped : @Foundation.NSArray? = match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"textureOrder"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
   objc2_untyped.map(fn(a) { @Foundation.NSArrayOf::from_nsarray(a) })
 }
@@ -5189,35 +8355,68 @@ pub fn GLKBaseEffect::texture_order(self : GLKBaseEffect) -> @Foundation.NSArray
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/textureorder
-pub fn GLKBaseEffect::set_texture_order(self : GLKBaseEffect, value : @Foundation.NSArrayOf[GLKEffectPropertyTexture]?) -> Unit {
+pub fn GLKBaseEffect::set_texture_order(
+  self : GLKBaseEffect,
+  value : @Foundation.NSArrayOf[GLKEffectPropertyTexture]?,
+) -> Unit {
   let value : @Foundation.NSArray? = value.map(fn(a) { a.as_nsarray() })
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setTextureOrder:"), @Objc2Runtime.object_or_none(match value {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTextureOrder:"),
+    @Objc2Runtime.object_or_none(
+      match value {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkbaseeffect_constantColor_pack(obj : Object) -> Double = "objc2_GLKBaseEffect_constantColor_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/constantcolor
-pub fn GLKBaseEffect::constant_color(self : GLKBaseEffect) -> (Double, Double, Double, Double) {
+pub fn GLKBaseEffect::constant_color(
+  self : GLKBaseEffect,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = glkbaseeffect_constantColor_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkbaseeffect_setConstantColor_(obj : Object, x : Double, y : Double, z : Double, w : Double) -> Unit = "objc2_GLKBaseEffect_setConstantColor_"
+extern "C" fn glkbaseeffect_setConstantColor_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+  w : Double,
+) -> Unit = "objc2_GLKBaseEffect_setConstantColor_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/constantcolor
-pub fn GLKBaseEffect::set_constant_color(self : GLKBaseEffect, value : (Double, Double, Double, Double)) -> Unit {
-  glkbaseeffect_setConstantColor_(self.as_object(), value.0, value.1, value.2, value.3)
+pub fn GLKBaseEffect::set_constant_color(
+  self : GLKBaseEffect,
+  value : (Double, Double, Double, Double),
+) -> Unit {
+  glkbaseeffect_setConstantColor_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+  )
 }
 
 ///|
@@ -5225,7 +8424,16 @@ pub fn GLKBaseEffect::set_constant_color(self : GLKBaseEffect, value : (Double, 
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/fog
 pub fn GLKBaseEffect::fog(self : GLKBaseEffect) -> GLKEffectPropertyFog {
-  GLKEffectPropertyFog::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"fog"), @Objc2Runtime.Other), "GLKBaseEffect::fog"))
+  GLKEffectPropertyFog::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"fog"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::fog",
+    ),
+  )
 }
 
 ///|
@@ -5233,18 +8441,31 @@ pub fn GLKBaseEffect::fog(self : GLKBaseEffect) -> GLKEffectPropertyFog {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/label
 pub fn GLKBaseEffect::label(self : GLKBaseEffect) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"label"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"label"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkbaseeffect/label
-pub fn GLKBaseEffect::set_label(self : GLKBaseEffect, value : @Foundation.NSString?) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setLabel:"), @Objc2Runtime.object_or_none(match value {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+pub fn GLKBaseEffect::set_label(
+  self : GLKBaseEffect,
+  value : @Foundation.NSString?,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setLabel:"),
+    @Objc2Runtime.object_or_none(
+      match value {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
@@ -5252,7 +8473,10 @@ pub fn GLKBaseEffect::set_label(self : GLKBaseEffect, value : @Foundation.NSStri
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKBaseEffect::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -5260,7 +8484,10 @@ pub fn GLKBaseEffect::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKBaseEffect::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -5268,7 +8495,16 @@ pub fn GLKBaseEffect::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn GLKBaseEffect::init(self : GLKBaseEffect) -> GLKBaseEffect {
-  GLKBaseEffect::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKBaseEffect::init"))
+  GLKBaseEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKBaseEffect::init",
+    ),
+  )
 }
 
 ///|
@@ -5276,7 +8512,16 @@ pub fn GLKBaseEffect::init(self : GLKBaseEffect) -> GLKBaseEffect {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKBaseEffect::new() -> GLKBaseEffect {
-  GLKBaseEffect::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKBaseEffect::new"))
+  GLKBaseEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKBaseEffect"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKBaseEffect::new",
+    ),
+  )
 }
 
 ///|
@@ -5284,7 +8529,16 @@ pub fn GLKBaseEffect::new() -> GLKBaseEffect {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKBaseEffect::alloc() -> GLKBaseEffect {
-  GLKBaseEffect::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKBaseEffect::alloc"))
+  GLKBaseEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKBaseEffect"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKBaseEffect::alloc",
+    ),
+  )
 }
 
 ///|
@@ -5292,23 +8546,41 @@ pub fn GLKBaseEffect::alloc() -> GLKBaseEffect {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn GLKBaseEffect::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKBaseEffect::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKBaseEffect::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKBaseEffect::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKBaseEffect::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKBaseEffect"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -5319,7 +8591,11 @@ pub fn GLKBaseEffect::instance_method_signature_for_selector(a_selector : Sel) -
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKBaseEffect::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -5327,7 +8603,11 @@ pub fn GLKBaseEffect::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKBaseEffect::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -5335,7 +8615,11 @@ pub fn GLKBaseEffect::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKBaseEffect::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -5343,7 +8627,10 @@ pub fn GLKBaseEffect::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKBaseEffect::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -5351,7 +8638,10 @@ pub fn GLKBaseEffect::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKBaseEffect::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -5359,7 +8649,10 @@ pub fn GLKBaseEffect::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKBaseEffect::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -5367,11 +8660,14 @@ pub fn GLKBaseEffect::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKBaseEffect::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKBaseEffect"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -5380,11 +8676,14 @@ pub fn GLKBaseEffect::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKBaseEffect::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKBaseEffect"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -5393,7 +8692,10 @@ pub fn GLKBaseEffect::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKBaseEffect::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -5401,27 +8703,51 @@ pub fn GLKBaseEffect::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKBaseEffect::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKBaseEffect::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKBaseEffect::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKBaseEffect::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKBaseEffect::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -5429,7 +8755,10 @@ pub fn GLKBaseEffect::cancel_previous_perform_requests_with_target(a_target : @F
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKBaseEffect::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -5437,18 +8766,31 @@ pub fn GLKBaseEffect::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKBaseEffect::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKBaseEffect::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKBaseEffect::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKBaseEffect::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKBaseEffect"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -5456,29 +8798,54 @@ pub fn[S : @Foundation.ToNSString] GLKBaseEffect::key_paths_for_values_affecting
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKBaseEffect::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKBaseEffect::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKBaseEffect::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKBaseEffect::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKBaseEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKBaseEffect::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKBaseEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKBaseEffect"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKBaseEffect::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -5487,46 +8854,114 @@ pub fn GLKBaseEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKBaseEffect::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKBaseEffect"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKBaseEffect"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkreflectionmapeffect/preparetodraw()
-pub fn GLKReflectionMapEffect::prepare_to_draw(self : GLKReflectionMapEffect) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"prepareToDraw"))
+pub fn GLKReflectionMapEffect::prepare_to_draw(
+  self : GLKReflectionMapEffect,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"prepareToDraw"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkreflectionmapeffect/texturecubemap
-pub fn GLKReflectionMapEffect::texture_cube_map(self : GLKReflectionMapEffect) -> GLKEffectPropertyTexture {
-  GLKEffectPropertyTexture::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"textureCubeMap"), @Objc2Runtime.Other), "GLKReflectionMapEffect::textureCubeMap"))
+pub fn GLKReflectionMapEffect::texture_cube_map(
+  self : GLKReflectionMapEffect,
+) -> GLKEffectPropertyTexture {
+  GLKEffectPropertyTexture::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"textureCubeMap"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKReflectionMapEffect::textureCubeMap",
+    ),
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkreflectionmapeffect_matrix_pack(obj : Object) -> Double = "objc2_GLKReflectionMapEffect_matrix_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkreflectionmapeffect/matrix
-pub fn GLKReflectionMapEffect::matrix(self : GLKReflectionMapEffect) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn GLKReflectionMapEffect::matrix(
+  self : GLKReflectionMapEffect,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
   let objc2_v0 = glkreflectionmapeffect_matrix_pack(self.as_object())
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+  )
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkreflectionmapeffect_setMatrix_(obj : Object, f0 : Double, f1 : Double, f2 : Double, f3 : Double, f4 : Double, f5 : Double, f6 : Double, f7 : Double, f8 : Double) -> Unit = "objc2_GLKReflectionMapEffect_setMatrix_"
+extern "C" fn glkreflectionmapeffect_setMatrix_(
+  obj : Object,
+  f0 : Double,
+  f1 : Double,
+  f2 : Double,
+  f3 : Double,
+  f4 : Double,
+  f5 : Double,
+  f6 : Double,
+  f7 : Double,
+  f8 : Double,
+) -> Unit = "objc2_GLKReflectionMapEffect_setMatrix_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkreflectionmapeffect/matrix
-pub fn GLKReflectionMapEffect::set_matrix(self : GLKReflectionMapEffect, value : (Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit {
-  glkreflectionmapeffect_setMatrix_(self.as_object(), value.0, value.1, value.2, value.3, value.4, value.5, value.6, value.7, value.8)
+pub fn GLKReflectionMapEffect::set_matrix(
+  self : GLKReflectionMapEffect,
+  value : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> Unit {
+  glkreflectionmapeffect_setMatrix_(
+    self.as_object(),
+    value.0,
+    value.1,
+    value.2,
+    value.3,
+    value.4,
+    value.5,
+    value.6,
+    value.7,
+    value.8,
+  )
 }
 
 ///|
@@ -5534,7 +8969,10 @@ pub fn GLKReflectionMapEffect::set_matrix(self : GLKReflectionMapEffect, value :
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKReflectionMapEffect::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -5542,15 +8980,29 @@ pub fn GLKReflectionMapEffect::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKReflectionMapEffect::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn GLKReflectionMapEffect::init(self : GLKReflectionMapEffect) -> GLKReflectionMapEffect {
-  GLKReflectionMapEffect::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKReflectionMapEffect::init"))
+pub fn GLKReflectionMapEffect::init(
+  self : GLKReflectionMapEffect,
+) -> GLKReflectionMapEffect {
+  GLKReflectionMapEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKReflectionMapEffect::init",
+    ),
+  )
 }
 
 ///|
@@ -5558,7 +9010,16 @@ pub fn GLKReflectionMapEffect::init(self : GLKReflectionMapEffect) -> GLKReflect
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKReflectionMapEffect::new() -> GLKReflectionMapEffect {
-  GLKReflectionMapEffect::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKReflectionMapEffect::new"))
+  GLKReflectionMapEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKReflectionMapEffect::new",
+    ),
+  )
 }
 
 ///|
@@ -5566,31 +9027,60 @@ pub fn GLKReflectionMapEffect::new() -> GLKReflectionMapEffect {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKReflectionMapEffect::alloc() -> GLKReflectionMapEffect {
-  GLKReflectionMapEffect::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKReflectionMapEffect::alloc"))
+  GLKReflectionMapEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKReflectionMapEffect::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKReflectionMapEffect::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKReflectionMapEffect::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKReflectionMapEffect::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKReflectionMapEffect::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKReflectionMapEffect::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKReflectionMapEffect::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -5601,7 +9091,11 @@ pub fn GLKReflectionMapEffect::instance_method_signature_for_selector(a_selector
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKReflectionMapEffect::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -5609,7 +9103,11 @@ pub fn GLKReflectionMapEffect::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKReflectionMapEffect::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -5617,7 +9115,11 @@ pub fn GLKReflectionMapEffect::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKReflectionMapEffect::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -5625,7 +9127,10 @@ pub fn GLKReflectionMapEffect::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKReflectionMapEffect::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -5633,7 +9138,10 @@ pub fn GLKReflectionMapEffect::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKReflectionMapEffect::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -5641,7 +9149,10 @@ pub fn GLKReflectionMapEffect::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKReflectionMapEffect::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -5649,11 +9160,14 @@ pub fn GLKReflectionMapEffect::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKReflectionMapEffect::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -5662,11 +9176,14 @@ pub fn GLKReflectionMapEffect::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKReflectionMapEffect::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -5675,7 +9192,10 @@ pub fn GLKReflectionMapEffect::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKReflectionMapEffect::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -5683,27 +9203,51 @@ pub fn GLKReflectionMapEffect::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKReflectionMapEffect::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKReflectionMapEffect::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKReflectionMapEffect::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKReflectionMapEffect::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKReflectionMapEffect::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -5711,7 +9255,10 @@ pub fn GLKReflectionMapEffect::cancel_previous_perform_requests_with_target(a_ta
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKReflectionMapEffect::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -5719,18 +9266,31 @@ pub fn GLKReflectionMapEffect::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKReflectionMapEffect::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKReflectionMapEffect::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKReflectionMapEffect::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -5738,29 +9298,54 @@ pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::key_paths_for_values_
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKReflectionMapEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKReflectionMapEffect::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKReflectionMapEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKReflectionMapEffect::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -5769,7 +9354,10 @@ pub fn GLKReflectionMapEffect::class_fallbacks_for_keyed_archiver() -> @Foundati
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKReflectionMapEffect::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKReflectionMapEffect"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKReflectionMapEffect"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -5777,7 +9365,10 @@ pub fn GLKReflectionMapEffect::class_for_keyed_unarchiver() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/preparetodraw()
 pub fn GLKSkyboxEffect::prepare_to_draw(self : GLKSkyboxEffect) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"prepareToDraw"))
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"prepareToDraw"),
+  )
 }
 
 ///|
@@ -5785,29 +9376,44 @@ pub fn GLKSkyboxEffect::prepare_to_draw(self : GLKSkyboxEffect) -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/draw()
 pub fn GLKSkyboxEffect::draw(self : GLKSkyboxEffect) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"draw"))
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"draw"),
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn glkskyboxeffect_center_pack(obj : Object) -> Double = "objc2_GLKSkyboxEffect_center_pack"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/center
-pub fn GLKSkyboxEffect::center(self : GLKSkyboxEffect) -> (Double, Double, Double) {
+pub fn GLKSkyboxEffect::center(
+  self : GLKSkyboxEffect,
+) -> (Double, Double, Double) {
   let objc2_v0 = glkskyboxeffect_center_pack(self.as_object())
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2))
 }
 
 ///|
 #borrow(obj)
-extern "C" fn glkskyboxeffect_setCenter_(obj : Object, x : Double, y : Double, z : Double) -> Unit = "objc2_GLKSkyboxEffect_setCenter_"
+extern "C" fn glkskyboxeffect_setCenter_(
+  obj : Object,
+  x : Double,
+  y : Double,
+  z : Double,
+) -> Unit = "objc2_GLKSkyboxEffect_setCenter_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/center
-pub fn GLKSkyboxEffect::set_center(self : GLKSkyboxEffect, value : (Double, Double, Double)) -> Unit {
+pub fn GLKSkyboxEffect::set_center(
+  self : GLKSkyboxEffect,
+  value : (Double, Double, Double),
+) -> Unit {
   glkskyboxeffect_setCenter_(self.as_object(), value.0, value.1, value.2)
 }
 
@@ -5816,15 +9422,25 @@ pub fn GLKSkyboxEffect::set_center(self : GLKSkyboxEffect, value : (Double, Doub
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/xsize
 pub fn GLKSkyboxEffect::x_size(self : GLKSkyboxEffect) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"xSize"))
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"xSize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/xsize
-pub fn GLKSkyboxEffect::set_x_size(self : GLKSkyboxEffect, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setXSize:"), value)
+pub fn GLKSkyboxEffect::set_x_size(
+  self : GLKSkyboxEffect,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setXSize:"),
+    value,
+  )
 }
 
 ///|
@@ -5832,15 +9448,25 @@ pub fn GLKSkyboxEffect::set_x_size(self : GLKSkyboxEffect, value : Double) -> Un
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/ysize
 pub fn GLKSkyboxEffect::y_size(self : GLKSkyboxEffect) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"ySize"))
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"ySize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/ysize
-pub fn GLKSkyboxEffect::set_y_size(self : GLKSkyboxEffect, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setYSize:"), value)
+pub fn GLKSkyboxEffect::set_y_size(
+  self : GLKSkyboxEffect,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setYSize:"),
+    value,
+  )
 }
 
 ///|
@@ -5848,31 +9474,63 @@ pub fn GLKSkyboxEffect::set_y_size(self : GLKSkyboxEffect, value : Double) -> Un
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/zsize
 pub fn GLKSkyboxEffect::z_size(self : GLKSkyboxEffect) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"zSize"))
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"zSize"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/zsize
-pub fn GLKSkyboxEffect::set_z_size(self : GLKSkyboxEffect, value : Double) -> Unit {
-  @Objc2Runtime.msg_send_void_f32(self.as_object(), @Objc2Runtime.sel_register(b"setZSize:"), value)
+pub fn GLKSkyboxEffect::set_z_size(
+  self : GLKSkyboxEffect,
+  value : Double,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setZSize:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/texturecubemap
-pub fn GLKSkyboxEffect::texture_cube_map(self : GLKSkyboxEffect) -> GLKEffectPropertyTexture {
-  GLKEffectPropertyTexture::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"textureCubeMap"), @Objc2Runtime.Other), "GLKSkyboxEffect::textureCubeMap"))
+pub fn GLKSkyboxEffect::texture_cube_map(
+  self : GLKSkyboxEffect,
+) -> GLKEffectPropertyTexture {
+  GLKEffectPropertyTexture::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"textureCubeMap"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKSkyboxEffect::textureCubeMap",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/transform
-pub fn GLKSkyboxEffect::transform(self : GLKSkyboxEffect) -> GLKEffectPropertyTransform {
-  GLKEffectPropertyTransform::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"transform"), @Objc2Runtime.Other), "GLKSkyboxEffect::transform"))
+pub fn GLKSkyboxEffect::transform(
+  self : GLKSkyboxEffect,
+) -> GLKEffectPropertyTransform {
+  GLKEffectPropertyTransform::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"transform"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKSkyboxEffect::transform",
+    ),
+  )
 }
 
 ///|
@@ -5880,18 +9538,31 @@ pub fn GLKSkyboxEffect::transform(self : GLKSkyboxEffect) -> GLKEffectPropertyTr
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/label
 pub fn GLKSkyboxEffect::label(self : GLKSkyboxEffect) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"label"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"label"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkskyboxeffect/label
-pub fn GLKSkyboxEffect::set_label(self : GLKSkyboxEffect, value : @Foundation.NSString?) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setLabel:"), @Objc2Runtime.object_or_none(match value {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+pub fn GLKSkyboxEffect::set_label(
+  self : GLKSkyboxEffect,
+  value : @Foundation.NSString?,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setLabel:"),
+    @Objc2Runtime.object_or_none(
+      match value {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
@@ -5899,7 +9570,10 @@ pub fn GLKSkyboxEffect::set_label(self : GLKSkyboxEffect, value : @Foundation.NS
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKSkyboxEffect::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -5907,7 +9581,10 @@ pub fn GLKSkyboxEffect::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKSkyboxEffect::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -5915,7 +9592,16 @@ pub fn GLKSkyboxEffect::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn GLKSkyboxEffect::init(self : GLKSkyboxEffect) -> GLKSkyboxEffect {
-  GLKSkyboxEffect::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKSkyboxEffect::init"))
+  GLKSkyboxEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKSkyboxEffect::init",
+    ),
+  )
 }
 
 ///|
@@ -5923,7 +9609,16 @@ pub fn GLKSkyboxEffect::init(self : GLKSkyboxEffect) -> GLKSkyboxEffect {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKSkyboxEffect::new() -> GLKSkyboxEffect {
-  GLKSkyboxEffect::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKSkyboxEffect::new"))
+  GLKSkyboxEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKSkyboxEffect::new",
+    ),
+  )
 }
 
 ///|
@@ -5931,7 +9626,16 @@ pub fn GLKSkyboxEffect::new() -> GLKSkyboxEffect {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKSkyboxEffect::alloc() -> GLKSkyboxEffect {
-  GLKSkyboxEffect::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKSkyboxEffect::alloc"))
+  GLKSkyboxEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKSkyboxEffect::alloc",
+    ),
+  )
 }
 
 ///|
@@ -5939,23 +9643,41 @@ pub fn GLKSkyboxEffect::alloc() -> GLKSkyboxEffect {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn GLKSkyboxEffect::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKSkyboxEffect::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKSkyboxEffect::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKSkyboxEffect::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKSkyboxEffect::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -5966,7 +9688,11 @@ pub fn GLKSkyboxEffect::instance_method_signature_for_selector(a_selector : Sel)
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKSkyboxEffect::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -5974,7 +9700,11 @@ pub fn GLKSkyboxEffect::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKSkyboxEffect::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -5982,7 +9712,11 @@ pub fn GLKSkyboxEffect::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKSkyboxEffect::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -5990,7 +9724,10 @@ pub fn GLKSkyboxEffect::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKSkyboxEffect::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -5998,7 +9735,10 @@ pub fn GLKSkyboxEffect::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKSkyboxEffect::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -6006,7 +9746,10 @@ pub fn GLKSkyboxEffect::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKSkyboxEffect::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -6014,11 +9757,14 @@ pub fn GLKSkyboxEffect::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKSkyboxEffect::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -6027,11 +9773,14 @@ pub fn GLKSkyboxEffect::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKSkyboxEffect::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -6040,7 +9789,10 @@ pub fn GLKSkyboxEffect::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKSkyboxEffect::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -6048,27 +9800,51 @@ pub fn GLKSkyboxEffect::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKSkyboxEffect::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKSkyboxEffect::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKSkyboxEffect::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKSkyboxEffect::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKSkyboxEffect::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -6076,7 +9852,10 @@ pub fn GLKSkyboxEffect::cancel_previous_perform_requests_with_target(a_target : 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKSkyboxEffect::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -6084,18 +9863,31 @@ pub fn GLKSkyboxEffect::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKSkyboxEffect::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKSkyboxEffect::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKSkyboxEffect::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -6103,29 +9895,54 @@ pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::key_paths_for_values_affecti
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKSkyboxEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKSkyboxEffect::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKSkyboxEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKSkyboxEffect::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -6134,63 +9951,97 @@ pub fn GLKSkyboxEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKSkyboxEffect::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKSkyboxEffect"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKSkyboxEffect"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/name-swift.property
-pub fn GLKTextureInfo::name(self : GLKTextureInfo) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"name"))).reinterpret_as_uint()
+pub fn GLKTextureInfo::name(self : GLKTextureInfo) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"name"),
+  ).reinterpret_as_uint()
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/target-swift.property
-pub fn GLKTextureInfo::target(self : GLKTextureInfo) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"target"))).reinterpret_as_uint()
+pub fn GLKTextureInfo::target(self : GLKTextureInfo) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"target"),
+  ).reinterpret_as_uint()
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/width-swift.property
-pub fn GLKTextureInfo::width(self : GLKTextureInfo) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"width"))).reinterpret_as_uint()
+pub fn GLKTextureInfo::width(self : GLKTextureInfo) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"width"),
+  ).reinterpret_as_uint()
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/height-swift.property
-pub fn GLKTextureInfo::height(self : GLKTextureInfo) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"height"))).reinterpret_as_uint()
+pub fn GLKTextureInfo::height(self : GLKTextureInfo) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"height"),
+  ).reinterpret_as_uint()
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/depth-swift.property
-pub fn GLKTextureInfo::depth(self : GLKTextureInfo) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"depth"))).reinterpret_as_uint()
+pub fn GLKTextureInfo::depth(self : GLKTextureInfo) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"depth"),
+  ).reinterpret_as_uint()
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/alphastate-swift.property
-pub fn GLKTextureInfo::alpha_state(self : GLKTextureInfo) -> GLKTextureInfoAlphaState {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"alphaState"))) : GLKTextureInfoAlphaState)
+pub fn GLKTextureInfo::alpha_state(
+  self : GLKTextureInfo,
+) -> GLKTextureInfoAlphaState {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"alphaState"),
+      ),
+    ) : GLKTextureInfoAlphaState)
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/textureorigin-swift.property
-pub fn GLKTextureInfo::texture_origin(self : GLKTextureInfo) -> GLKTextureInfoOrigin {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"textureOrigin"))) : GLKTextureInfoOrigin)
+pub fn GLKTextureInfo::texture_origin(
+  self : GLKTextureInfo,
+) -> GLKTextureInfoOrigin {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"textureOrigin"),
+      ),
+    ) : GLKTextureInfoOrigin)
 }
 
 ///|
@@ -6198,23 +10049,32 @@ pub fn GLKTextureInfo::texture_origin(self : GLKTextureInfo) -> GLKTextureInfoOr
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/containsmipmaps-swift.property
 pub fn GLKTextureInfo::contains_mipmaps(self : GLKTextureInfo) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"containsMipmaps"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"containsMipmaps"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/mimaplevelcount-swift.property
-pub fn GLKTextureInfo::mimap_level_count(self : GLKTextureInfo) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"mimapLevelCount"))).reinterpret_as_uint()
+pub fn GLKTextureInfo::mimap_level_count(self : GLKTextureInfo) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"mimapLevelCount"),
+  ).reinterpret_as_uint()
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfo/arraylength-swift.property
-pub fn GLKTextureInfo::array_length(self : GLKTextureInfo) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"arrayLength"))).reinterpret_as_uint()
+pub fn GLKTextureInfo::array_length(self : GLKTextureInfo) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"arrayLength"),
+  ).reinterpret_as_uint()
 }
 
 ///|
@@ -6222,7 +10082,10 @@ pub fn GLKTextureInfo::array_length(self : GLKTextureInfo) -> UInt {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKTextureInfo::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -6230,7 +10093,10 @@ pub fn GLKTextureInfo::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKTextureInfo::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -6238,7 +10104,16 @@ pub fn GLKTextureInfo::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn GLKTextureInfo::init(self : GLKTextureInfo) -> GLKTextureInfo {
-  GLKTextureInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKTextureInfo::init"))
+  GLKTextureInfo::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKTextureInfo::init",
+    ),
+  )
 }
 
 ///|
@@ -6246,7 +10121,16 @@ pub fn GLKTextureInfo::init(self : GLKTextureInfo) -> GLKTextureInfo {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKTextureInfo::new() -> GLKTextureInfo {
-  GLKTextureInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKTextureInfo::new"))
+  GLKTextureInfo::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKTextureInfo"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKTextureInfo::new",
+    ),
+  )
 }
 
 ///|
@@ -6254,7 +10138,16 @@ pub fn GLKTextureInfo::new() -> GLKTextureInfo {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKTextureInfo::alloc() -> GLKTextureInfo {
-  GLKTextureInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKTextureInfo::alloc"))
+  GLKTextureInfo::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKTextureInfo"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKTextureInfo::alloc",
+    ),
+  )
 }
 
 ///|
@@ -6262,23 +10155,41 @@ pub fn GLKTextureInfo::alloc() -> GLKTextureInfo {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn GLKTextureInfo::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKTextureInfo::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKTextureInfo::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKTextureInfo::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKTextureInfo::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKTextureInfo"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -6289,7 +10200,11 @@ pub fn GLKTextureInfo::instance_method_signature_for_selector(a_selector : Sel) 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKTextureInfo::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -6297,7 +10212,11 @@ pub fn GLKTextureInfo::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKTextureInfo::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -6305,7 +10224,11 @@ pub fn GLKTextureInfo::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKTextureInfo::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -6313,7 +10236,10 @@ pub fn GLKTextureInfo::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKTextureInfo::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -6321,7 +10247,10 @@ pub fn GLKTextureInfo::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKTextureInfo::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -6329,7 +10258,10 @@ pub fn GLKTextureInfo::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKTextureInfo::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -6337,11 +10269,14 @@ pub fn GLKTextureInfo::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKTextureInfo::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKTextureInfo"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -6350,11 +10285,14 @@ pub fn GLKTextureInfo::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKTextureInfo::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKTextureInfo"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -6363,7 +10301,10 @@ pub fn GLKTextureInfo::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKTextureInfo::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -6371,27 +10312,51 @@ pub fn GLKTextureInfo::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKTextureInfo::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKTextureInfo::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKTextureInfo::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKTextureInfo::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKTextureInfo::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -6399,7 +10364,10 @@ pub fn GLKTextureInfo::cancel_previous_perform_requests_with_target(a_target : @
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKTextureInfo::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -6407,18 +10375,31 @@ pub fn GLKTextureInfo::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKTextureInfo::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKTextureInfo::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKTextureInfo::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKTextureInfo::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKTextureInfo"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKTextureInfo::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -6426,29 +10407,54 @@ pub fn[S : @Foundation.ToNSString] GLKTextureInfo::key_paths_for_values_affectin
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKTextureInfo::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKTextureInfo::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKTextureInfo::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKTextureInfo::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKTextureInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKTextureInfo::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKTextureInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKTextureInfo"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKTextureInfo::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -6457,20 +10463,40 @@ pub fn GLKTextureInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArr
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKTextureInfo::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKTextureInfo"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKTextureInfo"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withcontentsoffile:options:)
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file(path : S, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file(
+  path : S,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
   let path = path.to_nsstring()
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  let value = match @Objc2Runtime.msg_send_id_id_id_error_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"textureWithContentsOfFile:options:error:"), path.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Other) {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_error_class(
+      @Objc2Runtime.class_get(b"GLKTextureLoader"),
+      @Objc2Runtime.sel_register(b"textureWithContentsOfFile:options:error:"),
+      path.as_object(),
+      @Objc2Runtime.object_or_none(
+        match options {
+          None => None
+          Some(v) => Some(v.as_object())
+        },
+      ),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(GLKTextureInfo::from_object(o))
   }
@@ -6482,12 +10508,29 @@ pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_fi
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withcontentsof:options:)-708ft
-pub fn GLKTextureLoader::texture_with_contents_of_url(url : @Foundation.NSURL, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  let value = match @Objc2Runtime.msg_send_id_id_id_error_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"textureWithContentsOfURL:options:error:"), url.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Other) {
+pub fn GLKTextureLoader::texture_with_contents_of_url(
+  url : @Foundation.NSURL,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_error_class(
+      @Objc2Runtime.class_get(b"GLKTextureLoader"),
+      @Objc2Runtime.sel_register(b"textureWithContentsOfURL:options:error:"),
+      url.as_object(),
+      @Objc2Runtime.object_or_none(
+        match options {
+          None => None
+          Some(v) => Some(v.as_object())
+        },
+      ),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(GLKTextureInfo::from_object(o))
   }
@@ -6497,21 +10540,48 @@ pub fn GLKTextureLoader::texture_with_contents_of_url(url : @Foundation.NSURL, o
 
 ///|
 #borrow(name, bundle, options)
-extern "C" fn glktextureloader_textureWithName_scaleFactor_bundle_options_error_(name : Object, scale_factor : Double, bundle : Object, options : Object) -> NullableObject = "objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_error_"
+extern "C" fn glktextureloader_textureWithName_scaleFactor_bundle_options_error_(
+  name : Object,
+  scale_factor : Double,
+  bundle : Object,
+  options : Object,
+) -> NullableObject = "objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_error_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withname:scalefactor:bundle:options:)
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name(name : S, scale_factor~ : Double, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name(
+  name : S,
+  scale_factor~ : Double,
+  bundle? : @Foundation.NSBundle,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
   let name = name.to_nsstring()
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  let value = GLKTextureInfo::adopt(glktextureloader_textureWithName_scaleFactor_bundle_options_error_(name.as_object(), scale_factor, @Objc2Runtime.object_or_none(match bundle {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  })))
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  let value = GLKTextureInfo::adopt(
+    glktextureloader_textureWithName_scaleFactor_bundle_options_error_(
+      name.as_object(),
+      scale_factor,
+      @Objc2Runtime.object_or_none(
+        match bundle {
+          None => None
+          Some(v) => Some(v.as_object())
+        },
+      ),
+      @Objc2Runtime.object_or_none(
+        match options {
+          None => None
+          Some(v) => Some(v.as_object())
+        },
+      ),
+    ),
+  )
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
 }
@@ -6520,12 +10590,29 @@ pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name(name : S,
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withcontentsof:options:)-2ljxb
-pub fn GLKTextureLoader::texture_with_contents_of_data(data : @Foundation.NSData, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  let value = match @Objc2Runtime.msg_send_id_id_id_error_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"textureWithContentsOfData:options:error:"), data.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Other) {
+pub fn GLKTextureLoader::texture_with_contents_of_data(
+  data : @Foundation.NSData,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_error_class(
+      @Objc2Runtime.class_get(b"GLKTextureLoader"),
+      @Objc2Runtime.sel_register(b"textureWithContentsOfData:options:error:"),
+      data.as_object(),
+      @Objc2Runtime.object_or_none(
+        match options {
+          None => None
+          Some(v) => Some(v.as_object())
+        },
+      ),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(GLKTextureInfo::from_object(o))
   }
@@ -6535,17 +10622,36 @@ pub fn GLKTextureLoader::texture_with_contents_of_data(data : @Foundation.NSData
 
 ///|
 #borrow(cg_image, options)
-extern "C" fn glktextureloader_textureWithCGImage_options_error_(cg_image : @CoreGraphics.CGImage, options : Object) -> NullableObject = "objc2_GLKTextureLoader_textureWithCGImage_options_error_"
+extern "C" fn glktextureloader_textureWithCGImage_options_error_(
+  cg_image : @CoreGraphics.CGImage,
+  options : Object,
+) -> NullableObject = "objc2_GLKTextureLoader_textureWithCGImage_options_error_"
 
+///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(with:options:)
-pub fn GLKTextureLoader::texture_with_cg_image(cg_image : @CoreGraphics.CGImage, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  let value = GLKTextureInfo::adopt(glktextureloader_textureWithCGImage_options_error_(cg_image, @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  })))
+pub fn GLKTextureLoader::texture_with_cg_image(
+  cg_image : @CoreGraphics.CGImage,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  let value = GLKTextureInfo::adopt(
+    glktextureloader_textureWithCGImage_options_error_(
+      cg_image,
+      @Objc2Runtime.object_or_none(
+        match options {
+          None => None
+          Some(v) => Some(v.as_object())
+        },
+      ),
+    ),
+  )
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
 }
@@ -6554,12 +10660,29 @@ pub fn GLKTextureLoader::texture_with_cg_image(cg_image : @CoreGraphics.CGImage,
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/cubemap(withcontentsoffiles:options:)
-pub fn GLKTextureLoader::cube_map_with_contents_of_files(paths : @Foundation.NSArray, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  let value = match @Objc2Runtime.msg_send_id_id_id_error_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"cubeMapWithContentsOfFiles:options:error:"), paths.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Other) {
+pub fn GLKTextureLoader::cube_map_with_contents_of_files(
+  paths : @Foundation.NSArray,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_error_class(
+      @Objc2Runtime.class_get(b"GLKTextureLoader"),
+      @Objc2Runtime.sel_register(b"cubeMapWithContentsOfFiles:options:error:"),
+      paths.as_object(),
+      @Objc2Runtime.object_or_none(
+        match options {
+          None => None
+          Some(v) => Some(v.as_object())
+        },
+      ),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(GLKTextureInfo::from_object(o))
   }
@@ -6571,13 +10694,30 @@ pub fn GLKTextureLoader::cube_map_with_contents_of_files(paths : @Foundation.NSA
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/cubemap(withcontentsoffile:options:)
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file(path : S, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file(
+  path : S,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
   let path = path.to_nsstring()
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  let value = match @Objc2Runtime.msg_send_id_id_id_error_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"cubeMapWithContentsOfFile:options:error:"), path.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Other) {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_error_class(
+      @Objc2Runtime.class_get(b"GLKTextureLoader"),
+      @Objc2Runtime.sel_register(b"cubeMapWithContentsOfFile:options:error:"),
+      path.as_object(),
+      @Objc2Runtime.object_or_none(
+        match options {
+          None => None
+          Some(v) => Some(v.as_object())
+        },
+      ),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(GLKTextureInfo::from_object(o))
   }
@@ -6589,12 +10729,29 @@ pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_f
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/cubemap(withcontentsof:options:)
-pub fn GLKTextureLoader::cube_map_with_contents_of_url(url : @Foundation.NSURL, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  let value = match @Objc2Runtime.msg_send_id_id_id_error_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"cubeMapWithContentsOfURL:options:error:"), url.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Other) {
+pub fn GLKTextureLoader::cube_map_with_contents_of_url(
+  url : @Foundation.NSURL,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+) -> GLKTextureInfo raise @Objc2Runtime.CocoaError {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  let value = match
+    @Objc2Runtime.msg_send_id_id_id_error_class(
+      @Objc2Runtime.class_get(b"GLKTextureLoader"),
+      @Objc2Runtime.sel_register(b"cubeMapWithContentsOfURL:options:error:"),
+      url.as_object(),
+      @Objc2Runtime.object_or_none(
+        match options {
+          None => None
+          Some(v) => Some(v.as_object())
+        },
+      ),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(GLKTextureInfo::from_object(o))
   }
@@ -6606,208 +10763,606 @@ pub fn GLKTextureLoader::cube_map_with_contents_of_url(url : @Foundation.NSURL, 
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/init(share:)
-pub fn GLKTextureLoader::init_with_share_context(self : GLKTextureLoader, context : @AppKit.NSOpenGLContext) -> GLKTextureLoader {
-  GLKTextureLoader::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithShareContext:"), context.as_object(), @Objc2Runtime.Init), "GLKTextureLoader::initWithShareContext:"))
+pub fn GLKTextureLoader::init_with_share_context(
+  self : GLKTextureLoader,
+  context : @AppKit.NSOpenGLContext,
+) -> GLKTextureLoader {
+  GLKTextureLoader::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithShareContext:"),
+        context.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "GLKTextureLoader::initWithShareContext:",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withcontentsoffile:options:queue:completionhandler:)
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file_options_queue(self : GLKTextureLoader, path : S, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file_options_queue(
+  self : GLKTextureLoader,
+  path : S,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
   let path = path.to_nsstring()
-  GLKTextureLoader::texture_with_contents_of_file_options_queue_raw(self, path, options, queue, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { block(objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }), @Objc2Runtime.CocoaError::from_object(objc2_b1)) }).unwrap())
+  GLKTextureLoader::texture_with_contents_of_file_options_queue_raw(
+    self,
+    path,
+    options,
+    queue,
+    @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      block(
+        objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }),
+        @Objc2Runtime.CocoaError::from_object(objc2_b1),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `texture_with_contents_of_file_options_queue_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file_options_queue_raw(self : GLKTextureLoader, path : S, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : @Objc2Runtime.Block) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file_options_queue_raw(
+  self : GLKTextureLoader,
+  path : S,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : @Objc2Runtime.Block,
+) -> Unit {
   let path = path.to_nsstring()
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  @Objc2Runtime.msg_send_void_id_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"textureWithContentsOfFile:options:queue:completionHandler:"), path.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match queue {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.block_as_object(block))
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  @Objc2Runtime.msg_send_void_id_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"textureWithContentsOfFile:options:queue:completionHandler:",
+    ),
+    path.as_object(),
+    @Objc2Runtime.object_or_none(
+      match options {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.object_or_none(
+      match queue {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.block_as_object(block),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withcontentsof:options:queue:completionhandler:)-55187
-pub fn GLKTextureLoader::texture_with_contents_of_url_options_queue(self : GLKTextureLoader, url : @Foundation.NSURL, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit {
-  GLKTextureLoader::texture_with_contents_of_url_options_queue_raw(self, url, options, queue, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { block(objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }), @Objc2Runtime.CocoaError::from_object(objc2_b1)) }).unwrap())
+pub fn GLKTextureLoader::texture_with_contents_of_url_options_queue(
+  self : GLKTextureLoader,
+  url : @Foundation.NSURL,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
+  GLKTextureLoader::texture_with_contents_of_url_options_queue_raw(
+    self,
+    url,
+    options,
+    queue,
+    @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      block(
+        objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }),
+        @Objc2Runtime.CocoaError::from_object(objc2_b1),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `texture_with_contents_of_url_options_queue_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKTextureLoader::texture_with_contents_of_url_options_queue_raw(self : GLKTextureLoader, url : @Foundation.NSURL, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : @Objc2Runtime.Block) -> Unit {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  @Objc2Runtime.msg_send_void_id_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"textureWithContentsOfURL:options:queue:completionHandler:"), url.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match queue {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.block_as_object(block))
+pub fn GLKTextureLoader::texture_with_contents_of_url_options_queue_raw(
+  self : GLKTextureLoader,
+  url : @Foundation.NSURL,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  @Objc2Runtime.msg_send_void_id_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"textureWithContentsOfURL:options:queue:completionHandler:",
+    ),
+    url.as_object(),
+    @Objc2Runtime.object_or_none(
+      match options {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.object_or_none(
+      match queue {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.block_as_object(block),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withname:scalefactor:bundle:options:queue:completionhandler:)
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_scale_factor(self : GLKTextureLoader, name : S, scale_factor : Double, bundle~ : @Foundation.NSBundle?, options~ : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue~ : @Dispatch.DispatchQueue?, completion_handler~ : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_scale_factor(
+  self : GLKTextureLoader,
+  name : S,
+  scale_factor : Double,
+  bundle~ : @Foundation.NSBundle?,
+  options~ : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue~ : @Dispatch.DispatchQueue?,
+  completion_handler~ : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
   let name = name.to_nsstring()
   let block = completion_handler
-  GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_raw(self, name, scale_factor, bundle, options, queue, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { block(objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }), @Objc2Runtime.CocoaError::from_object(objc2_b1)) }).unwrap())
+  GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_raw(
+    self,
+    name,
+    scale_factor,
+    bundle,
+    options,
+    queue,
+    @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      block(
+        objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }),
+        @Objc2Runtime.CocoaError::from_object(objc2_b1),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(obj, name, bundle, options, queue, block)
-extern "C" fn glktextureloader_textureWithName_scaleFactor_bundle_options_queue_completionHandler_(obj : Object, name : Object, scale_factor : Double, bundle : Object, options : Object, queue : Object, block : @Objc2Runtime.Block) -> Unit = "objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_queue_completionHandler_"
+extern "C" fn glktextureloader_textureWithName_scaleFactor_bundle_options_queue_completionHandler_(
+  obj : Object,
+  name : Object,
+  scale_factor : Double,
+  bundle : Object,
+  options : Object,
+  queue : Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_queue_completionHandler_"
 
+///|
 /// Raw form of `texture_with_name_scale_factor_bundle_options_queue_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_raw(self : GLKTextureLoader, name : S, scale_factor : Double, bundle : @Foundation.NSBundle?, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : @Objc2Runtime.Block) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_raw(
+  self : GLKTextureLoader,
+  name : S,
+  scale_factor : Double,
+  bundle : @Foundation.NSBundle?,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : @Objc2Runtime.Block,
+) -> Unit {
   let name = name.to_nsstring()
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  glktextureloader_textureWithName_scaleFactor_bundle_options_queue_completionHandler_(self.as_object(), name.as_object(), scale_factor, @Objc2Runtime.object_or_none(match bundle {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match queue {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), block)
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  glktextureloader_textureWithName_scaleFactor_bundle_options_queue_completionHandler_(
+    self.as_object(),
+    name.as_object(),
+    scale_factor,
+    @Objc2Runtime.object_or_none(
+      match bundle {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.object_or_none(
+      match options {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.object_or_none(
+      match queue {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    block,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withcontentsof:options:queue:completionhandler:)-6n0cf
-pub fn GLKTextureLoader::texture_with_contents_of_data_options_queue(self : GLKTextureLoader, data : @Foundation.NSData, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit {
-  GLKTextureLoader::texture_with_contents_of_data_options_queue_raw(self, data, options, queue, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { block(objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }), @Objc2Runtime.CocoaError::from_object(objc2_b1)) }).unwrap())
+pub fn GLKTextureLoader::texture_with_contents_of_data_options_queue(
+  self : GLKTextureLoader,
+  data : @Foundation.NSData,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
+  GLKTextureLoader::texture_with_contents_of_data_options_queue_raw(
+    self,
+    data,
+    options,
+    queue,
+    @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      block(
+        objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }),
+        @Objc2Runtime.CocoaError::from_object(objc2_b1),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `texture_with_contents_of_data_options_queue_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKTextureLoader::texture_with_contents_of_data_options_queue_raw(self : GLKTextureLoader, data : @Foundation.NSData, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : @Objc2Runtime.Block) -> Unit {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  @Objc2Runtime.msg_send_void_id_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"textureWithContentsOfData:options:queue:completionHandler:"), data.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match queue {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.block_as_object(block))
+pub fn GLKTextureLoader::texture_with_contents_of_data_options_queue_raw(
+  self : GLKTextureLoader,
+  data : @Foundation.NSData,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  @Objc2Runtime.msg_send_void_id_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"textureWithContentsOfData:options:queue:completionHandler:",
+    ),
+    data.as_object(),
+    @Objc2Runtime.object_or_none(
+      match options {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.object_or_none(
+      match queue {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.block_as_object(block),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(with:options:queue:completionhandler:)
-pub fn GLKTextureLoader::texture_with_cg_image_options_queue(self : GLKTextureLoader, cg_image : @CoreGraphics.CGImage, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit {
-  GLKTextureLoader::texture_with_cg_image_options_queue_raw(self, cg_image, options, queue, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { block(objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }), @Objc2Runtime.CocoaError::from_object(objc2_b1)) }).unwrap())
+pub fn GLKTextureLoader::texture_with_cg_image_options_queue(
+  self : GLKTextureLoader,
+  cg_image : @CoreGraphics.CGImage,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
+  GLKTextureLoader::texture_with_cg_image_options_queue_raw(
+    self,
+    cg_image,
+    options,
+    queue,
+    @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      block(
+        objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }),
+        @Objc2Runtime.CocoaError::from_object(objc2_b1),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(obj, cg_image, options, queue, block)
-extern "C" fn glktextureloader_textureWithCGImage_options_queue_completionHandler_(obj : Object, cg_image : @CoreGraphics.CGImage, options : Object, queue : Object, block : @Objc2Runtime.Block) -> Unit = "objc2_GLKTextureLoader_textureWithCGImage_options_queue_completionHandler_"
+extern "C" fn glktextureloader_textureWithCGImage_options_queue_completionHandler_(
+  obj : Object,
+  cg_image : @CoreGraphics.CGImage,
+  options : Object,
+  queue : Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKTextureLoader_textureWithCGImage_options_queue_completionHandler_"
 
+///|
 /// Raw form of `texture_with_cg_image_options_queue_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKTextureLoader::texture_with_cg_image_options_queue_raw(self : GLKTextureLoader, cg_image : @CoreGraphics.CGImage, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : @Objc2Runtime.Block) -> Unit {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  glktextureloader_textureWithCGImage_options_queue_completionHandler_(self.as_object(), cg_image, @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match queue {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), block)
+pub fn GLKTextureLoader::texture_with_cg_image_options_queue_raw(
+  self : GLKTextureLoader,
+  cg_image : @CoreGraphics.CGImage,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  glktextureloader_textureWithCGImage_options_queue_completionHandler_(
+    self.as_object(),
+    cg_image,
+    @Objc2Runtime.object_or_none(
+      match options {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.object_or_none(
+      match queue {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    block,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/cubemap(withcontentsoffiles:options:queue:completionhandler:)
-pub fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue(self : GLKTextureLoader, paths : @Foundation.NSArray, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit {
-  GLKTextureLoader::cube_map_with_contents_of_files_options_queue_raw(self, paths, options, queue, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { block(objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }), @Objc2Runtime.CocoaError::from_object(objc2_b1)) }).unwrap())
+pub fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue(
+  self : GLKTextureLoader,
+  paths : @Foundation.NSArray,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
+  GLKTextureLoader::cube_map_with_contents_of_files_options_queue_raw(
+    self,
+    paths,
+    options,
+    queue,
+    @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      block(
+        objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }),
+        @Objc2Runtime.CocoaError::from_object(objc2_b1),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `cube_map_with_contents_of_files_options_queue_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue_raw(self : GLKTextureLoader, paths : @Foundation.NSArray, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : @Objc2Runtime.Block) -> Unit {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  @Objc2Runtime.msg_send_void_id_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"cubeMapWithContentsOfFiles:options:queue:completionHandler:"), paths.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match queue {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.block_as_object(block))
+pub fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue_raw(
+  self : GLKTextureLoader,
+  paths : @Foundation.NSArray,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  @Objc2Runtime.msg_send_void_id_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"cubeMapWithContentsOfFiles:options:queue:completionHandler:",
+    ),
+    paths.as_object(),
+    @Objc2Runtime.object_or_none(
+      match options {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.object_or_none(
+      match queue {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.block_as_object(block),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/cubemap(withcontentsoffile:options:queue:completionhandler:)
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file_options_queue(self : GLKTextureLoader, path : S, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file_options_queue(
+  self : GLKTextureLoader,
+  path : S,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
   let path = path.to_nsstring()
-  GLKTextureLoader::cube_map_with_contents_of_file_options_queue_raw(self, path, options, queue, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { block(objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }), @Objc2Runtime.CocoaError::from_object(objc2_b1)) }).unwrap())
+  GLKTextureLoader::cube_map_with_contents_of_file_options_queue_raw(
+    self,
+    path,
+    options,
+    queue,
+    @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      block(
+        objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }),
+        @Objc2Runtime.CocoaError::from_object(objc2_b1),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `cube_map_with_contents_of_file_options_queue_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file_options_queue_raw(self : GLKTextureLoader, path : S, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : @Objc2Runtime.Block) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file_options_queue_raw(
+  self : GLKTextureLoader,
+  path : S,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : @Objc2Runtime.Block,
+) -> Unit {
   let path = path.to_nsstring()
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  @Objc2Runtime.msg_send_void_id_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"cubeMapWithContentsOfFile:options:queue:completionHandler:"), path.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match queue {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.block_as_object(block))
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  @Objc2Runtime.msg_send_void_id_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"cubeMapWithContentsOfFile:options:queue:completionHandler:",
+    ),
+    path.as_object(),
+    @Objc2Runtime.object_or_none(
+      match options {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.object_or_none(
+      match queue {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.block_as_object(block),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/cubemap(withcontentsof:options:queue:completionhandler:)
-pub fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue(self : GLKTextureLoader, url : @Foundation.NSURL, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit {
-  GLKTextureLoader::cube_map_with_contents_of_url_options_queue_raw(self, url, options, queue, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { block(objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }), @Objc2Runtime.CocoaError::from_object(objc2_b1)) }).unwrap())
+pub fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue(
+  self : GLKTextureLoader,
+  url : @Foundation.NSURL,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
+  GLKTextureLoader::cube_map_with_contents_of_url_options_queue_raw(
+    self,
+    url,
+    options,
+    queue,
+    @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      block(
+        objc2_b0.map(fn(o) { GLKTextureInfo::from_object(o) }),
+        @Objc2Runtime.CocoaError::from_object(objc2_b1),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `cube_map_with_contents_of_url_options_queue_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue_raw(self : GLKTextureLoader, url : @Foundation.NSURL, options : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue : @Dispatch.DispatchQueue?, block : @Objc2Runtime.Block) -> Unit {
-  let options : @Foundation.NSDictionary? = options.map(fn(a) { a.as_nsdictionary() })
-  @Objc2Runtime.msg_send_void_id_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"cubeMapWithContentsOfURL:options:queue:completionHandler:"), url.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match queue {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.block_as_object(block))
+pub fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue_raw(
+  self : GLKTextureLoader,
+  url : @Foundation.NSURL,
+  options : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ]?,
+  queue : @Dispatch.DispatchQueue?,
+  block : @Objc2Runtime.Block,
+) -> Unit {
+  let options : @Foundation.NSDictionary? = options.map(fn(a) {
+    a.as_nsdictionary()
+  })
+  @Objc2Runtime.msg_send_void_id_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"cubeMapWithContentsOfURL:options:queue:completionHandler:",
+    ),
+    url.as_object(),
+    @Objc2Runtime.object_or_none(
+      match options {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.object_or_none(
+      match queue {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.block_as_object(block),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/init(sharegroup:)
-pub fn GLKTextureLoader::init_with_sharegroup(self : GLKTextureLoader, sharegroup : @OpenGLES.EAGLSharegroup) -> GLKTextureLoader {
-  GLKTextureLoader::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithSharegroup:"), sharegroup.as_object(), @Objc2Runtime.Init), "GLKTextureLoader::initWithSharegroup:"))
+pub fn GLKTextureLoader::init_with_sharegroup(
+  self : GLKTextureLoader,
+  sharegroup : @OpenGLES.EAGLSharegroup,
+) -> GLKTextureLoader {
+  GLKTextureLoader::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithSharegroup:"),
+        sharegroup.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "GLKTextureLoader::initWithSharegroup:",
+    ),
+  )
 }
 
 ///|
@@ -6815,7 +11370,10 @@ pub fn GLKTextureLoader::init_with_sharegroup(self : GLKTextureLoader, sharegrou
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKTextureLoader::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -6823,7 +11381,10 @@ pub fn GLKTextureLoader::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKTextureLoader::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -6831,7 +11392,16 @@ pub fn GLKTextureLoader::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn GLKTextureLoader::init(self : GLKTextureLoader) -> GLKTextureLoader {
-  GLKTextureLoader::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKTextureLoader::init"))
+  GLKTextureLoader::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKTextureLoader::init",
+    ),
+  )
 }
 
 ///|
@@ -6839,7 +11409,16 @@ pub fn GLKTextureLoader::init(self : GLKTextureLoader) -> GLKTextureLoader {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKTextureLoader::new() -> GLKTextureLoader {
-  GLKTextureLoader::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKTextureLoader::new"))
+  GLKTextureLoader::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKTextureLoader"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKTextureLoader::new",
+    ),
+  )
 }
 
 ///|
@@ -6847,31 +11426,60 @@ pub fn GLKTextureLoader::new() -> GLKTextureLoader {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKTextureLoader::alloc() -> GLKTextureLoader {
-  GLKTextureLoader::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKTextureLoader::alloc"))
+  GLKTextureLoader::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKTextureLoader"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKTextureLoader::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKTextureLoader::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKTextureLoader::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKTextureLoader::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKTextureLoader::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKTextureLoader::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKTextureLoader::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKTextureLoader"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -6882,7 +11490,11 @@ pub fn GLKTextureLoader::instance_method_signature_for_selector(a_selector : Sel
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKTextureLoader::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -6890,7 +11502,11 @@ pub fn GLKTextureLoader::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKTextureLoader::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -6898,7 +11514,11 @@ pub fn GLKTextureLoader::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKTextureLoader::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -6906,7 +11526,10 @@ pub fn GLKTextureLoader::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKTextureLoader::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -6914,7 +11537,10 @@ pub fn GLKTextureLoader::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKTextureLoader::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -6922,7 +11548,10 @@ pub fn GLKTextureLoader::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKTextureLoader::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -6930,11 +11559,14 @@ pub fn GLKTextureLoader::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKTextureLoader::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKTextureLoader"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -6943,11 +11575,14 @@ pub fn GLKTextureLoader::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKTextureLoader::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKTextureLoader"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -6956,7 +11591,10 @@ pub fn GLKTextureLoader::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKTextureLoader::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -6964,27 +11602,51 @@ pub fn GLKTextureLoader::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKTextureLoader::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKTextureLoader::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKTextureLoader::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKTextureLoader::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKTextureLoader::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -6992,7 +11654,10 @@ pub fn GLKTextureLoader::cancel_previous_perform_requests_with_target(a_target :
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKTextureLoader::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -7000,18 +11665,31 @@ pub fn GLKTextureLoader::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKTextureLoader::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKTextureLoader::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKTextureLoader"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKTextureLoader::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -7019,29 +11697,54 @@ pub fn[S : @Foundation.ToNSString] GLKTextureLoader::key_paths_for_values_affect
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKTextureLoader::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKTextureLoader::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKTextureLoader::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKTextureLoader::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKTextureLoader"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKTextureLoader::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -7050,17 +11753,34 @@ pub fn GLKTextureLoader::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKTextureLoader::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKTextureLoader"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKTextureLoader"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withcontentsoffile:options:queue:completionhandler:)
-pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file_options_queue_async(self : GLKTextureLoader, path : S, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
+pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file_options_queue_async(
+  self : GLKTextureLoader,
+  path : S,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+  queue? : @Dispatch.DispatchQueue,
+) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
   let path = path.to_nsstring()
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKTextureLoader::texture_with_contents_of_file_options_queue_raw(self, path, options, queue, objc2_box.block_id_error())
+  GLKTextureLoader::texture_with_contents_of_file_options_queue_raw(
+    self,
+    path,
+    options,
+    queue,
+    objc2_box.block_id_error(),
+  )
   objc2_box.raise_if_thrown()
   match objc2_box.wait_id_error() {
     None => None
@@ -7072,9 +11792,23 @@ pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withcontentsof:options:queue:completionhandler:)-55187
-pub async fn GLKTextureLoader::texture_with_contents_of_url_options_queue_async(self : GLKTextureLoader, url : @Foundation.NSURL, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
+pub async fn GLKTextureLoader::texture_with_contents_of_url_options_queue_async(
+  self : GLKTextureLoader,
+  url : @Foundation.NSURL,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+  queue? : @Dispatch.DispatchQueue,
+) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKTextureLoader::texture_with_contents_of_url_options_queue_raw(self, url, options, queue, objc2_box.block_id_error())
+  GLKTextureLoader::texture_with_contents_of_url_options_queue_raw(
+    self,
+    url,
+    options,
+    queue,
+    objc2_box.block_id_error(),
+  )
   objc2_box.raise_if_thrown()
   match objc2_box.wait_id_error() {
     None => None
@@ -7086,10 +11820,28 @@ pub async fn GLKTextureLoader::texture_with_contents_of_url_options_queue_async(
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withname:scalefactor:bundle:options:queue:completionhandler:)
-pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_async(self : GLKTextureLoader, name : S, scale_factor : Double, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
+pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_async(
+  self : GLKTextureLoader,
+  name : S,
+  scale_factor : Double,
+  bundle? : @Foundation.NSBundle,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+  queue? : @Dispatch.DispatchQueue,
+) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
   let name = name.to_nsstring()
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_raw(self, name, scale_factor, bundle, options, queue, objc2_box.block_id_error())
+  GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_raw(
+    self,
+    name,
+    scale_factor,
+    bundle,
+    options,
+    queue,
+    objc2_box.block_id_error(),
+  )
   objc2_box.raise_if_thrown()
   match objc2_box.wait_id_error() {
     None => None
@@ -7101,9 +11853,23 @@ pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_sca
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(withcontentsof:options:queue:completionhandler:)-6n0cf
-pub async fn GLKTextureLoader::texture_with_contents_of_data_options_queue_async(self : GLKTextureLoader, data : @Foundation.NSData, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
+pub async fn GLKTextureLoader::texture_with_contents_of_data_options_queue_async(
+  self : GLKTextureLoader,
+  data : @Foundation.NSData,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+  queue? : @Dispatch.DispatchQueue,
+) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKTextureLoader::texture_with_contents_of_data_options_queue_raw(self, data, options, queue, objc2_box.block_id_error())
+  GLKTextureLoader::texture_with_contents_of_data_options_queue_raw(
+    self,
+    data,
+    options,
+    queue,
+    objc2_box.block_id_error(),
+  )
   objc2_box.raise_if_thrown()
   match objc2_box.wait_id_error() {
     None => None
@@ -7115,9 +11881,23 @@ pub async fn GLKTextureLoader::texture_with_contents_of_data_options_queue_async
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/texture(with:options:queue:completionhandler:)
-pub async fn GLKTextureLoader::texture_with_cg_image_options_queue_async(self : GLKTextureLoader, cg_image : @CoreGraphics.CGImage, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
+pub async fn GLKTextureLoader::texture_with_cg_image_options_queue_async(
+  self : GLKTextureLoader,
+  cg_image : @CoreGraphics.CGImage,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+  queue? : @Dispatch.DispatchQueue,
+) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKTextureLoader::texture_with_cg_image_options_queue_raw(self, cg_image, options, queue, objc2_box.block_id_error())
+  GLKTextureLoader::texture_with_cg_image_options_queue_raw(
+    self,
+    cg_image,
+    options,
+    queue,
+    objc2_box.block_id_error(),
+  )
   objc2_box.raise_if_thrown()
   match objc2_box.wait_id_error() {
     None => None
@@ -7129,9 +11909,23 @@ pub async fn GLKTextureLoader::texture_with_cg_image_options_queue_async(self : 
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/cubemap(withcontentsoffiles:options:queue:completionhandler:)
-pub async fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue_async(self : GLKTextureLoader, paths : @Foundation.NSArray, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
+pub async fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue_async(
+  self : GLKTextureLoader,
+  paths : @Foundation.NSArray,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+  queue? : @Dispatch.DispatchQueue,
+) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKTextureLoader::cube_map_with_contents_of_files_options_queue_raw(self, paths, options, queue, objc2_box.block_id_error())
+  GLKTextureLoader::cube_map_with_contents_of_files_options_queue_raw(
+    self,
+    paths,
+    options,
+    queue,
+    objc2_box.block_id_error(),
+  )
   objc2_box.raise_if_thrown()
   match objc2_box.wait_id_error() {
     None => None
@@ -7143,10 +11937,24 @@ pub async fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue_asy
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/cubemap(withcontentsoffile:options:queue:completionhandler:)
-pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file_options_queue_async(self : GLKTextureLoader, path : S, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
+pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file_options_queue_async(
+  self : GLKTextureLoader,
+  path : S,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+  queue? : @Dispatch.DispatchQueue,
+) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
   let path = path.to_nsstring()
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKTextureLoader::cube_map_with_contents_of_file_options_queue_raw(self, path, options, queue, objc2_box.block_id_error())
+  GLKTextureLoader::cube_map_with_contents_of_file_options_queue_raw(
+    self,
+    path,
+    options,
+    queue,
+    objc2_box.block_id_error(),
+  )
   objc2_box.raise_if_thrown()
   match objc2_box.wait_id_error() {
     None => None
@@ -7158,9 +11966,23 @@ pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_content
 /// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloader/cubemap(withcontentsof:options:queue:completionhandler:)
-pub async fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue_async(self : GLKTextureLoader, url : @Foundation.NSURL, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
+pub async fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue_async(
+  self : GLKTextureLoader,
+  url : @Foundation.NSURL,
+  options? : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    @Foundation.NSNumber,
+  ],
+  queue? : @Dispatch.DispatchQueue,
+) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKTextureLoader::cube_map_with_contents_of_url_options_queue_raw(self, url, options, queue, objc2_box.block_id_error())
+  GLKTextureLoader::cube_map_with_contents_of_url_options_queue_raw(
+    self,
+    url,
+    options,
+    queue,
+    objc2_box.block_id_error(),
+  )
   objc2_box.raise_if_thrown()
   match objc2_box.wait_id_error() {
     None => None
@@ -7169,16 +11991,22 @@ pub async fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue_async
 }
 
 ///|
+
 ///|
 /// `GLKTextureLoader::alloc()` then `GLKTextureLoader::init_with_share_context`.
-pub fn GLKTextureLoader::new_with_share_context(context : @AppKit.NSOpenGLContext) -> GLKTextureLoader {
+pub fn GLKTextureLoader::new_with_share_context(
+  context : @AppKit.NSOpenGLContext,
+) -> GLKTextureLoader {
   GLKTextureLoader::init_with_share_context(GLKTextureLoader::alloc(), context)
 }
 
 ///|
+
 ///|
 /// `GLKTextureLoader::alloc()` then `GLKTextureLoader::init_with_sharegroup`.
-pub fn GLKTextureLoader::new_with_sharegroup(sharegroup : @OpenGLES.EAGLSharegroup) -> GLKTextureLoader {
+pub fn GLKTextureLoader::new_with_sharegroup(
+  sharegroup : @OpenGLES.EAGLSharegroup,
+) -> GLKTextureLoader {
   GLKTextureLoader::init_with_sharegroup(GLKTextureLoader::alloc(), sharegroup)
 }
 
@@ -7186,8 +12014,26 @@ pub fn GLKTextureLoader::new_with_sharegroup(sharegroup : @OpenGLES.EAGLSharegro
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/init(frame:context:)
-pub fn GLKView::init_with_frame_context(self : GLKView, frame : @CoreFoundation.CGRect, context : @OpenGLES.EAGLContext) -> GLKView {
-  GLKView::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_d4_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithFrame:context:"), frame.origin.x, frame.origin.y, frame.size.width, frame.size.height, context.as_object(), @Objc2Runtime.Init), "GLKView::initWithFrame:context:"))
+pub fn GLKView::init_with_frame_context(
+  self : GLKView,
+  frame : @CoreFoundation.CGRect,
+  context : @OpenGLES.EAGLContext,
+) -> GLKView {
+  GLKView::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_d4_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithFrame:context:"),
+        frame.origin.x,
+        frame.origin.y,
+        frame.size.width,
+        frame.size.height,
+        context.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "GLKView::initWithFrame:context:",
+    ),
+  )
 }
 
 ///|
@@ -7195,7 +12041,12 @@ pub fn GLKView::init_with_frame_context(self : GLKView, frame : @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/delegate
 pub fn GLKView::delegate(self : GLKView) -> GLKViewDelegate? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"delegate"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"delegate"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(GLKViewDelegate::from_object(o))
   }
@@ -7206,10 +12057,16 @@ pub fn GLKView::delegate(self : GLKView) -> GLKViewDelegate? {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/delegate
 pub fn GLKView::set_delegate(self : GLKView, value : GLKViewDelegate?) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDelegate:"), @Objc2Runtime.object_or_none(match value {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDelegate:"),
+    @Objc2Runtime.object_or_none(
+      match value {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
@@ -7217,15 +12074,31 @@ pub fn GLKView::set_delegate(self : GLKView, value : GLKViewDelegate?) -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/context
 pub fn GLKView::context(self : GLKView) -> @OpenGLES.EAGLContext {
-  @OpenGLES.EAGLContext::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"context"), @Objc2Runtime.Other), "GLKView::context"))
+  @OpenGLES.EAGLContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"context"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKView::context",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/context
-pub fn GLKView::set_context(self : GLKView, value : @OpenGLES.EAGLContext) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setContext:"), value.as_object())
+pub fn GLKView::set_context(
+  self : GLKView,
+  value : @OpenGLES.EAGLContext,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setContext:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -7233,7 +12106,10 @@ pub fn GLKView::set_context(self : GLKView, value : @OpenGLES.EAGLContext) -> Un
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawablewidth
 pub fn GLKView::drawable_width(self : GLKView) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"drawableWidth"))
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"drawableWidth"),
+  )
 }
 
 ///|
@@ -7241,71 +12117,134 @@ pub fn GLKView::drawable_width(self : GLKView) -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawableheight
 pub fn GLKView::drawable_height(self : GLKView) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"drawableHeight"))
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"drawableHeight"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawablecolorformat
-pub fn GLKView::drawable_color_format(self : GLKView) -> GLKViewDrawableColorFormat {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"drawableColorFormat"))) : GLKViewDrawableColorFormat)
+pub fn GLKView::drawable_color_format(
+  self : GLKView,
+) -> GLKViewDrawableColorFormat {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"drawableColorFormat"),
+      ),
+    ) : GLKViewDrawableColorFormat)
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawablecolorformat
-pub fn GLKView::set_drawable_color_format(self : GLKView, value : GLKViewDrawableColorFormat) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setDrawableColorFormat:"), @Objc2Runtime.enum_to_i32(value))
+pub fn GLKView::set_drawable_color_format(
+  self : GLKView,
+  value : GLKViewDrawableColorFormat,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDrawableColorFormat:"),
+    @Objc2Runtime.enum_to_i32(value),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawabledepthformat
-pub fn GLKView::drawable_depth_format(self : GLKView) -> GLKViewDrawableDepthFormat {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"drawableDepthFormat"))) : GLKViewDrawableDepthFormat)
+pub fn GLKView::drawable_depth_format(
+  self : GLKView,
+) -> GLKViewDrawableDepthFormat {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"drawableDepthFormat"),
+      ),
+    ) : GLKViewDrawableDepthFormat)
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawabledepthformat
-pub fn GLKView::set_drawable_depth_format(self : GLKView, value : GLKViewDrawableDepthFormat) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setDrawableDepthFormat:"), @Objc2Runtime.enum_to_i32(value))
+pub fn GLKView::set_drawable_depth_format(
+  self : GLKView,
+  value : GLKViewDrawableDepthFormat,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDrawableDepthFormat:"),
+    @Objc2Runtime.enum_to_i32(value),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawablestencilformat
-pub fn GLKView::drawable_stencil_format(self : GLKView) -> GLKViewDrawableStencilFormat {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"drawableStencilFormat"))) : GLKViewDrawableStencilFormat)
+pub fn GLKView::drawable_stencil_format(
+  self : GLKView,
+) -> GLKViewDrawableStencilFormat {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"drawableStencilFormat"),
+      ),
+    ) : GLKViewDrawableStencilFormat)
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawablestencilformat
-pub fn GLKView::set_drawable_stencil_format(self : GLKView, value : GLKViewDrawableStencilFormat) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setDrawableStencilFormat:"), @Objc2Runtime.enum_to_i32(value))
+pub fn GLKView::set_drawable_stencil_format(
+  self : GLKView,
+  value : GLKViewDrawableStencilFormat,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDrawableStencilFormat:"),
+    @Objc2Runtime.enum_to_i32(value),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawablemultisample
-pub fn GLKView::drawable_multisample(self : GLKView) -> GLKViewDrawableMultisample {
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"drawableMultisample"))) : GLKViewDrawableMultisample)
+pub fn GLKView::drawable_multisample(
+  self : GLKView,
+) -> GLKViewDrawableMultisample {
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"drawableMultisample"),
+      ),
+    ) : GLKViewDrawableMultisample)
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/drawablemultisample
-pub fn GLKView::set_drawable_multisample(self : GLKView, value : GLKViewDrawableMultisample) -> Unit {
-  @Objc2Runtime.msg_send_void_i32(self.as_object(), @Objc2Runtime.sel_register(b"setDrawableMultisample:"), @Objc2Runtime.enum_to_i32(value))
+pub fn GLKView::set_drawable_multisample(
+  self : GLKView,
+  value : GLKViewDrawableMultisample,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDrawableMultisample:"),
+    @Objc2Runtime.enum_to_i32(value),
+  )
 }
 
 ///|
@@ -7313,7 +12252,10 @@ pub fn GLKView::set_drawable_multisample(self : GLKView, value : GLKViewDrawable
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/binddrawable()
 pub fn GLKView::bind_drawable(self : GLKView) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"bindDrawable"))
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"bindDrawable"),
+  )
 }
 
 ///|
@@ -7321,7 +12263,10 @@ pub fn GLKView::bind_drawable(self : GLKView) -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/deletedrawable()
 pub fn GLKView::delete_drawable(self : GLKView) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"deleteDrawable"))
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"deleteDrawable"),
+  )
 }
 
 ///|
@@ -7329,7 +12274,16 @@ pub fn GLKView::delete_drawable(self : GLKView) -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/snapshot
 pub fn GLKView::snapshot(self : GLKView) -> @UIKit.UIImage {
-  @UIKit.UIImage::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"snapshot"), @Objc2Runtime.Other), "GLKView::snapshot"))
+  @UIKit.UIImage::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"snapshot"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKView::snapshot",
+    ),
+  )
 }
 
 ///|
@@ -7337,15 +12291,25 @@ pub fn GLKView::snapshot(self : GLKView) -> @UIKit.UIImage {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/enablesetneedsdisplay
 pub fn GLKView::enable_set_needs_display(self : GLKView) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"enableSetNeedsDisplay"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"enableSetNeedsDisplay"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/enablesetneedsdisplay
-pub fn GLKView::set_enable_set_needs_display(self : GLKView, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setEnableSetNeedsDisplay:"), value)
+pub fn GLKView::set_enable_set_needs_display(
+  self : GLKView,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setEnableSetNeedsDisplay:"),
+    value,
+  )
 }
 
 ///|
@@ -7353,31 +12317,85 @@ pub fn GLKView::set_enable_set_needs_display(self : GLKView, value : Bool) -> Un
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkview/display()
 pub fn GLKView::display(self : GLKView) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"display"))
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"display"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 pub fn GLKView::appearance() -> GLKView {
-  GLKView::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"appearance"), @Objc2Runtime.Other), "GLKView::appearance"))
+  GLKView::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKView"),
+        @Objc2Runtime.sel_register(b"appearance"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKView::appearance",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
-pub fn GLKView::appearance_when_contained_in_instances_of_classes(container_types : @Foundation.NSArray) -> GLKView {
-  GLKView::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"appearanceWhenContainedInInstancesOfClasses:"), container_types.as_object(), @Objc2Runtime.Other), "GLKView::appearanceWhenContainedInInstancesOfClasses:"))
+pub fn GLKView::appearance_when_contained_in_instances_of_classes(
+  container_types : @Foundation.NSArray,
+) -> GLKView {
+  GLKView::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKView"),
+        @Objc2Runtime.sel_register(
+          b"appearanceWhenContainedInInstancesOfClasses:",
+        ),
+        container_types.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKView::appearanceWhenContainedInInstancesOfClasses:",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
-pub fn GLKView::appearance_for_trait_collection(trait_ : @UIKit.UITraitCollection) -> GLKView {
-  GLKView::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"appearanceForTraitCollection:"), trait_.as_object(), @Objc2Runtime.Other), "GLKView::appearanceForTraitCollection:"))
+pub fn GLKView::appearance_for_trait_collection(
+  trait_ : @UIKit.UITraitCollection,
+) -> GLKView {
+  GLKView::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKView"),
+        @Objc2Runtime.sel_register(b"appearanceForTraitCollection:"),
+        trait_.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKView::appearanceForTraitCollection:",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
-pub fn GLKView::appearance_for_trait_collection_when_contained_in_instances_of_classes(trait_ : @UIKit.UITraitCollection, container_types : @Foundation.NSArray) -> GLKView {
-  GLKView::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"appearanceForTraitCollection:whenContainedInInstancesOfClasses:"), trait_.as_object(), container_types.as_object(), @Objc2Runtime.Other), "GLKView::appearanceForTraitCollection:whenContainedInInstancesOfClasses:"))
+pub fn GLKView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
+  trait_ : @UIKit.UITraitCollection,
+  container_types : @Foundation.NSArray,
+) -> GLKView {
+  GLKView::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id_class(
+        @Objc2Runtime.class_get(b"GLKView"),
+        @Objc2Runtime.sel_register(
+          b"appearanceForTraitCollection:whenContainedInInstancesOfClasses:",
+        ),
+        trait_.as_object(),
+        container_types.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKView::appearanceForTraitCollection:whenContainedInInstancesOfClasses:",
+    ),
+  )
 }
 
 ///|
@@ -7385,23 +12403,51 @@ pub fn GLKView::appearance_for_trait_collection_when_contained_in_instances_of_c
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
 pub fn GLKView::layer_class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"layerClass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"layerClass"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
-pub fn GLKView::init_with_frame(self : GLKView, frame : @CoreFoundation.CGRect) -> GLKView {
-  GLKView::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_d4(self.as_object(), @Objc2Runtime.sel_register(b"initWithFrame:"), frame.origin.x, frame.origin.y, frame.size.width, frame.size.height, @Objc2Runtime.Init), "GLKView::initWithFrame:"))
+pub fn GLKView::init_with_frame(
+  self : GLKView,
+  frame : @CoreFoundation.CGRect,
+) -> GLKView {
+  GLKView::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_d4(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithFrame:"),
+        frame.origin.x,
+        frame.origin.y,
+        frame.size.width,
+        frame.size.height,
+        @Objc2Runtime.Init,
+      ),
+      "GLKView::initWithFrame:",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
-pub fn GLKView::init_with_coder(self : GLKView, coder : @Foundation.NSCoder) -> GLKView? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init) {
+pub fn GLKView::init_with_coder(
+  self : GLKView,
+  coder : @Foundation.NSCoder,
+) -> GLKView? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"initWithCoder:"),
+      coder.as_object(),
+      @Objc2Runtime.Init,
+    ) {
     None => None
     Some(o) => Some(GLKView::from_object(o))
   }
@@ -7412,27 +12458,59 @@ pub fn GLKView::init_with_coder(self : GLKView, coder : @Foundation.NSCoder) -> 
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
 pub fn GLKView::init(self : GLKView) -> GLKView {
-  GLKView::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKView::init"))
+  GLKView::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKView::init",
+    ),
+  )
 }
 
 ///|
-extern "C" fn glkview_userInterfaceLayoutDirectionForSemanticContentAttribute_(attribute : Int64) -> Int64 = "objc2_GLKView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
+extern "C" fn glkview_userInterfaceLayoutDirectionForSemanticContentAttribute_(
+  attribute : Int64,
+) -> Int64 = "objc2_GLKView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
+///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
-pub fn GLKView::user_interface_layout_direction_for_semantic_content_attribute(attribute : @UIKit.UISemanticContentAttribute) -> @UIKit.UIUserInterfaceLayoutDirection {
-  (@Objc2Runtime.enum_from_i64(glkview_userInterfaceLayoutDirectionForSemanticContentAttribute_(@Objc2Runtime.enum_to_i64(attribute))) : @UIKit.UIUserInterfaceLayoutDirection)
+pub fn GLKView::user_interface_layout_direction_for_semantic_content_attribute(
+  attribute : @UIKit.UISemanticContentAttribute,
+) -> @UIKit.UIUserInterfaceLayoutDirection {
+  (
+    @Objc2Runtime.enum_from_i64(
+      glkview_userInterfaceLayoutDirectionForSemanticContentAttribute_(
+        @Objc2Runtime.enum_to_i64(attribute),
+      ),
+    ) : @UIKit.UIUserInterfaceLayoutDirection)
 }
 
 ///|
-extern "C" fn glkview_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_(semantic_content_attribute : Int64, layout_direction : Int64) -> Int64 = "objc2_GLKView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
+extern "C" fn glkview_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_(
+  semantic_content_attribute : Int64,
+  layout_direction : Int64,
+) -> Int64 = "objc2_GLKView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
+///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
-pub fn GLKView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(semantic_content_attribute : @UIKit.UISemanticContentAttribute, layout_direction : @UIKit.UIUserInterfaceLayoutDirection) -> @UIKit.UIUserInterfaceLayoutDirection {
-  (@Objc2Runtime.enum_from_i64(glkview_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_(@Objc2Runtime.enum_to_i64(semantic_content_attribute), @Objc2Runtime.enum_to_i64(layout_direction))) : @UIKit.UIUserInterfaceLayoutDirection)
+pub fn GLKView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
+  semantic_content_attribute : @UIKit.UISemanticContentAttribute,
+  layout_direction : @UIKit.UIUserInterfaceLayoutDirection,
+) -> @UIKit.UIUserInterfaceLayoutDirection {
+  (
+    @Objc2Runtime.enum_from_i64(
+      glkview_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_(
+        @Objc2Runtime.enum_to_i64(semantic_content_attribute),
+        @Objc2Runtime.enum_to_i64(layout_direction),
+      ),
+    ) : @UIKit.UIUserInterfaceLayoutDirection)
 }
 
 ///|
@@ -7440,7 +12518,11 @@ pub fn GLKView::user_interface_layout_direction_for_semantic_content_attribute_r
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
 pub fn GLKView::set_animations_enabled(enabled : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"setAnimationsEnabled:"), enabled)
+  @Objc2Runtime.msg_send_void_bool_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"setAnimationsEnabled:"),
+    enabled,
+  )
 }
 
 ///|
@@ -7448,22 +12530,35 @@ pub fn GLKView::set_animations_enabled(enabled : Bool) -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
 pub fn GLKView::are_animations_enabled() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"areAnimationsEnabled"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"areAnimationsEnabled"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
-pub fn GLKView::perform_without_animation(actions_without_animation : () -> Unit) -> Unit {
-  GLKView::perform_without_animation_raw(@Objc2Runtime.block_void(actions_without_animation).unwrap())
+pub fn GLKView::perform_without_animation(
+  actions_without_animation : () -> Unit,
+) -> Unit {
+  GLKView::perform_without_animation_raw(
+    @Objc2Runtime.block_void(actions_without_animation).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `perform_without_animation`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::perform_without_animation_raw(actions_without_animation : @Objc2Runtime.Block) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"performWithoutAnimation:"), @Objc2Runtime.block_as_object(actions_without_animation))
+pub fn GLKView::perform_without_animation_raw(
+  actions_without_animation : @Objc2Runtime.Block,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"performWithoutAnimation:"),
+    @Objc2Runtime.block_as_object(actions_without_animation),
+  )
 }
 
 ///|
@@ -7471,60 +12566,126 @@ pub fn GLKView::perform_without_animation_raw(actions_without_animation : @Objc2
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
 pub fn GLKView::inherited_animation_duration() -> Double {
-  @Objc2Runtime.msg_send_f64_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"inheritedAnimationDuration"))
+  @Objc2Runtime.msg_send_f64_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"inheritedAnimationDuration"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
-pub fn GLKView::animate_with_duration_delay(duration : Double, delay : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit {
-  GLKView::animate_with_duration_delay_raw(duration, delay, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=@Objc2Runtime.block_main_bool(completion).unwrap())
+pub fn GLKView::animate_with_duration_delay(
+  duration : Double,
+  delay : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : () -> Unit,
+  completion~ : (Bool) -> Unit,
+) -> Unit {
+  GLKView::animate_with_duration_delay_raw(
+    duration,
+    delay,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=@Objc2Runtime.block_main_bool(completion).unwrap(),
+  )
 }
 
 ///|
 #borrow(animations, completion)
-extern "C" fn glkview_animateWithDuration_delay_options_animations_completion_(duration : Double, delay : Double, options : Int64, animations : @Objc2Runtime.Block, completion : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_animateWithDuration_delay_options_animations_completion_"
+extern "C" fn glkview_animateWithDuration_delay_options_animations_completion_(
+  duration : Double,
+  delay : Double,
+  options : Int64,
+  animations : @Objc2Runtime.Block,
+  completion : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_animateWithDuration_delay_options_animations_completion_"
 
+///|
 /// Raw form of `animate_with_duration_delay_options_animations_completion`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::animate_with_duration_delay_raw(duration : Double, delay : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit {
-  glkview_animateWithDuration_delay_options_animations_completion_(duration, delay, options.bits(), animations, completion)
+pub fn GLKView::animate_with_duration_delay_raw(
+  duration : Double,
+  delay : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : @Objc2Runtime.Block,
+  completion~ : @Objc2Runtime.Block,
+) -> Unit {
+  glkview_animateWithDuration_delay_options_animations_completion_(
+    duration,
+    delay,
+    options.bits(),
+    animations,
+    completion,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
-pub fn GLKView::animate_with_duration_animations_completion(duration : Double, animations : () -> Unit, completion : (Bool) -> Unit) -> Unit {
-  GLKView::animate_with_duration_animations_completion_raw(duration, @Objc2Runtime.block_void(animations).unwrap(), @Objc2Runtime.block_main_bool(completion).unwrap())
+pub fn GLKView::animate_with_duration_animations_completion(
+  duration : Double,
+  animations : () -> Unit,
+  completion : (Bool) -> Unit,
+) -> Unit {
+  GLKView::animate_with_duration_animations_completion_raw(
+    duration,
+    @Objc2Runtime.block_void(animations).unwrap(),
+    @Objc2Runtime.block_main_bool(completion).unwrap(),
+  )
 }
 
 ///|
 #borrow(animations, completion)
-extern "C" fn glkview_animateWithDuration_animations_completion_(duration : Double, animations : @Objc2Runtime.Block, completion : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_animateWithDuration_animations_completion_"
+extern "C" fn glkview_animateWithDuration_animations_completion_(
+  duration : Double,
+  animations : @Objc2Runtime.Block,
+  completion : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_animateWithDuration_animations_completion_"
 
+///|
 /// Raw form of `animate_with_duration_animations_completion`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::animate_with_duration_animations_completion_raw(duration : Double, animations : @Objc2Runtime.Block, completion : @Objc2Runtime.Block) -> Unit {
-  glkview_animateWithDuration_animations_completion_(duration, animations, completion)
+pub fn GLKView::animate_with_duration_animations_completion_raw(
+  duration : Double,
+  animations : @Objc2Runtime.Block,
+  completion : @Objc2Runtime.Block,
+) -> Unit {
+  glkview_animateWithDuration_animations_completion_(
+    duration, animations, completion,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
-pub fn GLKView::animate_with_duration(duration : Double, animations~ : () -> Unit) -> Unit {
-  GLKView::animate_with_duration_raw(duration, animations=@Objc2Runtime.block_void(animations).unwrap())
+pub fn GLKView::animate_with_duration(
+  duration : Double,
+  animations~ : () -> Unit,
+) -> Unit {
+  GLKView::animate_with_duration_raw(
+    duration,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+  )
 }
 
 ///|
 #borrow(animations)
-extern "C" fn glkview_animateWithDuration_animations_(duration : Double, animations : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_animateWithDuration_animations_"
+extern "C" fn glkview_animateWithDuration_animations_(
+  duration : Double,
+  animations : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_animateWithDuration_animations_"
 
+///|
 /// Raw form of `animate_with_duration_animations`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::animate_with_duration_raw(duration : Double, animations~ : @Objc2Runtime.Block) -> Unit {
+pub fn GLKView::animate_with_duration_raw(
+  duration : Double,
+  animations~ : @Objc2Runtime.Block,
+) -> Unit {
   glkview_animateWithDuration_animations_(duration, animations)
 }
 
@@ -7532,155 +12693,399 @@ pub fn GLKView::animate_with_duration_raw(duration : Double, animations~ : @Objc
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
-pub fn GLKView::animate_with_spring_duration(duration : Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit {
+pub fn GLKView::animate_with_spring_duration(
+  duration : Double,
+  bounce~ : Double,
+  initial_spring_velocity~ : Double,
+  delay~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : () -> Unit,
+  completion~ : (Bool) -> Unit,
+) -> Unit {
   let velocity = initial_spring_velocity
-  GLKView::animate_with_spring_duration_raw(duration, bounce=bounce, initial_spring_velocity=velocity, delay=delay, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=@Objc2Runtime.block_main_bool(completion).unwrap())
+  GLKView::animate_with_spring_duration_raw(
+    duration,
+    bounce~,
+    initial_spring_velocity=velocity,
+    delay~,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=@Objc2Runtime.block_main_bool(completion).unwrap(),
+  )
 }
 
 ///|
 #borrow(animations, completion)
-extern "C" fn glkview_animateWithSpringDuration_bounce_initialSpringVelocity_delay_options_animations_completion_(duration : Double, bounce : Double, velocity : Double, delay : Double, options : Int64, animations : @Objc2Runtime.Block, completion : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_animateWithSpringDuration_bounce_initialSpringVelocity_delay_options_animations_completion_"
+extern "C" fn glkview_animateWithSpringDuration_bounce_initialSpringVelocity_delay_options_animations_completion_(
+  duration : Double,
+  bounce : Double,
+  velocity : Double,
+  delay : Double,
+  options : Int64,
+  animations : @Objc2Runtime.Block,
+  completion : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_animateWithSpringDuration_bounce_initialSpringVelocity_delay_options_animations_completion_"
 
+///|
 /// Raw form of `animate_with_spring_duration_bounce_initial_spring_velocity_delay_options_animations_completion`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::animate_with_spring_duration_raw(duration : Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit {
+pub fn GLKView::animate_with_spring_duration_raw(
+  duration : Double,
+  bounce~ : Double,
+  initial_spring_velocity~ : Double,
+  delay~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : @Objc2Runtime.Block,
+  completion~ : @Objc2Runtime.Block,
+) -> Unit {
   let velocity = initial_spring_velocity
-  glkview_animateWithSpringDuration_bounce_initialSpringVelocity_delay_options_animations_completion_(duration, bounce, velocity, delay, options.bits(), animations, completion)
+  glkview_animateWithSpringDuration_bounce_initialSpringVelocity_delay_options_animations_completion_(
+    duration,
+    bounce,
+    velocity,
+    delay,
+    options.bits(),
+    animations,
+    completion,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
-pub fn GLKView::animate_with_duration_delay_using_spring_with_damping(duration : Double, delay : Double, damping_ratio : Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit {
+pub fn GLKView::animate_with_duration_delay_using_spring_with_damping(
+  duration : Double,
+  delay : Double,
+  damping_ratio : Double,
+  initial_spring_velocity~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : () -> Unit,
+  completion~ : (Bool) -> Unit,
+) -> Unit {
   let velocity = initial_spring_velocity
-  GLKView::animate_with_duration_delay_using_spring_with_damping_raw(duration, delay, damping_ratio, initial_spring_velocity=velocity, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=@Objc2Runtime.block_main_bool(completion).unwrap())
+  GLKView::animate_with_duration_delay_using_spring_with_damping_raw(
+    duration,
+    delay,
+    damping_ratio,
+    initial_spring_velocity=velocity,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=@Objc2Runtime.block_main_bool(completion).unwrap(),
+  )
 }
 
 ///|
 #borrow(animations, completion)
-extern "C" fn glkview_animateWithDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion_(duration : Double, delay : Double, damping_ratio : Double, velocity : Double, options : Int64, animations : @Objc2Runtime.Block, completion : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_animateWithDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion_"
+extern "C" fn glkview_animateWithDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion_(
+  duration : Double,
+  delay : Double,
+  damping_ratio : Double,
+  velocity : Double,
+  options : Int64,
+  animations : @Objc2Runtime.Block,
+  completion : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_animateWithDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion_"
 
+///|
 /// Raw form of `animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_completion`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::animate_with_duration_delay_using_spring_with_damping_raw(duration : Double, delay : Double, damping_ratio : Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit {
+pub fn GLKView::animate_with_duration_delay_using_spring_with_damping_raw(
+  duration : Double,
+  delay : Double,
+  damping_ratio : Double,
+  initial_spring_velocity~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : @Objc2Runtime.Block,
+  completion~ : @Objc2Runtime.Block,
+) -> Unit {
   let velocity = initial_spring_velocity
-  glkview_animateWithDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion_(duration, delay, damping_ratio, velocity, options.bits(), animations, completion)
+  glkview_animateWithDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion_(
+    duration,
+    delay,
+    damping_ratio,
+    velocity,
+    options.bits(),
+    animations,
+    completion,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
-pub fn GLKView::transition_with_view(view : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit {
-  GLKView::transition_with_view_raw(view, duration=duration, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=@Objc2Runtime.block_main_bool(completion).unwrap())
+pub fn GLKView::transition_with_view(
+  view : @UIKit.UIView,
+  duration~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : () -> Unit,
+  completion~ : (Bool) -> Unit,
+) -> Unit {
+  GLKView::transition_with_view_raw(
+    view,
+    duration~,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=@Objc2Runtime.block_main_bool(completion).unwrap(),
+  )
 }
 
 ///|
 #borrow(view, animations, completion)
-extern "C" fn glkview_transitionWithView_duration_options_animations_completion_(view : Object, duration : Double, options : Int64, animations : @Objc2Runtime.Block, completion : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_transitionWithView_duration_options_animations_completion_"
+extern "C" fn glkview_transitionWithView_duration_options_animations_completion_(
+  view : Object,
+  duration : Double,
+  options : Int64,
+  animations : @Objc2Runtime.Block,
+  completion : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_transitionWithView_duration_options_animations_completion_"
 
+///|
 /// Raw form of `transition_with_view_duration_options_animations_completion`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::transition_with_view_raw(view : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit {
-  glkview_transitionWithView_duration_options_animations_completion_(view.as_object(), duration, options.bits(), animations, completion)
+pub fn GLKView::transition_with_view_raw(
+  view : @UIKit.UIView,
+  duration~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : @Objc2Runtime.Block,
+  completion~ : @Objc2Runtime.Block,
+) -> Unit {
+  glkview_transitionWithView_duration_options_animations_completion_(
+    view.as_object(),
+    duration,
+    options.bits(),
+    animations,
+    completion,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
-pub fn GLKView::transition_from_view(from_view : @UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit {
-  GLKView::transition_from_view_raw(from_view, to_view=to_view, duration=duration, options=options, completion=@Objc2Runtime.block_main_bool(completion).unwrap())
+pub fn GLKView::transition_from_view(
+  from_view : @UIKit.UIView,
+  to_view~ : @UIKit.UIView,
+  duration~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  completion~ : (Bool) -> Unit,
+) -> Unit {
+  GLKView::transition_from_view_raw(
+    from_view,
+    to_view~,
+    duration~,
+    options~,
+    completion=@Objc2Runtime.block_main_bool(completion).unwrap(),
+  )
 }
 
 ///|
 #borrow(from_view, to_view, completion)
-extern "C" fn glkview_transitionFromView_toView_duration_options_completion_(from_view : Object, to_view : Object, duration : Double, options : Int64, completion : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_transitionFromView_toView_duration_options_completion_"
+extern "C" fn glkview_transitionFromView_toView_duration_options_completion_(
+  from_view : Object,
+  to_view : Object,
+  duration : Double,
+  options : Int64,
+  completion : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_transitionFromView_toView_duration_options_completion_"
 
+///|
 /// Raw form of `transition_from_view_to_view_duration_options_completion`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::transition_from_view_raw(from_view : @UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : @Objc2Runtime.Block) -> Unit {
-  glkview_transitionFromView_toView_duration_options_completion_(from_view.as_object(), to_view.as_object(), duration, options.bits(), completion)
+pub fn GLKView::transition_from_view_raw(
+  from_view : @UIKit.UIView,
+  to_view~ : @UIKit.UIView,
+  duration~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  completion~ : @Objc2Runtime.Block,
+) -> Unit {
+  glkview_transitionFromView_toView_duration_options_completion_(
+    from_view.as_object(),
+    to_view.as_object(),
+    duration,
+    options.bits(),
+    completion,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
-pub fn GLKView::perform_system_animation(animation : @UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit {
+pub fn GLKView::perform_system_animation(
+  animation : @UIKit.UISystemAnimation,
+  on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : () -> Unit,
+  completion~ : (Bool) -> Unit,
+) -> Unit {
   let views = on_views
   let parallel_animations = animations
-  GLKView::perform_system_animation_raw(animation, on_views=views, options=options, animations=@Objc2Runtime.block_void(parallel_animations).unwrap(), completion=@Objc2Runtime.block_main_bool(completion).unwrap())
+  GLKView::perform_system_animation_raw(
+    animation,
+    on_views=views,
+    options~,
+    animations=@Objc2Runtime.block_void(parallel_animations).unwrap(),
+    completion=@Objc2Runtime.block_main_bool(completion).unwrap(),
+  )
 }
 
 ///|
 #borrow(views, parallel_animations, completion)
-extern "C" fn glkview_performSystemAnimation_onViews_options_animations_completion_(animation : Int64, views : Object, options : Int64, parallel_animations : @Objc2Runtime.Block, completion : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_performSystemAnimation_onViews_options_animations_completion_"
+extern "C" fn glkview_performSystemAnimation_onViews_options_animations_completion_(
+  animation : Int64,
+  views : Object,
+  options : Int64,
+  parallel_animations : @Objc2Runtime.Block,
+  completion : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_performSystemAnimation_onViews_options_animations_completion_"
 
+///|
 /// Raw form of `perform_system_animation_on_views_options_animations_completion`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::perform_system_animation_raw(animation : @UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit {
+pub fn GLKView::perform_system_animation_raw(
+  animation : @UIKit.UISystemAnimation,
+  on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : @Objc2Runtime.Block,
+  completion~ : @Objc2Runtime.Block,
+) -> Unit {
   let views = on_views
   let parallel_animations = animations
   let views : @Foundation.NSArray = views.as_nsarray()
-  glkview_performSystemAnimation_onViews_options_animations_completion_(@Objc2Runtime.enum_to_i64(animation), views.as_object(), options.bits(), parallel_animations, completion)
+  glkview_performSystemAnimation_onViews_options_animations_completion_(
+    @Objc2Runtime.enum_to_i64(animation),
+    views.as_object(),
+    options.bits(),
+    parallel_animations,
+    completion,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
-pub fn GLKView::modify_animations_with_repeat_count(count : Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit {
-  GLKView::modify_animations_with_repeat_count_raw(count, autoreverses=autoreverses, animations=@Objc2Runtime.block_void(animations).unwrap())
+pub fn GLKView::modify_animations_with_repeat_count(
+  count : Double,
+  autoreverses~ : Bool,
+  animations~ : () -> Unit,
+) -> Unit {
+  GLKView::modify_animations_with_repeat_count_raw(
+    count,
+    autoreverses~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+  )
 }
 
 ///|
 #borrow(animations)
-extern "C" fn glkview_modifyAnimationsWithRepeatCount_autoreverses_animations_(count : Double, autoreverses : Bool, animations : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_modifyAnimationsWithRepeatCount_autoreverses_animations_"
+extern "C" fn glkview_modifyAnimationsWithRepeatCount_autoreverses_animations_(
+  count : Double,
+  autoreverses : Bool,
+  animations : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_modifyAnimationsWithRepeatCount_autoreverses_animations_"
 
+///|
 /// Raw form of `modify_animations_with_repeat_count_autoreverses_animations`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::modify_animations_with_repeat_count_raw(count : Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit {
-  glkview_modifyAnimationsWithRepeatCount_autoreverses_animations_(count, autoreverses, animations)
+pub fn GLKView::modify_animations_with_repeat_count_raw(
+  count : Double,
+  autoreverses~ : Bool,
+  animations~ : @Objc2Runtime.Block,
+) -> Unit {
+  glkview_modifyAnimationsWithRepeatCount_autoreverses_animations_(
+    count, autoreverses, animations,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
-pub fn GLKView::animate_keyframes_with_duration(duration : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit {
-  GLKView::animate_keyframes_with_duration_raw(duration, delay=delay, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=@Objc2Runtime.block_main_bool(completion).unwrap())
+pub fn GLKView::animate_keyframes_with_duration(
+  duration : Double,
+  delay~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions],
+  animations~ : () -> Unit,
+  completion~ : (Bool) -> Unit,
+) -> Unit {
+  GLKView::animate_keyframes_with_duration_raw(
+    duration,
+    delay~,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=@Objc2Runtime.block_main_bool(completion).unwrap(),
+  )
 }
 
 ///|
 #borrow(animations, completion)
-extern "C" fn glkview_animateKeyframesWithDuration_delay_options_animations_completion_(duration : Double, delay : Double, options : Int64, animations : @Objc2Runtime.Block, completion : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_animateKeyframesWithDuration_delay_options_animations_completion_"
+extern "C" fn glkview_animateKeyframesWithDuration_delay_options_animations_completion_(
+  duration : Double,
+  delay : Double,
+  options : Int64,
+  animations : @Objc2Runtime.Block,
+  completion : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_animateKeyframesWithDuration_delay_options_animations_completion_"
 
+///|
 /// Raw form of `animate_keyframes_with_duration_delay_options_animations_completion`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::animate_keyframes_with_duration_raw(duration : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit {
-  glkview_animateKeyframesWithDuration_delay_options_animations_completion_(duration, delay, options.bits(), animations, completion)
+pub fn GLKView::animate_keyframes_with_duration_raw(
+  duration : Double,
+  delay~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions],
+  animations~ : @Objc2Runtime.Block,
+  completion~ : @Objc2Runtime.Block,
+) -> Unit {
+  glkview_animateKeyframesWithDuration_delay_options_animations_completion_(
+    duration,
+    delay,
+    options.bits(),
+    animations,
+    completion,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
-pub fn GLKView::add_keyframe_with_relative_start_time(frame_start_time : Double, relative_duration~ : Double, animations~ : () -> Unit) -> Unit {
+pub fn GLKView::add_keyframe_with_relative_start_time(
+  frame_start_time : Double,
+  relative_duration~ : Double,
+  animations~ : () -> Unit,
+) -> Unit {
   let frame_duration = relative_duration
-  GLKView::add_keyframe_with_relative_start_time_raw(frame_start_time, relative_duration=frame_duration, animations=@Objc2Runtime.block_void(animations).unwrap())
+  GLKView::add_keyframe_with_relative_start_time_raw(
+    frame_start_time,
+    relative_duration=frame_duration,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+  )
 }
 
 ///|
 #borrow(animations)
-extern "C" fn glkview_addKeyframeWithRelativeStartTime_relativeDuration_animations_(frame_start_time : Double, frame_duration : Double, animations : @Objc2Runtime.Block) -> Unit = "objc2_GLKView_addKeyframeWithRelativeStartTime_relativeDuration_animations_"
+extern "C" fn glkview_addKeyframeWithRelativeStartTime_relativeDuration_animations_(
+  frame_start_time : Double,
+  frame_duration : Double,
+  animations : @Objc2Runtime.Block,
+) -> Unit = "objc2_GLKView_addKeyframeWithRelativeStartTime_relativeDuration_animations_"
 
+///|
 /// Raw form of `add_keyframe_with_relative_start_time_relative_duration_animations`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn GLKView::add_keyframe_with_relative_start_time_raw(frame_start_time : Double, relative_duration~ : Double, animations~ : @Objc2Runtime.Block) -> Unit {
+pub fn GLKView::add_keyframe_with_relative_start_time_raw(
+  frame_start_time : Double,
+  relative_duration~ : Double,
+  animations~ : @Objc2Runtime.Block,
+) -> Unit {
   let frame_duration = relative_duration
-  glkview_addKeyframeWithRelativeStartTime_relativeDuration_animations_(frame_start_time, frame_duration, animations)
+  glkview_addKeyframeWithRelativeStartTime_relativeDuration_animations_(
+    frame_start_time, frame_duration, animations,
+  )
 }
 
 ///|
@@ -7688,21 +13093,36 @@ pub fn GLKView::add_keyframe_with_relative_start_time_raw(frame_start_time : Dou
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
 pub fn GLKView::requires_constraint_based_layout() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"requiresConstraintBasedLayout"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"requiresConstraintBasedLayout"),
+  )
 }
 
 ///|
 #borrow(animation_id, context)
-extern "C" fn glkview_beginAnimations_context_(animation_id : Object, context : Bytes) -> Unit = "objc2_GLKView_beginAnimations_context_"
+extern "C" fn glkview_beginAnimations_context_(
+  animation_id : Object,
+  context : Bytes,
+) -> Unit = "objc2_GLKView_beginAnimations_context_"
 
+///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
-pub fn GLKView::begin_animations(animation_id : @Foundation.NSString?, context~ : Bytes) -> Unit {
-  glkview_beginAnimations_context_(@Objc2Runtime.object_or_none(match animation_id {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), context)
+pub fn GLKView::begin_animations(
+  animation_id : @Foundation.NSString?,
+  context~ : Bytes,
+) -> Unit {
+  glkview_beginAnimations_context_(
+    @Objc2Runtime.object_or_none(
+      match animation_id {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    context,
+  )
 }
 
 ///|
@@ -7710,45 +13130,63 @@ pub fn GLKView::begin_animations(animation_id : @Foundation.NSString?, context~ 
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
 pub fn GLKView::commit_animations() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"commitAnimations"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"commitAnimations"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
-pub fn GLKView::set_animation_delegate(delegate : @Foundation.NSObject?) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"setAnimationDelegate:"), @Objc2Runtime.object_or_none(match delegate {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+pub fn GLKView::set_animation_delegate(
+  delegate : @Foundation.NSObject?,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"setAnimationDelegate:"),
+    @Objc2Runtime.object_or_none(
+      match delegate {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 #borrow(selector)
 extern "C" fn glkview_setAnimationWillStartSelector_(selector : Sel) -> Unit = "objc2_GLKView_setAnimationWillStartSelector_"
 
+///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
 pub fn GLKView::set_animation_will_start_selector(selector : Sel?) -> Unit {
-  glkview_setAnimationWillStartSelector_(selector.unwrap_or(@Objc2Runtime.Sel::null()))
+  glkview_setAnimationWillStartSelector_(
+    selector.unwrap_or(@Objc2Runtime.Sel::null()),
+  )
 }
 
 ///|
 #borrow(selector)
 extern "C" fn glkview_setAnimationDidStopSelector_(selector : Sel) -> Unit = "objc2_GLKView_setAnimationDidStopSelector_"
 
+///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
 pub fn GLKView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
-  glkview_setAnimationDidStopSelector_(selector.unwrap_or(@Objc2Runtime.Sel::null()))
+  glkview_setAnimationDidStopSelector_(
+    selector.unwrap_or(@Objc2Runtime.Sel::null()),
+  )
 }
 
 ///|
 extern "C" fn glkview_setAnimationDuration_(duration : Double) -> Unit = "objc2_GLKView_setAnimationDuration_"
 
+///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
@@ -7759,6 +13197,7 @@ pub fn GLKView::set_animation_duration(duration : Double) -> Unit {
 ///|
 extern "C" fn glkview_setAnimationDelay_(delay : Double) -> Unit = "objc2_GLKView_setAnimationDelay_"
 
+///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
@@ -7770,21 +13209,34 @@ pub fn GLKView::set_animation_delay(delay : Double) -> Unit {
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
-pub fn GLKView::set_animation_start_date(start_date : @Foundation.NSDate) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"setAnimationStartDate:"), start_date.as_object())
+pub fn GLKView::set_animation_start_date(
+  start_date : @Foundation.NSDate,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"setAnimationStartDate:"),
+    start_date.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
-pub fn GLKView::set_animation_curve(curve : @UIKit.UIViewAnimationCurve) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"setAnimationCurve:"), @Objc2Runtime.enum_to_i64(curve))
+pub fn GLKView::set_animation_curve(
+  curve : @UIKit.UIViewAnimationCurve,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"setAnimationCurve:"),
+    @Objc2Runtime.enum_to_i64(curve),
+  )
 }
 
 ///|
 extern "C" fn glkview_setAnimationRepeatCount_(repeat_count : Double) -> Unit = "objc2_GLKView_setAnimationRepeatCount_"
 
+///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
@@ -7796,37 +13248,68 @@ pub fn GLKView::set_animation_repeat_count(repeat_count : Double) -> Unit {
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
-pub fn GLKView::set_animation_repeat_autoreverses(repeat_autoreverses : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"setAnimationRepeatAutoreverses:"), repeat_autoreverses)
+pub fn GLKView::set_animation_repeat_autoreverses(
+  repeat_autoreverses : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"setAnimationRepeatAutoreverses:"),
+    repeat_autoreverses,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
-pub fn GLKView::set_animation_begins_from_current_state(from_current_state : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"setAnimationBeginsFromCurrentState:"), from_current_state)
+pub fn GLKView::set_animation_begins_from_current_state(
+  from_current_state : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"setAnimationBeginsFromCurrentState:"),
+    from_current_state,
+  )
 }
 
 ///|
 #borrow(view)
-extern "C" fn glkview_setAnimationTransition_forView_cache_(transition : Int64, view : Object, cache : Bool) -> Unit = "objc2_GLKView_setAnimationTransition_forView_cache_"
+extern "C" fn glkview_setAnimationTransition_forView_cache_(
+  transition : Int64,
+  view : Object,
+  cache : Bool,
+) -> Unit = "objc2_GLKView_setAnimationTransition_forView_cache_"
 
+///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
-pub fn GLKView::set_animation_transition(transition : @UIKit.UIViewAnimationTransition, for_view~ : @UIKit.UIView, cache~ : Bool) -> Unit {
+pub fn GLKView::set_animation_transition(
+  transition : @UIKit.UIViewAnimationTransition,
+  for_view~ : @UIKit.UIView,
+  cache~ : Bool,
+) -> Unit {
   let view = for_view
-  glkview_setAnimationTransition_forView_cache_(@Objc2Runtime.enum_to_i64(transition), view.as_object(), cache)
+  glkview_setAnimationTransition_forView_cache_(
+    @Objc2Runtime.enum_to_i64(transition),
+    view.as_object(),
+    cache,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
-pub fn[S : @Foundation.ToNSString] GLKView::clear_text_input_context_identifier(identifier : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKView::clear_text_input_context_identifier(
+  identifier : S,
+) -> Unit {
   let identifier = identifier.to_nsstring()
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"clearTextInputContextIdentifier:"), identifier.as_object())
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"clearTextInputContextIdentifier:"),
+    identifier.as_object(),
+  )
 }
 
 ///|
@@ -7834,7 +13317,10 @@ pub fn[S : @Foundation.ToNSString] GLKView::clear_text_input_context_identifier(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKView::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -7842,7 +13328,10 @@ pub fn GLKView::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKView::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -7850,7 +13339,16 @@ pub fn GLKView::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKView::new() -> GLKView {
-  GLKView::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKView::new"))
+  GLKView::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKView"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKView::new",
+    ),
+  )
 }
 
 ///|
@@ -7858,7 +13356,16 @@ pub fn GLKView::new() -> GLKView {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKView::alloc() -> GLKView {
-  GLKView::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKView::alloc"))
+  GLKView::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKView"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKView::alloc",
+    ),
+  )
 }
 
 ///|
@@ -7866,7 +13373,11 @@ pub fn GLKView::alloc() -> GLKView {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn GLKView::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
@@ -7874,15 +13385,27 @@ pub fn GLKView::instances_respond_to_selector(a_selector : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn GLKView::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKView::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKView::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKView"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -7893,7 +13416,11 @@ pub fn GLKView::instance_method_signature_for_selector(a_selector : Sel) -> @Fou
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKView::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -7901,7 +13428,11 @@ pub fn GLKView::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKView::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -7909,7 +13440,11 @@ pub fn GLKView::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKView::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -7917,7 +13452,10 @@ pub fn GLKView::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKView::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -7925,7 +13463,10 @@ pub fn GLKView::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKView::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -7933,7 +13474,10 @@ pub fn GLKView::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKView::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -7941,11 +13485,14 @@ pub fn GLKView::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKView::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKView"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -7954,11 +13501,14 @@ pub fn GLKView::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKView::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKView"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -7967,7 +13517,10 @@ pub fn GLKView::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKView::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -7975,27 +13528,51 @@ pub fn GLKView::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKView::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKView::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKView::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKView::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKView::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -8003,7 +13580,10 @@ pub fn GLKView::cancel_previous_perform_requests_with_target(a_target : @Foundat
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKView::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -8011,18 +13591,31 @@ pub fn GLKView::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKView::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKView::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKView::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKView::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKView"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKView::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -8030,29 +13623,54 @@ pub fn[S : @Foundation.ToNSString] GLKView::key_paths_for_values_affecting_value
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKView::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKView::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKView::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKView::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKView::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKView"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKView::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -8061,16 +13679,30 @@ pub fn GLKView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@F
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKView::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKView"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKView"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
-pub async fn GLKView::animate_with_duration_delay_options_animations_async(duration : Double, delay : Double, options : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError {
+pub async fn GLKView::animate_with_duration_delay_options_animations_async(
+  duration : Double,
+  delay : Double,
+  options : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations : () -> Unit,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKView::animate_with_duration_delay_raw(duration, delay, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=objc2_box.block_bool())
+  GLKView::animate_with_duration_delay_raw(
+    duration,
+    delay,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=objc2_box.block_bool(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_runloop_bool()
 }
@@ -8079,9 +13711,16 @@ pub async fn GLKView::animate_with_duration_delay_options_animations_async(durat
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
-pub async fn GLKView::animate_with_duration_animations_async(duration : Double, animations : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError {
+pub async fn GLKView::animate_with_duration_animations_async(
+  duration : Double,
+  animations : () -> Unit,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKView::animate_with_duration_animations_completion_raw(duration, @Objc2Runtime.block_void(animations).unwrap(), objc2_box.block_bool())
+  GLKView::animate_with_duration_animations_completion_raw(
+    duration,
+    @Objc2Runtime.block_void(animations).unwrap(),
+    objc2_box.block_bool(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_runloop_bool()
 }
@@ -8090,10 +13729,25 @@ pub async fn GLKView::animate_with_duration_animations_async(duration : Double, 
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
-pub async fn GLKView::animate_with_spring_duration_async(duration : Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError {
+pub async fn GLKView::animate_with_spring_duration_async(
+  duration : Double,
+  bounce~ : Double,
+  initial_spring_velocity~ : Double,
+  delay~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : () -> Unit,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let velocity = initial_spring_velocity
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKView::animate_with_spring_duration_raw(duration, bounce=bounce, initial_spring_velocity=velocity, delay=delay, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=objc2_box.block_bool())
+  GLKView::animate_with_spring_duration_raw(
+    duration,
+    bounce~,
+    initial_spring_velocity=velocity,
+    delay~,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=objc2_box.block_bool(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_runloop_bool()
 }
@@ -8102,9 +13756,24 @@ pub async fn GLKView::animate_with_spring_duration_async(duration : Double, boun
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
-pub async fn GLKView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(duration : Double, delay : Double, damping_ratio : Double, velocity : Double, options : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError {
+pub async fn GLKView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
+  duration : Double,
+  delay : Double,
+  damping_ratio : Double,
+  velocity : Double,
+  options : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations : () -> Unit,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKView::animate_with_duration_delay_using_spring_with_damping_raw(duration, delay, damping_ratio, initial_spring_velocity=velocity, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=objc2_box.block_bool())
+  GLKView::animate_with_duration_delay_using_spring_with_damping_raw(
+    duration,
+    delay,
+    damping_ratio,
+    initial_spring_velocity=velocity,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=objc2_box.block_bool(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_runloop_bool()
 }
@@ -8113,9 +13782,20 @@ pub async fn GLKView::animate_with_duration_delay_using_spring_with_damping_init
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
-pub async fn GLKView::transition_with_view_async(view : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError {
+pub async fn GLKView::transition_with_view_async(
+  view : @UIKit.UIView,
+  duration~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : () -> Unit,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKView::transition_with_view_raw(view, duration=duration, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=objc2_box.block_bool())
+  GLKView::transition_with_view_raw(
+    view,
+    duration~,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=objc2_box.block_bool(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_runloop_bool()
 }
@@ -8124,9 +13804,20 @@ pub async fn GLKView::transition_with_view_async(view : @UIKit.UIView, duration~
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
-pub async fn GLKView::transition_from_view_async(from_view : @UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options? : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions] = @Objc2Runtime.Bitflags::empty()) -> Bool raise @Objc2Runtime.CocoaError {
+pub async fn GLKView::transition_from_view_async(
+  from_view : @UIKit.UIView,
+  to_view~ : @UIKit.UIView,
+  duration~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions] = @Objc2Runtime.Bitflags::empty(),
+) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKView::transition_from_view_raw(from_view, to_view=to_view, duration=duration, options=options, completion=objc2_box.block_bool())
+  GLKView::transition_from_view_raw(
+    from_view,
+    to_view~,
+    duration~,
+    options~,
+    completion=objc2_box.block_bool(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_runloop_bool()
 }
@@ -8135,11 +13826,22 @@ pub async fn GLKView::transition_from_view_async(from_view : @UIKit.UIView, to_v
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
-pub async fn GLKView::perform_system_animation_async(animation : @UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError {
+pub async fn GLKView::perform_system_animation_async(
+  animation : @UIKit.UISystemAnimation,
+  on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions],
+  animations~ : () -> Unit,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let views = on_views
   let parallel_animations = animations
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKView::perform_system_animation_raw(animation, on_views=views, options=options, animations=@Objc2Runtime.block_void(parallel_animations).unwrap(), completion=objc2_box.block_bool())
+  GLKView::perform_system_animation_raw(
+    animation,
+    on_views=views,
+    options~,
+    animations=@Objc2Runtime.block_void(parallel_animations).unwrap(),
+    completion=objc2_box.block_bool(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_runloop_bool()
 }
@@ -8148,21 +13850,37 @@ pub async fn GLKView::perform_system_animation_async(animation : @UIKit.UISystem
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
-pub async fn GLKView::animate_keyframes_with_duration_async(duration : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError {
+pub async fn GLKView::animate_keyframes_with_duration_async(
+  duration : Double,
+  delay~ : Double,
+  options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions],
+  animations~ : () -> Unit,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  GLKView::animate_keyframes_with_duration_raw(duration, delay=delay, options=options, animations=@Objc2Runtime.block_void(animations).unwrap(), completion=objc2_box.block_bool())
+  GLKView::animate_keyframes_with_duration_raw(
+    duration,
+    delay~,
+    options~,
+    animations=@Objc2Runtime.block_void(animations).unwrap(),
+    completion=objc2_box.block_bool(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_runloop_bool()
 }
 
 ///|
+
 ///|
 /// `GLKView::alloc()` then `GLKView::init_with_frame_context`.
-pub fn GLKView::new_with_frame_context(frame : @CoreFoundation.CGRect, context : @OpenGLES.EAGLContext) -> GLKView {
+pub fn GLKView::new_with_frame_context(
+  frame : @CoreFoundation.CGRect,
+  context : @OpenGLES.EAGLContext,
+) -> GLKView {
   GLKView::init_with_frame_context(GLKView::alloc(), frame, context)
 }
 
 ///|
+
 ///|
 /// `GLKView::alloc()` then `GLKView::init_with_frame`.
 pub fn GLKView::new_with_frame(frame : @CoreFoundation.CGRect) -> GLKView {
@@ -8170,6 +13888,7 @@ pub fn GLKView::new_with_frame(frame : @CoreFoundation.CGRect) -> GLKView {
 }
 
 ///|
+
 ///|
 /// `GLKView::alloc()` then `GLKView::init_with_coder`.
 pub fn GLKView::new_with_coder(coder : @Foundation.NSCoder) -> GLKView? {
@@ -8180,8 +13899,15 @@ pub fn GLKView::new_with_coder(coder : @Foundation.NSCoder) -> GLKView? {
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/delegate
-pub fn GLKViewController::delegate(self : GLKViewController) -> GLKViewControllerDelegate? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"delegate"), @Objc2Runtime.Other) {
+pub fn GLKViewController::delegate(
+  self : GLKViewController,
+) -> GLKViewControllerDelegate? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"delegate"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(GLKViewControllerDelegate::from_object(o))
   }
@@ -8191,27 +13917,48 @@ pub fn GLKViewController::delegate(self : GLKViewController) -> GLKViewControlle
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/delegate
-pub fn GLKViewController::set_delegate(self : GLKViewController, value : GLKViewControllerDelegate?) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDelegate:"), @Objc2Runtime.object_or_none(match value {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+pub fn GLKViewController::set_delegate(
+  self : GLKViewController,
+  value : GLKViewControllerDelegate?,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDelegate:"),
+    @Objc2Runtime.object_or_none(
+      match value {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/preferredframespersecond
-pub fn GLKViewController::preferred_frames_per_second(self : GLKViewController) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"preferredFramesPerSecond"))
+pub fn GLKViewController::preferred_frames_per_second(
+  self : GLKViewController,
+) -> Int64 {
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"preferredFramesPerSecond"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/preferredframespersecond
-pub fn GLKViewController::set_preferred_frames_per_second(self : GLKViewController, value : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setPreferredFramesPerSecond:"), value)
+pub fn GLKViewController::set_preferred_frames_per_second(
+  self : GLKViewController,
+  value : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPreferredFramesPerSecond:"),
+    value,
+  )
 }
 
 ///|
@@ -8219,7 +13966,10 @@ pub fn GLKViewController::set_preferred_frames_per_second(self : GLKViewControll
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/framespersecond
 pub fn GLKViewController::frames_per_second(self : GLKViewController) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"framesPerSecond"))
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"framesPerSecond"),
+  )
 }
 
 ///|
@@ -8227,15 +13977,25 @@ pub fn GLKViewController::frames_per_second(self : GLKViewController) -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/ispaused
 pub fn GLKViewController::is_paused(self : GLKViewController) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isPaused"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isPaused"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/ispaused
-pub fn GLKViewController::set_paused(self : GLKViewController, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setPaused:"), value)
+pub fn GLKViewController::set_paused(
+  self : GLKViewController,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPaused:"),
+    value,
+  )
 }
 
 ///|
@@ -8243,94 +14003,169 @@ pub fn GLKViewController::set_paused(self : GLKViewController, value : Bool) -> 
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/framesdisplayed
 pub fn GLKViewController::frames_displayed(self : GLKViewController) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"framesDisplayed"))
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"framesDisplayed"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/timesincefirstresume
-pub fn GLKViewController::time_since_first_resume(self : GLKViewController) -> Double {
-  @Objc2Runtime.msg_send_f64(self.as_object(), @Objc2Runtime.sel_register(b"timeSinceFirstResume"))
+pub fn GLKViewController::time_since_first_resume(
+  self : GLKViewController,
+) -> Double {
+  @Objc2Runtime.msg_send_f64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"timeSinceFirstResume"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/timesincelastresume
-pub fn GLKViewController::time_since_last_resume(self : GLKViewController) -> Double {
-  @Objc2Runtime.msg_send_f64(self.as_object(), @Objc2Runtime.sel_register(b"timeSinceLastResume"))
+pub fn GLKViewController::time_since_last_resume(
+  self : GLKViewController,
+) -> Double {
+  @Objc2Runtime.msg_send_f64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"timeSinceLastResume"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/timesincelastupdate
-pub fn GLKViewController::time_since_last_update(self : GLKViewController) -> Double {
-  @Objc2Runtime.msg_send_f64(self.as_object(), @Objc2Runtime.sel_register(b"timeSinceLastUpdate"))
+pub fn GLKViewController::time_since_last_update(
+  self : GLKViewController,
+) -> Double {
+  @Objc2Runtime.msg_send_f64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"timeSinceLastUpdate"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/timesincelastdraw
-pub fn GLKViewController::time_since_last_draw(self : GLKViewController) -> Double {
-  @Objc2Runtime.msg_send_f64(self.as_object(), @Objc2Runtime.sel_register(b"timeSinceLastDraw"))
+pub fn GLKViewController::time_since_last_draw(
+  self : GLKViewController,
+) -> Double {
+  @Objc2Runtime.msg_send_f64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"timeSinceLastDraw"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/pauseonwillresignactive
-pub fn GLKViewController::pause_on_will_resign_active(self : GLKViewController) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"pauseOnWillResignActive"))
+pub fn GLKViewController::pause_on_will_resign_active(
+  self : GLKViewController,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"pauseOnWillResignActive"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/pauseonwillresignactive
-pub fn GLKViewController::set_pause_on_will_resign_active(self : GLKViewController, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setPauseOnWillResignActive:"), value)
+pub fn GLKViewController::set_pause_on_will_resign_active(
+  self : GLKViewController,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setPauseOnWillResignActive:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/resumeondidbecomeactive
-pub fn GLKViewController::resume_on_did_become_active(self : GLKViewController) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"resumeOnDidBecomeActive"))
+pub fn GLKViewController::resume_on_did_become_active(
+  self : GLKViewController,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"resumeOnDidBecomeActive"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewcontroller/resumeondidbecomeactive
-pub fn GLKViewController::set_resume_on_did_become_active(self : GLKViewController, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setResumeOnDidBecomeActive:"), value)
+pub fn GLKViewController::set_resume_on_did_become_active(
+  self : GLKViewController,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setResumeOnDidBecomeActive:"),
+    value,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
-pub fn GLKViewController::init_with_nib_name(self : GLKViewController, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> GLKViewController {
+pub fn GLKViewController::init_with_nib_name(
+  self : GLKViewController,
+  nib_name_or_nil? : @Foundation.NSString,
+  bundle? : @Foundation.NSBundle,
+) -> GLKViewController {
   let nib_bundle_or_nil = bundle
-  GLKViewController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithNibName:bundle:"), @Objc2Runtime.object_or_none(match nib_name_or_nil {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match nib_bundle_or_nil {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Init), "GLKViewController::initWithNibName:bundle:"))
+  GLKViewController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithNibName:bundle:"),
+        @Objc2Runtime.object_or_none(
+          match nib_name_or_nil {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.object_or_none(
+          match nib_bundle_or_nil {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.Init,
+      ),
+      "GLKViewController::initWithNibName:bundle:",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(coder:)
-pub fn GLKViewController::init_with_coder(self : GLKViewController, coder : @Foundation.NSCoder) -> GLKViewController? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init) {
+pub fn GLKViewController::init_with_coder(
+  self : GLKViewController,
+  coder : @Foundation.NSCoder,
+) -> GLKViewController? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"initWithCoder:"),
+      coder.as_object(),
+      @Objc2Runtime.Init,
+    ) {
     None => None
     Some(o) => Some(GLKViewController::from_object(o))
   }
@@ -8341,16 +14176,25 @@ pub fn GLKViewController::init_with_coder(self : GLKViewController, coder : @Fou
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/attemptrotationtodeviceorientation()
 pub fn GLKViewController::attempt_rotation_to_device_orientation() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"attemptRotationToDeviceOrientation"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"attemptRotationToDeviceOrientation"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
-pub fn[S : @Foundation.ToNSString] GLKViewController::clear_text_input_context_identifier(identifier : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKViewController::clear_text_input_context_identifier(
+  identifier : S,
+) -> Unit {
   let identifier = identifier.to_nsstring()
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"clearTextInputContextIdentifier:"), identifier.as_object())
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"clearTextInputContextIdentifier:"),
+    identifier.as_object(),
+  )
 }
 
 ///|
@@ -8358,7 +14202,10 @@ pub fn[S : @Foundation.ToNSString] GLKViewController::clear_text_input_context_i
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn GLKViewController::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -8366,7 +14213,10 @@ pub fn GLKViewController::load() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn GLKViewController::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -8374,7 +14224,16 @@ pub fn GLKViewController::initialize() -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn GLKViewController::init(self : GLKViewController) -> GLKViewController {
-  GLKViewController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "GLKViewController::init"))
+  GLKViewController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "GLKViewController::init",
+    ),
+  )
 }
 
 ///|
@@ -8382,7 +14241,16 @@ pub fn GLKViewController::init(self : GLKViewController) -> GLKViewController {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn GLKViewController::new() -> GLKViewController {
-  GLKViewController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "GLKViewController::new"))
+  GLKViewController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKViewController"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "GLKViewController::new",
+    ),
+  )
 }
 
 ///|
@@ -8390,31 +14258,60 @@ pub fn GLKViewController::new() -> GLKViewController {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn GLKViewController::alloc() -> GLKViewController {
-  GLKViewController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "GLKViewController::alloc"))
+  GLKViewController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKViewController"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "GLKViewController::alloc",
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn GLKViewController::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn GLKViewController::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn GLKViewController::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn GLKViewController::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn GLKViewController::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn GLKViewController::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"GLKViewController"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -8425,7 +14322,11 @@ pub fn GLKViewController::instance_method_signature_for_selector(a_selector : Se
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn GLKViewController::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
@@ -8433,7 +14334,11 @@ pub fn GLKViewController::is_subclass_of_class(a_class : Class) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn GLKViewController::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -8441,7 +14346,11 @@ pub fn GLKViewController::resolve_class_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn GLKViewController::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -8449,7 +14358,10 @@ pub fn GLKViewController::resolve_instance_method(sel : Sel) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn GLKViewController::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -8457,7 +14369,10 @@ pub fn GLKViewController::hash() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn GLKViewController::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -8465,7 +14380,10 @@ pub fn GLKViewController::superclass() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn GLKViewController::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -8473,11 +14391,14 @@ pub fn GLKViewController::class() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn GLKViewController::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKViewController"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -8486,11 +14407,14 @@ pub fn GLKViewController::description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn GLKViewController::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"GLKViewController"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -8499,7 +14423,10 @@ pub fn GLKViewController::debug_description() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn GLKViewController::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
@@ -8507,27 +14434,51 @@ pub fn GLKViewController::version() -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn GLKViewController::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn GLKViewController::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn GLKViewController::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn GLKViewController::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn GLKViewController::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -8535,7 +14486,10 @@ pub fn GLKViewController::cancel_previous_perform_requests_with_target(a_target 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn GLKViewController::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -8543,18 +14497,31 @@ pub fn GLKViewController::access_instance_variables_directly() -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn GLKViewController::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKViewController::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] GLKViewController::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "GLKViewController::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"GLKViewController"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "GLKViewController::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
@@ -8562,29 +14529,54 @@ pub fn[S : @Foundation.ToNSString] GLKViewController::key_paths_for_values_affec
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] GLKViewController::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] GLKViewController::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] GLKViewController::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] GLKViewController::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn GLKViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "GLKViewController::classFallbacksForKeyedArchiver"))
-  }
+pub fn GLKViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"GLKViewController"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "GLKViewController::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
@@ -8593,21 +14585,35 @@ pub fn GLKViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn GLKViewController::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"GLKViewController"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"GLKViewController"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `GLKViewController::alloc()` then `GLKViewController::init_with_nib_name_bundle`.
-pub fn GLKViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> GLKViewController {
+pub fn GLKViewController::new_with_nib_name(
+  nib_name_or_nil? : @Foundation.NSString,
+  bundle? : @Foundation.NSBundle,
+) -> GLKViewController {
   let nib_bundle_or_nil = bundle
-  GLKViewController::init_with_nib_name(GLKViewController::alloc(), nib_name_or_nil?=nib_name_or_nil, bundle?=nib_bundle_or_nil)
+  GLKViewController::init_with_nib_name(
+    GLKViewController::alloc(),
+    nib_name_or_nil?,
+    bundle?=nib_bundle_or_nil,
+  )
 }
 
 ///|
+
 ///|
 /// `GLKViewController::alloc()` then `GLKViewController::init_with_coder`.
-pub fn GLKViewController::new_with_coder(coder : @Foundation.NSCoder) -> GLKViewController? {
+pub fn GLKViewController::new_with_coder(
+  coder : @Foundation.NSCoder,
+) -> GLKViewController? {
   GLKViewController::init_with_coder(GLKViewController::alloc(), coder)
 }
 
@@ -8615,385 +14621,557 @@ pub fn GLKViewController::new_with_coder(coder : @Foundation.NSCoder) -> GLKView
 /// C enum `GLKLightingType`. Cases are `GLKLightingType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKLightingType(Int)
+pub(all) struct GLKLightingType(Int32)
 
+///|
 pub extend GLKLightingType with Eq::{equal, not_equal}
 
+///|
 pub extend GLKLightingType with Hash::{hash, hash_combine}
 
+///|
 pub extend GLKLightingType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend GLKLightingType with @debug.Debug::{to_repr}
 
-pub impl Show for GLKLightingType with output(self, logger) {
+///|
+pub impl Show for GLKLightingType with fn output(self, logger) {
   logger.write_string("GLKLightingType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKLightingType with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKLightingType with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKLightingType with fn to_raw(self) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKLightingType with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKLightingType with fn from_raw(raw) {
   GLKLightingType(raw.to_int())
 }
 
+///|
 pub extend GLKLightingType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `GLKTextureTarget`. Cases are `GLKTextureTarget::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKTextureTarget(UInt)
+pub(all) struct GLKTextureTarget(UInt32)
 
+///|
 pub extend GLKTextureTarget with Eq::{equal, not_equal}
 
+///|
 pub extend GLKTextureTarget with Hash::{hash, hash_combine}
 
+///|
 pub extend GLKTextureTarget with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend GLKTextureTarget with @debug.Debug::{to_repr}
 
-pub impl Show for GLKTextureTarget with output(self, logger) {
+///|
+pub impl Show for GLKTextureTarget with fn output(self, logger) {
   logger.write_string("GLKTextureTarget(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKTextureTarget with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKTextureTarget with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureTarget with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKTextureTarget with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureTarget with fn from_raw(raw) {
   GLKTextureTarget(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend GLKTextureTarget with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `GLKTextureEnvMode`. Cases are `GLKTextureEnvMode::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKTextureEnvMode(Int)
+pub(all) struct GLKTextureEnvMode(Int32)
 
+///|
 pub extend GLKTextureEnvMode with Eq::{equal, not_equal}
 
+///|
 pub extend GLKTextureEnvMode with Hash::{hash, hash_combine}
 
+///|
 pub extend GLKTextureEnvMode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend GLKTextureEnvMode with @debug.Debug::{to_repr}
 
-pub impl Show for GLKTextureEnvMode with output(self, logger) {
+///|
+pub impl Show for GLKTextureEnvMode with fn output(self, logger) {
   logger.write_string("GLKTextureEnvMode(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKTextureEnvMode with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKTextureEnvMode with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureEnvMode with fn to_raw(self) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKTextureEnvMode with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureEnvMode with fn from_raw(raw) {
   GLKTextureEnvMode(raw.to_int())
 }
 
+///|
 pub extend GLKTextureEnvMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `GLKFogMode`. Cases are `GLKFogMode::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKFogMode(Int)
+pub(all) struct GLKFogMode(Int32)
 
+///|
 pub extend GLKFogMode with Eq::{equal, not_equal}
 
+///|
 pub extend GLKFogMode with Hash::{hash, hash_combine}
 
+///|
 pub extend GLKFogMode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend GLKFogMode with @debug.Debug::{to_repr}
 
-pub impl Show for GLKFogMode with output(self, logger) {
+///|
+pub impl Show for GLKFogMode with fn output(self, logger) {
   logger.write_string("GLKFogMode(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKFogMode with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKFogMode with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKFogMode with fn to_raw(self) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKFogMode with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKFogMode with fn from_raw(raw) {
   GLKFogMode(raw.to_int())
 }
 
+///|
 pub extend GLKFogMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `GLKVertexAttrib`. Cases are `GLKVertexAttrib::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKVertexAttrib(Int)
+pub(all) struct GLKVertexAttrib(Int32)
 
+///|
 pub extend GLKVertexAttrib with Eq::{equal, not_equal}
 
+///|
 pub extend GLKVertexAttrib with Hash::{hash, hash_combine}
 
+///|
 pub extend GLKVertexAttrib with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend GLKVertexAttrib with @debug.Debug::{to_repr}
 
-pub impl Show for GLKVertexAttrib with output(self, logger) {
+///|
+pub impl Show for GLKVertexAttrib with fn output(self, logger) {
   logger.write_string("GLKVertexAttrib(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKVertexAttrib with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKVertexAttrib with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKVertexAttrib with fn to_raw(self) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKVertexAttrib with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKVertexAttrib with fn from_raw(raw) {
   GLKVertexAttrib(raw.to_int())
 }
 
+///|
 pub extend GLKVertexAttrib with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `GLKTextureLoaderError`. Cases are `GLKTextureLoaderError::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKTextureLoaderError(UInt)
+pub(all) struct GLKTextureLoaderError(UInt32)
 
+///|
 pub extend GLKTextureLoaderError with Eq::{equal, not_equal}
 
+///|
 pub extend GLKTextureLoaderError with Hash::{hash, hash_combine}
 
-pub extend GLKTextureLoaderError with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend GLKTextureLoaderError with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend GLKTextureLoaderError with @debug.Debug::{to_repr}
 
-pub impl Show for GLKTextureLoaderError with output(self, logger) {
+///|
+pub impl Show for GLKTextureLoaderError with fn output(self, logger) {
   logger.write_string("GLKTextureLoaderError(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKTextureLoaderError with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKTextureLoaderError with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureLoaderError with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKTextureLoaderError with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureLoaderError with fn from_raw(raw) {
   GLKTextureLoaderError(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend GLKTextureLoaderError with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `GLKTextureInfoAlphaState`. Cases are `GLKTextureInfoAlphaState::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKTextureInfoAlphaState(Int)
+pub(all) struct GLKTextureInfoAlphaState(Int32)
 
+///|
 pub extend GLKTextureInfoAlphaState with Eq::{equal, not_equal}
 
+///|
 pub extend GLKTextureInfoAlphaState with Hash::{hash, hash_combine}
 
-pub extend GLKTextureInfoAlphaState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend GLKTextureInfoAlphaState with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend GLKTextureInfoAlphaState with @debug.Debug::{to_repr}
 
-pub impl Show for GLKTextureInfoAlphaState with output(self, logger) {
+///|
+pub impl Show for GLKTextureInfoAlphaState with fn output(self, logger) {
   logger.write_string("GLKTextureInfoAlphaState(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKTextureInfoAlphaState with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKTextureInfoAlphaState with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureInfoAlphaState with fn to_raw(self) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKTextureInfoAlphaState with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureInfoAlphaState with fn from_raw(raw) {
   GLKTextureInfoAlphaState(raw.to_int())
 }
 
+///|
 pub extend GLKTextureInfoAlphaState with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `GLKTextureInfoOrigin`. Cases are `GLKTextureInfoOrigin::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKTextureInfoOrigin(Int)
+pub(all) struct GLKTextureInfoOrigin(Int32)
 
+///|
 pub extend GLKTextureInfoOrigin with Eq::{equal, not_equal}
 
+///|
 pub extend GLKTextureInfoOrigin with Hash::{hash, hash_combine}
 
-pub extend GLKTextureInfoOrigin with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend GLKTextureInfoOrigin with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend GLKTextureInfoOrigin with @debug.Debug::{to_repr}
 
-pub impl Show for GLKTextureInfoOrigin with output(self, logger) {
+///|
+pub impl Show for GLKTextureInfoOrigin with fn output(self, logger) {
   logger.write_string("GLKTextureInfoOrigin(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKTextureInfoOrigin with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKTextureInfoOrigin with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureInfoOrigin with fn to_raw(self) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKTextureInfoOrigin with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKTextureInfoOrigin with fn from_raw(raw) {
   GLKTextureInfoOrigin(raw.to_int())
 }
 
+///|
 pub extend GLKTextureInfoOrigin with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `GLKViewDrawableColorFormat`. Cases are `GLKViewDrawableColorFormat::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKViewDrawableColorFormat(Int)
+pub(all) struct GLKViewDrawableColorFormat(Int32)
 
+///|
 pub extend GLKViewDrawableColorFormat with Eq::{equal, not_equal}
 
+///|
 pub extend GLKViewDrawableColorFormat with Hash::{hash, hash_combine}
 
-pub extend GLKViewDrawableColorFormat with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend GLKViewDrawableColorFormat with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend GLKViewDrawableColorFormat with @debug.Debug::{to_repr}
 
-pub impl Show for GLKViewDrawableColorFormat with output(self, logger) {
+///|
+pub impl Show for GLKViewDrawableColorFormat with fn output(self, logger) {
   logger.write_string("GLKViewDrawableColorFormat(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKViewDrawableColorFormat with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKViewDrawableColorFormat with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableColorFormat with fn to_raw(self) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKViewDrawableColorFormat with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableColorFormat with fn from_raw(
+  raw,
+) {
   GLKViewDrawableColorFormat(raw.to_int())
 }
 
-pub extend GLKViewDrawableColorFormat with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend GLKViewDrawableColorFormat with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// C enum `GLKViewDrawableDepthFormat`. Cases are `GLKViewDrawableDepthFormat::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKViewDrawableDepthFormat(Int)
+pub(all) struct GLKViewDrawableDepthFormat(Int32)
 
+///|
 pub extend GLKViewDrawableDepthFormat with Eq::{equal, not_equal}
 
+///|
 pub extend GLKViewDrawableDepthFormat with Hash::{hash, hash_combine}
 
-pub extend GLKViewDrawableDepthFormat with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend GLKViewDrawableDepthFormat with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend GLKViewDrawableDepthFormat with @debug.Debug::{to_repr}
 
-pub impl Show for GLKViewDrawableDepthFormat with output(self, logger) {
+///|
+pub impl Show for GLKViewDrawableDepthFormat with fn output(self, logger) {
   logger.write_string("GLKViewDrawableDepthFormat(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKViewDrawableDepthFormat with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKViewDrawableDepthFormat with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableDepthFormat with fn to_raw(self) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKViewDrawableDepthFormat with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableDepthFormat with fn from_raw(
+  raw,
+) {
   GLKViewDrawableDepthFormat(raw.to_int())
 }
 
-pub extend GLKViewDrawableDepthFormat with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend GLKViewDrawableDepthFormat with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// C enum `GLKViewDrawableStencilFormat`. Cases are `GLKViewDrawableStencilFormat::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKViewDrawableStencilFormat(Int)
+pub(all) struct GLKViewDrawableStencilFormat(Int32)
 
+///|
 pub extend GLKViewDrawableStencilFormat with Eq::{equal, not_equal}
 
+///|
 pub extend GLKViewDrawableStencilFormat with Hash::{hash, hash_combine}
 
-pub extend GLKViewDrawableStencilFormat with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend GLKViewDrawableStencilFormat with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend GLKViewDrawableStencilFormat with @debug.Debug::{to_repr}
 
-pub impl Show for GLKViewDrawableStencilFormat with output(self, logger) {
+///|
+pub impl Show for GLKViewDrawableStencilFormat with fn output(self, logger) {
   logger.write_string("GLKViewDrawableStencilFormat(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKViewDrawableStencilFormat with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKViewDrawableStencilFormat with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableStencilFormat with fn to_raw(
+  self,
+) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKViewDrawableStencilFormat with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableStencilFormat with fn from_raw(
+  raw,
+) {
   GLKViewDrawableStencilFormat(raw.to_int())
 }
 
-pub extend GLKViewDrawableStencilFormat with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend GLKViewDrawableStencilFormat with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// C enum `GLKViewDrawableMultisample`. Cases are `GLKViewDrawableMultisample::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct GLKViewDrawableMultisample(Int)
+pub(all) struct GLKViewDrawableMultisample(Int32)
 
+///|
 pub extend GLKViewDrawableMultisample with Eq::{equal, not_equal}
 
+///|
 pub extend GLKViewDrawableMultisample with Hash::{hash, hash_combine}
 
-pub extend GLKViewDrawableMultisample with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend GLKViewDrawableMultisample with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend GLKViewDrawableMultisample with @debug.Debug::{to_repr}
 
-pub impl Show for GLKViewDrawableMultisample with output(self, logger) {
+///|
+pub impl Show for GLKViewDrawableMultisample with fn output(self, logger) {
   logger.write_string("GLKViewDrawableMultisample(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend GLKViewDrawableMultisample with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for GLKViewDrawableMultisample with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableMultisample with fn to_raw(self) {
   self.0.to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for GLKViewDrawableMultisample with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableMultisample with fn from_raw(
+  raw,
+) {
   GLKViewDrawableMultisample(raw.to_int())
 }
 
-pub extend GLKViewDrawableMultisample with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend GLKViewDrawableMultisample with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glklightingtype/pervertex
@@ -9001,8 +15179,9 @@ pub fn GLKLightingType::per_vertex() -> GLKLightingType {
   GLKLightingType(GLKLightingTypePerVertex)
 }
 
+///|
 /// Raw value of `GLKLightingType::per_vertex()` (usable as a `match` pattern on `.0`).
-pub const GLKLightingTypePerVertex : Int = 0
+pub const GLKLightingTypePerVertex : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glklightingtype/perpixel
@@ -9010,8 +15189,9 @@ pub fn GLKLightingType::per_pixel() -> GLKLightingType {
   GLKLightingType(GLKLightingTypePerPixel)
 }
 
+///|
 /// Raw value of `GLKLightingType::per_pixel()` (usable as a `match` pattern on `.0`).
-pub const GLKLightingTypePerPixel : Int = 1
+pub const GLKLightingTypePerPixel : Int32 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktexturetarget/target2d
@@ -9019,8 +15199,9 @@ pub fn GLKTextureTarget::target2_d() -> GLKTextureTarget {
   GLKTextureTarget(GLKTextureTarget2D)
 }
 
+///|
 /// Raw value of `GLKTextureTarget::target2_d()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureTarget2D : UInt = 3553U
+pub const GLKTextureTarget2D : UInt32 = 3553U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktexturetarget/targetcubemap
@@ -9028,8 +15209,9 @@ pub fn GLKTextureTarget::cube_map() -> GLKTextureTarget {
   GLKTextureTarget(GLKTextureTargetCubeMap)
 }
 
+///|
 /// Raw value of `GLKTextureTarget::cube_map()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureTargetCubeMap : UInt = 34067U
+pub const GLKTextureTargetCubeMap : UInt32 = 34067U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktexturetarget/targetct
@@ -9037,8 +15219,9 @@ pub fn GLKTextureTarget::ct() -> GLKTextureTarget {
   GLKTextureTarget(GLKTextureTargetCt)
 }
 
+///|
 /// Raw value of `GLKTextureTarget::ct()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureTargetCt : UInt = 2U
+pub const GLKTextureTargetCt : UInt32 = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureenvmode/replace
@@ -9046,8 +15229,9 @@ pub fn GLKTextureEnvMode::replace() -> GLKTextureEnvMode {
   GLKTextureEnvMode(GLKTextureEnvModeReplace)
 }
 
+///|
 /// Raw value of `GLKTextureEnvMode::replace()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureEnvModeReplace : Int = 0
+pub const GLKTextureEnvModeReplace : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureenvmode/modulate
@@ -9055,8 +15239,9 @@ pub fn GLKTextureEnvMode::modulate() -> GLKTextureEnvMode {
   GLKTextureEnvMode(GLKTextureEnvModeModulate)
 }
 
+///|
 /// Raw value of `GLKTextureEnvMode::modulate()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureEnvModeModulate : Int = 1
+pub const GLKTextureEnvModeModulate : Int32 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureenvmode/decal
@@ -9064,8 +15249,9 @@ pub fn GLKTextureEnvMode::decal() -> GLKTextureEnvMode {
   GLKTextureEnvMode(GLKTextureEnvModeDecal)
 }
 
+///|
 /// Raw value of `GLKTextureEnvMode::decal()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureEnvModeDecal : Int = 2
+pub const GLKTextureEnvModeDecal : Int32 = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkfogmode/exp
@@ -9073,8 +15259,9 @@ pub fn GLKFogMode::exp() -> GLKFogMode {
   GLKFogMode(GLKFogModeExp)
 }
 
+///|
 /// Raw value of `GLKFogMode::exp()` (usable as a `match` pattern on `.0`).
-pub const GLKFogModeExp : Int = 0
+pub const GLKFogModeExp : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkfogmode/exp2
@@ -9082,8 +15269,9 @@ pub fn GLKFogMode::exp2() -> GLKFogMode {
   GLKFogMode(GLKFogModeExp2)
 }
 
+///|
 /// Raw value of `GLKFogMode::exp2()` (usable as a `match` pattern on `.0`).
-pub const GLKFogModeExp2 : Int = 1
+pub const GLKFogModeExp2 : Int32 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkfogmode/linear
@@ -9091,8 +15279,9 @@ pub fn GLKFogMode::linear() -> GLKFogMode {
   GLKFogMode(GLKFogModeLinear)
 }
 
+///|
 /// Raw value of `GLKFogMode::linear()` (usable as a `match` pattern on `.0`).
-pub const GLKFogModeLinear : Int = 2
+pub const GLKFogModeLinear : Int32 = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkvertexattrib/position
@@ -9100,8 +15289,9 @@ pub fn GLKVertexAttrib::position() -> GLKVertexAttrib {
   GLKVertexAttrib(GLKVertexAttribPosition)
 }
 
+///|
 /// Raw value of `GLKVertexAttrib::position()` (usable as a `match` pattern on `.0`).
-pub const GLKVertexAttribPosition : Int = 0
+pub const GLKVertexAttribPosition : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkvertexattrib/normal
@@ -9109,8 +15299,9 @@ pub fn GLKVertexAttrib::normal() -> GLKVertexAttrib {
   GLKVertexAttrib(GLKVertexAttribNormal)
 }
 
+///|
 /// Raw value of `GLKVertexAttrib::normal()` (usable as a `match` pattern on `.0`).
-pub const GLKVertexAttribNormal : Int = 1
+pub const GLKVertexAttribNormal : Int32 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkvertexattrib/color
@@ -9118,8 +15309,9 @@ pub fn GLKVertexAttrib::color() -> GLKVertexAttrib {
   GLKVertexAttrib(GLKVertexAttribColor)
 }
 
+///|
 /// Raw value of `GLKVertexAttrib::color()` (usable as a `match` pattern on `.0`).
-pub const GLKVertexAttribColor : Int = 2
+pub const GLKVertexAttribColor : Int32 = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkvertexattrib/texcoord0
@@ -9127,8 +15319,9 @@ pub fn GLKVertexAttrib::tex_coord0() -> GLKVertexAttrib {
   GLKVertexAttrib(GLKVertexAttribTexCoord0)
 }
 
+///|
 /// Raw value of `GLKVertexAttrib::tex_coord0()` (usable as a `match` pattern on `.0`).
-pub const GLKVertexAttribTexCoord0 : Int = 3
+pub const GLKVertexAttribTexCoord0 : Int32 = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkvertexattrib/texcoord1
@@ -9136,8 +15329,9 @@ pub fn GLKVertexAttrib::tex_coord1() -> GLKVertexAttrib {
   GLKVertexAttrib(GLKVertexAttribTexCoord1)
 }
 
+///|
 /// Raw value of `GLKVertexAttrib::tex_coord1()` (usable as a `match` pattern on `.0`).
-pub const GLKVertexAttribTexCoord1 : Int = 4
+pub const GLKVertexAttribTexCoord1 : Int32 = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/fileorurlnotfound
@@ -9145,8 +15339,9 @@ pub fn GLKTextureLoaderError::file_or_url_not_found() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorFileOrURLNotFound)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::file_or_url_not_found()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorFileOrURLNotFound : UInt = 0U
+pub const GLKTextureLoaderErrorFileOrURLNotFound : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/invalidnsdata
@@ -9154,8 +15349,9 @@ pub fn GLKTextureLoaderError::invalid_ns_data() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorInvalidNSData)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::invalid_ns_data()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorInvalidNSData : UInt = 1U
+pub const GLKTextureLoaderErrorInvalidNSData : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/invalidcgimage
@@ -9163,8 +15359,9 @@ pub fn GLKTextureLoaderError::invalid_cg_image() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorInvalidCGImage)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::invalid_cg_image()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorInvalidCGImage : UInt = 2U
+pub const GLKTextureLoaderErrorInvalidCGImage : UInt32 = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/unknownpathtype
@@ -9172,8 +15369,9 @@ pub fn GLKTextureLoaderError::unknown_path_type() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorUnknownPathType)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::unknown_path_type()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorUnknownPathType : UInt = 3U
+pub const GLKTextureLoaderErrorUnknownPathType : UInt32 = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/unknownfiletype
@@ -9181,8 +15379,9 @@ pub fn GLKTextureLoaderError::unknown_file_type() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorUnknownFileType)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::unknown_file_type()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorUnknownFileType : UInt = 4U
+pub const GLKTextureLoaderErrorUnknownFileType : UInt32 = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/pvratlasunsupported
@@ -9190,8 +15389,9 @@ pub fn GLKTextureLoaderError::pvr_atlas_unsupported() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorPVRAtlasUnsupported)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::pvr_atlas_unsupported()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorPVRAtlasUnsupported : UInt = 5U
+pub const GLKTextureLoaderErrorPVRAtlasUnsupported : UInt32 = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/cubemapinvalidnumfiles
@@ -9199,8 +15399,9 @@ pub fn GLKTextureLoaderError::cube_map_invalid_num_files() -> GLKTextureLoaderEr
   GLKTextureLoaderError(GLKTextureLoaderErrorCubeMapInvalidNumFiles)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::cube_map_invalid_num_files()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorCubeMapInvalidNumFiles : UInt = 6U
+pub const GLKTextureLoaderErrorCubeMapInvalidNumFiles : UInt32 = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/compressedtextureupload
@@ -9208,8 +15409,9 @@ pub fn GLKTextureLoaderError::compressed_texture_upload() -> GLKTextureLoaderErr
   GLKTextureLoaderError(GLKTextureLoaderErrorCompressedTextureUpload)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::compressed_texture_upload()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorCompressedTextureUpload : UInt = 7U
+pub const GLKTextureLoaderErrorCompressedTextureUpload : UInt32 = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/uncompressedtextureupload
@@ -9217,8 +15419,9 @@ pub fn GLKTextureLoaderError::uncompressed_texture_upload() -> GLKTextureLoaderE
   GLKTextureLoaderError(GLKTextureLoaderErrorUncompressedTextureUpload)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::uncompressed_texture_upload()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorUncompressedTextureUpload : UInt = 8U
+pub const GLKTextureLoaderErrorUncompressedTextureUpload : UInt32 = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/unsupportedcubemapdimensions
@@ -9226,8 +15429,9 @@ pub fn GLKTextureLoaderError::unsupported_cube_map_dimensions() -> GLKTextureLoa
   GLKTextureLoaderError(GLKTextureLoaderErrorUnsupportedCubeMapDimensions)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::unsupported_cube_map_dimensions()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorUnsupportedCubeMapDimensions : UInt = 9U
+pub const GLKTextureLoaderErrorUnsupportedCubeMapDimensions : UInt32 = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/unsupportedbitdepth
@@ -9235,8 +15439,9 @@ pub fn GLKTextureLoaderError::unsupported_bit_depth() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorUnsupportedBitDepth)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::unsupported_bit_depth()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorUnsupportedBitDepth : UInt = 10U
+pub const GLKTextureLoaderErrorUnsupportedBitDepth : UInt32 = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/unsupportedpvrformat
@@ -9244,8 +15449,9 @@ pub fn GLKTextureLoaderError::unsupported_pvr_format() -> GLKTextureLoaderError 
   GLKTextureLoaderError(GLKTextureLoaderErrorUnsupportedPVRFormat)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::unsupported_pvr_format()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorUnsupportedPVRFormat : UInt = 11U
+pub const GLKTextureLoaderErrorUnsupportedPVRFormat : UInt32 = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/datapreprocessingfailure
@@ -9253,8 +15459,9 @@ pub fn GLKTextureLoaderError::data_preprocessing_failure() -> GLKTextureLoaderEr
   GLKTextureLoaderError(GLKTextureLoaderErrorDataPreprocessingFailure)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::data_preprocessing_failure()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorDataPreprocessingFailure : UInt = 12U
+pub const GLKTextureLoaderErrorDataPreprocessingFailure : UInt32 = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/mipmapunsupported
@@ -9262,8 +15469,9 @@ pub fn GLKTextureLoaderError::mipmap_unsupported() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorMipmapUnsupported)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::mipmap_unsupported()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorMipmapUnsupported : UInt = 13U
+pub const GLKTextureLoaderErrorMipmapUnsupported : UInt32 = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/unsupportedorientation
@@ -9271,8 +15479,9 @@ pub fn GLKTextureLoaderError::unsupported_orientation() -> GLKTextureLoaderError
   GLKTextureLoaderError(GLKTextureLoaderErrorUnsupportedOrientation)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::unsupported_orientation()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorUnsupportedOrientation : UInt = 14U
+pub const GLKTextureLoaderErrorUnsupportedOrientation : UInt32 = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/reorientationfailure
@@ -9280,8 +15489,9 @@ pub fn GLKTextureLoaderError::reorientation_failure() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorReorientationFailure)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::reorientation_failure()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorReorientationFailure : UInt = 15U
+pub const GLKTextureLoaderErrorReorientationFailure : UInt32 = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/alphapremultiplicationfailure
@@ -9289,8 +15499,9 @@ pub fn GLKTextureLoaderError::alpha_premultiplication_failure() -> GLKTextureLoa
   GLKTextureLoaderError(GLKTextureLoaderErrorAlphaPremultiplicationFailure)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::alpha_premultiplication_failure()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorAlphaPremultiplicationFailure : UInt = 16U
+pub const GLKTextureLoaderErrorAlphaPremultiplicationFailure : UInt32 = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/invalideaglcontext
@@ -9298,8 +15509,9 @@ pub fn GLKTextureLoaderError::invalid_eagl_context() -> GLKTextureLoaderError {
   GLKTextureLoaderError(GLKTextureLoaderErrorInvalidEAGLContext)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::invalid_eagl_context()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorInvalidEAGLContext : UInt = 17U
+pub const GLKTextureLoaderErrorInvalidEAGLContext : UInt32 = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/incompatibleformatsrgb
@@ -9307,8 +15519,9 @@ pub fn GLKTextureLoaderError::incompatible_format_srgb() -> GLKTextureLoaderErro
   GLKTextureLoaderError(GLKTextureLoaderErrorIncompatibleFormatSRGB)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::incompatible_format_srgb()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorIncompatibleFormatSRGB : UInt = 18U
+pub const GLKTextureLoaderErrorIncompatibleFormatSRGB : UInt32 = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererror-swift.struct/code/unsupportedtexturetarget
@@ -9316,8 +15529,9 @@ pub fn GLKTextureLoaderError::unsupported_texture_target() -> GLKTextureLoaderEr
   GLKTextureLoaderError(GLKTextureLoaderErrorUnsupportedTextureTarget)
 }
 
+///|
 /// Raw value of `GLKTextureLoaderError::unsupported_texture_target()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureLoaderErrorUnsupportedTextureTarget : UInt = 19U
+pub const GLKTextureLoaderErrorUnsupportedTextureTarget : UInt32 = 19U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfoalphastate/none
@@ -9325,8 +15539,9 @@ pub fn GLKTextureInfoAlphaState::none() -> GLKTextureInfoAlphaState {
   GLKTextureInfoAlphaState(GLKTextureInfoAlphaStateNone)
 }
 
+///|
 /// Raw value of `GLKTextureInfoAlphaState::none()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureInfoAlphaStateNone : Int = 0
+pub const GLKTextureInfoAlphaStateNone : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfoalphastate/nonpremultiplied
@@ -9334,8 +15549,9 @@ pub fn GLKTextureInfoAlphaState::non_premultiplied() -> GLKTextureInfoAlphaState
   GLKTextureInfoAlphaState(GLKTextureInfoAlphaStateNonPremultiplied)
 }
 
+///|
 /// Raw value of `GLKTextureInfoAlphaState::non_premultiplied()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureInfoAlphaStateNonPremultiplied : Int = 1
+pub const GLKTextureInfoAlphaStateNonPremultiplied : Int32 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfoalphastate/premultiplied
@@ -9343,8 +15559,9 @@ pub fn GLKTextureInfoAlphaState::premultiplied() -> GLKTextureInfoAlphaState {
   GLKTextureInfoAlphaState(GLKTextureInfoAlphaStatePremultiplied)
 }
 
+///|
 /// Raw value of `GLKTextureInfoAlphaState::premultiplied()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureInfoAlphaStatePremultiplied : Int = 2
+pub const GLKTextureInfoAlphaStatePremultiplied : Int32 = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfoorigin/unknown
@@ -9352,8 +15569,9 @@ pub fn GLKTextureInfoOrigin::unknown() -> GLKTextureInfoOrigin {
   GLKTextureInfoOrigin(GLKTextureInfoOriginUnknown)
 }
 
+///|
 /// Raw value of `GLKTextureInfoOrigin::unknown()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureInfoOriginUnknown : Int = 0
+pub const GLKTextureInfoOriginUnknown : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfoorigin/topleft
@@ -9361,8 +15579,9 @@ pub fn GLKTextureInfoOrigin::top_left() -> GLKTextureInfoOrigin {
   GLKTextureInfoOrigin(GLKTextureInfoOriginTopLeft)
 }
 
+///|
 /// Raw value of `GLKTextureInfoOrigin::top_left()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureInfoOriginTopLeft : Int = 1
+pub const GLKTextureInfoOriginTopLeft : Int32 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureinfoorigin/bottomleft
@@ -9370,8 +15589,9 @@ pub fn GLKTextureInfoOrigin::bottom_left() -> GLKTextureInfoOrigin {
   GLKTextureInfoOrigin(GLKTextureInfoOriginBottomLeft)
 }
 
+///|
 /// Raw value of `GLKTextureInfoOrigin::bottom_left()` (usable as a `match` pattern on `.0`).
-pub const GLKTextureInfoOriginBottomLeft : Int = 2
+pub const GLKTextureInfoOriginBottomLeft : Int32 = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawablecolorformat/rgba8888
@@ -9379,8 +15599,9 @@ pub fn GLKViewDrawableColorFormat::rgba8888() -> GLKViewDrawableColorFormat {
   GLKViewDrawableColorFormat(GLKViewDrawableColorFormatRGBA8888)
 }
 
+///|
 /// Raw value of `GLKViewDrawableColorFormat::rgba8888()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableColorFormatRGBA8888 : Int = 0
+pub const GLKViewDrawableColorFormatRGBA8888 : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawablecolorformat/rgb565
@@ -9388,8 +15609,9 @@ pub fn GLKViewDrawableColorFormat::rgb565() -> GLKViewDrawableColorFormat {
   GLKViewDrawableColorFormat(GLKViewDrawableColorFormatRGB565)
 }
 
+///|
 /// Raw value of `GLKViewDrawableColorFormat::rgb565()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableColorFormatRGB565 : Int = 1
+pub const GLKViewDrawableColorFormatRGB565 : Int32 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawablecolorformat/srgba8888
@@ -9397,8 +15619,9 @@ pub fn GLKViewDrawableColorFormat::srgba8888() -> GLKViewDrawableColorFormat {
   GLKViewDrawableColorFormat(GLKViewDrawableColorFormatSRGBA8888)
 }
 
+///|
 /// Raw value of `GLKViewDrawableColorFormat::srgba8888()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableColorFormatSRGBA8888 : Int = 2
+pub const GLKViewDrawableColorFormatSRGBA8888 : Int32 = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawabledepthformat/formatnone
@@ -9406,8 +15629,9 @@ pub fn GLKViewDrawableDepthFormat::none() -> GLKViewDrawableDepthFormat {
   GLKViewDrawableDepthFormat(GLKViewDrawableDepthFormatNone)
 }
 
+///|
 /// Raw value of `GLKViewDrawableDepthFormat::none()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableDepthFormatNone : Int = 0
+pub const GLKViewDrawableDepthFormatNone : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawabledepthformat/format16
@@ -9415,8 +15639,9 @@ pub fn GLKViewDrawableDepthFormat::format16() -> GLKViewDrawableDepthFormat {
   GLKViewDrawableDepthFormat(GLKViewDrawableDepthFormat16)
 }
 
+///|
 /// Raw value of `GLKViewDrawableDepthFormat::format16()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableDepthFormat16 : Int = 1
+pub const GLKViewDrawableDepthFormat16 : Int32 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawabledepthformat/format24
@@ -9424,8 +15649,9 @@ pub fn GLKViewDrawableDepthFormat::format24() -> GLKViewDrawableDepthFormat {
   GLKViewDrawableDepthFormat(GLKViewDrawableDepthFormat24)
 }
 
+///|
 /// Raw value of `GLKViewDrawableDepthFormat::format24()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableDepthFormat24 : Int = 2
+pub const GLKViewDrawableDepthFormat24 : Int32 = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawablestencilformat/formatnone
@@ -9433,8 +15659,9 @@ pub fn GLKViewDrawableStencilFormat::none() -> GLKViewDrawableStencilFormat {
   GLKViewDrawableStencilFormat(GLKViewDrawableStencilFormatNone)
 }
 
+///|
 /// Raw value of `GLKViewDrawableStencilFormat::none()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableStencilFormatNone : Int = 0
+pub const GLKViewDrawableStencilFormatNone : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawablestencilformat/format8
@@ -9442,8 +15669,9 @@ pub fn GLKViewDrawableStencilFormat::format8() -> GLKViewDrawableStencilFormat {
   GLKViewDrawableStencilFormat(GLKViewDrawableStencilFormat8)
 }
 
+///|
 /// Raw value of `GLKViewDrawableStencilFormat::format8()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableStencilFormat8 : Int = 1
+pub const GLKViewDrawableStencilFormat8 : Int32 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawablemultisample/multisamplenone
@@ -9451,8 +15679,9 @@ pub fn GLKViewDrawableMultisample::none() -> GLKViewDrawableMultisample {
   GLKViewDrawableMultisample(GLKViewDrawableMultisampleNone)
 }
 
+///|
 /// Raw value of `GLKViewDrawableMultisample::none()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableMultisampleNone : Int = 0
+pub const GLKViewDrawableMultisampleNone : Int32 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkviewdrawablemultisample/multisample4x
@@ -9460,150 +15689,626 @@ pub fn GLKViewDrawableMultisample::multisample4_x() -> GLKViewDrawableMultisampl
   GLKViewDrawableMultisample(GLKViewDrawableMultisample4X)
 }
 
+///|
 /// Raw value of `GLKViewDrawableMultisample::multisample4_x()` (usable as a `match` pattern on `.0`).
-pub const GLKViewDrawableMultisample4X : Int = 1
+pub const GLKViewDrawableMultisample4X : Int32 = 1
 
 ///|
+extern "C" fn objc2_pack_glk_vertex_attribute_parameters_from_model_io(
+  vertex_format : Int64,
+) -> Int32 = "objc2_GLKVertexAttributeParametersFromModelIO_pack"
 
-extern "C" fn objc2_pack_glk_vertex_attribute_parameters_from_model_io(vertex_format : Int64) -> Int32 = "objc2_GLKVertexAttributeParametersFromModelIO_pack"
-
+///|
 /// Returns parameters to use in a call to glVertexAttribPointer given a MDLVertexFormat
 ///
 /// Docs: https://developer.apple.com/documentation/glkit/glkvertexattributeparametersfrommodelio(_:)
-pub fn glk_vertex_attribute_parameters_from_model_io(vertex_format : @ModelIO.MDLVertexFormat) -> (UInt, Int32, Byte) {
-  let objc2_v0 = objc2_pack_glk_vertex_attribute_parameters_from_model_io(@Objc2Runtime.enum_to_i64(vertex_format))
-  ((objc2_v0).reinterpret_as_uint(), @Objc2Runtime.lane_i32(1), (@Objc2Runtime.lane_i32(2)).to_byte())
+pub fn glk_vertex_attribute_parameters_from_model_io(
+  vertex_format : @ModelIO.MDLVertexFormat,
+) -> (UInt32, Int32, Byte) {
+  let objc2_v0 = objc2_pack_glk_vertex_attribute_parameters_from_model_io(
+    @Objc2Runtime.enum_to_i64(vertex_format),
+  )
+  (
+    objc2_v0.reinterpret_as_uint(),
+    @Objc2Runtime.lane_i32(1),
+    @Objc2Runtime.lane_i32(2).to_byte(),
+  )
 }
 
 ///|
+extern "C" fn objc2_pack_glk_quaternion_make_with_matrix3(
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+) -> Double = "objc2_GLKQuaternionMakeWithMatrix3_pack"
 
-extern "C" fn objc2_pack_glk_quaternion_make_with_matrix3(matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double) -> Double = "objc2_GLKQuaternionMakeWithMatrix3_pack"
-
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkquaternionmakewithmatrix3(_:)
-pub fn glk_quaternion_make_with_matrix3(matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> (Double, Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_quaternion_make_with_matrix3(matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+pub fn glk_quaternion_make_with_matrix3(
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> (Double, Double, Double, Double) {
+  let objc2_v0 = objc2_pack_glk_quaternion_make_with_matrix3(
+    matrix.0,
+    matrix.1,
+    matrix.2,
+    matrix.3,
+    matrix.4,
+    matrix.5,
+    matrix.6,
+    matrix.7,
+    matrix.8,
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
+extern "C" fn objc2_pack_glk_quaternion_make_with_matrix4(
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+  matrix_f9 : Double,
+  matrix_f10 : Double,
+  matrix_f11 : Double,
+  matrix_f12 : Double,
+  matrix_f13 : Double,
+  matrix_f14 : Double,
+  matrix_f15 : Double,
+) -> Double = "objc2_GLKQuaternionMakeWithMatrix4_pack"
 
-extern "C" fn objc2_pack_glk_quaternion_make_with_matrix4(matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double, matrix_f9 : Double, matrix_f10 : Double, matrix_f11 : Double, matrix_f12 : Double, matrix_f13 : Double, matrix_f14 : Double, matrix_f15 : Double) -> Double = "objc2_GLKQuaternionMakeWithMatrix4_pack"
-
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkquaternionmakewithmatrix4(_:)
-pub fn glk_quaternion_make_with_matrix4(matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> (Double, Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_quaternion_make_with_matrix4(matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8, matrix.9, matrix.10, matrix.11, matrix.12, matrix.13, matrix.14, matrix.15)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+pub fn glk_quaternion_make_with_matrix4(
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> (Double, Double, Double, Double) {
+  let objc2_v0 = objc2_pack_glk_quaternion_make_with_matrix4(
+    matrix.0,
+    matrix.1,
+    matrix.2,
+    matrix.3,
+    matrix.4,
+    matrix.5,
+    matrix.6,
+    matrix.7,
+    matrix.8,
+    matrix.9,
+    matrix.10,
+    matrix.11,
+    matrix.12,
+    matrix.13,
+    matrix.14,
+    matrix.15,
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_glk_quaternion_angle(quaternion_x : Double, quaternion_y : Double, quaternion_z : Double, quaternion_w : Double) -> Double = "objc2_GLKQuaternionAngle"
+extern "C" fn objc2_ffi_glk_quaternion_angle(
+  quaternion_x : Double,
+  quaternion_y : Double,
+  quaternion_z : Double,
+  quaternion_w : Double,
+) -> Double = "objc2_GLKQuaternionAngle"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkquaternionangle(_:)
-pub fn glk_quaternion_angle(quaternion : (Double, Double, Double, Double)) -> Double {
-  objc2_ffi_glk_quaternion_angle(quaternion.0, quaternion.1, quaternion.2, quaternion.3)
+pub fn glk_quaternion_angle(
+  quaternion : (Double, Double, Double, Double),
+) -> Double {
+  objc2_ffi_glk_quaternion_angle(
+    quaternion.0,
+    quaternion.1,
+    quaternion.2,
+    quaternion.3,
+  )
 }
 
 ///|
+extern "C" fn objc2_pack_glk_quaternion_axis(
+  quaternion_x : Double,
+  quaternion_y : Double,
+  quaternion_z : Double,
+  quaternion_w : Double,
+) -> Double = "objc2_GLKQuaternionAxis_pack"
 
-extern "C" fn objc2_pack_glk_quaternion_axis(quaternion_x : Double, quaternion_y : Double, quaternion_z : Double, quaternion_w : Double) -> Double = "objc2_GLKQuaternionAxis_pack"
-
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkquaternionaxis(_:)
-pub fn glk_quaternion_axis(quaternion : (Double, Double, Double, Double)) -> (Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_quaternion_axis(quaternion.0, quaternion.1, quaternion.2, quaternion.3)
+pub fn glk_quaternion_axis(
+  quaternion : (Double, Double, Double, Double),
+) -> (Double, Double, Double) {
+  let objc2_v0 = objc2_pack_glk_quaternion_axis(
+    quaternion.0,
+    quaternion.1,
+    quaternion.2,
+    quaternion.3,
+  )
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2))
 }
 
 ///|
+extern "C" fn objc2_pack_glk_quaternion_slerp(
+  quaternion_start_x : Double,
+  quaternion_start_y : Double,
+  quaternion_start_z : Double,
+  quaternion_start_w : Double,
+  quaternion_end_x : Double,
+  quaternion_end_y : Double,
+  quaternion_end_z : Double,
+  quaternion_end_w : Double,
+  t : Double,
+) -> Double = "objc2_GLKQuaternionSlerp_pack"
 
-extern "C" fn objc2_pack_glk_quaternion_slerp(quaternion_start_x : Double, quaternion_start_y : Double, quaternion_start_z : Double, quaternion_start_w : Double, quaternion_end_x : Double, quaternion_end_y : Double, quaternion_end_z : Double, quaternion_end_w : Double, t : Double) -> Double = "objc2_GLKQuaternionSlerp_pack"
-
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkquaternionslerp(_:_:_:)
-pub fn glk_quaternion_slerp(quaternion_start : (Double, Double, Double, Double), quaternion_end : (Double, Double, Double, Double), t : Double) -> (Double, Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_quaternion_slerp(quaternion_start.0, quaternion_start.1, quaternion_start.2, quaternion_start.3, quaternion_end.0, quaternion_end.1, quaternion_end.2, quaternion_end.3, t)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+pub fn glk_quaternion_slerp(
+  quaternion_start : (Double, Double, Double, Double),
+  quaternion_end : (Double, Double, Double, Double),
+  t : Double,
+) -> (Double, Double, Double, Double) {
+  let objc2_v0 = objc2_pack_glk_quaternion_slerp(
+    quaternion_start.0,
+    quaternion_start.1,
+    quaternion_start.2,
+    quaternion_start.3,
+    quaternion_end.0,
+    quaternion_end.1,
+    quaternion_end.2,
+    quaternion_end.3,
+    t,
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
 #borrow(vectors)
-extern "C" fn objc2_ffi_glk_quaternion_rotate_vector3_array(quaternion_x : Double, quaternion_y : Double, quaternion_z : Double, quaternion_w : Double, vectors : @Objc2Runtime.Ptr, vector_count : Int64) -> Unit = "objc2_GLKQuaternionRotateVector3Array"
+extern "C" fn objc2_ffi_glk_quaternion_rotate_vector3_array(
+  quaternion_x : Double,
+  quaternion_y : Double,
+  quaternion_z : Double,
+  quaternion_w : Double,
+  vectors : @Objc2Runtime.Ptr,
+  vector_count : Int64,
+) -> Unit = "objc2_GLKQuaternionRotateVector3Array"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkquaternionrotatevector3array(_:_:_:)
-pub fn glk_quaternion_rotate_vector3_array(quaternion : (Double, Double, Double, Double), vectors : @Objc2Runtime.Ptr, vector_count : UInt64) -> Unit {
-  objc2_ffi_glk_quaternion_rotate_vector3_array(quaternion.0, quaternion.1, quaternion.2, quaternion.3, vectors, vector_count.reinterpret_as_int64())
+pub fn glk_quaternion_rotate_vector3_array(
+  quaternion : (Double, Double, Double, Double),
+  vectors : @Objc2Runtime.Ptr,
+  vector_count : UInt64,
+) -> Unit {
+  objc2_ffi_glk_quaternion_rotate_vector3_array(
+    quaternion.0,
+    quaternion.1,
+    quaternion.2,
+    quaternion.3,
+    vectors,
+    vector_count.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(vectors)
-extern "C" fn objc2_ffi_glk_quaternion_rotate_vector4_array(quaternion_x : Double, quaternion_y : Double, quaternion_z : Double, quaternion_w : Double, vectors : @Objc2Runtime.Ptr, vector_count : Int64) -> Unit = "objc2_GLKQuaternionRotateVector4Array"
+extern "C" fn objc2_ffi_glk_quaternion_rotate_vector4_array(
+  quaternion_x : Double,
+  quaternion_y : Double,
+  quaternion_z : Double,
+  quaternion_w : Double,
+  vectors : @Objc2Runtime.Ptr,
+  vector_count : Int64,
+) -> Unit = "objc2_GLKQuaternionRotateVector4Array"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkquaternionrotatevector4array(_:_:_:)
-pub fn glk_quaternion_rotate_vector4_array(quaternion : (Double, Double, Double, Double), vectors : @Objc2Runtime.Ptr, vector_count : UInt64) -> Unit {
-  objc2_ffi_glk_quaternion_rotate_vector4_array(quaternion.0, quaternion.1, quaternion.2, quaternion.3, vectors, vector_count.reinterpret_as_int64())
+pub fn glk_quaternion_rotate_vector4_array(
+  quaternion : (Double, Double, Double, Double),
+  vectors : @Objc2Runtime.Ptr,
+  vector_count : UInt64,
+) -> Unit {
+  objc2_ffi_glk_quaternion_rotate_vector4_array(
+    quaternion.0,
+    quaternion.1,
+    quaternion.2,
+    quaternion.3,
+    vectors,
+    vector_count.reinterpret_as_int64(),
+  )
 }
 
 ///|
-
 #borrow(is_invertible)
-extern "C" fn objc2_pack_glk_matrix3_invert(matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double, is_invertible : Bytes) -> Double = "objc2_GLKMatrix3Invert_pack"
+extern "C" fn objc2_pack_glk_matrix3_invert(
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+  is_invertible : Bytes,
+) -> Double = "objc2_GLKMatrix3Invert_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrix3invert(_:_:)
-pub fn glk_matrix3_invert(matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double), is_invertible : Bytes) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_matrix3_invert(matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8, is_invertible)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8))
+pub fn glk_matrix3_invert(
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+  is_invertible : Bytes,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+  let objc2_v0 = objc2_pack_glk_matrix3_invert(
+    matrix.0,
+    matrix.1,
+    matrix.2,
+    matrix.3,
+    matrix.4,
+    matrix.5,
+    matrix.6,
+    matrix.7,
+    matrix.8,
+    is_invertible,
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+  )
 }
 
 ///|
-
 #borrow(is_invertible)
-extern "C" fn objc2_pack_glk_matrix3_invert_and_transpose(matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double, is_invertible : Bytes) -> Double = "objc2_GLKMatrix3InvertAndTranspose_pack"
+extern "C" fn objc2_pack_glk_matrix3_invert_and_transpose(
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+  is_invertible : Bytes,
+) -> Double = "objc2_GLKMatrix3InvertAndTranspose_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrix3invertandtranspose(_:_:)
-pub fn glk_matrix3_invert_and_transpose(matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double), is_invertible : Bytes) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_matrix3_invert_and_transpose(matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8, is_invertible)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8))
+pub fn glk_matrix3_invert_and_transpose(
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+  is_invertible : Bytes,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+  let objc2_v0 = objc2_pack_glk_matrix3_invert_and_transpose(
+    matrix.0,
+    matrix.1,
+    matrix.2,
+    matrix.3,
+    matrix.4,
+    matrix.5,
+    matrix.6,
+    matrix.7,
+    matrix.8,
+    is_invertible,
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+  )
 }
 
 ///|
-
 #borrow(is_invertible)
-extern "C" fn objc2_pack_glk_matrix4_invert(matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double, matrix_f9 : Double, matrix_f10 : Double, matrix_f11 : Double, matrix_f12 : Double, matrix_f13 : Double, matrix_f14 : Double, matrix_f15 : Double, is_invertible : Bytes) -> Double = "objc2_GLKMatrix4Invert_pack"
+extern "C" fn objc2_pack_glk_matrix4_invert(
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+  matrix_f9 : Double,
+  matrix_f10 : Double,
+  matrix_f11 : Double,
+  matrix_f12 : Double,
+  matrix_f13 : Double,
+  matrix_f14 : Double,
+  matrix_f15 : Double,
+  is_invertible : Bytes,
+) -> Double = "objc2_GLKMatrix4Invert_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrix4invert(_:_:)
-pub fn glk_matrix4_invert(matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), is_invertible : Bytes) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_matrix4_invert(matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8, matrix.9, matrix.10, matrix.11, matrix.12, matrix.13, matrix.14, matrix.15, is_invertible)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
+pub fn glk_matrix4_invert(
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+  is_invertible : Bytes,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
+  let objc2_v0 = objc2_pack_glk_matrix4_invert(
+    matrix.0,
+    matrix.1,
+    matrix.2,
+    matrix.3,
+    matrix.4,
+    matrix.5,
+    matrix.6,
+    matrix.7,
+    matrix.8,
+    matrix.9,
+    matrix.10,
+    matrix.11,
+    matrix.12,
+    matrix.13,
+    matrix.14,
+    matrix.15,
+    is_invertible,
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+    @Objc2Runtime.lane_f64(9),
+    @Objc2Runtime.lane_f64(10),
+    @Objc2Runtime.lane_f64(11),
+    @Objc2Runtime.lane_f64(12),
+    @Objc2Runtime.lane_f64(13),
+    @Objc2Runtime.lane_f64(14),
+    @Objc2Runtime.lane_f64(15),
+  )
 }
 
 ///|
-
 #borrow(is_invertible)
-extern "C" fn objc2_pack_glk_matrix4_invert_and_transpose(matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double, matrix_f9 : Double, matrix_f10 : Double, matrix_f11 : Double, matrix_f12 : Double, matrix_f13 : Double, matrix_f14 : Double, matrix_f15 : Double, is_invertible : Bytes) -> Double = "objc2_GLKMatrix4InvertAndTranspose_pack"
+extern "C" fn objc2_pack_glk_matrix4_invert_and_transpose(
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+  matrix_f9 : Double,
+  matrix_f10 : Double,
+  matrix_f11 : Double,
+  matrix_f12 : Double,
+  matrix_f13 : Double,
+  matrix_f14 : Double,
+  matrix_f15 : Double,
+  is_invertible : Bytes,
+) -> Double = "objc2_GLKMatrix4InvertAndTranspose_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrix4invertandtranspose(_:_:)
-pub fn glk_matrix4_invert_and_transpose(matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), is_invertible : Bytes) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_matrix4_invert_and_transpose(matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8, matrix.9, matrix.10, matrix.11, matrix.12, matrix.13, matrix.14, matrix.15, is_invertible)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
+pub fn glk_matrix4_invert_and_transpose(
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+  is_invertible : Bytes,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
+  let objc2_v0 = objc2_pack_glk_matrix4_invert_and_transpose(
+    matrix.0,
+    matrix.1,
+    matrix.2,
+    matrix.3,
+    matrix.4,
+    matrix.5,
+    matrix.6,
+    matrix.7,
+    matrix.8,
+    matrix.9,
+    matrix.10,
+    matrix.11,
+    matrix.12,
+    matrix.13,
+    matrix.14,
+    matrix.15,
+    is_invertible,
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+    @Objc2Runtime.lane_f64(9),
+    @Objc2Runtime.lane_f64(10),
+    @Objc2Runtime.lane_f64(11),
+    @Objc2Runtime.lane_f64(12),
+    @Objc2Runtime.lane_f64(13),
+    @Objc2Runtime.lane_f64(14),
+    @Objc2Runtime.lane_f64(15),
+  )
 }
 
 ///|
 #borrow(alloc)
-extern "C" fn objc2_ffi_glk_matrix_stack_create(alloc : @CoreFoundation.CFAllocator) -> GLKMatrixStack = "GLKMatrixStackCreate"
+extern "C" fn objc2_ffi_glk_matrix_stack_create(
+  alloc : @CoreFoundation.CFAllocator,
+) -> GLKMatrixStack = "GLKMatrixStackCreate"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackcreate(_:)
-pub fn glk_matrix_stack_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[GLKMatrixStack]? {
+pub fn glk_matrix_stack_create(
+  allocator? : @CoreFoundation.CFAllocator,
+) -> @Objc2Runtime.CFRetained[GLKMatrixStack]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_glk_matrix_stack_create(objc2_allocator_raw))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_glk_matrix_stack_create(objc2_allocator_raw),
+  )
 }
 
 ///|
 extern "C" fn objc2_ffi_glk_matrix_stack_get_type_id() -> Int64 = "GLKMatrixStackGetTypeID"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgettypeid()
 pub fn glk_matrix_stack_get_type_id() -> UInt64 {
-  (objc2_ffi_glk_matrix_stack_get_type_id()).reinterpret_as_uint64()
+  objc2_ffi_glk_matrix_stack_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
@@ -9623,328 +16328,1171 @@ pub extern "C" fn glk_matrix_stack_size(stack : GLKMatrixStack) -> Int32 = "GLKM
 
 ///|
 #borrow(stack)
-extern "C" fn objc2_ffi_glk_matrix_stack_load_matrix4(stack : GLKMatrixStack, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double, matrix_f9 : Double, matrix_f10 : Double, matrix_f11 : Double, matrix_f12 : Double, matrix_f13 : Double, matrix_f14 : Double, matrix_f15 : Double) -> Unit = "objc2_GLKMatrixStackLoadMatrix4"
+extern "C" fn objc2_ffi_glk_matrix_stack_load_matrix4(
+  stack : GLKMatrixStack,
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+  matrix_f9 : Double,
+  matrix_f10 : Double,
+  matrix_f11 : Double,
+  matrix_f12 : Double,
+  matrix_f13 : Double,
+  matrix_f14 : Double,
+  matrix_f15 : Double,
+) -> Unit = "objc2_GLKMatrixStackLoadMatrix4"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackloadmatrix4(_:_:)
-pub fn glk_matrix_stack_load_matrix4(stack : GLKMatrixStack, matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit {
-  objc2_ffi_glk_matrix_stack_load_matrix4(stack, matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8, matrix.9, matrix.10, matrix.11, matrix.12, matrix.13, matrix.14, matrix.15)
+pub fn glk_matrix_stack_load_matrix4(
+  stack : GLKMatrixStack,
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> Unit {
+  objc2_ffi_glk_matrix_stack_load_matrix4(
+    stack,
+    matrix.0,
+    matrix.1,
+    matrix.2,
+    matrix.3,
+    matrix.4,
+    matrix.5,
+    matrix.6,
+    matrix.7,
+    matrix.8,
+    matrix.9,
+    matrix.10,
+    matrix.11,
+    matrix.12,
+    matrix.13,
+    matrix.14,
+    matrix.15,
+  )
 }
 
 ///|
-
 #borrow(stack)
-extern "C" fn objc2_pack_glk_matrix_stack_get_matrix4(stack : GLKMatrixStack) -> Double = "objc2_GLKMatrixStackGetMatrix4_pack"
+extern "C" fn objc2_pack_glk_matrix_stack_get_matrix4(
+  stack : GLKMatrixStack,
+) -> Double = "objc2_GLKMatrixStackGetMatrix4_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix4(_:)
-pub fn glk_matrix_stack_get_matrix4(stack : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn glk_matrix_stack_get_matrix4(
+  stack : GLKMatrixStack,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
   let objc2_v0 = objc2_pack_glk_matrix_stack_get_matrix4(stack)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+    @Objc2Runtime.lane_f64(9),
+    @Objc2Runtime.lane_f64(10),
+    @Objc2Runtime.lane_f64(11),
+    @Objc2Runtime.lane_f64(12),
+    @Objc2Runtime.lane_f64(13),
+    @Objc2Runtime.lane_f64(14),
+    @Objc2Runtime.lane_f64(15),
+  )
 }
 
 ///|
-
 #borrow(stack)
-extern "C" fn objc2_pack_glk_matrix_stack_get_matrix3(stack : GLKMatrixStack) -> Double = "objc2_GLKMatrixStackGetMatrix3_pack"
+extern "C" fn objc2_pack_glk_matrix_stack_get_matrix3(
+  stack : GLKMatrixStack,
+) -> Double = "objc2_GLKMatrixStackGetMatrix3_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix3(_:)
-pub fn glk_matrix_stack_get_matrix3(stack : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn glk_matrix_stack_get_matrix3(
+  stack : GLKMatrixStack,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
   let objc2_v0 = objc2_pack_glk_matrix_stack_get_matrix3(stack)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+  )
 }
 
 ///|
-
 #borrow(stack)
-extern "C" fn objc2_pack_glk_matrix_stack_get_matrix2(stack : GLKMatrixStack) -> Double = "objc2_GLKMatrixStackGetMatrix2_pack"
+extern "C" fn objc2_pack_glk_matrix_stack_get_matrix2(
+  stack : GLKMatrixStack,
+) -> Double = "objc2_GLKMatrixStackGetMatrix2_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix2(_:)
-pub fn glk_matrix_stack_get_matrix2(stack : GLKMatrixStack) -> (Double, Double, Double, Double) {
+pub fn glk_matrix_stack_get_matrix2(
+  stack : GLKMatrixStack,
+) -> (Double, Double, Double, Double) {
   let objc2_v0 = objc2_pack_glk_matrix_stack_get_matrix2(stack)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+  )
 }
 
 ///|
-
 #borrow(stack)
-extern "C" fn objc2_pack_glk_matrix_stack_get_matrix4_inverse(stack : GLKMatrixStack) -> Double = "objc2_GLKMatrixStackGetMatrix4Inverse_pack"
+extern "C" fn objc2_pack_glk_matrix_stack_get_matrix4_inverse(
+  stack : GLKMatrixStack,
+) -> Double = "objc2_GLKMatrixStackGetMatrix4Inverse_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix4inverse(_:)
-pub fn glk_matrix_stack_get_matrix4_inverse(stack : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn glk_matrix_stack_get_matrix4_inverse(
+  stack : GLKMatrixStack,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
   let objc2_v0 = objc2_pack_glk_matrix_stack_get_matrix4_inverse(stack)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+    @Objc2Runtime.lane_f64(9),
+    @Objc2Runtime.lane_f64(10),
+    @Objc2Runtime.lane_f64(11),
+    @Objc2Runtime.lane_f64(12),
+    @Objc2Runtime.lane_f64(13),
+    @Objc2Runtime.lane_f64(14),
+    @Objc2Runtime.lane_f64(15),
+  )
 }
 
 ///|
-
 #borrow(stack)
-extern "C" fn objc2_pack_glk_matrix_stack_get_matrix4_inverse_transpose(stack : GLKMatrixStack) -> Double = "objc2_GLKMatrixStackGetMatrix4InverseTranspose_pack"
+extern "C" fn objc2_pack_glk_matrix_stack_get_matrix4_inverse_transpose(
+  stack : GLKMatrixStack,
+) -> Double = "objc2_GLKMatrixStackGetMatrix4InverseTranspose_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix4inversetranspose(_:)
-pub fn glk_matrix_stack_get_matrix4_inverse_transpose(stack : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_matrix_stack_get_matrix4_inverse_transpose(stack)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
+pub fn glk_matrix_stack_get_matrix4_inverse_transpose(
+  stack : GLKMatrixStack,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
+  let objc2_v0 = objc2_pack_glk_matrix_stack_get_matrix4_inverse_transpose(
+    stack,
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+    @Objc2Runtime.lane_f64(9),
+    @Objc2Runtime.lane_f64(10),
+    @Objc2Runtime.lane_f64(11),
+    @Objc2Runtime.lane_f64(12),
+    @Objc2Runtime.lane_f64(13),
+    @Objc2Runtime.lane_f64(14),
+    @Objc2Runtime.lane_f64(15),
+  )
 }
 
 ///|
-
 #borrow(stack)
-extern "C" fn objc2_pack_glk_matrix_stack_get_matrix3_inverse(stack : GLKMatrixStack) -> Double = "objc2_GLKMatrixStackGetMatrix3Inverse_pack"
+extern "C" fn objc2_pack_glk_matrix_stack_get_matrix3_inverse(
+  stack : GLKMatrixStack,
+) -> Double = "objc2_GLKMatrixStackGetMatrix3Inverse_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix3inverse(_:)
-pub fn glk_matrix_stack_get_matrix3_inverse(stack : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn glk_matrix_stack_get_matrix3_inverse(
+  stack : GLKMatrixStack,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
   let objc2_v0 = objc2_pack_glk_matrix_stack_get_matrix3_inverse(stack)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8))
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+  )
 }
 
 ///|
-
 #borrow(stack)
-extern "C" fn objc2_pack_glk_matrix_stack_get_matrix3_inverse_transpose(stack : GLKMatrixStack) -> Double = "objc2_GLKMatrixStackGetMatrix3InverseTranspose_pack"
+extern "C" fn objc2_pack_glk_matrix_stack_get_matrix3_inverse_transpose(
+  stack : GLKMatrixStack,
+) -> Double = "objc2_GLKMatrixStackGetMatrix3InverseTranspose_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix3inversetranspose(_:)
-pub fn glk_matrix_stack_get_matrix3_inverse_transpose(stack : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
-  let objc2_v0 = objc2_pack_glk_matrix_stack_get_matrix3_inverse_transpose(stack)
-  (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8))
+pub fn glk_matrix_stack_get_matrix3_inverse_transpose(
+  stack : GLKMatrixStack,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+  let objc2_v0 = objc2_pack_glk_matrix_stack_get_matrix3_inverse_transpose(
+    stack,
+  )
+  (
+    objc2_v0,
+    @Objc2Runtime.lane_f64(1),
+    @Objc2Runtime.lane_f64(2),
+    @Objc2Runtime.lane_f64(3),
+    @Objc2Runtime.lane_f64(4),
+    @Objc2Runtime.lane_f64(5),
+    @Objc2Runtime.lane_f64(6),
+    @Objc2Runtime.lane_f64(7),
+    @Objc2Runtime.lane_f64(8),
+  )
 }
 
 ///|
 #borrow(stack)
-extern "C" fn objc2_ffi_glk_matrix_stack_multiply_matrix4(stack : GLKMatrixStack, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double, matrix_f9 : Double, matrix_f10 : Double, matrix_f11 : Double, matrix_f12 : Double, matrix_f13 : Double, matrix_f14 : Double, matrix_f15 : Double) -> Unit = "objc2_GLKMatrixStackMultiplyMatrix4"
+extern "C" fn objc2_ffi_glk_matrix_stack_multiply_matrix4(
+  stack : GLKMatrixStack,
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+  matrix_f9 : Double,
+  matrix_f10 : Double,
+  matrix_f11 : Double,
+  matrix_f12 : Double,
+  matrix_f13 : Double,
+  matrix_f14 : Double,
+  matrix_f15 : Double,
+) -> Unit = "objc2_GLKMatrixStackMultiplyMatrix4"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackmultiplymatrix4(_:_:)
-pub fn glk_matrix_stack_multiply_matrix4(stack : GLKMatrixStack, matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit {
-  objc2_ffi_glk_matrix_stack_multiply_matrix4(stack, matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8, matrix.9, matrix.10, matrix.11, matrix.12, matrix.13, matrix.14, matrix.15)
+pub fn glk_matrix_stack_multiply_matrix4(
+  stack : GLKMatrixStack,
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> Unit {
+  objc2_ffi_glk_matrix_stack_multiply_matrix4(
+    stack,
+    matrix.0,
+    matrix.1,
+    matrix.2,
+    matrix.3,
+    matrix.4,
+    matrix.5,
+    matrix.6,
+    matrix.7,
+    matrix.8,
+    matrix.9,
+    matrix.10,
+    matrix.11,
+    matrix.12,
+    matrix.13,
+    matrix.14,
+    matrix.15,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackmultiplymatrixstack(_:_:)
 #borrow(stack_left, stack_right)
-pub extern "C" fn glk_matrix_stack_multiply_matrix_stack(stack_left : GLKMatrixStack, stack_right : GLKMatrixStack) -> Unit = "GLKMatrixStackMultiplyMatrixStack"
+pub extern "C" fn glk_matrix_stack_multiply_matrix_stack(
+  stack_left : GLKMatrixStack,
+  stack_right : GLKMatrixStack,
+) -> Unit = "GLKMatrixStackMultiplyMatrixStack"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstacktranslate(_:_:_:_:)
 #borrow(stack)
-pub extern "C" fn glk_matrix_stack_translate(stack : GLKMatrixStack, tx : Double, ty : Double, tz : Double) -> Unit = "objc2_GLKMatrixStackTranslate"
+pub extern "C" fn glk_matrix_stack_translate(
+  stack : GLKMatrixStack,
+  tx : Double,
+  ty : Double,
+  tz : Double,
+) -> Unit = "objc2_GLKMatrixStackTranslate"
 
 ///|
 #borrow(stack)
-extern "C" fn objc2_ffi_glk_matrix_stack_translate_with_vector3(stack : GLKMatrixStack, translation_vector_x : Double, translation_vector_y : Double, translation_vector_z : Double) -> Unit = "objc2_GLKMatrixStackTranslateWithVector3"
+extern "C" fn objc2_ffi_glk_matrix_stack_translate_with_vector3(
+  stack : GLKMatrixStack,
+  translation_vector_x : Double,
+  translation_vector_y : Double,
+  translation_vector_z : Double,
+) -> Unit = "objc2_GLKMatrixStackTranslateWithVector3"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstacktranslatewithvector3(_:_:)
-pub fn glk_matrix_stack_translate_with_vector3(stack : GLKMatrixStack, translation_vector : (Double, Double, Double)) -> Unit {
-  objc2_ffi_glk_matrix_stack_translate_with_vector3(stack, translation_vector.0, translation_vector.1, translation_vector.2)
+pub fn glk_matrix_stack_translate_with_vector3(
+  stack : GLKMatrixStack,
+  translation_vector : (Double, Double, Double),
+) -> Unit {
+  objc2_ffi_glk_matrix_stack_translate_with_vector3(
+    stack,
+    translation_vector.0,
+    translation_vector.1,
+    translation_vector.2,
+  )
 }
 
 ///|
 #borrow(stack)
-extern "C" fn objc2_ffi_glk_matrix_stack_translate_with_vector4(stack : GLKMatrixStack, translation_vector_x : Double, translation_vector_y : Double, translation_vector_z : Double, translation_vector_w : Double) -> Unit = "objc2_GLKMatrixStackTranslateWithVector4"
+extern "C" fn objc2_ffi_glk_matrix_stack_translate_with_vector4(
+  stack : GLKMatrixStack,
+  translation_vector_x : Double,
+  translation_vector_y : Double,
+  translation_vector_z : Double,
+  translation_vector_w : Double,
+) -> Unit = "objc2_GLKMatrixStackTranslateWithVector4"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstacktranslatewithvector4(_:_:)
-pub fn glk_matrix_stack_translate_with_vector4(stack : GLKMatrixStack, translation_vector : (Double, Double, Double, Double)) -> Unit {
-  objc2_ffi_glk_matrix_stack_translate_with_vector4(stack, translation_vector.0, translation_vector.1, translation_vector.2, translation_vector.3)
+pub fn glk_matrix_stack_translate_with_vector4(
+  stack : GLKMatrixStack,
+  translation_vector : (Double, Double, Double, Double),
+) -> Unit {
+  objc2_ffi_glk_matrix_stack_translate_with_vector4(
+    stack,
+    translation_vector.0,
+    translation_vector.1,
+    translation_vector.2,
+    translation_vector.3,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackscale(_:_:_:_:)
 #borrow(stack)
-pub extern "C" fn glk_matrix_stack_scale(stack : GLKMatrixStack, sx : Double, sy : Double, sz : Double) -> Unit = "objc2_GLKMatrixStackScale"
+pub extern "C" fn glk_matrix_stack_scale(
+  stack : GLKMatrixStack,
+  sx : Double,
+  sy : Double,
+  sz : Double,
+) -> Unit = "objc2_GLKMatrixStackScale"
 
 ///|
 #borrow(stack)
-extern "C" fn objc2_ffi_glk_matrix_stack_scale_with_vector3(stack : GLKMatrixStack, scale_vector_x : Double, scale_vector_y : Double, scale_vector_z : Double) -> Unit = "objc2_GLKMatrixStackScaleWithVector3"
+extern "C" fn objc2_ffi_glk_matrix_stack_scale_with_vector3(
+  stack : GLKMatrixStack,
+  scale_vector_x : Double,
+  scale_vector_y : Double,
+  scale_vector_z : Double,
+) -> Unit = "objc2_GLKMatrixStackScaleWithVector3"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackscalewithvector3(_:_:)
-pub fn glk_matrix_stack_scale_with_vector3(stack : GLKMatrixStack, scale_vector : (Double, Double, Double)) -> Unit {
-  objc2_ffi_glk_matrix_stack_scale_with_vector3(stack, scale_vector.0, scale_vector.1, scale_vector.2)
+pub fn glk_matrix_stack_scale_with_vector3(
+  stack : GLKMatrixStack,
+  scale_vector : (Double, Double, Double),
+) -> Unit {
+  objc2_ffi_glk_matrix_stack_scale_with_vector3(
+    stack,
+    scale_vector.0,
+    scale_vector.1,
+    scale_vector.2,
+  )
 }
 
 ///|
 #borrow(stack)
-extern "C" fn objc2_ffi_glk_matrix_stack_scale_with_vector4(stack : GLKMatrixStack, scale_vector_x : Double, scale_vector_y : Double, scale_vector_z : Double, scale_vector_w : Double) -> Unit = "objc2_GLKMatrixStackScaleWithVector4"
+extern "C" fn objc2_ffi_glk_matrix_stack_scale_with_vector4(
+  stack : GLKMatrixStack,
+  scale_vector_x : Double,
+  scale_vector_y : Double,
+  scale_vector_z : Double,
+  scale_vector_w : Double,
+) -> Unit = "objc2_GLKMatrixStackScaleWithVector4"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackscalewithvector4(_:_:)
-pub fn glk_matrix_stack_scale_with_vector4(stack : GLKMatrixStack, scale_vector : (Double, Double, Double, Double)) -> Unit {
-  objc2_ffi_glk_matrix_stack_scale_with_vector4(stack, scale_vector.0, scale_vector.1, scale_vector.2, scale_vector.3)
+pub fn glk_matrix_stack_scale_with_vector4(
+  stack : GLKMatrixStack,
+  scale_vector : (Double, Double, Double, Double),
+) -> Unit {
+  objc2_ffi_glk_matrix_stack_scale_with_vector4(
+    stack,
+    scale_vector.0,
+    scale_vector.1,
+    scale_vector.2,
+    scale_vector.3,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackrotate(_:_:_:_:_:)
 #borrow(stack)
-pub extern "C" fn glk_matrix_stack_rotate(stack : GLKMatrixStack, radians : Double, x : Double, y : Double, z : Double) -> Unit = "objc2_GLKMatrixStackRotate"
+pub extern "C" fn glk_matrix_stack_rotate(
+  stack : GLKMatrixStack,
+  radians : Double,
+  x : Double,
+  y : Double,
+  z : Double,
+) -> Unit = "objc2_GLKMatrixStackRotate"
 
 ///|
 #borrow(stack)
-extern "C" fn objc2_ffi_glk_matrix_stack_rotate_with_vector3(stack : GLKMatrixStack, radians : Double, axis_vector_x : Double, axis_vector_y : Double, axis_vector_z : Double) -> Unit = "objc2_GLKMatrixStackRotateWithVector3"
+extern "C" fn objc2_ffi_glk_matrix_stack_rotate_with_vector3(
+  stack : GLKMatrixStack,
+  radians : Double,
+  axis_vector_x : Double,
+  axis_vector_y : Double,
+  axis_vector_z : Double,
+) -> Unit = "objc2_GLKMatrixStackRotateWithVector3"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackrotatewithvector3(_:_:_:)
-pub fn glk_matrix_stack_rotate_with_vector3(stack : GLKMatrixStack, radians : Double, axis_vector : (Double, Double, Double)) -> Unit {
-  objc2_ffi_glk_matrix_stack_rotate_with_vector3(stack, radians, axis_vector.0, axis_vector.1, axis_vector.2)
+pub fn glk_matrix_stack_rotate_with_vector3(
+  stack : GLKMatrixStack,
+  radians : Double,
+  axis_vector : (Double, Double, Double),
+) -> Unit {
+  objc2_ffi_glk_matrix_stack_rotate_with_vector3(
+    stack,
+    radians,
+    axis_vector.0,
+    axis_vector.1,
+    axis_vector.2,
+  )
 }
 
 ///|
 #borrow(stack)
-extern "C" fn objc2_ffi_glk_matrix_stack_rotate_with_vector4(stack : GLKMatrixStack, radians : Double, axis_vector_x : Double, axis_vector_y : Double, axis_vector_z : Double, axis_vector_w : Double) -> Unit = "objc2_GLKMatrixStackRotateWithVector4"
+extern "C" fn objc2_ffi_glk_matrix_stack_rotate_with_vector4(
+  stack : GLKMatrixStack,
+  radians : Double,
+  axis_vector_x : Double,
+  axis_vector_y : Double,
+  axis_vector_z : Double,
+  axis_vector_w : Double,
+) -> Unit = "objc2_GLKMatrixStackRotateWithVector4"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackrotatewithvector4(_:_:_:)
-pub fn glk_matrix_stack_rotate_with_vector4(stack : GLKMatrixStack, radians : Double, axis_vector : (Double, Double, Double, Double)) -> Unit {
-  objc2_ffi_glk_matrix_stack_rotate_with_vector4(stack, radians, axis_vector.0, axis_vector.1, axis_vector.2, axis_vector.3)
+pub fn glk_matrix_stack_rotate_with_vector4(
+  stack : GLKMatrixStack,
+  radians : Double,
+  axis_vector : (Double, Double, Double, Double),
+) -> Unit {
+  objc2_ffi_glk_matrix_stack_rotate_with_vector4(
+    stack,
+    radians,
+    axis_vector.0,
+    axis_vector.1,
+    axis_vector.2,
+    axis_vector.3,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackrotatex(_:_:)
 #borrow(stack)
-pub extern "C" fn glk_matrix_stack_rotate_x(stack : GLKMatrixStack, radians : Double) -> Unit = "objc2_GLKMatrixStackRotateX"
+pub extern "C" fn glk_matrix_stack_rotate_x(
+  stack : GLKMatrixStack,
+  radians : Double,
+) -> Unit = "objc2_GLKMatrixStackRotateX"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackrotatey(_:_:)
 #borrow(stack)
-pub extern "C" fn glk_matrix_stack_rotate_y(stack : GLKMatrixStack, radians : Double) -> Unit = "objc2_GLKMatrixStackRotateY"
+pub extern "C" fn glk_matrix_stack_rotate_y(
+  stack : GLKMatrixStack,
+  radians : Double,
+) -> Unit = "objc2_GLKMatrixStackRotateY"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackrotatez(_:_:)
 #borrow(stack)
-pub extern "C" fn glk_matrix_stack_rotate_z(stack : GLKMatrixStack, radians : Double) -> Unit = "objc2_GLKMatrixStackRotateZ"
+pub extern "C" fn glk_matrix_stack_rotate_z(
+  stack : GLKMatrixStack,
+  radians : Double,
+) -> Unit = "objc2_GLKMatrixStackRotateZ"
 
 ///|
-
 #borrow(viewport)
-extern "C" fn objc2_pack_glk_math_project(object_x : Double, object_y : Double, object_z : Double, model_f0 : Double, model_f1 : Double, model_f2 : Double, model_f3 : Double, model_f4 : Double, model_f5 : Double, model_f6 : Double, model_f7 : Double, model_f8 : Double, model_f9 : Double, model_f10 : Double, model_f11 : Double, model_f12 : Double, model_f13 : Double, model_f14 : Double, model_f15 : Double, projection_f0 : Double, projection_f1 : Double, projection_f2 : Double, projection_f3 : Double, projection_f4 : Double, projection_f5 : Double, projection_f6 : Double, projection_f7 : Double, projection_f8 : Double, projection_f9 : Double, projection_f10 : Double, projection_f11 : Double, projection_f12 : Double, projection_f13 : Double, projection_f14 : Double, projection_f15 : Double, viewport : Bytes) -> Double = "objc2_GLKMathProject_pack"
+extern "C" fn objc2_pack_glk_math_project(
+  object_x : Double,
+  object_y : Double,
+  object_z : Double,
+  model_f0 : Double,
+  model_f1 : Double,
+  model_f2 : Double,
+  model_f3 : Double,
+  model_f4 : Double,
+  model_f5 : Double,
+  model_f6 : Double,
+  model_f7 : Double,
+  model_f8 : Double,
+  model_f9 : Double,
+  model_f10 : Double,
+  model_f11 : Double,
+  model_f12 : Double,
+  model_f13 : Double,
+  model_f14 : Double,
+  model_f15 : Double,
+  projection_f0 : Double,
+  projection_f1 : Double,
+  projection_f2 : Double,
+  projection_f3 : Double,
+  projection_f4 : Double,
+  projection_f5 : Double,
+  projection_f6 : Double,
+  projection_f7 : Double,
+  projection_f8 : Double,
+  projection_f9 : Double,
+  projection_f10 : Double,
+  projection_f11 : Double,
+  projection_f12 : Double,
+  projection_f13 : Double,
+  projection_f14 : Double,
+  projection_f15 : Double,
+  viewport : Bytes,
+) -> Double = "objc2_GLKMathProject_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmathproject(_:_:_:_:)
-pub fn glk_math_project(object : (Double, Double, Double), model : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), projection : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), viewport : Ref[Int]) -> (Double, Double, Double) {
+pub fn glk_math_project(
+  object : (Double, Double, Double),
+  model : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+  projection : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+  viewport : Ref[Int32],
+) -> (Double, Double, Double) {
   let objc2_viewport_buf = @Objc2Runtime.ref_i32_buf(viewport)
   defer @Objc2Runtime.ref_i32_back(objc2_viewport_buf, viewport)
-  let objc2_v0 = objc2_pack_glk_math_project(object.0, object.1, object.2, model.0, model.1, model.2, model.3, model.4, model.5, model.6, model.7, model.8, model.9, model.10, model.11, model.12, model.13, model.14, model.15, projection.0, projection.1, projection.2, projection.3, projection.4, projection.5, projection.6, projection.7, projection.8, projection.9, projection.10, projection.11, projection.12, projection.13, projection.14, projection.15, objc2_viewport_buf)
+  let objc2_v0 = objc2_pack_glk_math_project(
+    object.0,
+    object.1,
+    object.2,
+    model.0,
+    model.1,
+    model.2,
+    model.3,
+    model.4,
+    model.5,
+    model.6,
+    model.7,
+    model.8,
+    model.9,
+    model.10,
+    model.11,
+    model.12,
+    model.13,
+    model.14,
+    model.15,
+    projection.0,
+    projection.1,
+    projection.2,
+    projection.3,
+    projection.4,
+    projection.5,
+    projection.6,
+    projection.7,
+    projection.8,
+    projection.9,
+    projection.10,
+    projection.11,
+    projection.12,
+    projection.13,
+    projection.14,
+    projection.15,
+    objc2_viewport_buf,
+  )
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2))
 }
 
 ///|
-
 #borrow(viewport, success)
-extern "C" fn objc2_pack_glk_math_unproject(window_x : Double, window_y : Double, window_z : Double, model_f0 : Double, model_f1 : Double, model_f2 : Double, model_f3 : Double, model_f4 : Double, model_f5 : Double, model_f6 : Double, model_f7 : Double, model_f8 : Double, model_f9 : Double, model_f10 : Double, model_f11 : Double, model_f12 : Double, model_f13 : Double, model_f14 : Double, model_f15 : Double, projection_f0 : Double, projection_f1 : Double, projection_f2 : Double, projection_f3 : Double, projection_f4 : Double, projection_f5 : Double, projection_f6 : Double, projection_f7 : Double, projection_f8 : Double, projection_f9 : Double, projection_f10 : Double, projection_f11 : Double, projection_f12 : Double, projection_f13 : Double, projection_f14 : Double, projection_f15 : Double, viewport : Bytes, success : Bytes) -> Double = "objc2_GLKMathUnproject_pack"
+extern "C" fn objc2_pack_glk_math_unproject(
+  window_x : Double,
+  window_y : Double,
+  window_z : Double,
+  model_f0 : Double,
+  model_f1 : Double,
+  model_f2 : Double,
+  model_f3 : Double,
+  model_f4 : Double,
+  model_f5 : Double,
+  model_f6 : Double,
+  model_f7 : Double,
+  model_f8 : Double,
+  model_f9 : Double,
+  model_f10 : Double,
+  model_f11 : Double,
+  model_f12 : Double,
+  model_f13 : Double,
+  model_f14 : Double,
+  model_f15 : Double,
+  projection_f0 : Double,
+  projection_f1 : Double,
+  projection_f2 : Double,
+  projection_f3 : Double,
+  projection_f4 : Double,
+  projection_f5 : Double,
+  projection_f6 : Double,
+  projection_f7 : Double,
+  projection_f8 : Double,
+  projection_f9 : Double,
+  projection_f10 : Double,
+  projection_f11 : Double,
+  projection_f12 : Double,
+  projection_f13 : Double,
+  projection_f14 : Double,
+  projection_f15 : Double,
+  viewport : Bytes,
+  success : Bytes,
+) -> Double = "objc2_GLKMathUnproject_pack"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmathunproject(_:_:_:_:_:)
-pub fn glk_math_unproject(window : (Double, Double, Double), model : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), projection : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), viewport : Ref[Int], success : Bytes) -> (Double, Double, Double) {
+pub fn glk_math_unproject(
+  window : (Double, Double, Double),
+  model : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+  projection : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+  viewport : Ref[Int32],
+  success : Bytes,
+) -> (Double, Double, Double) {
   let objc2_viewport_buf = @Objc2Runtime.ref_i32_buf(viewport)
   defer @Objc2Runtime.ref_i32_back(objc2_viewport_buf, viewport)
-  let objc2_v0 = objc2_pack_glk_math_unproject(window.0, window.1, window.2, model.0, model.1, model.2, model.3, model.4, model.5, model.6, model.7, model.8, model.9, model.10, model.11, model.12, model.13, model.14, model.15, projection.0, projection.1, projection.2, projection.3, projection.4, projection.5, projection.6, projection.7, projection.8, projection.9, projection.10, projection.11, projection.12, projection.13, projection.14, projection.15, objc2_viewport_buf, success)
+  let objc2_v0 = objc2_pack_glk_math_unproject(
+    window.0,
+    window.1,
+    window.2,
+    model.0,
+    model.1,
+    model.2,
+    model.3,
+    model.4,
+    model.5,
+    model.6,
+    model.7,
+    model.8,
+    model.9,
+    model.10,
+    model.11,
+    model.12,
+    model.13,
+    model.14,
+    model.15,
+    projection.0,
+    projection.1,
+    projection.2,
+    projection.3,
+    projection.4,
+    projection.5,
+    projection.6,
+    projection.7,
+    projection.8,
+    projection.9,
+    projection.10,
+    projection.11,
+    projection.12,
+    projection.13,
+    projection.14,
+    projection.15,
+    objc2_viewport_buf,
+    success,
+  )
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2))
 }
 
 ///|
-extern "C" fn objc2_ffi_ns_string_from_glk_matrix2(matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double) -> NullableObject = "objc2_NSStringFromGLKMatrix2"
+extern "C" fn objc2_ffi_ns_string_from_glk_matrix2(
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+) -> NullableObject = "objc2_NSStringFromGLKMatrix2"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/nsstringfromglkmatrix2(_:)
-pub fn ns_string_from_glk_matrix2(matrix : (Double, Double, Double, Double)) -> String {
-  @Objc2Runtime.nsstring_to_string((@Foundation.NSString::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ns_string_from_glk_matrix2(matrix.0, matrix.1, matrix.2, matrix.3), "NSStringFromGLKMatrix2"))).as_object())
+pub fn ns_string_from_glk_matrix2(
+  matrix : (Double, Double, Double, Double),
+) -> String {
+  @Objc2Runtime.nsstring_to_string(
+    @Foundation.NSString::from_object(
+      @Objc2Runtime.nonnull_object(
+        objc2_ffi_ns_string_from_glk_matrix2(
+          matrix.0,
+          matrix.1,
+          matrix.2,
+          matrix.3,
+        ),
+        "NSStringFromGLKMatrix2",
+      ),
+    ).as_object(),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ns_string_from_glk_matrix3(matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double) -> NullableObject = "objc2_NSStringFromGLKMatrix3"
+extern "C" fn objc2_ffi_ns_string_from_glk_matrix3(
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+) -> NullableObject = "objc2_NSStringFromGLKMatrix3"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/nsstringfromglkmatrix3(_:)
-pub fn ns_string_from_glk_matrix3(matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> String {
-  @Objc2Runtime.nsstring_to_string((@Foundation.NSString::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ns_string_from_glk_matrix3(matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8), "NSStringFromGLKMatrix3"))).as_object())
+pub fn ns_string_from_glk_matrix3(
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> String {
+  @Objc2Runtime.nsstring_to_string(
+    @Foundation.NSString::from_object(
+      @Objc2Runtime.nonnull_object(
+        objc2_ffi_ns_string_from_glk_matrix3(
+          matrix.0,
+          matrix.1,
+          matrix.2,
+          matrix.3,
+          matrix.4,
+          matrix.5,
+          matrix.6,
+          matrix.7,
+          matrix.8,
+        ),
+        "NSStringFromGLKMatrix3",
+      ),
+    ).as_object(),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ns_string_from_glk_matrix4(matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, matrix_f6 : Double, matrix_f7 : Double, matrix_f8 : Double, matrix_f9 : Double, matrix_f10 : Double, matrix_f11 : Double, matrix_f12 : Double, matrix_f13 : Double, matrix_f14 : Double, matrix_f15 : Double) -> NullableObject = "objc2_NSStringFromGLKMatrix4"
+extern "C" fn objc2_ffi_ns_string_from_glk_matrix4(
+  matrix_f0 : Double,
+  matrix_f1 : Double,
+  matrix_f2 : Double,
+  matrix_f3 : Double,
+  matrix_f4 : Double,
+  matrix_f5 : Double,
+  matrix_f6 : Double,
+  matrix_f7 : Double,
+  matrix_f8 : Double,
+  matrix_f9 : Double,
+  matrix_f10 : Double,
+  matrix_f11 : Double,
+  matrix_f12 : Double,
+  matrix_f13 : Double,
+  matrix_f14 : Double,
+  matrix_f15 : Double,
+) -> NullableObject = "objc2_NSStringFromGLKMatrix4"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/nsstringfromglkmatrix4(_:)
-pub fn ns_string_from_glk_matrix4(matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> String {
-  @Objc2Runtime.nsstring_to_string((@Foundation.NSString::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ns_string_from_glk_matrix4(matrix.0, matrix.1, matrix.2, matrix.3, matrix.4, matrix.5, matrix.6, matrix.7, matrix.8, matrix.9, matrix.10, matrix.11, matrix.12, matrix.13, matrix.14, matrix.15), "NSStringFromGLKMatrix4"))).as_object())
+pub fn ns_string_from_glk_matrix4(
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> String {
+  @Objc2Runtime.nsstring_to_string(
+    @Foundation.NSString::from_object(
+      @Objc2Runtime.nonnull_object(
+        objc2_ffi_ns_string_from_glk_matrix4(
+          matrix.0,
+          matrix.1,
+          matrix.2,
+          matrix.3,
+          matrix.4,
+          matrix.5,
+          matrix.6,
+          matrix.7,
+          matrix.8,
+          matrix.9,
+          matrix.10,
+          matrix.11,
+          matrix.12,
+          matrix.13,
+          matrix.14,
+          matrix.15,
+        ),
+        "NSStringFromGLKMatrix4",
+      ),
+    ).as_object(),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ns_string_from_glk_vector2(vector_x : Double, vector_y : Double) -> NullableObject = "objc2_NSStringFromGLKVector2"
+extern "C" fn objc2_ffi_ns_string_from_glk_vector2(
+  vector_x : Double,
+  vector_y : Double,
+) -> NullableObject = "objc2_NSStringFromGLKVector2"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/nsstringfromglkvector2(_:)
 pub fn ns_string_from_glk_vector2(vector : (Double, Double)) -> String {
-  @Objc2Runtime.nsstring_to_string((@Foundation.NSString::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ns_string_from_glk_vector2(vector.0, vector.1), "NSStringFromGLKVector2"))).as_object())
+  @Objc2Runtime.nsstring_to_string(
+    @Foundation.NSString::from_object(
+      @Objc2Runtime.nonnull_object(
+        objc2_ffi_ns_string_from_glk_vector2(vector.0, vector.1),
+        "NSStringFromGLKVector2",
+      ),
+    ).as_object(),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ns_string_from_glk_vector3(vector_x : Double, vector_y : Double, vector_z : Double) -> NullableObject = "objc2_NSStringFromGLKVector3"
+extern "C" fn objc2_ffi_ns_string_from_glk_vector3(
+  vector_x : Double,
+  vector_y : Double,
+  vector_z : Double,
+) -> NullableObject = "objc2_NSStringFromGLKVector3"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/nsstringfromglkvector3(_:)
 pub fn ns_string_from_glk_vector3(vector : (Double, Double, Double)) -> String {
-  @Objc2Runtime.nsstring_to_string((@Foundation.NSString::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ns_string_from_glk_vector3(vector.0, vector.1, vector.2), "NSStringFromGLKVector3"))).as_object())
+  @Objc2Runtime.nsstring_to_string(
+    @Foundation.NSString::from_object(
+      @Objc2Runtime.nonnull_object(
+        objc2_ffi_ns_string_from_glk_vector3(vector.0, vector.1, vector.2),
+        "NSStringFromGLKVector3",
+      ),
+    ).as_object(),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ns_string_from_glk_vector4(vector_x : Double, vector_y : Double, vector_z : Double, vector_w : Double) -> NullableObject = "objc2_NSStringFromGLKVector4"
+extern "C" fn objc2_ffi_ns_string_from_glk_vector4(
+  vector_x : Double,
+  vector_y : Double,
+  vector_z : Double,
+  vector_w : Double,
+) -> NullableObject = "objc2_NSStringFromGLKVector4"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/nsstringfromglkvector4(_:)
-pub fn ns_string_from_glk_vector4(vector : (Double, Double, Double, Double)) -> String {
-  @Objc2Runtime.nsstring_to_string((@Foundation.NSString::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ns_string_from_glk_vector4(vector.0, vector.1, vector.2, vector.3), "NSStringFromGLKVector4"))).as_object())
+pub fn ns_string_from_glk_vector4(
+  vector : (Double, Double, Double, Double),
+) -> String {
+  @Objc2Runtime.nsstring_to_string(
+    @Foundation.NSString::from_object(
+      @Objc2Runtime.nonnull_object(
+        objc2_ffi_ns_string_from_glk_vector4(
+          vector.0,
+          vector.1,
+          vector.2,
+          vector.3,
+        ),
+        "NSStringFromGLKVector4",
+      ),
+    ).as_object(),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ns_string_from_glk_quaternion(quaternion_x : Double, quaternion_y : Double, quaternion_z : Double, quaternion_w : Double) -> NullableObject = "objc2_NSStringFromGLKQuaternion"
+extern "C" fn objc2_ffi_ns_string_from_glk_quaternion(
+  quaternion_x : Double,
+  quaternion_y : Double,
+  quaternion_z : Double,
+  quaternion_w : Double,
+) -> NullableObject = "objc2_NSStringFromGLKQuaternion"
 
+///|
 /// Docs: https://developer.apple.com/documentation/glkit/nsstringfromglkquaternion(_:)
-pub fn ns_string_from_glk_quaternion(quaternion : (Double, Double, Double, Double)) -> String {
-  @Objc2Runtime.nsstring_to_string((@Foundation.NSString::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ns_string_from_glk_quaternion(quaternion.0, quaternion.1, quaternion.2, quaternion.3), "NSStringFromGLKQuaternion"))).as_object())
+pub fn ns_string_from_glk_quaternion(
+  quaternion : (Double, Double, Double, Double),
+) -> String {
+  @Objc2Runtime.nsstring_to_string(
+    @Foundation.NSString::from_object(
+      @Objc2Runtime.nonnull_object(
+        objc2_ffi_ns_string_from_glk_quaternion(
+          quaternion.0,
+          quaternion.1,
+          quaternion.2,
+          quaternion.3,
+        ),
+        "NSStringFromGLKQuaternion",
+      ),
+    ).as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloaderapplypremultiplication
 pub fn glk_texture_loader_apply_premultiplication() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderApplyPremultiplication"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderApplyPremultiplication"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadergeneratemipmaps
 pub fn glk_texture_loader_generate_mipmaps() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderGenerateMipmaps"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderGenerateMipmaps"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloaderoriginbottomleft
 pub fn glk_texture_loader_origin_bottom_left() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderOriginBottomLeft"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderOriginBottomLeft"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadergrayscaleasalpha
 pub fn glk_texture_loader_grayscale_as_alpha() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderGrayscaleAsAlpha"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderGrayscaleAsAlpha"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadersrgb
 pub fn glk_texture_loader_srgb() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderSRGB"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderSRGB"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererrordomain
 pub fn glk_texture_loader_error_domain() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderErrorDomain"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderErrorDomain"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloadererrorkey
 pub fn glk_texture_loader_error_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderErrorKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderErrorKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glktextureloaderglerrorkey
 pub fn glk_texture_loader_gl_error_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderGLErrorKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"GLKTextureLoaderGLErrorKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/kglkmodelerrordomain
 pub fn k_glk_model_error_domain() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kGLKModelErrorDomain"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"kGLKModelErrorDomain"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/kglkmodelerrorkey
 pub fn k_glk_model_error_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kGLKModelErrorKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"kGLKModelErrorKey")).map(fn(
+      objc2_s,
+    ) {
+      @Objc2Runtime.nsstring_to_string(objc2_s.as_object())
+    },
+  )
 }
 
 ///|
@@ -9968,146 +17516,299 @@ pub fn GLKMatrixStack::size(self : GLKMatrixStack) -> Int32 {
 ///|
 /// Method form of `glk_matrix_stack_load_matrix4`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackloadmatrix4(_:_:)
-pub fn GLKMatrixStack::load_matrix4(self : GLKMatrixStack, matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit {
+pub fn GLKMatrixStack::load_matrix4(
+  self : GLKMatrixStack,
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> Unit {
   glk_matrix_stack_load_matrix4(self, matrix)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_get_matrix4`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix4(_:)
-pub fn GLKMatrixStack::matrix4(self : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn GLKMatrixStack::matrix4(
+  self : GLKMatrixStack,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
   glk_matrix_stack_get_matrix4(self)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_get_matrix3`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix3(_:)
-pub fn GLKMatrixStack::matrix3(self : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn GLKMatrixStack::matrix3(
+  self : GLKMatrixStack,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
   glk_matrix_stack_get_matrix3(self)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_get_matrix2`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix2(_:)
-pub fn GLKMatrixStack::matrix2(self : GLKMatrixStack) -> (Double, Double, Double, Double) {
+pub fn GLKMatrixStack::matrix2(
+  self : GLKMatrixStack,
+) -> (Double, Double, Double, Double) {
   glk_matrix_stack_get_matrix2(self)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_get_matrix4_inverse`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix4inverse(_:)
-pub fn GLKMatrixStack::matrix4_inverse(self : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn GLKMatrixStack::matrix4_inverse(
+  self : GLKMatrixStack,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
   glk_matrix_stack_get_matrix4_inverse(self)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_get_matrix4_inverse_transpose`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix4inversetranspose(_:)
-pub fn GLKMatrixStack::matrix4_inverse_transpose(self : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn GLKMatrixStack::matrix4_inverse_transpose(
+  self : GLKMatrixStack,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
   glk_matrix_stack_get_matrix4_inverse_transpose(self)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_get_matrix3_inverse`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix3inverse(_:)
-pub fn GLKMatrixStack::matrix3_inverse(self : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn GLKMatrixStack::matrix3_inverse(
+  self : GLKMatrixStack,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
   glk_matrix_stack_get_matrix3_inverse(self)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_get_matrix3_inverse_transpose`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackgetmatrix3inversetranspose(_:)
-pub fn GLKMatrixStack::matrix3_inverse_transpose(self : GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn GLKMatrixStack::matrix3_inverse_transpose(
+  self : GLKMatrixStack,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
   glk_matrix_stack_get_matrix3_inverse_transpose(self)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_multiply_matrix4`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackmultiplymatrix4(_:_:)
-pub fn GLKMatrixStack::multiply_matrix4(self : GLKMatrixStack, matrix : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit {
+pub fn GLKMatrixStack::multiply_matrix4(
+  self : GLKMatrixStack,
+  matrix : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> Unit {
   glk_matrix_stack_multiply_matrix4(self, matrix)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_multiply_matrix_stack`.
-pub fn GLKMatrixStack::multiply_matrix_stack(self : GLKMatrixStack, stack_right : GLKMatrixStack) -> Unit {
+pub fn GLKMatrixStack::multiply_matrix_stack(
+  self : GLKMatrixStack,
+  stack_right : GLKMatrixStack,
+) -> Unit {
   glk_matrix_stack_multiply_matrix_stack(self, stack_right)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_translate`.
-pub fn GLKMatrixStack::translate(self : GLKMatrixStack, tx : Double, ty : Double, tz : Double) -> Unit {
+pub fn GLKMatrixStack::translate(
+  self : GLKMatrixStack,
+  tx : Double,
+  ty : Double,
+  tz : Double,
+) -> Unit {
   glk_matrix_stack_translate(self, tx, ty, tz)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_translate_with_vector3`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstacktranslatewithvector3(_:_:)
-pub fn GLKMatrixStack::translate_with_vector3(self : GLKMatrixStack, translation_vector : (Double, Double, Double)) -> Unit {
+pub fn GLKMatrixStack::translate_with_vector3(
+  self : GLKMatrixStack,
+  translation_vector : (Double, Double, Double),
+) -> Unit {
   glk_matrix_stack_translate_with_vector3(self, translation_vector)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_translate_with_vector4`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstacktranslatewithvector4(_:_:)
-pub fn GLKMatrixStack::translate_with_vector4(self : GLKMatrixStack, translation_vector : (Double, Double, Double, Double)) -> Unit {
+pub fn GLKMatrixStack::translate_with_vector4(
+  self : GLKMatrixStack,
+  translation_vector : (Double, Double, Double, Double),
+) -> Unit {
   glk_matrix_stack_translate_with_vector4(self, translation_vector)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_scale`.
-pub fn GLKMatrixStack::scale(self : GLKMatrixStack, sx : Double, sy : Double, sz : Double) -> Unit {
+pub fn GLKMatrixStack::scale(
+  self : GLKMatrixStack,
+  sx : Double,
+  sy : Double,
+  sz : Double,
+) -> Unit {
   glk_matrix_stack_scale(self, sx, sy, sz)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_scale_with_vector3`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackscalewithvector3(_:_:)
-pub fn GLKMatrixStack::scale_with_vector3(self : GLKMatrixStack, scale_vector : (Double, Double, Double)) -> Unit {
+pub fn GLKMatrixStack::scale_with_vector3(
+  self : GLKMatrixStack,
+  scale_vector : (Double, Double, Double),
+) -> Unit {
   glk_matrix_stack_scale_with_vector3(self, scale_vector)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_scale_with_vector4`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackscalewithvector4(_:_:)
-pub fn GLKMatrixStack::scale_with_vector4(self : GLKMatrixStack, scale_vector : (Double, Double, Double, Double)) -> Unit {
+pub fn GLKMatrixStack::scale_with_vector4(
+  self : GLKMatrixStack,
+  scale_vector : (Double, Double, Double, Double),
+) -> Unit {
   glk_matrix_stack_scale_with_vector4(self, scale_vector)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_rotate`.
-pub fn GLKMatrixStack::rotate(self : GLKMatrixStack, radians : Double, x : Double, y : Double, z : Double) -> Unit {
+pub fn GLKMatrixStack::rotate(
+  self : GLKMatrixStack,
+  radians : Double,
+  x : Double,
+  y : Double,
+  z : Double,
+) -> Unit {
   glk_matrix_stack_rotate(self, radians, x, y, z)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_rotate_with_vector3`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackrotatewithvector3(_:_:_:)
-pub fn GLKMatrixStack::rotate_with_vector3(self : GLKMatrixStack, radians : Double, axis_vector : (Double, Double, Double)) -> Unit {
+pub fn GLKMatrixStack::rotate_with_vector3(
+  self : GLKMatrixStack,
+  radians : Double,
+  axis_vector : (Double, Double, Double),
+) -> Unit {
   glk_matrix_stack_rotate_with_vector3(self, radians, axis_vector)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_rotate_with_vector4`.
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackrotatewithvector4(_:_:_:)
-pub fn GLKMatrixStack::rotate_with_vector4(self : GLKMatrixStack, radians : Double, axis_vector : (Double, Double, Double, Double)) -> Unit {
+pub fn GLKMatrixStack::rotate_with_vector4(
+  self : GLKMatrixStack,
+  radians : Double,
+  axis_vector : (Double, Double, Double, Double),
+) -> Unit {
   glk_matrix_stack_rotate_with_vector4(self, radians, axis_vector)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_rotate_x`.
-pub fn GLKMatrixStack::rotate_x(self : GLKMatrixStack, radians : Double) -> Unit {
+pub fn GLKMatrixStack::rotate_x(
+  self : GLKMatrixStack,
+  radians : Double,
+) -> Unit {
   glk_matrix_stack_rotate_x(self, radians)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_rotate_y`.
-pub fn GLKMatrixStack::rotate_y(self : GLKMatrixStack, radians : Double) -> Unit {
+pub fn GLKMatrixStack::rotate_y(
+  self : GLKMatrixStack,
+  radians : Double,
+) -> Unit {
   glk_matrix_stack_rotate_y(self, radians)
 }
 
 ///|
 /// Method form of `glk_matrix_stack_rotate_z`.
-pub fn GLKMatrixStack::rotate_z(self : GLKMatrixStack, radians : Double) -> Unit {
+pub fn GLKMatrixStack::rotate_z(
+  self : GLKMatrixStack,
+  radians : Double,
+) -> Unit {
   glk_matrix_stack_rotate_z(self, radians)
 }

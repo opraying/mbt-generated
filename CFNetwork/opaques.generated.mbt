@@ -69,12 +69,12 @@ pub fn CFHost::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFHost? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFHost with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFHost with fn as_cftype(self) {
   objc2_cfhost_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFHost with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFHost with fn from_cftype(cf) {
   objc2_cfhost_from_cftype(cf)
 }
 
@@ -89,7 +89,7 @@ pub fn retain_cfhost(p : CFHost) -> @Objc2Runtime.CFRetained[CFHost]? {
 }
 
 ///|
-pub impl Eq for CFHost with equal(self, other) {
+pub impl Eq for CFHost with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -122,7 +122,9 @@ extern "C" fn objc2_cfnetservice_to_ptr(p : CFNetService) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservice_from_ptr(p : @Objc2Runtime.Ptr) -> CFNetService = "objc2_assume_object"
+extern "C" fn objc2_cfnetservice_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CFNetService = "objc2_assume_object"
 
 ///|
 pub fn CFNetService::as_ptr(self : CFNetService) -> @Objc2Runtime.Ptr {
@@ -136,11 +138,15 @@ pub fn CFNetService::from_ptr(p : @Objc2Runtime.Ptr) -> CFNetService {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservice_to_cftype(p : CFNetService) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfnetservice_to_cftype(
+  p : CFNetService,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservice_from_cftype(p : @Objc2Runtime.CFType) -> CFNetService = "objc2_assume_object"
+extern "C" fn objc2_cfnetservice_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CFNetService = "objc2_assume_object"
 
 ///|
 pub fn CFNetService::as_cftype(self : CFNetService) -> @Objc2Runtime.CFType {
@@ -154,7 +160,9 @@ pub fn CFNetService::from_cftype(cf : @Objc2Runtime.CFType) -> CFNetService {
 
 ///|
 /// `Some` when `cf` really is a CFNetService (`CFNetServiceGetTypeID`).
-pub fn CFNetService::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNetService? {
+pub fn CFNetService::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFNetService? {
   if @Objc2Runtime.cf_is_type(cf, b"CFNetServiceGetTypeID") {
     Some(objc2_cfnetservice_from_cftype(cf))
   } else {
@@ -163,27 +171,31 @@ pub fn CFNetService::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNetService?
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNetService with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFNetService with fn as_cftype(self) {
   objc2_cfnetservice_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNetService with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFNetService with fn from_cftype(cf) {
   objc2_cfnetservice_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfnetservice_retained(p : CFNetService) -> @Objc2Runtime.CFRetained[CFNetService]? {
+pub fn adopt_cfnetservice_retained(
+  p : CFNetService,
+) -> @Objc2Runtime.CFRetained[CFNetService]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfnetservice(p : CFNetService) -> @Objc2Runtime.CFRetained[CFNetService]? {
+pub fn retain_cfnetservice(
+  p : CFNetService,
+) -> @Objc2Runtime.CFRetained[CFNetService]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFNetService with equal(self, other) {
+pub impl Eq for CFNetService with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -212,11 +224,15 @@ pub fn adopt_cfhttpmessage(p : CFHTTPMessage) -> CFHTTPMessage? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfhttpmessage_to_ptr(p : CFHTTPMessage) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfhttpmessage_to_ptr(
+  p : CFHTTPMessage,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfhttpmessage_from_ptr(p : @Objc2Runtime.Ptr) -> CFHTTPMessage = "objc2_assume_object"
+extern "C" fn objc2_cfhttpmessage_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CFHTTPMessage = "objc2_assume_object"
 
 ///|
 pub fn CFHTTPMessage::as_ptr(self : CFHTTPMessage) -> @Objc2Runtime.Ptr {
@@ -230,11 +246,15 @@ pub fn CFHTTPMessage::from_ptr(p : @Objc2Runtime.Ptr) -> CFHTTPMessage {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfhttpmessage_to_cftype(p : CFHTTPMessage) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfhttpmessage_to_cftype(
+  p : CFHTTPMessage,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfhttpmessage_from_cftype(p : @Objc2Runtime.CFType) -> CFHTTPMessage = "objc2_assume_object"
+extern "C" fn objc2_cfhttpmessage_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CFHTTPMessage = "objc2_assume_object"
 
 ///|
 pub fn CFHTTPMessage::as_cftype(self : CFHTTPMessage) -> @Objc2Runtime.CFType {
@@ -248,7 +268,9 @@ pub fn CFHTTPMessage::from_cftype(cf : @Objc2Runtime.CFType) -> CFHTTPMessage {
 
 ///|
 /// `Some` when `cf` really is a CFHTTPMessage (`CFHTTPMessageGetTypeID`).
-pub fn CFHTTPMessage::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFHTTPMessage? {
+pub fn CFHTTPMessage::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFHTTPMessage? {
   if @Objc2Runtime.cf_is_type(cf, b"CFHTTPMessageGetTypeID") {
     Some(objc2_cfhttpmessage_from_cftype(cf))
   } else {
@@ -257,27 +279,31 @@ pub fn CFHTTPMessage::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFHTTPMessag
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFHTTPMessage with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFHTTPMessage with fn as_cftype(self) {
   objc2_cfhttpmessage_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFHTTPMessage with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFHTTPMessage with fn from_cftype(cf) {
   objc2_cfhttpmessage_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfhttpmessage_retained(p : CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? {
+pub fn adopt_cfhttpmessage_retained(
+  p : CFHTTPMessage,
+) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfhttpmessage(p : CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? {
+pub fn retain_cfhttpmessage(
+  p : CFHTTPMessage,
+) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFHTTPMessage with equal(self, other) {
+pub impl Eq for CFHTTPMessage with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -306,11 +332,15 @@ pub fn adopt_cfnetdiagnostic(p : CFNetDiagnostic) -> CFNetDiagnostic? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetdiagnostic_to_ptr(p : CFNetDiagnostic) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfnetdiagnostic_to_ptr(
+  p : CFNetDiagnostic,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetdiagnostic_from_ptr(p : @Objc2Runtime.Ptr) -> CFNetDiagnostic = "objc2_assume_object"
+extern "C" fn objc2_cfnetdiagnostic_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CFNetDiagnostic = "objc2_assume_object"
 
 ///|
 pub fn CFNetDiagnostic::as_ptr(self : CFNetDiagnostic) -> @Objc2Runtime.Ptr {
@@ -324,25 +354,35 @@ pub fn CFNetDiagnostic::from_ptr(p : @Objc2Runtime.Ptr) -> CFNetDiagnostic {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetdiagnostic_to_cftype(p : CFNetDiagnostic) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfnetdiagnostic_to_cftype(
+  p : CFNetDiagnostic,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetdiagnostic_from_cftype(p : @Objc2Runtime.CFType) -> CFNetDiagnostic = "objc2_assume_object"
+extern "C" fn objc2_cfnetdiagnostic_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CFNetDiagnostic = "objc2_assume_object"
 
 ///|
-pub fn CFNetDiagnostic::as_cftype(self : CFNetDiagnostic) -> @Objc2Runtime.CFType {
+pub fn CFNetDiagnostic::as_cftype(
+  self : CFNetDiagnostic,
+) -> @Objc2Runtime.CFType {
   objc2_cfnetdiagnostic_to_cftype(self)
 }
 
 ///|
-pub fn CFNetDiagnostic::from_cftype(cf : @Objc2Runtime.CFType) -> CFNetDiagnostic {
+pub fn CFNetDiagnostic::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFNetDiagnostic {
   objc2_cfnetdiagnostic_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFNetDiagnostic (`CFNetDiagnosticGetTypeID`).
-pub fn CFNetDiagnostic::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNetDiagnostic? {
+pub fn CFNetDiagnostic::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFNetDiagnostic? {
   if @Objc2Runtime.cf_is_type(cf, b"CFNetDiagnosticGetTypeID") {
     Some(objc2_cfnetdiagnostic_from_cftype(cf))
   } else {
@@ -351,27 +391,31 @@ pub fn CFNetDiagnostic::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNetDiagn
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNetDiagnostic with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFNetDiagnostic with fn as_cftype(self) {
   objc2_cfnetdiagnostic_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNetDiagnostic with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFNetDiagnostic with fn from_cftype(cf) {
   objc2_cfnetdiagnostic_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfnetdiagnostic_retained(p : CFNetDiagnostic) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? {
+pub fn adopt_cfnetdiagnostic_retained(
+  p : CFNetDiagnostic,
+) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfnetdiagnostic(p : CFNetDiagnostic) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? {
+pub fn retain_cfnetdiagnostic(
+  p : CFNetDiagnostic,
+) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFNetDiagnostic with equal(self, other) {
+pub impl Eq for CFNetDiagnostic with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -387,10 +431,14 @@ pub extern "C" fn null_cfnetservicebrowser() -> CFNetServiceBrowser = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicebrowser_is_null(p : CFNetServiceBrowser) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cfnetservicebrowser_is_null(
+  p : CFNetServiceBrowser,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cfnetservicebrowser(p : CFNetServiceBrowser) -> CFNetServiceBrowser? {
+pub fn adopt_cfnetservicebrowser(
+  p : CFNetServiceBrowser,
+) -> CFNetServiceBrowser? {
   if objc2_cfnetservicebrowser_is_null(p) {
     None
   } else {
@@ -400,43 +448,61 @@ pub fn adopt_cfnetservicebrowser(p : CFNetServiceBrowser) -> CFNetServiceBrowser
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicebrowser_to_ptr(p : CFNetServiceBrowser) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfnetservicebrowser_to_ptr(
+  p : CFNetServiceBrowser,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicebrowser_from_ptr(p : @Objc2Runtime.Ptr) -> CFNetServiceBrowser = "objc2_assume_object"
+extern "C" fn objc2_cfnetservicebrowser_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CFNetServiceBrowser = "objc2_assume_object"
 
 ///|
-pub fn CFNetServiceBrowser::as_ptr(self : CFNetServiceBrowser) -> @Objc2Runtime.Ptr {
+pub fn CFNetServiceBrowser::as_ptr(
+  self : CFNetServiceBrowser,
+) -> @Objc2Runtime.Ptr {
   objc2_cfnetservicebrowser_to_ptr(self)
 }
 
 ///|
-pub fn CFNetServiceBrowser::from_ptr(p : @Objc2Runtime.Ptr) -> CFNetServiceBrowser {
+pub fn CFNetServiceBrowser::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CFNetServiceBrowser {
   objc2_cfnetservicebrowser_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicebrowser_to_cftype(p : CFNetServiceBrowser) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfnetservicebrowser_to_cftype(
+  p : CFNetServiceBrowser,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicebrowser_from_cftype(p : @Objc2Runtime.CFType) -> CFNetServiceBrowser = "objc2_assume_object"
+extern "C" fn objc2_cfnetservicebrowser_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CFNetServiceBrowser = "objc2_assume_object"
 
 ///|
-pub fn CFNetServiceBrowser::as_cftype(self : CFNetServiceBrowser) -> @Objc2Runtime.CFType {
+pub fn CFNetServiceBrowser::as_cftype(
+  self : CFNetServiceBrowser,
+) -> @Objc2Runtime.CFType {
   objc2_cfnetservicebrowser_to_cftype(self)
 }
 
 ///|
-pub fn CFNetServiceBrowser::from_cftype(cf : @Objc2Runtime.CFType) -> CFNetServiceBrowser {
+pub fn CFNetServiceBrowser::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFNetServiceBrowser {
   objc2_cfnetservicebrowser_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFNetServiceBrowser (`CFNetServiceBrowserGetTypeID`).
-pub fn CFNetServiceBrowser::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNetServiceBrowser? {
+pub fn CFNetServiceBrowser::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFNetServiceBrowser? {
   if @Objc2Runtime.cf_is_type(cf, b"CFNetServiceBrowserGetTypeID") {
     Some(objc2_cfnetservicebrowser_from_cftype(cf))
   } else {
@@ -445,27 +511,31 @@ pub fn CFNetServiceBrowser::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNetS
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNetServiceBrowser with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFNetServiceBrowser with fn as_cftype(self) {
   objc2_cfnetservicebrowser_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNetServiceBrowser with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFNetServiceBrowser with fn from_cftype(cf) {
   objc2_cfnetservicebrowser_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfnetservicebrowser_retained(p : CFNetServiceBrowser) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? {
+pub fn adopt_cfnetservicebrowser_retained(
+  p : CFNetServiceBrowser,
+) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfnetservicebrowser(p : CFNetServiceBrowser) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? {
+pub fn retain_cfnetservicebrowser(
+  p : CFNetServiceBrowser,
+) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFNetServiceBrowser with equal(self, other) {
+pub impl Eq for CFNetServiceBrowser with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -481,10 +551,14 @@ pub extern "C" fn null_cfnetservicemonitor() -> CFNetServiceMonitor = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicemonitor_is_null(p : CFNetServiceMonitor) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cfnetservicemonitor_is_null(
+  p : CFNetServiceMonitor,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cfnetservicemonitor(p : CFNetServiceMonitor) -> CFNetServiceMonitor? {
+pub fn adopt_cfnetservicemonitor(
+  p : CFNetServiceMonitor,
+) -> CFNetServiceMonitor? {
   if objc2_cfnetservicemonitor_is_null(p) {
     None
   } else {
@@ -494,43 +568,61 @@ pub fn adopt_cfnetservicemonitor(p : CFNetServiceMonitor) -> CFNetServiceMonitor
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicemonitor_to_ptr(p : CFNetServiceMonitor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfnetservicemonitor_to_ptr(
+  p : CFNetServiceMonitor,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicemonitor_from_ptr(p : @Objc2Runtime.Ptr) -> CFNetServiceMonitor = "objc2_assume_object"
+extern "C" fn objc2_cfnetservicemonitor_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CFNetServiceMonitor = "objc2_assume_object"
 
 ///|
-pub fn CFNetServiceMonitor::as_ptr(self : CFNetServiceMonitor) -> @Objc2Runtime.Ptr {
+pub fn CFNetServiceMonitor::as_ptr(
+  self : CFNetServiceMonitor,
+) -> @Objc2Runtime.Ptr {
   objc2_cfnetservicemonitor_to_ptr(self)
 }
 
 ///|
-pub fn CFNetServiceMonitor::from_ptr(p : @Objc2Runtime.Ptr) -> CFNetServiceMonitor {
+pub fn CFNetServiceMonitor::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CFNetServiceMonitor {
   objc2_cfnetservicemonitor_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicemonitor_to_cftype(p : CFNetServiceMonitor) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfnetservicemonitor_to_cftype(
+  p : CFNetServiceMonitor,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnetservicemonitor_from_cftype(p : @Objc2Runtime.CFType) -> CFNetServiceMonitor = "objc2_assume_object"
+extern "C" fn objc2_cfnetservicemonitor_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CFNetServiceMonitor = "objc2_assume_object"
 
 ///|
-pub fn CFNetServiceMonitor::as_cftype(self : CFNetServiceMonitor) -> @Objc2Runtime.CFType {
+pub fn CFNetServiceMonitor::as_cftype(
+  self : CFNetServiceMonitor,
+) -> @Objc2Runtime.CFType {
   objc2_cfnetservicemonitor_to_cftype(self)
 }
 
 ///|
-pub fn CFNetServiceMonitor::from_cftype(cf : @Objc2Runtime.CFType) -> CFNetServiceMonitor {
+pub fn CFNetServiceMonitor::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFNetServiceMonitor {
   objc2_cfnetservicemonitor_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFNetServiceMonitor (`CFNetServiceMonitorGetTypeID`).
-pub fn CFNetServiceMonitor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNetServiceMonitor? {
+pub fn CFNetServiceMonitor::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFNetServiceMonitor? {
   if @Objc2Runtime.cf_is_type(cf, b"CFNetServiceMonitorGetTypeID") {
     Some(objc2_cfnetservicemonitor_from_cftype(cf))
   } else {
@@ -539,27 +631,31 @@ pub fn CFNetServiceMonitor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNetS
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNetServiceMonitor with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFNetServiceMonitor with fn as_cftype(self) {
   objc2_cfnetservicemonitor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNetServiceMonitor with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFNetServiceMonitor with fn from_cftype(cf) {
   objc2_cfnetservicemonitor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfnetservicemonitor_retained(p : CFNetServiceMonitor) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? {
+pub fn adopt_cfnetservicemonitor_retained(
+  p : CFNetServiceMonitor,
+) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfnetservicemonitor(p : CFNetServiceMonitor) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? {
+pub fn retain_cfnetservicemonitor(
+  p : CFNetServiceMonitor,
+) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFNetServiceMonitor with equal(self, other) {
+pub impl Eq for CFNetServiceMonitor with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -575,10 +671,14 @@ pub extern "C" fn null_cfhttpauthentication() -> CFHTTPAuthentication = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfhttpauthentication_is_null(p : CFHTTPAuthentication) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cfhttpauthentication_is_null(
+  p : CFHTTPAuthentication,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cfhttpauthentication(p : CFHTTPAuthentication) -> CFHTTPAuthentication? {
+pub fn adopt_cfhttpauthentication(
+  p : CFHTTPAuthentication,
+) -> CFHTTPAuthentication? {
   if objc2_cfhttpauthentication_is_null(p) {
     None
   } else {
@@ -588,43 +688,61 @@ pub fn adopt_cfhttpauthentication(p : CFHTTPAuthentication) -> CFHTTPAuthenticat
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfhttpauthentication_to_ptr(p : CFHTTPAuthentication) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfhttpauthentication_to_ptr(
+  p : CFHTTPAuthentication,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfhttpauthentication_from_ptr(p : @Objc2Runtime.Ptr) -> CFHTTPAuthentication = "objc2_assume_object"
+extern "C" fn objc2_cfhttpauthentication_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CFHTTPAuthentication = "objc2_assume_object"
 
 ///|
-pub fn CFHTTPAuthentication::as_ptr(self : CFHTTPAuthentication) -> @Objc2Runtime.Ptr {
+pub fn CFHTTPAuthentication::as_ptr(
+  self : CFHTTPAuthentication,
+) -> @Objc2Runtime.Ptr {
   objc2_cfhttpauthentication_to_ptr(self)
 }
 
 ///|
-pub fn CFHTTPAuthentication::from_ptr(p : @Objc2Runtime.Ptr) -> CFHTTPAuthentication {
+pub fn CFHTTPAuthentication::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CFHTTPAuthentication {
   objc2_cfhttpauthentication_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfhttpauthentication_to_cftype(p : CFHTTPAuthentication) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfhttpauthentication_to_cftype(
+  p : CFHTTPAuthentication,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfhttpauthentication_from_cftype(p : @Objc2Runtime.CFType) -> CFHTTPAuthentication = "objc2_assume_object"
+extern "C" fn objc2_cfhttpauthentication_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CFHTTPAuthentication = "objc2_assume_object"
 
 ///|
-pub fn CFHTTPAuthentication::as_cftype(self : CFHTTPAuthentication) -> @Objc2Runtime.CFType {
+pub fn CFHTTPAuthentication::as_cftype(
+  self : CFHTTPAuthentication,
+) -> @Objc2Runtime.CFType {
   objc2_cfhttpauthentication_to_cftype(self)
 }
 
 ///|
-pub fn CFHTTPAuthentication::from_cftype(cf : @Objc2Runtime.CFType) -> CFHTTPAuthentication {
+pub fn CFHTTPAuthentication::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFHTTPAuthentication {
   objc2_cfhttpauthentication_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFHTTPAuthentication (`CFHTTPAuthenticationGetTypeID`).
-pub fn CFHTTPAuthentication::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFHTTPAuthentication? {
+pub fn CFHTTPAuthentication::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CFHTTPAuthentication? {
   if @Objc2Runtime.cf_is_type(cf, b"CFHTTPAuthenticationGetTypeID") {
     Some(objc2_cfhttpauthentication_from_cftype(cf))
   } else {
@@ -633,30 +751,33 @@ pub fn CFHTTPAuthentication::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFHTT
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFHTTPAuthentication with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFHTTPAuthentication with fn as_cftype(self) {
   objc2_cfhttpauthentication_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFHTTPAuthentication with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFHTTPAuthentication with fn from_cftype(cf) {
   objc2_cfhttpauthentication_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfhttpauthentication_retained(p : CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? {
+pub fn adopt_cfhttpauthentication_retained(
+  p : CFHTTPAuthentication,
+) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfhttpauthentication(p : CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? {
+pub fn retain_cfhttpauthentication(
+  p : CFHTTPAuthentication,
+) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFHTTPAuthentication with equal(self, other) {
+pub impl Eq for CFHTTPAuthentication with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend CFHTTPAuthentication with Eq::{equal, not_equal}
-

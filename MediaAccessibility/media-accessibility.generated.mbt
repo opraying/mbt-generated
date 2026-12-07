@@ -2,79 +2,125 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maflashinglightsprocessorresult
 pub struct MAFlashingLightsProcessorResult(Object)
 
-pub fn MAFlashingLightsProcessorResult::from_object(obj : Object) -> MAFlashingLightsProcessorResult {
+///|
+pub fn MAFlashingLightsProcessorResult::from_object(
+  obj : Object,
+) -> MAFlashingLightsProcessorResult {
   MAFlashingLightsProcessorResult(obj)
 }
 
-pub fn MAFlashingLightsProcessorResult::as_object(self : MAFlashingLightsProcessorResult) -> Object {
+///|
+pub fn MAFlashingLightsProcessorResult::as_object(
+  self : MAFlashingLightsProcessorResult,
+) -> Object {
   self.0
 }
 
-pub fn MAFlashingLightsProcessorResult::as_nsobject(self : MAFlashingLightsProcessorResult) -> @Foundation.NSObject {
+///|
+pub fn MAFlashingLightsProcessorResult::as_nsobject(
+  self : MAFlashingLightsProcessorResult,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn MAFlashingLightsProcessorResult::adopt(p : NullableObject) -> MAFlashingLightsProcessorResult? {
+///|
+pub fn MAFlashingLightsProcessorResult::adopt(
+  p : NullableObject,
+) -> MAFlashingLightsProcessorResult? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(MAFlashingLightsProcessorResult::from_object(o))
   }
 }
 
+///|
 pub fn MAFlashingLightsProcessorResult::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] MAFlashingLightsProcessorResult::cast(x : S) -> MAFlashingLightsProcessorResult? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] MAFlashingLightsProcessorResult::cast(
+  x : S,
+) -> MAFlashingLightsProcessorResult? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessorResult with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessorResult with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessorResult with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessorResult with fn from_object(
+  obj,
+) {
   MAFlashingLightsProcessorResult::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessorResult with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessorResult with fn static_class() {
   MAFlashingLightsProcessorResult::static_class()
 }
 
+///|
 pub extend MAFlashingLightsProcessorResult with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for MAFlashingLightsProcessorResult with equal(self, other) {
+///|
+pub impl Eq for MAFlashingLightsProcessorResult with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend MAFlashingLightsProcessorResult with Eq::{equal, not_equal}
 
-pub impl Hash for MAFlashingLightsProcessorResult with hash_combine(self, hasher) {
+///|
+pub impl Hash for MAFlashingLightsProcessorResult with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend MAFlashingLightsProcessorResult with Hash::{hash_combine}
 
-pub impl Show for MAFlashingLightsProcessorResult with output(self, logger) {
+///|
+pub impl Show for MAFlashingLightsProcessorResult with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend MAFlashingLightsProcessorResult with Show::{output, to_string}
 
+///|
 pub(open) trait IsMAFlashingLightsProcessorResult {
-  as_maflashinglightsprocessorresult(Self) -> MAFlashingLightsProcessorResult
+  fn as_maflashinglightsprocessorresult(Self) -> MAFlashingLightsProcessorResult
 }
 
-pub impl IsMAFlashingLightsProcessorResult for MAFlashingLightsProcessorResult with as_maflashinglightsprocessorresult(self) {
+///|
+pub impl IsMAFlashingLightsProcessorResult for MAFlashingLightsProcessorResult with fn as_maflashinglightsprocessorresult(
+  self,
+) {
   self
 }
 
-pub extend MAFlashingLightsProcessorResult with IsMAFlashingLightsProcessorResult::{as_maflashinglightsprocessorresult}
+///|
+pub extend MAFlashingLightsProcessorResult with IsMAFlashingLightsProcessorResult::{
+  as_maflashinglightsprocessorresult,
+}
 
-pub impl @Foundation.IsNSObject for MAFlashingLightsProcessorResult with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for MAFlashingLightsProcessorResult with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -82,76 +128,118 @@ pub impl @Foundation.IsNSObject for MAFlashingLightsProcessorResult with as_nsob
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maflashinglightsprocessor
 pub struct MAFlashingLightsProcessor(Object)
 
-pub fn MAFlashingLightsProcessor::from_object(obj : Object) -> MAFlashingLightsProcessor {
+///|
+pub fn MAFlashingLightsProcessor::from_object(
+  obj : Object,
+) -> MAFlashingLightsProcessor {
   MAFlashingLightsProcessor(obj)
 }
 
-pub fn MAFlashingLightsProcessor::as_object(self : MAFlashingLightsProcessor) -> Object {
+///|
+pub fn MAFlashingLightsProcessor::as_object(
+  self : MAFlashingLightsProcessor,
+) -> Object {
   self.0
 }
 
-pub fn MAFlashingLightsProcessor::as_nsobject(self : MAFlashingLightsProcessor) -> @Foundation.NSObject {
+///|
+pub fn MAFlashingLightsProcessor::as_nsobject(
+  self : MAFlashingLightsProcessor,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn MAFlashingLightsProcessor::adopt(p : NullableObject) -> MAFlashingLightsProcessor? {
+///|
+pub fn MAFlashingLightsProcessor::adopt(
+  p : NullableObject,
+) -> MAFlashingLightsProcessor? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(MAFlashingLightsProcessor::from_object(o))
   }
 }
 
+///|
 pub fn MAFlashingLightsProcessor::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] MAFlashingLightsProcessor::cast(x : S) -> MAFlashingLightsProcessor? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] MAFlashingLightsProcessor::cast(
+  x : S,
+) -> MAFlashingLightsProcessor? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessor with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessor with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessor with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessor with fn from_object(
+  obj,
+) {
   MAFlashingLightsProcessor::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessor with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessor with fn static_class() {
   MAFlashingLightsProcessor::static_class()
 }
 
+///|
 pub extend MAFlashingLightsProcessor with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for MAFlashingLightsProcessor with equal(self, other) {
+///|
+pub impl Eq for MAFlashingLightsProcessor with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend MAFlashingLightsProcessor with Eq::{equal, not_equal}
 
-pub impl Hash for MAFlashingLightsProcessor with hash_combine(self, hasher) {
+///|
+pub impl Hash for MAFlashingLightsProcessor with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend MAFlashingLightsProcessor with Hash::{hash_combine}
 
-pub impl Show for MAFlashingLightsProcessor with output(self, logger) {
+///|
+pub impl Show for MAFlashingLightsProcessor with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend MAFlashingLightsProcessor with Show::{output, to_string}
 
+///|
 pub(open) trait IsMAFlashingLightsProcessor {
-  as_maflashinglightsprocessor(Self) -> MAFlashingLightsProcessor
+  fn as_maflashinglightsprocessor(Self) -> MAFlashingLightsProcessor
 }
 
-pub impl IsMAFlashingLightsProcessor for MAFlashingLightsProcessor with as_maflashinglightsprocessor(self) {
+///|
+pub impl IsMAFlashingLightsProcessor for MAFlashingLightsProcessor with fn as_maflashinglightsprocessor(
+  self,
+) {
   self
 }
 
-pub extend MAFlashingLightsProcessor with IsMAFlashingLightsProcessor::{as_maflashinglightsprocessor}
+///|
+pub extend MAFlashingLightsProcessor with IsMAFlashingLightsProcessor::{
+  as_maflashinglightsprocessor,
+}
 
-pub impl @Foundation.IsNSObject for MAFlashingLightsProcessor with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for MAFlashingLightsProcessor with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -161,143 +249,251 @@ pub impl @Foundation.IsNSObject for MAFlashingLightsProcessor with as_nsobject(s
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamusichapticsmanager
 pub struct MAMusicHapticsManager(Object)
 
-pub fn MAMusicHapticsManager::from_object(obj : Object) -> MAMusicHapticsManager {
+///|
+pub fn MAMusicHapticsManager::from_object(
+  obj : Object,
+) -> MAMusicHapticsManager {
   MAMusicHapticsManager(obj)
 }
 
+///|
 pub fn MAMusicHapticsManager::as_object(self : MAMusicHapticsManager) -> Object {
   self.0
 }
 
-pub fn MAMusicHapticsManager::as_nsobject(self : MAMusicHapticsManager) -> @Foundation.NSObject {
+///|
+pub fn MAMusicHapticsManager::as_nsobject(
+  self : MAMusicHapticsManager,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn MAMusicHapticsManager::adopt(p : NullableObject) -> MAMusicHapticsManager? {
+///|
+pub fn MAMusicHapticsManager::adopt(
+  p : NullableObject,
+) -> MAMusicHapticsManager? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(MAMusicHapticsManager::from_object(o))
   }
 }
 
+///|
 pub fn MAMusicHapticsManager::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] MAMusicHapticsManager::cast(x : S) -> MAMusicHapticsManager? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] MAMusicHapticsManager::cast(
+  x : S,
+) -> MAMusicHapticsManager? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for MAMusicHapticsManager with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for MAMusicHapticsManager with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for MAMusicHapticsManager with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for MAMusicHapticsManager with fn from_object(
+  obj,
+) {
   MAMusicHapticsManager::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for MAMusicHapticsManager with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for MAMusicHapticsManager with fn static_class() {
   MAMusicHapticsManager::static_class()
 }
 
+///|
 pub extend MAMusicHapticsManager with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for MAMusicHapticsManager with equal(self, other) {
+///|
+pub impl Eq for MAMusicHapticsManager with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend MAMusicHapticsManager with Eq::{equal, not_equal}
 
-pub impl Hash for MAMusicHapticsManager with hash_combine(self, hasher) {
+///|
+pub impl Hash for MAMusicHapticsManager with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend MAMusicHapticsManager with Hash::{hash_combine}
 
-pub impl Show for MAMusicHapticsManager with output(self, logger) {
+///|
+pub impl Show for MAMusicHapticsManager with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend MAMusicHapticsManager with Show::{output, to_string}
 
+///|
 pub(open) trait IsMAMusicHapticsManager {
-  as_mamusichapticsmanager(Self) -> MAMusicHapticsManager
+  fn as_mamusichapticsmanager(Self) -> MAMusicHapticsManager
 }
 
-pub impl IsMAMusicHapticsManager for MAMusicHapticsManager with as_mamusichapticsmanager(self) {
+///|
+pub impl IsMAMusicHapticsManager for MAMusicHapticsManager with fn as_mamusichapticsmanager(
+  self,
+) {
   self
 }
 
-pub extend MAMusicHapticsManager with IsMAMusicHapticsManager::{as_mamusichapticsmanager}
+///|
+pub extend MAMusicHapticsManager with IsMAMusicHapticsManager::{
+  as_mamusichapticsmanager,
+}
 
-pub impl @Foundation.IsNSObject for MAMusicHapticsManager with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for MAMusicHapticsManager with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maflashinglightsprocessorresult/surfaceprocessed
-pub fn MAFlashingLightsProcessorResult::surface_processed(self : MAFlashingLightsProcessorResult) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"surfaceProcessed"))
+pub fn MAFlashingLightsProcessorResult::surface_processed(
+  self : MAFlashingLightsProcessorResult,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"surfaceProcessed"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maflashinglightsprocessorresult/mitigationlevel
-pub fn MAFlashingLightsProcessorResult::mitigation_level(self : MAFlashingLightsProcessorResult) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"mitigationLevel"))
+pub fn MAFlashingLightsProcessorResult::mitigation_level(
+  self : MAFlashingLightsProcessorResult,
+) -> Double {
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"mitigationLevel"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maflashinglightsprocessorresult/intensitylevel
-pub fn MAFlashingLightsProcessorResult::intensity_level(self : MAFlashingLightsProcessorResult) -> Double {
-  @Objc2Runtime.msg_send_f32(self.as_object(), @Objc2Runtime.sel_register(b"intensityLevel"))
+pub fn MAFlashingLightsProcessorResult::intensity_level(
+  self : MAFlashingLightsProcessorResult,
+) -> Double {
+  @Objc2Runtime.msg_send_f32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"intensityLevel"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MAFlashingLightsProcessorResult::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MAFlashingLightsProcessorResult::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn MAFlashingLightsProcessorResult::init(self : MAFlashingLightsProcessorResult) -> MAFlashingLightsProcessorResult {
-  MAFlashingLightsProcessorResult::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "MAFlashingLightsProcessorResult::init"))
+pub fn MAFlashingLightsProcessorResult::init(
+  self : MAFlashingLightsProcessorResult,
+) -> MAFlashingLightsProcessorResult {
+  MAFlashingLightsProcessorResult::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "MAFlashingLightsProcessorResult::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MAFlashingLightsProcessorResult::new() -> MAFlashingLightsProcessorResult {
-  MAFlashingLightsProcessorResult::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MAFlashingLightsProcessorResult::new"))
+  MAFlashingLightsProcessorResult::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "MAFlashingLightsProcessorResult::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MAFlashingLightsProcessorResult::alloc() -> MAFlashingLightsProcessorResult {
-  MAFlashingLightsProcessorResult::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MAFlashingLightsProcessorResult::alloc"))
+  MAFlashingLightsProcessorResult::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "MAFlashingLightsProcessorResult::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MAFlashingLightsProcessorResult::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn MAFlashingLightsProcessorResult::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MAFlashingLightsProcessorResult::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn MAFlashingLightsProcessorResult::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MAFlashingLightsProcessorResult::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn MAFlashingLightsProcessorResult::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -305,160 +501,276 @@ pub fn MAFlashingLightsProcessorResult::instance_method_signature_for_selector(a
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MAFlashingLightsProcessorResult::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn MAFlashingLightsProcessorResult::is_subclass_of_class(
+  a_class : Class,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MAFlashingLightsProcessorResult::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MAFlashingLightsProcessorResult::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+pub fn MAFlashingLightsProcessorResult::resolve_instance_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MAFlashingLightsProcessorResult::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MAFlashingLightsProcessorResult::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MAFlashingLightsProcessorResult::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MAFlashingLightsProcessorResult::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MAFlashingLightsProcessorResult::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MAFlashingLightsProcessorResult::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MAFlashingLightsProcessorResult::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MAFlashingLightsProcessorResult::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn MAFlashingLightsProcessorResult::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MAFlashingLightsProcessorResult::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn MAFlashingLightsProcessorResult::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MAFlashingLightsProcessorResult::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MAFlashingLightsProcessorResult::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessorResult::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessorResult::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MAFlashingLightsProcessorResult::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "MAFlashingLightsProcessorResult::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessorResult::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessorResult::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessorResult::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessorResult::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MAFlashingLightsProcessorResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MAFlashingLightsProcessorResult::classFallbacksForKeyedArchiver"))
-  }
+pub fn MAFlashingLightsProcessorResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "MAFlashingLightsProcessorResult::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MAFlashingLightsProcessorResult::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessorResult"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 #borrow(obj, surface)
-extern "C" fn maflashinglightsprocessor_canProcessSurface_(obj : Object, surface : @IOSurface.IOSurface) -> Bool = "objc2_MAFlashingLightsProcessor_canProcessSurface_"
+extern "C" fn maflashinglightsprocessor_canProcessSurface_(
+  obj : Object,
+  surface : @IOSurface.IOSurface,
+) -> Bool = "objc2_MAFlashingLightsProcessor_canProcessSurface_"
 
+///|
 /// Determines whether the flashing lights processor is able to process the content in the surface for flashing lights. This might be false on
 /// unsupported hardware or unsupported color spaces.
 ///
 /// Returns: A boolean result.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maflashinglightsprocessor/canprocesssurface(_:)
-pub fn MAFlashingLightsProcessor::can_process_surface(self : MAFlashingLightsProcessor, surface : @IOSurface.IOSurface) -> Bool {
+pub fn MAFlashingLightsProcessor::can_process_surface(
+  self : MAFlashingLightsProcessor,
+  surface : @IOSurface.IOSurface,
+) -> Bool {
   maflashinglightsprocessor_canProcessSurface_(self.as_object(), surface)
 }
 
 ///|
 #borrow(obj, in_surface, out_surface, options)
-extern "C" fn maflashinglightsprocessor_processSurface_outSurface_timestamp_options_(obj : Object, in_surface : @IOSurface.IOSurface, out_surface : @IOSurface.IOSurface, timestamp : Double, options : Object) -> NullableObject = "objc2_MAFlashingLightsProcessor_processSurface_outSurface_timestamp_options_"
+extern "C" fn maflashinglightsprocessor_processSurface_outSurface_timestamp_options_(
+  obj : Object,
+  in_surface : @IOSurface.IOSurface,
+  out_surface : @IOSurface.IOSurface,
+  timestamp : Double,
+  options : Object,
+) -> NullableObject = "objc2_MAFlashingLightsProcessor_processSurface_outSurface_timestamp_options_"
 
+///|
 /// Processes an inSurface by analyzing pixels for sequences of flashing lights and then darkens content to reduce the risk of discomfort from some users.
 /// The outSurface will contain the mitigated content.
 /// The timestamp indicates the time at which the surface will be shown in the video playback. FPS will be determined based on the values of the timestamps.
@@ -467,59 +779,133 @@ extern "C" fn maflashinglightsprocessor_processSurface_outSurface_timestamp_opti
 /// Returns: An object which indicates whether the surface was able to be processed, the amount of mitigation that was applied, and the intensitry level that was detected.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maflashinglightsprocessor/processsurface:outsurface:timestamp:options:
-pub fn MAFlashingLightsProcessor::process_surface(self : MAFlashingLightsProcessor, in_surface : @IOSurface.IOSurface, out_surface~ : @IOSurface.IOSurface, timestamp~ : Double, options? : @Foundation.NSDictionary) -> MAFlashingLightsProcessorResult {
-  MAFlashingLightsProcessorResult::from_object(@Objc2Runtime.nonnull_object(maflashinglightsprocessor_processSurface_outSurface_timestamp_options_(self.as_object(), in_surface, out_surface, timestamp, @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  })), "MAFlashingLightsProcessor::processSurface:outSurface:timestamp:options:"))
+pub fn MAFlashingLightsProcessor::process_surface(
+  self : MAFlashingLightsProcessor,
+  in_surface : @IOSurface.IOSurface,
+  out_surface~ : @IOSurface.IOSurface,
+  timestamp~ : Double,
+  options? : @Foundation.NSDictionary,
+) -> MAFlashingLightsProcessorResult {
+  MAFlashingLightsProcessorResult::from_object(
+    @Objc2Runtime.nonnull_object(
+      maflashinglightsprocessor_processSurface_outSurface_timestamp_options_(
+        self.as_object(),
+        in_surface,
+        out_surface,
+        timestamp,
+        @Objc2Runtime.object_or_none(
+          match options {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+      ),
+      "MAFlashingLightsProcessor::processSurface:outSurface:timestamp:options:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MAFlashingLightsProcessor::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MAFlashingLightsProcessor::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn MAFlashingLightsProcessor::init(self : MAFlashingLightsProcessor) -> MAFlashingLightsProcessor {
-  MAFlashingLightsProcessor::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "MAFlashingLightsProcessor::init"))
+pub fn MAFlashingLightsProcessor::init(
+  self : MAFlashingLightsProcessor,
+) -> MAFlashingLightsProcessor {
+  MAFlashingLightsProcessor::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "MAFlashingLightsProcessor::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MAFlashingLightsProcessor::new() -> MAFlashingLightsProcessor {
-  MAFlashingLightsProcessor::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MAFlashingLightsProcessor::new"))
+  MAFlashingLightsProcessor::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "MAFlashingLightsProcessor::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MAFlashingLightsProcessor::alloc() -> MAFlashingLightsProcessor {
-  MAFlashingLightsProcessor::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MAFlashingLightsProcessor::alloc"))
+  MAFlashingLightsProcessor::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "MAFlashingLightsProcessor::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MAFlashingLightsProcessor::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn MAFlashingLightsProcessor::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MAFlashingLightsProcessor::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn MAFlashingLightsProcessor::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MAFlashingLightsProcessor::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn MAFlashingLightsProcessor::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -528,139 +914,237 @@ pub fn MAFlashingLightsProcessor::instance_method_signature_for_selector(a_selec
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MAFlashingLightsProcessor::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MAFlashingLightsProcessor::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MAFlashingLightsProcessor::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MAFlashingLightsProcessor::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MAFlashingLightsProcessor::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MAFlashingLightsProcessor::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MAFlashingLightsProcessor::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MAFlashingLightsProcessor::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MAFlashingLightsProcessor::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MAFlashingLightsProcessor::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MAFlashingLightsProcessor::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn MAFlashingLightsProcessor::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MAFlashingLightsProcessor::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn MAFlashingLightsProcessor::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MAFlashingLightsProcessor::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MAFlashingLightsProcessor::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessor::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessor::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MAFlashingLightsProcessor::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "MAFlashingLightsProcessor::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessor::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessor::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessor::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessor::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MAFlashingLightsProcessor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MAFlashingLightsProcessor::classFallbacksForKeyedArchiver"))
-  }
+pub fn MAFlashingLightsProcessor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "MAFlashingLightsProcessor::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MAFlashingLightsProcessor::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MAFlashingLightsProcessor"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"MAFlashingLightsProcessor"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -668,8 +1152,20 @@ pub fn MAFlashingLightsProcessor::class_for_keyed_unarchiver() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamusichapticsmanager/shared
 pub fn MAMusicHapticsManager::shared_manager() -> MAMusicHapticsManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::shared_manager", 150000, 180000, 180000, 110000, 20000, 180000)
-  MAMusicHapticsManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"sharedManager"), @Objc2Runtime.Other), "MAMusicHapticsManager::sharedManager"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::shared_manager", 150000, 180000, 180000, 110000, 20000,
+    180000,
+  )
+  MAMusicHapticsManager::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+        @Objc2Runtime.sel_register(b"sharedManager"),
+        @Objc2Runtime.Other,
+      ),
+      "MAMusicHapticsManager::sharedManager",
+    ),
+  )
 }
 
 ///|
@@ -680,9 +1176,16 @@ pub fn MAMusicHapticsManager::shared_manager() -> MAMusicHapticsManager raise @O
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamusichapticsmanager/isactive
-pub fn MAMusicHapticsManager::is_active(self : MAMusicHapticsManager) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::is_active", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isActive"))
+pub fn MAMusicHapticsManager::is_active(
+  self : MAMusicHapticsManager,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::is_active", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isActive"),
+  )
 }
 
 ///|
@@ -692,18 +1195,40 @@ pub fn MAMusicHapticsManager::is_active(self : MAMusicHapticsManager) -> Bool ra
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamusichapticsmanager/checkhaptictrackavailabilityformedia(matchingcode:completionhandler:)
-pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code(self : MAMusicHapticsManager, international_standard_recording_code : S, completion_handler : (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code(
+  self : MAMusicHapticsManager,
+  international_standard_recording_code : S,
+  completion_handler : (Bool) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let international_standard_recording_code = international_standard_recording_code.to_nsstring()
-  MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_raw(self, international_standard_recording_code, @Objc2Runtime.block_main_bool(completion_handler).unwrap())
+  MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_raw(
+    self,
+    international_standard_recording_code,
+    @Objc2Runtime.block_main_bool(completion_handler).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `check_haptic_track_availability_for_media_matching_code_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_raw(self : MAMusicHapticsManager, international_standard_recording_code : S, completion_handler : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_raw(
+  self : MAMusicHapticsManager,
+  international_standard_recording_code : S,
+  completion_handler : @Objc2Runtime.Block,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let international_standard_recording_code = international_standard_recording_code.to_nsstring()
-  @Objc2Runtime.require_os("MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"checkHapticTrackAvailabilityForMediaMatchingCode:completionHandler:"), international_standard_recording_code.as_object(), @Objc2Runtime.block_as_object(completion_handler))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code",
+    150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"checkHapticTrackAvailabilityForMediaMatchingCode:completionHandler:",
+    ),
+    international_standard_recording_code.as_object(),
+    @Objc2Runtime.block_as_object(completion_handler),
+  )
 }
 
 ///|
@@ -712,16 +1237,39 @@ pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_ava
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamusichapticsmanager/addstatusobserver(_:)
-pub fn MAMusicHapticsManager::add_status_observer(self : MAMusicHapticsManager, status_handler : (@Foundation.NSString, Bool) -> Unit) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  MAMusicHapticsManager::add_status_observer_raw(self, @Objc2Runtime.block_id_bool(fn(objc2_b0, objc2_b1) { status_handler(@Foundation.NSString::from_object(objc2_b0.unwrap()), objc2_b1) }).unwrap())
+pub fn MAMusicHapticsManager::add_status_observer(
+  self : MAMusicHapticsManager,
+  status_handler : (@Foundation.NSString, Bool) -> Unit,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  MAMusicHapticsManager::add_status_observer_raw(
+    self,
+    @Objc2Runtime.block_id_bool(fn(objc2_b0, objc2_b1) {
+      status_handler(
+        @Foundation.NSString::from_object(objc2_b0.unwrap()),
+        objc2_b1,
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `add_status_observer`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn MAMusicHapticsManager::add_status_observer_raw(self : MAMusicHapticsManager, status_handler : @Objc2Runtime.Block) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::add_status_observer", 150000, 180000, 180000, 110000, 20000, 180000)
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"addStatusObserver:"), @Objc2Runtime.block_as_object(status_handler), @Objc2Runtime.Other) {
+pub fn MAMusicHapticsManager::add_status_observer_raw(
+  self : MAMusicHapticsManager,
+  status_handler : @Objc2Runtime.Block,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::add_status_observer", 150000, 180000, 180000, 110000,
+    20000, 180000,
+  )
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"addStatusObserver:"),
+      @Objc2Runtime.block_as_object(status_handler),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSObject::from_object(o))
   }
@@ -731,9 +1279,19 @@ pub fn MAMusicHapticsManager::add_status_observer_raw(self : MAMusicHapticsManag
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamusichapticsmanager/removestatusobserver(_:)
-pub fn MAMusicHapticsManager::remove_status_observer(self : MAMusicHapticsManager, registration_token : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::remove_status_observer", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"removeStatusObserver:"), registration_token.as_object())
+pub fn MAMusicHapticsManager::remove_status_observer(
+  self : MAMusicHapticsManager,
+  registration_token : @Foundation.NSObject,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::remove_status_observer", 150000, 180000, 180000, 110000,
+    20000, 180000,
+  )
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"removeStatusObserver:"),
+    registration_token.as_object(),
+  )
 }
 
 ///|
@@ -741,8 +1299,13 @@ pub fn MAMusicHapticsManager::remove_status_observer(self : MAMusicHapticsManage
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MAMusicHapticsManager::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::load", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::load", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
@@ -750,8 +1313,13 @@ pub fn MAMusicHapticsManager::load() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MAMusicHapticsManager::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::initialize", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::initialize", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
@@ -759,35 +1327,75 @@ pub fn MAMusicHapticsManager::initialize() -> Unit raise @Objc2Runtime.CocoaErro
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MAMusicHapticsManager::alloc() -> MAMusicHapticsManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::alloc", 150000, 180000, 180000, 110000, 20000, 180000)
-  MAMusicHapticsManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MAMusicHapticsManager::alloc"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::alloc", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  MAMusicHapticsManager::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "MAMusicHapticsManager::alloc",
+    ),
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MAMusicHapticsManager::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::instances_respond_to_selector", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn MAMusicHapticsManager::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::instances_respond_to_selector", 150000, 180000, 180000,
+    110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MAMusicHapticsManager::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::conforms_to_protocol", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn MAMusicHapticsManager::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::conforms_to_protocol", 150000, 180000, 180000, 110000,
+    20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MAMusicHapticsManager::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::instance_method_signature_for_selector", 150000, 180000, 180000, 110000, 20000, 180000)
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn MAMusicHapticsManager::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::instance_method_signature_for_selector", 150000, 180000,
+    180000, 110000, 20000, 180000,
+  )
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -797,27 +1405,54 @@ pub fn MAMusicHapticsManager::instance_method_signature_for_selector(a_selector 
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MAMusicHapticsManager::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::is_subclass_of_class", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn MAMusicHapticsManager::is_subclass_of_class(
+  a_class : Class,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::is_subclass_of_class", 150000, 180000, 180000, 110000,
+    20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MAMusicHapticsManager::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::resolve_class_method", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+pub fn MAMusicHapticsManager::resolve_class_method(
+  sel : Sel,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::resolve_class_method", 150000, 180000, 180000, 110000,
+    20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MAMusicHapticsManager::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::resolve_instance_method", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+pub fn MAMusicHapticsManager::resolve_instance_method(
+  sel : Sel,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::resolve_instance_method", 150000, 180000, 180000, 110000,
+    20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
@@ -825,8 +1460,13 @@ pub fn MAMusicHapticsManager::resolve_instance_method(sel : Sel) -> Bool raise @
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MAMusicHapticsManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::hash", 150000, 180000, 180000, 110000, 20000, 180000)
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::hash", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -834,8 +1474,13 @@ pub fn MAMusicHapticsManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MAMusicHapticsManager::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::superclass", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::superclass", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
@@ -843,8 +1488,13 @@ pub fn MAMusicHapticsManager::superclass() -> Class raise @Objc2Runtime.CocoaErr
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MAMusicHapticsManager::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::class", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::class", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
@@ -853,8 +1503,16 @@ pub fn MAMusicHapticsManager::class() -> Class raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MAMusicHapticsManager::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os("MAMusicHapticsManager::description", 150000, 180000, 180000, 110000, 20000, 180000)
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+    @Objc2Runtime.require_os(
+      "MAMusicHapticsManager::description", 150000, 180000, 180000, 110000, 20000,
+      180000,
+    )
+    match
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+        @Objc2Runtime.sel_register(b"description"),
+        @Objc2Runtime.Other,
+      ) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -867,8 +1525,16 @@ pub fn MAMusicHapticsManager::description() -> String? raise @Objc2Runtime.Cocoa
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MAMusicHapticsManager::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os("MAMusicHapticsManager::debug_description", 150000, 180000, 180000, 110000, 20000, 180000)
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+    @Objc2Runtime.require_os(
+      "MAMusicHapticsManager::debug_description", 150000, 180000, 180000, 110000,
+      20000, 180000,
+    )
+    match
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+        @Objc2Runtime.sel_register(b"debugDescription"),
+        @Objc2Runtime.Other,
+      ) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -880,39 +1546,79 @@ pub fn MAMusicHapticsManager::debug_description() -> String? raise @Objc2Runtime
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MAMusicHapticsManager::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::version", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::version", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MAMusicHapticsManager::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::set_version", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+pub fn MAMusicHapticsManager::set_version(
+  a_version : Int64,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::set_version", 150000, 180000, 180000, 110000, 20000,
+    180000,
+  )
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MAMusicHapticsManager::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MAMusicHapticsManager::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os("MAMusicHapticsManager::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::cancel_previous_perform_requests_with_target_selector_object",
+    150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MAMusicHapticsManager::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::cancel_previous_perform_requests_with_target", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn MAMusicHapticsManager::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::cancel_previous_perform_requests_with_target", 150000,
+    180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
@@ -920,8 +1626,14 @@ pub fn MAMusicHapticsManager::cancel_previous_perform_requests_with_target(a_tar
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MAMusicHapticsManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::access_instance_variables_directly", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::access_instance_variables_directly", 150000, 180000,
+    180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
@@ -929,19 +1641,40 @@ pub fn MAMusicHapticsManager::access_instance_variables_directly() -> Bool raise
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MAMusicHapticsManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::use_stored_accessor", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::use_stored_accessor", 150000, 180000, 180000, 110000,
+    20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os("MAMusicHapticsManager::key_paths_for_values_affecting_value_for_key", 150000, 180000, 180000, 110000, 20000, 180000)
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MAMusicHapticsManager::keyPathsForValuesAffectingValueForKey:"))
+    @Objc2Runtime.require_os(
+      "MAMusicHapticsManager::key_paths_for_values_affecting_value_for_key", 150000,
+      180000, 180000, 110000, 20000, 180000,
+    )
+    @Foundation.NSSet::from_object(
+      @Objc2Runtime.nonnull_result(
+        @Objc2Runtime.msg_send_id_id_class(
+          @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+          key.as_object(),
+          @Objc2Runtime.Other,
+        ),
+        "MAMusicHapticsManager::keyPathsForValuesAffectingValueForKey:",
+      ),
+    )
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -950,31 +1683,67 @@ pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::key_paths_for_values_a
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os("MAMusicHapticsManager::automatically_notifies_observers_for_key", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::automatically_notifies_observers_for_key", 150000, 180000,
+    180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os("MAMusicHapticsManager::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::set_keys_trigger_change_notifications_for_dependent_key",
+    150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MAMusicHapticsManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn MAMusicHapticsManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os("MAMusicHapticsManager::class_fallbacks_for_keyed_archiver", 150000, 180000, 180000, 110000, 20000, 180000)
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MAMusicHapticsManager::classFallbacksForKeyedArchiver"))
+    @Objc2Runtime.require_os(
+      "MAMusicHapticsManager::class_fallbacks_for_keyed_archiver", 150000, 180000,
+      180000, 110000, 20000, 180000,
+    )
+    @Foundation.NSArray::from_object(
+      @Objc2Runtime.nonnull_result(
+        @Objc2Runtime.msg_send_id(
+          @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+          @Objc2Runtime.Other,
+        ),
+        "MAMusicHapticsManager::classFallbacksForKeyedArchiver",
+      ),
+    )
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -984,8 +1753,14 @@ pub fn MAMusicHapticsManager::class_fallbacks_for_keyed_archiver() -> @Foundatio
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MAMusicHapticsManager::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("MAMusicHapticsManager::class_for_keyed_unarchiver", 150000, 180000, 180000, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MAMusicHapticsManager"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::class_for_keyed_unarchiver", 150000, 180000, 180000,
+    110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"MAMusicHapticsManager"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -995,11 +1770,21 @@ pub fn MAMusicHapticsManager::class_for_keyed_unarchiver() -> Class raise @Objc2
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamusichapticsmanager/checkhaptictrackavailabilityformedia(matchingcode:completionhandler:)
-pub async fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_async(self : MAMusicHapticsManager, international_standard_recording_code : S) -> Bool raise @Objc2Runtime.CocoaError {
+pub async fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_async(
+  self : MAMusicHapticsManager,
+  international_standard_recording_code : S,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let international_standard_recording_code = international_standard_recording_code.to_nsstring()
-  @Objc2Runtime.require_os("MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_async", 150000, 180000, 180000, 110000, 20000, 180000)
+  @Objc2Runtime.require_os(
+    "MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_async",
+    150000, 180000, 180000, 110000, 20000, 180000,
+  )
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_raw(self, international_standard_recording_code, objc2_box.block_bool())
+  MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_raw(
+    self,
+    international_standard_recording_code,
+    objc2_box.block_bool(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_bool()
 }
@@ -1010,31 +1795,49 @@ pub async fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_tra
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct MACaptionAppearanceDomain(Int64)
 
+///|
 pub extend MACaptionAppearanceDomain with Eq::{equal, not_equal}
 
+///|
 pub extend MACaptionAppearanceDomain with Hash::{hash, hash_combine}
 
-pub extend MACaptionAppearanceDomain with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend MACaptionAppearanceDomain with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend MACaptionAppearanceDomain with @debug.Debug::{to_repr}
 
-pub impl Show for MACaptionAppearanceDomain with output(self, logger) {
+///|
+pub impl Show for MACaptionAppearanceDomain with fn output(self, logger) {
   logger.write_string("MACaptionAppearanceDomain(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend MACaptionAppearanceDomain with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDomain with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDomain with fn to_raw(self) {
   self.0
 }
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDomain with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDomain with fn from_raw(raw) {
   MACaptionAppearanceDomain(raw)
 }
 
-pub extend MACaptionAppearanceDomain with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend MACaptionAppearanceDomain with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// C enum `MACaptionAppearanceDisplayType`. Cases are `MACaptionAppearanceDisplayType::<case>()`; the raw C constants stay
@@ -1042,31 +1845,53 @@ pub extend MACaptionAppearanceDomain with @Objc2Runtime.CEnum::{to_raw, from_raw
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct MACaptionAppearanceDisplayType(Int64)
 
+///|
 pub extend MACaptionAppearanceDisplayType with Eq::{equal, not_equal}
 
+///|
 pub extend MACaptionAppearanceDisplayType with Hash::{hash, hash_combine}
 
-pub extend MACaptionAppearanceDisplayType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend MACaptionAppearanceDisplayType with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend MACaptionAppearanceDisplayType with @debug.Debug::{to_repr}
 
-pub impl Show for MACaptionAppearanceDisplayType with output(self, logger) {
+///|
+pub impl Show for MACaptionAppearanceDisplayType with fn output(self, logger) {
   logger.write_string("MACaptionAppearanceDisplayType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend MACaptionAppearanceDisplayType with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDisplayType with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDisplayType with fn to_raw(
+  self,
+) {
   self.0
 }
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDisplayType with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDisplayType with fn from_raw(
+  raw,
+) {
   MACaptionAppearanceDisplayType(raw)
 }
 
-pub extend MACaptionAppearanceDisplayType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend MACaptionAppearanceDisplayType with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// C enum `MACaptionAppearanceBehavior`. Cases are `MACaptionAppearanceBehavior::<case>()`; the raw C constants stay
@@ -1074,31 +1899,53 @@ pub extend MACaptionAppearanceDisplayType with @Objc2Runtime.CEnum::{to_raw, fro
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct MACaptionAppearanceBehavior(Int64)
 
+///|
 pub extend MACaptionAppearanceBehavior with Eq::{equal, not_equal}
 
+///|
 pub extend MACaptionAppearanceBehavior with Hash::{hash, hash_combine}
 
-pub extend MACaptionAppearanceBehavior with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend MACaptionAppearanceBehavior with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend MACaptionAppearanceBehavior with @debug.Debug::{to_repr}
 
-pub impl Show for MACaptionAppearanceBehavior with output(self, logger) {
+///|
+pub impl Show for MACaptionAppearanceBehavior with fn output(self, logger) {
   logger.write_string("MACaptionAppearanceBehavior(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend MACaptionAppearanceBehavior with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceBehavior with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceBehavior with fn to_raw(
+  self,
+) {
   self.0
 }
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceBehavior with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceBehavior with fn from_raw(
+  raw,
+) {
   MACaptionAppearanceBehavior(raw)
 }
 
-pub extend MACaptionAppearanceBehavior with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend MACaptionAppearanceBehavior with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// C enum `MACaptionAppearanceFontStyle`. Cases are `MACaptionAppearanceFontStyle::<case>()`; the raw C constants stay
@@ -1106,31 +1953,53 @@ pub extend MACaptionAppearanceBehavior with @Objc2Runtime.CEnum::{to_raw, from_r
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct MACaptionAppearanceFontStyle(Int64)
 
+///|
 pub extend MACaptionAppearanceFontStyle with Eq::{equal, not_equal}
 
+///|
 pub extend MACaptionAppearanceFontStyle with Hash::{hash, hash_combine}
 
-pub extend MACaptionAppearanceFontStyle with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend MACaptionAppearanceFontStyle with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend MACaptionAppearanceFontStyle with @debug.Debug::{to_repr}
 
-pub impl Show for MACaptionAppearanceFontStyle with output(self, logger) {
+///|
+pub impl Show for MACaptionAppearanceFontStyle with fn output(self, logger) {
   logger.write_string("MACaptionAppearanceFontStyle(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend MACaptionAppearanceFontStyle with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceFontStyle with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceFontStyle with fn to_raw(
+  self,
+) {
   self.0
 }
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceFontStyle with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceFontStyle with fn from_raw(
+  raw,
+) {
   MACaptionAppearanceFontStyle(raw)
 }
 
-pub extend MACaptionAppearanceFontStyle with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend MACaptionAppearanceFontStyle with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// C enum `MACaptionAppearanceTextEdgeStyle`. Cases are `MACaptionAppearanceTextEdgeStyle::<case>()`; the raw C constants stay
@@ -1138,31 +2007,53 @@ pub extend MACaptionAppearanceFontStyle with @Objc2Runtime.CEnum::{to_raw, from_
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct MACaptionAppearanceTextEdgeStyle(Int64)
 
+///|
 pub extend MACaptionAppearanceTextEdgeStyle with Eq::{equal, not_equal}
 
+///|
 pub extend MACaptionAppearanceTextEdgeStyle with Hash::{hash, hash_combine}
 
-pub extend MACaptionAppearanceTextEdgeStyle with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend MACaptionAppearanceTextEdgeStyle with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend MACaptionAppearanceTextEdgeStyle with @debug.Debug::{to_repr}
 
-pub impl Show for MACaptionAppearanceTextEdgeStyle with output(self, logger) {
+///|
+pub impl Show for MACaptionAppearanceTextEdgeStyle with fn output(self, logger) {
   logger.write_string("MACaptionAppearanceTextEdgeStyle(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend MACaptionAppearanceTextEdgeStyle with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceTextEdgeStyle with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceTextEdgeStyle with fn to_raw(
+  self,
+) {
   self.0
 }
 
-pub impl @Objc2Runtime.CEnum for MACaptionAppearanceTextEdgeStyle with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceTextEdgeStyle with fn from_raw(
+  raw,
+) {
   MACaptionAppearanceTextEdgeStyle(raw)
 }
 
-pub extend MACaptionAppearanceTextEdgeStyle with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend MACaptionAppearanceTextEdgeStyle with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancedomain/default
@@ -1170,6 +2061,7 @@ pub fn MACaptionAppearanceDomain::default() -> MACaptionAppearanceDomain {
   MACaptionAppearanceDomain(kMACaptionAppearanceDomainDefault)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceDomain::default()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceDomainDefault : Int64 = 0L
 
@@ -1179,6 +2071,7 @@ pub fn MACaptionAppearanceDomain::user() -> MACaptionAppearanceDomain {
   MACaptionAppearanceDomain(kMACaptionAppearanceDomainUser)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceDomain::user()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceDomainUser : Int64 = 1L
 
@@ -1188,6 +2081,7 @@ pub fn MACaptionAppearanceDomain::video_conferencing() -> MACaptionAppearanceDom
   MACaptionAppearanceDomain(kMACaptionAppearanceDomainVideoConferencing)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceDomain::video_conferencing()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceDomainVideoConferencing : Int64 = 2L
 
@@ -1197,6 +2091,7 @@ pub fn MACaptionAppearanceDisplayType::forced_only() -> MACaptionAppearanceDispl
   MACaptionAppearanceDisplayType(kMACaptionAppearanceDisplayTypeForcedOnly)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceDisplayType::forced_only()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceDisplayTypeForcedOnly : Int64 = 0L
 
@@ -1206,6 +2101,7 @@ pub fn MACaptionAppearanceDisplayType::automatic() -> MACaptionAppearanceDisplay
   MACaptionAppearanceDisplayType(kMACaptionAppearanceDisplayTypeAutomatic)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceDisplayType::automatic()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceDisplayTypeAutomatic : Int64 = 1L
 
@@ -1215,6 +2111,7 @@ pub fn MACaptionAppearanceDisplayType::always_on() -> MACaptionAppearanceDisplay
   MACaptionAppearanceDisplayType(kMACaptionAppearanceDisplayTypeAlwaysOn)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceDisplayType::always_on()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceDisplayTypeAlwaysOn : Int64 = 2L
 
@@ -1224,6 +2121,7 @@ pub fn MACaptionAppearanceBehavior::use_value() -> MACaptionAppearanceBehavior {
   MACaptionAppearanceBehavior(kMACaptionAppearanceBehaviorUseValue)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceBehavior::use_value()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceBehaviorUseValue : Int64 = 0L
 
@@ -1233,6 +2131,7 @@ pub fn MACaptionAppearanceBehavior::use_content_if_available() -> MACaptionAppea
   MACaptionAppearanceBehavior(kMACaptionAppearanceBehaviorUseContentIfAvailable)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceBehavior::use_content_if_available()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceBehaviorUseContentIfAvailable : Int64 = 1L
 
@@ -1242,6 +2141,7 @@ pub fn MACaptionAppearanceFontStyle::default() -> MACaptionAppearanceFontStyle {
   MACaptionAppearanceFontStyle(kMACaptionAppearanceFontStyleDefault)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceFontStyle::default()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceFontStyleDefault : Int64 = 0L
 
@@ -1251,33 +2151,43 @@ pub fn MACaptionAppearanceFontStyle::monospaced_with_serif() -> MACaptionAppeara
   MACaptionAppearanceFontStyle(kMACaptionAppearanceFontStyleMonospacedWithSerif)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceFontStyle::monospaced_with_serif()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceFontStyleMonospacedWithSerif : Int64 = 1L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancefontstyle/proportionalwithserif
 pub fn MACaptionAppearanceFontStyle::proportional_with_serif() -> MACaptionAppearanceFontStyle {
-  MACaptionAppearanceFontStyle(kMACaptionAppearanceFontStyleProportionalWithSerif)
+  MACaptionAppearanceFontStyle(
+    kMACaptionAppearanceFontStyleProportionalWithSerif,
+  )
 }
 
+///|
 /// Raw value of `MACaptionAppearanceFontStyle::proportional_with_serif()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceFontStyleProportionalWithSerif : Int64 = 2L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancefontstyle/monospacedwithoutserif
 pub fn MACaptionAppearanceFontStyle::monospaced_without_serif() -> MACaptionAppearanceFontStyle {
-  MACaptionAppearanceFontStyle(kMACaptionAppearanceFontStyleMonospacedWithoutSerif)
+  MACaptionAppearanceFontStyle(
+    kMACaptionAppearanceFontStyleMonospacedWithoutSerif,
+  )
 }
 
+///|
 /// Raw value of `MACaptionAppearanceFontStyle::monospaced_without_serif()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceFontStyleMonospacedWithoutSerif : Int64 = 3L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancefontstyle/proportionalwithoutserif
 pub fn MACaptionAppearanceFontStyle::proportional_without_serif() -> MACaptionAppearanceFontStyle {
-  MACaptionAppearanceFontStyle(kMACaptionAppearanceFontStyleProportionalWithoutSerif)
+  MACaptionAppearanceFontStyle(
+    kMACaptionAppearanceFontStyleProportionalWithoutSerif,
+  )
 }
 
+///|
 /// Raw value of `MACaptionAppearanceFontStyle::proportional_without_serif()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceFontStyleProportionalWithoutSerif : Int64 = 4L
 
@@ -1287,6 +2197,7 @@ pub fn MACaptionAppearanceFontStyle::casual() -> MACaptionAppearanceFontStyle {
   MACaptionAppearanceFontStyle(kMACaptionAppearanceFontStyleCasual)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceFontStyle::casual()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceFontStyleCasual : Int64 = 5L
 
@@ -1296,6 +2207,7 @@ pub fn MACaptionAppearanceFontStyle::cursive() -> MACaptionAppearanceFontStyle {
   MACaptionAppearanceFontStyle(kMACaptionAppearanceFontStyleCursive)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceFontStyle::cursive()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceFontStyleCursive : Int64 = 6L
 
@@ -1305,6 +2217,7 @@ pub fn MACaptionAppearanceFontStyle::small_capital() -> MACaptionAppearanceFontS
   MACaptionAppearanceFontStyle(kMACaptionAppearanceFontStyleSmallCapital)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceFontStyle::small_capital()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceFontStyleSmallCapital : Int64 = 7L
 
@@ -1314,6 +2227,7 @@ pub fn MACaptionAppearanceTextEdgeStyle::undefined() -> MACaptionAppearanceTextE
   MACaptionAppearanceTextEdgeStyle(kMACaptionAppearanceTextEdgeStyleUndefined)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceTextEdgeStyle::undefined()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceTextEdgeStyleUndefined : Int64 = 0L
 
@@ -1323,6 +2237,7 @@ pub fn MACaptionAppearanceTextEdgeStyle::none() -> MACaptionAppearanceTextEdgeSt
   MACaptionAppearanceTextEdgeStyle(kMACaptionAppearanceTextEdgeStyleNone)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceTextEdgeStyle::none()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceTextEdgeStyleNone : Int64 = 1L
 
@@ -1332,6 +2247,7 @@ pub fn MACaptionAppearanceTextEdgeStyle::raised() -> MACaptionAppearanceTextEdge
   MACaptionAppearanceTextEdgeStyle(kMACaptionAppearanceTextEdgeStyleRaised)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceTextEdgeStyle::raised()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceTextEdgeStyleRaised : Int64 = 2L
 
@@ -1341,6 +2257,7 @@ pub fn MACaptionAppearanceTextEdgeStyle::depressed() -> MACaptionAppearanceTextE
   MACaptionAppearanceTextEdgeStyle(kMACaptionAppearanceTextEdgeStyleDepressed)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceTextEdgeStyle::depressed()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceTextEdgeStyleDepressed : Int64 = 3L
 
@@ -1350,6 +2267,7 @@ pub fn MACaptionAppearanceTextEdgeStyle::uniform() -> MACaptionAppearanceTextEdg
   MACaptionAppearanceTextEdgeStyle(kMACaptionAppearanceTextEdgeStyleUniform)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceTextEdgeStyle::uniform()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceTextEdgeStyleUniform : Int64 = 4L
 
@@ -1359,6 +2277,7 @@ pub fn MACaptionAppearanceTextEdgeStyle::drop_shadow() -> MACaptionAppearanceTex
   MACaptionAppearanceTextEdgeStyle(kMACaptionAppearanceTextEdgeStyleDropShadow)
 }
 
+///|
 /// Raw value of `MACaptionAppearanceTextEdgeStyle::drop_shadow()` (usable as a `match` pattern on `.0`).
 pub let kMACaptionAppearanceTextEdgeStyleDropShadow : Int64 = 5L
 
@@ -1372,7 +2291,13 @@ pub let kMACaptionAppearanceTextEdgeStyleDropShadow : Int64 = 5L
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamediacharacteristicdescribesmusicandsoundforaccessibility
 pub fn ma_media_characteristic_describes_music_and_sound_for_accessibility() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"MAMediaCharacteristicDescribesMusicAndSoundForAccessibility").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"MAMediaCharacteristicDescribesMusicAndSoundForAccessibility",
+      ).as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -1385,12 +2310,20 @@ pub fn ma_media_characteristic_describes_music_and_sound_for_accessibility() -> 
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamediacharacteristictranscribesspokendialogforaccessibility
 pub fn ma_media_characteristic_transcribes_spoken_dialog_for_accessibility() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"MAMediaCharacteristicTranscribesSpokenDialogForAccessibility").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"MAMediaCharacteristicTranscribesSpokenDialogForAccessibility",
+      ).as_ptr(),
+    ),
+  )
 }
 
 ///|
 #borrow(strings)
-extern "C" fn objc2_cfp_ma_caption_appearance_did_display_captions(strings : @CoreFoundation.CFArray) -> Unit = "MACaptionAppearanceDidDisplayCaptions"
+extern "C" fn objc2_cfp_ma_caption_appearance_did_display_captions(
+  strings : @CoreFoundation.CFArray,
+) -> Unit = "MACaptionAppearanceDidDisplayCaptions"
 
 ///|
 /// Called by clients to inform accessibility products that captions have been displayed onscreen.
@@ -1399,15 +2332,21 @@ extern "C" fn objc2_cfp_ma_caption_appearance_did_display_captions(strings : @Co
 /// - `strings`: An array of CFStringRef or CFAttributedStringRef objects that represent the text that is being displayed. An empty array is used to indicate that no captions are being displayed.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancediddisplaycaptions(_:)
-pub fn[S : @CoreFoundation.AsCFArray] ma_caption_appearance_did_display_captions(strings : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ma_caption_appearance_did_display_captions(
+  strings : S,
+) -> Unit {
   let strings = strings.as_cfarray()
   objc2_cfp_ma_caption_appearance_did_display_captions(strings)
 }
 
 ///|
 #borrow(language)
-extern "C" fn objc2_ffi_ma_caption_appearance_add_selected_language(domain : Int64, language : @CoreFoundation.CFString) -> Bool = "MACaptionAppearanceAddSelectedLanguage"
+extern "C" fn objc2_ffi_ma_caption_appearance_add_selected_language(
+  domain : Int64,
+  language : @CoreFoundation.CFString,
+) -> Bool = "MACaptionAppearanceAddSelectedLanguage"
 
+///|
 /// Adds a user's selected caption language to stack of languages.
 ///
 /// Parameters:
@@ -1428,14 +2367,23 @@ extern "C" fn objc2_ffi_ma_caption_appearance_add_selected_language(domain : Int
 /// </code>
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearanceaddselectedlanguage(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_add_selected_language(domain : MACaptionAppearanceDomain, language : S) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_add_selected_language(
+  domain : MACaptionAppearanceDomain,
+  language : S,
+) -> Bool {
   let language = language.as_cfstring()
-  objc2_ffi_ma_caption_appearance_add_selected_language(@Objc2Runtime.enum_to_i64(domain), language)
+  objc2_ffi_ma_caption_appearance_add_selected_language(
+    @Objc2Runtime.enum_to_i64(domain),
+    language,
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ma_caption_appearance_copy_selected_languages(domain : Int64) -> @CoreFoundation.CFArray = "MACaptionAppearanceCopySelectedLanguages"
+extern "C" fn objc2_ffi_ma_caption_appearance_copy_selected_languages(
+  domain : Int64,
+) -> @CoreFoundation.CFArray = "MACaptionAppearanceCopySelectedLanguages"
 
+///|
 /// Copies the user's preferred caption languages.
 ///
 /// Parameters:
@@ -1446,13 +2394,22 @@ extern "C" fn objc2_ffi_ma_caption_appearance_copy_selected_languages(domain : I
 /// Languages added using MACaptionAppearanceAddSelectedLanguage are normalized, and thus the contents of this array may have slightly different strings than those passed into MACaptionAppearanceAddSelectedLanguage.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancecopyselectedlanguages(_:)
-pub fn ma_caption_appearance_copy_selected_languages(domain : MACaptionAppearanceDomain) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_caption_appearance_copy_selected_languages(@Objc2Runtime.enum_to_i64(domain)))
+pub fn ma_caption_appearance_copy_selected_languages(
+  domain : MACaptionAppearanceDomain,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_caption_appearance_copy_selected_languages(
+      @Objc2Runtime.enum_to_i64(domain),
+    ),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ma_caption_appearance_get_display_type(domain : Int64) -> Int64 = "MACaptionAppearanceGetDisplayType"
+extern "C" fn objc2_ffi_ma_caption_appearance_get_display_type(
+  domain : Int64,
+) -> Int64 = "MACaptionAppearanceGetDisplayType"
 
+///|
 /// User preference representing what type of captions should be displayed
 ///
 /// Parameters:
@@ -1461,13 +2418,24 @@ extern "C" fn objc2_ffi_ma_caption_appearance_get_display_type(domain : Int64) -
 /// Returns: User preference representing what type of captions should be displayed. See @link MACaptionAppearanceDisplayType @/link.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancegetdisplaytype(_:)
-pub fn ma_caption_appearance_get_display_type(domain : MACaptionAppearanceDomain) -> MACaptionAppearanceDisplayType {
-  (@Objc2Runtime.enum_from_i64(objc2_ffi_ma_caption_appearance_get_display_type(@Objc2Runtime.enum_to_i64(domain))) : MACaptionAppearanceDisplayType)
+pub fn ma_caption_appearance_get_display_type(
+  domain : MACaptionAppearanceDomain,
+) -> MACaptionAppearanceDisplayType {
+  (
+    @Objc2Runtime.enum_from_i64(
+      objc2_ffi_ma_caption_appearance_get_display_type(
+        @Objc2Runtime.enum_to_i64(domain),
+      ),
+    ) : MACaptionAppearanceDisplayType)
 }
 
 ///|
-extern "C" fn objc2_ffi_ma_caption_appearance_set_display_type(domain : Int64, display_type : Int64) -> Unit = "MACaptionAppearanceSetDisplayType"
+extern "C" fn objc2_ffi_ma_caption_appearance_set_display_type(
+  domain : Int64,
+  display_type : Int64,
+) -> Unit = "MACaptionAppearanceSetDisplayType"
 
+///|
 /// User preference representing what type of captions should be displayed
 ///
 /// Parameters:
@@ -1475,13 +2443,22 @@ extern "C" fn objc2_ffi_ma_caption_appearance_set_display_type(domain : Int64, d
 /// - `displayType`: Captions display type, see  @link MACaptionAppearanceDisplayType @/link.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancesetdisplaytype(_:_:)
-pub fn ma_caption_appearance_set_display_type(domain : MACaptionAppearanceDomain, display_type : MACaptionAppearanceDisplayType) -> Unit {
-  objc2_ffi_ma_caption_appearance_set_display_type(@Objc2Runtime.enum_to_i64(domain), @Objc2Runtime.enum_to_i64(display_type))
+pub fn ma_caption_appearance_set_display_type(
+  domain : MACaptionAppearanceDomain,
+  display_type : MACaptionAppearanceDisplayType,
+) -> Unit {
+  objc2_ffi_ma_caption_appearance_set_display_type(
+    @Objc2Runtime.enum_to_i64(domain),
+    @Objc2Runtime.enum_to_i64(display_type),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ma_caption_appearance_copy_preferred_captioning_media_characteristics(domain : Int64) -> @CoreFoundation.CFArray = "MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics"
+extern "C" fn objc2_ffi_ma_caption_appearance_copy_preferred_captioning_media_characteristics(
+  domain : Int64,
+) -> @CoreFoundation.CFArray = "MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics"
 
+///|
 /// User preference for captioning media characteristic
 ///
 /// Parameters:
@@ -1490,13 +2467,22 @@ extern "C" fn objc2_ffi_ma_caption_appearance_copy_preferred_captioning_media_ch
 /// Returns: An array containing the preferred order of media characteristics for captions.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancecopypreferredcaptioningmediacharacteristics(_:)
-pub fn ma_caption_appearance_copy_preferred_captioning_media_characteristics(domain : MACaptionAppearanceDomain) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_caption_appearance_copy_preferred_captioning_media_characteristics(@Objc2Runtime.enum_to_i64(domain)))
+pub fn ma_caption_appearance_copy_preferred_captioning_media_characteristics(
+  domain : MACaptionAppearanceDomain,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_caption_appearance_copy_preferred_captioning_media_characteristics(
+      @Objc2Runtime.enum_to_i64(domain),
+    ),
+  )
 }
 
 ///|
-extern "C" fn objc2_ffi_ma_caption_appearance_is_customized(domain : Int64) -> Bool = "objc2_MACaptionAppearanceIsCustomized"
+extern "C" fn objc2_ffi_ma_caption_appearance_is_customized(
+  domain : Int64,
+) -> Bool = "objc2_MACaptionAppearanceIsCustomized"
 
+///|
 /// Provides a boolean indicating if the currently-active style has been customized by the user. This is useful for some clients who may need different fallback strategies for customized styles vs system-default styles.
 ///
 /// Parameters:
@@ -1507,16 +2493,29 @@ extern "C" fn objc2_ffi_ma_caption_appearance_is_customized(domain : Int64) -> B
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearanceiscustomized(_:)
-pub fn ma_caption_appearance_is_customized(domain : MACaptionAppearanceDomain) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ma_caption_appearance_is_customized", b"MACaptionAppearanceIsCustomized")
-  @Objc2Runtime.require_os("ma_caption_appearance_is_customized", 150000, 180000, 180000, 110000, 20000, 180000)
-  objc2_ffi_ma_caption_appearance_is_customized(@Objc2Runtime.enum_to_i64(domain))
+pub fn ma_caption_appearance_is_customized(
+  domain : MACaptionAppearanceDomain,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ma_caption_appearance_is_customized", b"MACaptionAppearanceIsCustomized",
+  )
+  @Objc2Runtime.require_os(
+    "ma_caption_appearance_is_customized", 150000, 180000, 180000, 110000, 20000,
+    180000,
+  )
+  objc2_ffi_ma_caption_appearance_is_customized(
+    @Objc2Runtime.enum_to_i64(domain),
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_copy_foreground_color(domain : Int64, behavior : Bytes) -> @CoreGraphics.CGColor = "objc2_MACaptionAppearanceCopyForegroundColor"
+extern "C" fn objc2_ffi_ma_caption_appearance_copy_foreground_color(
+  domain : Int64,
+  behavior : Bytes,
+) -> @CoreGraphics.CGColor = "objc2_MACaptionAppearanceCopyForegroundColor"
 
+///|
 /// User preference for foreground/text color.
 ///
 /// Parameters:
@@ -1526,18 +2525,36 @@ extern "C" fn objc2_ffi_ma_caption_appearance_copy_foreground_color(domain : Int
 /// Returns: User preference for foreground/text color.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancecopyforegroundcolor(_:_:)
-pub fn ma_caption_appearance_copy_foreground_color(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_copy_foreground_color(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_caption_appearance_copy_foreground_color(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_caption_appearance_copy_foreground_color(
+      @Objc2Runtime.enum_to_i64(domain),
+      objc2_behavior_buf,
+    ),
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_copy_background_color(domain : Int64, behavior : Bytes) -> @CoreGraphics.CGColor = "objc2_MACaptionAppearanceCopyBackgroundColor"
+extern "C" fn objc2_ffi_ma_caption_appearance_copy_background_color(
+  domain : Int64,
+  behavior : Bytes,
+) -> @CoreGraphics.CGColor = "objc2_MACaptionAppearanceCopyBackgroundColor"
 
+///|
 /// User preference for background color.
 ///
 /// The background color is the color behind each caption glyph.
@@ -1549,18 +2566,36 @@ extern "C" fn objc2_ffi_ma_caption_appearance_copy_background_color(domain : Int
 /// Returns: User preference for background color.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancecopybackgroundcolor(_:_:)
-pub fn ma_caption_appearance_copy_background_color(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_copy_background_color(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_caption_appearance_copy_background_color(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_caption_appearance_copy_background_color(
+      @Objc2Runtime.enum_to_i64(domain),
+      objc2_behavior_buf,
+    ),
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_copy_window_color(domain : Int64, behavior : Bytes) -> @CoreGraphics.CGColor = "objc2_MACaptionAppearanceCopyWindowColor"
+extern "C" fn objc2_ffi_ma_caption_appearance_copy_window_color(
+  domain : Int64,
+  behavior : Bytes,
+) -> @CoreGraphics.CGColor = "objc2_MACaptionAppearanceCopyWindowColor"
 
+///|
 /// User preference for window color.
 ///
 /// The window color is the color of a box behind all of the caption glyphs.
@@ -1572,18 +2607,36 @@ extern "C" fn objc2_ffi_ma_caption_appearance_copy_window_color(domain : Int64, 
 /// Returns: User preference for window color.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancecopywindowcolor(_:_:)
-pub fn ma_caption_appearance_copy_window_color(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_copy_window_color(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_caption_appearance_copy_window_color(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_caption_appearance_copy_window_color(
+      @Objc2Runtime.enum_to_i64(domain),
+      objc2_behavior_buf,
+    ),
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_get_foreground_opacity(domain : Int64, behavior : Bytes) -> Double = "objc2_MACaptionAppearanceGetForegroundOpacity"
+extern "C" fn objc2_ffi_ma_caption_appearance_get_foreground_opacity(
+  domain : Int64,
+  behavior : Bytes,
+) -> Double = "objc2_MACaptionAppearanceGetForegroundOpacity"
 
+///|
 /// User preference for foreground opacity.
 ///
 /// Parameters:
@@ -1593,18 +2646,34 @@ extern "C" fn objc2_ffi_ma_caption_appearance_get_foreground_opacity(domain : In
 /// Returns: User preference for foreground opacity.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancegetforegroundopacity(_:_:)
-pub fn ma_caption_appearance_get_foreground_opacity(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?) -> Double {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_get_foreground_opacity(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+) -> Double {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  objc2_ffi_ma_caption_appearance_get_foreground_opacity(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf)
+  objc2_ffi_ma_caption_appearance_get_foreground_opacity(
+    @Objc2Runtime.enum_to_i64(domain),
+    objc2_behavior_buf,
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_get_background_opacity(domain : Int64, behavior : Bytes) -> Double = "objc2_MACaptionAppearanceGetBackgroundOpacity"
+extern "C" fn objc2_ffi_ma_caption_appearance_get_background_opacity(
+  domain : Int64,
+  behavior : Bytes,
+) -> Double = "objc2_MACaptionAppearanceGetBackgroundOpacity"
 
+///|
 /// User preference for background opacity.
 ///
 /// Parameters:
@@ -1614,18 +2683,34 @@ extern "C" fn objc2_ffi_ma_caption_appearance_get_background_opacity(domain : In
 /// Returns: User preference for background opacity.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancegetbackgroundopacity(_:_:)
-pub fn ma_caption_appearance_get_background_opacity(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?) -> Double {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_get_background_opacity(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+) -> Double {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  objc2_ffi_ma_caption_appearance_get_background_opacity(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf)
+  objc2_ffi_ma_caption_appearance_get_background_opacity(
+    @Objc2Runtime.enum_to_i64(domain),
+    objc2_behavior_buf,
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_get_window_opacity(domain : Int64, behavior : Bytes) -> Double = "objc2_MACaptionAppearanceGetWindowOpacity"
+extern "C" fn objc2_ffi_ma_caption_appearance_get_window_opacity(
+  domain : Int64,
+  behavior : Bytes,
+) -> Double = "objc2_MACaptionAppearanceGetWindowOpacity"
 
+///|
 /// User preference for window opacity.
 ///
 /// Parameters:
@@ -1635,18 +2720,34 @@ extern "C" fn objc2_ffi_ma_caption_appearance_get_window_opacity(domain : Int64,
 /// Returns: User preference for window opacity.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancegetwindowopacity(_:_:)
-pub fn ma_caption_appearance_get_window_opacity(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?) -> Double {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_get_window_opacity(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+) -> Double {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  objc2_ffi_ma_caption_appearance_get_window_opacity(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf)
+  objc2_ffi_ma_caption_appearance_get_window_opacity(
+    @Objc2Runtime.enum_to_i64(domain),
+    objc2_behavior_buf,
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_get_window_rounded_corner_radius(domain : Int64, behavior : Bytes) -> Double = "objc2_MACaptionAppearanceGetWindowRoundedCornerRadius"
+extern "C" fn objc2_ffi_ma_caption_appearance_get_window_rounded_corner_radius(
+  domain : Int64,
+  behavior : Bytes,
+) -> Double = "objc2_MACaptionAppearanceGetWindowRoundedCornerRadius"
 
+///|
 /// User preference for caption-window corner radius.
 ///
 /// Parameters:
@@ -1656,18 +2757,35 @@ extern "C" fn objc2_ffi_ma_caption_appearance_get_window_rounded_corner_radius(d
 /// Returns: User preference for caption-window corner radius.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancegetwindowroundedcornerradius(_:_:)
-pub fn ma_caption_appearance_get_window_rounded_corner_radius(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?) -> Double {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_get_window_rounded_corner_radius(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+) -> Double {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  objc2_ffi_ma_caption_appearance_get_window_rounded_corner_radius(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf)
+  objc2_ffi_ma_caption_appearance_get_window_rounded_corner_radius(
+    @Objc2Runtime.enum_to_i64(domain),
+    objc2_behavior_buf,
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_copy_font_descriptor_for_style(domain : Int64, behavior : Bytes, font_style : Int64) -> @CoreText.CTFontDescriptor = "objc2_MACaptionAppearanceCopyFontDescriptorForStyle"
+extern "C" fn objc2_ffi_ma_caption_appearance_copy_font_descriptor_for_style(
+  domain : Int64,
+  behavior : Bytes,
+  font_style : Int64,
+) -> @CoreText.CTFontDescriptor = "objc2_MACaptionAppearanceCopyFontDescriptorForStyle"
 
+///|
 /// User font preference for the specified style.
 ///
 /// Parameters:
@@ -1678,18 +2796,38 @@ extern "C" fn objc2_ffi_ma_caption_appearance_copy_font_descriptor_for_style(dom
 /// Returns: User font preference for the specified style.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancecopyfontdescriptorforstyle(_:_:_:)
-pub fn ma_caption_appearance_copy_font_descriptor_for_style(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?, font_style : MACaptionAppearanceFontStyle) -> @Objc2Runtime.CFRetained[@CoreText.CTFontDescriptor]? {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_copy_font_descriptor_for_style(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+  font_style : MACaptionAppearanceFontStyle,
+) -> @Objc2Runtime.CFRetained[@CoreText.CTFontDescriptor]? {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_caption_appearance_copy_font_descriptor_for_style(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf, @Objc2Runtime.enum_to_i64(font_style)))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_caption_appearance_copy_font_descriptor_for_style(
+      @Objc2Runtime.enum_to_i64(domain),
+      objc2_behavior_buf,
+      @Objc2Runtime.enum_to_i64(font_style),
+    ),
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_get_relative_character_size(domain : Int64, behavior : Bytes) -> Double = "objc2_MACaptionAppearanceGetRelativeCharacterSize"
+extern "C" fn objc2_ffi_ma_caption_appearance_get_relative_character_size(
+  domain : Int64,
+  behavior : Bytes,
+) -> Double = "objc2_MACaptionAppearanceGetRelativeCharacterSize"
 
+///|
 /// User preference for font scaling.
 ///
 /// Parameters:
@@ -1699,18 +2837,34 @@ extern "C" fn objc2_ffi_ma_caption_appearance_get_relative_character_size(domain
 /// Returns: User font scaling preference for the specified style.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancegetrelativecharactersize(_:_:)
-pub fn ma_caption_appearance_get_relative_character_size(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?) -> Double {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_get_relative_character_size(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+) -> Double {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  objc2_ffi_ma_caption_appearance_get_relative_character_size(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf)
+  objc2_ffi_ma_caption_appearance_get_relative_character_size(
+    @Objc2Runtime.enum_to_i64(domain),
+    objc2_behavior_buf,
+  )
 }
 
 ///|
 #borrow(behavior)
-extern "C" fn objc2_ffi_ma_caption_appearance_get_text_edge_style(domain : Int64, behavior : Bytes) -> Int64 = "objc2_MACaptionAppearanceGetTextEdgeStyle"
+extern "C" fn objc2_ffi_ma_caption_appearance_get_text_edge_style(
+  domain : Int64,
+  behavior : Bytes,
+) -> Int64 = "objc2_MACaptionAppearanceGetTextEdgeStyle"
 
+///|
 /// User preference for text edge style.
 ///
 /// Parameters:
@@ -1720,17 +2874,33 @@ extern "C" fn objc2_ffi_ma_caption_appearance_get_text_edge_style(domain : Int64
 /// Returns: User preference for text edge style.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancegettextedgestyle(_:_:)
-pub fn ma_caption_appearance_get_text_edge_style(domain : MACaptionAppearanceDomain, behavior : Ref[MACaptionAppearanceBehavior]?) -> MACaptionAppearanceTextEdgeStyle {
-  let objc2_behavior_raw = behavior.map(fn(r) { Ref(@Objc2Runtime.enum_to_i64(r.val)) })
+pub fn ma_caption_appearance_get_text_edge_style(
+  domain : MACaptionAppearanceDomain,
+  behavior : Ref[MACaptionAppearanceBehavior]?,
+) -> MACaptionAppearanceTextEdgeStyle {
+  let objc2_behavior_raw = behavior.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val))
+  })
   let objc2_behavior_buf = @Objc2Runtime.ref_opt_i64_buf(objc2_behavior_raw)
-  defer (match (behavior, objc2_behavior_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior); _ => () })
+  defer (match (behavior, objc2_behavior_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (@Objc2Runtime.enum_from_i64(w.val) : MACaptionAppearanceBehavior)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_i64_back(objc2_behavior_buf, objc2_behavior_raw)
-  (@Objc2Runtime.enum_from_i64(objc2_ffi_ma_caption_appearance_get_text_edge_style(@Objc2Runtime.enum_to_i64(domain), objc2_behavior_buf)) : MACaptionAppearanceTextEdgeStyle)
+  (
+    @Objc2Runtime.enum_from_i64(
+      objc2_ffi_ma_caption_appearance_get_text_edge_style(
+        @Objc2Runtime.enum_to_i64(domain),
+        objc2_behavior_buf,
+      ),
+    ) : MACaptionAppearanceTextEdgeStyle)
 }
 
 ///|
 extern "C" fn objc2_ffi_ma_caption_appearance_copy_profile_ids() -> @CoreFoundation.CFArray = "objc2_MACaptionAppearanceCopyProfileIDs"
 
+///|
 /// Copies all system and user defined profiles, each represented by a CFString containing a non-human-readable ID
 ///
 /// Returns: An array of strings where each string represents a unique caption profile ID.
@@ -1738,10 +2908,19 @@ extern "C" fn objc2_ffi_ma_caption_appearance_copy_profile_ids() -> @CoreFoundat
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancecopyprofileids()
-pub fn ma_caption_appearance_copy_profile_ids() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ma_caption_appearance_copy_profile_ids", b"MACaptionAppearanceCopyProfileIDs")
-  @Objc2Runtime.require_os("ma_caption_appearance_copy_profile_ids", 260000, 260000, 260000, 260000, 260000, 260000)
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_caption_appearance_copy_profile_ids())
+pub fn ma_caption_appearance_copy_profile_ids() -> @Objc2Runtime.CFRetained[
+  @CoreFoundation.CFArray,
+]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ma_caption_appearance_copy_profile_ids", b"MACaptionAppearanceCopyProfileIDs",
+  )
+  @Objc2Runtime.require_os(
+    "ma_caption_appearance_copy_profile_ids", 260000, 260000, 260000, 260000, 260000,
+    260000,
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_caption_appearance_copy_profile_ids(),
+  )
 }
 
 ///|
@@ -1753,20 +2932,30 @@ pub fn ma_caption_appearance_copy_profile_ids() -> @Objc2Runtime.CFRetained[@Cor
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancesetactiveprofileid(_:)
-pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_set_active_profile_id(profile_id : S) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_set_active_profile_id(
+  profile_id : S,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let profile_id = profile_id.as_cfstring()
-  @Objc2Runtime.require_symbol("ma_caption_appearance_set_active_profile_id", b"MACaptionAppearanceSetActiveProfileID")
-  @Objc2Runtime.require_os("ma_caption_appearance_set_active_profile_id", 260000, 260000, 260000, 260000, 260000, 260000)
+  @Objc2Runtime.require_symbol(
+    "ma_caption_appearance_set_active_profile_id", b"MACaptionAppearanceSetActiveProfileID",
+  )
+  @Objc2Runtime.require_os(
+    "ma_caption_appearance_set_active_profile_id", 260000, 260000, 260000, 260000,
+    260000, 260000,
+  )
   objc2_guarded_ma_caption_appearance_set_active_profile_id(profile_id)
 }
 
 ///|
 #borrow(profile_id)
-extern "C" fn objc2_guarded_ma_caption_appearance_set_active_profile_id(profile_id : @CoreFoundation.CFString) -> Unit = "objc2_MACaptionAppearanceSetActiveProfileID"
+extern "C" fn objc2_guarded_ma_caption_appearance_set_active_profile_id(
+  profile_id : @CoreFoundation.CFString,
+) -> Unit = "objc2_MACaptionAppearanceSetActiveProfileID"
 
 ///|
 extern "C" fn objc2_ffi_ma_caption_appearance_copy_active_profile_id() -> @CoreFoundation.CFString = "objc2_MACaptionAppearanceCopyActiveProfileID"
 
+///|
 /// Gets the currently-selected caption drawing profileID system wide.
 ///
 /// Returns: The currently-selected profileID.
@@ -1774,16 +2963,28 @@ extern "C" fn objc2_ffi_ma_caption_appearance_copy_active_profile_id() -> @CoreF
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancecopyactiveprofileid()
-pub fn ma_caption_appearance_copy_active_profile_id() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ma_caption_appearance_copy_active_profile_id", b"MACaptionAppearanceCopyActiveProfileID")
-  @Objc2Runtime.require_os("ma_caption_appearance_copy_active_profile_id", 260000, 260000, 260000, 260000, 260000, 260000)
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_caption_appearance_copy_active_profile_id())
+pub fn ma_caption_appearance_copy_active_profile_id() -> @Objc2Runtime.CFRetained[
+  @CoreFoundation.CFString,
+]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ma_caption_appearance_copy_active_profile_id", b"MACaptionAppearanceCopyActiveProfileID",
+  )
+  @Objc2Runtime.require_os(
+    "ma_caption_appearance_copy_active_profile_id", 260000, 260000, 260000, 260000,
+    260000, 260000,
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_caption_appearance_copy_active_profile_id(),
+  )
 }
 
 ///|
 #borrow(profile_id)
-extern "C" fn objc2_ffi_ma_caption_appearance_copy_profile_name(profile_id : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_MACaptionAppearanceCopyProfileName"
+extern "C" fn objc2_ffi_ma_caption_appearance_copy_profile_name(
+  profile_id : @CoreFoundation.CFString,
+) -> @CoreFoundation.CFString = "objc2_MACaptionAppearanceCopyProfileName"
 
+///|
 /// Copies the human-readable name of a profileID
 ///
 /// Parameters:
@@ -1794,11 +2995,20 @@ extern "C" fn objc2_ffi_ma_caption_appearance_copy_profile_name(profile_id : @Co
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearancecopyprofilename(_:)
-pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_copy_profile_name(profile_id : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_copy_profile_name(
+  profile_id : S,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let profile_id = profile_id.as_cfstring()
-  @Objc2Runtime.require_symbol("ma_caption_appearance_copy_profile_name", b"MACaptionAppearanceCopyProfileName")
-  @Objc2Runtime.require_os("ma_caption_appearance_copy_profile_name", 260000, 260000, 260000, 260000, 260000, 260000)
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_caption_appearance_copy_profile_name(profile_id))
+  @Objc2Runtime.require_symbol(
+    "ma_caption_appearance_copy_profile_name", b"MACaptionAppearanceCopyProfileName",
+  )
+  @Objc2Runtime.require_os(
+    "ma_caption_appearance_copy_profile_name", 260000, 260000, 260000, 260000, 260000,
+    260000,
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_caption_appearance_copy_profile_name(profile_id),
+  )
 }
 
 ///|
@@ -1811,51 +3021,89 @@ pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_copy_profile_name(p
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/macaptionappearanceexecuteblockforprofileid(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_execute_block_for_profile_id(profile_id : S, a_block : () -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_execute_block_for_profile_id(
+  profile_id : S,
+  a_block : () -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let profile_id = profile_id.as_cfstring()
-  @Objc2Runtime.require_symbol("ma_caption_appearance_execute_block_for_profile_id", b"MACaptionAppearanceExecuteBlockForProfileID")
-  @Objc2Runtime.require_os("ma_caption_appearance_execute_block_for_profile_id", 260000, 260000, 260000, 260000, 260000, 260000)
-  ma_caption_appearance_execute_block_for_profile_id_raw(profile_id, @Objc2Runtime.block_void(a_block).unwrap())
+  @Objc2Runtime.require_symbol(
+    "ma_caption_appearance_execute_block_for_profile_id", b"MACaptionAppearanceExecuteBlockForProfileID",
+  )
+  @Objc2Runtime.require_os(
+    "ma_caption_appearance_execute_block_for_profile_id", 260000, 260000, 260000,
+    260000, 260000, 260000,
+  )
+  ma_caption_appearance_execute_block_for_profile_id_raw(
+    profile_id,
+    @Objc2Runtime.block_void(a_block).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `ma_caption_appearance_execute_block_for_profile_id`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_execute_block_for_profile_id_raw(profile_id : S, a_block : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_execute_block_for_profile_id_raw(
+  profile_id : S,
+  a_block : @Objc2Runtime.Block,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let profile_id = profile_id.as_cfstring()
-  @Objc2Runtime.require_symbol("ma_caption_appearance_execute_block_for_profile_id_raw", b"MACaptionAppearanceExecuteBlockForProfileID")
-  @Objc2Runtime.require_os("ma_caption_appearance_execute_block_for_profile_id_raw", 260000, 260000, 260000, 260000, 260000, 260000)
-  objc2_guarded_ma_caption_appearance_execute_block_for_profile_id_raw(profile_id, a_block)
+  @Objc2Runtime.require_symbol(
+    "ma_caption_appearance_execute_block_for_profile_id_raw", b"MACaptionAppearanceExecuteBlockForProfileID",
+  )
+  @Objc2Runtime.require_os(
+    "ma_caption_appearance_execute_block_for_profile_id_raw", 260000, 260000, 260000,
+    260000, 260000, 260000,
+  )
+  objc2_guarded_ma_caption_appearance_execute_block_for_profile_id_raw(
+    profile_id, a_block,
+  )
 }
 
 ///|
 #borrow(profile_id, a_block)
-extern "C" fn objc2_guarded_ma_caption_appearance_execute_block_for_profile_id_raw(profile_id : @CoreFoundation.CFString, a_block : @Objc2Runtime.Block) -> Unit = "objc2_MACaptionAppearanceExecuteBlockForProfileID"
+extern "C" fn objc2_guarded_ma_caption_appearance_execute_block_for_profile_id_raw(
+  profile_id : @CoreFoundation.CFString,
+  a_block : @Objc2Runtime.Block,
+) -> Unit = "objc2_MACaptionAppearanceExecuteBlockForProfileID"
 
 ///|
 /// A media characteristic that indicates that a track or media selection option includes audible content that descries a video for accessibility.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamediacharacteristicdescribesvideoforaccessibility
 pub fn ma_media_characteristic_describes_video_for_accessibility() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"MAMediaCharacteristicDescribesVideoForAccessibility").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"MAMediaCharacteristicDescribesVideoForAccessibility",
+      ).as_ptr(),
+    ),
+  )
 }
 
 ///|
 extern "C" fn objc2_ffi_ma_audible_media_copy_preferred_characteristics() -> @CoreFoundation.CFArray = "MAAudibleMediaCopyPreferredCharacteristics"
 
+///|
 /// User preference for audible media characteristic
 ///
 /// Returns: An array containing the preferred order of media characteristics for audible media.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maaudiblemediacopypreferredcharacteristics()
-pub fn ma_audible_media_copy_preferred_characteristics() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_audible_media_copy_preferred_characteristics())
+pub fn ma_audible_media_copy_preferred_characteristics() -> @Objc2Runtime.CFRetained[
+  @CoreFoundation.CFArray,
+]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_audible_media_copy_preferred_characteristics(),
+  )
 }
 
 ///|
 #borrow(url)
-extern "C" fn objc2_ffi_ma_image_captioning_copy_caption(url : @CoreFoundation.CFURL) -> @CoreFoundation.CFString = "objc2_MAImageCaptioningCopyCaption"
+extern "C" fn objc2_ffi_ma_image_captioning_copy_caption(
+  url : @CoreFoundation.CFURL,
+) -> @CoreFoundation.CFString = "objc2_MAImageCaptioningCopyCaption"
 
+///|
 /// Returns an accessibility caption from an image's metadata.
 ///
 /// Parameters:
@@ -1868,8 +3116,12 @@ extern "C" fn objc2_ffi_ma_image_captioning_copy_caption(url : @CoreFoundation.C
 /// This checks for XMP metadata field: Iptc4xmpExt:AOContentDescription.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maimagecaptioningcopycaption(_:_:)
-fn objc2_ce_ma_image_captioning_copy_caption(url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_image_captioning_copy_caption(url))
+fn objc2_ce_ma_image_captioning_copy_caption(
+  url : @CoreFoundation.CFURL,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_image_captioning_copy_caption(url),
+  )
 }
 
 ///|
@@ -1887,7 +3139,9 @@ fn objc2_ce_ma_image_captioning_copy_caption(url : @CoreFoundation.CFURL) -> @Ob
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maimagecaptioningcopycaption(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ma_image_captioning_copy_caption(url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn ma_image_captioning_copy_caption(
+  url : @CoreFoundation.CFURL,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let objc2_v = objc2_ce_ma_image_captioning_copy_caption(url)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -1895,8 +3149,12 @@ pub fn ma_image_captioning_copy_caption(url : @CoreFoundation.CFURL) -> @Objc2Ru
 
 ///|
 #borrow(url, string)
-extern "C" fn objc2_ffi_ma_image_captioning_set_caption(url : @CoreFoundation.CFURL, string : @CoreFoundation.CFString) -> Bool = "objc2_MAImageCaptioningSetCaption"
+extern "C" fn objc2_ffi_ma_image_captioning_set_caption(
+  url : @CoreFoundation.CFURL,
+  string : @CoreFoundation.CFString,
+) -> Bool = "objc2_MAImageCaptioningSetCaption"
 
+///|
 /// Sets the accessibility caption into an image's metadata.
 ///
 /// Parameters:
@@ -1910,7 +3168,10 @@ extern "C" fn objc2_ffi_ma_image_captioning_set_caption(url : @CoreFoundation.CF
 /// This sets the XMP metadata field: Iptc4xmpExt:AOContentDescription.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maimagecaptioningsetcaption(_:_:_:)
-fn objc2_ce_ma_image_captioning_set_caption(url : @CoreFoundation.CFURL, string : @CoreFoundation.CFString?) -> Bool {
+fn objc2_ce_ma_image_captioning_set_caption(
+  url : @CoreFoundation.CFURL,
+  string : @CoreFoundation.CFString?,
+) -> Bool {
   let objc2_string_raw = match string {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
@@ -1934,7 +3195,10 @@ fn objc2_ce_ma_image_captioning_set_caption(url : @CoreFoundation.CFURL, string 
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maimagecaptioningsetcaption(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ma_image_captioning_set_caption(url : @CoreFoundation.CFURL, string : @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn ma_image_captioning_set_caption(
+  url : @CoreFoundation.CFURL,
+  string : @CoreFoundation.CFString?,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_v = objc2_ce_ma_image_captioning_set_caption(url, string)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -1943,6 +3207,7 @@ pub fn ma_image_captioning_set_caption(url : @CoreFoundation.CFURL, string : @Co
 ///|
 extern "C" fn objc2_ffi_ma_image_captioning_copy_metadata_tag_path() -> @CoreFoundation.CFString = "MAImageCaptioningCopyMetadataTagPath"
 
+///|
 /// Returns the metadata tagpath for this key.
 /// This tag path can be used to copy metadata directly using CGImageMetadataCopyTagWithPath from the CGImageMetadataRef, for example.
 ///
@@ -1951,8 +3216,12 @@ extern "C" fn objc2_ffi_ma_image_captioning_copy_metadata_tag_path() -> @CoreFou
 /// This returns the appropriate metadata tag path to be used.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/maimagecaptioningcopymetadatatagpath()
-pub fn ma_image_captioning_copy_metadata_tag_path() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ma_image_captioning_copy_metadata_tag_path())
+pub fn ma_image_captioning_copy_metadata_tag_path() -> @Objc2Runtime.CFRetained[
+  @CoreFoundation.CFString,
+]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ma_image_captioning_copy_metadata_tag_path(),
+  )
 }
 
 ///|
@@ -1966,7 +3235,11 @@ pub extern "C" fn ma_dim_flashing_lights_enabled() -> Bool = "MADimFlashingLight
 ///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamusichapticsmanager/activestatusdidchangenotification
 pub fn ma_music_haptics_manager_active_status_did_change_notification() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MAMusicHapticsManagerActiveStatusDidChangeNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(
+      b"MAMusicHapticsManagerActiveStatusDidChangeNotification",
+    ),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -1974,7 +3247,13 @@ pub fn ma_music_haptics_manager_active_status_did_change_notification() -> Strin
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/kmacaptionappearancesettingschangednotification
 pub fn k_ma_caption_appearance_settings_changed_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMACaptionAppearanceSettingsChangedNotification").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kMACaptionAppearanceSettingsChangedNotification",
+      ).as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -1982,7 +3261,11 @@ pub fn k_ma_caption_appearance_settings_changed_notification() -> @CoreFoundatio
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/kmaaudiblemediasettingschangednotification
 pub fn k_ma_audible_media_settings_changed_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMAAudibleMediaSettingsChangedNotification").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kMAAudibleMediaSettingsChangedNotification").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -1990,7 +3273,11 @@ pub fn k_ma_audible_media_settings_changed_notification() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/kmadimflashinglightschangednotification
 pub fn k_ma_dim_flashing_lights_changed_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMADimFlashingLightsChangedNotification").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kMADimFlashingLightsChangedNotification").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -2182,41 +3469,48 @@ pub fn MAMusicHapticsManager::check_haptic_track_availability_for_media_matching
 ///|
 /// Whether `ma_caption_appearance_is_customized` is available on the running OS.
 pub fn ma_caption_appearance_is_customized_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"MACaptionAppearanceIsCustomized")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"MACaptionAppearanceIsCustomized")
 }
 
 ///|
 /// Whether `ma_caption_appearance_copy_profile_ids` is available on the running OS.
 pub fn ma_caption_appearance_copy_profile_ids_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"MACaptionAppearanceCopyProfileIDs")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"MACaptionAppearanceCopyProfileIDs")
 }
 
 ///|
 /// Whether `ma_caption_appearance_set_active_profile_id` is available on the running OS.
 pub fn ma_caption_appearance_set_active_profile_id_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"MACaptionAppearanceSetActiveProfileID")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"MACaptionAppearanceSetActiveProfileID")
 }
 
 ///|
 /// Whether `ma_caption_appearance_copy_active_profile_id` is available on the running OS.
 pub fn ma_caption_appearance_copy_active_profile_id_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"MACaptionAppearanceCopyActiveProfileID")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"MACaptionAppearanceCopyActiveProfileID")
 }
 
 ///|
 /// Whether `ma_caption_appearance_copy_profile_name` is available on the running OS.
 pub fn ma_caption_appearance_copy_profile_name_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"MACaptionAppearanceCopyProfileName")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"MACaptionAppearanceCopyProfileName")
 }
 
 ///|
 /// Whether `ma_caption_appearance_execute_block_for_profile_id` is available on the running OS.
 pub fn ma_caption_appearance_execute_block_for_profile_id_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"MACaptionAppearanceExecuteBlockForProfileID")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"MACaptionAppearanceExecuteBlockForProfileID")
 }
 
 ///|
 /// Whether `ma_caption_appearance_execute_block_for_profile_id_raw` is available on the running OS.
 pub fn ma_caption_appearance_execute_block_for_profile_id_raw_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"MACaptionAppearanceExecuteBlockForProfileID")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"MACaptionAppearanceExecuteBlockForProfileID")
 }

@@ -24,11 +24,15 @@ pub fn adopt_glkmatrixstack(p : GLKMatrixStack) -> GLKMatrixStack? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_glkmatrixstack_to_ptr(p : GLKMatrixStack) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_glkmatrixstack_to_ptr(
+  p : GLKMatrixStack,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_glkmatrixstack_from_ptr(p : @Objc2Runtime.Ptr) -> GLKMatrixStack = "objc2_assume_object"
+extern "C" fn objc2_glkmatrixstack_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> GLKMatrixStack = "objc2_assume_object"
 
 ///|
 pub fn GLKMatrixStack::as_ptr(self : GLKMatrixStack) -> @Objc2Runtime.Ptr {
@@ -42,11 +46,15 @@ pub fn GLKMatrixStack::from_ptr(p : @Objc2Runtime.Ptr) -> GLKMatrixStack {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_glkmatrixstack_to_cftype(p : GLKMatrixStack) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_glkmatrixstack_to_cftype(
+  p : GLKMatrixStack,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_glkmatrixstack_from_cftype(p : @Objc2Runtime.CFType) -> GLKMatrixStack = "objc2_assume_object"
+extern "C" fn objc2_glkmatrixstack_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> GLKMatrixStack = "objc2_assume_object"
 
 ///|
 pub fn GLKMatrixStack::as_cftype(self : GLKMatrixStack) -> @Objc2Runtime.CFType {
@@ -60,7 +68,9 @@ pub fn GLKMatrixStack::from_cftype(cf : @Objc2Runtime.CFType) -> GLKMatrixStack 
 
 ///|
 /// `Some` when `cf` really is a GLKMatrixStack (`GLKMatrixStackGetTypeID`).
-pub fn GLKMatrixStack::try_from_cftype(cf : @Objc2Runtime.CFType) -> GLKMatrixStack? {
+pub fn GLKMatrixStack::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> GLKMatrixStack? {
   if @Objc2Runtime.cf_is_type(cf, b"GLKMatrixStackGetTypeID") {
     Some(objc2_glkmatrixstack_from_cftype(cf))
   } else {
@@ -69,30 +79,33 @@ pub fn GLKMatrixStack::try_from_cftype(cf : @Objc2Runtime.CFType) -> GLKMatrixSt
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for GLKMatrixStack with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for GLKMatrixStack with fn as_cftype(self) {
   objc2_glkmatrixstack_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for GLKMatrixStack with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for GLKMatrixStack with fn from_cftype(cf) {
   objc2_glkmatrixstack_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_glkmatrixstack_retained(p : GLKMatrixStack) -> @Objc2Runtime.CFRetained[GLKMatrixStack]? {
+pub fn adopt_glkmatrixstack_retained(
+  p : GLKMatrixStack,
+) -> @Objc2Runtime.CFRetained[GLKMatrixStack]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_glkmatrixstack(p : GLKMatrixStack) -> @Objc2Runtime.CFRetained[GLKMatrixStack]? {
+pub fn retain_glkmatrixstack(
+  p : GLKMatrixStack,
+) -> @Objc2Runtime.CFRetained[GLKMatrixStack]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for GLKMatrixStack with equal(self, other) {
+pub impl Eq for GLKMatrixStack with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend GLKMatrixStack with Eq::{equal, not_equal}
-

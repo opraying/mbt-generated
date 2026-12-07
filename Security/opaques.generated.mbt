@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -72,12 +75,12 @@ pub fn SecACL::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecACL? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecACL with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecACL with fn as_cftype(self) {
   objc2_secacl_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecACL with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecACL with fn from_cftype(cf) {
   objc2_secacl_from_cftype(cf)
 }
 
@@ -92,7 +95,7 @@ pub fn retain_secacl(p : SecACL) -> @Objc2Runtime.CFRetained[SecACL]? {
 }
 
 ///|
-pub impl Eq for SecACL with equal(self, other) {
+pub impl Eq for SecACL with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -166,12 +169,12 @@ pub fn SecKey::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecKey? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKey with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecKey with fn as_cftype(self) {
   objc2_seckey_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKey with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecKey with fn from_cftype(cf) {
   objc2_seckey_from_cftype(cf)
 }
 
@@ -186,7 +189,7 @@ pub fn retain_seckey(p : SecKey) -> @Objc2Runtime.CFRetained[SecKey]? {
 }
 
 ///|
-pub impl Eq for SecKey with equal(self, other) {
+pub impl Eq for SecKey with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -260,17 +263,19 @@ pub fn SecCode::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecCode? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecCode with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecCode with fn as_cftype(self) {
   objc2_seccode_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecCode with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecCode with fn from_cftype(cf) {
   objc2_seccode_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_seccode_retained(p : SecCode) -> @Objc2Runtime.CFRetained[SecCode]? {
+pub fn adopt_seccode_retained(
+  p : SecCode,
+) -> @Objc2Runtime.CFRetained[SecCode]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -280,7 +285,7 @@ pub fn retain_seccode(p : SecCode) -> @Objc2Runtime.CFRetained[SecCode]? {
 }
 
 ///|
-pub impl Eq for SecCode with equal(self, other) {
+pub impl Eq for SecCode with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -354,17 +359,19 @@ pub fn SecTask::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecTask? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecTask with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecTask with fn as_cftype(self) {
   objc2_sectask_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecTask with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecTask with fn from_cftype(cf) {
   objc2_sectask_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_sectask_retained(p : SecTask) -> @Objc2Runtime.CFRetained[SecTask]? {
+pub fn adopt_sectask_retained(
+  p : SecTask,
+) -> @Objc2Runtime.CFRetained[SecTask]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -374,7 +381,7 @@ pub fn retain_sectask(p : SecTask) -> @Objc2Runtime.CFRetained[SecTask]? {
 }
 
 ///|
-pub impl Eq for SecTask with equal(self, other) {
+pub impl Eq for SecTask with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -448,17 +455,19 @@ pub fn SecTrust::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecTrust? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecTrust with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecTrust with fn as_cftype(self) {
   objc2_sectrust_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecTrust with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecTrust with fn from_cftype(cf) {
   objc2_sectrust_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_sectrust_retained(p : SecTrust) -> @Objc2Runtime.CFRetained[SecTrust]? {
+pub fn adopt_sectrust_retained(
+  p : SecTrust,
+) -> @Objc2Runtime.CFRetained[SecTrust]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -468,7 +477,7 @@ pub fn retain_sectrust(p : SecTrust) -> @Objc2Runtime.CFRetained[SecTrust]? {
 }
 
 ///|
-pub impl Eq for SecTrust with equal(self, other) {
+pub impl Eq for SecTrust with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -519,7 +528,9 @@ extern "C" fn objc2_secaccess_to_cftype(p : SecAccess) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secaccess_from_cftype(p : @Objc2Runtime.CFType) -> SecAccess = "objc2_assume_object"
+extern "C" fn objc2_secaccess_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecAccess = "objc2_assume_object"
 
 ///|
 pub fn SecAccess::as_cftype(self : SecAccess) -> @Objc2Runtime.CFType {
@@ -542,17 +553,19 @@ pub fn SecAccess::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecAccess? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecAccess with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecAccess with fn as_cftype(self) {
   objc2_secaccess_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecAccess with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecAccess with fn from_cftype(cf) {
   objc2_secaccess_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_secaccess_retained(p : SecAccess) -> @Objc2Runtime.CFRetained[SecAccess]? {
+pub fn adopt_secaccess_retained(
+  p : SecAccess,
+) -> @Objc2Runtime.CFRetained[SecAccess]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -562,7 +575,7 @@ pub fn retain_secaccess(p : SecAccess) -> @Objc2Runtime.CFRetained[SecAccess]? {
 }
 
 ///|
-pub impl Eq for SecAccess with equal(self, other) {
+pub impl Eq for SecAccess with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -613,7 +626,9 @@ extern "C" fn objc2_secpolicy_to_cftype(p : SecPolicy) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secpolicy_from_cftype(p : @Objc2Runtime.CFType) -> SecPolicy = "objc2_assume_object"
+extern "C" fn objc2_secpolicy_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecPolicy = "objc2_assume_object"
 
 ///|
 pub fn SecPolicy::as_cftype(self : SecPolicy) -> @Objc2Runtime.CFType {
@@ -636,17 +651,19 @@ pub fn SecPolicy::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecPolicy? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecPolicy with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecPolicy with fn as_cftype(self) {
   objc2_secpolicy_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecPolicy with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecPolicy with fn from_cftype(cf) {
   objc2_secpolicy_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_secpolicy_retained(p : SecPolicy) -> @Objc2Runtime.CFRetained[SecPolicy]? {
+pub fn adopt_secpolicy_retained(
+  p : SecPolicy,
+) -> @Objc2Runtime.CFRetained[SecPolicy]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -656,7 +673,7 @@ pub fn retain_secpolicy(p : SecPolicy) -> @Objc2Runtime.CFRetained[SecPolicy]? {
 }
 
 ///|
-pub impl Eq for SecPolicy with equal(self, other) {
+pub impl Eq for SecPolicy with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -702,7 +719,7 @@ pub fn SecRandom::from_ptr(p : @Objc2Runtime.Ptr) -> SecRandom {
 }
 
 ///|
-pub impl Eq for SecRandom with equal(self, other) {
+pub impl Eq for SecRandom with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -749,11 +766,15 @@ pub fn CMSDecoder::from_ptr(p : @Objc2Runtime.Ptr) -> CMSDecoder {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsdecoder_to_cftype(p : CMSDecoder) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmsdecoder_to_cftype(
+  p : CMSDecoder,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsdecoder_from_cftype(p : @Objc2Runtime.CFType) -> CMSDecoder = "objc2_assume_object"
+extern "C" fn objc2_cmsdecoder_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CMSDecoder = "objc2_assume_object"
 
 ///|
 pub fn CMSDecoder::as_cftype(self : CMSDecoder) -> @Objc2Runtime.CFType {
@@ -776,27 +797,31 @@ pub fn CMSDecoder::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMSDecoder? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSDecoder with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMSDecoder with fn as_cftype(self) {
   objc2_cmsdecoder_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSDecoder with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMSDecoder with fn from_cftype(cf) {
   objc2_cmsdecoder_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmsdecoder_retained(p : CMSDecoder) -> @Objc2Runtime.CFRetained[CMSDecoder]? {
+pub fn adopt_cmsdecoder_retained(
+  p : CMSDecoder,
+) -> @Objc2Runtime.CFRetained[CMSDecoder]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmsdecoder(p : CMSDecoder) -> @Objc2Runtime.CFRetained[CMSDecoder]? {
+pub fn retain_cmsdecoder(
+  p : CMSDecoder,
+) -> @Objc2Runtime.CFRetained[CMSDecoder]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMSDecoder with equal(self, other) {
+pub impl Eq for CMSDecoder with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -843,11 +868,15 @@ pub fn CMSEncoder::from_ptr(p : @Objc2Runtime.Ptr) -> CMSEncoder {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsencoder_to_cftype(p : CMSEncoder) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmsencoder_to_cftype(
+  p : CMSEncoder,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsencoder_from_cftype(p : @Objc2Runtime.CFType) -> CMSEncoder = "objc2_assume_object"
+extern "C" fn objc2_cmsencoder_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CMSEncoder = "objc2_assume_object"
 
 ///|
 pub fn CMSEncoder::as_cftype(self : CMSEncoder) -> @Objc2Runtime.CFType {
@@ -870,27 +899,31 @@ pub fn CMSEncoder::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMSEncoder? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSEncoder with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMSEncoder with fn as_cftype(self) {
   objc2_cmsencoder_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSEncoder with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMSEncoder with fn from_cftype(cf) {
   objc2_cmsencoder_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmsencoder_retained(p : CMSEncoder) -> @Objc2Runtime.CFRetained[CMSEncoder]? {
+pub fn adopt_cmsencoder_retained(
+  p : CMSEncoder,
+) -> @Objc2Runtime.CFRetained[CMSEncoder]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmsencoder(p : CMSEncoder) -> @Objc2Runtime.CFRetained[CMSEncoder]? {
+pub fn retain_cmsencoder(
+  p : CMSEncoder,
+) -> @Objc2Runtime.CFRetained[CMSEncoder]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMSEncoder with equal(self, other) {
+pub impl Eq for CMSEncoder with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -937,11 +970,15 @@ pub fn SSLContext::from_ptr(p : @Objc2Runtime.Ptr) -> SSLContext {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sslcontext_to_cftype(p : SSLContext) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_sslcontext_to_cftype(
+  p : SSLContext,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sslcontext_from_cftype(p : @Objc2Runtime.CFType) -> SSLContext = "objc2_assume_object"
+extern "C" fn objc2_sslcontext_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SSLContext = "objc2_assume_object"
 
 ///|
 pub fn SSLContext::as_cftype(self : SSLContext) -> @Objc2Runtime.CFType {
@@ -964,27 +1001,31 @@ pub fn SSLContext::try_from_cftype(cf : @Objc2Runtime.CFType) -> SSLContext? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SSLContext with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SSLContext with fn as_cftype(self) {
   objc2_sslcontext_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SSLContext with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SSLContext with fn from_cftype(cf) {
   objc2_sslcontext_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_sslcontext_retained(p : SSLContext) -> @Objc2Runtime.CFRetained[SSLContext]? {
+pub fn adopt_sslcontext_retained(
+  p : SSLContext,
+) -> @Objc2Runtime.CFRetained[SSLContext]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_sslcontext(p : SSLContext) -> @Objc2Runtime.CFRetained[SSLContext]? {
+pub fn retain_sslcontext(
+  p : SSLContext,
+) -> @Objc2Runtime.CFRetained[SSLContext]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SSLContext with equal(self, other) {
+pub impl Eq for SSLContext with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1031,11 +1072,15 @@ pub fn SecIdentity::from_ptr(p : @Objc2Runtime.Ptr) -> SecIdentity {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secidentity_to_cftype(p : SecIdentity) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_secidentity_to_cftype(
+  p : SecIdentity,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secidentity_from_cftype(p : @Objc2Runtime.CFType) -> SecIdentity = "objc2_assume_object"
+extern "C" fn objc2_secidentity_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecIdentity = "objc2_assume_object"
 
 ///|
 pub fn SecIdentity::as_cftype(self : SecIdentity) -> @Objc2Runtime.CFType {
@@ -1058,27 +1103,31 @@ pub fn SecIdentity::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecIdentity? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecIdentity with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecIdentity with fn as_cftype(self) {
   objc2_secidentity_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecIdentity with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecIdentity with fn from_cftype(cf) {
   objc2_secidentity_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_secidentity_retained(p : SecIdentity) -> @Objc2Runtime.CFRetained[SecIdentity]? {
+pub fn adopt_secidentity_retained(
+  p : SecIdentity,
+) -> @Objc2Runtime.CFRetained[SecIdentity]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_secidentity(p : SecIdentity) -> @Objc2Runtime.CFRetained[SecIdentity]? {
+pub fn retain_secidentity(
+  p : SecIdentity,
+) -> @Objc2Runtime.CFRetained[SecIdentity]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecIdentity with equal(self, other) {
+pub impl Eq for SecIdentity with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1125,11 +1174,15 @@ pub fn SecKeychain::from_ptr(p : @Objc2Runtime.Ptr) -> SecKeychain {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychain_to_cftype(p : SecKeychain) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_seckeychain_to_cftype(
+  p : SecKeychain,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychain_from_cftype(p : @Objc2Runtime.CFType) -> SecKeychain = "objc2_assume_object"
+extern "C" fn objc2_seckeychain_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecKeychain = "objc2_assume_object"
 
 ///|
 pub fn SecKeychain::as_cftype(self : SecKeychain) -> @Objc2Runtime.CFType {
@@ -1152,27 +1205,31 @@ pub fn SecKeychain::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecKeychain? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKeychain with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecKeychain with fn as_cftype(self) {
   objc2_seckeychain_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKeychain with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecKeychain with fn from_cftype(cf) {
   objc2_seckeychain_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_seckeychain_retained(p : SecKeychain) -> @Objc2Runtime.CFRetained[SecKeychain]? {
+pub fn adopt_seckeychain_retained(
+  p : SecKeychain,
+) -> @Objc2Runtime.CFRetained[SecKeychain]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_seckeychain(p : SecKeychain) -> @Objc2Runtime.CFRetained[SecKeychain]? {
+pub fn retain_seckeychain(
+  p : SecKeychain,
+) -> @Objc2Runtime.CFRetained[SecKeychain]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecKeychain with equal(self, other) {
+pub impl Eq for SecKeychain with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1205,7 +1262,9 @@ extern "C" fn objc2_sectransform_to_ptr(p : SecTransform) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransform_from_ptr(p : @Objc2Runtime.Ptr) -> SecTransform = "objc2_assume_object"
+extern "C" fn objc2_sectransform_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecTransform = "objc2_assume_object"
 
 ///|
 pub fn SecTransform::as_ptr(self : SecTransform) -> @Objc2Runtime.Ptr {
@@ -1219,11 +1278,15 @@ pub fn SecTransform::from_ptr(p : @Objc2Runtime.Ptr) -> SecTransform {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransform_to_cftype(p : SecTransform) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_sectransform_to_cftype(
+  p : SecTransform,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransform_from_cftype(p : @Objc2Runtime.CFType) -> SecTransform = "objc2_assume_object"
+extern "C" fn objc2_sectransform_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecTransform = "objc2_assume_object"
 
 ///|
 pub fn SecTransform::as_cftype(self : SecTransform) -> @Objc2Runtime.CFType {
@@ -1237,7 +1300,9 @@ pub fn SecTransform::from_cftype(cf : @Objc2Runtime.CFType) -> SecTransform {
 
 ///|
 /// `Some` when `cf` really is a SecTransform (`SecTransformGetTypeID`).
-pub fn SecTransform::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecTransform? {
+pub fn SecTransform::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecTransform? {
   if @Objc2Runtime.cf_is_type(cf, b"SecTransformGetTypeID") {
     Some(objc2_sectransform_from_cftype(cf))
   } else {
@@ -1246,27 +1311,31 @@ pub fn SecTransform::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecTransform?
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecTransform with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecTransform with fn as_cftype(self) {
   objc2_sectransform_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecTransform with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecTransform with fn from_cftype(cf) {
   objc2_sectransform_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_sectransform_retained(p : SecTransform) -> @Objc2Runtime.CFRetained[SecTransform]? {
+pub fn adopt_sectransform_retained(
+  p : SecTransform,
+) -> @Objc2Runtime.CFRetained[SecTransform]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_sectransform(p : SecTransform) -> @Objc2Runtime.CFRetained[SecTransform]? {
+pub fn retain_sectransform(
+  p : SecTransform,
+) -> @Objc2Runtime.CFRetained[SecTransform]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecTransform with equal(self, other) {
+pub impl Eq for SecTransform with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1295,11 +1364,15 @@ pub fn adopt_authorization(p : Authorization) -> Authorization? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_authorization_to_ptr(p : Authorization) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_authorization_to_ptr(
+  p : Authorization,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_authorization_from_ptr(p : @Objc2Runtime.Ptr) -> Authorization = "objc2_assume_object"
+extern "C" fn objc2_authorization_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> Authorization = "objc2_assume_object"
 
 ///|
 pub fn Authorization::as_ptr(self : Authorization) -> @Objc2Runtime.Ptr {
@@ -1312,7 +1385,7 @@ pub fn Authorization::from_ptr(p : @Objc2Runtime.Ptr) -> Authorization {
 }
 
 ///|
-pub impl Eq for Authorization with equal(self, other) {
+pub impl Eq for Authorization with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1341,11 +1414,15 @@ pub fn adopt_sslconnection(p : SSLConnection) -> SSLConnection? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sslconnection_to_ptr(p : SSLConnection) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sslconnection_to_ptr(
+  p : SSLConnection,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sslconnection_from_ptr(p : @Objc2Runtime.Ptr) -> SSLConnection = "objc2_assume_object"
+extern "C" fn objc2_sslconnection_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SSLConnection = "objc2_assume_object"
 
 ///|
 pub fn SSLConnection::as_ptr(self : SSLConnection) -> @Objc2Runtime.Ptr {
@@ -1358,7 +1435,7 @@ pub fn SSLConnection::from_ptr(p : @Objc2Runtime.Ptr) -> SSLConnection {
 }
 
 ///|
-pub impl Eq for SSLConnection with equal(self, other) {
+pub impl Eq for SSLConnection with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1387,11 +1464,15 @@ pub fn adopt_secstaticcode(p : SecStaticCode) -> SecStaticCode? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secstaticcode_to_ptr(p : SecStaticCode) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_secstaticcode_to_ptr(
+  p : SecStaticCode,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secstaticcode_from_ptr(p : @Objc2Runtime.Ptr) -> SecStaticCode = "objc2_assume_object"
+extern "C" fn objc2_secstaticcode_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecStaticCode = "objc2_assume_object"
 
 ///|
 pub fn SecStaticCode::as_ptr(self : SecStaticCode) -> @Objc2Runtime.Ptr {
@@ -1414,11 +1495,15 @@ pub fn SecStaticCode::as_seccode(self : SecStaticCode) -> SecCode {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secstaticcode_to_cftype(p : SecStaticCode) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_secstaticcode_to_cftype(
+  p : SecStaticCode,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secstaticcode_from_cftype(p : @Objc2Runtime.CFType) -> SecStaticCode = "objc2_assume_object"
+extern "C" fn objc2_secstaticcode_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecStaticCode = "objc2_assume_object"
 
 ///|
 pub fn SecStaticCode::as_cftype(self : SecStaticCode) -> @Objc2Runtime.CFType {
@@ -1432,7 +1517,9 @@ pub fn SecStaticCode::from_cftype(cf : @Objc2Runtime.CFType) -> SecStaticCode {
 
 ///|
 /// `Some` when `cf` really is a SecStaticCode (`SecStaticCodeGetTypeID`).
-pub fn SecStaticCode::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecStaticCode? {
+pub fn SecStaticCode::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecStaticCode? {
   if @Objc2Runtime.cf_is_type(cf, b"SecStaticCodeGetTypeID") {
     Some(objc2_secstaticcode_from_cftype(cf))
   } else {
@@ -1441,27 +1528,31 @@ pub fn SecStaticCode::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecStaticCod
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecStaticCode with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecStaticCode with fn as_cftype(self) {
   objc2_secstaticcode_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecStaticCode with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecStaticCode with fn from_cftype(cf) {
   objc2_secstaticcode_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_secstaticcode_retained(p : SecStaticCode) -> @Objc2Runtime.CFRetained[SecStaticCode]? {
+pub fn adopt_secstaticcode_retained(
+  p : SecStaticCode,
+) -> @Objc2Runtime.CFRetained[SecStaticCode]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_secstaticcode(p : SecStaticCode) -> @Objc2Runtime.CFRetained[SecStaticCode]? {
+pub fn retain_secstaticcode(
+  p : SecStaticCode,
+) -> @Objc2Runtime.CFRetained[SecStaticCode]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecStaticCode with equal(self, other) {
+pub impl Eq for SecStaticCode with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1490,11 +1581,15 @@ pub fn adopt_seccertificate(p : SecCertificate) -> SecCertificate? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seccertificate_to_ptr(p : SecCertificate) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_seccertificate_to_ptr(
+  p : SecCertificate,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seccertificate_from_ptr(p : @Objc2Runtime.Ptr) -> SecCertificate = "objc2_assume_object"
+extern "C" fn objc2_seccertificate_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecCertificate = "objc2_assume_object"
 
 ///|
 pub fn SecCertificate::as_ptr(self : SecCertificate) -> @Objc2Runtime.Ptr {
@@ -1508,11 +1603,15 @@ pub fn SecCertificate::from_ptr(p : @Objc2Runtime.Ptr) -> SecCertificate {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seccertificate_to_cftype(p : SecCertificate) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_seccertificate_to_cftype(
+  p : SecCertificate,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seccertificate_from_cftype(p : @Objc2Runtime.CFType) -> SecCertificate = "objc2_assume_object"
+extern "C" fn objc2_seccertificate_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecCertificate = "objc2_assume_object"
 
 ///|
 pub fn SecCertificate::as_cftype(self : SecCertificate) -> @Objc2Runtime.CFType {
@@ -1526,7 +1625,9 @@ pub fn SecCertificate::from_cftype(cf : @Objc2Runtime.CFType) -> SecCertificate 
 
 ///|
 /// `Some` when `cf` really is a SecCertificate (`SecCertificateGetTypeID`).
-pub fn SecCertificate::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecCertificate? {
+pub fn SecCertificate::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecCertificate? {
   if @Objc2Runtime.cf_is_type(cf, b"SecCertificateGetTypeID") {
     Some(objc2_seccertificate_from_cftype(cf))
   } else {
@@ -1535,27 +1636,31 @@ pub fn SecCertificate::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecCertific
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecCertificate with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecCertificate with fn as_cftype(self) {
   objc2_seccertificate_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecCertificate with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecCertificate with fn from_cftype(cf) {
   objc2_seccertificate_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_seccertificate_retained(p : SecCertificate) -> @Objc2Runtime.CFRetained[SecCertificate]? {
+pub fn adopt_seccertificate_retained(
+  p : SecCertificate,
+) -> @Objc2Runtime.CFRetained[SecCertificate]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_seccertificate(p : SecCertificate) -> @Objc2Runtime.CFRetained[SecCertificate]? {
+pub fn retain_seccertificate(
+  p : SecCertificate,
+) -> @Objc2Runtime.CFRetained[SecCertificate]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecCertificate with equal(self, other) {
+pub impl Eq for SecCertificate with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1584,11 +1689,15 @@ pub fn adopt_secrequirement(p : SecRequirement) -> SecRequirement? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secrequirement_to_ptr(p : SecRequirement) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_secrequirement_to_ptr(
+  p : SecRequirement,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secrequirement_from_ptr(p : @Objc2Runtime.Ptr) -> SecRequirement = "objc2_assume_object"
+extern "C" fn objc2_secrequirement_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecRequirement = "objc2_assume_object"
 
 ///|
 pub fn SecRequirement::as_ptr(self : SecRequirement) -> @Objc2Runtime.Ptr {
@@ -1602,11 +1711,15 @@ pub fn SecRequirement::from_ptr(p : @Objc2Runtime.Ptr) -> SecRequirement {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secrequirement_to_cftype(p : SecRequirement) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_secrequirement_to_cftype(
+  p : SecRequirement,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secrequirement_from_cftype(p : @Objc2Runtime.CFType) -> SecRequirement = "objc2_assume_object"
+extern "C" fn objc2_secrequirement_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecRequirement = "objc2_assume_object"
 
 ///|
 pub fn SecRequirement::as_cftype(self : SecRequirement) -> @Objc2Runtime.CFType {
@@ -1620,7 +1733,9 @@ pub fn SecRequirement::from_cftype(cf : @Objc2Runtime.CFType) -> SecRequirement 
 
 ///|
 /// `Some` when `cf` really is a SecRequirement (`SecRequirementGetTypeID`).
-pub fn SecRequirement::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecRequirement? {
+pub fn SecRequirement::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecRequirement? {
   if @Objc2Runtime.cf_is_type(cf, b"SecRequirementGetTypeID") {
     Some(objc2_secrequirement_from_cftype(cf))
   } else {
@@ -1629,27 +1744,31 @@ pub fn SecRequirement::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecRequirem
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecRequirement with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecRequirement with fn as_cftype(self) {
   objc2_secrequirement_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecRequirement with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecRequirement with fn from_cftype(cf) {
   objc2_secrequirement_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_secrequirement_retained(p : SecRequirement) -> @Objc2Runtime.CFRetained[SecRequirement]? {
+pub fn adopt_secrequirement_retained(
+  p : SecRequirement,
+) -> @Objc2Runtime.CFRetained[SecRequirement]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_secrequirement(p : SecRequirement) -> @Objc2Runtime.CFRetained[SecRequirement]? {
+pub fn retain_secrequirement(
+  p : SecRequirement,
+) -> @Objc2Runtime.CFRetained[SecRequirement]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecRequirement with equal(self, other) {
+pub impl Eq for SecRequirement with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1678,11 +1797,15 @@ pub fn adopt_seckeyalgorithm(p : SecKeyAlgorithm) -> SecKeyAlgorithm? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeyalgorithm_to_ptr(p : SecKeyAlgorithm) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_seckeyalgorithm_to_ptr(
+  p : SecKeyAlgorithm,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeyalgorithm_from_ptr(p : @Objc2Runtime.Ptr) -> SecKeyAlgorithm = "objc2_assume_object"
+extern "C" fn objc2_seckeyalgorithm_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecKeyAlgorithm = "objc2_assume_object"
 
 ///|
 pub fn SecKeyAlgorithm::as_ptr(self : SecKeyAlgorithm) -> @Objc2Runtime.Ptr {
@@ -1696,34 +1819,48 @@ pub fn SecKeyAlgorithm::from_ptr(p : @Objc2Runtime.Ptr) -> SecKeyAlgorithm {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeyalgorithm_to_cfstring(p : SecKeyAlgorithm) -> @CoreFoundation.CFString = "objc2_assume_object"
+extern "C" fn objc2_seckeyalgorithm_to_cfstring(
+  p : SecKeyAlgorithm,
+) -> @CoreFoundation.CFString = "objc2_assume_object"
 
 ///|
-pub fn SecKeyAlgorithm::as_cfstring(self : SecKeyAlgorithm) -> @CoreFoundation.CFString {
+pub fn SecKeyAlgorithm::as_cfstring(
+  self : SecKeyAlgorithm,
+) -> @CoreFoundation.CFString {
   objc2_seckeyalgorithm_to_cfstring(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeyalgorithm_to_cftype(p : SecKeyAlgorithm) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_seckeyalgorithm_to_cftype(
+  p : SecKeyAlgorithm,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeyalgorithm_from_cftype(p : @Objc2Runtime.CFType) -> SecKeyAlgorithm = "objc2_assume_object"
+extern "C" fn objc2_seckeyalgorithm_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecKeyAlgorithm = "objc2_assume_object"
 
 ///|
-pub fn SecKeyAlgorithm::as_cftype(self : SecKeyAlgorithm) -> @Objc2Runtime.CFType {
+pub fn SecKeyAlgorithm::as_cftype(
+  self : SecKeyAlgorithm,
+) -> @Objc2Runtime.CFType {
   objc2_seckeyalgorithm_to_cftype(self)
 }
 
 ///|
-pub fn SecKeyAlgorithm::from_cftype(cf : @Objc2Runtime.CFType) -> SecKeyAlgorithm {
+pub fn SecKeyAlgorithm::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecKeyAlgorithm {
   objc2_seckeyalgorithm_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SecKeyAlgorithm (`SecKeyAlgorithmGetTypeID`).
-pub fn SecKeyAlgorithm::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecKeyAlgorithm? {
+pub fn SecKeyAlgorithm::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecKeyAlgorithm? {
   if @Objc2Runtime.cf_is_type(cf, b"SecKeyAlgorithmGetTypeID") {
     Some(objc2_seckeyalgorithm_from_cftype(cf))
   } else {
@@ -1732,27 +1869,31 @@ pub fn SecKeyAlgorithm::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecKeyAlgo
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKeyAlgorithm with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecKeyAlgorithm with fn as_cftype(self) {
   objc2_seckeyalgorithm_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKeyAlgorithm with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecKeyAlgorithm with fn from_cftype(cf) {
   objc2_seckeyalgorithm_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_seckeyalgorithm_retained(p : SecKeyAlgorithm) -> @Objc2Runtime.CFRetained[SecKeyAlgorithm]? {
+pub fn adopt_seckeyalgorithm_retained(
+  p : SecKeyAlgorithm,
+) -> @Objc2Runtime.CFRetained[SecKeyAlgorithm]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_seckeyalgorithm(p : SecKeyAlgorithm) -> @Objc2Runtime.CFRetained[SecKeyAlgorithm]? {
+pub fn retain_seckeyalgorithm(
+  p : SecKeyAlgorithm,
+) -> @Objc2Runtime.CFRetained[SecKeyAlgorithm]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecKeyAlgorithm with equal(self, other) {
+pub impl Eq for SecKeyAlgorithm with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1781,11 +1922,15 @@ pub fn adopt_seckeychainitem(p : SecKeychainItem) -> SecKeychainItem? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychainitem_to_ptr(p : SecKeychainItem) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_seckeychainitem_to_ptr(
+  p : SecKeychainItem,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychainitem_from_ptr(p : @Objc2Runtime.Ptr) -> SecKeychainItem = "objc2_assume_object"
+extern "C" fn objc2_seckeychainitem_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecKeychainItem = "objc2_assume_object"
 
 ///|
 pub fn SecKeychainItem::as_ptr(self : SecKeychainItem) -> @Objc2Runtime.Ptr {
@@ -1799,25 +1944,35 @@ pub fn SecKeychainItem::from_ptr(p : @Objc2Runtime.Ptr) -> SecKeychainItem {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychainitem_to_cftype(p : SecKeychainItem) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_seckeychainitem_to_cftype(
+  p : SecKeychainItem,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychainitem_from_cftype(p : @Objc2Runtime.CFType) -> SecKeychainItem = "objc2_assume_object"
+extern "C" fn objc2_seckeychainitem_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecKeychainItem = "objc2_assume_object"
 
 ///|
-pub fn SecKeychainItem::as_cftype(self : SecKeychainItem) -> @Objc2Runtime.CFType {
+pub fn SecKeychainItem::as_cftype(
+  self : SecKeychainItem,
+) -> @Objc2Runtime.CFType {
   objc2_seckeychainitem_to_cftype(self)
 }
 
 ///|
-pub fn SecKeychainItem::from_cftype(cf : @Objc2Runtime.CFType) -> SecKeychainItem {
+pub fn SecKeychainItem::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecKeychainItem {
   objc2_seckeychainitem_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SecKeychainItem (`SecKeychainItemGetTypeID`).
-pub fn SecKeychainItem::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecKeychainItem? {
+pub fn SecKeychainItem::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecKeychainItem? {
   if @Objc2Runtime.cf_is_type(cf, b"SecKeychainItemGetTypeID") {
     Some(objc2_seckeychainitem_from_cftype(cf))
   } else {
@@ -1826,27 +1981,31 @@ pub fn SecKeychainItem::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecKeychai
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKeychainItem with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecKeychainItem with fn as_cftype(self) {
   objc2_seckeychainitem_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKeychainItem with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecKeychainItem with fn from_cftype(cf) {
   objc2_seckeychainitem_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_seckeychainitem_retained(p : SecKeychainItem) -> @Objc2Runtime.CFRetained[SecKeychainItem]? {
+pub fn adopt_seckeychainitem_retained(
+  p : SecKeychainItem,
+) -> @Objc2Runtime.CFRetained[SecKeychainItem]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_seckeychainitem(p : SecKeychainItem) -> @Objc2Runtime.CFRetained[SecKeychainItem]? {
+pub fn retain_seckeychainitem(
+  p : SecKeychainItem,
+) -> @Objc2Runtime.CFRetained[SecKeychainItem]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecKeychainItem with equal(self, other) {
+pub impl Eq for SecKeychainItem with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1875,11 +2034,15 @@ pub fn adopt_secpolicysearch(p : SecPolicySearch) -> SecPolicySearch? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secpolicysearch_to_ptr(p : SecPolicySearch) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_secpolicysearch_to_ptr(
+  p : SecPolicySearch,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secpolicysearch_from_ptr(p : @Objc2Runtime.Ptr) -> SecPolicySearch = "objc2_assume_object"
+extern "C" fn objc2_secpolicysearch_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecPolicySearch = "objc2_assume_object"
 
 ///|
 pub fn SecPolicySearch::as_ptr(self : SecPolicySearch) -> @Objc2Runtime.Ptr {
@@ -1893,25 +2056,35 @@ pub fn SecPolicySearch::from_ptr(p : @Objc2Runtime.Ptr) -> SecPolicySearch {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secpolicysearch_to_cftype(p : SecPolicySearch) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_secpolicysearch_to_cftype(
+  p : SecPolicySearch,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secpolicysearch_from_cftype(p : @Objc2Runtime.CFType) -> SecPolicySearch = "objc2_assume_object"
+extern "C" fn objc2_secpolicysearch_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecPolicySearch = "objc2_assume_object"
 
 ///|
-pub fn SecPolicySearch::as_cftype(self : SecPolicySearch) -> @Objc2Runtime.CFType {
+pub fn SecPolicySearch::as_cftype(
+  self : SecPolicySearch,
+) -> @Objc2Runtime.CFType {
   objc2_secpolicysearch_to_cftype(self)
 }
 
 ///|
-pub fn SecPolicySearch::from_cftype(cf : @Objc2Runtime.CFType) -> SecPolicySearch {
+pub fn SecPolicySearch::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecPolicySearch {
   objc2_secpolicysearch_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SecPolicySearch (`SecPolicySearchGetTypeID`).
-pub fn SecPolicySearch::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecPolicySearch? {
+pub fn SecPolicySearch::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecPolicySearch? {
   if @Objc2Runtime.cf_is_type(cf, b"SecPolicySearchGetTypeID") {
     Some(objc2_secpolicysearch_from_cftype(cf))
   } else {
@@ -1920,27 +2093,31 @@ pub fn SecPolicySearch::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecPolicyS
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecPolicySearch with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecPolicySearch with fn as_cftype(self) {
   objc2_secpolicysearch_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecPolicySearch with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecPolicySearch with fn from_cftype(cf) {
   objc2_secpolicysearch_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_secpolicysearch_retained(p : SecPolicySearch) -> @Objc2Runtime.CFRetained[SecPolicySearch]? {
+pub fn adopt_secpolicysearch_retained(
+  p : SecPolicySearch,
+) -> @Objc2Runtime.CFRetained[SecPolicySearch]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_secpolicysearch(p : SecPolicySearch) -> @Objc2Runtime.CFRetained[SecPolicySearch]? {
+pub fn retain_secpolicysearch(
+  p : SecPolicySearch,
+) -> @Objc2Runtime.CFRetained[SecPolicySearch]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecPolicySearch with equal(self, other) {
+pub impl Eq for SecPolicySearch with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1969,11 +2146,15 @@ pub fn adopt_secaccesscontrol(p : SecAccessControl) -> SecAccessControl? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secaccesscontrol_to_ptr(p : SecAccessControl) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_secaccesscontrol_to_ptr(
+  p : SecAccessControl,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secaccesscontrol_from_ptr(p : @Objc2Runtime.Ptr) -> SecAccessControl = "objc2_assume_object"
+extern "C" fn objc2_secaccesscontrol_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecAccessControl = "objc2_assume_object"
 
 ///|
 pub fn SecAccessControl::as_ptr(self : SecAccessControl) -> @Objc2Runtime.Ptr {
@@ -1987,25 +2168,35 @@ pub fn SecAccessControl::from_ptr(p : @Objc2Runtime.Ptr) -> SecAccessControl {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secaccesscontrol_to_cftype(p : SecAccessControl) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_secaccesscontrol_to_cftype(
+  p : SecAccessControl,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secaccesscontrol_from_cftype(p : @Objc2Runtime.CFType) -> SecAccessControl = "objc2_assume_object"
+extern "C" fn objc2_secaccesscontrol_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecAccessControl = "objc2_assume_object"
 
 ///|
-pub fn SecAccessControl::as_cftype(self : SecAccessControl) -> @Objc2Runtime.CFType {
+pub fn SecAccessControl::as_cftype(
+  self : SecAccessControl,
+) -> @Objc2Runtime.CFType {
   objc2_secaccesscontrol_to_cftype(self)
 }
 
 ///|
-pub fn SecAccessControl::from_cftype(cf : @Objc2Runtime.CFType) -> SecAccessControl {
+pub fn SecAccessControl::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecAccessControl {
   objc2_secaccesscontrol_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SecAccessControl (`SecAccessControlGetTypeID`).
-pub fn SecAccessControl::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecAccessControl? {
+pub fn SecAccessControl::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecAccessControl? {
   if @Objc2Runtime.cf_is_type(cf, b"SecAccessControlGetTypeID") {
     Some(objc2_secaccesscontrol_from_cftype(cf))
   } else {
@@ -2014,27 +2205,31 @@ pub fn SecAccessControl::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecAccess
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecAccessControl with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecAccessControl with fn as_cftype(self) {
   objc2_secaccesscontrol_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecAccessControl with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecAccessControl with fn from_cftype(cf) {
   objc2_secaccesscontrol_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_secaccesscontrol_retained(p : SecAccessControl) -> @Objc2Runtime.CFRetained[SecAccessControl]? {
+pub fn adopt_secaccesscontrol_retained(
+  p : SecAccessControl,
+) -> @Objc2Runtime.CFRetained[SecAccessControl]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_secaccesscontrol(p : SecAccessControl) -> @Objc2Runtime.CFRetained[SecAccessControl]? {
+pub fn retain_secaccesscontrol(
+  p : SecAccessControl,
+) -> @Objc2Runtime.CFRetained[SecAccessControl]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecAccessControl with equal(self, other) {
+pub impl Eq for SecAccessControl with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2063,11 +2258,15 @@ pub fn adopt_secgrouptransform(p : SecGroupTransform) -> SecGroupTransform? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secgrouptransform_to_ptr(p : SecGroupTransform) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_secgrouptransform_to_ptr(
+  p : SecGroupTransform,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secgrouptransform_from_ptr(p : @Objc2Runtime.Ptr) -> SecGroupTransform = "objc2_assume_object"
+extern "C" fn objc2_secgrouptransform_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecGroupTransform = "objc2_assume_object"
 
 ///|
 pub fn SecGroupTransform::as_ptr(self : SecGroupTransform) -> @Objc2Runtime.Ptr {
@@ -2081,25 +2280,35 @@ pub fn SecGroupTransform::from_ptr(p : @Objc2Runtime.Ptr) -> SecGroupTransform {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secgrouptransform_to_cftype(p : SecGroupTransform) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_secgrouptransform_to_cftype(
+  p : SecGroupTransform,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secgrouptransform_from_cftype(p : @Objc2Runtime.CFType) -> SecGroupTransform = "objc2_assume_object"
+extern "C" fn objc2_secgrouptransform_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecGroupTransform = "objc2_assume_object"
 
 ///|
-pub fn SecGroupTransform::as_cftype(self : SecGroupTransform) -> @Objc2Runtime.CFType {
+pub fn SecGroupTransform::as_cftype(
+  self : SecGroupTransform,
+) -> @Objc2Runtime.CFType {
   objc2_secgrouptransform_to_cftype(self)
 }
 
 ///|
-pub fn SecGroupTransform::from_cftype(cf : @Objc2Runtime.CFType) -> SecGroupTransform {
+pub fn SecGroupTransform::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecGroupTransform {
   objc2_secgrouptransform_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SecGroupTransform (`SecGroupTransformGetTypeID`).
-pub fn SecGroupTransform::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecGroupTransform? {
+pub fn SecGroupTransform::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecGroupTransform? {
   if @Objc2Runtime.cf_is_type(cf, b"SecGroupTransformGetTypeID") {
     Some(objc2_secgrouptransform_from_cftype(cf))
   } else {
@@ -2108,27 +2317,31 @@ pub fn SecGroupTransform::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecGroup
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecGroupTransform with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecGroupTransform with fn as_cftype(self) {
   objc2_secgrouptransform_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecGroupTransform with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecGroupTransform with fn from_cftype(cf) {
   objc2_secgrouptransform_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_secgrouptransform_retained(p : SecGroupTransform) -> @Objc2Runtime.CFRetained[SecGroupTransform]? {
+pub fn adopt_secgrouptransform_retained(
+  p : SecGroupTransform,
+) -> @Objc2Runtime.CFRetained[SecGroupTransform]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_secgrouptransform(p : SecGroupTransform) -> @Objc2Runtime.CFRetained[SecGroupTransform]? {
+pub fn retain_secgrouptransform(
+  p : SecGroupTransform,
+) -> @Objc2Runtime.CFRetained[SecGroupTransform]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecGroupTransform with equal(self, other) {
+pub impl Eq for SecGroupTransform with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2157,11 +2370,15 @@ pub fn adopt_secidentitysearch(p : SecIdentitySearch) -> SecIdentitySearch? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secidentitysearch_to_ptr(p : SecIdentitySearch) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_secidentitysearch_to_ptr(
+  p : SecIdentitySearch,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secidentitysearch_from_ptr(p : @Objc2Runtime.Ptr) -> SecIdentitySearch = "objc2_assume_object"
+extern "C" fn objc2_secidentitysearch_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecIdentitySearch = "objc2_assume_object"
 
 ///|
 pub fn SecIdentitySearch::as_ptr(self : SecIdentitySearch) -> @Objc2Runtime.Ptr {
@@ -2175,25 +2392,35 @@ pub fn SecIdentitySearch::from_ptr(p : @Objc2Runtime.Ptr) -> SecIdentitySearch {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secidentitysearch_to_cftype(p : SecIdentitySearch) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_secidentitysearch_to_cftype(
+  p : SecIdentitySearch,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_secidentitysearch_from_cftype(p : @Objc2Runtime.CFType) -> SecIdentitySearch = "objc2_assume_object"
+extern "C" fn objc2_secidentitysearch_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecIdentitySearch = "objc2_assume_object"
 
 ///|
-pub fn SecIdentitySearch::as_cftype(self : SecIdentitySearch) -> @Objc2Runtime.CFType {
+pub fn SecIdentitySearch::as_cftype(
+  self : SecIdentitySearch,
+) -> @Objc2Runtime.CFType {
   objc2_secidentitysearch_to_cftype(self)
 }
 
 ///|
-pub fn SecIdentitySearch::from_cftype(cf : @Objc2Runtime.CFType) -> SecIdentitySearch {
+pub fn SecIdentitySearch::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecIdentitySearch {
   objc2_secidentitysearch_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SecIdentitySearch (`SecIdentitySearchGetTypeID`).
-pub fn SecIdentitySearch::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecIdentitySearch? {
+pub fn SecIdentitySearch::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecIdentitySearch? {
   if @Objc2Runtime.cf_is_type(cf, b"SecIdentitySearchGetTypeID") {
     Some(objc2_secidentitysearch_from_cftype(cf))
   } else {
@@ -2202,27 +2429,31 @@ pub fn SecIdentitySearch::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecIdent
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecIdentitySearch with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecIdentitySearch with fn as_cftype(self) {
   objc2_secidentitysearch_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecIdentitySearch with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecIdentitySearch with fn from_cftype(cf) {
   objc2_secidentitysearch_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_secidentitysearch_retained(p : SecIdentitySearch) -> @Objc2Runtime.CFRetained[SecIdentitySearch]? {
+pub fn adopt_secidentitysearch_retained(
+  p : SecIdentitySearch,
+) -> @Objc2Runtime.CFRetained[SecIdentitySearch]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_secidentitysearch(p : SecIdentitySearch) -> @Objc2Runtime.CFRetained[SecIdentitySearch]? {
+pub fn retain_secidentitysearch(
+  p : SecIdentitySearch,
+) -> @Objc2Runtime.CFRetained[SecIdentitySearch]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecIdentitySearch with equal(self, other) {
+pub impl Eq for SecIdentitySearch with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2251,11 +2482,15 @@ pub fn adopt_seckeychainsearch(p : SecKeychainSearch) -> SecKeychainSearch? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychainsearch_to_ptr(p : SecKeychainSearch) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_seckeychainsearch_to_ptr(
+  p : SecKeychainSearch,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychainsearch_from_ptr(p : @Objc2Runtime.Ptr) -> SecKeychainSearch = "objc2_assume_object"
+extern "C" fn objc2_seckeychainsearch_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecKeychainSearch = "objc2_assume_object"
 
 ///|
 pub fn SecKeychainSearch::as_ptr(self : SecKeychainSearch) -> @Objc2Runtime.Ptr {
@@ -2269,25 +2504,35 @@ pub fn SecKeychainSearch::from_ptr(p : @Objc2Runtime.Ptr) -> SecKeychainSearch {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychainsearch_to_cftype(p : SecKeychainSearch) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_seckeychainsearch_to_cftype(
+  p : SecKeychainSearch,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_seckeychainsearch_from_cftype(p : @Objc2Runtime.CFType) -> SecKeychainSearch = "objc2_assume_object"
+extern "C" fn objc2_seckeychainsearch_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecKeychainSearch = "objc2_assume_object"
 
 ///|
-pub fn SecKeychainSearch::as_cftype(self : SecKeychainSearch) -> @Objc2Runtime.CFType {
+pub fn SecKeychainSearch::as_cftype(
+  self : SecKeychainSearch,
+) -> @Objc2Runtime.CFType {
   objc2_seckeychainsearch_to_cftype(self)
 }
 
 ///|
-pub fn SecKeychainSearch::from_cftype(cf : @Objc2Runtime.CFType) -> SecKeychainSearch {
+pub fn SecKeychainSearch::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecKeychainSearch {
   objc2_seckeychainsearch_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SecKeychainSearch (`SecKeychainSearchGetTypeID`).
-pub fn SecKeychainSearch::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecKeychainSearch? {
+pub fn SecKeychainSearch::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecKeychainSearch? {
   if @Objc2Runtime.cf_is_type(cf, b"SecKeychainSearchGetTypeID") {
     Some(objc2_seckeychainsearch_from_cftype(cf))
   } else {
@@ -2296,27 +2541,31 @@ pub fn SecKeychainSearch::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecKeych
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKeychainSearch with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecKeychainSearch with fn as_cftype(self) {
   objc2_seckeychainsearch_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecKeychainSearch with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecKeychainSearch with fn from_cftype(cf) {
   objc2_seckeychainsearch_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_seckeychainsearch_retained(p : SecKeychainSearch) -> @Objc2Runtime.CFRetained[SecKeychainSearch]? {
+pub fn adopt_seckeychainsearch_retained(
+  p : SecKeychainSearch,
+) -> @Objc2Runtime.CFRetained[SecKeychainSearch]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_seckeychainsearch(p : SecKeychainSearch) -> @Objc2Runtime.CFRetained[SecKeychainSearch]? {
+pub fn retain_seckeychainsearch(
+  p : SecKeychainSearch,
+) -> @Objc2Runtime.CFRetained[SecKeychainSearch]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecKeychainSearch with equal(self, other) {
+pub impl Eq for SecKeychainSearch with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2332,10 +2581,14 @@ pub extern "C" fn null_authorizationengine() -> AuthorizationEngine = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_authorizationengine_is_null(p : AuthorizationEngine) -> Bool = "objc2_is_null"
+extern "C" fn objc2_authorizationengine_is_null(
+  p : AuthorizationEngine,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_authorizationengine(p : AuthorizationEngine) -> AuthorizationEngine? {
+pub fn adopt_authorizationengine(
+  p : AuthorizationEngine,
+) -> AuthorizationEngine? {
   if objc2_authorizationengine_is_null(p) {
     None
   } else {
@@ -2345,24 +2598,32 @@ pub fn adopt_authorizationengine(p : AuthorizationEngine) -> AuthorizationEngine
 
 ///|
 #borrow(p)
-extern "C" fn objc2_authorizationengine_to_ptr(p : AuthorizationEngine) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_authorizationengine_to_ptr(
+  p : AuthorizationEngine,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_authorizationengine_from_ptr(p : @Objc2Runtime.Ptr) -> AuthorizationEngine = "objc2_assume_object"
+extern "C" fn objc2_authorizationengine_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> AuthorizationEngine = "objc2_assume_object"
 
 ///|
-pub fn AuthorizationEngine::as_ptr(self : AuthorizationEngine) -> @Objc2Runtime.Ptr {
+pub fn AuthorizationEngine::as_ptr(
+  self : AuthorizationEngine,
+) -> @Objc2Runtime.Ptr {
   objc2_authorizationengine_to_ptr(self)
 }
 
 ///|
-pub fn AuthorizationEngine::from_ptr(p : @Objc2Runtime.Ptr) -> AuthorizationEngine {
+pub fn AuthorizationEngine::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> AuthorizationEngine {
   objc2_authorizationengine_from_ptr(p)
 }
 
 ///|
-pub impl Eq for AuthorizationEngine with equal(self, other) {
+pub impl Eq for AuthorizationEngine with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2378,10 +2639,14 @@ pub extern "C" fn null_authorizationplugin() -> AuthorizationPlugin = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_authorizationplugin_is_null(p : AuthorizationPlugin) -> Bool = "objc2_is_null"
+extern "C" fn objc2_authorizationplugin_is_null(
+  p : AuthorizationPlugin,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_authorizationplugin(p : AuthorizationPlugin) -> AuthorizationPlugin? {
+pub fn adopt_authorizationplugin(
+  p : AuthorizationPlugin,
+) -> AuthorizationPlugin? {
   if objc2_authorizationplugin_is_null(p) {
     None
   } else {
@@ -2391,24 +2656,32 @@ pub fn adopt_authorizationplugin(p : AuthorizationPlugin) -> AuthorizationPlugin
 
 ///|
 #borrow(p)
-extern "C" fn objc2_authorizationplugin_to_ptr(p : AuthorizationPlugin) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_authorizationplugin_to_ptr(
+  p : AuthorizationPlugin,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_authorizationplugin_from_ptr(p : @Objc2Runtime.Ptr) -> AuthorizationPlugin = "objc2_assume_object"
+extern "C" fn objc2_authorizationplugin_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> AuthorizationPlugin = "objc2_assume_object"
 
 ///|
-pub fn AuthorizationPlugin::as_ptr(self : AuthorizationPlugin) -> @Objc2Runtime.Ptr {
+pub fn AuthorizationPlugin::as_ptr(
+  self : AuthorizationPlugin,
+) -> @Objc2Runtime.Ptr {
   objc2_authorizationplugin_to_ptr(self)
 }
 
 ///|
-pub fn AuthorizationPlugin::from_ptr(p : @Objc2Runtime.Ptr) -> AuthorizationPlugin {
+pub fn AuthorizationPlugin::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> AuthorizationPlugin {
   objc2_authorizationplugin_from_ptr(p)
 }
 
 ///|
-pub impl Eq for AuthorizationPlugin with equal(self, other) {
+pub impl Eq for AuthorizationPlugin with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2424,10 +2697,14 @@ pub extern "C" fn null_sectransformattribute() -> SecTransformAttribute = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransformattribute_is_null(p : SecTransformAttribute) -> Bool = "objc2_is_null"
+extern "C" fn objc2_sectransformattribute_is_null(
+  p : SecTransformAttribute,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_sectransformattribute(p : SecTransformAttribute) -> SecTransformAttribute? {
+pub fn adopt_sectransformattribute(
+  p : SecTransformAttribute,
+) -> SecTransformAttribute? {
   if objc2_sectransformattribute_is_null(p) {
     None
   } else {
@@ -2437,24 +2714,32 @@ pub fn adopt_sectransformattribute(p : SecTransformAttribute) -> SecTransformAtt
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransformattribute_to_ptr(p : SecTransformAttribute) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sectransformattribute_to_ptr(
+  p : SecTransformAttribute,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransformattribute_from_ptr(p : @Objc2Runtime.Ptr) -> SecTransformAttribute = "objc2_assume_object"
+extern "C" fn objc2_sectransformattribute_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecTransformAttribute = "objc2_assume_object"
 
 ///|
-pub fn SecTransformAttribute::as_ptr(self : SecTransformAttribute) -> @Objc2Runtime.Ptr {
+pub fn SecTransformAttribute::as_ptr(
+  self : SecTransformAttribute,
+) -> @Objc2Runtime.Ptr {
   objc2_sectransformattribute_to_ptr(self)
 }
 
 ///|
-pub fn SecTransformAttribute::from_ptr(p : @Objc2Runtime.Ptr) -> SecTransformAttribute {
+pub fn SecTransformAttribute::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecTransformAttribute {
   objc2_sectransformattribute_from_ptr(p)
 }
 
 ///|
-pub impl Eq for SecTransformAttribute with equal(self, other) {
+pub impl Eq for SecTransformAttribute with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2470,10 +2755,14 @@ pub extern "C" fn null_sectrustedapplication() -> SecTrustedApplication = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectrustedapplication_is_null(p : SecTrustedApplication) -> Bool = "objc2_is_null"
+extern "C" fn objc2_sectrustedapplication_is_null(
+  p : SecTrustedApplication,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_sectrustedapplication(p : SecTrustedApplication) -> SecTrustedApplication? {
+pub fn adopt_sectrustedapplication(
+  p : SecTrustedApplication,
+) -> SecTrustedApplication? {
   if objc2_sectrustedapplication_is_null(p) {
     None
   } else {
@@ -2483,43 +2772,61 @@ pub fn adopt_sectrustedapplication(p : SecTrustedApplication) -> SecTrustedAppli
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectrustedapplication_to_ptr(p : SecTrustedApplication) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sectrustedapplication_to_ptr(
+  p : SecTrustedApplication,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectrustedapplication_from_ptr(p : @Objc2Runtime.Ptr) -> SecTrustedApplication = "objc2_assume_object"
+extern "C" fn objc2_sectrustedapplication_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecTrustedApplication = "objc2_assume_object"
 
 ///|
-pub fn SecTrustedApplication::as_ptr(self : SecTrustedApplication) -> @Objc2Runtime.Ptr {
+pub fn SecTrustedApplication::as_ptr(
+  self : SecTrustedApplication,
+) -> @Objc2Runtime.Ptr {
   objc2_sectrustedapplication_to_ptr(self)
 }
 
 ///|
-pub fn SecTrustedApplication::from_ptr(p : @Objc2Runtime.Ptr) -> SecTrustedApplication {
+pub fn SecTrustedApplication::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecTrustedApplication {
   objc2_sectrustedapplication_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectrustedapplication_to_cftype(p : SecTrustedApplication) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_sectrustedapplication_to_cftype(
+  p : SecTrustedApplication,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectrustedapplication_from_cftype(p : @Objc2Runtime.CFType) -> SecTrustedApplication = "objc2_assume_object"
+extern "C" fn objc2_sectrustedapplication_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> SecTrustedApplication = "objc2_assume_object"
 
 ///|
-pub fn SecTrustedApplication::as_cftype(self : SecTrustedApplication) -> @Objc2Runtime.CFType {
+pub fn SecTrustedApplication::as_cftype(
+  self : SecTrustedApplication,
+) -> @Objc2Runtime.CFType {
   objc2_sectrustedapplication_to_cftype(self)
 }
 
 ///|
-pub fn SecTrustedApplication::from_cftype(cf : @Objc2Runtime.CFType) -> SecTrustedApplication {
+pub fn SecTrustedApplication::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecTrustedApplication {
   objc2_sectrustedapplication_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SecTrustedApplication (`SecTrustedApplicationGetTypeID`).
-pub fn SecTrustedApplication::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecTrustedApplication? {
+pub fn SecTrustedApplication::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> SecTrustedApplication? {
   if @Objc2Runtime.cf_is_type(cf, b"SecTrustedApplicationGetTypeID") {
     Some(objc2_sectrustedapplication_from_cftype(cf))
   } else {
@@ -2528,27 +2835,35 @@ pub fn SecTrustedApplication::try_from_cftype(cf : @Objc2Runtime.CFType) -> SecT
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecTrustedApplication with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SecTrustedApplication with fn as_cftype(
+  self,
+) {
   objc2_sectrustedapplication_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SecTrustedApplication with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SecTrustedApplication with fn from_cftype(
+  cf,
+) {
   objc2_sectrustedapplication_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_sectrustedapplication_retained(p : SecTrustedApplication) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? {
+pub fn adopt_sectrustedapplication_retained(
+  p : SecTrustedApplication,
+) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_sectrustedapplication(p : SecTrustedApplication) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? {
+pub fn retain_sectrustedapplication(
+  p : SecTrustedApplication,
+) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SecTrustedApplication with equal(self, other) {
+pub impl Eq for SecTrustedApplication with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2564,10 +2879,14 @@ pub extern "C" fn null_sectransformimplementation() -> SecTransformImplementatio
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransformimplementation_is_null(p : SecTransformImplementation) -> Bool = "objc2_is_null"
+extern "C" fn objc2_sectransformimplementation_is_null(
+  p : SecTransformImplementation,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_sectransformimplementation(p : SecTransformImplementation) -> SecTransformImplementation? {
+pub fn adopt_sectransformimplementation(
+  p : SecTransformImplementation,
+) -> SecTransformImplementation? {
   if objc2_sectransformimplementation_is_null(p) {
     None
   } else {
@@ -2577,24 +2896,32 @@ pub fn adopt_sectransformimplementation(p : SecTransformImplementation) -> SecTr
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransformimplementation_to_ptr(p : SecTransformImplementation) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sectransformimplementation_to_ptr(
+  p : SecTransformImplementation,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransformimplementation_from_ptr(p : @Objc2Runtime.Ptr) -> SecTransformImplementation = "objc2_assume_object"
+extern "C" fn objc2_sectransformimplementation_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecTransformImplementation = "objc2_assume_object"
 
 ///|
-pub fn SecTransformImplementation::as_ptr(self : SecTransformImplementation) -> @Objc2Runtime.Ptr {
+pub fn SecTransformImplementation::as_ptr(
+  self : SecTransformImplementation,
+) -> @Objc2Runtime.Ptr {
   objc2_sectransformimplementation_to_ptr(self)
 }
 
 ///|
-pub fn SecTransformImplementation::from_ptr(p : @Objc2Runtime.Ptr) -> SecTransformImplementation {
+pub fn SecTransformImplementation::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecTransformImplementation {
   objc2_sectransformimplementation_from_ptr(p)
 }
 
 ///|
-pub impl Eq for SecTransformImplementation with equal(self, other) {
+pub impl Eq for SecTransformImplementation with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2610,10 +2937,14 @@ pub extern "C" fn null_sectransformstringorattribute() -> SecTransformStringOrAt
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransformstringorattribute_is_null(p : SecTransformStringOrAttribute) -> Bool = "objc2_is_null"
+extern "C" fn objc2_sectransformstringorattribute_is_null(
+  p : SecTransformStringOrAttribute,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_sectransformstringorattribute(p : SecTransformStringOrAttribute) -> SecTransformStringOrAttribute? {
+pub fn adopt_sectransformstringorattribute(
+  p : SecTransformStringOrAttribute,
+) -> SecTransformStringOrAttribute? {
   if objc2_sectransformstringorattribute_is_null(p) {
     None
   } else {
@@ -2623,27 +2954,34 @@ pub fn adopt_sectransformstringorattribute(p : SecTransformStringOrAttribute) ->
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransformstringorattribute_to_ptr(p : SecTransformStringOrAttribute) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sectransformstringorattribute_to_ptr(
+  p : SecTransformStringOrAttribute,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sectransformstringorattribute_from_ptr(p : @Objc2Runtime.Ptr) -> SecTransformStringOrAttribute = "objc2_assume_object"
+extern "C" fn objc2_sectransformstringorattribute_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecTransformStringOrAttribute = "objc2_assume_object"
 
 ///|
-pub fn SecTransformStringOrAttribute::as_ptr(self : SecTransformStringOrAttribute) -> @Objc2Runtime.Ptr {
+pub fn SecTransformStringOrAttribute::as_ptr(
+  self : SecTransformStringOrAttribute,
+) -> @Objc2Runtime.Ptr {
   objc2_sectransformstringorattribute_to_ptr(self)
 }
 
 ///|
-pub fn SecTransformStringOrAttribute::from_ptr(p : @Objc2Runtime.Ptr) -> SecTransformStringOrAttribute {
+pub fn SecTransformStringOrAttribute::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SecTransformStringOrAttribute {
   objc2_sectransformstringorattribute_from_ptr(p)
 }
 
 ///|
-pub impl Eq for SecTransformStringOrAttribute with equal(self, other) {
+pub impl Eq for SecTransformStringOrAttribute with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend SecTransformStringOrAttribute with Eq::{equal, not_equal}
-
