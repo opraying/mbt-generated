@@ -30,7 +30,10 @@ pub extern "C" fn path_append_w(psz_path : UInt64, psz_more : UInt64) -> Int32 =
 /// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathcanonicalizea>
 #cfg(platform="windows")
-pub extern "C" fn path_canonicalize_a(psz_buf : UInt64, psz_path : UInt64) -> Int32 = "PathCanonicalizeA"
+pub extern "C" fn path_canonicalize_a(
+  psz_buf : UInt64,
+  psz_path : UInt64,
+) -> Int32 = "PathCanonicalizeA"
 
 ///|
 /// Win32 API `PathCanonicalizeW` (`SHLWAPI.dll`).
@@ -39,7 +42,10 @@ pub extern "C" fn path_canonicalize_a(psz_buf : UInt64, psz_path : UInt64) -> In
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathcanonicalizew>
 #cfg(platform="windows")
-pub extern "C" fn path_canonicalize_w(psz_buf : UInt64, psz_path : UInt64) -> Int32 = "PathCanonicalizeW"
+pub extern "C" fn path_canonicalize_w(
+  psz_buf : UInt64,
+  psz_path : UInt64,
+) -> Int32 = "PathCanonicalizeW"
 
 ///|
 /// Win32 API `PathCombineA` (`SHLWAPI.dll`).
@@ -49,7 +55,11 @@ pub extern "C" fn path_canonicalize_w(psz_buf : UInt64, psz_path : UInt64) -> In
 /// - `psz_file`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathcombinea>
 #cfg(platform="windows")
-pub extern "C" fn path_combine_a(psz_dest : UInt64, psz_dir : UInt64, psz_file : UInt64) -> UInt64 = "PathCombineA"
+pub extern "C" fn path_combine_a(
+  psz_dest : UInt64,
+  psz_dir : UInt64,
+  psz_file : UInt64,
+) -> UInt64 = "PathCombineA"
 
 ///|
 /// Win32 API `PathCombineW` (`SHLWAPI.dll`).
@@ -59,7 +69,11 @@ pub extern "C" fn path_combine_a(psz_dest : UInt64, psz_dir : UInt64, psz_file :
 /// - `psz_file`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathcombinew>
 #cfg(platform="windows")
-pub extern "C" fn path_combine_w(psz_dest : UInt64, psz_dir : UInt64, psz_file : UInt64) -> UInt64 = "PathCombineW"
+pub extern "C" fn path_combine_w(
+  psz_dest : UInt64,
+  psz_dir : UInt64,
+  psz_file : UInt64,
+) -> UInt64 = "PathCombineW"
 
 ///|
 /// Win32 API `PathFileExistsA` (`SHLWAPI.dll`).
@@ -188,4 +202,3 @@ pub extern "C" fn path_remove_file_spec_a(psz_path : UInt64) -> Int32 = "PathRem
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathremovefilespecw>
 #cfg(platform="windows")
 pub extern "C" fn path_remove_file_spec_w(psz_path : UInt64) -> Int32 = "PathRemoveFileSpecW"
-

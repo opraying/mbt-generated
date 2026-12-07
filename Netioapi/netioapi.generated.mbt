@@ -9,318 +9,416 @@ pub const WIN32_PACKAGE : String = "Netioapi"
 /// `sizeof(GUID)` (x64 bytes).
 /// Describes a globally unique identifier (GUID). Message store and address book providers generate a GUID to use in their MAPIUID structure.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/guid>
-pub const SIZEOF_GUID : Int = 16
+pub const SIZEOF_GUID : Int32 = 16
+
 ///|
 /// `sizeof(MIB_IF_ROW2)` (x64 bytes).
 /// Stores information about a particular interface. (MIB_IF_ROW2)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/ns-netioapi-mib_if_row2>
-pub const SIZEOF_MIB_IF_ROW2 : Int = 1352
+pub const SIZEOF_MIB_IF_ROW2 : Int32 = 1352
+
 ///|
 /// `sizeof(MIB_IF_TABLE2)` (x64 bytes).
 /// Contains a table of logical and physical interface entries.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/ns-netioapi-mib_if_table2>
-pub const SIZEOF_MIB_IF_TABLE2 : Int = 1360
+pub const SIZEOF_MIB_IF_TABLE2 : Int32 = 1360
+
 ///|
 /// `sizeof(NET_LUID)` (x64 bytes).
-pub const SIZEOF_NET_LUID : Int = 8
+pub const SIZEOF_NET_LUID : Int32 = 8
+
 ///|
 /// `sizeof(NET_LUID_LH)` (x64 bytes).
 /// The locally unique identifier (LUID) for a network interface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ifdef/ns-ifdef-net_luid_lh>
-pub const SIZEOF_NET_LUID_LH : Int = 8
+pub const SIZEOF_NET_LUID_LH : Int32 = 8
+
 ///|
 /// `sizeof(NL_NETWORK_CONNECTIVITY_HINT)` (x64 bytes).
 /// Describes a level of network connectivity, the usage charge for a network connection, and other members reflecting cost factors.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nldef/ns-nldef-nl_network_connectivity_hint>
-pub const SIZEOF_NL_NETWORK_CONNECTIVITY_HINT : Int = 8
+pub const SIZEOF_NL_NETWORK_CONNECTIVITY_HINT : Int32 = 8
 
 ///|
 /// `offsetof(MIB_IF_ROW2, InterfaceLuid)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InterfaceLuid : Int = 0
+pub const OFF_MIB_IF_ROW2_InterfaceLuid : Int32 = 0
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InterfaceIndex)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InterfaceIndex : Int = 8
+pub const OFF_MIB_IF_ROW2_InterfaceIndex : Int32 = 8
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InterfaceGuid)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InterfaceGuid : Int = 12
+pub const OFF_MIB_IF_ROW2_InterfaceGuid : Int32 = 12
+
 ///|
 /// `offsetof(MIB_IF_ROW2, Alias)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_Alias : Int = 28
+pub const OFF_MIB_IF_ROW2_Alias : Int32 = 28
+
 ///|
 /// `offsetof(MIB_IF_ROW2, Description)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_Description : Int = 542
+pub const OFF_MIB_IF_ROW2_Description : Int32 = 542
+
 ///|
 /// `offsetof(MIB_IF_ROW2, PhysicalAddressLength)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_PhysicalAddressLength : Int = 1056
+pub const OFF_MIB_IF_ROW2_PhysicalAddressLength : Int32 = 1056
+
 ///|
 /// `offsetof(MIB_IF_ROW2, PhysicalAddress)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_PhysicalAddress : Int = 1060
+pub const OFF_MIB_IF_ROW2_PhysicalAddress : Int32 = 1060
+
 ///|
 /// `offsetof(MIB_IF_ROW2, PermanentPhysicalAddress)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_PermanentPhysicalAddress : Int = 1092
+pub const OFF_MIB_IF_ROW2_PermanentPhysicalAddress : Int32 = 1092
+
 ///|
 /// `offsetof(MIB_IF_ROW2, Mtu)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_Mtu : Int = 1124
+pub const OFF_MIB_IF_ROW2_Mtu : Int32 = 1124
+
 ///|
 /// `offsetof(MIB_IF_ROW2, Type)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_Type : Int = 1128
+pub const OFF_MIB_IF_ROW2_Type : Int32 = 1128
+
 ///|
 /// `offsetof(MIB_IF_ROW2, TunnelType)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_TunnelType : Int = 1132
+pub const OFF_MIB_IF_ROW2_TunnelType : Int32 = 1132
+
 ///|
 /// `offsetof(MIB_IF_ROW2, MediaType)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_MediaType : Int = 1136
+pub const OFF_MIB_IF_ROW2_MediaType : Int32 = 1136
+
 ///|
 /// `offsetof(MIB_IF_ROW2, PhysicalMediumType)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_PhysicalMediumType : Int = 1140
+pub const OFF_MIB_IF_ROW2_PhysicalMediumType : Int32 = 1140
+
 ///|
 /// `offsetof(MIB_IF_ROW2, AccessType)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_AccessType : Int = 1144
+pub const OFF_MIB_IF_ROW2_AccessType : Int32 = 1144
+
 ///|
 /// `offsetof(MIB_IF_ROW2, DirectionType)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_DirectionType : Int = 1148
+pub const OFF_MIB_IF_ROW2_DirectionType : Int32 = 1148
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InterfaceAndOperStatusFlags)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InterfaceAndOperStatusFlags : Int = 1152
+pub const OFF_MIB_IF_ROW2_InterfaceAndOperStatusFlags : Int32 = 1152
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OperStatus)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OperStatus : Int = 1156
+pub const OFF_MIB_IF_ROW2_OperStatus : Int32 = 1156
+
 ///|
 /// `offsetof(MIB_IF_ROW2, AdminStatus)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_AdminStatus : Int = 1160
+pub const OFF_MIB_IF_ROW2_AdminStatus : Int32 = 1160
+
 ///|
 /// `offsetof(MIB_IF_ROW2, MediaConnectState)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_MediaConnectState : Int = 1164
+pub const OFF_MIB_IF_ROW2_MediaConnectState : Int32 = 1164
+
 ///|
 /// `offsetof(MIB_IF_ROW2, NetworkGuid)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_NetworkGuid : Int = 1168
+pub const OFF_MIB_IF_ROW2_NetworkGuid : Int32 = 1168
+
 ///|
 /// `offsetof(MIB_IF_ROW2, ConnectionType)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_ConnectionType : Int = 1184
+pub const OFF_MIB_IF_ROW2_ConnectionType : Int32 = 1184
+
 ///|
 /// `offsetof(MIB_IF_ROW2, TransmitLinkSpeed)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_TransmitLinkSpeed : Int = 1192
+pub const OFF_MIB_IF_ROW2_TransmitLinkSpeed : Int32 = 1192
+
 ///|
 /// `offsetof(MIB_IF_ROW2, ReceiveLinkSpeed)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_ReceiveLinkSpeed : Int = 1200
+pub const OFF_MIB_IF_ROW2_ReceiveLinkSpeed : Int32 = 1200
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InOctets)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InOctets : Int = 1208
+pub const OFF_MIB_IF_ROW2_InOctets : Int32 = 1208
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InUcastPkts)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InUcastPkts : Int = 1216
+pub const OFF_MIB_IF_ROW2_InUcastPkts : Int32 = 1216
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InNUcastPkts)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InNUcastPkts : Int = 1224
+pub const OFF_MIB_IF_ROW2_InNUcastPkts : Int32 = 1224
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InDiscards)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InDiscards : Int = 1232
+pub const OFF_MIB_IF_ROW2_InDiscards : Int32 = 1232
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InErrors)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InErrors : Int = 1240
+pub const OFF_MIB_IF_ROW2_InErrors : Int32 = 1240
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InUnknownProtos)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InUnknownProtos : Int = 1248
+pub const OFF_MIB_IF_ROW2_InUnknownProtos : Int32 = 1248
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InUcastOctets)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InUcastOctets : Int = 1256
+pub const OFF_MIB_IF_ROW2_InUcastOctets : Int32 = 1256
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InMulticastOctets)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InMulticastOctets : Int = 1264
+pub const OFF_MIB_IF_ROW2_InMulticastOctets : Int32 = 1264
+
 ///|
 /// `offsetof(MIB_IF_ROW2, InBroadcastOctets)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_InBroadcastOctets : Int = 1272
+pub const OFF_MIB_IF_ROW2_InBroadcastOctets : Int32 = 1272
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OutOctets)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OutOctets : Int = 1280
+pub const OFF_MIB_IF_ROW2_OutOctets : Int32 = 1280
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OutUcastPkts)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OutUcastPkts : Int = 1288
+pub const OFF_MIB_IF_ROW2_OutUcastPkts : Int32 = 1288
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OutNUcastPkts)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OutNUcastPkts : Int = 1296
+pub const OFF_MIB_IF_ROW2_OutNUcastPkts : Int32 = 1296
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OutDiscards)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OutDiscards : Int = 1304
+pub const OFF_MIB_IF_ROW2_OutDiscards : Int32 = 1304
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OutErrors)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OutErrors : Int = 1312
+pub const OFF_MIB_IF_ROW2_OutErrors : Int32 = 1312
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OutUcastOctets)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OutUcastOctets : Int = 1320
+pub const OFF_MIB_IF_ROW2_OutUcastOctets : Int32 = 1320
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OutMulticastOctets)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OutMulticastOctets : Int = 1328
+pub const OFF_MIB_IF_ROW2_OutMulticastOctets : Int32 = 1328
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OutBroadcastOctets)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OutBroadcastOctets : Int = 1336
+pub const OFF_MIB_IF_ROW2_OutBroadcastOctets : Int32 = 1336
+
 ///|
 /// `offsetof(MIB_IF_ROW2, OutQLen)` (x64 bytes).
-pub const OFF_MIB_IF_ROW2_OutQLen : Int = 1344
+pub const OFF_MIB_IF_ROW2_OutQLen : Int32 = 1344
+
 ///|
 /// `offsetof(MIB_IF_TABLE2, NumEntries)` (x64 bytes).
-pub const OFF_MIB_IF_TABLE2_NumEntries : Int = 0
+pub const OFF_MIB_IF_TABLE2_NumEntries : Int32 = 0
+
 ///|
 /// `offsetof(MIB_IF_TABLE2, Table)` (x64 bytes).
-pub const OFF_MIB_IF_TABLE2_Table : Int = 8
+pub const OFF_MIB_IF_TABLE2_Table : Int32 = 8
+
 ///|
 /// `offsetof(NET_LUID_LH, Info)` (x64 bytes).
-pub const OFF_NET_LUID_LH_Info : Int = 0
+pub const OFF_NET_LUID_LH_Info : Int32 = 0
+
 ///|
 /// `offsetof(NET_LUID_LH, Value)` (x64 bytes).
-pub const OFF_NET_LUID_LH_Value : Int = 0
+pub const OFF_NET_LUID_LH_Value : Int32 = 0
+
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, ConnectivityLevel)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityLevel : Int = 0
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityLevel : Int32 = 0
+
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, ConnectivityCost)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityCost : Int = 4
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityCost : Int32 = 4
+
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, ApproachingDataLimit)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ApproachingDataLimit : Int = 8
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ApproachingDataLimit : Int32 = 8
+
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, OverDataLimit)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_OverDataLimit : Int = 9
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_OverDataLimit : Int32 = 9
+
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, Roaming)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int = 10
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int32 = 10
 
 ///|
 /// Fixed inline array length of `MIB_IF_ROW2.Alias`.
-pub const LEN_MIB_IF_ROW2_Alias : Int = 257
+pub const LEN_MIB_IF_ROW2_Alias : Int32 = 257
+
 ///|
 /// Element byte size of `MIB_IF_ROW2.Alias`.
-pub const ELEM_SIZE_MIB_IF_ROW2_Alias : Int = 2
+pub const ELEM_SIZE_MIB_IF_ROW2_Alias : Int32 = 2
+
 ///|
 /// Fixed inline array length of `MIB_IF_ROW2.Description`.
-pub const LEN_MIB_IF_ROW2_Description : Int = 257
+pub const LEN_MIB_IF_ROW2_Description : Int32 = 257
+
 ///|
 /// Element byte size of `MIB_IF_ROW2.Description`.
-pub const ELEM_SIZE_MIB_IF_ROW2_Description : Int = 2
+pub const ELEM_SIZE_MIB_IF_ROW2_Description : Int32 = 2
+
 ///|
 /// Fixed inline array length of `MIB_IF_ROW2.PermanentPhysicalAddress`.
-pub const LEN_MIB_IF_ROW2_PermanentPhysicalAddress : Int = 32
+pub const LEN_MIB_IF_ROW2_PermanentPhysicalAddress : Int32 = 32
+
 ///|
 /// Element byte size of `MIB_IF_ROW2.PermanentPhysicalAddress`.
-pub const ELEM_SIZE_MIB_IF_ROW2_PermanentPhysicalAddress : Int = 1
+pub const ELEM_SIZE_MIB_IF_ROW2_PermanentPhysicalAddress : Int32 = 1
+
 ///|
 /// Fixed inline array length of `MIB_IF_ROW2.PhysicalAddress`.
-pub const LEN_MIB_IF_ROW2_PhysicalAddress : Int = 32
+pub const LEN_MIB_IF_ROW2_PhysicalAddress : Int32 = 32
+
 ///|
 /// Element byte size of `MIB_IF_ROW2.PhysicalAddress`.
-pub const ELEM_SIZE_MIB_IF_ROW2_PhysicalAddress : Int = 1
+pub const ELEM_SIZE_MIB_IF_ROW2_PhysicalAddress : Int32 = 1
+
 ///|
 /// Fixed inline array length of `MIB_IF_TABLE2.Table`.
-pub const LEN_MIB_IF_TABLE2_Table : Int = 1
+pub const LEN_MIB_IF_TABLE2_Table : Int32 = 1
+
 ///|
 /// Element byte size of `MIB_IF_TABLE2.Table`.
-pub const ELEM_SIZE_MIB_IF_TABLE2_Table : Int = 1352
+pub const ELEM_SIZE_MIB_IF_TABLE2_Table : Int32 = 1352
+
 ///|
 /// `offsetof(MIB_IF_ROW2, HardwareInterface)` backing field (x64 bytes).
-pub const OFF_MIB_IF_ROW2_HardwareInterface : Int = 1152
+pub const OFF_MIB_IF_ROW2_HardwareInterface : Int32 = 1152
+
 ///|
 /// Bit offset of `MIB_IF_ROW2.HardwareInterface`.
-pub const BITOFF_MIB_IF_ROW2_HardwareInterface : Int = 0
+pub const BITOFF_MIB_IF_ROW2_HardwareInterface : Int32 = 0
+
 ///|
 /// Bit length of `MIB_IF_ROW2.HardwareInterface`.
-pub const BITLEN_MIB_IF_ROW2_HardwareInterface : Int = 1
+pub const BITLEN_MIB_IF_ROW2_HardwareInterface : Int32 = 1
+
 ///|
 /// `offsetof(MIB_IF_ROW2, FilterInterface)` backing field (x64 bytes).
-pub const OFF_MIB_IF_ROW2_FilterInterface : Int = 1152
+pub const OFF_MIB_IF_ROW2_FilterInterface : Int32 = 1152
+
 ///|
 /// Bit offset of `MIB_IF_ROW2.FilterInterface`.
-pub const BITOFF_MIB_IF_ROW2_FilterInterface : Int = 1
+pub const BITOFF_MIB_IF_ROW2_FilterInterface : Int32 = 1
+
 ///|
 /// Bit length of `MIB_IF_ROW2.FilterInterface`.
-pub const BITLEN_MIB_IF_ROW2_FilterInterface : Int = 1
+pub const BITLEN_MIB_IF_ROW2_FilterInterface : Int32 = 1
+
 ///|
 /// `offsetof(MIB_IF_ROW2, ConnectorPresent)` backing field (x64 bytes).
-pub const OFF_MIB_IF_ROW2_ConnectorPresent : Int = 1152
+pub const OFF_MIB_IF_ROW2_ConnectorPresent : Int32 = 1152
+
 ///|
 /// Bit offset of `MIB_IF_ROW2.ConnectorPresent`.
-pub const BITOFF_MIB_IF_ROW2_ConnectorPresent : Int = 2
+pub const BITOFF_MIB_IF_ROW2_ConnectorPresent : Int32 = 2
+
 ///|
 /// Bit length of `MIB_IF_ROW2.ConnectorPresent`.
-pub const BITLEN_MIB_IF_ROW2_ConnectorPresent : Int = 1
+pub const BITLEN_MIB_IF_ROW2_ConnectorPresent : Int32 = 1
+
 ///|
 /// `offsetof(MIB_IF_ROW2, NotAuthenticated)` backing field (x64 bytes).
-pub const OFF_MIB_IF_ROW2_NotAuthenticated : Int = 1152
+pub const OFF_MIB_IF_ROW2_NotAuthenticated : Int32 = 1152
+
 ///|
 /// Bit offset of `MIB_IF_ROW2.NotAuthenticated`.
-pub const BITOFF_MIB_IF_ROW2_NotAuthenticated : Int = 3
+pub const BITOFF_MIB_IF_ROW2_NotAuthenticated : Int32 = 3
+
 ///|
 /// Bit length of `MIB_IF_ROW2.NotAuthenticated`.
-pub const BITLEN_MIB_IF_ROW2_NotAuthenticated : Int = 1
+pub const BITLEN_MIB_IF_ROW2_NotAuthenticated : Int32 = 1
+
 ///|
 /// `offsetof(MIB_IF_ROW2, NotMediaConnected)` backing field (x64 bytes).
-pub const OFF_MIB_IF_ROW2_NotMediaConnected : Int = 1152
+pub const OFF_MIB_IF_ROW2_NotMediaConnected : Int32 = 1152
+
 ///|
 /// Bit offset of `MIB_IF_ROW2.NotMediaConnected`.
-pub const BITOFF_MIB_IF_ROW2_NotMediaConnected : Int = 4
+pub const BITOFF_MIB_IF_ROW2_NotMediaConnected : Int32 = 4
+
 ///|
 /// Bit length of `MIB_IF_ROW2.NotMediaConnected`.
-pub const BITLEN_MIB_IF_ROW2_NotMediaConnected : Int = 1
+pub const BITLEN_MIB_IF_ROW2_NotMediaConnected : Int32 = 1
+
 ///|
 /// `offsetof(MIB_IF_ROW2, Paused)` backing field (x64 bytes).
-pub const OFF_MIB_IF_ROW2_Paused : Int = 1152
+pub const OFF_MIB_IF_ROW2_Paused : Int32 = 1152
+
 ///|
 /// Bit offset of `MIB_IF_ROW2.Paused`.
-pub const BITOFF_MIB_IF_ROW2_Paused : Int = 5
+pub const BITOFF_MIB_IF_ROW2_Paused : Int32 = 5
+
 ///|
 /// Bit length of `MIB_IF_ROW2.Paused`.
-pub const BITLEN_MIB_IF_ROW2_Paused : Int = 1
+pub const BITLEN_MIB_IF_ROW2_Paused : Int32 = 1
+
 ///|
 /// `offsetof(MIB_IF_ROW2, LowPower)` backing field (x64 bytes).
-pub const OFF_MIB_IF_ROW2_LowPower : Int = 1152
+pub const OFF_MIB_IF_ROW2_LowPower : Int32 = 1152
+
 ///|
 /// Bit offset of `MIB_IF_ROW2.LowPower`.
-pub const BITOFF_MIB_IF_ROW2_LowPower : Int = 6
+pub const BITOFF_MIB_IF_ROW2_LowPower : Int32 = 6
+
 ///|
 /// Bit length of `MIB_IF_ROW2.LowPower`.
-pub const BITLEN_MIB_IF_ROW2_LowPower : Int = 1
+pub const BITLEN_MIB_IF_ROW2_LowPower : Int32 = 1
+
 ///|
 /// `offsetof(MIB_IF_ROW2, EndPointInterface)` backing field (x64 bytes).
-pub const OFF_MIB_IF_ROW2_EndPointInterface : Int = 1152
+pub const OFF_MIB_IF_ROW2_EndPointInterface : Int32 = 1152
+
 ///|
 /// Bit offset of `MIB_IF_ROW2.EndPointInterface`.
-pub const BITOFF_MIB_IF_ROW2_EndPointInterface : Int = 7
+pub const BITOFF_MIB_IF_ROW2_EndPointInterface : Int32 = 7
+
 ///|
 /// Bit length of `MIB_IF_ROW2.EndPointInterface`.
-pub const BITLEN_MIB_IF_ROW2_EndPointInterface : Int = 1
+pub const BITLEN_MIB_IF_ROW2_EndPointInterface : Int32 = 1
+
 ///|
 /// `offsetof(NET_LUID_LH, Reserved)` backing field (x64 bytes).
-pub const OFF_NET_LUID_LH_Reserved : Int = 0
+pub const OFF_NET_LUID_LH_Reserved : Int32 = 0
+
 ///|
 /// Bit offset of `NET_LUID_LH.Reserved`.
-pub const BITOFF_NET_LUID_LH_Reserved : Int = 0
+pub const BITOFF_NET_LUID_LH_Reserved : Int32 = 0
+
 ///|
 /// Bit length of `NET_LUID_LH.Reserved`.
-pub const BITLEN_NET_LUID_LH_Reserved : Int = 24
+pub const BITLEN_NET_LUID_LH_Reserved : Int32 = 24
+
 ///|
 /// `offsetof(NET_LUID_LH, NetLuidIndex)` backing field (x64 bytes).
-pub const OFF_NET_LUID_LH_NetLuidIndex : Int = 0
+pub const OFF_NET_LUID_LH_NetLuidIndex : Int32 = 0
+
 ///|
 /// Bit offset of `NET_LUID_LH.NetLuidIndex`.
-pub const BITOFF_NET_LUID_LH_NetLuidIndex : Int = 24
+pub const BITOFF_NET_LUID_LH_NetLuidIndex : Int32 = 24
+
 ///|
 /// Bit length of `NET_LUID_LH.NetLuidIndex`.
-pub const BITLEN_NET_LUID_LH_NetLuidIndex : Int = 24
+pub const BITLEN_NET_LUID_LH_NetLuidIndex : Int32 = 24
+
 ///|
 /// `offsetof(NET_LUID_LH, IfType)` backing field (x64 bytes).
-pub const OFF_NET_LUID_LH_IfType : Int = 0
+pub const OFF_NET_LUID_LH_IfType : Int32 = 0
+
 ///|
 /// Bit offset of `NET_LUID_LH.IfType`.
-pub const BITOFF_NET_LUID_LH_IfType : Int = 48
+pub const BITOFF_NET_LUID_LH_IfType : Int32 = 48
+
 ///|
 /// Bit length of `NET_LUID_LH.IfType`.
-pub const BITLEN_NET_LUID_LH_IfType : Int = 16
+pub const BITLEN_NET_LUID_LH_IfType : Int32 = 16
 
 ///|
 /// Win32 API `CancelMibChangeNotify2` (`IPHLPAPI.dll`).
 /// Deregisters for change notifications for IP interface changes, IP address changes, IP route changes, Teredo port changes, and when the unicast IP address table is stable and can be retrieved.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-cancelmibchangenotify2>
 #cfg(platform="windows")
-pub extern "C" fn cancel_mib_change_notify2_sys(notification_handle : UInt64) -> UInt32 = "CancelMibChangeNotify2"
+pub extern "C" fn cancel_mib_change_notify2_sys(
+  notification_handle : UInt64,
+) -> UInt32 = "CancelMibChangeNotify2"
 
 ///|
 /// Win32 API `ConvertInterfaceAliasToLuid` (`IPHLPAPI.dll`).
@@ -330,7 +428,10 @@ pub extern "C" fn cancel_mib_change_notify2_sys(notification_handle : UInt64) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacealiastoluid>
 #cfg(platform="windows")
 #borrow(interface_luid)
-pub extern "C" fn convert_interface_alias_to_luid_sys(interface_alias : UInt64, interface_luid : Bytes) -> UInt32 = "ConvertInterfaceAliasToLuid"
+pub extern "C" fn convert_interface_alias_to_luid_sys(
+  interface_alias : UInt64,
+  interface_luid : Bytes,
+) -> UInt32 = "ConvertInterfaceAliasToLuid"
 
 ///|
 /// Win32 API `ConvertInterfaceIndexToLuid` (`IPHLPAPI.dll`).
@@ -339,7 +440,10 @@ pub extern "C" fn convert_interface_alias_to_luid_sys(interface_alias : UInt64, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceindextoluid>
 #cfg(platform="windows")
 #borrow(interface_luid)
-pub extern "C" fn convert_interface_index_to_luid_sys(interface_index : UInt32, interface_luid : Bytes) -> UInt32 = "ConvertInterfaceIndexToLuid"
+pub extern "C" fn convert_interface_index_to_luid_sys(
+  interface_index : UInt32,
+  interface_luid : Bytes,
+) -> UInt32 = "ConvertInterfaceIndexToLuid"
 
 ///|
 /// Win32 API `ConvertInterfaceLuidToAlias` (`IPHLPAPI.dll`).
@@ -349,7 +453,11 @@ pub extern "C" fn convert_interface_index_to_luid_sys(interface_index : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoalias>
 #cfg(platform="windows")
 #borrow(interface_luid)
-pub extern "C" fn convert_interface_luid_to_alias_sys(interface_luid : Bytes, interface_alias : UInt64, length : UInt64) -> UInt32 = "ConvertInterfaceLuidToAlias"
+pub extern "C" fn convert_interface_luid_to_alias_sys(
+  interface_luid : Bytes,
+  interface_alias : UInt64,
+  length : UInt64,
+) -> UInt32 = "ConvertInterfaceLuidToAlias"
 
 ///|
 /// Win32 API `ConvertInterfaceLuidToIndex` (`IPHLPAPI.dll`).
@@ -359,7 +467,10 @@ pub extern "C" fn convert_interface_luid_to_alias_sys(interface_luid : Bytes, in
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoindex>
 #cfg(platform="windows")
 #borrow(interface_luid, interface_index)
-pub extern "C" fn convert_interface_luid_to_index_sys(interface_luid : Bytes, interface_index : Bytes) -> UInt32 = "ConvertInterfaceLuidToIndex"
+pub extern "C" fn convert_interface_luid_to_index_sys(
+  interface_luid : Bytes,
+  interface_index : Bytes,
+) -> UInt32 = "ConvertInterfaceLuidToIndex"
 
 ///|
 /// Win32 API `ConvertInterfaceLuidToNameW` (`IPHLPAPI.dll`).
@@ -369,7 +480,11 @@ pub extern "C" fn convert_interface_luid_to_index_sys(interface_luid : Bytes, in
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtonamew>
 #cfg(platform="windows")
 #borrow(interface_luid)
-pub extern "C" fn convert_interface_luid_to_name_w(interface_luid : Bytes, interface_name : UInt64, length : UInt64) -> UInt32 = "ConvertInterfaceLuidToNameW"
+pub extern "C" fn convert_interface_luid_to_name_w(
+  interface_luid : Bytes,
+  interface_name : UInt64,
+  length : UInt64,
+) -> UInt32 = "ConvertInterfaceLuidToNameW"
 
 ///|
 /// Win32 API `ConvertInterfaceNameToLuidW` (`IPHLPAPI.dll`).
@@ -379,7 +494,10 @@ pub extern "C" fn convert_interface_luid_to_name_w(interface_luid : Bytes, inter
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacenametoluidw>
 #cfg(platform="windows")
 #borrow(interface_luid)
-pub extern "C" fn convert_interface_name_to_luid_w(interface_name : UInt64, interface_luid : Bytes) -> UInt32 = "ConvertInterfaceNameToLuidW"
+pub extern "C" fn convert_interface_name_to_luid_w(
+  interface_name : UInt64,
+  interface_luid : Bytes,
+) -> UInt32 = "ConvertInterfaceNameToLuidW"
 
 ///|
 /// Win32 API `ConvertIpv4MaskToLength` (`IPHLPAPI.dll`).
@@ -387,7 +505,10 @@ pub extern "C" fn convert_interface_name_to_luid_w(interface_name : UInt64, inte
 /// - `mask_length`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertipv4masktolength>
 #cfg(platform="windows")
-pub extern "C" fn convert_ipv4_mask_to_length_sys(mask : UInt32, mask_length : UInt64) -> UInt32 = "ConvertIpv4MaskToLength"
+pub extern "C" fn convert_ipv4_mask_to_length_sys(
+  mask : UInt32,
+  mask_length : UInt64,
+) -> UInt32 = "ConvertIpv4MaskToLength"
 
 ///|
 /// Win32 API `ConvertLengthToIpv4Mask` (`IPHLPAPI.dll`).
@@ -396,7 +517,10 @@ pub extern "C" fn convert_ipv4_mask_to_length_sys(mask : UInt32, mask_length : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertlengthtoipv4mask>
 #cfg(platform="windows")
 #borrow(mask)
-pub extern "C" fn convert_length_to_ipv4_mask_sys(mask_length : UInt32, mask : Bytes) -> UInt32 = "ConvertLengthToIpv4Mask"
+pub extern "C" fn convert_length_to_ipv4_mask_sys(
+  mask_length : UInt32,
+  mask : Bytes,
+) -> UInt32 = "ConvertLengthToIpv4Mask"
 
 ///|
 /// Win32 API `FreeMibTable` (`IPHLPAPI.dll`).
@@ -445,7 +569,9 @@ pub extern "C" fn get_if_table2_sys(table : Bytes) -> UInt32 = "GetIfTable2"
 /// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhint>
 #cfg(platform="windows")
-pub fn get_network_connectivity_hint_sys(connectivity_hint : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_network_connectivity_hint_sys(
+  connectivity_hint : Bytes,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   if lazy_get_network_connectivity_hint_sys_ready() == 0 {
     raise @Win32Runtime.requires_windows("GetNetworkConnectivityHint", 19041)
   }
@@ -454,12 +580,14 @@ pub fn get_network_connectivity_hint_sys(connectivity_hint : Bytes) -> UInt32 ra
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_get_network_connectivity_hint_sys_ready() -> Int = "win32_lazy_Netioapi_GetNetworkConnectivityHint_ready"
+extern "C" fn lazy_get_network_connectivity_hint_sys_ready() -> Int32 = "win32_lazy_Netioapi_GetNetworkConnectivityHint_ready"
 
 ///|
 #cfg(platform="windows")
 #borrow(connectivity_hint)
-extern "C" fn lazy_get_network_connectivity_hint_sys(connectivity_hint : Bytes) -> UInt32 = "win32_lazy_Netioapi_GetNetworkConnectivityHint"
+extern "C" fn lazy_get_network_connectivity_hint_sys(
+  connectivity_hint : Bytes,
+) -> UInt32 = "win32_lazy_Netioapi_GetNetworkConnectivityHint"
 
 ///|
 /// Whether `GetNetworkConnectivityHint` is available on the running Windows.
@@ -473,7 +601,9 @@ pub fn get_network_connectivity_hint_sys_available() -> Bool {
 /// Reserved for future use. Do not use this function. (SetCurrentThreadCompartmentId)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-setcurrentthreadcompartmentid>
 #cfg(platform="windows")
-pub extern "C" fn set_current_thread_compartment_id_sys(compartment_id : UInt32) -> UInt32 = "SetCurrentThreadCompartmentId"
+pub extern "C" fn set_current_thread_compartment_id_sys(
+  compartment_id : UInt32,
+) -> UInt32 = "SetCurrentThreadCompartmentId"
 
 ///|
 /// Win32 API `if_indextoname` (`IPHLPAPI.dll`).
@@ -481,7 +611,10 @@ pub extern "C" fn set_current_thread_compartment_id_sys(compartment_id : UInt32)
 /// - `interface_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-if_indextoname>
 #cfg(platform="windows")
-pub extern "C" fn if_indextoname(interface_index : UInt32, interface_name : UInt64) -> UInt64 = "if_indextoname"
+pub extern "C" fn if_indextoname(
+  interface_index : UInt32,
+  interface_name : UInt64,
+) -> UInt64 = "if_indextoname"
 
 ///|
 /// Win32 API `if_nametoindex` (`IPHLPAPI.dll`).
@@ -498,14 +631,20 @@ pub extern "C" fn if_nametoindex(interface_name : UInt64) -> UInt32 = "if_nameto
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-cancelmibchangenotify2>
 #cfg(platform="windows")
-pub fn cancel_mib_change_notify2(notification_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cancel_mib_change_notify2(
+  notification_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(notification_handle)
-  @Win32Runtime.check_win32_error(cancel_mib_change_notify2_sys(notification_handle.raw()))
+  @Win32Runtime.check_win32_error(
+    cancel_mib_change_notify2_sys(notification_handle.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cancel_mib_change_notify2(notification_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cancel_mib_change_notify2(
+  notification_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(notification_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -517,15 +656,26 @@ pub fn cancel_mib_change_notify2(notification_handle : @Win32Runtime.OwnedHandle
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacealiastoluid>
 #cfg(platform="windows")
-pub fn convert_interface_alias_to_luid(interface_alias : String, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_alias_to_luid(
+  interface_alias : String,
+  interface_luid : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let interface_alias_w = @Win32Runtime.to_wide_cstr(interface_alias)
   defer @Win32Runtime.keep_alive(interface_alias_w)
-  @Win32Runtime.check_win32_error(convert_interface_alias_to_luid_sys(@Win32Runtime.wide_cstr_ptr(interface_alias_w), interface_luid))
+  @Win32Runtime.check_win32_error(
+    convert_interface_alias_to_luid_sys(
+      @Win32Runtime.wide_cstr_ptr(interface_alias_w),
+      interface_luid,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_alias_to_luid(interface_alias : String, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_alias_to_luid(
+  interface_alias : String,
+  interface_luid : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_alias)
   ignore(interface_luid)
   @Win32Runtime.raise_not_implemented()
@@ -538,13 +688,21 @@ pub fn convert_interface_alias_to_luid(interface_alias : String, interface_luid 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceindextoluid>
 #cfg(platform="windows")
-pub fn convert_interface_index_to_luid(interface_index : UInt32, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(convert_interface_index_to_luid_sys(interface_index, interface_luid))
+pub fn convert_interface_index_to_luid(
+  interface_index : UInt32,
+  interface_luid : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(
+    convert_interface_index_to_luid_sys(interface_index, interface_luid),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_index_to_luid(interface_index : UInt32, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_index_to_luid(
+  interface_index : UInt32,
+  interface_luid : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_index)
   ignore(interface_luid)
   @Win32Runtime.raise_not_implemented()
@@ -557,14 +715,28 @@ pub fn convert_interface_index_to_luid(interface_index : UInt32, interface_luid 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoalias>
 #cfg(platform="windows")
-pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias : FixedArray[Byte], length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_alias(
+  interface_luid : Bytes,
+  interface_alias : FixedArray[Byte],
+  length : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(interface_alias)
-  @Win32Runtime.check_win32_error(convert_interface_luid_to_alias_sys(interface_luid, @Win32Runtime.fixed_bytes_ptr(interface_alias), length))
+  @Win32Runtime.check_win32_error(
+    convert_interface_luid_to_alias_sys(
+      interface_luid,
+      @Win32Runtime.fixed_bytes_ptr(interface_alias),
+      length,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias : FixedArray[Byte], length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_alias(
+  interface_luid : Bytes,
+  interface_alias : FixedArray[Byte],
+  length : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_luid)
   ignore(interface_alias)
   ignore(length)
@@ -574,7 +746,10 @@ pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias :
 ///|
 #cfg(platform="windows")
 #borrow(interface_luid, interface_index)
-extern "C" fn convert_interface_luid_to_index_out_ffi(interface_luid : Bytes, interface_index : FixedArray[Byte]) -> UInt32 = "ConvertInterfaceLuidToIndex"
+extern "C" fn convert_interface_luid_to_index_out_ffi(
+  interface_luid : Bytes,
+  interface_index : FixedArray[Byte],
+) -> UInt32 = "ConvertInterfaceLuidToIndex"
 
 ///|
 /// `ConvertInterfaceLuidToIndex` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_index_sys`.
@@ -584,15 +759,21 @@ extern "C" fn convert_interface_luid_to_index_out_ffi(interface_luid : Bytes, in
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoindex>
 #cfg(platform="windows")
-pub fn convert_interface_luid_to_index(interface_luid : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_index(
+  interface_luid : Bytes,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let interface_index_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(convert_interface_luid_to_index_out_ffi(interface_luid, interface_index_out))
+  @Win32Runtime.check_win32_error(
+    convert_interface_luid_to_index_out_ffi(interface_luid, interface_index_out),
+  )
   @Win32Runtime.read_u32_le_fixed(interface_index_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_luid_to_index(interface_luid : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_index(
+  interface_luid : Bytes,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(interface_luid)
   @Win32Runtime.raise_not_implemented()
 }
@@ -604,14 +785,28 @@ pub fn convert_interface_luid_to_index(interface_luid : Bytes) -> UInt32 raise @
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtonamew>
 #cfg(platform="windows")
-pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : FixedArray[Byte], length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_name(
+  interface_luid : Bytes,
+  interface_name : FixedArray[Byte],
+  length : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(interface_name)
-  @Win32Runtime.check_win32_error(convert_interface_luid_to_name_w(interface_luid, @Win32Runtime.fixed_bytes_ptr(interface_name), length))
+  @Win32Runtime.check_win32_error(
+    convert_interface_luid_to_name_w(
+      interface_luid,
+      @Win32Runtime.fixed_bytes_ptr(interface_name),
+      length,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : FixedArray[Byte], length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_name(
+  interface_luid : Bytes,
+  interface_name : FixedArray[Byte],
+  length : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_luid)
   ignore(interface_name)
   ignore(length)
@@ -625,15 +820,26 @@ pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : F
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacenametoluidw>
 #cfg(platform="windows")
-pub fn convert_interface_name_to_luid(interface_name : String, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_name_to_luid(
+  interface_name : String,
+  interface_luid : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let interface_name_w = @Win32Runtime.to_wide_cstr(interface_name)
   defer @Win32Runtime.keep_alive(interface_name_w)
-  @Win32Runtime.check_win32_error(convert_interface_name_to_luid_w(@Win32Runtime.wide_cstr_ptr(interface_name_w), interface_luid))
+  @Win32Runtime.check_win32_error(
+    convert_interface_name_to_luid_w(
+      @Win32Runtime.wide_cstr_ptr(interface_name_w),
+      interface_luid,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_name_to_luid(interface_name : String, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_name_to_luid(
+  interface_name : String,
+  interface_luid : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_name)
   ignore(interface_luid)
   @Win32Runtime.raise_not_implemented()
@@ -646,13 +852,21 @@ pub fn convert_interface_name_to_luid(interface_name : String, interface_luid : 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertipv4masktolength>
 #cfg(platform="windows")
-pub fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(convert_ipv4_mask_to_length_sys(mask, mask_length))
+pub fn convert_ipv4_mask_to_length(
+  mask : UInt32,
+  mask_length : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(
+    convert_ipv4_mask_to_length_sys(mask, mask_length),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_ipv4_mask_to_length(
+  mask : UInt32,
+  mask_length : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(mask)
   ignore(mask_length)
   @Win32Runtime.raise_not_implemented()
@@ -661,7 +875,10 @@ pub fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt64) -> Unit 
 ///|
 #cfg(platform="windows")
 #borrow(mask)
-extern "C" fn convert_length_to_ipv4_mask_out_ffi(mask_length : UInt32, mask : FixedArray[Byte]) -> UInt32 = "ConvertLengthToIpv4Mask"
+extern "C" fn convert_length_to_ipv4_mask_out_ffi(
+  mask_length : UInt32,
+  mask : FixedArray[Byte],
+) -> UInt32 = "ConvertLengthToIpv4Mask"
 
 ///|
 /// `ConvertLengthToIpv4Mask` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_length_to_ipv4_mask_sys`.
@@ -671,15 +888,21 @@ extern "C" fn convert_length_to_ipv4_mask_out_ffi(mask_length : UInt32, mask : F
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertlengthtoipv4mask>
 #cfg(platform="windows")
-pub fn convert_length_to_ipv4_mask(mask_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn convert_length_to_ipv4_mask(
+  mask_length : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let mask_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(convert_length_to_ipv4_mask_out_ffi(mask_length, mask_out))
+  @Win32Runtime.check_win32_error(
+    convert_length_to_ipv4_mask_out_ffi(mask_length, mask_out),
+  )
   @Win32Runtime.read_u32_le_fixed(mask_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_length_to_ipv4_mask(mask_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn convert_length_to_ipv4_mask(
+  mask_length : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(mask_length)
   @Win32Runtime.raise_not_implemented()
 }
@@ -734,13 +957,19 @@ pub fn get_if_table2() -> UInt64 raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhint>
 #cfg(platform="windows")
-pub fn get_network_connectivity_hint(connectivity_hint : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(get_network_connectivity_hint_sys(connectivity_hint))
+pub fn get_network_connectivity_hint(
+  connectivity_hint : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(
+    get_network_connectivity_hint_sys(connectivity_hint),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_network_connectivity_hint(connectivity_hint : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_network_connectivity_hint(
+  connectivity_hint : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(connectivity_hint)
   @Win32Runtime.raise_not_implemented()
 }
@@ -765,14 +994,19 @@ pub fn get_network_connectivity_hint_available() -> Bool {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-setcurrentthreadcompartmentid>
 #cfg(platform="windows")
-pub fn set_current_thread_compartment_id(compartment_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(set_current_thread_compartment_id_sys(compartment_id))
+pub fn set_current_thread_compartment_id(
+  compartment_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(
+    set_current_thread_compartment_id_sys(compartment_id),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_current_thread_compartment_id(compartment_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_current_thread_compartment_id(
+  compartment_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(compartment_id)
   @Win32Runtime.raise_not_implemented()
 }
-

@@ -4,4 +4,3 @@
 
 ///|
 pub const WIN32_PACKAGE : String = "Kernelspecs"
-

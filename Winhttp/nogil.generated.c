@@ -2,6 +2,8 @@
 // [nogil] GIL-releasing trampolines for opraying/win32/Winhttp (see Win32Tools/TRANSLATOR.md).
 #include <moonbit.h>
 #include <stdint.h>
+#include <stddef.h>
+#include <string.h>
 
 #ifdef _WIN32
 // Win32Runtime/runtime.c
@@ -13,10 +15,17 @@ __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 // WinHttpQueryDataAvailable (dll: WINHTTP.dll)
 __declspec(dllimport) int32_t __stdcall WinHttpQueryDataAvailable(uint64_t, uint8_t *);
 int32_t win32_nogil_Winhttp_WinHttpQueryDataAvailable(uint64_t a0, uint8_t * a1) {
+  if (a1 == NULL || (size_t)Moonbit_array_length(a1) < 4u) {
+    SetLastError(122u);
+    return (int32_t)0;
+  }
+  uint8_t tmp_1[4];
+  memcpy(tmp_1, a1, 4u);
   int32_t tok = win32_gil_release();
-  int32_t r = WinHttpQueryDataAvailable(a0, a1);
+  int32_t r = WinHttpQueryDataAvailable(a0, tmp_1);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
+  memcpy(a1, tmp_1, 4u);
   SetLastError(err);
   return r;
 }
@@ -24,10 +33,17 @@ int32_t win32_nogil_Winhttp_WinHttpQueryDataAvailable(uint64_t a0, uint8_t * a1)
 // WinHttpReadData (dll: WINHTTP.dll)
 __declspec(dllimport) int32_t __stdcall WinHttpReadData(uint64_t, uint64_t, uint32_t, uint8_t *);
 int32_t win32_nogil_Winhttp_WinHttpReadData(uint64_t a0, uint64_t a1, uint32_t a2, uint8_t * a3) {
+  if (a3 == NULL || (size_t)Moonbit_array_length(a3) < 4u) {
+    SetLastError(122u);
+    return (int32_t)0;
+  }
+  uint8_t tmp_3[4];
+  memcpy(tmp_3, a3, 4u);
   int32_t tok = win32_gil_release();
-  int32_t r = WinHttpReadData(a0, a1, a2, a3);
+  int32_t r = WinHttpReadData(a0, a1, a2, tmp_3);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
+  memcpy(a3, tmp_3, 4u);
   SetLastError(err);
   return r;
 }
@@ -68,10 +84,24 @@ uint32_t win32_nogil_Winhttp_WinHttpWebSocketClose(uint64_t a0, uint16_t a1, uin
 // WinHttpWebSocketReceive (dll: WINHTTP.dll)
 __declspec(dllimport) uint32_t __stdcall WinHttpWebSocketReceive(uint64_t, uint64_t, uint32_t, uint8_t *, uint8_t *);
 uint32_t win32_nogil_Winhttp_WinHttpWebSocketReceive(uint64_t a0, uint64_t a1, uint32_t a2, uint8_t * a3, uint8_t * a4) {
+  if (a3 == NULL || (size_t)Moonbit_array_length(a3) < 4u) {
+    SetLastError(122u);
+    return (uint32_t)0;
+  }
+  uint8_t tmp_3[4];
+  memcpy(tmp_3, a3, 4u);
+  if (a4 == NULL || (size_t)Moonbit_array_length(a4) < 4u) {
+    SetLastError(122u);
+    return (uint32_t)0;
+  }
+  uint8_t tmp_4[4];
+  memset(tmp_4, 0, 4u);
   int32_t tok = win32_gil_release();
-  uint32_t r = WinHttpWebSocketReceive(a0, a1, a2, a3, a4);
+  uint32_t r = WinHttpWebSocketReceive(a0, a1, a2, tmp_3, tmp_4);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
+  memcpy(a3, tmp_3, 4u);
+  memcpy(a4, tmp_4, 4u);
   SetLastError(err);
   return r;
 }

@@ -9,51 +9,63 @@ pub const WIN32_PACKAGE : String = "Wct"
 /// `sizeof(WAITCHAIN_NODE_INFO)` (x64 bytes).
 /// Represents a node in a wait chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wct/ns-wct-waitchain_node_info>
-pub const SIZEOF_WAITCHAIN_NODE_INFO : Int = 280
+pub const SIZEOF_WAITCHAIN_NODE_INFO : Int32 = 280
 
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, ObjectType)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_ObjectType : Int = 0
+pub const OFF_WAITCHAIN_NODE_INFO_ObjectType : Int32 = 0
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, ObjectStatus)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_ObjectStatus : Int = 4
+pub const OFF_WAITCHAIN_NODE_INFO_ObjectStatus : Int32 = 4
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, Anonymous)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_Anonymous : Int = 8
+pub const OFF_WAITCHAIN_NODE_INFO_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, LockObject)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_LockObject : Int = 8
+pub const OFF_WAITCHAIN_NODE_INFO_LockObject : Int32 = 8
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, ObjectName)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_ObjectName : Int = 8
+pub const OFF_WAITCHAIN_NODE_INFO_ObjectName : Int32 = 8
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, ProcessId)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_ProcessId : Int = 8
+pub const OFF_WAITCHAIN_NODE_INFO_ProcessId : Int32 = 8
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, ThreadObject)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_ThreadObject : Int = 8
+pub const OFF_WAITCHAIN_NODE_INFO_ThreadObject : Int32 = 8
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, ThreadId)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_ThreadId : Int = 12
+pub const OFF_WAITCHAIN_NODE_INFO_ThreadId : Int32 = 12
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, WaitTime)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_WaitTime : Int = 16
+pub const OFF_WAITCHAIN_NODE_INFO_WaitTime : Int32 = 16
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, ContextSwitches)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_ContextSwitches : Int = 20
+pub const OFF_WAITCHAIN_NODE_INFO_ContextSwitches : Int32 = 20
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, Timeout)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_Timeout : Int = 264
+pub const OFF_WAITCHAIN_NODE_INFO_Timeout : Int32 = 264
+
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, Alertable)` (x64 bytes).
-pub const OFF_WAITCHAIN_NODE_INFO_Alertable : Int = 272
+pub const OFF_WAITCHAIN_NODE_INFO_Alertable : Int32 = 272
 
 ///|
 /// Fixed inline array length of `WAITCHAIN_NODE_INFO.ObjectName`.
-pub const LEN_WAITCHAIN_NODE_INFO_ObjectName : Int = 128
+pub const LEN_WAITCHAIN_NODE_INFO_ObjectName : Int32 = 128
+
 ///|
 /// Element byte size of `WAITCHAIN_NODE_INFO.ObjectName`.
-pub const ELEM_SIZE_WAITCHAIN_NODE_INFO_ObjectName : Int = 2
+pub const ELEM_SIZE_WAITCHAIN_NODE_INFO_ObjectName : Int32 = 2
 
 ///|
 /// Win32 API `CloseThreadWaitChainSession` (`ADVAPI32.dll`).
@@ -73,7 +85,15 @@ pub extern "C" fn close_thread_wait_chain_session(wct_handle : UInt64) -> Unit =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-getthreadwaitchain>
 #cfg(platform="windows")
 #borrow(node_count, node_info_array, is_cycle)
-pub extern "C" fn get_thread_wait_chain(wct_handle : UInt64, context : UInt64, flags : UInt32, thread_id : UInt32, node_count : Bytes, node_info_array : Bytes, is_cycle : Bytes) -> Int32 = "GetThreadWaitChain"
+pub extern "C" fn get_thread_wait_chain(
+  wct_handle : UInt64,
+  context : UInt64,
+  flags : UInt32,
+  thread_id : UInt32,
+  node_count : Bytes,
+  node_info_array : Bytes,
+  is_cycle : Bytes,
+) -> Int32 = "GetThreadWaitChain"
 
 ///|
 /// Win32 API `OpenThreadWaitChainSession` (`ADVAPI32.dll`).
@@ -81,7 +101,10 @@ pub extern "C" fn get_thread_wait_chain(wct_handle : UInt64, context : UInt64, f
 /// - `callback`: callback `PWAITCHAINCALLBACK` (code address)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-openthreadwaitchainsession>
 #cfg(platform="windows")
-pub extern "C" fn open_thread_wait_chain_session(flags : UInt32, callback : UInt64) -> UInt64 = "OpenThreadWaitChainSession"
+pub extern "C" fn open_thread_wait_chain_session(
+  flags : UInt32,
+  callback : UInt64,
+) -> UInt64 = "OpenThreadWaitChainSession"
 
 ///|
 /// Win32 API `RegisterWaitChainCOMCallback` (`ADVAPI32.dll`).
@@ -90,5 +113,7 @@ pub extern "C" fn open_thread_wait_chain_session(flags : UInt32, callback : UInt
 /// - `activation_state_callback`: callback `PCOGETACTIVATIONSTATE` (code address)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-registerwaitchaincomcallback>
 #cfg(platform="windows")
-pub extern "C" fn register_wait_chain_com_callback(call_state_callback : UInt64, activation_state_callback : UInt64) -> Unit = "RegisterWaitChainCOMCallback"
-
+pub extern "C" fn register_wait_chain_com_callback(
+  call_state_callback : UInt64,
+  activation_state_callback : UInt64,
+) -> Unit = "RegisterWaitChainCOMCallback"

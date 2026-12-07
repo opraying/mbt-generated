@@ -9,209 +9,269 @@ pub const WIN32_PACKAGE : String = "XAudio2"
 /// `sizeof(WAVEFORMATEX)` (x64 bytes).
 /// The WAVEFORMATEX structure defines the format of waveform-audio data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveformatex>
-pub const SIZEOF_WAVEFORMATEX : Int = 18
+pub const SIZEOF_WAVEFORMATEX : Int32 = 18
+
 ///|
 /// `sizeof(XAUDIO2_BUFFER)` (x64 bytes).
 /// Represents an audio data buffer, used with IXAudio2SourceVoice::SubmitSourceBuffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_buffer>
-pub const SIZEOF_XAUDIO2_BUFFER : Int = 44
+pub const SIZEOF_XAUDIO2_BUFFER : Int32 = 44
+
 ///|
 /// `sizeof(XAUDIO2_BUFFER_WMA)` (x64 bytes).
 /// Used with IXAudio2SourceVoice::SubmitSourceBuffer when submitting xWMA data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_buffer_wma>
-pub const SIZEOF_XAUDIO2_BUFFER_WMA : Int = 12
+pub const SIZEOF_XAUDIO2_BUFFER_WMA : Int32 = 12
+
 ///|
 /// `sizeof(XAUDIO2_DEBUG_CONFIGURATION)` (x64 bytes).
 /// Contains the new global debug configuration for XAudio2. Used with the SetDebugConfiguration function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_debug_configuration>
-pub const SIZEOF_XAUDIO2_DEBUG_CONFIGURATION : Int = 24
+pub const SIZEOF_XAUDIO2_DEBUG_CONFIGURATION : Int32 = 24
+
 ///|
 /// `sizeof(XAUDIO2_EFFECT_CHAIN)` (x64 bytes).
 /// Defines an effect chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_effect_chain>
-pub const SIZEOF_XAUDIO2_EFFECT_CHAIN : Int = 12
+pub const SIZEOF_XAUDIO2_EFFECT_CHAIN : Int32 = 12
+
 ///|
 /// `sizeof(XAUDIO2_FILTER_PARAMETERS)` (x64 bytes).
 /// Defines filter parameters for a source voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_filter_parameters>
-pub const SIZEOF_XAUDIO2_FILTER_PARAMETERS : Int = 12
+pub const SIZEOF_XAUDIO2_FILTER_PARAMETERS : Int32 = 12
+
 ///|
 /// `sizeof(XAUDIO2_PERFORMANCE_DATA)` (x64 bytes).
 /// Contains performance information. (XAUDIO2_PERFORMANCE_DATA)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_performance_data>
-pub const SIZEOF_XAUDIO2_PERFORMANCE_DATA : Int = 64
+pub const SIZEOF_XAUDIO2_PERFORMANCE_DATA : Int32 = 64
+
 ///|
 /// `sizeof(XAUDIO2_VOICE_DETAILS)` (x64 bytes).
 /// Contains information about the creation flags, input channels, and sample rate of a voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_voice_details>
-pub const SIZEOF_XAUDIO2_VOICE_DETAILS : Int = 16
+pub const SIZEOF_XAUDIO2_VOICE_DETAILS : Int32 = 16
+
 ///|
 /// `sizeof(XAUDIO2_VOICE_SENDS)` (x64 bytes).
 /// Defines a set of voices to receive data from a single output voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_voice_sends>
-pub const SIZEOF_XAUDIO2_VOICE_SENDS : Int = 12
+pub const SIZEOF_XAUDIO2_VOICE_SENDS : Int32 = 12
+
 ///|
 /// `sizeof(XAUDIO2_VOICE_STATE)` (x64 bytes).
 /// Returns the voice's current state and cursor position data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_voice_state>
-pub const SIZEOF_XAUDIO2_VOICE_STATE : Int = 20
+pub const SIZEOF_XAUDIO2_VOICE_STATE : Int32 = 20
 
 ///|
 /// `offsetof(WAVEFORMATEX, wFormatTag)` (x64 bytes).
-pub const OFF_WAVEFORMATEX_wFormatTag : Int = 0
+pub const OFF_WAVEFORMATEX_wFormatTag : Int32 = 0
+
 ///|
 /// `offsetof(WAVEFORMATEX, nChannels)` (x64 bytes).
-pub const OFF_WAVEFORMATEX_nChannels : Int = 2
+pub const OFF_WAVEFORMATEX_nChannels : Int32 = 2
+
 ///|
 /// `offsetof(WAVEFORMATEX, nSamplesPerSec)` (x64 bytes).
-pub const OFF_WAVEFORMATEX_nSamplesPerSec : Int = 4
+pub const OFF_WAVEFORMATEX_nSamplesPerSec : Int32 = 4
+
 ///|
 /// `offsetof(WAVEFORMATEX, nAvgBytesPerSec)` (x64 bytes).
-pub const OFF_WAVEFORMATEX_nAvgBytesPerSec : Int = 8
+pub const OFF_WAVEFORMATEX_nAvgBytesPerSec : Int32 = 8
+
 ///|
 /// `offsetof(WAVEFORMATEX, nBlockAlign)` (x64 bytes).
-pub const OFF_WAVEFORMATEX_nBlockAlign : Int = 12
+pub const OFF_WAVEFORMATEX_nBlockAlign : Int32 = 12
+
 ///|
 /// `offsetof(WAVEFORMATEX, wBitsPerSample)` (x64 bytes).
-pub const OFF_WAVEFORMATEX_wBitsPerSample : Int = 14
+pub const OFF_WAVEFORMATEX_wBitsPerSample : Int32 = 14
+
 ///|
 /// `offsetof(WAVEFORMATEX, cbSize)` (x64 bytes).
-pub const OFF_WAVEFORMATEX_cbSize : Int = 16
+pub const OFF_WAVEFORMATEX_cbSize : Int32 = 16
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER, Flags)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_Flags : Int = 0
+pub const OFF_XAUDIO2_BUFFER_Flags : Int32 = 0
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER, AudioBytes)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_AudioBytes : Int = 4
+pub const OFF_XAUDIO2_BUFFER_AudioBytes : Int32 = 4
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER, pAudioData)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_pAudioData : Int = 8
+pub const OFF_XAUDIO2_BUFFER_pAudioData : Int32 = 8
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER, PlayBegin)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_PlayBegin : Int = 16
+pub const OFF_XAUDIO2_BUFFER_PlayBegin : Int32 = 16
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER, PlayLength)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_PlayLength : Int = 20
+pub const OFF_XAUDIO2_BUFFER_PlayLength : Int32 = 20
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER, LoopBegin)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_LoopBegin : Int = 24
+pub const OFF_XAUDIO2_BUFFER_LoopBegin : Int32 = 24
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER, LoopLength)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_LoopLength : Int = 28
+pub const OFF_XAUDIO2_BUFFER_LoopLength : Int32 = 28
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER, LoopCount)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_LoopCount : Int = 32
+pub const OFF_XAUDIO2_BUFFER_LoopCount : Int32 = 32
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER, pContext)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_pContext : Int = 36
+pub const OFF_XAUDIO2_BUFFER_pContext : Int32 = 36
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER_WMA, pDecodedPacketCumulativeBytes)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_WMA_pDecodedPacketCumulativeBytes : Int = 0
+pub const OFF_XAUDIO2_BUFFER_WMA_pDecodedPacketCumulativeBytes : Int32 = 0
+
 ///|
 /// `offsetof(XAUDIO2_BUFFER_WMA, PacketCount)` (x64 bytes).
-pub const OFF_XAUDIO2_BUFFER_WMA_PacketCount : Int = 8
+pub const OFF_XAUDIO2_BUFFER_WMA_PacketCount : Int32 = 8
+
 ///|
 /// `offsetof(XAUDIO2_DEBUG_CONFIGURATION, TraceMask)` (x64 bytes).
-pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_TraceMask : Int = 0
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_TraceMask : Int32 = 0
+
 ///|
 /// `offsetof(XAUDIO2_DEBUG_CONFIGURATION, BreakMask)` (x64 bytes).
-pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_BreakMask : Int = 4
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_BreakMask : Int32 = 4
+
 ///|
 /// `offsetof(XAUDIO2_DEBUG_CONFIGURATION, LogThreadID)` (x64 bytes).
-pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogThreadID : Int = 8
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogThreadID : Int32 = 8
+
 ///|
 /// `offsetof(XAUDIO2_DEBUG_CONFIGURATION, LogFileline)` (x64 bytes).
-pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogFileline : Int = 12
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogFileline : Int32 = 12
+
 ///|
 /// `offsetof(XAUDIO2_DEBUG_CONFIGURATION, LogFunctionName)` (x64 bytes).
-pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogFunctionName : Int = 16
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogFunctionName : Int32 = 16
+
 ///|
 /// `offsetof(XAUDIO2_DEBUG_CONFIGURATION, LogTiming)` (x64 bytes).
-pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogTiming : Int = 20
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogTiming : Int32 = 20
+
 ///|
 /// `offsetof(XAUDIO2_EFFECT_CHAIN, EffectCount)` (x64 bytes).
-pub const OFF_XAUDIO2_EFFECT_CHAIN_EffectCount : Int = 0
+pub const OFF_XAUDIO2_EFFECT_CHAIN_EffectCount : Int32 = 0
+
 ///|
 /// `offsetof(XAUDIO2_EFFECT_CHAIN, pEffectDescriptors)` (x64 bytes).
-pub const OFF_XAUDIO2_EFFECT_CHAIN_pEffectDescriptors : Int = 4
+pub const OFF_XAUDIO2_EFFECT_CHAIN_pEffectDescriptors : Int32 = 4
+
 ///|
 /// `offsetof(XAUDIO2_FILTER_PARAMETERS, Type)` (x64 bytes).
-pub const OFF_XAUDIO2_FILTER_PARAMETERS_Type : Int = 0
+pub const OFF_XAUDIO2_FILTER_PARAMETERS_Type : Int32 = 0
+
 ///|
 /// `offsetof(XAUDIO2_FILTER_PARAMETERS, Frequency)` (x64 bytes).
-pub const OFF_XAUDIO2_FILTER_PARAMETERS_Frequency : Int = 4
+pub const OFF_XAUDIO2_FILTER_PARAMETERS_Frequency : Int32 = 4
+
 ///|
 /// `offsetof(XAUDIO2_FILTER_PARAMETERS, OneOverQ)` (x64 bytes).
-pub const OFF_XAUDIO2_FILTER_PARAMETERS_OneOverQ : Int = 8
+pub const OFF_XAUDIO2_FILTER_PARAMETERS_OneOverQ : Int32 = 8
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, AudioCyclesSinceLastQuery)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_AudioCyclesSinceLastQuery : Int = 0
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_AudioCyclesSinceLastQuery : Int32 = 0
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, TotalCyclesSinceLastQuery)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_TotalCyclesSinceLastQuery : Int = 8
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_TotalCyclesSinceLastQuery : Int32 = 8
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, MinimumCyclesPerQuantum)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_MinimumCyclesPerQuantum : Int = 16
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_MinimumCyclesPerQuantum : Int32 = 16
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, MaximumCyclesPerQuantum)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_MaximumCyclesPerQuantum : Int = 20
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_MaximumCyclesPerQuantum : Int32 = 20
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, MemoryUsageInBytes)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_MemoryUsageInBytes : Int = 24
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_MemoryUsageInBytes : Int32 = 24
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, CurrentLatencyInSamples)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_CurrentLatencyInSamples : Int = 28
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_CurrentLatencyInSamples : Int32 = 28
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, GlitchesSinceEngineStarted)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_GlitchesSinceEngineStarted : Int = 32
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_GlitchesSinceEngineStarted : Int32 = 32
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, ActiveSourceVoiceCount)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveSourceVoiceCount : Int = 36
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveSourceVoiceCount : Int32 = 36
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, TotalSourceVoiceCount)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_TotalSourceVoiceCount : Int = 40
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_TotalSourceVoiceCount : Int32 = 40
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, ActiveSubmixVoiceCount)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveSubmixVoiceCount : Int = 44
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveSubmixVoiceCount : Int32 = 44
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, ActiveResamplerCount)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveResamplerCount : Int = 48
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveResamplerCount : Int32 = 48
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, ActiveMatrixMixCount)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveMatrixMixCount : Int = 52
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveMatrixMixCount : Int32 = 52
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, ActiveXmaSourceVoices)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaSourceVoices : Int = 56
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaSourceVoices : Int32 = 56
+
 ///|
 /// `offsetof(XAUDIO2_PERFORMANCE_DATA, ActiveXmaStreams)` (x64 bytes).
-pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaStreams : Int = 60
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaStreams : Int32 = 60
+
 ///|
 /// `offsetof(XAUDIO2_VOICE_DETAILS, CreationFlags)` (x64 bytes).
-pub const OFF_XAUDIO2_VOICE_DETAILS_CreationFlags : Int = 0
+pub const OFF_XAUDIO2_VOICE_DETAILS_CreationFlags : Int32 = 0
+
 ///|
 /// `offsetof(XAUDIO2_VOICE_DETAILS, ActiveFlags)` (x64 bytes).
-pub const OFF_XAUDIO2_VOICE_DETAILS_ActiveFlags : Int = 4
+pub const OFF_XAUDIO2_VOICE_DETAILS_ActiveFlags : Int32 = 4
+
 ///|
 /// `offsetof(XAUDIO2_VOICE_DETAILS, InputChannels)` (x64 bytes).
-pub const OFF_XAUDIO2_VOICE_DETAILS_InputChannels : Int = 8
+pub const OFF_XAUDIO2_VOICE_DETAILS_InputChannels : Int32 = 8
+
 ///|
 /// `offsetof(XAUDIO2_VOICE_DETAILS, InputSampleRate)` (x64 bytes).
-pub const OFF_XAUDIO2_VOICE_DETAILS_InputSampleRate : Int = 12
+pub const OFF_XAUDIO2_VOICE_DETAILS_InputSampleRate : Int32 = 12
+
 ///|
 /// `offsetof(XAUDIO2_VOICE_SENDS, SendCount)` (x64 bytes).
-pub const OFF_XAUDIO2_VOICE_SENDS_SendCount : Int = 0
+pub const OFF_XAUDIO2_VOICE_SENDS_SendCount : Int32 = 0
+
 ///|
 /// `offsetof(XAUDIO2_VOICE_SENDS, pSends)` (x64 bytes).
-pub const OFF_XAUDIO2_VOICE_SENDS_pSends : Int = 4
+pub const OFF_XAUDIO2_VOICE_SENDS_pSends : Int32 = 4
+
 ///|
 /// `offsetof(XAUDIO2_VOICE_STATE, pCurrentBufferContext)` (x64 bytes).
-pub const OFF_XAUDIO2_VOICE_STATE_pCurrentBufferContext : Int = 0
+pub const OFF_XAUDIO2_VOICE_STATE_pCurrentBufferContext : Int32 = 0
+
 ///|
 /// `offsetof(XAUDIO2_VOICE_STATE, BuffersQueued)` (x64 bytes).
-pub const OFF_XAUDIO2_VOICE_STATE_BuffersQueued : Int = 8
+pub const OFF_XAUDIO2_VOICE_STATE_BuffersQueued : Int32 = 8
+
 ///|
 /// `offsetof(XAUDIO2_VOICE_STATE, SamplesPlayed)` (x64 bytes).
-pub const OFF_XAUDIO2_VOICE_STATE_SamplesPlayed : Int = 12
+pub const OFF_XAUDIO2_VOICE_STATE_SamplesPlayed : Int32 = 12
 
 ///|
 /// Typed Win32 struct `XAUDIO2_BUFFER` (44 bytes, x64 layout).
@@ -228,7 +288,7 @@ pub(all) struct XAUDIO2_BUFFER {
 }
 
 ///|
-pub fn XAUDIO2_BUFFER::size() -> Int {
+pub fn XAUDIO2_BUFFER::size() -> Int32 {
   44
 }
 
@@ -248,7 +308,10 @@ pub fn XAUDIO2_BUFFER::zero() -> XAUDIO2_BUFFER {
 }
 
 ///|
-pub fn XAUDIO2_BUFFER::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> XAUDIO2_BUFFER {
+pub fn XAUDIO2_BUFFER::from_fixed(
+  b : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> XAUDIO2_BUFFER {
   {
     flags: @Win32Runtime.read_u32_le_fixed(b, off),
     audio_bytes: @Win32Runtime.read_u32_le_fixed(b, off + 4),
@@ -263,13 +326,23 @@ pub fn XAUDIO2_BUFFER::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> XAUDI
 }
 
 ///|
-pub fn XAUDIO2_BUFFER::from_buf(b : Bytes, off? : Int = 0) -> XAUDIO2_BUFFER {
-  let tmp = FixedArray::makei(44, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn XAUDIO2_BUFFER::from_buf(b : Bytes, off~ : Int32 = 0) -> XAUDIO2_BUFFER {
+  let tmp = FixedArray::makei(44, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   XAUDIO2_BUFFER::from_fixed(tmp)
 }
 
 ///|
-pub fn XAUDIO2_BUFFER::to_buf(self : XAUDIO2_BUFFER, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn XAUDIO2_BUFFER::to_buf(
+  self : XAUDIO2_BUFFER,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_u32_le(buf, off, self.flags)
   @Win32Runtime.write_u32_le(buf, off + 4, self.audio_bytes)
   @Win32Runtime.write_u64_le(buf, off + 8, self.p_audio_data)
@@ -297,21 +370,20 @@ pub(all) struct XAUDIO2_FILTER_PARAMETERS {
 }
 
 ///|
-pub fn XAUDIO2_FILTER_PARAMETERS::size() -> Int {
+pub fn XAUDIO2_FILTER_PARAMETERS::size() -> Int32 {
   12
 }
 
 ///|
 pub fn XAUDIO2_FILTER_PARAMETERS::zero() -> XAUDIO2_FILTER_PARAMETERS {
-  {
-    type_: 0,
-    frequency: (0.0 : Float),
-    one_over_q: (0.0 : Float),
-  }
+  { type_: 0, frequency: (0.0 : Float), one_over_q: (0.0 : Float), }
 }
 
 ///|
-pub fn XAUDIO2_FILTER_PARAMETERS::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> XAUDIO2_FILTER_PARAMETERS {
+pub fn XAUDIO2_FILTER_PARAMETERS::from_fixed(
+  b : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> XAUDIO2_FILTER_PARAMETERS {
   {
     type_: @Win32Runtime.read_i32_le_fixed(b, off),
     frequency: @Win32Runtime.read_f32_le_fixed(b, off + 4),
@@ -320,20 +392,35 @@ pub fn XAUDIO2_FILTER_PARAMETERS::from_fixed(b : FixedArray[Byte], off? : Int = 
 }
 
 ///|
-pub fn XAUDIO2_FILTER_PARAMETERS::from_buf(b : Bytes, off? : Int = 0) -> XAUDIO2_FILTER_PARAMETERS {
-  let tmp = FixedArray::makei(12, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn XAUDIO2_FILTER_PARAMETERS::from_buf(
+  b : Bytes,
+  off~ : Int32 = 0,
+) -> XAUDIO2_FILTER_PARAMETERS {
+  let tmp = FixedArray::makei(12, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   XAUDIO2_FILTER_PARAMETERS::from_fixed(tmp)
 }
 
 ///|
-pub fn XAUDIO2_FILTER_PARAMETERS::to_buf(self : XAUDIO2_FILTER_PARAMETERS, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn XAUDIO2_FILTER_PARAMETERS::to_buf(
+  self : XAUDIO2_FILTER_PARAMETERS,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_i32_le(buf, off, self.type_)
   @Win32Runtime.write_f32_le(buf, off + 4, self.frequency)
   @Win32Runtime.write_f32_le(buf, off + 8, self.one_over_q)
 }
 
 ///|
-pub fn XAUDIO2_FILTER_PARAMETERS::to_bytes(self : XAUDIO2_FILTER_PARAMETERS) -> Bytes {
+pub fn XAUDIO2_FILTER_PARAMETERS::to_bytes(
+  self : XAUDIO2_FILTER_PARAMETERS,
+) -> Bytes {
   let buf = FixedArray::make(12, b'\x00')
   self.to_buf(buf)
   Bytes::from_array(buf)
@@ -348,21 +435,20 @@ pub(all) struct XAUDIO2_VOICE_STATE {
 }
 
 ///|
-pub fn XAUDIO2_VOICE_STATE::size() -> Int {
+pub fn XAUDIO2_VOICE_STATE::size() -> Int32 {
   20
 }
 
 ///|
 pub fn XAUDIO2_VOICE_STATE::zero() -> XAUDIO2_VOICE_STATE {
-  {
-    p_current_buffer_context: 0UL,
-    buffers_queued: 0U,
-    samples_played: 0UL,
-  }
+  { p_current_buffer_context: 0UL, buffers_queued: 0U, samples_played: 0UL, }
 }
 
 ///|
-pub fn XAUDIO2_VOICE_STATE::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> XAUDIO2_VOICE_STATE {
+pub fn XAUDIO2_VOICE_STATE::from_fixed(
+  b : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> XAUDIO2_VOICE_STATE {
   {
     p_current_buffer_context: @Win32Runtime.read_u64_le_fixed(b, off),
     buffers_queued: @Win32Runtime.read_u32_le_fixed(b, off + 8),
@@ -371,13 +457,26 @@ pub fn XAUDIO2_VOICE_STATE::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> 
 }
 
 ///|
-pub fn XAUDIO2_VOICE_STATE::from_buf(b : Bytes, off? : Int = 0) -> XAUDIO2_VOICE_STATE {
-  let tmp = FixedArray::makei(20, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn XAUDIO2_VOICE_STATE::from_buf(
+  b : Bytes,
+  off~ : Int32 = 0,
+) -> XAUDIO2_VOICE_STATE {
+  let tmp = FixedArray::makei(20, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   XAUDIO2_VOICE_STATE::from_fixed(tmp)
 }
 
 ///|
-pub fn XAUDIO2_VOICE_STATE::to_buf(self : XAUDIO2_VOICE_STATE, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn XAUDIO2_VOICE_STATE::to_buf(
+  self : XAUDIO2_VOICE_STATE,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_u64_le(buf, off, self.p_current_buffer_context)
   @Win32Runtime.write_u32_le(buf, off + 8, self.buffers_queued)
   @Win32Runtime.write_u64_le(buf, off + 12, self.samples_played)
@@ -393,18 +492,23 @@ pub fn XAUDIO2_VOICE_STATE::to_bytes(self : XAUDIO2_VOICE_STATE) -> Bytes {
 ///|
 /// Win32 constant `BandPassFilter`.
 pub const BandPassFilter : Int32 = 1
+
 ///|
 /// Win32 constant `HighPassFilter`.
 pub const HighPassFilter : Int32 = 2
+
 ///|
 /// Win32 constant `HighPassOnePoleFilter`.
 pub const HighPassOnePoleFilter : Int32 = 5
+
 ///|
 /// Win32 constant `LowPassFilter`.
 pub const LowPassFilter : Int32 = 0
+
 ///|
 /// Win32 constant `LowPassOnePoleFilter`.
 pub const LowPassOnePoleFilter : Int32 = 4
+
 ///|
 /// Win32 constant `NotchFilter`.
 pub const NotchFilter : Int32 = 3
@@ -428,23 +532,19 @@ pub extern "C" fn create_audio_volume_meter(pp_apo : Bytes) -> Int32 = "CreateAu
 /// - `pp_x_audio2`: `*IXAudio2` (buffer)
 #cfg(platform="windows")
 #borrow(pp_x_audio2)
-pub extern "C" fn x_audio2_create_with_version_info(pp_x_audio2 : Bytes, flags : UInt32, x_audio2processor : UInt32, ntddi_version : UInt32) -> Int32 = "XAudio2CreateWithVersionInfo"
+pub extern "C" fn x_audio2_create_with_version_info(
+  pp_x_audio2 : Bytes,
+  flags : UInt32,
+  x_audio2processor : UInt32,
+  ntddi_version : UInt32,
+) -> Int32 = "XAudio2CreateWithVersionInfo"
 
 ///|
 /// `IID_IXAudio2` = `{2b02e3cf-2e0b-4ec3-be45-1b2a3fe7210d}`.
 pub fn iid_ix_audio2() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x2B02E3CFU,
-    0x2E0B,
-    0x4EC3,
-    b'\xBE',
-    b'\x45',
-    b'\x1B',
-    b'\x2A',
-    b'\x3F',
-    b'\xE7',
-    b'\x21',
-    b'\x0D',
+    0x2B02E3CFU, 0x2E0B, 0x4EC3, b'\xBE', b'\x45', b'\x1B', b'\x2A', b'\x3F', b'\xE7',
+    b'\x21', b'\x0D',
   )
 }
 
@@ -495,17 +595,19 @@ pub fn IXAudio2::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IXAudio2`.
-pub fn IXAudio2::query(obj : @Win32Runtime.ComPtr) -> IXAudio2 raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IXAudio2 raise @Win32Runtime.Win32Failure {
   IXAudio2(obj.query_interface(IXAudio2::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IXAudio2 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IXAudio2 with fn com_iid(_) {
   IXAudio2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IXAudio2 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IXAudio2 with fn com_from_ptr(p) {
   IXAudio2::from_com_ptr(p)
 }
 
@@ -514,47 +616,56 @@ pub impl @Win32Runtime.ComInterface for IXAudio2 with com_from_ptr(p) {
 pub extend IXAudio2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IXAudio2 with iid() {
+pub impl @Win32Runtime.IsComInterface for IXAudio2 with fn iid() {
   IXAudio2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IXAudio2 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IXAudio2 with fn from_com_ptr(p) {
   IXAudio2::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IXAudio2 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IXAudio2 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IXAudio2 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IXAudio2 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IXAudio2::query_interface(self : IXAudio2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2::query_interface(
+  self : IXAudio2,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IXAudio2::cast(self : IXAudio2) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2::cast(
+  self : IXAudio2,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2::query_as(self : IXAudio2) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2::query_as(
+  self : IXAudio2,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2::cast_as(self : IXAudio2) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2::cast_as(
+  self : IXAudio2,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -563,7 +674,11 @@ pub fn[T : @Win32Runtime.IsComInterface] IXAudio2::cast_as(self : IXAudio2) -> T
 /// vtable[0]: `IXAudio2::QueryInterface`
 /// Queries for a given COM interface on the XAudio2 object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-queryinterface>
-pub fn IXAudio2::query_interface_v0(self : IXAudio2, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IXAudio2::query_interface_v0(
+  self : IXAudio2,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -581,13 +696,19 @@ pub fn IXAudio2::add_ref(self : IXAudio2) -> UInt32 {
 /// vtable[3]: `IXAudio2::RegisterForCallbacks`
 /// Adds an IXAudio2EngineCallback pointer to the XAudio2 engine callback list.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-registerforcallbacks>
-pub fn IXAudio2::register_for_callbacks(self : IXAudio2, p_callback : UInt64) -> Int32 {
+pub fn IXAudio2::register_for_callbacks(
+  self : IXAudio2,
+  p_callback : UInt64,
+) -> Int32 {
   self.0.call1(3, p_callback)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2::RegisterForCallbacks`.
-pub fn IXAudio2::register_for_callbacks_checked(self : IXAudio2, p_callback : IXAudio2EngineCallback) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2::register_for_callbacks_checked(
+  self : IXAudio2,
+  p_callback : IXAudio2EngineCallback,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_callback.as_com_ptr())
   @Win32Runtime.check_hresult(self.register_for_callbacks(p_callback.raw_ptr()))
 }
@@ -596,7 +717,10 @@ pub fn IXAudio2::register_for_callbacks_checked(self : IXAudio2, p_callback : IX
 /// vtable[4]: `IXAudio2::UnregisterForCallbacks`
 /// Removes an IXAudio2EngineCallback pointer from the XAudio2 engine callback list.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-unregisterforcallbacks>
-pub fn IXAudio2::unregister_for_callbacks(self : IXAudio2, p_callback : UInt64) -> Unit {
+pub fn IXAudio2::unregister_for_callbacks(
+  self : IXAudio2,
+  p_callback : UInt64,
+) -> Unit {
   ignore(self.0.call1(4, p_callback))
 }
 
@@ -604,54 +728,177 @@ pub fn IXAudio2::unregister_for_callbacks(self : IXAudio2, p_callback : UInt64) 
 /// vtable[5]: `IXAudio2::CreateSourceVoice`
 /// Creates and configures a source voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-createsourcevoice>
-pub fn IXAudio2::create_source_voice(self : IXAudio2, pp_source_voice : UInt64, p_source_format : UInt64, flags : UInt32, max_frequency_ratio : Float, p_callback : UInt64, p_send_list : UInt64, p_effect_chain : UInt64) -> Int32 {
-  self.0.callf12_i64(5, pp_source_voice, p_source_format, flags.to_uint64(), @Win32Runtime.f32_arg(max_frequency_ratio), p_callback, p_send_list, p_effect_chain, 0UL, 0UL, 0UL, 0UL, 0UL, 8).to_int()
+pub fn IXAudio2::create_source_voice(
+  self : IXAudio2,
+  pp_source_voice : UInt64,
+  p_source_format : UInt64,
+  flags : UInt32,
+  max_frequency_ratio : Float,
+  p_callback : UInt64,
+  p_send_list : UInt64,
+  p_effect_chain : UInt64,
+) -> Int32 {
+  self.0
+  .callf12_i64(
+    5,
+    pp_source_voice,
+    p_source_format,
+    flags.to_uint64(),
+    @Win32Runtime.f32_arg(max_frequency_ratio),
+    p_callback,
+    p_send_list,
+    p_effect_chain,
+    0UL,
+    0UL,
+    0UL,
+    0UL,
+    0UL,
+    8,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2::CreateSourceVoice`.
-pub fn IXAudio2::create_source_voice_checked(self : IXAudio2, p_source_format : UInt64, flags : UInt32, max_frequency_ratio : Float, p_callback : IXAudio2VoiceCallback, p_send_list : UInt64, p_effect_chain : UInt64) -> IXAudio2SourceVoice raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2::create_source_voice_checked(
+  self : IXAudio2,
+  p_source_format : UInt64,
+  flags : UInt32,
+  max_frequency_ratio : Float,
+  p_callback : IXAudio2VoiceCallback,
+  p_send_list : UInt64,
+  p_effect_chain : UInt64,
+) -> IXAudio2SourceVoice raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   defer @Win32Runtime.keep_alive_com(p_callback.as_com_ptr())
-  @Win32Runtime.check_hresult(self.create_source_voice(w_out_0, p_source_format, flags, max_frequency_ratio, p_callback.raw_ptr(), p_send_list, p_effect_chain))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IXAudio2SourceVoice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(
+    self.create_source_voice(
+      w_out_0,
+      p_source_format,
+      flags,
+      max_frequency_ratio,
+      p_callback.raw_ptr(),
+      p_send_list,
+      p_effect_chain,
+    ),
+  )
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IXAudio2SourceVoice::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[6]: `IXAudio2::CreateSubmixVoice`
 /// Creates and configures a submix voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-createsubmixvoice>
-pub fn IXAudio2::create_submix_voice(self : IXAudio2, pp_submix_voice : UInt64, input_channels : UInt32, input_sample_rate : UInt32, flags : UInt32, processing_stage : UInt32, p_send_list : UInt64, p_effect_chain : UInt64) -> Int32 {
-  self.0.call7(6, pp_submix_voice, input_channels.to_uint64(), input_sample_rate.to_uint64(), flags.to_uint64(), processing_stage.to_uint64(), p_send_list, p_effect_chain)
+pub fn IXAudio2::create_submix_voice(
+  self : IXAudio2,
+  pp_submix_voice : UInt64,
+  input_channels : UInt32,
+  input_sample_rate : UInt32,
+  flags : UInt32,
+  processing_stage : UInt32,
+  p_send_list : UInt64,
+  p_effect_chain : UInt64,
+) -> Int32 {
+  self.0.call7(
+    6,
+    pp_submix_voice,
+    input_channels.to_uint64(),
+    input_sample_rate.to_uint64(),
+    flags.to_uint64(),
+    processing_stage.to_uint64(),
+    p_send_list,
+    p_effect_chain,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2::CreateSubmixVoice`.
-pub fn IXAudio2::create_submix_voice_checked(self : IXAudio2, input_channels : UInt32, input_sample_rate : UInt32, flags : UInt32, processing_stage : UInt32, p_send_list : UInt64, p_effect_chain : UInt64) -> IXAudio2SubmixVoice raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2::create_submix_voice_checked(
+  self : IXAudio2,
+  input_channels : UInt32,
+  input_sample_rate : UInt32,
+  flags : UInt32,
+  processing_stage : UInt32,
+  p_send_list : UInt64,
+  p_effect_chain : UInt64,
+) -> IXAudio2SubmixVoice raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.create_submix_voice(w_out_0, input_channels, input_sample_rate, flags, processing_stage, p_send_list, p_effect_chain))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IXAudio2SubmixVoice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(
+    self.create_submix_voice(
+      w_out_0, input_channels, input_sample_rate, flags, processing_stage, p_send_list,
+      p_effect_chain,
+    ),
+  )
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IXAudio2SubmixVoice::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IXAudio2::CreateMasteringVoice`
 /// Creates and configures a mastering voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-createmasteringvoice>
-pub fn IXAudio2::create_mastering_voice(self : IXAudio2, pp_mastering_voice : UInt64, input_channels : UInt32, input_sample_rate : UInt32, flags : UInt32, sz_device_id : UInt64, p_effect_chain : UInt64, stream_category : Int32) -> Int32 {
-  self.0.call7(7, pp_mastering_voice, input_channels.to_uint64(), input_sample_rate.to_uint64(), flags.to_uint64(), sz_device_id, p_effect_chain, stream_category.to_int64().reinterpret_as_uint64())
+pub fn IXAudio2::create_mastering_voice(
+  self : IXAudio2,
+  pp_mastering_voice : UInt64,
+  input_channels : UInt32,
+  input_sample_rate : UInt32,
+  flags : UInt32,
+  sz_device_id : UInt64,
+  p_effect_chain : UInt64,
+  stream_category : Int32,
+) -> Int32 {
+  self.0.call7(
+    7,
+    pp_mastering_voice,
+    input_channels.to_uint64(),
+    input_sample_rate.to_uint64(),
+    flags.to_uint64(),
+    sz_device_id,
+    p_effect_chain,
+    stream_category.to_int64().reinterpret_as_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2::CreateMasteringVoice`.
-pub fn IXAudio2::create_mastering_voice_checked(self : IXAudio2, input_channels : UInt32, input_sample_rate : UInt32, flags : UInt32, p_effect_chain : UInt64, stream_category : Int32, sz_device_id? : String) -> IXAudio2MasteringVoice raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2::create_mastering_voice_checked(
+  self : IXAudio2,
+  input_channels : UInt32,
+  input_sample_rate : UInt32,
+  flags : UInt32,
+  p_effect_chain : UInt64,
+  stream_category : Int32,
+  sz_device_id? : String,
+) -> IXAudio2MasteringVoice raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_str_4 = sz_device_id.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(w_str_4)
-  @Win32Runtime.check_hresult(self.create_mastering_voice(w_out_0, input_channels, input_sample_rate, flags, @Win32Runtime.wide_cstr_ptr_opt(w_str_4), p_effect_chain, stream_category))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IXAudio2MasteringVoice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(
+    self.create_mastering_voice(
+      w_out_0,
+      input_channels,
+      input_sample_rate,
+      flags,
+      @Win32Runtime.wide_cstr_ptr_opt(w_str_4),
+      p_effect_chain,
+      stream_category,
+    ),
+  )
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IXAudio2MasteringVoice::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -664,7 +911,9 @@ pub fn IXAudio2::start_engine(self : IXAudio2) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2::StartEngine`.
-pub fn IXAudio2::start_engine_checked(self : IXAudio2) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2::start_engine_checked(
+  self : IXAudio2,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.start_engine())
 }
 
@@ -680,13 +929,19 @@ pub fn IXAudio2::stop_engine(self : IXAudio2) -> Unit {
 /// vtable[10]: `IXAudio2::CommitChanges`
 /// Atomically applies a set of operations that are tagged with a given identifier.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-commitchanges>
-pub fn IXAudio2::commit_changes(self : IXAudio2, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2::commit_changes(
+  self : IXAudio2,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call1(10, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2::CommitChanges`.
-pub fn IXAudio2::commit_changes_checked(self : IXAudio2, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2::commit_changes_checked(
+  self : IXAudio2,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.commit_changes(operation_set))
 }
 
@@ -694,7 +949,10 @@ pub fn IXAudio2::commit_changes_checked(self : IXAudio2, operation_set : UInt32)
 /// vtable[11]: `IXAudio2::GetPerformanceData`
 /// Returns current resource usage details, such as available memory or CPU usage.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-getperformancedata>
-pub fn IXAudio2::get_performance_data(self : IXAudio2, p_perf_data : UInt64) -> Unit {
+pub fn IXAudio2::get_performance_data(
+  self : IXAudio2,
+  p_perf_data : UInt64,
+) -> Unit {
   ignore(self.0.call1(11, p_perf_data))
 }
 
@@ -702,7 +960,11 @@ pub fn IXAudio2::get_performance_data(self : IXAudio2, p_perf_data : UInt64) -> 
 /// vtable[12]: `IXAudio2::SetDebugConfiguration`
 /// Changes global debug logging options for XAudio2.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-setdebugconfiguration>
-pub fn IXAudio2::set_debug_configuration(self : IXAudio2, p_debug_configuration : UInt64, p_reserved : UInt64) -> Unit {
+pub fn IXAudio2::set_debug_configuration(
+  self : IXAudio2,
+  p_debug_configuration : UInt64,
+  p_reserved : UInt64,
+) -> Unit {
   ignore(self.0.call2(12, p_debug_configuration, p_reserved))
 }
 
@@ -717,13 +979,17 @@ pub struct IXAudio2EngineCallback(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IXAudio2EngineCallback` (no QueryInterface).
-pub fn IXAudio2EngineCallback::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXAudio2EngineCallback {
+pub fn IXAudio2EngineCallback::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IXAudio2EngineCallback {
   IXAudio2EngineCallback(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
-pub fn IXAudio2EngineCallback::from_raw(raw : UInt64) -> IXAudio2EngineCallback? {
+pub fn IXAudio2EngineCallback::from_raw(
+  raw : UInt64,
+) -> IXAudio2EngineCallback? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some(IXAudio2EngineCallback(ptr))
     None => None
@@ -732,7 +998,9 @@ pub fn IXAudio2EngineCallback::from_raw(raw : UInt64) -> IXAudio2EngineCallback?
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IXAudio2EngineCallback::as_com_ptr(self : IXAudio2EngineCallback) -> @Win32Runtime.ComPtr {
+pub fn IXAudio2EngineCallback::as_com_ptr(
+  self : IXAudio2EngineCallback,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -749,32 +1017,43 @@ pub fn IXAudio2EngineCallback::release(self : IXAudio2EngineCallback) -> UInt32 
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IXAudio2EngineCallback with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IXAudio2EngineCallback with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IXAudio2EngineCallback::query_interface(self : IXAudio2EngineCallback, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2EngineCallback::query_interface(
+  self : IXAudio2EngineCallback,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IXAudio2EngineCallback::cast(self : IXAudio2EngineCallback) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2EngineCallback::cast(
+  self : IXAudio2EngineCallback,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2EngineCallback::query_as(self : IXAudio2EngineCallback) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2EngineCallback::query_as(
+  self : IXAudio2EngineCallback,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2EngineCallback::cast_as(self : IXAudio2EngineCallback) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2EngineCallback::cast_as(
+  self : IXAudio2EngineCallback,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -783,7 +1062,9 @@ pub fn[T : @Win32Runtime.IsComInterface] IXAudio2EngineCallback::cast_as(self : 
 /// vtable[0]: `IXAudio2EngineCallback::OnProcessingPassStart`
 /// Called by XAudio2 just before an audio processing pass begins.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2enginecallback-onprocessingpassstart>
-pub fn IXAudio2EngineCallback::on_processing_pass_start(self : IXAudio2EngineCallback) -> Unit {
+pub fn IXAudio2EngineCallback::on_processing_pass_start(
+  self : IXAudio2EngineCallback,
+) -> Unit {
   ignore(self.0.call0(0))
 }
 
@@ -791,7 +1072,9 @@ pub fn IXAudio2EngineCallback::on_processing_pass_start(self : IXAudio2EngineCal
 /// vtable[1]: `IXAudio2EngineCallback::OnProcessingPassEnd`
 /// Called by XAudio2 just after an audio processing pass ends.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2enginecallback-onprocessingpassend>
-pub fn IXAudio2EngineCallback::on_processing_pass_end(self : IXAudio2EngineCallback) -> Unit {
+pub fn IXAudio2EngineCallback::on_processing_pass_end(
+  self : IXAudio2EngineCallback,
+) -> Unit {
   ignore(self.0.call0(1))
 }
 
@@ -799,7 +1082,10 @@ pub fn IXAudio2EngineCallback::on_processing_pass_end(self : IXAudio2EngineCallb
 /// vtable[2]: `IXAudio2EngineCallback::OnCriticalError`
 /// Called if a critical system error occurs that requires XAudio2 to be closed down and restarted.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2enginecallback-oncriticalerror>
-pub fn IXAudio2EngineCallback::on_critical_error(self : IXAudio2EngineCallback, error : Int32) -> Unit {
+pub fn IXAudio2EngineCallback::on_critical_error(
+  self : IXAudio2EngineCallback,
+  error : Int32,
+) -> Unit {
   ignore(self.0.call1(2, error.to_int64().reinterpret_as_uint64()))
 }
 
@@ -814,13 +1100,17 @@ pub struct IXAudio2MasteringVoice(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IXAudio2MasteringVoice` (no QueryInterface).
-pub fn IXAudio2MasteringVoice::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXAudio2MasteringVoice {
+pub fn IXAudio2MasteringVoice::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IXAudio2MasteringVoice {
   IXAudio2MasteringVoice(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
-pub fn IXAudio2MasteringVoice::from_raw(raw : UInt64) -> IXAudio2MasteringVoice? {
+pub fn IXAudio2MasteringVoice::from_raw(
+  raw : UInt64,
+) -> IXAudio2MasteringVoice? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some(IXAudio2MasteringVoice(ptr))
     None => None
@@ -829,7 +1119,9 @@ pub fn IXAudio2MasteringVoice::from_raw(raw : UInt64) -> IXAudio2MasteringVoice?
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IXAudio2MasteringVoice::as_com_ptr(self : IXAudio2MasteringVoice) -> @Win32Runtime.ComPtr {
+pub fn IXAudio2MasteringVoice::as_com_ptr(
+  self : IXAudio2MasteringVoice,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -846,213 +1138,410 @@ pub fn IXAudio2MasteringVoice::release(self : IXAudio2MasteringVoice) -> UInt32 
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IXAudio2MasteringVoice with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IXAudio2MasteringVoice with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IXAudio2MasteringVoice::query_interface(self : IXAudio2MasteringVoice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2MasteringVoice::query_interface(
+  self : IXAudio2MasteringVoice,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IXAudio2MasteringVoice::cast(self : IXAudio2MasteringVoice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2MasteringVoice::cast(
+  self : IXAudio2MasteringVoice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2MasteringVoice::query_as(self : IXAudio2MasteringVoice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2MasteringVoice::query_as(
+  self : IXAudio2MasteringVoice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2MasteringVoice::cast_as(self : IXAudio2MasteringVoice) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2MasteringVoice::cast_as(
+  self : IXAudio2MasteringVoice,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Upcast `IXAudio2MasteringVoice` to its base interface `IXAudio2Voice` (increments refcount).
-pub fn IXAudio2MasteringVoice::to_ix_audio2_voice(self : IXAudio2MasteringVoice) -> IXAudio2Voice {
+pub fn IXAudio2MasteringVoice::to_ix_audio2_voice(
+  self : IXAudio2MasteringVoice,
+) -> IXAudio2Voice {
   IXAudio2Voice::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IXAudio2MasteringVoice::GetVoiceDetails`
-pub fn IXAudio2MasteringVoice::get_voice_details(self : IXAudio2MasteringVoice, p_voice_details : UInt64) -> Unit {
+pub fn IXAudio2MasteringVoice::get_voice_details(
+  self : IXAudio2MasteringVoice,
+  p_voice_details : UInt64,
+) -> Unit {
   ignore(self.0.call1(0, p_voice_details))
 }
 
 ///|
 /// vtable[1]: `IXAudio2MasteringVoice::SetOutputVoices`
-pub fn IXAudio2MasteringVoice::set_output_voices(self : IXAudio2MasteringVoice, p_send_list : UInt64) -> Int32 {
+pub fn IXAudio2MasteringVoice::set_output_voices(
+  self : IXAudio2MasteringVoice,
+  p_send_list : UInt64,
+) -> Int32 {
   self.0.call1(1, p_send_list)
 }
 
 ///|
 /// vtable[2]: `IXAudio2MasteringVoice::SetEffectChain`
-pub fn IXAudio2MasteringVoice::set_effect_chain(self : IXAudio2MasteringVoice, p_effect_chain : UInt64) -> Int32 {
+pub fn IXAudio2MasteringVoice::set_effect_chain(
+  self : IXAudio2MasteringVoice,
+  p_effect_chain : UInt64,
+) -> Int32 {
   self.0.call1(2, p_effect_chain)
 }
 
 ///|
 /// vtable[3]: `IXAudio2MasteringVoice::EnableEffect`
-pub fn IXAudio2MasteringVoice::enable_effect(self : IXAudio2MasteringVoice, effect_index : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2MasteringVoice::enable_effect(
+  self : IXAudio2MasteringVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(3, effect_index.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::EnableEffect`.
-pub fn IXAudio2MasteringVoice::enable_effect_checked(self : IXAudio2MasteringVoice, effect_index : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2MasteringVoice::enable_effect_checked(
+  self : IXAudio2MasteringVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.enable_effect(effect_index, operation_set))
 }
 
 ///|
 /// vtable[4]: `IXAudio2MasteringVoice::DisableEffect`
-pub fn IXAudio2MasteringVoice::disable_effect(self : IXAudio2MasteringVoice, effect_index : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2MasteringVoice::disable_effect(
+  self : IXAudio2MasteringVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(4, effect_index.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::DisableEffect`.
-pub fn IXAudio2MasteringVoice::disable_effect_checked(self : IXAudio2MasteringVoice, effect_index : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2MasteringVoice::disable_effect_checked(
+  self : IXAudio2MasteringVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.disable_effect(effect_index, operation_set))
 }
 
 ///|
 /// vtable[5]: `IXAudio2MasteringVoice::GetEffectState`
-pub fn IXAudio2MasteringVoice::get_effect_state(self : IXAudio2MasteringVoice, effect_index : UInt32, p_enabled : UInt64) -> Unit {
+pub fn IXAudio2MasteringVoice::get_effect_state(
+  self : IXAudio2MasteringVoice,
+  effect_index : UInt32,
+  p_enabled : UInt64,
+) -> Unit {
   ignore(self.0.call2(5, effect_index.to_uint64(), p_enabled))
 }
 
 ///|
 /// vtable[6]: `IXAudio2MasteringVoice::SetEffectParameters`
-pub fn IXAudio2MasteringVoice::set_effect_parameters(self : IXAudio2MasteringVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32, operation_set : UInt32) -> Int32 {
-  self.0.call4(6, effect_index.to_uint64(), p_parameters, parameters_byte_size.to_uint64(), operation_set.to_uint64())
+pub fn IXAudio2MasteringVoice::set_effect_parameters(
+  self : IXAudio2MasteringVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0.call4(
+    6,
+    effect_index.to_uint64(),
+    p_parameters,
+    parameters_byte_size.to_uint64(),
+    operation_set.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::SetEffectParameters`.
-pub fn IXAudio2MasteringVoice::set_effect_parameters_checked(self : IXAudio2MasteringVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_effect_parameters(effect_index, p_parameters, parameters_byte_size, operation_set))
+pub fn IXAudio2MasteringVoice::set_effect_parameters_checked(
+  self : IXAudio2MasteringVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_effect_parameters(
+      effect_index, p_parameters, parameters_byte_size, operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[7]: `IXAudio2MasteringVoice::GetEffectParameters`
-pub fn IXAudio2MasteringVoice::get_effect_parameters(self : IXAudio2MasteringVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32) -> Int32 {
-  self.0.call3(7, effect_index.to_uint64(), p_parameters, parameters_byte_size.to_uint64())
+pub fn IXAudio2MasteringVoice::get_effect_parameters(
+  self : IXAudio2MasteringVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+) -> Int32 {
+  self.0.call3(
+    7,
+    effect_index.to_uint64(),
+    p_parameters,
+    parameters_byte_size.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::GetEffectParameters`.
-pub fn IXAudio2MasteringVoice::get_effect_parameters_checked(self : IXAudio2MasteringVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.get_effect_parameters(effect_index, p_parameters, parameters_byte_size))
+pub fn IXAudio2MasteringVoice::get_effect_parameters_checked(
+  self : IXAudio2MasteringVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.get_effect_parameters(effect_index, p_parameters, parameters_byte_size),
+  )
 }
 
 ///|
 /// vtable[8]: `IXAudio2MasteringVoice::SetFilterParameters`
-pub fn IXAudio2MasteringVoice::set_filter_parameters(self : IXAudio2MasteringVoice, p_parameters : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2MasteringVoice::set_filter_parameters(
+  self : IXAudio2MasteringVoice,
+  p_parameters : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(8, p_parameters, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::SetFilterParameters`.
-pub fn IXAudio2MasteringVoice::set_filter_parameters_checked(self : IXAudio2MasteringVoice, p_parameters : XAUDIO2_FILTER_PARAMETERS, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2MasteringVoice::set_filter_parameters_checked(
+  self : IXAudio2MasteringVoice,
+  p_parameters : XAUDIO2_FILTER_PARAMETERS,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = p_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.set_filter_parameters(@Win32Runtime.bytes_ptr(w_in_0), operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_filter_parameters(@Win32Runtime.bytes_ptr(w_in_0), operation_set),
+  )
 }
 
 ///|
 /// vtable[9]: `IXAudio2MasteringVoice::GetFilterParameters`
-pub fn IXAudio2MasteringVoice::get_filter_parameters(self : IXAudio2MasteringVoice, p_parameters : UInt64) -> Unit {
+pub fn IXAudio2MasteringVoice::get_filter_parameters(
+  self : IXAudio2MasteringVoice,
+  p_parameters : UInt64,
+) -> Unit {
   ignore(self.0.call1(9, p_parameters))
 }
 
 ///|
 /// vtable[10]: `IXAudio2MasteringVoice::SetOutputFilterParameters`
-pub fn IXAudio2MasteringVoice::set_output_filter_parameters(self : IXAudio2MasteringVoice, p_destination_voice : UInt64, p_parameters : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2MasteringVoice::set_output_filter_parameters(
+  self : IXAudio2MasteringVoice,
+  p_destination_voice : UInt64,
+  p_parameters : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call3(10, p_destination_voice, p_parameters, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::SetOutputFilterParameters`.
-pub fn IXAudio2MasteringVoice::set_output_filter_parameters_checked(self : IXAudio2MasteringVoice, p_destination_voice : IXAudio2Voice, p_parameters : XAUDIO2_FILTER_PARAMETERS, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2MasteringVoice::set_output_filter_parameters_checked(
+  self : IXAudio2MasteringVoice,
+  p_destination_voice : IXAudio2Voice,
+  p_parameters : XAUDIO2_FILTER_PARAMETERS,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_destination_voice.as_com_ptr())
   let w_in_1 = p_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_1)
-  @Win32Runtime.check_hresult(self.set_output_filter_parameters(p_destination_voice.raw_ptr(), @Win32Runtime.bytes_ptr(w_in_1), operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_output_filter_parameters(
+      p_destination_voice.raw_ptr(),
+      @Win32Runtime.bytes_ptr(w_in_1),
+      operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[11]: `IXAudio2MasteringVoice::GetOutputFilterParameters`
-pub fn IXAudio2MasteringVoice::get_output_filter_parameters(self : IXAudio2MasteringVoice, p_destination_voice : UInt64, p_parameters : UInt64) -> Unit {
+pub fn IXAudio2MasteringVoice::get_output_filter_parameters(
+  self : IXAudio2MasteringVoice,
+  p_destination_voice : UInt64,
+  p_parameters : UInt64,
+) -> Unit {
   ignore(self.0.call2(11, p_destination_voice, p_parameters))
 }
 
 ///|
 /// vtable[12]: `IXAudio2MasteringVoice::SetVolume`
-pub fn IXAudio2MasteringVoice::set_volume(self : IXAudio2MasteringVoice, volume : Float, operation_set : UInt32) -> Int32 {
-  self.0.callf_i64(12, @Win32Runtime.f32_arg(volume), operation_set.to_uint64(), 0UL, 0UL, 0UL, 0UL, 1).to_int()
+pub fn IXAudio2MasteringVoice::set_volume(
+  self : IXAudio2MasteringVoice,
+  volume : Float,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0
+  .callf_i64(
+    12,
+    @Win32Runtime.f32_arg(volume),
+    operation_set.to_uint64(),
+    0UL,
+    0UL,
+    0UL,
+    0UL,
+    1,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::SetVolume`.
-pub fn IXAudio2MasteringVoice::set_volume_checked(self : IXAudio2MasteringVoice, volume : Float, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2MasteringVoice::set_volume_checked(
+  self : IXAudio2MasteringVoice,
+  volume : Float,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_volume(volume, operation_set))
 }
 
 ///|
 /// vtable[13]: `IXAudio2MasteringVoice::GetVolume`
-pub fn IXAudio2MasteringVoice::get_volume(self : IXAudio2MasteringVoice, p_volume : UInt64) -> Unit {
+pub fn IXAudio2MasteringVoice::get_volume(
+  self : IXAudio2MasteringVoice,
+  p_volume : UInt64,
+) -> Unit {
   ignore(self.0.call1(13, p_volume))
 }
 
 ///|
 /// vtable[14]: `IXAudio2MasteringVoice::SetChannelVolumes`
-pub fn IXAudio2MasteringVoice::set_channel_volumes(self : IXAudio2MasteringVoice, channels : UInt32, p_volumes : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2MasteringVoice::set_channel_volumes(
+  self : IXAudio2MasteringVoice,
+  channels : UInt32,
+  p_volumes : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call3(14, channels.to_uint64(), p_volumes, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::SetChannelVolumes`.
-pub fn IXAudio2MasteringVoice::set_channel_volumes_checked(self : IXAudio2MasteringVoice, channels : UInt32, p_volumes : UInt64, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_channel_volumes(channels, p_volumes, operation_set))
+pub fn IXAudio2MasteringVoice::set_channel_volumes_checked(
+  self : IXAudio2MasteringVoice,
+  channels : UInt32,
+  p_volumes : UInt64,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_channel_volumes(channels, p_volumes, operation_set),
+  )
 }
 
 ///|
 /// vtable[15]: `IXAudio2MasteringVoice::GetChannelVolumes`
-pub fn IXAudio2MasteringVoice::get_channel_volumes(self : IXAudio2MasteringVoice, channels : UInt32, p_volumes : UInt64) -> Unit {
+pub fn IXAudio2MasteringVoice::get_channel_volumes(
+  self : IXAudio2MasteringVoice,
+  channels : UInt32,
+  p_volumes : UInt64,
+) -> Unit {
   ignore(self.0.call2(15, channels.to_uint64(), p_volumes))
 }
 
 ///|
 /// vtable[16]: `IXAudio2MasteringVoice::SetOutputMatrix`
-pub fn IXAudio2MasteringVoice::set_output_matrix(self : IXAudio2MasteringVoice, p_destination_voice : UInt64, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64, operation_set : UInt32) -> Int32 {
-  self.0.call5(16, p_destination_voice, source_channels.to_uint64(), destination_channels.to_uint64(), p_level_matrix, operation_set.to_uint64())
+pub fn IXAudio2MasteringVoice::set_output_matrix(
+  self : IXAudio2MasteringVoice,
+  p_destination_voice : UInt64,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0.call5(
+    16,
+    p_destination_voice,
+    source_channels.to_uint64(),
+    destination_channels.to_uint64(),
+    p_level_matrix,
+    operation_set.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::SetOutputMatrix`.
-pub fn IXAudio2MasteringVoice::set_output_matrix_checked(self : IXAudio2MasteringVoice, p_destination_voice : IXAudio2Voice, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2MasteringVoice::set_output_matrix_checked(
+  self : IXAudio2MasteringVoice,
+  p_destination_voice : IXAudio2Voice,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_destination_voice.as_com_ptr())
-  @Win32Runtime.check_hresult(self.set_output_matrix(p_destination_voice.raw_ptr(), source_channels, destination_channels, p_level_matrix, operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_output_matrix(
+      p_destination_voice.raw_ptr(),
+      source_channels,
+      destination_channels,
+      p_level_matrix,
+      operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[17]: `IXAudio2MasteringVoice::GetOutputMatrix`
-pub fn IXAudio2MasteringVoice::get_output_matrix(self : IXAudio2MasteringVoice, p_destination_voice : UInt64, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64) -> Unit {
-  ignore(self.0.call4(17, p_destination_voice, source_channels.to_uint64(), destination_channels.to_uint64(), p_level_matrix))
+pub fn IXAudio2MasteringVoice::get_output_matrix(
+  self : IXAudio2MasteringVoice,
+  p_destination_voice : UInt64,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+) -> Unit {
+  ignore(
+    self.0.call4(
+      17,
+      p_destination_voice,
+      source_channels.to_uint64(),
+      destination_channels.to_uint64(),
+      p_level_matrix,
+    ),
+  )
 }
 
 ///|
 /// vtable[18]: `IXAudio2MasteringVoice::DestroyVoice`
-pub fn IXAudio2MasteringVoice::destroy_voice(self : IXAudio2MasteringVoice) -> Unit {
+pub fn IXAudio2MasteringVoice::destroy_voice(
+  self : IXAudio2MasteringVoice,
+) -> Unit {
   ignore(self.0.call0(18))
 }
 
@@ -1060,13 +1549,18 @@ pub fn IXAudio2MasteringVoice::destroy_voice(self : IXAudio2MasteringVoice) -> U
 /// vtable[19]: `IXAudio2MasteringVoice::GetChannelMask`
 /// Returns the channel mask for this voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2masteringvoice-getchannelmask>
-pub fn IXAudio2MasteringVoice::get_channel_mask(self : IXAudio2MasteringVoice, p_channelmask : UInt64) -> Int32 {
+pub fn IXAudio2MasteringVoice::get_channel_mask(
+  self : IXAudio2MasteringVoice,
+  p_channelmask : UInt64,
+) -> Int32 {
   self.0.call1(19, p_channelmask)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::GetChannelMask`.
-pub fn IXAudio2MasteringVoice::get_channel_mask_checked(self : IXAudio2MasteringVoice) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2MasteringVoice::get_channel_mask_checked(
+  self : IXAudio2MasteringVoice,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_channel_mask(w_out_0))
@@ -1084,7 +1578,9 @@ pub struct IXAudio2SourceVoice(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IXAudio2SourceVoice` (no QueryInterface).
-pub fn IXAudio2SourceVoice::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXAudio2SourceVoice {
+pub fn IXAudio2SourceVoice::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IXAudio2SourceVoice {
   IXAudio2SourceVoice(ptr)
 }
 
@@ -1099,7 +1595,9 @@ pub fn IXAudio2SourceVoice::from_raw(raw : UInt64) -> IXAudio2SourceVoice? {
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IXAudio2SourceVoice::as_com_ptr(self : IXAudio2SourceVoice) -> @Win32Runtime.ComPtr {
+pub fn IXAudio2SourceVoice::as_com_ptr(
+  self : IXAudio2SourceVoice,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -1116,208 +1614,401 @@ pub fn IXAudio2SourceVoice::release(self : IXAudio2SourceVoice) -> UInt32 {
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IXAudio2SourceVoice with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IXAudio2SourceVoice with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IXAudio2SourceVoice::query_interface(self : IXAudio2SourceVoice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::query_interface(
+  self : IXAudio2SourceVoice,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IXAudio2SourceVoice::cast(self : IXAudio2SourceVoice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2SourceVoice::cast(
+  self : IXAudio2SourceVoice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SourceVoice::query_as(self : IXAudio2SourceVoice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SourceVoice::query_as(
+  self : IXAudio2SourceVoice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SourceVoice::cast_as(self : IXAudio2SourceVoice) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SourceVoice::cast_as(
+  self : IXAudio2SourceVoice,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Upcast `IXAudio2SourceVoice` to its base interface `IXAudio2Voice` (increments refcount).
-pub fn IXAudio2SourceVoice::to_ix_audio2_voice(self : IXAudio2SourceVoice) -> IXAudio2Voice {
+pub fn IXAudio2SourceVoice::to_ix_audio2_voice(
+  self : IXAudio2SourceVoice,
+) -> IXAudio2Voice {
   IXAudio2Voice::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IXAudio2SourceVoice::GetVoiceDetails`
-pub fn IXAudio2SourceVoice::get_voice_details(self : IXAudio2SourceVoice, p_voice_details : UInt64) -> Unit {
+pub fn IXAudio2SourceVoice::get_voice_details(
+  self : IXAudio2SourceVoice,
+  p_voice_details : UInt64,
+) -> Unit {
   ignore(self.0.call1(0, p_voice_details))
 }
 
 ///|
 /// vtable[1]: `IXAudio2SourceVoice::SetOutputVoices`
-pub fn IXAudio2SourceVoice::set_output_voices(self : IXAudio2SourceVoice, p_send_list : UInt64) -> Int32 {
+pub fn IXAudio2SourceVoice::set_output_voices(
+  self : IXAudio2SourceVoice,
+  p_send_list : UInt64,
+) -> Int32 {
   self.0.call1(1, p_send_list)
 }
 
 ///|
 /// vtable[2]: `IXAudio2SourceVoice::SetEffectChain`
-pub fn IXAudio2SourceVoice::set_effect_chain(self : IXAudio2SourceVoice, p_effect_chain : UInt64) -> Int32 {
+pub fn IXAudio2SourceVoice::set_effect_chain(
+  self : IXAudio2SourceVoice,
+  p_effect_chain : UInt64,
+) -> Int32 {
   self.0.call1(2, p_effect_chain)
 }
 
 ///|
 /// vtable[3]: `IXAudio2SourceVoice::EnableEffect`
-pub fn IXAudio2SourceVoice::enable_effect(self : IXAudio2SourceVoice, effect_index : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SourceVoice::enable_effect(
+  self : IXAudio2SourceVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(3, effect_index.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::EnableEffect`.
-pub fn IXAudio2SourceVoice::enable_effect_checked(self : IXAudio2SourceVoice, effect_index : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::enable_effect_checked(
+  self : IXAudio2SourceVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.enable_effect(effect_index, operation_set))
 }
 
 ///|
 /// vtable[4]: `IXAudio2SourceVoice::DisableEffect`
-pub fn IXAudio2SourceVoice::disable_effect(self : IXAudio2SourceVoice, effect_index : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SourceVoice::disable_effect(
+  self : IXAudio2SourceVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(4, effect_index.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::DisableEffect`.
-pub fn IXAudio2SourceVoice::disable_effect_checked(self : IXAudio2SourceVoice, effect_index : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::disable_effect_checked(
+  self : IXAudio2SourceVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.disable_effect(effect_index, operation_set))
 }
 
 ///|
 /// vtable[5]: `IXAudio2SourceVoice::GetEffectState`
-pub fn IXAudio2SourceVoice::get_effect_state(self : IXAudio2SourceVoice, effect_index : UInt32, p_enabled : UInt64) -> Unit {
+pub fn IXAudio2SourceVoice::get_effect_state(
+  self : IXAudio2SourceVoice,
+  effect_index : UInt32,
+  p_enabled : UInt64,
+) -> Unit {
   ignore(self.0.call2(5, effect_index.to_uint64(), p_enabled))
 }
 
 ///|
 /// vtable[6]: `IXAudio2SourceVoice::SetEffectParameters`
-pub fn IXAudio2SourceVoice::set_effect_parameters(self : IXAudio2SourceVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32, operation_set : UInt32) -> Int32 {
-  self.0.call4(6, effect_index.to_uint64(), p_parameters, parameters_byte_size.to_uint64(), operation_set.to_uint64())
+pub fn IXAudio2SourceVoice::set_effect_parameters(
+  self : IXAudio2SourceVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0.call4(
+    6,
+    effect_index.to_uint64(),
+    p_parameters,
+    parameters_byte_size.to_uint64(),
+    operation_set.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::SetEffectParameters`.
-pub fn IXAudio2SourceVoice::set_effect_parameters_checked(self : IXAudio2SourceVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_effect_parameters(effect_index, p_parameters, parameters_byte_size, operation_set))
+pub fn IXAudio2SourceVoice::set_effect_parameters_checked(
+  self : IXAudio2SourceVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_effect_parameters(
+      effect_index, p_parameters, parameters_byte_size, operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[7]: `IXAudio2SourceVoice::GetEffectParameters`
-pub fn IXAudio2SourceVoice::get_effect_parameters(self : IXAudio2SourceVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32) -> Int32 {
-  self.0.call3(7, effect_index.to_uint64(), p_parameters, parameters_byte_size.to_uint64())
+pub fn IXAudio2SourceVoice::get_effect_parameters(
+  self : IXAudio2SourceVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+) -> Int32 {
+  self.0.call3(
+    7,
+    effect_index.to_uint64(),
+    p_parameters,
+    parameters_byte_size.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::GetEffectParameters`.
-pub fn IXAudio2SourceVoice::get_effect_parameters_checked(self : IXAudio2SourceVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.get_effect_parameters(effect_index, p_parameters, parameters_byte_size))
+pub fn IXAudio2SourceVoice::get_effect_parameters_checked(
+  self : IXAudio2SourceVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.get_effect_parameters(effect_index, p_parameters, parameters_byte_size),
+  )
 }
 
 ///|
 /// vtable[8]: `IXAudio2SourceVoice::SetFilterParameters`
-pub fn IXAudio2SourceVoice::set_filter_parameters(self : IXAudio2SourceVoice, p_parameters : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SourceVoice::set_filter_parameters(
+  self : IXAudio2SourceVoice,
+  p_parameters : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(8, p_parameters, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::SetFilterParameters`.
-pub fn IXAudio2SourceVoice::set_filter_parameters_checked(self : IXAudio2SourceVoice, p_parameters : XAUDIO2_FILTER_PARAMETERS, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::set_filter_parameters_checked(
+  self : IXAudio2SourceVoice,
+  p_parameters : XAUDIO2_FILTER_PARAMETERS,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = p_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.set_filter_parameters(@Win32Runtime.bytes_ptr(w_in_0), operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_filter_parameters(@Win32Runtime.bytes_ptr(w_in_0), operation_set),
+  )
 }
 
 ///|
 /// vtable[9]: `IXAudio2SourceVoice::GetFilterParameters`
-pub fn IXAudio2SourceVoice::get_filter_parameters(self : IXAudio2SourceVoice, p_parameters : UInt64) -> Unit {
+pub fn IXAudio2SourceVoice::get_filter_parameters(
+  self : IXAudio2SourceVoice,
+  p_parameters : UInt64,
+) -> Unit {
   ignore(self.0.call1(9, p_parameters))
 }
 
 ///|
 /// vtable[10]: `IXAudio2SourceVoice::SetOutputFilterParameters`
-pub fn IXAudio2SourceVoice::set_output_filter_parameters(self : IXAudio2SourceVoice, p_destination_voice : UInt64, p_parameters : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SourceVoice::set_output_filter_parameters(
+  self : IXAudio2SourceVoice,
+  p_destination_voice : UInt64,
+  p_parameters : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call3(10, p_destination_voice, p_parameters, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::SetOutputFilterParameters`.
-pub fn IXAudio2SourceVoice::set_output_filter_parameters_checked(self : IXAudio2SourceVoice, p_destination_voice : IXAudio2Voice, p_parameters : XAUDIO2_FILTER_PARAMETERS, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::set_output_filter_parameters_checked(
+  self : IXAudio2SourceVoice,
+  p_destination_voice : IXAudio2Voice,
+  p_parameters : XAUDIO2_FILTER_PARAMETERS,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_destination_voice.as_com_ptr())
   let w_in_1 = p_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_1)
-  @Win32Runtime.check_hresult(self.set_output_filter_parameters(p_destination_voice.raw_ptr(), @Win32Runtime.bytes_ptr(w_in_1), operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_output_filter_parameters(
+      p_destination_voice.raw_ptr(),
+      @Win32Runtime.bytes_ptr(w_in_1),
+      operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[11]: `IXAudio2SourceVoice::GetOutputFilterParameters`
-pub fn IXAudio2SourceVoice::get_output_filter_parameters(self : IXAudio2SourceVoice, p_destination_voice : UInt64, p_parameters : UInt64) -> Unit {
+pub fn IXAudio2SourceVoice::get_output_filter_parameters(
+  self : IXAudio2SourceVoice,
+  p_destination_voice : UInt64,
+  p_parameters : UInt64,
+) -> Unit {
   ignore(self.0.call2(11, p_destination_voice, p_parameters))
 }
 
 ///|
 /// vtable[12]: `IXAudio2SourceVoice::SetVolume`
-pub fn IXAudio2SourceVoice::set_volume(self : IXAudio2SourceVoice, volume : Float, operation_set : UInt32) -> Int32 {
-  self.0.callf_i64(12, @Win32Runtime.f32_arg(volume), operation_set.to_uint64(), 0UL, 0UL, 0UL, 0UL, 1).to_int()
+pub fn IXAudio2SourceVoice::set_volume(
+  self : IXAudio2SourceVoice,
+  volume : Float,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0
+  .callf_i64(
+    12,
+    @Win32Runtime.f32_arg(volume),
+    operation_set.to_uint64(),
+    0UL,
+    0UL,
+    0UL,
+    0UL,
+    1,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::SetVolume`.
-pub fn IXAudio2SourceVoice::set_volume_checked(self : IXAudio2SourceVoice, volume : Float, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::set_volume_checked(
+  self : IXAudio2SourceVoice,
+  volume : Float,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_volume(volume, operation_set))
 }
 
 ///|
 /// vtable[13]: `IXAudio2SourceVoice::GetVolume`
-pub fn IXAudio2SourceVoice::get_volume(self : IXAudio2SourceVoice, p_volume : UInt64) -> Unit {
+pub fn IXAudio2SourceVoice::get_volume(
+  self : IXAudio2SourceVoice,
+  p_volume : UInt64,
+) -> Unit {
   ignore(self.0.call1(13, p_volume))
 }
 
 ///|
 /// vtable[14]: `IXAudio2SourceVoice::SetChannelVolumes`
-pub fn IXAudio2SourceVoice::set_channel_volumes(self : IXAudio2SourceVoice, channels : UInt32, p_volumes : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SourceVoice::set_channel_volumes(
+  self : IXAudio2SourceVoice,
+  channels : UInt32,
+  p_volumes : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call3(14, channels.to_uint64(), p_volumes, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::SetChannelVolumes`.
-pub fn IXAudio2SourceVoice::set_channel_volumes_checked(self : IXAudio2SourceVoice, channels : UInt32, p_volumes : UInt64, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_channel_volumes(channels, p_volumes, operation_set))
+pub fn IXAudio2SourceVoice::set_channel_volumes_checked(
+  self : IXAudio2SourceVoice,
+  channels : UInt32,
+  p_volumes : UInt64,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_channel_volumes(channels, p_volumes, operation_set),
+  )
 }
 
 ///|
 /// vtable[15]: `IXAudio2SourceVoice::GetChannelVolumes`
-pub fn IXAudio2SourceVoice::get_channel_volumes(self : IXAudio2SourceVoice, channels : UInt32, p_volumes : UInt64) -> Unit {
+pub fn IXAudio2SourceVoice::get_channel_volumes(
+  self : IXAudio2SourceVoice,
+  channels : UInt32,
+  p_volumes : UInt64,
+) -> Unit {
   ignore(self.0.call2(15, channels.to_uint64(), p_volumes))
 }
 
 ///|
 /// vtable[16]: `IXAudio2SourceVoice::SetOutputMatrix`
-pub fn IXAudio2SourceVoice::set_output_matrix(self : IXAudio2SourceVoice, p_destination_voice : UInt64, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64, operation_set : UInt32) -> Int32 {
-  self.0.call5(16, p_destination_voice, source_channels.to_uint64(), destination_channels.to_uint64(), p_level_matrix, operation_set.to_uint64())
+pub fn IXAudio2SourceVoice::set_output_matrix(
+  self : IXAudio2SourceVoice,
+  p_destination_voice : UInt64,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0.call5(
+    16,
+    p_destination_voice,
+    source_channels.to_uint64(),
+    destination_channels.to_uint64(),
+    p_level_matrix,
+    operation_set.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::SetOutputMatrix`.
-pub fn IXAudio2SourceVoice::set_output_matrix_checked(self : IXAudio2SourceVoice, p_destination_voice : IXAudio2Voice, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::set_output_matrix_checked(
+  self : IXAudio2SourceVoice,
+  p_destination_voice : IXAudio2Voice,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_destination_voice.as_com_ptr())
-  @Win32Runtime.check_hresult(self.set_output_matrix(p_destination_voice.raw_ptr(), source_channels, destination_channels, p_level_matrix, operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_output_matrix(
+      p_destination_voice.raw_ptr(),
+      source_channels,
+      destination_channels,
+      p_level_matrix,
+      operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[17]: `IXAudio2SourceVoice::GetOutputMatrix`
-pub fn IXAudio2SourceVoice::get_output_matrix(self : IXAudio2SourceVoice, p_destination_voice : UInt64, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64) -> Unit {
-  ignore(self.0.call4(17, p_destination_voice, source_channels.to_uint64(), destination_channels.to_uint64(), p_level_matrix))
+pub fn IXAudio2SourceVoice::get_output_matrix(
+  self : IXAudio2SourceVoice,
+  p_destination_voice : UInt64,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+) -> Unit {
+  ignore(
+    self.0.call4(
+      17,
+      p_destination_voice,
+      source_channels.to_uint64(),
+      destination_channels.to_uint64(),
+      p_level_matrix,
+    ),
+  )
 }
 
 ///|
@@ -1330,13 +2021,21 @@ pub fn IXAudio2SourceVoice::destroy_voice(self : IXAudio2SourceVoice) -> Unit {
 /// vtable[19]: `IXAudio2SourceVoice::Start`
 /// Starts consumption and processing of audio by the voice. Delivers the result to any connected submix or mastering voices, or to the output device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2sourcevoice-start>
-pub fn IXAudio2SourceVoice::start(self : IXAudio2SourceVoice, flags : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SourceVoice::start(
+  self : IXAudio2SourceVoice,
+  flags : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(19, flags.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::Start`.
-pub fn IXAudio2SourceVoice::start_checked(self : IXAudio2SourceVoice, flags : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::start_checked(
+  self : IXAudio2SourceVoice,
+  flags : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.start(flags, operation_set))
 }
 
@@ -1344,13 +2043,21 @@ pub fn IXAudio2SourceVoice::start_checked(self : IXAudio2SourceVoice, flags : UI
 /// vtable[20]: `IXAudio2SourceVoice::Stop`
 /// Stops consumption of audio by the current voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2sourcevoice-stop>
-pub fn IXAudio2SourceVoice::stop(self : IXAudio2SourceVoice, flags : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SourceVoice::stop(
+  self : IXAudio2SourceVoice,
+  flags : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(20, flags.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::Stop`.
-pub fn IXAudio2SourceVoice::stop_checked(self : IXAudio2SourceVoice, flags : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::stop_checked(
+  self : IXAudio2SourceVoice,
+  flags : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.stop(flags, operation_set))
 }
 
@@ -1358,29 +2065,43 @@ pub fn IXAudio2SourceVoice::stop_checked(self : IXAudio2SourceVoice, flags : UIn
 /// vtable[21]: `IXAudio2SourceVoice::SubmitSourceBuffer`
 /// Adds a new audio buffer to the voice queue.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2sourcevoice-submitsourcebuffer>
-pub fn IXAudio2SourceVoice::submit_source_buffer(self : IXAudio2SourceVoice, p_buffer : UInt64, p_buffer_wma : UInt64) -> Int32 {
+pub fn IXAudio2SourceVoice::submit_source_buffer(
+  self : IXAudio2SourceVoice,
+  p_buffer : UInt64,
+  p_buffer_wma : UInt64,
+) -> Int32 {
   self.0.call2(21, p_buffer, p_buffer_wma)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::SubmitSourceBuffer`.
-pub fn IXAudio2SourceVoice::submit_source_buffer_checked(self : IXAudio2SourceVoice, p_buffer : XAUDIO2_BUFFER, p_buffer_wma : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::submit_source_buffer_checked(
+  self : IXAudio2SourceVoice,
+  p_buffer : XAUDIO2_BUFFER,
+  p_buffer_wma : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = p_buffer.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.submit_source_buffer(@Win32Runtime.bytes_ptr(w_in_0), p_buffer_wma))
+  @Win32Runtime.check_hresult(
+    self.submit_source_buffer(@Win32Runtime.bytes_ptr(w_in_0), p_buffer_wma),
+  )
 }
 
 ///|
 /// vtable[22]: `IXAudio2SourceVoice::FlushSourceBuffers`
 /// Removes all pending audio buffers from the voice queue.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2sourcevoice-flushsourcebuffers>
-pub fn IXAudio2SourceVoice::flush_source_buffers(self : IXAudio2SourceVoice) -> Int32 {
+pub fn IXAudio2SourceVoice::flush_source_buffers(
+  self : IXAudio2SourceVoice,
+) -> Int32 {
   self.0.call0(22)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::FlushSourceBuffers`.
-pub fn IXAudio2SourceVoice::flush_source_buffers_checked(self : IXAudio2SourceVoice) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::flush_source_buffers_checked(
+  self : IXAudio2SourceVoice,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.flush_source_buffers())
 }
 
@@ -1394,7 +2115,9 @@ pub fn IXAudio2SourceVoice::discontinuity(self : IXAudio2SourceVoice) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::Discontinuity`.
-pub fn IXAudio2SourceVoice::discontinuity_checked(self : IXAudio2SourceVoice) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::discontinuity_checked(
+  self : IXAudio2SourceVoice,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.discontinuity())
 }
 
@@ -1402,13 +2125,19 @@ pub fn IXAudio2SourceVoice::discontinuity_checked(self : IXAudio2SourceVoice) ->
 /// vtable[24]: `IXAudio2SourceVoice::ExitLoop`
 /// Stops looping the voice when it reaches the end of the current loop region.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2sourcevoice-exitloop>
-pub fn IXAudio2SourceVoice::exit_loop(self : IXAudio2SourceVoice, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SourceVoice::exit_loop(
+  self : IXAudio2SourceVoice,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call1(24, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::ExitLoop`.
-pub fn IXAudio2SourceVoice::exit_loop_checked(self : IXAudio2SourceVoice, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::exit_loop_checked(
+  self : IXAudio2SourceVoice,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.exit_loop(operation_set))
 }
 
@@ -1416,7 +2145,11 @@ pub fn IXAudio2SourceVoice::exit_loop_checked(self : IXAudio2SourceVoice, operat
 /// vtable[25]: `IXAudio2SourceVoice::GetState`
 /// Returns the voice's current cursor position data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2sourcevoice-getstate>
-pub fn IXAudio2SourceVoice::get_state(self : IXAudio2SourceVoice, p_voice_state : UInt64, flags : UInt32) -> Unit {
+pub fn IXAudio2SourceVoice::get_state(
+  self : IXAudio2SourceVoice,
+  p_voice_state : UInt64,
+  flags : UInt32,
+) -> Unit {
   ignore(self.0.call2(25, p_voice_state, flags.to_uint64()))
 }
 
@@ -1424,13 +2157,32 @@ pub fn IXAudio2SourceVoice::get_state(self : IXAudio2SourceVoice, p_voice_state 
 /// vtable[26]: `IXAudio2SourceVoice::SetFrequencyRatio`
 /// Sets the frequency adjustment ratio of the voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2sourcevoice-setfrequencyratio>
-pub fn IXAudio2SourceVoice::set_frequency_ratio(self : IXAudio2SourceVoice, ratio : Float, operation_set : UInt32) -> Int32 {
-  self.0.callf_i64(26, @Win32Runtime.f32_arg(ratio), operation_set.to_uint64(), 0UL, 0UL, 0UL, 0UL, 1).to_int()
+pub fn IXAudio2SourceVoice::set_frequency_ratio(
+  self : IXAudio2SourceVoice,
+  ratio : Float,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0
+  .callf_i64(
+    26,
+    @Win32Runtime.f32_arg(ratio),
+    operation_set.to_uint64(),
+    0UL,
+    0UL,
+    0UL,
+    0UL,
+    1,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::SetFrequencyRatio`.
-pub fn IXAudio2SourceVoice::set_frequency_ratio_checked(self : IXAudio2SourceVoice, ratio : Float, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SourceVoice::set_frequency_ratio_checked(
+  self : IXAudio2SourceVoice,
+  ratio : Float,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_frequency_ratio(ratio, operation_set))
 }
 
@@ -1438,7 +2190,10 @@ pub fn IXAudio2SourceVoice::set_frequency_ratio_checked(self : IXAudio2SourceVoi
 /// vtable[27]: `IXAudio2SourceVoice::GetFrequencyRatio`
 /// Returns the frequency adjustment ratio of the voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2sourcevoice-getfrequencyratio>
-pub fn IXAudio2SourceVoice::get_frequency_ratio(self : IXAudio2SourceVoice, p_ratio : UInt64) -> Unit {
+pub fn IXAudio2SourceVoice::get_frequency_ratio(
+  self : IXAudio2SourceVoice,
+  p_ratio : UInt64,
+) -> Unit {
   ignore(self.0.call1(27, p_ratio))
 }
 
@@ -1446,14 +2201,22 @@ pub fn IXAudio2SourceVoice::get_frequency_ratio(self : IXAudio2SourceVoice, p_ra
 /// vtable[28]: `IXAudio2SourceVoice::SetSourceSampleRate`
 /// Reconfigures the voice to consume source data at a different sample rate than the rate specified when the voice was created.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2sourcevoice-setsourcesamplerate>
-pub fn IXAudio2SourceVoice::set_source_sample_rate(self : IXAudio2SourceVoice, new_source_sample_rate : UInt32) -> Int32 {
+pub fn IXAudio2SourceVoice::set_source_sample_rate(
+  self : IXAudio2SourceVoice,
+  new_source_sample_rate : UInt32,
+) -> Int32 {
   self.0.call1(28, new_source_sample_rate.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SourceVoice::SetSourceSampleRate`.
-pub fn IXAudio2SourceVoice::set_source_sample_rate_checked(self : IXAudio2SourceVoice, new_source_sample_rate : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_source_sample_rate(new_source_sample_rate))
+pub fn IXAudio2SourceVoice::set_source_sample_rate_checked(
+  self : IXAudio2SourceVoice,
+  new_source_sample_rate : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_source_sample_rate(new_source_sample_rate),
+  )
 }
 
 ///|
@@ -1467,7 +2230,9 @@ pub struct IXAudio2SubmixVoice(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IXAudio2SubmixVoice` (no QueryInterface).
-pub fn IXAudio2SubmixVoice::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXAudio2SubmixVoice {
+pub fn IXAudio2SubmixVoice::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IXAudio2SubmixVoice {
   IXAudio2SubmixVoice(ptr)
 }
 
@@ -1482,7 +2247,9 @@ pub fn IXAudio2SubmixVoice::from_raw(raw : UInt64) -> IXAudio2SubmixVoice? {
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IXAudio2SubmixVoice::as_com_ptr(self : IXAudio2SubmixVoice) -> @Win32Runtime.ComPtr {
+pub fn IXAudio2SubmixVoice::as_com_ptr(
+  self : IXAudio2SubmixVoice,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -1499,208 +2266,401 @@ pub fn IXAudio2SubmixVoice::release(self : IXAudio2SubmixVoice) -> UInt32 {
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IXAudio2SubmixVoice with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IXAudio2SubmixVoice with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IXAudio2SubmixVoice::query_interface(self : IXAudio2SubmixVoice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SubmixVoice::query_interface(
+  self : IXAudio2SubmixVoice,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IXAudio2SubmixVoice::cast(self : IXAudio2SubmixVoice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2SubmixVoice::cast(
+  self : IXAudio2SubmixVoice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SubmixVoice::query_as(self : IXAudio2SubmixVoice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SubmixVoice::query_as(
+  self : IXAudio2SubmixVoice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SubmixVoice::cast_as(self : IXAudio2SubmixVoice) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SubmixVoice::cast_as(
+  self : IXAudio2SubmixVoice,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Upcast `IXAudio2SubmixVoice` to its base interface `IXAudio2Voice` (increments refcount).
-pub fn IXAudio2SubmixVoice::to_ix_audio2_voice(self : IXAudio2SubmixVoice) -> IXAudio2Voice {
+pub fn IXAudio2SubmixVoice::to_ix_audio2_voice(
+  self : IXAudio2SubmixVoice,
+) -> IXAudio2Voice {
   IXAudio2Voice::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IXAudio2SubmixVoice::GetVoiceDetails`
-pub fn IXAudio2SubmixVoice::get_voice_details(self : IXAudio2SubmixVoice, p_voice_details : UInt64) -> Unit {
+pub fn IXAudio2SubmixVoice::get_voice_details(
+  self : IXAudio2SubmixVoice,
+  p_voice_details : UInt64,
+) -> Unit {
   ignore(self.0.call1(0, p_voice_details))
 }
 
 ///|
 /// vtable[1]: `IXAudio2SubmixVoice::SetOutputVoices`
-pub fn IXAudio2SubmixVoice::set_output_voices(self : IXAudio2SubmixVoice, p_send_list : UInt64) -> Int32 {
+pub fn IXAudio2SubmixVoice::set_output_voices(
+  self : IXAudio2SubmixVoice,
+  p_send_list : UInt64,
+) -> Int32 {
   self.0.call1(1, p_send_list)
 }
 
 ///|
 /// vtable[2]: `IXAudio2SubmixVoice::SetEffectChain`
-pub fn IXAudio2SubmixVoice::set_effect_chain(self : IXAudio2SubmixVoice, p_effect_chain : UInt64) -> Int32 {
+pub fn IXAudio2SubmixVoice::set_effect_chain(
+  self : IXAudio2SubmixVoice,
+  p_effect_chain : UInt64,
+) -> Int32 {
   self.0.call1(2, p_effect_chain)
 }
 
 ///|
 /// vtable[3]: `IXAudio2SubmixVoice::EnableEffect`
-pub fn IXAudio2SubmixVoice::enable_effect(self : IXAudio2SubmixVoice, effect_index : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SubmixVoice::enable_effect(
+  self : IXAudio2SubmixVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(3, effect_index.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SubmixVoice::EnableEffect`.
-pub fn IXAudio2SubmixVoice::enable_effect_checked(self : IXAudio2SubmixVoice, effect_index : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SubmixVoice::enable_effect_checked(
+  self : IXAudio2SubmixVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.enable_effect(effect_index, operation_set))
 }
 
 ///|
 /// vtable[4]: `IXAudio2SubmixVoice::DisableEffect`
-pub fn IXAudio2SubmixVoice::disable_effect(self : IXAudio2SubmixVoice, effect_index : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SubmixVoice::disable_effect(
+  self : IXAudio2SubmixVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(4, effect_index.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SubmixVoice::DisableEffect`.
-pub fn IXAudio2SubmixVoice::disable_effect_checked(self : IXAudio2SubmixVoice, effect_index : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SubmixVoice::disable_effect_checked(
+  self : IXAudio2SubmixVoice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.disable_effect(effect_index, operation_set))
 }
 
 ///|
 /// vtable[5]: `IXAudio2SubmixVoice::GetEffectState`
-pub fn IXAudio2SubmixVoice::get_effect_state(self : IXAudio2SubmixVoice, effect_index : UInt32, p_enabled : UInt64) -> Unit {
+pub fn IXAudio2SubmixVoice::get_effect_state(
+  self : IXAudio2SubmixVoice,
+  effect_index : UInt32,
+  p_enabled : UInt64,
+) -> Unit {
   ignore(self.0.call2(5, effect_index.to_uint64(), p_enabled))
 }
 
 ///|
 /// vtable[6]: `IXAudio2SubmixVoice::SetEffectParameters`
-pub fn IXAudio2SubmixVoice::set_effect_parameters(self : IXAudio2SubmixVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32, operation_set : UInt32) -> Int32 {
-  self.0.call4(6, effect_index.to_uint64(), p_parameters, parameters_byte_size.to_uint64(), operation_set.to_uint64())
+pub fn IXAudio2SubmixVoice::set_effect_parameters(
+  self : IXAudio2SubmixVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0.call4(
+    6,
+    effect_index.to_uint64(),
+    p_parameters,
+    parameters_byte_size.to_uint64(),
+    operation_set.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SubmixVoice::SetEffectParameters`.
-pub fn IXAudio2SubmixVoice::set_effect_parameters_checked(self : IXAudio2SubmixVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_effect_parameters(effect_index, p_parameters, parameters_byte_size, operation_set))
+pub fn IXAudio2SubmixVoice::set_effect_parameters_checked(
+  self : IXAudio2SubmixVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_effect_parameters(
+      effect_index, p_parameters, parameters_byte_size, operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[7]: `IXAudio2SubmixVoice::GetEffectParameters`
-pub fn IXAudio2SubmixVoice::get_effect_parameters(self : IXAudio2SubmixVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32) -> Int32 {
-  self.0.call3(7, effect_index.to_uint64(), p_parameters, parameters_byte_size.to_uint64())
+pub fn IXAudio2SubmixVoice::get_effect_parameters(
+  self : IXAudio2SubmixVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+) -> Int32 {
+  self.0.call3(
+    7,
+    effect_index.to_uint64(),
+    p_parameters,
+    parameters_byte_size.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SubmixVoice::GetEffectParameters`.
-pub fn IXAudio2SubmixVoice::get_effect_parameters_checked(self : IXAudio2SubmixVoice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.get_effect_parameters(effect_index, p_parameters, parameters_byte_size))
+pub fn IXAudio2SubmixVoice::get_effect_parameters_checked(
+  self : IXAudio2SubmixVoice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.get_effect_parameters(effect_index, p_parameters, parameters_byte_size),
+  )
 }
 
 ///|
 /// vtable[8]: `IXAudio2SubmixVoice::SetFilterParameters`
-pub fn IXAudio2SubmixVoice::set_filter_parameters(self : IXAudio2SubmixVoice, p_parameters : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SubmixVoice::set_filter_parameters(
+  self : IXAudio2SubmixVoice,
+  p_parameters : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(8, p_parameters, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SubmixVoice::SetFilterParameters`.
-pub fn IXAudio2SubmixVoice::set_filter_parameters_checked(self : IXAudio2SubmixVoice, p_parameters : XAUDIO2_FILTER_PARAMETERS, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SubmixVoice::set_filter_parameters_checked(
+  self : IXAudio2SubmixVoice,
+  p_parameters : XAUDIO2_FILTER_PARAMETERS,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = p_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.set_filter_parameters(@Win32Runtime.bytes_ptr(w_in_0), operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_filter_parameters(@Win32Runtime.bytes_ptr(w_in_0), operation_set),
+  )
 }
 
 ///|
 /// vtable[9]: `IXAudio2SubmixVoice::GetFilterParameters`
-pub fn IXAudio2SubmixVoice::get_filter_parameters(self : IXAudio2SubmixVoice, p_parameters : UInt64) -> Unit {
+pub fn IXAudio2SubmixVoice::get_filter_parameters(
+  self : IXAudio2SubmixVoice,
+  p_parameters : UInt64,
+) -> Unit {
   ignore(self.0.call1(9, p_parameters))
 }
 
 ///|
 /// vtable[10]: `IXAudio2SubmixVoice::SetOutputFilterParameters`
-pub fn IXAudio2SubmixVoice::set_output_filter_parameters(self : IXAudio2SubmixVoice, p_destination_voice : UInt64, p_parameters : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SubmixVoice::set_output_filter_parameters(
+  self : IXAudio2SubmixVoice,
+  p_destination_voice : UInt64,
+  p_parameters : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call3(10, p_destination_voice, p_parameters, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SubmixVoice::SetOutputFilterParameters`.
-pub fn IXAudio2SubmixVoice::set_output_filter_parameters_checked(self : IXAudio2SubmixVoice, p_destination_voice : IXAudio2Voice, p_parameters : XAUDIO2_FILTER_PARAMETERS, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SubmixVoice::set_output_filter_parameters_checked(
+  self : IXAudio2SubmixVoice,
+  p_destination_voice : IXAudio2Voice,
+  p_parameters : XAUDIO2_FILTER_PARAMETERS,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_destination_voice.as_com_ptr())
   let w_in_1 = p_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_1)
-  @Win32Runtime.check_hresult(self.set_output_filter_parameters(p_destination_voice.raw_ptr(), @Win32Runtime.bytes_ptr(w_in_1), operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_output_filter_parameters(
+      p_destination_voice.raw_ptr(),
+      @Win32Runtime.bytes_ptr(w_in_1),
+      operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[11]: `IXAudio2SubmixVoice::GetOutputFilterParameters`
-pub fn IXAudio2SubmixVoice::get_output_filter_parameters(self : IXAudio2SubmixVoice, p_destination_voice : UInt64, p_parameters : UInt64) -> Unit {
+pub fn IXAudio2SubmixVoice::get_output_filter_parameters(
+  self : IXAudio2SubmixVoice,
+  p_destination_voice : UInt64,
+  p_parameters : UInt64,
+) -> Unit {
   ignore(self.0.call2(11, p_destination_voice, p_parameters))
 }
 
 ///|
 /// vtable[12]: `IXAudio2SubmixVoice::SetVolume`
-pub fn IXAudio2SubmixVoice::set_volume(self : IXAudio2SubmixVoice, volume : Float, operation_set : UInt32) -> Int32 {
-  self.0.callf_i64(12, @Win32Runtime.f32_arg(volume), operation_set.to_uint64(), 0UL, 0UL, 0UL, 0UL, 1).to_int()
+pub fn IXAudio2SubmixVoice::set_volume(
+  self : IXAudio2SubmixVoice,
+  volume : Float,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0
+  .callf_i64(
+    12,
+    @Win32Runtime.f32_arg(volume),
+    operation_set.to_uint64(),
+    0UL,
+    0UL,
+    0UL,
+    0UL,
+    1,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SubmixVoice::SetVolume`.
-pub fn IXAudio2SubmixVoice::set_volume_checked(self : IXAudio2SubmixVoice, volume : Float, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SubmixVoice::set_volume_checked(
+  self : IXAudio2SubmixVoice,
+  volume : Float,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_volume(volume, operation_set))
 }
 
 ///|
 /// vtable[13]: `IXAudio2SubmixVoice::GetVolume`
-pub fn IXAudio2SubmixVoice::get_volume(self : IXAudio2SubmixVoice, p_volume : UInt64) -> Unit {
+pub fn IXAudio2SubmixVoice::get_volume(
+  self : IXAudio2SubmixVoice,
+  p_volume : UInt64,
+) -> Unit {
   ignore(self.0.call1(13, p_volume))
 }
 
 ///|
 /// vtable[14]: `IXAudio2SubmixVoice::SetChannelVolumes`
-pub fn IXAudio2SubmixVoice::set_channel_volumes(self : IXAudio2SubmixVoice, channels : UInt32, p_volumes : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2SubmixVoice::set_channel_volumes(
+  self : IXAudio2SubmixVoice,
+  channels : UInt32,
+  p_volumes : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call3(14, channels.to_uint64(), p_volumes, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SubmixVoice::SetChannelVolumes`.
-pub fn IXAudio2SubmixVoice::set_channel_volumes_checked(self : IXAudio2SubmixVoice, channels : UInt32, p_volumes : UInt64, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_channel_volumes(channels, p_volumes, operation_set))
+pub fn IXAudio2SubmixVoice::set_channel_volumes_checked(
+  self : IXAudio2SubmixVoice,
+  channels : UInt32,
+  p_volumes : UInt64,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_channel_volumes(channels, p_volumes, operation_set),
+  )
 }
 
 ///|
 /// vtable[15]: `IXAudio2SubmixVoice::GetChannelVolumes`
-pub fn IXAudio2SubmixVoice::get_channel_volumes(self : IXAudio2SubmixVoice, channels : UInt32, p_volumes : UInt64) -> Unit {
+pub fn IXAudio2SubmixVoice::get_channel_volumes(
+  self : IXAudio2SubmixVoice,
+  channels : UInt32,
+  p_volumes : UInt64,
+) -> Unit {
   ignore(self.0.call2(15, channels.to_uint64(), p_volumes))
 }
 
 ///|
 /// vtable[16]: `IXAudio2SubmixVoice::SetOutputMatrix`
-pub fn IXAudio2SubmixVoice::set_output_matrix(self : IXAudio2SubmixVoice, p_destination_voice : UInt64, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64, operation_set : UInt32) -> Int32 {
-  self.0.call5(16, p_destination_voice, source_channels.to_uint64(), destination_channels.to_uint64(), p_level_matrix, operation_set.to_uint64())
+pub fn IXAudio2SubmixVoice::set_output_matrix(
+  self : IXAudio2SubmixVoice,
+  p_destination_voice : UInt64,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0.call5(
+    16,
+    p_destination_voice,
+    source_channels.to_uint64(),
+    destination_channels.to_uint64(),
+    p_level_matrix,
+    operation_set.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2SubmixVoice::SetOutputMatrix`.
-pub fn IXAudio2SubmixVoice::set_output_matrix_checked(self : IXAudio2SubmixVoice, p_destination_voice : IXAudio2Voice, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2SubmixVoice::set_output_matrix_checked(
+  self : IXAudio2SubmixVoice,
+  p_destination_voice : IXAudio2Voice,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_destination_voice.as_com_ptr())
-  @Win32Runtime.check_hresult(self.set_output_matrix(p_destination_voice.raw_ptr(), source_channels, destination_channels, p_level_matrix, operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_output_matrix(
+      p_destination_voice.raw_ptr(),
+      source_channels,
+      destination_channels,
+      p_level_matrix,
+      operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[17]: `IXAudio2SubmixVoice::GetOutputMatrix`
-pub fn IXAudio2SubmixVoice::get_output_matrix(self : IXAudio2SubmixVoice, p_destination_voice : UInt64, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64) -> Unit {
-  ignore(self.0.call4(17, p_destination_voice, source_channels.to_uint64(), destination_channels.to_uint64(), p_level_matrix))
+pub fn IXAudio2SubmixVoice::get_output_matrix(
+  self : IXAudio2SubmixVoice,
+  p_destination_voice : UInt64,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+) -> Unit {
+  ignore(
+    self.0.call4(
+      17,
+      p_destination_voice,
+      source_channels.to_uint64(),
+      destination_channels.to_uint64(),
+      p_level_matrix,
+    ),
+  )
 }
 
 ///|
@@ -1752,32 +2712,41 @@ pub fn IXAudio2Voice::release(self : IXAudio2Voice) -> UInt32 {
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IXAudio2Voice with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IXAudio2Voice with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IXAudio2Voice::query_interface(self : IXAudio2Voice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2Voice::query_interface(
+  self : IXAudio2Voice,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IXAudio2Voice::cast(self : IXAudio2Voice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2Voice::cast(
+  self : IXAudio2Voice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2Voice::query_as(self : IXAudio2Voice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2Voice::query_as(
+  self : IXAudio2Voice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2Voice::cast_as(self : IXAudio2Voice) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2Voice::cast_as(
+  self : IXAudio2Voice,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1786,7 +2755,10 @@ pub fn[T : @Win32Runtime.IsComInterface] IXAudio2Voice::cast_as(self : IXAudio2V
 /// vtable[0]: `IXAudio2Voice::GetVoiceDetails`
 /// Returns information about the creation flags, input channels, and sample rate of a voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-getvoicedetails>
-pub fn IXAudio2Voice::get_voice_details(self : IXAudio2Voice, p_voice_details : UInt64) -> Unit {
+pub fn IXAudio2Voice::get_voice_details(
+  self : IXAudio2Voice,
+  p_voice_details : UInt64,
+) -> Unit {
   ignore(self.0.call1(0, p_voice_details))
 }
 
@@ -1794,7 +2766,10 @@ pub fn IXAudio2Voice::get_voice_details(self : IXAudio2Voice, p_voice_details : 
 /// vtable[1]: `IXAudio2Voice::SetOutputVoices`
 /// Designates a new set of submix or mastering voices to receive the output of the voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-setoutputvoices>
-pub fn IXAudio2Voice::set_output_voices(self : IXAudio2Voice, p_send_list : UInt64) -> Int32 {
+pub fn IXAudio2Voice::set_output_voices(
+  self : IXAudio2Voice,
+  p_send_list : UInt64,
+) -> Int32 {
   self.0.call1(1, p_send_list)
 }
 
@@ -1802,7 +2777,10 @@ pub fn IXAudio2Voice::set_output_voices(self : IXAudio2Voice, p_send_list : UInt
 /// vtable[2]: `IXAudio2Voice::SetEffectChain`
 /// Replaces the effect chain of the voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-seteffectchain>
-pub fn IXAudio2Voice::set_effect_chain(self : IXAudio2Voice, p_effect_chain : UInt64) -> Int32 {
+pub fn IXAudio2Voice::set_effect_chain(
+  self : IXAudio2Voice,
+  p_effect_chain : UInt64,
+) -> Int32 {
   self.0.call1(2, p_effect_chain)
 }
 
@@ -1810,13 +2788,21 @@ pub fn IXAudio2Voice::set_effect_chain(self : IXAudio2Voice, p_effect_chain : UI
 /// vtable[3]: `IXAudio2Voice::EnableEffect`
 /// Enables the effect at a given position in the effect chain of the voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-enableeffect>
-pub fn IXAudio2Voice::enable_effect(self : IXAudio2Voice, effect_index : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2Voice::enable_effect(
+  self : IXAudio2Voice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(3, effect_index.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2Voice::EnableEffect`.
-pub fn IXAudio2Voice::enable_effect_checked(self : IXAudio2Voice, effect_index : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2Voice::enable_effect_checked(
+  self : IXAudio2Voice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.enable_effect(effect_index, operation_set))
 }
 
@@ -1824,13 +2810,21 @@ pub fn IXAudio2Voice::enable_effect_checked(self : IXAudio2Voice, effect_index :
 /// vtable[4]: `IXAudio2Voice::DisableEffect`
 /// Disables the effect at a given position in the effect chain of the voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-disableeffect>
-pub fn IXAudio2Voice::disable_effect(self : IXAudio2Voice, effect_index : UInt32, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2Voice::disable_effect(
+  self : IXAudio2Voice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(4, effect_index.to_uint64(), operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2Voice::DisableEffect`.
-pub fn IXAudio2Voice::disable_effect_checked(self : IXAudio2Voice, effect_index : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2Voice::disable_effect_checked(
+  self : IXAudio2Voice,
+  effect_index : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.disable_effect(effect_index, operation_set))
 }
 
@@ -1838,7 +2832,11 @@ pub fn IXAudio2Voice::disable_effect_checked(self : IXAudio2Voice, effect_index 
 /// vtable[5]: `IXAudio2Voice::GetEffectState`
 /// Returns the running state of the effect at a specified position in the effect chain of the voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-geteffectstate>
-pub fn IXAudio2Voice::get_effect_state(self : IXAudio2Voice, effect_index : UInt32, p_enabled : UInt64) -> Unit {
+pub fn IXAudio2Voice::get_effect_state(
+  self : IXAudio2Voice,
+  effect_index : UInt32,
+  p_enabled : UInt64,
+) -> Unit {
   ignore(self.0.call2(5, effect_index.to_uint64(), p_enabled))
 }
 
@@ -1846,51 +2844,103 @@ pub fn IXAudio2Voice::get_effect_state(self : IXAudio2Voice, effect_index : UInt
 /// vtable[6]: `IXAudio2Voice::SetEffectParameters`
 /// Sets parameters for a given effect in the voice's effect chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-seteffectparameters>
-pub fn IXAudio2Voice::set_effect_parameters(self : IXAudio2Voice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32, operation_set : UInt32) -> Int32 {
-  self.0.call4(6, effect_index.to_uint64(), p_parameters, parameters_byte_size.to_uint64(), operation_set.to_uint64())
+pub fn IXAudio2Voice::set_effect_parameters(
+  self : IXAudio2Voice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0.call4(
+    6,
+    effect_index.to_uint64(),
+    p_parameters,
+    parameters_byte_size.to_uint64(),
+    operation_set.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2Voice::SetEffectParameters`.
-pub fn IXAudio2Voice::set_effect_parameters_checked(self : IXAudio2Voice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_effect_parameters(effect_index, p_parameters, parameters_byte_size, operation_set))
+pub fn IXAudio2Voice::set_effect_parameters_checked(
+  self : IXAudio2Voice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_effect_parameters(
+      effect_index, p_parameters, parameters_byte_size, operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[7]: `IXAudio2Voice::GetEffectParameters`
 /// Returns the current effect-specific parameters of a given effect in the voice's effect chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-geteffectparameters>
-pub fn IXAudio2Voice::get_effect_parameters(self : IXAudio2Voice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32) -> Int32 {
-  self.0.call3(7, effect_index.to_uint64(), p_parameters, parameters_byte_size.to_uint64())
+pub fn IXAudio2Voice::get_effect_parameters(
+  self : IXAudio2Voice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+) -> Int32 {
+  self.0.call3(
+    7,
+    effect_index.to_uint64(),
+    p_parameters,
+    parameters_byte_size.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2Voice::GetEffectParameters`.
-pub fn IXAudio2Voice::get_effect_parameters_checked(self : IXAudio2Voice, effect_index : UInt32, p_parameters : UInt64, parameters_byte_size : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.get_effect_parameters(effect_index, p_parameters, parameters_byte_size))
+pub fn IXAudio2Voice::get_effect_parameters_checked(
+  self : IXAudio2Voice,
+  effect_index : UInt32,
+  p_parameters : UInt64,
+  parameters_byte_size : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.get_effect_parameters(effect_index, p_parameters, parameters_byte_size),
+  )
 }
 
 ///|
 /// vtable[8]: `IXAudio2Voice::SetFilterParameters`
 /// Sets the voice's filter parameters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-setfilterparameters>
-pub fn IXAudio2Voice::set_filter_parameters(self : IXAudio2Voice, p_parameters : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2Voice::set_filter_parameters(
+  self : IXAudio2Voice,
+  p_parameters : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call2(8, p_parameters, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2Voice::SetFilterParameters`.
-pub fn IXAudio2Voice::set_filter_parameters_checked(self : IXAudio2Voice, p_parameters : XAUDIO2_FILTER_PARAMETERS, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2Voice::set_filter_parameters_checked(
+  self : IXAudio2Voice,
+  p_parameters : XAUDIO2_FILTER_PARAMETERS,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = p_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.set_filter_parameters(@Win32Runtime.bytes_ptr(w_in_0), operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_filter_parameters(@Win32Runtime.bytes_ptr(w_in_0), operation_set),
+  )
 }
 
 ///|
 /// vtable[9]: `IXAudio2Voice::GetFilterParameters`
 /// Gets the voice's filter parameters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-getfilterparameters>
-pub fn IXAudio2Voice::get_filter_parameters(self : IXAudio2Voice, p_parameters : UInt64) -> Unit {
+pub fn IXAudio2Voice::get_filter_parameters(
+  self : IXAudio2Voice,
+  p_parameters : UInt64,
+) -> Unit {
   ignore(self.0.call1(9, p_parameters))
 }
 
@@ -1898,24 +2948,44 @@ pub fn IXAudio2Voice::get_filter_parameters(self : IXAudio2Voice, p_parameters :
 /// vtable[10]: `IXAudio2Voice::SetOutputFilterParameters`
 /// Sets the filter parameters on one of this voice's sends.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-setoutputfilterparameters>
-pub fn IXAudio2Voice::set_output_filter_parameters(self : IXAudio2Voice, p_destination_voice : UInt64, p_parameters : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2Voice::set_output_filter_parameters(
+  self : IXAudio2Voice,
+  p_destination_voice : UInt64,
+  p_parameters : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call3(10, p_destination_voice, p_parameters, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2Voice::SetOutputFilterParameters`.
-pub fn IXAudio2Voice::set_output_filter_parameters_checked(self : IXAudio2Voice, p_destination_voice : IXAudio2Voice, p_parameters : XAUDIO2_FILTER_PARAMETERS, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2Voice::set_output_filter_parameters_checked(
+  self : IXAudio2Voice,
+  p_destination_voice : IXAudio2Voice,
+  p_parameters : XAUDIO2_FILTER_PARAMETERS,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_destination_voice.as_com_ptr())
   let w_in_1 = p_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_1)
-  @Win32Runtime.check_hresult(self.set_output_filter_parameters(p_destination_voice.raw_ptr(), @Win32Runtime.bytes_ptr(w_in_1), operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_output_filter_parameters(
+      p_destination_voice.raw_ptr(),
+      @Win32Runtime.bytes_ptr(w_in_1),
+      operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[11]: `IXAudio2Voice::GetOutputFilterParameters`
 /// Returns the filter parameters from one of this voice's sends.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-getoutputfilterparameters>
-pub fn IXAudio2Voice::get_output_filter_parameters(self : IXAudio2Voice, p_destination_voice : UInt64, p_parameters : UInt64) -> Unit {
+pub fn IXAudio2Voice::get_output_filter_parameters(
+  self : IXAudio2Voice,
+  p_destination_voice : UInt64,
+  p_parameters : UInt64,
+) -> Unit {
   ignore(self.0.call2(11, p_destination_voice, p_parameters))
 }
 
@@ -1923,13 +2993,32 @@ pub fn IXAudio2Voice::get_output_filter_parameters(self : IXAudio2Voice, p_desti
 /// vtable[12]: `IXAudio2Voice::SetVolume`
 /// Sets the overall volume level for the voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-setvolume>
-pub fn IXAudio2Voice::set_volume(self : IXAudio2Voice, volume : Float, operation_set : UInt32) -> Int32 {
-  self.0.callf_i64(12, @Win32Runtime.f32_arg(volume), operation_set.to_uint64(), 0UL, 0UL, 0UL, 0UL, 1).to_int()
+pub fn IXAudio2Voice::set_volume(
+  self : IXAudio2Voice,
+  volume : Float,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0
+  .callf_i64(
+    12,
+    @Win32Runtime.f32_arg(volume),
+    operation_set.to_uint64(),
+    0UL,
+    0UL,
+    0UL,
+    0UL,
+    1,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2Voice::SetVolume`.
-pub fn IXAudio2Voice::set_volume_checked(self : IXAudio2Voice, volume : Float, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2Voice::set_volume_checked(
+  self : IXAudio2Voice,
+  volume : Float,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_volume(volume, operation_set))
 }
 
@@ -1937,7 +3026,10 @@ pub fn IXAudio2Voice::set_volume_checked(self : IXAudio2Voice, volume : Float, o
 /// vtable[13]: `IXAudio2Voice::GetVolume`
 /// Gets the current overall volume level of the voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-getvolume>
-pub fn IXAudio2Voice::get_volume(self : IXAudio2Voice, p_volume : UInt64) -> Unit {
+pub fn IXAudio2Voice::get_volume(
+  self : IXAudio2Voice,
+  p_volume : UInt64,
+) -> Unit {
   ignore(self.0.call1(13, p_volume))
 }
 
@@ -1945,21 +3037,37 @@ pub fn IXAudio2Voice::get_volume(self : IXAudio2Voice, p_volume : UInt64) -> Uni
 /// vtable[14]: `IXAudio2Voice::SetChannelVolumes`
 /// Sets the volume levels for the voice, per channel.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-setchannelvolumes>
-pub fn IXAudio2Voice::set_channel_volumes(self : IXAudio2Voice, channels : UInt32, p_volumes : UInt64, operation_set : UInt32) -> Int32 {
+pub fn IXAudio2Voice::set_channel_volumes(
+  self : IXAudio2Voice,
+  channels : UInt32,
+  p_volumes : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
   self.0.call3(14, channels.to_uint64(), p_volumes, operation_set.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2Voice::SetChannelVolumes`.
-pub fn IXAudio2Voice::set_channel_volumes_checked(self : IXAudio2Voice, channels : UInt32, p_volumes : UInt64, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_channel_volumes(channels, p_volumes, operation_set))
+pub fn IXAudio2Voice::set_channel_volumes_checked(
+  self : IXAudio2Voice,
+  channels : UInt32,
+  p_volumes : UInt64,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_channel_volumes(channels, p_volumes, operation_set),
+  )
 }
 
 ///|
 /// vtable[15]: `IXAudio2Voice::GetChannelVolumes`
 /// Returns the volume levels for the voice, per channel.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-getchannelvolumes>
-pub fn IXAudio2Voice::get_channel_volumes(self : IXAudio2Voice, channels : UInt32, p_volumes : UInt64) -> Unit {
+pub fn IXAudio2Voice::get_channel_volumes(
+  self : IXAudio2Voice,
+  channels : UInt32,
+  p_volumes : UInt64,
+) -> Unit {
   ignore(self.0.call2(15, channels.to_uint64(), p_volumes))
 }
 
@@ -1967,23 +3075,66 @@ pub fn IXAudio2Voice::get_channel_volumes(self : IXAudio2Voice, channels : UInt3
 /// vtable[16]: `IXAudio2Voice::SetOutputMatrix`
 /// Sets the volume level of each channel of the final output for the voice. These channels are mapped to the input channels of a specified destination voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-setoutputmatrix>
-pub fn IXAudio2Voice::set_output_matrix(self : IXAudio2Voice, p_destination_voice : UInt64, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64, operation_set : UInt32) -> Int32 {
-  self.0.call5(16, p_destination_voice, source_channels.to_uint64(), destination_channels.to_uint64(), p_level_matrix, operation_set.to_uint64())
+pub fn IXAudio2Voice::set_output_matrix(
+  self : IXAudio2Voice,
+  p_destination_voice : UInt64,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+  operation_set : UInt32,
+) -> Int32 {
+  self.0.call5(
+    16,
+    p_destination_voice,
+    source_channels.to_uint64(),
+    destination_channels.to_uint64(),
+    p_level_matrix,
+    operation_set.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2Voice::SetOutputMatrix`.
-pub fn IXAudio2Voice::set_output_matrix_checked(self : IXAudio2Voice, p_destination_voice : IXAudio2Voice, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64, operation_set : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2Voice::set_output_matrix_checked(
+  self : IXAudio2Voice,
+  p_destination_voice : IXAudio2Voice,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+  operation_set : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_destination_voice.as_com_ptr())
-  @Win32Runtime.check_hresult(self.set_output_matrix(p_destination_voice.raw_ptr(), source_channels, destination_channels, p_level_matrix, operation_set))
+  @Win32Runtime.check_hresult(
+    self.set_output_matrix(
+      p_destination_voice.raw_ptr(),
+      source_channels,
+      destination_channels,
+      p_level_matrix,
+      operation_set,
+    ),
+  )
 }
 
 ///|
 /// vtable[17]: `IXAudio2Voice::GetOutputMatrix`
 /// Gets the volume level of each channel of the final output for the voice. These channels are mapped to the input channels of a specified destination voice.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voice-getoutputmatrix>
-pub fn IXAudio2Voice::get_output_matrix(self : IXAudio2Voice, p_destination_voice : UInt64, source_channels : UInt32, destination_channels : UInt32, p_level_matrix : UInt64) -> Unit {
-  ignore(self.0.call4(17, p_destination_voice, source_channels.to_uint64(), destination_channels.to_uint64(), p_level_matrix))
+pub fn IXAudio2Voice::get_output_matrix(
+  self : IXAudio2Voice,
+  p_destination_voice : UInt64,
+  source_channels : UInt32,
+  destination_channels : UInt32,
+  p_level_matrix : UInt64,
+) -> Unit {
+  ignore(
+    self.0.call4(
+      17,
+      p_destination_voice,
+      source_channels.to_uint64(),
+      destination_channels.to_uint64(),
+      p_level_matrix,
+    ),
+  )
 }
 
 ///|
@@ -2005,7 +3156,9 @@ pub struct IXAudio2VoiceCallback(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IXAudio2VoiceCallback` (no QueryInterface).
-pub fn IXAudio2VoiceCallback::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXAudio2VoiceCallback {
+pub fn IXAudio2VoiceCallback::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IXAudio2VoiceCallback {
   IXAudio2VoiceCallback(ptr)
 }
 
@@ -2020,7 +3173,9 @@ pub fn IXAudio2VoiceCallback::from_raw(raw : UInt64) -> IXAudio2VoiceCallback? {
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IXAudio2VoiceCallback::as_com_ptr(self : IXAudio2VoiceCallback) -> @Win32Runtime.ComPtr {
+pub fn IXAudio2VoiceCallback::as_com_ptr(
+  self : IXAudio2VoiceCallback,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -2037,32 +3192,43 @@ pub fn IXAudio2VoiceCallback::release(self : IXAudio2VoiceCallback) -> UInt32 {
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IXAudio2VoiceCallback with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IXAudio2VoiceCallback with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IXAudio2VoiceCallback::query_interface(self : IXAudio2VoiceCallback, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IXAudio2VoiceCallback::query_interface(
+  self : IXAudio2VoiceCallback,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IXAudio2VoiceCallback::cast(self : IXAudio2VoiceCallback) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2VoiceCallback::cast(
+  self : IXAudio2VoiceCallback,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2VoiceCallback::query_as(self : IXAudio2VoiceCallback) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2VoiceCallback::query_as(
+  self : IXAudio2VoiceCallback,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IXAudio2VoiceCallback::cast_as(self : IXAudio2VoiceCallback) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2VoiceCallback::cast_as(
+  self : IXAudio2VoiceCallback,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2071,7 +3237,10 @@ pub fn[T : @Win32Runtime.IsComInterface] IXAudio2VoiceCallback::cast_as(self : I
 /// vtable[0]: `IXAudio2VoiceCallback::OnVoiceProcessingPassStart`
 /// Called during each processing pass for each voice, just before XAudio2 reads data from the voice's buffer queue.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voicecallback-onvoiceprocessingpassstart>
-pub fn IXAudio2VoiceCallback::on_voice_processing_pass_start(self : IXAudio2VoiceCallback, bytes_required : UInt32) -> Unit {
+pub fn IXAudio2VoiceCallback::on_voice_processing_pass_start(
+  self : IXAudio2VoiceCallback,
+  bytes_required : UInt32,
+) -> Unit {
   ignore(self.0.call1(0, bytes_required.to_uint64()))
 }
 
@@ -2079,7 +3248,9 @@ pub fn IXAudio2VoiceCallback::on_voice_processing_pass_start(self : IXAudio2Voic
 /// vtable[1]: `IXAudio2VoiceCallback::OnVoiceProcessingPassEnd`
 /// Called just after the processing pass for the voice ends.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voicecallback-onvoiceprocessingpassend>
-pub fn IXAudio2VoiceCallback::on_voice_processing_pass_end(self : IXAudio2VoiceCallback) -> Unit {
+pub fn IXAudio2VoiceCallback::on_voice_processing_pass_end(
+  self : IXAudio2VoiceCallback,
+) -> Unit {
   ignore(self.0.call0(1))
 }
 
@@ -2087,7 +3258,9 @@ pub fn IXAudio2VoiceCallback::on_voice_processing_pass_end(self : IXAudio2VoiceC
 /// vtable[2]: `IXAudio2VoiceCallback::OnStreamEnd`
 /// Called when the voice has just finished playing a contiguous audio stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voicecallback-onstreamend>
-pub fn IXAudio2VoiceCallback::on_stream_end(self : IXAudio2VoiceCallback) -> Unit {
+pub fn IXAudio2VoiceCallback::on_stream_end(
+  self : IXAudio2VoiceCallback,
+) -> Unit {
   ignore(self.0.call0(2))
 }
 
@@ -2095,7 +3268,10 @@ pub fn IXAudio2VoiceCallback::on_stream_end(self : IXAudio2VoiceCallback) -> Uni
 /// vtable[3]: `IXAudio2VoiceCallback::OnBufferStart`
 /// Called when the voice is about to start processing a new audio buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voicecallback-onbufferstart>
-pub fn IXAudio2VoiceCallback::on_buffer_start(self : IXAudio2VoiceCallback, p_buffer_context : UInt64) -> Unit {
+pub fn IXAudio2VoiceCallback::on_buffer_start(
+  self : IXAudio2VoiceCallback,
+  p_buffer_context : UInt64,
+) -> Unit {
   ignore(self.0.call1(3, p_buffer_context))
 }
 
@@ -2103,7 +3279,10 @@ pub fn IXAudio2VoiceCallback::on_buffer_start(self : IXAudio2VoiceCallback, p_bu
 /// vtable[4]: `IXAudio2VoiceCallback::OnBufferEnd`
 /// Called when the voice finishes processing a buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voicecallback-onbufferend>
-pub fn IXAudio2VoiceCallback::on_buffer_end(self : IXAudio2VoiceCallback, p_buffer_context : UInt64) -> Unit {
+pub fn IXAudio2VoiceCallback::on_buffer_end(
+  self : IXAudio2VoiceCallback,
+  p_buffer_context : UInt64,
+) -> Unit {
   ignore(self.0.call1(4, p_buffer_context))
 }
 
@@ -2111,7 +3290,10 @@ pub fn IXAudio2VoiceCallback::on_buffer_end(self : IXAudio2VoiceCallback, p_buff
 /// vtable[5]: `IXAudio2VoiceCallback::OnLoopEnd`
 /// Called when the voice reaches the end position of a loop.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voicecallback-onloopend>
-pub fn IXAudio2VoiceCallback::on_loop_end(self : IXAudio2VoiceCallback, p_buffer_context : UInt64) -> Unit {
+pub fn IXAudio2VoiceCallback::on_loop_end(
+  self : IXAudio2VoiceCallback,
+  p_buffer_context : UInt64,
+) -> Unit {
   ignore(self.0.call1(5, p_buffer_context))
 }
 
@@ -2119,10 +3301,15 @@ pub fn IXAudio2VoiceCallback::on_loop_end(self : IXAudio2VoiceCallback, p_buffer
 /// vtable[6]: `IXAudio2VoiceCallback::OnVoiceError`
 /// Called when a critical error occurs during voice processing.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2voicecallback-onvoiceerror>
-pub fn IXAudio2VoiceCallback::on_voice_error(self : IXAudio2VoiceCallback, p_buffer_context : UInt64, error : Int32) -> Unit {
-  ignore(self.0.call2(6, p_buffer_context, error.to_int64().reinterpret_as_uint64()))
+pub fn IXAudio2VoiceCallback::on_voice_error(
+  self : IXAudio2VoiceCallback,
+  p_buffer_context : UInt64,
+  error : Int32,
+) -> Unit {
+  ignore(
+    self.0.call2(6, p_buffer_context, error.to_int64().reinterpret_as_uint64()),
+  )
 }
 
 ///|
 pub extend IXAudio2VoiceCallback with @Win32Runtime.AsComPtr::{tap}
-

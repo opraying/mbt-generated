@@ -9,50 +9,61 @@ pub const WIN32_PACKAGE : String = "Mgmtapi"
 /// `sizeof(AsnObjectIdentifier)` (x64 bytes).
 /// The AsnObjectIdentifier structure represents object identifiers. This structure is used by multiple SNMP functions. This structure is not used by the WinSNMP API functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnobjectidentifier>
-pub const SIZEOF_AsnObjectIdentifier : Int = 12
+pub const SIZEOF_AsnObjectIdentifier : Int32 = 12
+
 ///|
 /// `sizeof(AsnOctetString)` (x64 bytes).
 /// The AsnOctetString structure contains octet quantities, usually bytes. This structure is used by multiple SNMP functions. This structure is not used by the WinSNMP API functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnoctetstring>
-pub const SIZEOF_AsnOctetString : Int = 16
+pub const SIZEOF_AsnOctetString : Int32 = 16
+
 ///|
 /// `sizeof(SnmpVarBind)` (x64 bytes).
 /// The SnmpVarBind structure represents an SNMP variable binding. This structure is used by multiple SNMP functions. This structure is not used by the WinSNMP API functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbind>
-pub const SIZEOF_SnmpVarBind : Int = 32
+pub const SIZEOF_SnmpVarBind : Int32 = 32
+
 ///|
 /// `sizeof(SnmpVarBindList)` (x64 bytes).
 /// The SnmpVarBindList structure represents an SNMP variable bindings list. This structure is used by multiple SNMP functions. This structure is not used by the WinSNMP API functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbindlist>
-pub const SIZEOF_SnmpVarBindList : Int = 12
+pub const SIZEOF_SnmpVarBindList : Int32 = 12
 
 ///|
 /// `offsetof(AsnObjectIdentifier, idLength)` (x64 bytes).
-pub const OFF_AsnObjectIdentifier_idLength : Int = 0
+pub const OFF_AsnObjectIdentifier_idLength : Int32 = 0
+
 ///|
 /// `offsetof(AsnObjectIdentifier, ids)` (x64 bytes).
-pub const OFF_AsnObjectIdentifier_ids : Int = 4
+pub const OFF_AsnObjectIdentifier_ids : Int32 = 4
+
 ///|
 /// `offsetof(AsnOctetString, stream)` (x64 bytes).
-pub const OFF_AsnOctetString_stream : Int = 0
+pub const OFF_AsnOctetString_stream : Int32 = 0
+
 ///|
 /// `offsetof(AsnOctetString, length)` (x64 bytes).
-pub const OFF_AsnOctetString_length : Int = 8
+pub const OFF_AsnOctetString_length : Int32 = 8
+
 ///|
 /// `offsetof(AsnOctetString, dynamic)` (x64 bytes).
-pub const OFF_AsnOctetString_dynamic : Int = 12
+pub const OFF_AsnOctetString_dynamic : Int32 = 12
+
 ///|
 /// `offsetof(SnmpVarBind, name)` (x64 bytes).
-pub const OFF_SnmpVarBind_name : Int = 0
+pub const OFF_SnmpVarBind_name : Int32 = 0
+
 ///|
 /// `offsetof(SnmpVarBind, value)` (x64 bytes).
-pub const OFF_SnmpVarBind_value : Int = 12
+pub const OFF_SnmpVarBind_value : Int32 = 12
+
 ///|
 /// `offsetof(SnmpVarBindList, list)` (x64 bytes).
-pub const OFF_SnmpVarBindList_list : Int = 0
+pub const OFF_SnmpVarBindList_list : Int32 = 0
+
 ///|
 /// `offsetof(SnmpVarBindList, len)` (x64 bytes).
-pub const OFF_SnmpVarBindList_len : Int = 8
+pub const OFF_SnmpVarBindList_len : Int32 = 8
 
 ///|
 /// Win32 API `SnmpMgrClose` (`mgmtapi.dll`).
@@ -72,7 +83,15 @@ pub extern "C" fn snmp_mgr_close(session : UInt64) -> Int32 = "SnmpMgrClose"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrctl>
 #cfg(platform="windows")
 #borrow(lpcb_bytes_returned)
-pub extern "C" fn snmp_mgr_ctl_sys(session : UInt64, dw_ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Int32 = "SnmpMgrCtl"
+pub extern "C" fn snmp_mgr_ctl_sys(
+  session : UInt64,
+  dw_ctl_code : UInt32,
+  lpv_in_buffer : UInt64,
+  cb_in_buffer : UInt32,
+  lpv_out_buffer : UInt64,
+  cb_out_buffer : UInt32,
+  lpcb_bytes_returned : Bytes,
+) -> Int32 = "SnmpMgrCtl"
 
 ///|
 /// Win32 API `SnmpMgrGetTrap` (`mgmtapi.dll`).
@@ -86,7 +105,14 @@ pub extern "C" fn snmp_mgr_ctl_sys(session : UInt64, dw_ctl_code : UInt32, lpv_i
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrgettrap>
 #cfg(platform="windows")
 #borrow(enterprise, ip_address, generic_trap, specific_trap, time_stamp, variable_bindings)
-pub extern "C" fn snmp_mgr_get_trap(enterprise : Bytes, ip_address : Bytes, generic_trap : Bytes, specific_trap : Bytes, time_stamp : Bytes, variable_bindings : Bytes) -> Int32 = "SnmpMgrGetTrap"
+pub extern "C" fn snmp_mgr_get_trap(
+  enterprise : Bytes,
+  ip_address : Bytes,
+  generic_trap : Bytes,
+  specific_trap : Bytes,
+  time_stamp : Bytes,
+  variable_bindings : Bytes,
+) -> Int32 = "SnmpMgrGetTrap"
 
 ///|
 /// Win32 API `SnmpMgrGetTrapEx` (`mgmtapi.dll`).
@@ -102,7 +128,16 @@ pub extern "C" fn snmp_mgr_get_trap(enterprise : Bytes, ip_address : Bytes, gene
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrgettrapex>
 #cfg(platform="windows")
 #borrow(enterprise, agent_address, source_address, generic_trap, specific_trap, community, time_stamp, variable_bindings)
-pub extern "C" fn snmp_mgr_get_trap_ex(enterprise : Bytes, agent_address : Bytes, source_address : Bytes, generic_trap : Bytes, specific_trap : Bytes, community : Bytes, time_stamp : Bytes, variable_bindings : Bytes) -> Int32 = "SnmpMgrGetTrapEx"
+pub extern "C" fn snmp_mgr_get_trap_ex(
+  enterprise : Bytes,
+  agent_address : Bytes,
+  source_address : Bytes,
+  generic_trap : Bytes,
+  specific_trap : Bytes,
+  community : Bytes,
+  time_stamp : Bytes,
+  variable_bindings : Bytes,
+) -> Int32 = "SnmpMgrGetTrapEx"
 
 ///|
 /// Win32 API `SnmpMgrOidToStr` (`mgmtapi.dll`).
@@ -121,7 +156,12 @@ pub extern "C" fn snmp_mgr_oid_to_str(oid : Bytes, string : UInt64) -> Int32 = "
 /// - `lp_agent_community`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgropen>
 #cfg(platform="windows")
-pub extern "C" fn snmp_mgr_open_sys(lp_agent_address : UInt64, lp_agent_community : UInt64, n_time_out : Int32, n_retries : Int32) -> UInt64 = "SnmpMgrOpen"
+pub extern "C" fn snmp_mgr_open_sys(
+  lp_agent_address : UInt64,
+  lp_agent_community : UInt64,
+  n_time_out : Int32,
+  n_retries : Int32,
+) -> UInt64 = "SnmpMgrOpen"
 
 ///|
 /// Win32 API `SnmpMgrRequest` (`mgmtapi.dll`).
@@ -133,7 +173,13 @@ pub extern "C" fn snmp_mgr_open_sys(lp_agent_address : UInt64, lp_agent_communit
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrrequest>
 #cfg(platform="windows")
 #borrow(variable_bindings, error_status, error_index)
-pub extern "C" fn snmp_mgr_request(session : UInt64, request_type : Byte, variable_bindings : Bytes, error_status : Bytes, error_index : Bytes) -> Int32 = "SnmpMgrRequest"
+pub extern "C" fn snmp_mgr_request(
+  session : UInt64,
+  request_type : Byte,
+  variable_bindings : Bytes,
+  error_status : Bytes,
+  error_index : Bytes,
+) -> Int32 = "SnmpMgrRequest"
 
 ///|
 /// Win32 API `SnmpMgrStrToOid` (`mgmtapi.dll`).
@@ -143,7 +189,10 @@ pub extern "C" fn snmp_mgr_request(session : UInt64, request_type : Byte, variab
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrstrtooid>
 #cfg(platform="windows")
 #borrow(oid)
-pub extern "C" fn snmp_mgr_str_to_oid_sys(string : UInt64, oid : Bytes) -> Int32 = "SnmpMgrStrToOid"
+pub extern "C" fn snmp_mgr_str_to_oid_sys(
+  string : UInt64,
+  oid : Bytes,
+) -> Int32 = "SnmpMgrStrToOid"
 
 ///|
 /// Win32 API `SnmpMgrTrapListen` (`mgmtapi.dll`).
@@ -187,7 +236,10 @@ pub extern "C" fn snmp_util_oid_cmp(p_oid1 : Bytes, p_oid2 : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcpy>
 #cfg(platform="windows")
 #borrow(p_oid_dst, p_oid_src)
-pub extern "C" fn snmp_util_oid_cpy(p_oid_dst : Bytes, p_oid_src : Bytes) -> Int32 = "SnmpUtilOidCpy"
+pub extern "C" fn snmp_util_oid_cpy(
+  p_oid_dst : Bytes,
+  p_oid_src : Bytes,
+) -> Int32 = "SnmpUtilOidCpy"
 
 ///|
 /// Win32 API `SnmpUtilOidFree` (`snmpapi.dll`).
@@ -214,13 +266,34 @@ pub extern "C" fn snmp_util_var_bind_free(p_vb : Bytes) -> Unit = "SnmpUtilVarBi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrctl>
 #cfg(platform="windows")
-pub fn snmp_mgr_ctl(session : UInt64, ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(snmp_mgr_ctl_sys(session, ctl_code, lpv_in_buffer, cb_in_buffer, lpv_out_buffer, cb_out_buffer, lpcb_bytes_returned))
+pub fn snmp_mgr_ctl(
+  session : UInt64,
+  ctl_code : UInt32,
+  lpv_in_buffer : UInt64,
+  cb_in_buffer : UInt32,
+  lpv_out_buffer : UInt64,
+  cb_out_buffer : UInt32,
+  lpcb_bytes_returned : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    snmp_mgr_ctl_sys(
+      session, ctl_code, lpv_in_buffer, cb_in_buffer, lpv_out_buffer, cb_out_buffer,
+      lpcb_bytes_returned,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn snmp_mgr_ctl(session : UInt64, ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn snmp_mgr_ctl(
+  session : UInt64,
+  ctl_code : UInt32,
+  lpv_in_buffer : UInt64,
+  cb_in_buffer : UInt32,
+  lpv_out_buffer : UInt64,
+  cb_out_buffer : UInt32,
+  lpcb_bytes_returned : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(session)
   ignore(ctl_code)
   ignore(lpv_in_buffer)
@@ -238,17 +311,34 @@ pub fn snmp_mgr_ctl(session : UInt64, ctl_code : UInt32, lpv_in_buffer : UInt64,
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgropen>
 #cfg(platform="windows")
-pub fn snmp_mgr_open(time_out : Int32, retries : Int32, agent_address? : String, agent_community? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn snmp_mgr_open(
+  time_out : Int32,
+  retries : Int32,
+  agent_address? : String,
+  agent_community? : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let agent_address_a = agent_address.map(@Win32Runtime.to_cstr)
   defer @Win32Runtime.keep_alive_opt(agent_address_a)
   let agent_community_a = agent_community.map(@Win32Runtime.to_cstr)
   defer @Win32Runtime.keep_alive_opt(agent_community_a)
-  @Win32Runtime.check_win32_handle(snmp_mgr_open_sys(@Win32Runtime.cstr_ptr_opt(agent_address_a), @Win32Runtime.cstr_ptr_opt(agent_community_a), time_out, retries))
+  @Win32Runtime.check_win32_handle(
+    snmp_mgr_open_sys(
+      @Win32Runtime.cstr_ptr_opt(agent_address_a),
+      @Win32Runtime.cstr_ptr_opt(agent_community_a),
+      time_out,
+      retries,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn snmp_mgr_open(time_out : Int32, retries : Int32, agent_address? : String, agent_community? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn snmp_mgr_open(
+  time_out : Int32,
+  retries : Int32,
+  agent_address? : String,
+  agent_community? : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(agent_address)
   ignore(agent_community)
   ignore(time_out)
@@ -283,14 +373,17 @@ pub fn snmp_mgr_str_to_oid(oid : Bytes, string? : String) -> Bool {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrtraplisten>
 #cfg(platform="windows")
-pub fn snmp_mgr_trap_listen(ph_trap_available : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn snmp_mgr_trap_listen(
+  ph_trap_available : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(snmp_mgr_trap_listen_sys(ph_trap_available))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn snmp_mgr_trap_listen(ph_trap_available : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn snmp_mgr_trap_listen(
+  ph_trap_available : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(ph_trap_available)
   @Win32Runtime.raise_not_implemented()
 }
-

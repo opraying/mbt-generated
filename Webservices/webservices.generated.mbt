@@ -9,59 +9,73 @@ pub const WIN32_PACKAGE : String = "Webservices"
 /// `sizeof(WS_ERROR_PROPERTY)` (x64 bytes).
 /// Specifies an error specific setting.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webservices/ns-webservices-ws_error_property>
-pub const SIZEOF_WS_ERROR_PROPERTY : Int = 24
+pub const SIZEOF_WS_ERROR_PROPERTY : Int32 = 24
+
 ///|
 /// `sizeof(WS_HEAP_PROPERTY)` (x64 bytes).
 /// Specifies a heap specific setting.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webservices/ns-webservices-ws_heap_property>
-pub const SIZEOF_WS_HEAP_PROPERTY : Int = 24
+pub const SIZEOF_WS_HEAP_PROPERTY : Int32 = 24
+
 ///|
 /// `sizeof(WS_XML_READER_PROPERTY)` (x64 bytes).
 /// Specifies a reader specific setting.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webservices/ns-webservices-ws_xml_reader_property>
-pub const SIZEOF_WS_XML_READER_PROPERTY : Int = 24
+pub const SIZEOF_WS_XML_READER_PROPERTY : Int32 = 24
+
 ///|
 /// `sizeof(WS_XML_WRITER_PROPERTY)` (x64 bytes).
 /// Specifies a writer specific setting.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webservices/ns-webservices-ws_xml_writer_property>
-pub const SIZEOF_WS_XML_WRITER_PROPERTY : Int = 24
+pub const SIZEOF_WS_XML_WRITER_PROPERTY : Int32 = 24
 
 ///|
 /// `offsetof(WS_ERROR_PROPERTY, id)` (x64 bytes).
-pub const OFF_WS_ERROR_PROPERTY_id : Int = 0
+pub const OFF_WS_ERROR_PROPERTY_id : Int32 = 0
+
 ///|
 /// `offsetof(WS_ERROR_PROPERTY, value)` (x64 bytes).
-pub const OFF_WS_ERROR_PROPERTY_value : Int = 8
+pub const OFF_WS_ERROR_PROPERTY_value : Int32 = 8
+
 ///|
 /// `offsetof(WS_ERROR_PROPERTY, valueSize)` (x64 bytes).
-pub const OFF_WS_ERROR_PROPERTY_valueSize : Int = 16
+pub const OFF_WS_ERROR_PROPERTY_valueSize : Int32 = 16
+
 ///|
 /// `offsetof(WS_HEAP_PROPERTY, id)` (x64 bytes).
-pub const OFF_WS_HEAP_PROPERTY_id : Int = 0
+pub const OFF_WS_HEAP_PROPERTY_id : Int32 = 0
+
 ///|
 /// `offsetof(WS_HEAP_PROPERTY, value)` (x64 bytes).
-pub const OFF_WS_HEAP_PROPERTY_value : Int = 8
+pub const OFF_WS_HEAP_PROPERTY_value : Int32 = 8
+
 ///|
 /// `offsetof(WS_HEAP_PROPERTY, valueSize)` (x64 bytes).
-pub const OFF_WS_HEAP_PROPERTY_valueSize : Int = 16
+pub const OFF_WS_HEAP_PROPERTY_valueSize : Int32 = 16
+
 ///|
 /// `offsetof(WS_XML_READER_PROPERTY, id)` (x64 bytes).
-pub const OFF_WS_XML_READER_PROPERTY_id : Int = 0
+pub const OFF_WS_XML_READER_PROPERTY_id : Int32 = 0
+
 ///|
 /// `offsetof(WS_XML_READER_PROPERTY, value)` (x64 bytes).
-pub const OFF_WS_XML_READER_PROPERTY_value : Int = 8
+pub const OFF_WS_XML_READER_PROPERTY_value : Int32 = 8
+
 ///|
 /// `offsetof(WS_XML_READER_PROPERTY, valueSize)` (x64 bytes).
-pub const OFF_WS_XML_READER_PROPERTY_valueSize : Int = 16
+pub const OFF_WS_XML_READER_PROPERTY_valueSize : Int32 = 16
+
 ///|
 /// `offsetof(WS_XML_WRITER_PROPERTY, id)` (x64 bytes).
-pub const OFF_WS_XML_WRITER_PROPERTY_id : Int = 0
+pub const OFF_WS_XML_WRITER_PROPERTY_id : Int32 = 0
+
 ///|
 /// `offsetof(WS_XML_WRITER_PROPERTY, value)` (x64 bytes).
-pub const OFF_WS_XML_WRITER_PROPERTY_value : Int = 8
+pub const OFF_WS_XML_WRITER_PROPERTY_value : Int32 = 8
+
 ///|
 /// `offsetof(WS_XML_WRITER_PROPERTY, valueSize)` (x64 bytes).
-pub const OFF_WS_XML_WRITER_PROPERTY_valueSize : Int = 16
+pub const OFF_WS_XML_WRITER_PROPERTY_valueSize : Int32 = 16
 
 ///|
 /// Win32 API `WsCopyError` (`webservices.dll`).
@@ -81,7 +95,11 @@ pub extern "C" fn ws_copy_error(source : Bytes, destination : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreateerror>
 #cfg(platform="windows")
 #borrow(error)
-pub extern "C" fn ws_create_error(properties : UInt64, property_count : UInt32, error : Bytes) -> Int32 = "WsCreateError"
+pub extern "C" fn ws_create_error(
+  properties : UInt64,
+  property_count : UInt32,
+  error : Bytes,
+) -> Int32 = "WsCreateError"
 
 ///|
 /// Win32 API `WsCreateHeap` (`webservices.dll`).
@@ -92,7 +110,14 @@ pub extern "C" fn ws_create_error(properties : UInt64, property_count : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreateheap>
 #cfg(platform="windows")
 #borrow(heap)
-pub extern "C" fn ws_create_heap(max_size : UInt64, trim_size : UInt64, properties : UInt64, property_count : UInt32, heap : Bytes, error : UInt64) -> Int32 = "WsCreateHeap"
+pub extern "C" fn ws_create_heap(
+  max_size : UInt64,
+  trim_size : UInt64,
+  properties : UInt64,
+  property_count : UInt32,
+  heap : Bytes,
+  error : UInt64,
+) -> Int32 = "WsCreateHeap"
 
 ///|
 /// Win32 API `WsCreateReader` (`webservices.dll`).
@@ -103,7 +128,12 @@ pub extern "C" fn ws_create_heap(max_size : UInt64, trim_size : UInt64, properti
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreatereader>
 #cfg(platform="windows")
 #borrow(reader)
-pub extern "C" fn ws_create_reader(properties : UInt64, property_count : UInt32, reader : Bytes, error : UInt64) -> Int32 = "WsCreateReader"
+pub extern "C" fn ws_create_reader(
+  properties : UInt64,
+  property_count : UInt32,
+  reader : Bytes,
+  error : UInt64,
+) -> Int32 = "WsCreateReader"
 
 ///|
 /// Win32 API `WsCreateWriter` (`webservices.dll`).
@@ -114,7 +144,12 @@ pub extern "C" fn ws_create_reader(properties : UInt64, property_count : UInt32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreatewriter>
 #cfg(platform="windows")
 #borrow(writer)
-pub extern "C" fn ws_create_writer(properties : UInt64, property_count : UInt32, writer : Bytes, error : UInt64) -> Int32 = "WsCreateWriter"
+pub extern "C" fn ws_create_writer(
+  properties : UInt64,
+  property_count : UInt32,
+  writer : Bytes,
+  error : UInt64,
+) -> Int32 = "WsCreateWriter"
 
 ///|
 /// Win32 API `WsFreeChannel` (`webservices.dll`).
@@ -224,4 +259,3 @@ pub extern "C" fn ws_reset_error(error : Bytes) -> Int32 = "WsResetError"
 #cfg(platform="windows")
 #borrow(heap)
 pub extern "C" fn ws_reset_heap(heap : Bytes, error : UInt64) -> Int32 = "WsResetHeap"
-

@@ -9,28 +9,34 @@ pub const WIN32_PACKAGE : String = "Consoleapi2"
 /// `sizeof(COORD)` (x64 bytes).
 /// Defines the coordinates of a character cell in a console screen buffer.
 /// Docs: <https://learn.microsoft.com/windows/console/coord-str>
-pub const SIZEOF_COORD : Int = 4
+pub const SIZEOF_COORD : Int32 = 4
 
 ///|
 /// `offsetof(COORD, X)` (x64 bytes).
-pub const OFF_COORD_X : Int = 0
+pub const OFF_COORD_X : Int32 = 0
+
 ///|
 /// `offsetof(COORD, Y)` (x64 bytes).
-pub const OFF_COORD_Y : Int = 2
+pub const OFF_COORD_Y : Int32 = 2
 
 ///|
 /// Win32 API `FlushConsoleInputBuffer` (`KERNEL32.dll`).
 /// Flushes the console input buffer. All input records currently in the input buffer are discarded.
 /// - Docs: <https://learn.microsoft.com/windows/console/flushconsoleinputbuffer>
 #cfg(platform="windows")
-pub extern "C" fn flush_console_input_buffer_sys(h_console_input : UInt64) -> Int32 = "FlushConsoleInputBuffer"
+pub extern "C" fn flush_console_input_buffer_sys(
+  h_console_input : UInt64,
+) -> Int32 = "FlushConsoleInputBuffer"
 
 ///|
 /// Win32 API `GenerateConsoleCtrlEvent` (`KERNEL32.dll`).
 /// Sends a specified signal to processes that share the console associated with the calling process.
 /// - Docs: <https://learn.microsoft.com/windows/console/generateconsolectrlevent>
 #cfg(platform="windows")
-pub extern "C" fn generate_console_ctrl_event_sys(dw_ctrl_event : UInt32, dw_process_group_id : UInt32) -> Int32 = "GenerateConsoleCtrlEvent"
+pub extern "C" fn generate_console_ctrl_event_sys(
+  dw_ctrl_event : UInt32,
+  dw_process_group_id : UInt32,
+) -> Int32 = "GenerateConsoleCtrlEvent"
 
 ///|
 /// Win32 API `GetConsoleOriginalTitleA` (`KERNEL32.dll`).
@@ -38,7 +44,10 @@ pub extern "C" fn generate_console_ctrl_event_sys(dw_ctrl_event : UInt32, dw_pro
 /// - `lp_console_title`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoleoriginaltitle>
 #cfg(platform="windows")
-pub extern "C" fn get_console_original_title_a(lp_console_title : UInt64, n_size : UInt32) -> UInt32 = "GetConsoleOriginalTitleA"
+pub extern "C" fn get_console_original_title_a(
+  lp_console_title : UInt64,
+  n_size : UInt32,
+) -> UInt32 = "GetConsoleOriginalTitleA"
 
 ///|
 /// Win32 API `GetConsoleOriginalTitleW` (`KERNEL32.dll`).
@@ -46,7 +55,10 @@ pub extern "C" fn get_console_original_title_a(lp_console_title : UInt64, n_size
 /// - `lp_console_title`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoleoriginaltitle>
 #cfg(platform="windows")
-pub extern "C" fn get_console_original_title_w(lp_console_title : UInt64, n_size : UInt32) -> UInt32 = "GetConsoleOriginalTitleW"
+pub extern "C" fn get_console_original_title_w(
+  lp_console_title : UInt64,
+  n_size : UInt32,
+) -> UInt32 = "GetConsoleOriginalTitleW"
 
 ///|
 /// Win32 API `GetConsoleTitleA` (`KERNEL32.dll`).
@@ -54,7 +66,10 @@ pub extern "C" fn get_console_original_title_w(lp_console_title : UInt64, n_size
 /// - `lp_console_title`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoletitle>
 #cfg(platform="windows")
-pub extern "C" fn get_console_title_a(lp_console_title : UInt64, n_size : UInt32) -> UInt32 = "GetConsoleTitleA"
+pub extern "C" fn get_console_title_a(
+  lp_console_title : UInt64,
+  n_size : UInt32,
+) -> UInt32 = "GetConsoleTitleA"
 
 ///|
 /// Win32 API `GetConsoleTitleW` (`KERNEL32.dll`).
@@ -62,7 +77,10 @@ pub extern "C" fn get_console_title_a(lp_console_title : UInt64, n_size : UInt32
 /// - `lp_console_title`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoletitle>
 #cfg(platform="windows")
-pub extern "C" fn get_console_title_w(lp_console_title : UInt64, n_size : UInt32) -> UInt32 = "GetConsoleTitleW"
+pub extern "C" fn get_console_title_w(
+  lp_console_title : UInt64,
+  n_size : UInt32,
+) -> UInt32 = "GetConsoleTitleW"
 
 ///|
 /// Win32 API `GetLargestConsoleWindowSize` (`KERNEL32.dll`).
@@ -70,14 +88,18 @@ pub extern "C" fn get_console_title_w(lp_console_title : UInt64, n_size : UInt32
 /// - returns: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
 /// - Docs: <https://learn.microsoft.com/windows/console/getlargestconsolewindowsize>
 #cfg(platform="windows")
-pub extern "C" fn get_largest_console_window_size(h_console_output : UInt64) -> Int32 = "GetLargestConsoleWindowSize"
+pub extern "C" fn get_largest_console_window_size(
+  h_console_output : UInt64,
+) -> Int32 = "GetLargestConsoleWindowSize"
 
 ///|
 /// Win32 API `SetConsoleActiveScreenBuffer` (`KERNEL32.dll`).
 /// Sets the specified screen buffer to be the currently displayed console screen buffer.
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsoleactivescreenbuffer>
 #cfg(platform="windows")
-pub extern "C" fn set_console_active_screen_buffer_sys(h_console_output : UInt64) -> Int32 = "SetConsoleActiveScreenBuffer"
+pub extern "C" fn set_console_active_screen_buffer_sys(
+  h_console_output : UInt64,
+) -> Int32 = "SetConsoleActiveScreenBuffer"
 
 ///|
 /// Win32 API `SetConsoleCP` (`KERNEL32.dll`).
@@ -92,7 +114,10 @@ pub extern "C" fn set_console_cp_sys(w_code_page_id : UInt32) -> Int32 = "SetCon
 /// - `dw_cursor_position`: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolecursorposition>
 #cfg(platform="windows")
-pub extern "C" fn set_console_cursor_position_sys(h_console_output : UInt64, dw_cursor_position : Int32) -> Int32 = "SetConsoleCursorPosition"
+pub extern "C" fn set_console_cursor_position_sys(
+  h_console_output : UInt64,
+  dw_cursor_position : Int32,
+) -> Int32 = "SetConsoleCursorPosition"
 
 ///|
 /// Win32 API `SetConsoleOutputCP` (`KERNEL32.dll`).
@@ -107,14 +132,20 @@ pub extern "C" fn set_console_output_cp_sys(w_code_page_id : UInt32) -> Int32 = 
 /// - `dw_size`: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolescreenbuffersize>
 #cfg(platform="windows")
-pub extern "C" fn set_console_screen_buffer_size_sys(h_console_output : UInt64, dw_size : Int32) -> Int32 = "SetConsoleScreenBufferSize"
+pub extern "C" fn set_console_screen_buffer_size_sys(
+  h_console_output : UInt64,
+  dw_size : Int32,
+) -> Int32 = "SetConsoleScreenBufferSize"
 
 ///|
 /// Win32 API `SetConsoleTextAttribute` (`KERNEL32.dll`).
 /// Sets the attributes of characters written to the console screen buffer by the WriteFile or WriteConsole function, or echoed by the ReadFile or ReadConsole function.
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsoletextattribute>
 #cfg(platform="windows")
-pub extern "C" fn set_console_text_attribute_sys(h_console_output : UInt64, w_attributes : UInt16) -> Int32 = "SetConsoleTextAttribute"
+pub extern "C" fn set_console_text_attribute_sys(
+  h_console_output : UInt64,
+  w_attributes : UInt16,
+) -> Int32 = "SetConsoleTextAttribute"
 
 ///|
 /// Win32 API `SetConsoleTitleA` (`KERNEL32.dll`).
@@ -139,14 +170,20 @@ pub extern "C" fn set_console_title_w(lp_console_title : UInt64) -> Int32 = "Set
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/flushconsoleinputbuffer>
 #cfg(platform="windows")
-pub fn flush_console_input_buffer(console_input : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn flush_console_input_buffer(
+  console_input : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(console_input)
-  @Win32Runtime.check_win32_bool(flush_console_input_buffer_sys(console_input.raw()))
+  @Win32Runtime.check_win32_bool(
+    flush_console_input_buffer_sys(console_input.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn flush_console_input_buffer(console_input : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn flush_console_input_buffer(
+  console_input : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_input)
   @Win32Runtime.raise_not_implemented()
 }
@@ -158,13 +195,21 @@ pub fn flush_console_input_buffer(console_input : @Win32Runtime.OwnedHandle) -> 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/generateconsolectrlevent>
 #cfg(platform="windows")
-pub fn generate_console_ctrl_event(ctrl_event : UInt32, process_group_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(generate_console_ctrl_event_sys(ctrl_event, process_group_id))
+pub fn generate_console_ctrl_event(
+  ctrl_event : UInt32,
+  process_group_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    generate_console_ctrl_event_sys(ctrl_event, process_group_id),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn generate_console_ctrl_event(ctrl_event : UInt32, process_group_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn generate_console_ctrl_event(
+  ctrl_event : UInt32,
+  process_group_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(ctrl_event)
   ignore(process_group_id)
   @Win32Runtime.raise_not_implemented()
@@ -177,14 +222,20 @@ pub fn generate_console_ctrl_event(ctrl_event : UInt32, process_group_id : UInt3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoleactivescreenbuffer>
 #cfg(platform="windows")
-pub fn set_console_active_screen_buffer(console_output : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_active_screen_buffer(
+  console_output : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(console_output)
-  @Win32Runtime.check_win32_bool(set_console_active_screen_buffer_sys(console_output.raw()))
+  @Win32Runtime.check_win32_bool(
+    set_console_active_screen_buffer_sys(console_output.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_active_screen_buffer(console_output : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_active_screen_buffer(
+  console_output : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_output)
   @Win32Runtime.raise_not_implemented()
 }
@@ -196,13 +247,17 @@ pub fn set_console_active_screen_buffer(console_output : @Win32Runtime.OwnedHand
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolecp>
 #cfg(platform="windows")
-pub fn set_console_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_cp(
+  code_page_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(set_console_cp_sys(code_page_id))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_cp(
+  code_page_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(code_page_id)
   @Win32Runtime.raise_not_implemented()
 }
@@ -214,14 +269,22 @@ pub fn set_console_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.Win32Fa
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolecursorposition>
 #cfg(platform="windows")
-pub fn set_console_cursor_position(console_output : @Win32Runtime.OwnedHandle, cursor_position : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_cursor_position(
+  console_output : @Win32Runtime.OwnedHandle,
+  cursor_position : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(console_output)
-  @Win32Runtime.check_win32_bool(set_console_cursor_position_sys(console_output.raw(), cursor_position))
+  @Win32Runtime.check_win32_bool(
+    set_console_cursor_position_sys(console_output.raw(), cursor_position),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_cursor_position(console_output : @Win32Runtime.OwnedHandle, cursor_position : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_cursor_position(
+  console_output : @Win32Runtime.OwnedHandle,
+  cursor_position : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_output)
   ignore(cursor_position)
   @Win32Runtime.raise_not_implemented()
@@ -234,13 +297,17 @@ pub fn set_console_cursor_position(console_output : @Win32Runtime.OwnedHandle, c
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoleoutputcp>
 #cfg(platform="windows")
-pub fn set_console_output_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_output_cp(
+  code_page_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(set_console_output_cp_sys(code_page_id))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_output_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_output_cp(
+  code_page_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(code_page_id)
   @Win32Runtime.raise_not_implemented()
 }
@@ -252,14 +319,22 @@ pub fn set_console_output_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolescreenbuffersize>
 #cfg(platform="windows")
-pub fn set_console_screen_buffer_size(console_output : @Win32Runtime.OwnedHandle, size : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_screen_buffer_size(
+  console_output : @Win32Runtime.OwnedHandle,
+  size : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(console_output)
-  @Win32Runtime.check_win32_bool(set_console_screen_buffer_size_sys(console_output.raw(), size))
+  @Win32Runtime.check_win32_bool(
+    set_console_screen_buffer_size_sys(console_output.raw(), size),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_screen_buffer_size(console_output : @Win32Runtime.OwnedHandle, size : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_screen_buffer_size(
+  console_output : @Win32Runtime.OwnedHandle,
+  size : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_output)
   ignore(size)
   @Win32Runtime.raise_not_implemented()
@@ -272,14 +347,22 @@ pub fn set_console_screen_buffer_size(console_output : @Win32Runtime.OwnedHandle
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoletextattribute>
 #cfg(platform="windows")
-pub fn set_console_text_attribute(console_output : @Win32Runtime.OwnedHandle, attributes : UInt16) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_text_attribute(
+  console_output : @Win32Runtime.OwnedHandle,
+  attributes : UInt16,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(console_output)
-  @Win32Runtime.check_win32_bool(set_console_text_attribute_sys(console_output.raw(), attributes))
+  @Win32Runtime.check_win32_bool(
+    set_console_text_attribute_sys(console_output.raw(), attributes),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_text_attribute(console_output : @Win32Runtime.OwnedHandle, attributes : UInt16) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_text_attribute(
+  console_output : @Win32Runtime.OwnedHandle,
+  attributes : UInt16,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_output)
   ignore(attributes)
   @Win32Runtime.raise_not_implemented()
@@ -292,16 +375,21 @@ pub fn set_console_text_attribute(console_output : @Win32Runtime.OwnedHandle, at
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoletitle>
 #cfg(platform="windows")
-pub fn set_console_title(console_title : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_title(
+  console_title : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let console_title_w = @Win32Runtime.to_wide_cstr(console_title)
   defer @Win32Runtime.keep_alive(console_title_w)
-  @Win32Runtime.check_win32_bool(set_console_title_w(@Win32Runtime.wide_cstr_ptr(console_title_w)))
+  @Win32Runtime.check_win32_bool(
+    set_console_title_w(@Win32Runtime.wide_cstr_ptr(console_title_w)),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_title(console_title : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_title(
+  console_title : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_title)
   @Win32Runtime.raise_not_implemented()
 }
-

@@ -9,108 +9,138 @@ pub const WIN32_PACKAGE : String = "Processthreadsapi"
 /// `sizeof(FILETIME)` (x64 bytes).
 /// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
-pub const SIZEOF_FILETIME : Int = 8
+pub const SIZEOF_FILETIME : Int32 = 8
+
 ///|
 /// `sizeof(PROCESS_INFORMATION)` (x64 bytes).
 /// Contains information about a newly created process and its primary thread. It is used with the CreateProcess, CreateProcessAsUser, CreateProcessWithLogonW, or CreateProcessWithTokenW function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/ns-processthreadsapi-process_information>
-pub const SIZEOF_PROCESS_INFORMATION : Int = 24
+pub const SIZEOF_PROCESS_INFORMATION : Int32 = 24
+
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
 /// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
-pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
 ///|
 /// `sizeof(STARTUPINFOW)` (x64 bytes).
 /// Specifies the window station, desktop, standard handles, and appearance of the main window for a process at creation time. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/ns-processthreadsapi-startupinfow>
-pub const SIZEOF_STARTUPINFOW : Int = 104
+pub const SIZEOF_STARTUPINFOW : Int32 = 104
 
 ///|
 /// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwLowDateTime : Int = 0
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
 ///|
 /// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwHighDateTime : Int = 4
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
 ///|
 /// `offsetof(PROCESS_INFORMATION, hProcess)` (x64 bytes).
-pub const OFF_PROCESS_INFORMATION_hProcess : Int = 0
+pub const OFF_PROCESS_INFORMATION_hProcess : Int32 = 0
+
 ///|
 /// `offsetof(PROCESS_INFORMATION, hThread)` (x64 bytes).
-pub const OFF_PROCESS_INFORMATION_hThread : Int = 8
+pub const OFF_PROCESS_INFORMATION_hThread : Int32 = 8
+
 ///|
 /// `offsetof(PROCESS_INFORMATION, dwProcessId)` (x64 bytes).
-pub const OFF_PROCESS_INFORMATION_dwProcessId : Int = 16
+pub const OFF_PROCESS_INFORMATION_dwProcessId : Int32 = 16
+
 ///|
 /// `offsetof(PROCESS_INFORMATION, dwThreadId)` (x64 bytes).
-pub const OFF_PROCESS_INFORMATION_dwThreadId : Int = 20
+pub const OFF_PROCESS_INFORMATION_dwThreadId : Int32 = 20
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
 ///|
 /// `offsetof(STARTUPINFOW, cb)` (x64 bytes).
-pub const OFF_STARTUPINFOW_cb : Int = 0
+pub const OFF_STARTUPINFOW_cb : Int32 = 0
+
 ///|
 /// `offsetof(STARTUPINFOW, lpReserved)` (x64 bytes).
-pub const OFF_STARTUPINFOW_lpReserved : Int = 8
+pub const OFF_STARTUPINFOW_lpReserved : Int32 = 8
+
 ///|
 /// `offsetof(STARTUPINFOW, lpDesktop)` (x64 bytes).
-pub const OFF_STARTUPINFOW_lpDesktop : Int = 16
+pub const OFF_STARTUPINFOW_lpDesktop : Int32 = 16
+
 ///|
 /// `offsetof(STARTUPINFOW, lpTitle)` (x64 bytes).
-pub const OFF_STARTUPINFOW_lpTitle : Int = 24
+pub const OFF_STARTUPINFOW_lpTitle : Int32 = 24
+
 ///|
 /// `offsetof(STARTUPINFOW, dwX)` (x64 bytes).
-pub const OFF_STARTUPINFOW_dwX : Int = 32
+pub const OFF_STARTUPINFOW_dwX : Int32 = 32
+
 ///|
 /// `offsetof(STARTUPINFOW, dwY)` (x64 bytes).
-pub const OFF_STARTUPINFOW_dwY : Int = 36
+pub const OFF_STARTUPINFOW_dwY : Int32 = 36
+
 ///|
 /// `offsetof(STARTUPINFOW, dwXSize)` (x64 bytes).
-pub const OFF_STARTUPINFOW_dwXSize : Int = 40
+pub const OFF_STARTUPINFOW_dwXSize : Int32 = 40
+
 ///|
 /// `offsetof(STARTUPINFOW, dwYSize)` (x64 bytes).
-pub const OFF_STARTUPINFOW_dwYSize : Int = 44
+pub const OFF_STARTUPINFOW_dwYSize : Int32 = 44
+
 ///|
 /// `offsetof(STARTUPINFOW, dwXCountChars)` (x64 bytes).
-pub const OFF_STARTUPINFOW_dwXCountChars : Int = 48
+pub const OFF_STARTUPINFOW_dwXCountChars : Int32 = 48
+
 ///|
 /// `offsetof(STARTUPINFOW, dwYCountChars)` (x64 bytes).
-pub const OFF_STARTUPINFOW_dwYCountChars : Int = 52
+pub const OFF_STARTUPINFOW_dwYCountChars : Int32 = 52
+
 ///|
 /// `offsetof(STARTUPINFOW, dwFillAttribute)` (x64 bytes).
-pub const OFF_STARTUPINFOW_dwFillAttribute : Int = 56
+pub const OFF_STARTUPINFOW_dwFillAttribute : Int32 = 56
+
 ///|
 /// `offsetof(STARTUPINFOW, dwFlags)` (x64 bytes).
-pub const OFF_STARTUPINFOW_dwFlags : Int = 60
+pub const OFF_STARTUPINFOW_dwFlags : Int32 = 60
+
 ///|
 /// `offsetof(STARTUPINFOW, wShowWindow)` (x64 bytes).
-pub const OFF_STARTUPINFOW_wShowWindow : Int = 64
+pub const OFF_STARTUPINFOW_wShowWindow : Int32 = 64
+
 ///|
 /// `offsetof(STARTUPINFOW, cbReserved2)` (x64 bytes).
-pub const OFF_STARTUPINFOW_cbReserved2 : Int = 66
+pub const OFF_STARTUPINFOW_cbReserved2 : Int32 = 66
+
 ///|
 /// `offsetof(STARTUPINFOW, lpReserved2)` (x64 bytes).
-pub const OFF_STARTUPINFOW_lpReserved2 : Int = 72
+pub const OFF_STARTUPINFOW_lpReserved2 : Int32 = 72
+
 ///|
 /// `offsetof(STARTUPINFOW, hStdInput)` (x64 bytes).
-pub const OFF_STARTUPINFOW_hStdInput : Int = 80
+pub const OFF_STARTUPINFOW_hStdInput : Int32 = 80
+
 ///|
 /// `offsetof(STARTUPINFOW, hStdOutput)` (x64 bytes).
-pub const OFF_STARTUPINFOW_hStdOutput : Int = 88
+pub const OFF_STARTUPINFOW_hStdOutput : Int32 = 88
+
 ///|
 /// `offsetof(STARTUPINFOW, hStdError)` (x64 bytes).
-pub const OFF_STARTUPINFOW_hStdError : Int = 96
+pub const OFF_STARTUPINFOW_hStdError : Int32 = 96
 
 ///|
 /// Win32 constant `CREATE_NO_WINDOW`.
 pub const CREATE_NO_WINDOW : UInt32 = 134217728U
+
 ///|
 /// Win32 constant `STARTF_USESTDHANDLES`.
 pub const STARTF_USESTDHANDLES : UInt32 = 256U
@@ -129,7 +159,18 @@ pub const STARTF_USESTDHANDLES : UInt32 = 256U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw>
 #cfg(platform="windows")
 #borrow(lp_startup_info, lp_process_information)
-pub extern "C" fn create_process_w(lp_application_name : UInt64, lp_command_line : UInt64, lp_process_attributes : UInt64, lp_thread_attributes : UInt64, b_inherit_handles : Int32, dw_creation_flags : UInt32, lp_environment : UInt64, lp_current_directory : UInt64, lp_startup_info : Bytes, lp_process_information : Bytes) -> Int32 = "CreateProcessW"
+pub extern "C" fn create_process_w(
+  lp_application_name : UInt64,
+  lp_command_line : UInt64,
+  lp_process_attributes : UInt64,
+  lp_thread_attributes : UInt64,
+  b_inherit_handles : Int32,
+  dw_creation_flags : UInt32,
+  lp_environment : UInt64,
+  lp_current_directory : UInt64,
+  lp_startup_info : Bytes,
+  lp_process_information : Bytes,
+) -> Int32 = "CreateProcessW"
 
 ///|
 /// Win32 API `GetCurrentProcess` (`KERNEL32.dll`).
@@ -166,7 +207,10 @@ pub extern "C" fn get_current_thread_id() -> UInt32 = "GetCurrentThreadId"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess>
 #cfg(platform="windows")
 #borrow(lp_exit_code)
-pub extern "C" fn get_exit_code_process_sys(h_process : UInt64, lp_exit_code : Bytes) -> Int32 = "GetExitCodeProcess"
+pub extern "C" fn get_exit_code_process_sys(
+  h_process : UInt64,
+  lp_exit_code : Bytes,
+) -> Int32 = "GetExitCodeProcess"
 
 ///|
 /// Win32 API `GetExitCodeThread` (`KERNEL32.dll`).
@@ -175,7 +219,10 @@ pub extern "C" fn get_exit_code_process_sys(h_process : UInt64, lp_exit_code : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodethread>
 #cfg(platform="windows")
 #borrow(lp_exit_code)
-pub extern "C" fn get_exit_code_thread(h_thread : UInt64, lp_exit_code : Bytes) -> Int32 = "GetExitCodeThread"
+pub extern "C" fn get_exit_code_thread(
+  h_thread : UInt64,
+  lp_exit_code : Bytes,
+) -> Int32 = "GetExitCodeThread"
 
 ///|
 /// Win32 API `GetPriorityClass` (`KERNEL32.dll`).
@@ -199,7 +246,11 @@ pub extern "C" fn get_process_id(process : UInt64) -> UInt32 = "GetProcessId"
 /// - `lp_user_time`: `*FILETIME` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getsystemtimes>
 #cfg(platform="windows")
-pub extern "C" fn get_system_times(lp_idle_time : UInt64, lp_kernel_time : UInt64, lp_user_time : UInt64) -> Int32 = "GetSystemTimes"
+pub extern "C" fn get_system_times(
+  lp_idle_time : UInt64,
+  lp_kernel_time : UInt64,
+  lp_user_time : UInt64,
+) -> Int32 = "GetSystemTimes"
 
 ///|
 /// Win32 API `GetThreadPriority` (`KERNEL32.dll`).
@@ -213,7 +264,11 @@ pub extern "C" fn get_thread_priority(h_thread : UInt64) -> Int32 = "GetThreadPr
 /// Opens an existing local process object.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocess>
 #cfg(platform="windows")
-pub extern "C" fn open_process(dw_desired_access : UInt32, b_inherit_handle : Int32, dw_process_id : UInt32) -> UInt64 = "OpenProcess"
+pub extern "C" fn open_process(
+  dw_desired_access : UInt32,
+  b_inherit_handle : Int32,
+  dw_process_id : UInt32,
+) -> UInt64 = "OpenProcess"
 
 ///|
 /// Win32 API `OpenProcessToken` (`ADVAPI32.dll`).
@@ -222,14 +277,22 @@ pub extern "C" fn open_process(dw_desired_access : UInt32, b_inherit_handle : In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocesstoken>
 #cfg(platform="windows")
 #borrow(token_handle)
-pub extern "C" fn open_process_token(process_handle : UInt64, desired_access : UInt32, token_handle : Bytes) -> Int32 = "OpenProcessToken"
+pub extern "C" fn open_process_token(
+  process_handle : UInt64,
+  desired_access : UInt32,
+  token_handle : Bytes,
+) -> Int32 = "OpenProcessToken"
 
 ///|
 /// Win32 API `OpenThread` (`KERNEL32.dll`).
 /// Opens an existing thread object.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-openthread>
 #cfg(platform="windows")
-pub extern "C" fn open_thread(dw_desired_access : UInt32, b_inherit_handle : Int32, dw_thread_id : UInt32) -> UInt64 = "OpenThread"
+pub extern "C" fn open_thread(
+  dw_desired_access : UInt32,
+  b_inherit_handle : Int32,
+  dw_thread_id : UInt32,
+) -> UInt64 = "OpenThread"
 
 ///|
 /// Win32 API `ResumeThread` (`KERNEL32.dll`).
@@ -243,14 +306,20 @@ pub extern "C" fn resume_thread(h_thread : UInt64) -> UInt32 = "ResumeThread"
 /// Sets the priority class for the specified process. This value together with the priority value of each thread of the process determines each thread's base priority level.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setpriorityclass>
 #cfg(platform="windows")
-pub extern "C" fn set_priority_class(h_process : UInt64, dw_priority_class : UInt32) -> Int32 = "SetPriorityClass"
+pub extern "C" fn set_priority_class(
+  h_process : UInt64,
+  dw_priority_class : UInt32,
+) -> Int32 = "SetPriorityClass"
 
 ///|
 /// Win32 API `SetThreadPriority` (`KERNEL32.dll`).
 /// Sets the priority value for the specified thread. This value, together with the priority class of the thread's process, determines the thread's base priority level.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadpriority>
 #cfg(platform="windows")
-pub extern "C" fn set_thread_priority(h_thread : UInt64, n_priority : Int32) -> Int32 = "SetThreadPriority"
+pub extern "C" fn set_thread_priority(
+  h_thread : UInt64,
+  n_priority : Int32,
+) -> Int32 = "SetThreadPriority"
 
 ///|
 /// Win32 API `SuspendThread` (`KERNEL32.dll`).
@@ -271,14 +340,20 @@ pub extern "C" fn switch_to_thread() -> Int32 = "SwitchToThread"
 /// Terminates the specified process and all of its threads.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess>
 #cfg(platform="windows")
-pub extern "C" fn terminate_process_sys(h_process : UInt64, u_exit_code : UInt32) -> Int32 = "TerminateProcess"
+pub extern "C" fn terminate_process_sys(
+  h_process : UInt64,
+  u_exit_code : UInt32,
+) -> Int32 = "TerminateProcess"
 
 ///|
 /// Win32 API `TerminateThread` (`KERNEL32.dll`).
 /// Terminates a thread.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminatethread>
 #cfg(platform="windows")
-pub extern "C" fn terminate_thread(h_thread : UInt64, dw_exit_code : UInt32) -> Int32 = "TerminateThread"
+pub extern "C" fn terminate_thread(
+  h_thread : UInt64,
+  dw_exit_code : UInt32,
+) -> Int32 = "TerminateThread"
 
 ///|
 /// Win32 API `TlsAlloc` (`KERNEL32.dll`).
@@ -307,12 +382,18 @@ pub extern "C" fn tls_get_value(dw_tls_index : UInt32) -> UInt64 = "TlsGetValue"
 /// - `lp_tls_value`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlssetvalue>
 #cfg(platform="windows")
-pub extern "C" fn tls_set_value_sys(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Int32 = "TlsSetValue"
+pub extern "C" fn tls_set_value_sys(
+  dw_tls_index : UInt32,
+  lp_tls_value : UInt64,
+) -> Int32 = "TlsSetValue"
 
 ///|
 #cfg(platform="windows")
 #borrow(lp_exit_code)
-extern "C" fn get_exit_code_process_out_ffi(h_process : UInt64, lp_exit_code : FixedArray[Byte]) -> Int32 = "GetExitCodeProcess"
+extern "C" fn get_exit_code_process_out_ffi(
+  h_process : UInt64,
+  lp_exit_code : FixedArray[Byte],
+) -> Int32 = "GetExitCodeProcess"
 
 ///|
 /// `GetExitCodeProcess` (`KERNEL32.dll`), idiomatic form of the raw `get_exit_code_process_sys`.
@@ -322,16 +403,22 @@ extern "C" fn get_exit_code_process_out_ffi(h_process : UInt64, lp_exit_code : F
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess>
 #cfg(platform="windows")
-pub fn get_exit_code_process(process : @Win32Runtime.OwnedHandle) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_exit_code_process(
+  process : @Win32Runtime.OwnedHandle,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
   let exit_code_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_exit_code_process_out_ffi(process.raw(), exit_code_out))
+  @Win32Runtime.check_win32_bool(
+    get_exit_code_process_out_ffi(process.raw(), exit_code_out),
+  )
   @Win32Runtime.read_u32_le_fixed(exit_code_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_exit_code_process(process : @Win32Runtime.OwnedHandle) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_exit_code_process(
+  process : @Win32Runtime.OwnedHandle,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(process)
   @Win32Runtime.raise_not_implemented()
 }
@@ -343,14 +430,22 @@ pub fn get_exit_code_process(process : @Win32Runtime.OwnedHandle) -> UInt32 rais
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess>
 #cfg(platform="windows")
-pub fn terminate_process(process : @Win32Runtime.OwnedHandle, exit_code : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn terminate_process(
+  process : @Win32Runtime.OwnedHandle,
+  exit_code : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
-  @Win32Runtime.check_win32_bool(terminate_process_sys(process.raw(), exit_code))
+  @Win32Runtime.check_win32_bool(
+    terminate_process_sys(process.raw(), exit_code),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn terminate_process(process : @Win32Runtime.OwnedHandle, exit_code : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn terminate_process(
+  process : @Win32Runtime.OwnedHandle,
+  exit_code : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(process)
   ignore(exit_code)
   @Win32Runtime.raise_not_implemented()
@@ -381,15 +476,20 @@ pub fn tls_free(tls_index : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlssetvalue>
 #cfg(platform="windows")
-pub fn tls_set_value(tls_index : UInt32, tls_value? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn tls_set_value(
+  tls_index : UInt32,
+  tls_value~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(tls_set_value_sys(tls_index, tls_value))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn tls_set_value(tls_index : UInt32, tls_value? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn tls_set_value(
+  tls_index : UInt32,
+  tls_value~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(tls_index)
   ignore(tls_value)
   @Win32Runtime.raise_not_implemented()
 }
-

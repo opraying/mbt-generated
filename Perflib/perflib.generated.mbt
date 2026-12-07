@@ -9,100 +9,127 @@ pub const WIN32_PACKAGE : String = "Perflib"
 /// `sizeof(PERF_COUNTERSET_INFO)` (x64 bytes).
 /// Defines information about a counter set that a provider uses. The CTRPP tool automatically generates this structure based on the schema you specify.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counterset_info>
-pub const SIZEOF_PERF_COUNTERSET_INFO : Int = 40
+pub const SIZEOF_PERF_COUNTERSET_INFO : Int32 = 40
+
 ///|
 /// `sizeof(PERF_COUNTERSET_INSTANCE)` (x64 bytes).
 /// Defines an instance of a counter set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counterset_instance>
-pub const SIZEOF_PERF_COUNTERSET_INSTANCE : Int = 32
+pub const SIZEOF_PERF_COUNTERSET_INSTANCE : Int32 = 32
+
 ///|
 /// `sizeof(PERF_COUNTER_IDENTIFIER)` (x64 bytes).
 /// Contains information about the PERF_COUNTER_IDENTIFIER block that contains the structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counter_identifier>
-pub const SIZEOF_PERF_COUNTER_IDENTIFIER : Int = 40
+pub const SIZEOF_PERF_COUNTER_IDENTIFIER : Int32 = 40
+
 ///|
 /// `sizeof(PERF_INSTANCE_HEADER)` (x64 bytes).
 /// Provides information about the PERF_INSTANCE_HEADER block that contains the structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_instance_header>
-pub const SIZEOF_PERF_INSTANCE_HEADER : Int = 8
+pub const SIZEOF_PERF_INSTANCE_HEADER : Int32 = 8
+
 ///|
 /// `sizeof(PERF_PROVIDER_CONTEXT)` (x64 bytes).
 /// Defines provider context information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_provider_context>
-pub const SIZEOF_PERF_PROVIDER_CONTEXT : Int = 40
+pub const SIZEOF_PERF_PROVIDER_CONTEXT : Int32 = 40
 
 ///|
 /// `offsetof(PERF_COUNTERSET_INFO, CounterSetGuid)` (x64 bytes).
-pub const OFF_PERF_COUNTERSET_INFO_CounterSetGuid : Int = 0
+pub const OFF_PERF_COUNTERSET_INFO_CounterSetGuid : Int32 = 0
+
 ///|
 /// `offsetof(PERF_COUNTERSET_INFO, ProviderGuid)` (x64 bytes).
-pub const OFF_PERF_COUNTERSET_INFO_ProviderGuid : Int = 16
+pub const OFF_PERF_COUNTERSET_INFO_ProviderGuid : Int32 = 16
+
 ///|
 /// `offsetof(PERF_COUNTERSET_INFO, NumCounters)` (x64 bytes).
-pub const OFF_PERF_COUNTERSET_INFO_NumCounters : Int = 32
+pub const OFF_PERF_COUNTERSET_INFO_NumCounters : Int32 = 32
+
 ///|
 /// `offsetof(PERF_COUNTERSET_INFO, InstanceType)` (x64 bytes).
-pub const OFF_PERF_COUNTERSET_INFO_InstanceType : Int = 36
+pub const OFF_PERF_COUNTERSET_INFO_InstanceType : Int32 = 36
+
 ///|
 /// `offsetof(PERF_COUNTERSET_INSTANCE, CounterSetGuid)` (x64 bytes).
-pub const OFF_PERF_COUNTERSET_INSTANCE_CounterSetGuid : Int = 0
+pub const OFF_PERF_COUNTERSET_INSTANCE_CounterSetGuid : Int32 = 0
+
 ///|
 /// `offsetof(PERF_COUNTERSET_INSTANCE, dwSize)` (x64 bytes).
-pub const OFF_PERF_COUNTERSET_INSTANCE_dwSize : Int = 16
+pub const OFF_PERF_COUNTERSET_INSTANCE_dwSize : Int32 = 16
+
 ///|
 /// `offsetof(PERF_COUNTERSET_INSTANCE, InstanceId)` (x64 bytes).
-pub const OFF_PERF_COUNTERSET_INSTANCE_InstanceId : Int = 20
+pub const OFF_PERF_COUNTERSET_INSTANCE_InstanceId : Int32 = 20
+
 ///|
 /// `offsetof(PERF_COUNTERSET_INSTANCE, InstanceNameOffset)` (x64 bytes).
-pub const OFF_PERF_COUNTERSET_INSTANCE_InstanceNameOffset : Int = 24
+pub const OFF_PERF_COUNTERSET_INSTANCE_InstanceNameOffset : Int32 = 24
+
 ///|
 /// `offsetof(PERF_COUNTERSET_INSTANCE, InstanceNameSize)` (x64 bytes).
-pub const OFF_PERF_COUNTERSET_INSTANCE_InstanceNameSize : Int = 28
+pub const OFF_PERF_COUNTERSET_INSTANCE_InstanceNameSize : Int32 = 28
+
 ///|
 /// `offsetof(PERF_COUNTER_IDENTIFIER, CounterSetGuid)` (x64 bytes).
-pub const OFF_PERF_COUNTER_IDENTIFIER_CounterSetGuid : Int = 0
+pub const OFF_PERF_COUNTER_IDENTIFIER_CounterSetGuid : Int32 = 0
+
 ///|
 /// `offsetof(PERF_COUNTER_IDENTIFIER, Status)` (x64 bytes).
-pub const OFF_PERF_COUNTER_IDENTIFIER_Status : Int = 16
+pub const OFF_PERF_COUNTER_IDENTIFIER_Status : Int32 = 16
+
 ///|
 /// `offsetof(PERF_COUNTER_IDENTIFIER, Size)` (x64 bytes).
-pub const OFF_PERF_COUNTER_IDENTIFIER_Size : Int = 20
+pub const OFF_PERF_COUNTER_IDENTIFIER_Size : Int32 = 20
+
 ///|
 /// `offsetof(PERF_COUNTER_IDENTIFIER, CounterId)` (x64 bytes).
-pub const OFF_PERF_COUNTER_IDENTIFIER_CounterId : Int = 24
+pub const OFF_PERF_COUNTER_IDENTIFIER_CounterId : Int32 = 24
+
 ///|
 /// `offsetof(PERF_COUNTER_IDENTIFIER, InstanceId)` (x64 bytes).
-pub const OFF_PERF_COUNTER_IDENTIFIER_InstanceId : Int = 28
+pub const OFF_PERF_COUNTER_IDENTIFIER_InstanceId : Int32 = 28
+
 ///|
 /// `offsetof(PERF_COUNTER_IDENTIFIER, Index)` (x64 bytes).
-pub const OFF_PERF_COUNTER_IDENTIFIER_Index : Int = 32
+pub const OFF_PERF_COUNTER_IDENTIFIER_Index : Int32 = 32
+
 ///|
 /// `offsetof(PERF_COUNTER_IDENTIFIER, Reserved)` (x64 bytes).
-pub const OFF_PERF_COUNTER_IDENTIFIER_Reserved : Int = 36
+pub const OFF_PERF_COUNTER_IDENTIFIER_Reserved : Int32 = 36
+
 ///|
 /// `offsetof(PERF_INSTANCE_HEADER, Size)` (x64 bytes).
-pub const OFF_PERF_INSTANCE_HEADER_Size : Int = 0
+pub const OFF_PERF_INSTANCE_HEADER_Size : Int32 = 0
+
 ///|
 /// `offsetof(PERF_INSTANCE_HEADER, InstanceId)` (x64 bytes).
-pub const OFF_PERF_INSTANCE_HEADER_InstanceId : Int = 4
+pub const OFF_PERF_INSTANCE_HEADER_InstanceId : Int32 = 4
+
 ///|
 /// `offsetof(PERF_PROVIDER_CONTEXT, ContextSize)` (x64 bytes).
-pub const OFF_PERF_PROVIDER_CONTEXT_ContextSize : Int = 0
+pub const OFF_PERF_PROVIDER_CONTEXT_ContextSize : Int32 = 0
+
 ///|
 /// `offsetof(PERF_PROVIDER_CONTEXT, Reserved)` (x64 bytes).
-pub const OFF_PERF_PROVIDER_CONTEXT_Reserved : Int = 4
+pub const OFF_PERF_PROVIDER_CONTEXT_Reserved : Int32 = 4
+
 ///|
 /// `offsetof(PERF_PROVIDER_CONTEXT, ControlCallback)` (x64 bytes).
-pub const OFF_PERF_PROVIDER_CONTEXT_ControlCallback : Int = 8
+pub const OFF_PERF_PROVIDER_CONTEXT_ControlCallback : Int32 = 8
+
 ///|
 /// `offsetof(PERF_PROVIDER_CONTEXT, MemAllocRoutine)` (x64 bytes).
-pub const OFF_PERF_PROVIDER_CONTEXT_MemAllocRoutine : Int = 16
+pub const OFF_PERF_PROVIDER_CONTEXT_MemAllocRoutine : Int32 = 16
+
 ///|
 /// `offsetof(PERF_PROVIDER_CONTEXT, MemFreeRoutine)` (x64 bytes).
-pub const OFF_PERF_PROVIDER_CONTEXT_MemFreeRoutine : Int = 24
+pub const OFF_PERF_PROVIDER_CONTEXT_MemFreeRoutine : Int32 = 24
+
 ///|
 /// `offsetof(PERF_PROVIDER_CONTEXT, pMemContext)` (x64 bytes).
-pub const OFF_PERF_PROVIDER_CONTEXT_pMemContext : Int = 32
+pub const OFF_PERF_PROVIDER_CONTEXT_pMemContext : Int32 = 32
 
 ///|
 /// Win32 API `PerfAddCounters` (`ADVAPI32.dll`).
@@ -111,7 +138,11 @@ pub const OFF_PERF_PROVIDER_CONTEXT_pMemContext : Int = 32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfaddcounters>
 #cfg(platform="windows")
 #borrow(p_counters)
-pub extern "C" fn perf_add_counters(h_query : UInt64, p_counters : Bytes, cb_counters : UInt32) -> UInt32 = "PerfAddCounters"
+pub extern "C" fn perf_add_counters(
+  h_query : UInt64,
+  p_counters : Bytes,
+  cb_counters : UInt32,
+) -> UInt32 = "PerfAddCounters"
 
 ///|
 /// Win32 API `PerfCloseQueryHandle` (`ADVAPI32.dll`).
@@ -128,7 +159,12 @@ pub extern "C" fn perf_close_query_handle(h_query : UInt64) -> UInt32 = "PerfClo
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfcreateinstance>
 #cfg(platform="windows")
 #borrow(counter_set_guid)
-pub extern "C" fn perf_create_instance(provider_handle : UInt64, counter_set_guid : Bytes, name : UInt64, id : UInt32) -> UInt64 = "PerfCreateInstance"
+pub extern "C" fn perf_create_instance(
+  provider_handle : UInt64,
+  counter_set_guid : Bytes,
+  name : UInt64,
+  id : UInt32,
+) -> UInt64 = "PerfCreateInstance"
 
 ///|
 /// Win32 API `PerfDecrementULongCounterValue` (`ADVAPI32.dll`).
@@ -137,7 +173,12 @@ pub extern "C" fn perf_create_instance(provider_handle : UInt64, counter_set_gui
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdecrementulongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
-pub extern "C" fn perf_decrement_u_long_counter_value(provider : UInt64, instance : Bytes, counter_id : UInt32, value : UInt32) -> UInt32 = "PerfDecrementULongCounterValue"
+pub extern "C" fn perf_decrement_u_long_counter_value(
+  provider : UInt64,
+  instance : Bytes,
+  counter_id : UInt32,
+  value : UInt32,
+) -> UInt32 = "PerfDecrementULongCounterValue"
 
 ///|
 /// Win32 API `PerfDecrementULongLongCounterValue` (`ADVAPI32.dll`).
@@ -146,7 +187,12 @@ pub extern "C" fn perf_decrement_u_long_counter_value(provider : UInt64, instanc
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdecrementulonglongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
-pub extern "C" fn perf_decrement_u_long_long_counter_value(provider : UInt64, instance : Bytes, counter_id : UInt32, value : UInt64) -> UInt32 = "PerfDecrementULongLongCounterValue"
+pub extern "C" fn perf_decrement_u_long_long_counter_value(
+  provider : UInt64,
+  instance : Bytes,
+  counter_id : UInt32,
+  value : UInt64,
+) -> UInt32 = "PerfDecrementULongLongCounterValue"
 
 ///|
 /// Win32 API `PerfDeleteCounters` (`ADVAPI32.dll`).
@@ -155,7 +201,11 @@ pub extern "C" fn perf_decrement_u_long_long_counter_value(provider : UInt64, in
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdeletecounters>
 #cfg(platform="windows")
 #borrow(p_counters)
-pub extern "C" fn perf_delete_counters(h_query : UInt64, p_counters : Bytes, cb_counters : UInt32) -> UInt32 = "PerfDeleteCounters"
+pub extern "C" fn perf_delete_counters(
+  h_query : UInt64,
+  p_counters : Bytes,
+  cb_counters : UInt32,
+) -> UInt32 = "PerfDeleteCounters"
 
 ///|
 /// Win32 API `PerfDeleteInstance` (`ADVAPI32.dll`).
@@ -164,7 +214,10 @@ pub extern "C" fn perf_delete_counters(h_query : UInt64, p_counters : Bytes, cb_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdeleteinstance>
 #cfg(platform="windows")
 #borrow(instance_block)
-pub extern "C" fn perf_delete_instance(provider : UInt64, instance_block : Bytes) -> UInt32 = "PerfDeleteInstance"
+pub extern "C" fn perf_delete_instance(
+  provider : UInt64,
+  instance_block : Bytes,
+) -> UInt32 = "PerfDeleteInstance"
 
 ///|
 /// Win32 API `PerfEnumerateCounterSet` (`ADVAPI32.dll`).
@@ -175,7 +228,12 @@ pub extern "C" fn perf_delete_instance(provider : UInt64, instance_block : Bytes
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfenumeratecounterset>
 #cfg(platform="windows")
 #borrow(pc_counter_set_ids_actual)
-pub extern "C" fn perf_enumerate_counter_set(sz_machine : UInt64, p_counter_set_ids : UInt64, c_counter_set_ids : UInt32, pc_counter_set_ids_actual : Bytes) -> UInt32 = "PerfEnumerateCounterSet"
+pub extern "C" fn perf_enumerate_counter_set(
+  sz_machine : UInt64,
+  p_counter_set_ids : UInt64,
+  c_counter_set_ids : UInt32,
+  pc_counter_set_ids_actual : Bytes,
+) -> UInt32 = "PerfEnumerateCounterSet"
 
 ///|
 /// Win32 API `PerfEnumerateCounterSetInstances` (`ADVAPI32.dll`).
@@ -187,7 +245,13 @@ pub extern "C" fn perf_enumerate_counter_set(sz_machine : UInt64, p_counter_set_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfenumeratecountersetinstances>
 #cfg(platform="windows")
 #borrow(p_counter_set_id, pcb_instances_actual)
-pub extern "C" fn perf_enumerate_counter_set_instances(sz_machine : UInt64, p_counter_set_id : Bytes, p_instances : UInt64, cb_instances : UInt32, pcb_instances_actual : Bytes) -> UInt32 = "PerfEnumerateCounterSetInstances"
+pub extern "C" fn perf_enumerate_counter_set_instances(
+  sz_machine : UInt64,
+  p_counter_set_id : Bytes,
+  p_instances : UInt64,
+  cb_instances : UInt32,
+  pcb_instances_actual : Bytes,
+) -> UInt32 = "PerfEnumerateCounterSetInstances"
 
 ///|
 /// Win32 API `PerfIncrementULongCounterValue` (`ADVAPI32.dll`).
@@ -196,7 +260,12 @@ pub extern "C" fn perf_enumerate_counter_set_instances(sz_machine : UInt64, p_co
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfincrementulongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
-pub extern "C" fn perf_increment_u_long_counter_value(provider : UInt64, instance : Bytes, counter_id : UInt32, value : UInt32) -> UInt32 = "PerfIncrementULongCounterValue"
+pub extern "C" fn perf_increment_u_long_counter_value(
+  provider : UInt64,
+  instance : Bytes,
+  counter_id : UInt32,
+  value : UInt32,
+) -> UInt32 = "PerfIncrementULongCounterValue"
 
 ///|
 /// Win32 API `PerfIncrementULongLongCounterValue` (`ADVAPI32.dll`).
@@ -205,7 +274,12 @@ pub extern "C" fn perf_increment_u_long_counter_value(provider : UInt64, instanc
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfincrementulonglongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
-pub extern "C" fn perf_increment_u_long_long_counter_value(provider : UInt64, instance : Bytes, counter_id : UInt32, value : UInt64) -> UInt32 = "PerfIncrementULongLongCounterValue"
+pub extern "C" fn perf_increment_u_long_long_counter_value(
+  provider : UInt64,
+  instance : Bytes,
+  counter_id : UInt32,
+  value : UInt64,
+) -> UInt32 = "PerfIncrementULongLongCounterValue"
 
 ///|
 /// Win32 API `PerfOpenQueryHandle` (`ADVAPI32.dll`).
@@ -215,7 +289,10 @@ pub extern "C" fn perf_increment_u_long_long_counter_value(provider : UInt64, in
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfopenqueryhandle>
 #cfg(platform="windows")
 #borrow(ph_query)
-pub extern "C" fn perf_open_query_handle(sz_machine : UInt64, ph_query : Bytes) -> UInt32 = "PerfOpenQueryHandle"
+pub extern "C" fn perf_open_query_handle(
+  sz_machine : UInt64,
+  ph_query : Bytes,
+) -> UInt32 = "PerfOpenQueryHandle"
 
 ///|
 /// Win32 API `PerfQueryCounterInfo` (`ADVAPI32.dll`).
@@ -225,7 +302,12 @@ pub extern "C" fn perf_open_query_handle(sz_machine : UInt64, ph_query : Bytes) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfquerycounterinfo>
 #cfg(platform="windows")
 #borrow(pcb_counters_actual)
-pub extern "C" fn perf_query_counter_info(h_query : UInt64, p_counters : UInt64, cb_counters : UInt32, pcb_counters_actual : Bytes) -> UInt32 = "PerfQueryCounterInfo"
+pub extern "C" fn perf_query_counter_info(
+  h_query : UInt64,
+  p_counters : UInt64,
+  cb_counters : UInt32,
+  pcb_counters_actual : Bytes,
+) -> UInt32 = "PerfQueryCounterInfo"
 
 ///|
 /// Win32 API `PerfQueryCounterSetRegistrationInfo` (`ADVAPI32.dll`).
@@ -237,7 +319,15 @@ pub extern "C" fn perf_query_counter_info(h_query : UInt64, p_counters : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfquerycountersetregistrationinfo>
 #cfg(platform="windows")
 #borrow(p_counter_set_id, pcb_reg_info_actual)
-pub extern "C" fn perf_query_counter_set_registration_info(sz_machine : UInt64, p_counter_set_id : Bytes, request_code : Int32, request_lang_id : UInt32, pb_reg_info : UInt64, cb_reg_info : UInt32, pcb_reg_info_actual : Bytes) -> UInt32 = "PerfQueryCounterSetRegistrationInfo"
+pub extern "C" fn perf_query_counter_set_registration_info(
+  sz_machine : UInt64,
+  p_counter_set_id : Bytes,
+  request_code : Int32,
+  request_lang_id : UInt32,
+  pb_reg_info : UInt64,
+  cb_reg_info : UInt32,
+  pcb_reg_info_actual : Bytes,
+) -> UInt32 = "PerfQueryCounterSetRegistrationInfo"
 
 ///|
 /// Win32 API `PerfQueryInstance` (`ADVAPI32.dll`).
@@ -247,7 +337,12 @@ pub extern "C" fn perf_query_counter_set_registration_info(sz_machine : UInt64, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfqueryinstance>
 #cfg(platform="windows")
 #borrow(counter_set_guid)
-pub extern "C" fn perf_query_instance(provider_handle : UInt64, counter_set_guid : Bytes, name : UInt64, id : UInt32) -> UInt64 = "PerfQueryInstance"
+pub extern "C" fn perf_query_instance(
+  provider_handle : UInt64,
+  counter_set_guid : Bytes,
+  name : UInt64,
+  id : UInt32,
+) -> UInt64 = "PerfQueryInstance"
 
 ///|
 /// Win32 API `PerfSetCounterRefValue` (`ADVAPI32.dll`).
@@ -257,7 +352,12 @@ pub extern "C" fn perf_query_instance(provider_handle : UInt64, counter_set_guid
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetcounterrefvalue>
 #cfg(platform="windows")
 #borrow(instance)
-pub extern "C" fn perf_set_counter_ref_value(provider : UInt64, instance : Bytes, counter_id : UInt32, address : UInt64) -> UInt32 = "PerfSetCounterRefValue"
+pub extern "C" fn perf_set_counter_ref_value(
+  provider : UInt64,
+  instance : Bytes,
+  counter_id : UInt32,
+  address : UInt64,
+) -> UInt32 = "PerfSetCounterRefValue"
 
 ///|
 /// Win32 API `PerfSetCounterSetInfo` (`ADVAPI32.dll`).
@@ -266,7 +366,11 @@ pub extern "C" fn perf_set_counter_ref_value(provider : UInt64, instance : Bytes
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetcountersetinfo>
 #cfg(platform="windows")
 #borrow(template)
-pub extern "C" fn perf_set_counter_set_info(provider_handle : UInt64, template : Bytes, template_size : UInt32) -> UInt32 = "PerfSetCounterSetInfo"
+pub extern "C" fn perf_set_counter_set_info(
+  provider_handle : UInt64,
+  template : Bytes,
+  template_size : UInt32,
+) -> UInt32 = "PerfSetCounterSetInfo"
 
 ///|
 /// Win32 API `PerfSetULongCounterValue` (`ADVAPI32.dll`).
@@ -275,7 +379,12 @@ pub extern "C" fn perf_set_counter_set_info(provider_handle : UInt64, template :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetulongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
-pub extern "C" fn perf_set_u_long_counter_value(provider : UInt64, instance : Bytes, counter_id : UInt32, value : UInt32) -> UInt32 = "PerfSetULongCounterValue"
+pub extern "C" fn perf_set_u_long_counter_value(
+  provider : UInt64,
+  instance : Bytes,
+  counter_id : UInt32,
+  value : UInt32,
+) -> UInt32 = "PerfSetULongCounterValue"
 
 ///|
 /// Win32 API `PerfSetULongLongCounterValue` (`ADVAPI32.dll`).
@@ -284,7 +393,12 @@ pub extern "C" fn perf_set_u_long_counter_value(provider : UInt64, instance : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetulonglongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
-pub extern "C" fn perf_set_u_long_long_counter_value(provider : UInt64, instance : Bytes, counter_id : UInt32, value : UInt64) -> UInt32 = "PerfSetULongLongCounterValue"
+pub extern "C" fn perf_set_u_long_long_counter_value(
+  provider : UInt64,
+  instance : Bytes,
+  counter_id : UInt32,
+  value : UInt64,
+) -> UInt32 = "PerfSetULongLongCounterValue"
 
 ///|
 /// Win32 API `PerfStartProvider` (`ADVAPI32.dll`).
@@ -295,7 +409,11 @@ pub extern "C" fn perf_set_u_long_long_counter_value(provider : UInt64, instance
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfstartprovider>
 #cfg(platform="windows")
 #borrow(provider_guid, ph_provider)
-pub extern "C" fn perf_start_provider(provider_guid : Bytes, control_callback : UInt64, ph_provider : Bytes) -> UInt32 = "PerfStartProvider"
+pub extern "C" fn perf_start_provider(
+  provider_guid : Bytes,
+  control_callback : UInt64,
+  ph_provider : Bytes,
+) -> UInt32 = "PerfStartProvider"
 
 ///|
 /// Win32 API `PerfStartProviderEx` (`ADVAPI32.dll`).
@@ -306,7 +424,11 @@ pub extern "C" fn perf_start_provider(provider_guid : Bytes, control_callback : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfstartproviderex>
 #cfg(platform="windows")
 #borrow(provider_guid, provider)
-pub extern "C" fn perf_start_provider_ex(provider_guid : Bytes, provider_context : UInt64, provider : Bytes) -> UInt32 = "PerfStartProviderEx"
+pub extern "C" fn perf_start_provider_ex(
+  provider_guid : Bytes,
+  provider_context : UInt64,
+  provider : Bytes,
+) -> UInt32 = "PerfStartProviderEx"
 
 ///|
 /// Win32 API `PerfStopProvider` (`ADVAPI32.dll`).
@@ -314,4 +436,3 @@ pub extern "C" fn perf_start_provider_ex(provider_guid : Bytes, provider_context
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfstopprovider>
 #cfg(platform="windows")
 pub extern "C" fn perf_stop_provider(provider_handle : UInt64) -> UInt32 = "PerfStopProvider"
-

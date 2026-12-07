@@ -9,38 +9,45 @@ pub const WIN32_PACKAGE : String = "Tdh"
 /// `sizeof(EVENT_FILTER_DESCRIPTOR)` (x64 bytes).
 /// Defines the filter data that a session passes to the provider's enable callback function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_filter_descriptor>
-pub const SIZEOF_EVENT_FILTER_DESCRIPTOR : Int = 16
+pub const SIZEOF_EVENT_FILTER_DESCRIPTOR : Int32 = 16
+
 ///|
 /// `sizeof(PROVIDER_ENUMERATION_INFO)` (x64 bytes).
 /// Defines the array of providers that have registered a MOF or manifest on the computer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-provider_enumeration_info>
-pub const SIZEOF_PROVIDER_ENUMERATION_INFO : Int = 32
+pub const SIZEOF_PROVIDER_ENUMERATION_INFO : Int32 = 32
 
 ///|
 /// `offsetof(EVENT_FILTER_DESCRIPTOR, Ptr)` (x64 bytes).
-pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int = 0
+pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int32 = 0
+
 ///|
 /// `offsetof(EVENT_FILTER_DESCRIPTOR, Size)` (x64 bytes).
-pub const OFF_EVENT_FILTER_DESCRIPTOR_Size : Int = 8
+pub const OFF_EVENT_FILTER_DESCRIPTOR_Size : Int32 = 8
+
 ///|
 /// `offsetof(EVENT_FILTER_DESCRIPTOR, Type)` (x64 bytes).
-pub const OFF_EVENT_FILTER_DESCRIPTOR_Type : Int = 12
+pub const OFF_EVENT_FILTER_DESCRIPTOR_Type : Int32 = 12
+
 ///|
 /// `offsetof(PROVIDER_ENUMERATION_INFO, NumberOfProviders)` (x64 bytes).
-pub const OFF_PROVIDER_ENUMERATION_INFO_NumberOfProviders : Int = 0
+pub const OFF_PROVIDER_ENUMERATION_INFO_NumberOfProviders : Int32 = 0
+
 ///|
 /// `offsetof(PROVIDER_ENUMERATION_INFO, Reserved)` (x64 bytes).
-pub const OFF_PROVIDER_ENUMERATION_INFO_Reserved : Int = 4
+pub const OFF_PROVIDER_ENUMERATION_INFO_Reserved : Int32 = 4
+
 ///|
 /// `offsetof(PROVIDER_ENUMERATION_INFO, TraceProviderInfoArray)` (x64 bytes).
-pub const OFF_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int = 8
+pub const OFF_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int32 = 8
 
 ///|
 /// Fixed inline array length of `PROVIDER_ENUMERATION_INFO.TraceProviderInfoArray`.
-pub const LEN_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int = 1
+pub const LEN_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int32 = 1
+
 ///|
 /// Element byte size of `PROVIDER_ENUMERATION_INFO.TraceProviderInfoArray`.
-pub const ELEM_SIZE_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int = 24
+pub const ELEM_SIZE_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int32 = 24
 
 ///|
 /// Win32 API `TdhCleanupPayloadEventFilterDescriptor` (`tdh.dll`).
@@ -49,7 +56,9 @@ pub const ELEM_SIZE_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int = 24
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhcleanuppayloadeventfilterdescriptor>
 #cfg(platform="windows")
 #borrow(event_filter_descriptor)
-pub extern "C" fn tdh_cleanup_payload_event_filter_descriptor(event_filter_descriptor : Bytes) -> UInt32 = "TdhCleanupPayloadEventFilterDescriptor"
+pub extern "C" fn tdh_cleanup_payload_event_filter_descriptor(
+  event_filter_descriptor : Bytes,
+) -> UInt32 = "TdhCleanupPayloadEventFilterDescriptor"
 
 ///|
 /// Win32 API `TdhCloseDecodingHandle` (`tdh.dll`).
@@ -75,7 +84,10 @@ pub extern "C" fn tdh_delete_payload_filter(payload_filter : Bytes) -> UInt32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhenumerateproviders>
 #cfg(platform="windows")
 #borrow(p_buffer_size)
-pub extern "C" fn tdh_enumerate_providers(p_buffer : UInt64, p_buffer_size : Bytes) -> UInt32 = "TdhEnumerateProviders"
+pub extern "C" fn tdh_enumerate_providers(
+  p_buffer : UInt64,
+  p_buffer_size : Bytes,
+) -> UInt32 = "TdhEnumerateProviders"
 
 ///|
 /// Win32 API `TdhLoadManifest` (`TDH.dll`).
@@ -92,7 +104,10 @@ pub extern "C" fn tdh_load_manifest(manifest : UInt64) -> UInt32 = "TdhLoadManif
 /// Since: Windows 10 1903 (build 18362; `[since]`) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhloadmanifestfrommemory>
 #cfg(platform="windows")
-pub fn tdh_load_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn tdh_load_manifest_from_memory(
+  p_data : UInt64,
+  cb_data : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   if lazy_tdh_load_manifest_from_memory_ready() == 0 {
     raise @Win32Runtime.requires_windows("TdhLoadManifestFromMemory", 18362)
   }
@@ -101,11 +116,14 @@ pub fn tdh_load_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt3
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_tdh_load_manifest_from_memory_ready() -> Int = "win32_lazy_Tdh_TdhLoadManifestFromMemory_ready"
+extern "C" fn lazy_tdh_load_manifest_from_memory_ready() -> Int32 = "win32_lazy_Tdh_TdhLoadManifestFromMemory_ready"
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_tdh_load_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 = "win32_lazy_Tdh_TdhLoadManifestFromMemory"
+extern "C" fn lazy_tdh_load_manifest_from_memory(
+  p_data : UInt64,
+  cb_data : UInt32,
+) -> UInt32 = "win32_lazy_Tdh_TdhLoadManifestFromMemory"
 
 ///|
 /// Whether `TdhLoadManifestFromMemory` is available on the running Windows.
@@ -138,7 +156,10 @@ pub extern "C" fn tdh_unload_manifest(manifest : UInt64) -> UInt32 = "TdhUnloadM
 /// Since: Windows 10 1903 (build 18362; `[since]`) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhunloadmanifestfrommemory>
 #cfg(platform="windows")
-pub fn tdh_unload_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn tdh_unload_manifest_from_memory(
+  p_data : UInt64,
+  cb_data : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   if lazy_tdh_unload_manifest_from_memory_ready() == 0 {
     raise @Win32Runtime.requires_windows("TdhUnloadManifestFromMemory", 18362)
   }
@@ -147,11 +168,14 @@ pub fn tdh_unload_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UIn
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_tdh_unload_manifest_from_memory_ready() -> Int = "win32_lazy_Tdh_TdhUnloadManifestFromMemory_ready"
+extern "C" fn lazy_tdh_unload_manifest_from_memory_ready() -> Int32 = "win32_lazy_Tdh_TdhUnloadManifestFromMemory_ready"
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_tdh_unload_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 = "win32_lazy_Tdh_TdhUnloadManifestFromMemory"
+extern "C" fn lazy_tdh_unload_manifest_from_memory(
+  p_data : UInt64,
+  cb_data : UInt32,
+) -> UInt32 = "win32_lazy_Tdh_TdhUnloadManifestFromMemory"
 
 ///|
 /// Whether `TdhUnloadManifestFromMemory` is available on the running Windows.
@@ -159,4 +183,3 @@ extern "C" fn lazy_tdh_unload_manifest_from_memory(p_data : UInt64, cb_data : UI
 pub fn tdh_unload_manifest_from_memory_available() -> Bool {
   lazy_tdh_unload_manifest_from_memory_ready() != 0
 }
-

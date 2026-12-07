@@ -9,44 +9,54 @@ pub const WIN32_PACKAGE : String = "Ncryptprotect"
 /// `sizeof(NCRYPT_ALLOC_PARA)` (x64 bytes).
 /// Enables you to specify custom functions that can be used to allocate and free data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncrypt_alloc_para>
-pub const SIZEOF_NCRYPT_ALLOC_PARA : Int = 24
+pub const SIZEOF_NCRYPT_ALLOC_PARA : Int32 = 24
+
 ///|
 /// `sizeof(NCRYPT_PROTECT_STREAM_INFO)` (x64 bytes).
 /// Is used by the NCryptStreamOpenToProtect and NCryptStreamOpenToUnprotect functions to pass blocks of processed data to your application.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/ns-ncryptprotect-ncrypt_protect_stream_info>
-pub const SIZEOF_NCRYPT_PROTECT_STREAM_INFO : Int = 16
+pub const SIZEOF_NCRYPT_PROTECT_STREAM_INFO : Int32 = 16
+
 ///|
 /// `sizeof(NCRYPT_PROTECT_STREAM_INFO_EX)` (x64 bytes).
-pub const SIZEOF_NCRYPT_PROTECT_STREAM_INFO_EX : Int = 16
+pub const SIZEOF_NCRYPT_PROTECT_STREAM_INFO_EX : Int32 = 16
 
 ///|
 /// `offsetof(NCRYPT_ALLOC_PARA, cbSize)` (x64 bytes).
-pub const OFF_NCRYPT_ALLOC_PARA_cbSize : Int = 0
+pub const OFF_NCRYPT_ALLOC_PARA_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(NCRYPT_ALLOC_PARA, pfnAlloc)` (x64 bytes).
-pub const OFF_NCRYPT_ALLOC_PARA_pfnAlloc : Int = 8
+pub const OFF_NCRYPT_ALLOC_PARA_pfnAlloc : Int32 = 8
+
 ///|
 /// `offsetof(NCRYPT_ALLOC_PARA, pfnFree)` (x64 bytes).
-pub const OFF_NCRYPT_ALLOC_PARA_pfnFree : Int = 16
+pub const OFF_NCRYPT_ALLOC_PARA_pfnFree : Int32 = 16
+
 ///|
 /// `offsetof(NCRYPT_PROTECT_STREAM_INFO, pfnStreamOutput)` (x64 bytes).
-pub const OFF_NCRYPT_PROTECT_STREAM_INFO_pfnStreamOutput : Int = 0
+pub const OFF_NCRYPT_PROTECT_STREAM_INFO_pfnStreamOutput : Int32 = 0
+
 ///|
 /// `offsetof(NCRYPT_PROTECT_STREAM_INFO, pvCallbackCtxt)` (x64 bytes).
-pub const OFF_NCRYPT_PROTECT_STREAM_INFO_pvCallbackCtxt : Int = 8
+pub const OFF_NCRYPT_PROTECT_STREAM_INFO_pvCallbackCtxt : Int32 = 8
+
 ///|
 /// `offsetof(NCRYPT_PROTECT_STREAM_INFO_EX, pfnStreamOutput)` (x64 bytes).
-pub const OFF_NCRYPT_PROTECT_STREAM_INFO_EX_pfnStreamOutput : Int = 0
+pub const OFF_NCRYPT_PROTECT_STREAM_INFO_EX_pfnStreamOutput : Int32 = 0
+
 ///|
 /// `offsetof(NCRYPT_PROTECT_STREAM_INFO_EX, pvCallbackCtxt)` (x64 bytes).
-pub const OFF_NCRYPT_PROTECT_STREAM_INFO_EX_pvCallbackCtxt : Int = 8
+pub const OFF_NCRYPT_PROTECT_STREAM_INFO_EX_pvCallbackCtxt : Int32 = 8
 
 ///|
 /// Win32 API `NCryptCloseProtectionDescriptor` (`ncrypt.dll`).
 /// Zeros and frees a protection descriptor object and releases its handle.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptcloseprotectiondescriptor>
 #cfg(platform="windows")
-pub extern "C" fn n_crypt_close_protection_descriptor(h_descriptor : UInt64) -> Int32 = "NCryptCloseProtectionDescriptor"
+pub extern "C" fn n_crypt_close_protection_descriptor(
+  h_descriptor : UInt64,
+) -> Int32 = "NCryptCloseProtectionDescriptor"
 
 ///|
 /// Win32 API `NCryptCreateProtectionDescriptor` (`ncrypt.dll`).
@@ -56,7 +66,11 @@ pub extern "C" fn n_crypt_close_protection_descriptor(h_descriptor : UInt64) -> 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptcreateprotectiondescriptor>
 #cfg(platform="windows")
 #borrow(ph_descriptor)
-pub extern "C" fn n_crypt_create_protection_descriptor(pwsz_descriptor_string : UInt64, dw_flags : UInt32, ph_descriptor : Bytes) -> Int32 = "NCryptCreateProtectionDescriptor"
+pub extern "C" fn n_crypt_create_protection_descriptor(
+  pwsz_descriptor_string : UInt64,
+  dw_flags : UInt32,
+  ph_descriptor : Bytes,
+) -> Int32 = "NCryptCreateProtectionDescriptor"
 
 ///|
 /// Win32 API `NCryptGetProtectionDescriptorInfo` (`ncrypt.dll`).
@@ -66,7 +80,12 @@ pub extern "C" fn n_crypt_create_protection_descriptor(pwsz_descriptor_string : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptgetprotectiondescriptorinfo>
 #cfg(platform="windows")
 #borrow(ppv_info)
-pub extern "C" fn n_crypt_get_protection_descriptor_info(h_descriptor : UInt64, p_mem_para : UInt64, dw_info_type : UInt32, ppv_info : Bytes) -> Int32 = "NCryptGetProtectionDescriptorInfo"
+pub extern "C" fn n_crypt_get_protection_descriptor_info(
+  h_descriptor : UInt64,
+  p_mem_para : UInt64,
+  dw_info_type : UInt32,
+  ppv_info : Bytes,
+) -> Int32 = "NCryptGetProtectionDescriptorInfo"
 
 ///|
 /// Win32 API `NCryptProtectSecret` (`ncrypt.dll`).
@@ -79,7 +98,16 @@ pub extern "C" fn n_crypt_get_protection_descriptor_info(h_descriptor : UInt64, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptprotectsecret>
 #cfg(platform="windows")
 #borrow(ppb_protected_blob, pcb_protected_blob)
-pub extern "C" fn n_crypt_protect_secret(h_descriptor : UInt64, dw_flags : UInt32, pb_data : UInt64, cb_data : UInt32, p_mem_para : UInt64, h_wnd : UInt64, ppb_protected_blob : Bytes, pcb_protected_blob : Bytes) -> Int32 = "NCryptProtectSecret"
+pub extern "C" fn n_crypt_protect_secret(
+  h_descriptor : UInt64,
+  dw_flags : UInt32,
+  pb_data : UInt64,
+  cb_data : UInt32,
+  p_mem_para : UInt64,
+  h_wnd : UInt64,
+  ppb_protected_blob : Bytes,
+  pcb_protected_blob : Bytes,
+) -> Int32 = "NCryptProtectSecret"
 
 ///|
 /// Win32 API `NCryptQueryProtectionDescriptorName` (`ncrypt.dll`).
@@ -90,7 +118,12 @@ pub extern "C" fn n_crypt_protect_secret(h_descriptor : UInt64, dw_flags : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptqueryprotectiondescriptorname>
 #cfg(platform="windows")
 #borrow(pc_descriptor_string)
-pub extern "C" fn n_crypt_query_protection_descriptor_name(pwsz_name : UInt64, pwsz_descriptor_string : UInt64, pc_descriptor_string : Bytes, dw_flags : UInt32) -> Int32 = "NCryptQueryProtectionDescriptorName"
+pub extern "C" fn n_crypt_query_protection_descriptor_name(
+  pwsz_name : UInt64,
+  pwsz_descriptor_string : UInt64,
+  pc_descriptor_string : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptQueryProtectionDescriptorName"
 
 ///|
 /// Win32 API `NCryptRegisterProtectionDescriptorName` (`ncrypt.dll`).
@@ -99,7 +132,11 @@ pub extern "C" fn n_crypt_query_protection_descriptor_name(pwsz_name : UInt64, p
 /// - `pwsz_descriptor_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptregisterprotectiondescriptorname>
 #cfg(platform="windows")
-pub extern "C" fn n_crypt_register_protection_descriptor_name(pwsz_name : UInt64, pwsz_descriptor_string : UInt64, dw_flags : UInt32) -> Int32 = "NCryptRegisterProtectionDescriptorName"
+pub extern "C" fn n_crypt_register_protection_descriptor_name(
+  pwsz_name : UInt64,
+  pwsz_descriptor_string : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptRegisterProtectionDescriptorName"
 
 ///|
 /// Win32 API `NCryptStreamClose` (`ncrypt.dll`).
@@ -117,7 +154,13 @@ pub extern "C" fn n_crypt_stream_close(h_stream : UInt64) -> Int32 = "NCryptStre
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamopentoprotect>
 #cfg(platform="windows")
 #borrow(p_stream_info, ph_stream)
-pub extern "C" fn n_crypt_stream_open_to_protect(h_descriptor : UInt64, dw_flags : UInt32, h_wnd : UInt64, p_stream_info : Bytes, ph_stream : Bytes) -> Int32 = "NCryptStreamOpenToProtect"
+pub extern "C" fn n_crypt_stream_open_to_protect(
+  h_descriptor : UInt64,
+  dw_flags : UInt32,
+  h_wnd : UInt64,
+  p_stream_info : Bytes,
+  ph_stream : Bytes,
+) -> Int32 = "NCryptStreamOpenToProtect"
 
 ///|
 /// Win32 API `NCryptStreamOpenToUnprotect` (`ncrypt.dll`).
@@ -128,7 +171,12 @@ pub extern "C" fn n_crypt_stream_open_to_protect(h_descriptor : UInt64, dw_flags
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamopentounprotect>
 #cfg(platform="windows")
 #borrow(p_stream_info, ph_stream)
-pub extern "C" fn n_crypt_stream_open_to_unprotect(p_stream_info : Bytes, dw_flags : UInt32, h_wnd : UInt64, ph_stream : Bytes) -> Int32 = "NCryptStreamOpenToUnprotect"
+pub extern "C" fn n_crypt_stream_open_to_unprotect(
+  p_stream_info : Bytes,
+  dw_flags : UInt32,
+  h_wnd : UInt64,
+  ph_stream : Bytes,
+) -> Int32 = "NCryptStreamOpenToUnprotect"
 
 ///|
 /// Win32 API `NCryptStreamOpenToUnprotectEx` (`ncrypt.dll`).
@@ -139,7 +187,12 @@ pub extern "C" fn n_crypt_stream_open_to_unprotect(p_stream_info : Bytes, dw_fla
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamopentounprotectex>
 #cfg(platform="windows")
 #borrow(p_stream_info, ph_stream)
-pub extern "C" fn n_crypt_stream_open_to_unprotect_ex(p_stream_info : Bytes, dw_flags : UInt32, h_wnd : UInt64, ph_stream : Bytes) -> Int32 = "NCryptStreamOpenToUnprotectEx"
+pub extern "C" fn n_crypt_stream_open_to_unprotect_ex(
+  p_stream_info : Bytes,
+  dw_flags : UInt32,
+  h_wnd : UInt64,
+  ph_stream : Bytes,
+) -> Int32 = "NCryptStreamOpenToUnprotectEx"
 
 ///|
 /// Win32 API `NCryptStreamUpdate` (`ncrypt.dll`).
@@ -147,7 +200,12 @@ pub extern "C" fn n_crypt_stream_open_to_unprotect_ex(p_stream_info : Bytes, dw_
 /// - `pb_data`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamupdate>
 #cfg(platform="windows")
-pub extern "C" fn n_crypt_stream_update(h_stream : UInt64, pb_data : UInt64, cb_data : UInt64, f_final : Int32) -> Int32 = "NCryptStreamUpdate"
+pub extern "C" fn n_crypt_stream_update(
+  h_stream : UInt64,
+  pb_data : UInt64,
+  cb_data : UInt64,
+  f_final : Int32,
+) -> Int32 = "NCryptStreamUpdate"
 
 ///|
 /// Win32 API `NCryptUnprotectSecret` (`ncrypt.dll`).
@@ -161,5 +219,13 @@ pub extern "C" fn n_crypt_stream_update(h_stream : UInt64, pb_data : UInt64, cb_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptunprotectsecret>
 #cfg(platform="windows")
 #borrow(ppb_data, pcb_data)
-pub extern "C" fn n_crypt_unprotect_secret(ph_descriptor : UInt64, dw_flags : UInt32, pb_protected_blob : UInt64, cb_protected_blob : UInt32, p_mem_para : UInt64, h_wnd : UInt64, ppb_data : Bytes, pcb_data : Bytes) -> Int32 = "NCryptUnprotectSecret"
-
+pub extern "C" fn n_crypt_unprotect_secret(
+  ph_descriptor : UInt64,
+  dw_flags : UInt32,
+  pb_protected_blob : UInt64,
+  cb_protected_blob : UInt32,
+  p_mem_para : UInt64,
+  h_wnd : UInt64,
+  ppb_data : Bytes,
+  pcb_data : Bytes,
+) -> Int32 = "NCryptUnprotectSecret"

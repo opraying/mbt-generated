@@ -9,62 +9,77 @@ pub const WIN32_PACKAGE : String = "Ncrypt"
 /// `sizeof(BCryptBufferDesc)` (x64 bytes).
 /// Describes how the BCryptBufferDesc structure contains a set of generic Cryptography API: Next Generation (CNG) buffers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/ns-bcrypt-bcryptbufferdesc>
-pub const SIZEOF_BCryptBufferDesc : Int = 16
+pub const SIZEOF_BCryptBufferDesc : Int32 = 16
+
 ///|
 /// `sizeof(NCryptAlgorithmName)` (x64 bytes).
 /// Used to contain information about a CNG algorithm.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncryptalgorithmname>
-pub const SIZEOF_NCryptAlgorithmName : Int = 24
+pub const SIZEOF_NCryptAlgorithmName : Int32 = 24
+
 ///|
 /// `sizeof(NCryptKeyName)` (x64 bytes).
 /// Used to contain information about a CNG key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncryptkeyname>
-pub const SIZEOF_NCryptKeyName : Int = 24
+pub const SIZEOF_NCryptKeyName : Int32 = 24
+
 ///|
 /// `sizeof(NCryptProviderName)` (x64 bytes).
 /// Used to contain the name of a CNG key storage provider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncryptprovidername>
-pub const SIZEOF_NCryptProviderName : Int = 16
+pub const SIZEOF_NCryptProviderName : Int32 = 16
 
 ///|
 /// `offsetof(BCryptBufferDesc, ulVersion)` (x64 bytes).
-pub const OFF_BCryptBufferDesc_ulVersion : Int = 0
+pub const OFF_BCryptBufferDesc_ulVersion : Int32 = 0
+
 ///|
 /// `offsetof(BCryptBufferDesc, cBuffers)` (x64 bytes).
-pub const OFF_BCryptBufferDesc_cBuffers : Int = 4
+pub const OFF_BCryptBufferDesc_cBuffers : Int32 = 4
+
 ///|
 /// `offsetof(BCryptBufferDesc, pBuffers)` (x64 bytes).
-pub const OFF_BCryptBufferDesc_pBuffers : Int = 8
+pub const OFF_BCryptBufferDesc_pBuffers : Int32 = 8
+
 ///|
 /// `offsetof(NCryptAlgorithmName, pszName)` (x64 bytes).
-pub const OFF_NCryptAlgorithmName_pszName : Int = 0
+pub const OFF_NCryptAlgorithmName_pszName : Int32 = 0
+
 ///|
 /// `offsetof(NCryptAlgorithmName, dwClass)` (x64 bytes).
-pub const OFF_NCryptAlgorithmName_dwClass : Int = 8
+pub const OFF_NCryptAlgorithmName_dwClass : Int32 = 8
+
 ///|
 /// `offsetof(NCryptAlgorithmName, dwAlgOperations)` (x64 bytes).
-pub const OFF_NCryptAlgorithmName_dwAlgOperations : Int = 12
+pub const OFF_NCryptAlgorithmName_dwAlgOperations : Int32 = 12
+
 ///|
 /// `offsetof(NCryptAlgorithmName, dwFlags)` (x64 bytes).
-pub const OFF_NCryptAlgorithmName_dwFlags : Int = 16
+pub const OFF_NCryptAlgorithmName_dwFlags : Int32 = 16
+
 ///|
 /// `offsetof(NCryptKeyName, pszName)` (x64 bytes).
-pub const OFF_NCryptKeyName_pszName : Int = 0
+pub const OFF_NCryptKeyName_pszName : Int32 = 0
+
 ///|
 /// `offsetof(NCryptKeyName, pszAlgid)` (x64 bytes).
-pub const OFF_NCryptKeyName_pszAlgid : Int = 8
+pub const OFF_NCryptKeyName_pszAlgid : Int32 = 8
+
 ///|
 /// `offsetof(NCryptKeyName, dwLegacyKeySpec)` (x64 bytes).
-pub const OFF_NCryptKeyName_dwLegacyKeySpec : Int = 16
+pub const OFF_NCryptKeyName_dwLegacyKeySpec : Int32 = 16
+
 ///|
 /// `offsetof(NCryptKeyName, dwFlags)` (x64 bytes).
-pub const OFF_NCryptKeyName_dwFlags : Int = 20
+pub const OFF_NCryptKeyName_dwFlags : Int32 = 20
+
 ///|
 /// `offsetof(NCryptProviderName, pszName)` (x64 bytes).
-pub const OFF_NCryptProviderName_pszName : Int = 0
+pub const OFF_NCryptProviderName_pszName : Int32 = 0
+
 ///|
 /// `offsetof(NCryptProviderName, pszComment)` (x64 bytes).
-pub const OFF_NCryptProviderName_pszComment : Int = 8
+pub const OFF_NCryptProviderName_pszComment : Int32 = 8
 
 ///|
 /// Win32 API `NCryptCreatePersistedKey` (`ncrypt.dll`).
@@ -75,7 +90,14 @@ pub const OFF_NCryptProviderName_pszComment : Int = 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptcreatepersistedkey>
 #cfg(platform="windows")
 #borrow(ph_key)
-pub extern "C" fn n_crypt_create_persisted_key(h_provider : UInt64, ph_key : Bytes, psz_alg_id : UInt64, psz_key_name : UInt64, dw_legacy_key_spec : UInt32, dw_flags : UInt32) -> Int32 = "NCryptCreatePersistedKey"
+pub extern "C" fn n_crypt_create_persisted_key(
+  h_provider : UInt64,
+  ph_key : Bytes,
+  psz_alg_id : UInt64,
+  psz_key_name : UInt64,
+  dw_legacy_key_spec : UInt32,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptCreatePersistedKey"
 
 ///|
 /// Win32 API `NCryptDecrypt` (`ncrypt.dll`).
@@ -87,14 +109,26 @@ pub extern "C" fn n_crypt_create_persisted_key(h_provider : UInt64, ph_key : Byt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptdecrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
-pub extern "C" fn n_crypt_decrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptDecrypt"
+pub extern "C" fn n_crypt_decrypt(
+  h_key : UInt64,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  p_padding_info : UInt64,
+  pb_output : UInt64,
+  cb_output : UInt32,
+  pcb_result : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptDecrypt"
 
 ///|
 /// Win32 API `NCryptDeleteKey` (`ncrypt.dll`).
 /// Deletes a CNG key.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptdeletekey>
 #cfg(platform="windows")
-pub extern "C" fn n_crypt_delete_key(h_key : UInt64, dw_flags : UInt32) -> Int32 = "NCryptDeleteKey"
+pub extern "C" fn n_crypt_delete_key(
+  h_key : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptDeleteKey"
 
 ///|
 /// Win32 API `NCryptEncrypt` (`ncrypt.dll`).
@@ -106,7 +140,16 @@ pub extern "C" fn n_crypt_delete_key(h_key : UInt64, dw_flags : UInt32) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptencrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
-pub extern "C" fn n_crypt_encrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptEncrypt"
+pub extern "C" fn n_crypt_encrypt(
+  h_key : UInt64,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  p_padding_info : UInt64,
+  pb_output : UInt64,
+  cb_output : UInt32,
+  pcb_result : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptEncrypt"
 
 ///|
 /// Win32 API `NCryptEnumAlgorithms` (`ncrypt.dll`).
@@ -116,7 +159,13 @@ pub extern "C" fn n_crypt_encrypt(h_key : UInt64, pb_input : UInt64, cb_input : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptenumalgorithms>
 #cfg(platform="windows")
 #borrow(pdw_alg_count, pp_alg_list)
-pub extern "C" fn n_crypt_enum_algorithms(h_provider : UInt64, dw_alg_operations : UInt32, pdw_alg_count : Bytes, pp_alg_list : Bytes, dw_flags : UInt32) -> Int32 = "NCryptEnumAlgorithms"
+pub extern "C" fn n_crypt_enum_algorithms(
+  h_provider : UInt64,
+  dw_alg_operations : UInt32,
+  pdw_alg_count : Bytes,
+  pp_alg_list : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptEnumAlgorithms"
 
 ///|
 /// Win32 API `NCryptEnumKeys` (`ncrypt.dll`).
@@ -127,7 +176,13 @@ pub extern "C" fn n_crypt_enum_algorithms(h_provider : UInt64, dw_alg_operations
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptenumkeys>
 #cfg(platform="windows")
 #borrow(pp_key_name, pp_enum_state)
-pub extern "C" fn n_crypt_enum_keys(h_provider : UInt64, psz_scope : UInt64, pp_key_name : Bytes, pp_enum_state : Bytes, dw_flags : UInt32) -> Int32 = "NCryptEnumKeys"
+pub extern "C" fn n_crypt_enum_keys(
+  h_provider : UInt64,
+  psz_scope : UInt64,
+  pp_key_name : Bytes,
+  pp_enum_state : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptEnumKeys"
 
 ///|
 /// Win32 API `NCryptEnumStorageProviders` (`ncrypt.dll`).
@@ -137,7 +192,11 @@ pub extern "C" fn n_crypt_enum_keys(h_provider : UInt64, psz_scope : UInt64, pp_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptenumstorageproviders>
 #cfg(platform="windows")
 #borrow(pdw_provider_count, pp_provider_list)
-pub extern "C" fn n_crypt_enum_storage_providers(pdw_provider_count : Bytes, pp_provider_list : Bytes, dw_flags : UInt32) -> Int32 = "NCryptEnumStorageProviders"
+pub extern "C" fn n_crypt_enum_storage_providers(
+  pdw_provider_count : Bytes,
+  pp_provider_list : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptEnumStorageProviders"
 
 ///|
 /// Win32 API `NCryptExportKey` (`ncrypt.dll`).
@@ -149,14 +208,26 @@ pub extern "C" fn n_crypt_enum_storage_providers(pdw_provider_count : Bytes, pp_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptexportkey>
 #cfg(platform="windows")
 #borrow(pcb_result)
-pub extern "C" fn n_crypt_export_key(h_key : UInt64, h_export_key : UInt64, psz_blob_type : UInt64, p_parameter_list : UInt64, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptExportKey"
+pub extern "C" fn n_crypt_export_key(
+  h_key : UInt64,
+  h_export_key : UInt64,
+  psz_blob_type : UInt64,
+  p_parameter_list : UInt64,
+  pb_output : UInt64,
+  cb_output : UInt32,
+  pcb_result : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptExportKey"
 
 ///|
 /// Win32 API `NCryptFinalizeKey` (`ncrypt.dll`).
 /// Completes a CNG key storage key.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptfinalizekey>
 #cfg(platform="windows")
-pub extern "C" fn n_crypt_finalize_key(h_key : UInt64, dw_flags : UInt32) -> Int32 = "NCryptFinalizeKey"
+pub extern "C" fn n_crypt_finalize_key(
+  h_key : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptFinalizeKey"
 
 ///|
 /// Win32 API `NCryptFreeBuffer` (`ncrypt.dll`).
@@ -182,7 +253,14 @@ pub extern "C" fn n_crypt_free_object(h_object : UInt64) -> Int32 = "NCryptFreeO
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptgetproperty>
 #cfg(platform="windows")
 #borrow(pcb_result)
-pub extern "C" fn n_crypt_get_property(h_object : UInt64, psz_property : UInt64, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptGetProperty"
+pub extern "C" fn n_crypt_get_property(
+  h_object : UInt64,
+  psz_property : UInt64,
+  pb_output : UInt64,
+  cb_output : UInt32,
+  pcb_result : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptGetProperty"
 
 ///|
 /// Win32 API `NCryptImportKey` (`ncrypt.dll`).
@@ -194,7 +272,16 @@ pub extern "C" fn n_crypt_get_property(h_object : UInt64, psz_property : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptimportkey>
 #cfg(platform="windows")
 #borrow(ph_key)
-pub extern "C" fn n_crypt_import_key(h_provider : UInt64, h_import_key : UInt64, psz_blob_type : UInt64, p_parameter_list : UInt64, ph_key : Bytes, pb_data : UInt64, cb_data : UInt32, dw_flags : UInt32) -> Int32 = "NCryptImportKey"
+pub extern "C" fn n_crypt_import_key(
+  h_provider : UInt64,
+  h_import_key : UInt64,
+  psz_blob_type : UInt64,
+  p_parameter_list : UInt64,
+  ph_key : Bytes,
+  pb_data : UInt64,
+  cb_data : UInt32,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptImportKey"
 
 ///|
 /// Win32 API `NCryptIsAlgSupported` (`ncrypt.dll`).
@@ -202,7 +289,11 @@ pub extern "C" fn n_crypt_import_key(h_provider : UInt64, h_import_key : UInt64,
 /// - `psz_alg_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptisalgsupported>
 #cfg(platform="windows")
-pub extern "C" fn n_crypt_is_alg_supported(h_provider : UInt64, psz_alg_id : UInt64, dw_flags : UInt32) -> Int32 = "NCryptIsAlgSupported"
+pub extern "C" fn n_crypt_is_alg_supported(
+  h_provider : UInt64,
+  psz_alg_id : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptIsAlgSupported"
 
 ///|
 /// Win32 API `NCryptIsKeyHandle` (`ncrypt.dll`).
@@ -219,7 +310,13 @@ pub extern "C" fn n_crypt_is_key_handle(h_key : UInt64) -> Int32 = "NCryptIsKeyH
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptopenkey>
 #cfg(platform="windows")
 #borrow(ph_key)
-pub extern "C" fn n_crypt_open_key(h_provider : UInt64, ph_key : Bytes, psz_key_name : UInt64, dw_legacy_key_spec : UInt32, dw_flags : UInt32) -> Int32 = "NCryptOpenKey"
+pub extern "C" fn n_crypt_open_key(
+  h_provider : UInt64,
+  ph_key : Bytes,
+  psz_key_name : UInt64,
+  dw_legacy_key_spec : UInt32,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptOpenKey"
 
 ///|
 /// Win32 API `NCryptOpenStorageProvider` (`ncrypt.dll`).
@@ -229,7 +326,11 @@ pub extern "C" fn n_crypt_open_key(h_provider : UInt64, ph_key : Bytes, psz_key_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptopenstorageprovider>
 #cfg(platform="windows")
 #borrow(ph_provider)
-pub extern "C" fn n_crypt_open_storage_provider(ph_provider : Bytes, psz_provider_name : UInt64, dw_flags : UInt32) -> Int32 = "NCryptOpenStorageProvider"
+pub extern "C" fn n_crypt_open_storage_provider(
+  ph_provider : Bytes,
+  psz_provider_name : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptOpenStorageProvider"
 
 ///|
 /// Win32 API `NCryptSetProperty` (`ncrypt.dll`).
@@ -238,7 +339,13 @@ pub extern "C" fn n_crypt_open_storage_provider(ph_provider : Bytes, psz_provide
 /// - `pb_input`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptsetproperty>
 #cfg(platform="windows")
-pub extern "C" fn n_crypt_set_property(h_object : UInt64, psz_property : UInt64, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Int32 = "NCryptSetProperty"
+pub extern "C" fn n_crypt_set_property(
+  h_object : UInt64,
+  psz_property : UInt64,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptSetProperty"
 
 ///|
 /// Win32 API `NCryptSignHash` (`ncrypt.dll`).
@@ -250,7 +357,16 @@ pub extern "C" fn n_crypt_set_property(h_object : UInt64, psz_property : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptsignhash>
 #cfg(platform="windows")
 #borrow(pcb_result)
-pub extern "C" fn n_crypt_sign_hash(h_key : UInt64, p_padding_info : UInt64, pb_hash_value : UInt64, cb_hash_value : UInt32, pb_signature : UInt64, cb_signature : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptSignHash"
+pub extern "C" fn n_crypt_sign_hash(
+  h_key : UInt64,
+  p_padding_info : UInt64,
+  pb_hash_value : UInt64,
+  cb_hash_value : UInt32,
+  pb_signature : UInt64,
+  cb_signature : UInt32,
+  pcb_result : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptSignHash"
 
 ///|
 /// Win32 API `NCryptVerifySignature` (`ncrypt.dll`).
@@ -260,5 +376,12 @@ pub extern "C" fn n_crypt_sign_hash(h_key : UInt64, p_padding_info : UInt64, pb_
 /// - `pb_signature`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptverifysignature>
 #cfg(platform="windows")
-pub extern "C" fn n_crypt_verify_signature(h_key : UInt64, p_padding_info : UInt64, pb_hash_value : UInt64, cb_hash_value : UInt32, pb_signature : UInt64, cb_signature : UInt32, dw_flags : UInt32) -> Int32 = "NCryptVerifySignature"
-
+pub extern "C" fn n_crypt_verify_signature(
+  h_key : UInt64,
+  p_padding_info : UInt64,
+  pb_hash_value : UInt64,
+  cb_hash_value : UInt32,
+  pb_signature : UInt64,
+  cb_signature : UInt32,
+  dw_flags : UInt32,
+) -> Int32 = "NCryptVerifySignature"

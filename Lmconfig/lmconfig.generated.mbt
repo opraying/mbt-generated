@@ -15,7 +15,12 @@ pub const WIN32_PACKAGE : String = "Lmconfig"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmconfig/nf-lmconfig-netconfigget>
 #cfg(platform="windows")
 #borrow(bufptr)
-pub extern "C" fn net_config_get(server : UInt64, component : UInt64, parameter : UInt64, bufptr : Bytes) -> UInt32 = "NetConfigGet"
+pub extern "C" fn net_config_get(
+  server : UInt64,
+  component : UInt64,
+  parameter : UInt64,
+  bufptr : Bytes,
+) -> UInt32 = "NetConfigGet"
 
 ///|
 /// Win32 API `NetConfigGetAll` (`NETAPI32.dll`).
@@ -26,7 +31,11 @@ pub extern "C" fn net_config_get(server : UInt64, component : UInt64, parameter 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmconfig/nf-lmconfig-netconfiggetall>
 #cfg(platform="windows")
 #borrow(bufptr)
-pub extern "C" fn net_config_get_all(server : UInt64, component : UInt64, bufptr : Bytes) -> UInt32 = "NetConfigGetAll"
+pub extern "C" fn net_config_get_all(
+  server : UInt64,
+  component : UInt64,
+  bufptr : Bytes,
+) -> UInt32 = "NetConfigGetAll"
 
 ///|
 /// Win32 API `NetConfigSet` (`NETAPI32.dll`).
@@ -37,5 +46,12 @@ pub extern "C" fn net_config_get_all(server : UInt64, component : UInt64, bufptr
 /// - `buf`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmconfig/nf-lmconfig-netconfigset>
 #cfg(platform="windows")
-pub extern "C" fn net_config_set(server : UInt64, reserved1 : UInt64, component : UInt64, level : UInt32, reserved2 : UInt32, buf : UInt64, reserved3 : UInt32) -> UInt32 = "NetConfigSet"
-
+pub extern "C" fn net_config_set(
+  server : UInt64,
+  reserved1 : UInt64,
+  component : UInt64,
+  level : UInt32,
+  reserved2 : UInt32,
+  buf : UInt64,
+  reserved3 : UInt32,
+) -> UInt32 = "NetConfigSet"

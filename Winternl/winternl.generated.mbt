@@ -9,31 +9,37 @@ pub const WIN32_PACKAGE : String = "Winternl"
 /// `sizeof(STRING)` (x64 bytes).
 /// The ANSI_STRING structure defines a counted string used for ANSI strings.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-string>
-pub const SIZEOF_STRING : Int = 16
+pub const SIZEOF_STRING : Int32 = 16
+
 ///|
 /// `sizeof(UNICODE_STRING)` (x64 bytes).
 /// Used by various Local Security Authority (LSA) functions to specify a Unicode string.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/subauth/ns-subauth-unicode_string>
-pub const SIZEOF_UNICODE_STRING : Int = 16
+pub const SIZEOF_UNICODE_STRING : Int32 = 16
 
 ///|
 /// `offsetof(STRING, Length)` (x64 bytes).
-pub const OFF_STRING_Length : Int = 0
+pub const OFF_STRING_Length : Int32 = 0
+
 ///|
 /// `offsetof(STRING, MaximumLength)` (x64 bytes).
-pub const OFF_STRING_MaximumLength : Int = 2
+pub const OFF_STRING_MaximumLength : Int32 = 2
+
 ///|
 /// `offsetof(STRING, Buffer)` (x64 bytes).
-pub const OFF_STRING_Buffer : Int = 8
+pub const OFF_STRING_Buffer : Int32 = 8
+
 ///|
 /// `offsetof(UNICODE_STRING, Length)` (x64 bytes).
-pub const OFF_UNICODE_STRING_Length : Int = 0
+pub const OFF_UNICODE_STRING_Length : Int32 = 0
+
 ///|
 /// `offsetof(UNICODE_STRING, MaximumLength)` (x64 bytes).
-pub const OFF_UNICODE_STRING_MaximumLength : Int = 2
+pub const OFF_UNICODE_STRING_MaximumLength : Int32 = 2
+
 ///|
 /// `offsetof(UNICODE_STRING, Buffer)` (x64 bytes).
-pub const OFF_UNICODE_STRING_Buffer : Int = 8
+pub const OFF_UNICODE_STRING_Buffer : Int32 = 8
 
 ///|
 /// Win32 API `RtlCharToInteger` (`ntdll.dll`).
@@ -43,7 +49,11 @@ pub const OFF_UNICODE_STRING_Buffer : Int = 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlchartointeger>
 #cfg(platform="windows")
 #borrow(value)
-pub extern "C" fn rtl_char_to_integer(string : UInt64, base : UInt32, value : Bytes) -> Int32 = "RtlCharToInteger"
+pub extern "C" fn rtl_char_to_integer(
+  string : UInt64,
+  base : UInt32,
+  value : Bytes,
+) -> Int32 = "RtlCharToInteger"
 
 ///|
 /// Win32 API `RtlConvertSidToUnicodeString` (`ntdll.dll`).
@@ -52,7 +62,11 @@ pub extern "C" fn rtl_char_to_integer(string : UInt64, base : UInt32, value : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlconvertsidtounicodestring>
 #cfg(platform="windows")
 #borrow(unicode_string)
-pub extern "C" fn rtl_convert_sid_to_unicode_string(unicode_string : Bytes, sid : UInt64, allocate_destination_string : Byte) -> Int32 = "RtlConvertSidToUnicodeString"
+pub extern "C" fn rtl_convert_sid_to_unicode_string(
+  unicode_string : Bytes,
+  sid : UInt64,
+  allocate_destination_string : Byte,
+) -> Int32 = "RtlConvertSidToUnicodeString"
 
 ///|
 /// Win32 API `RtlFreeAnsiString` (`ntdll.dll`).
@@ -90,7 +104,11 @@ pub extern "C" fn rtl_free_unicode_string(unicode_string : Bytes) -> Unit = "Rtl
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlisnamelegaldos8dot3>
 #cfg(platform="windows")
 #borrow(name, oem_name)
-pub extern "C" fn rtl_is_name_legal_dos8_dot3(name : Bytes, oem_name : Bytes, name_contains_spaces : UInt64) -> Byte = "RtlIsNameLegalDOS8Dot3"
+pub extern "C" fn rtl_is_name_legal_dos8_dot3(
+  name : Bytes,
+  oem_name : Bytes,
+  name_contains_spaces : UInt64,
+) -> Byte = "RtlIsNameLegalDOS8Dot3"
 
 ///|
 /// Win32 API `RtlLocalTimeToSystemTime` (`ntdll.dll`).
@@ -100,7 +118,10 @@ pub extern "C" fn rtl_is_name_legal_dos8_dot3(name : Bytes, oem_name : Bytes, na
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtllocaltimetosystemtime>
 #cfg(platform="windows")
 #borrow(local_time, system_time)
-pub extern "C" fn rtl_local_time_to_system_time(local_time : Bytes, system_time : Bytes) -> Int32 = "RtlLocalTimeToSystemTime"
+pub extern "C" fn rtl_local_time_to_system_time(
+  local_time : Bytes,
+  system_time : Bytes,
+) -> Int32 = "RtlLocalTimeToSystemTime"
 
 ///|
 /// Win32 API `RtlNtStatusToDosError` (`ntdll.dll`).
@@ -117,7 +138,10 @@ pub extern "C" fn rtl_nt_status_to_dos_error(status : Int32) -> UInt32 = "RtlNtS
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtltimetosecondssince1970>
 #cfg(platform="windows")
 #borrow(time, elapsed_seconds)
-pub extern "C" fn rtl_time_to_seconds_since1970(time : Bytes, elapsed_seconds : Bytes) -> Byte = "RtlTimeToSecondsSince1970"
+pub extern "C" fn rtl_time_to_seconds_since1970(
+  time : Bytes,
+  elapsed_seconds : Bytes,
+) -> Byte = "RtlTimeToSecondsSince1970"
 
 ///|
 /// Win32 API `RtlUnicodeToMultiByteSize` (`ntdll.dll`).
@@ -127,7 +151,11 @@ pub extern "C" fn rtl_time_to_seconds_since1970(time : Bytes, elapsed_seconds : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlunicodetomultibytesize>
 #cfg(platform="windows")
 #borrow(bytes_in_multi_byte_string)
-pub extern "C" fn rtl_unicode_to_multi_byte_size(bytes_in_multi_byte_string : Bytes, unicode_string : UInt64, bytes_in_unicode_string : UInt32) -> Int32 = "RtlUnicodeToMultiByteSize"
+pub extern "C" fn rtl_unicode_to_multi_byte_size(
+  bytes_in_multi_byte_string : Bytes,
+  unicode_string : UInt64,
+  bytes_in_unicode_string : UInt32,
+) -> Int32 = "RtlUnicodeToMultiByteSize"
 
 ///|
 /// Win32 API `RtlUniform` (`ntdll.dll`).
@@ -137,4 +165,3 @@ pub extern "C" fn rtl_unicode_to_multi_byte_size(bytes_in_multi_byte_string : By
 #cfg(platform="windows")
 #borrow(seed)
 pub extern "C" fn rtl_uniform(seed : Bytes) -> UInt32 = "RtlUniform"
-

@@ -14,7 +14,13 @@ pub const WIN32_PACKAGE : String = "Lmsvc"
 /// - Docs: <https://learn.microsoft.com/windows/win32/NetMgmt/netservicecontrol>
 #cfg(platform="windows")
 #borrow(bufptr)
-pub extern "C" fn net_service_control(servername : UInt64, service : UInt64, opcode : UInt32, arg : UInt32, bufptr : Bytes) -> UInt32 = "NetServiceControl"
+pub extern "C" fn net_service_control(
+  servername : UInt64,
+  service : UInt64,
+  opcode : UInt32,
+  arg : UInt32,
+  bufptr : Bytes,
+) -> UInt32 = "NetServiceControl"
 
 ///|
 /// Win32 API `NetServiceEnum` (`NETAPI32.dll`).
@@ -27,7 +33,15 @@ pub extern "C" fn net_service_control(servername : UInt64, service : UInt64, opc
 /// - Docs: <https://learn.microsoft.com/windows/win32/NetMgmt/netserviceenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_service_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetServiceEnum"
+pub extern "C" fn net_service_enum(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  resume_handle : UInt64,
+) -> UInt32 = "NetServiceEnum"
 
 ///|
 /// Win32 API `NetServiceGetInfo` (`NETAPI32.dll`).
@@ -38,7 +52,12 @@ pub extern "C" fn net_service_enum(servername : UInt64, level : UInt32, bufptr :
 /// - Docs: <https://learn.microsoft.com/windows/win32/NetMgmt/netservicegetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
-pub extern "C" fn net_service_get_info(servername : UInt64, service : UInt64, level : UInt32, bufptr : Bytes) -> UInt32 = "NetServiceGetInfo"
+pub extern "C" fn net_service_get_info(
+  servername : UInt64,
+  service : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+) -> UInt32 = "NetServiceGetInfo"
 
 ///|
 /// Win32 API `NetServiceInstall` (`NETAPI32.dll`).
@@ -50,5 +69,10 @@ pub extern "C" fn net_service_get_info(servername : UInt64, service : UInt64, le
 /// - Docs: <https://learn.microsoft.com/windows/win32/NetMgmt/netserviceinstall>
 #cfg(platform="windows")
 #borrow(argv, bufptr)
-pub extern "C" fn net_service_install(servername : UInt64, service : UInt64, argc : UInt32, argv : Bytes, bufptr : Bytes) -> UInt32 = "NetServiceInstall"
-
+pub extern "C" fn net_service_install(
+  servername : UInt64,
+  service : UInt64,
+  argc : UInt32,
+  argv : Bytes,
+  bufptr : Bytes,
+) -> UInt32 = "NetServiceInstall"

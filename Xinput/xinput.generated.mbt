@@ -9,76 +9,95 @@ pub const WIN32_PACKAGE : String = "Xinput"
 /// `sizeof(XINPUT_BATTERY_INFORMATION)` (x64 bytes).
 /// Contains information on battery type and charge state.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_battery_information>
-pub const SIZEOF_XINPUT_BATTERY_INFORMATION : Int = 2
+pub const SIZEOF_XINPUT_BATTERY_INFORMATION : Int32 = 2
+
 ///|
 /// `sizeof(XINPUT_CAPABILITIES)` (x64 bytes).
 /// Describes the capabilities of a connected controller. The XInputGetCapabilities function returns XINPUT_CAPABILITIES.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_capabilities>
-pub const SIZEOF_XINPUT_CAPABILITIES : Int = 20
+pub const SIZEOF_XINPUT_CAPABILITIES : Int32 = 20
+
 ///|
 /// `sizeof(XINPUT_KEYSTROKE)` (x64 bytes).
 /// Specifies keystroke data returned by XInputGetKeystroke.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_keystroke>
-pub const SIZEOF_XINPUT_KEYSTROKE : Int = 8
+pub const SIZEOF_XINPUT_KEYSTROKE : Int32 = 8
+
 ///|
 /// `sizeof(XINPUT_STATE)` (x64 bytes).
 /// Represents the state of a controller.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_state>
-pub const SIZEOF_XINPUT_STATE : Int = 16
+pub const SIZEOF_XINPUT_STATE : Int32 = 16
+
 ///|
 /// `sizeof(XINPUT_VIBRATION)` (x64 bytes).
 /// Specifies motor speed levels for the vibration function of a controller.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_vibration>
-pub const SIZEOF_XINPUT_VIBRATION : Int = 4
+pub const SIZEOF_XINPUT_VIBRATION : Int32 = 4
 
 ///|
 /// `offsetof(XINPUT_BATTERY_INFORMATION, BatteryType)` (x64 bytes).
-pub const OFF_XINPUT_BATTERY_INFORMATION_BatteryType : Int = 0
+pub const OFF_XINPUT_BATTERY_INFORMATION_BatteryType : Int32 = 0
+
 ///|
 /// `offsetof(XINPUT_BATTERY_INFORMATION, BatteryLevel)` (x64 bytes).
-pub const OFF_XINPUT_BATTERY_INFORMATION_BatteryLevel : Int = 1
+pub const OFF_XINPUT_BATTERY_INFORMATION_BatteryLevel : Int32 = 1
+
 ///|
 /// `offsetof(XINPUT_CAPABILITIES, Type)` (x64 bytes).
-pub const OFF_XINPUT_CAPABILITIES_Type : Int = 0
+pub const OFF_XINPUT_CAPABILITIES_Type : Int32 = 0
+
 ///|
 /// `offsetof(XINPUT_CAPABILITIES, SubType)` (x64 bytes).
-pub const OFF_XINPUT_CAPABILITIES_SubType : Int = 1
+pub const OFF_XINPUT_CAPABILITIES_SubType : Int32 = 1
+
 ///|
 /// `offsetof(XINPUT_CAPABILITIES, Flags)` (x64 bytes).
-pub const OFF_XINPUT_CAPABILITIES_Flags : Int = 2
+pub const OFF_XINPUT_CAPABILITIES_Flags : Int32 = 2
+
 ///|
 /// `offsetof(XINPUT_CAPABILITIES, Gamepad)` (x64 bytes).
-pub const OFF_XINPUT_CAPABILITIES_Gamepad : Int = 4
+pub const OFF_XINPUT_CAPABILITIES_Gamepad : Int32 = 4
+
 ///|
 /// `offsetof(XINPUT_CAPABILITIES, Vibration)` (x64 bytes).
-pub const OFF_XINPUT_CAPABILITIES_Vibration : Int = 16
+pub const OFF_XINPUT_CAPABILITIES_Vibration : Int32 = 16
+
 ///|
 /// `offsetof(XINPUT_KEYSTROKE, VirtualKey)` (x64 bytes).
-pub const OFF_XINPUT_KEYSTROKE_VirtualKey : Int = 0
+pub const OFF_XINPUT_KEYSTROKE_VirtualKey : Int32 = 0
+
 ///|
 /// `offsetof(XINPUT_KEYSTROKE, Unicode)` (x64 bytes).
-pub const OFF_XINPUT_KEYSTROKE_Unicode : Int = 2
+pub const OFF_XINPUT_KEYSTROKE_Unicode : Int32 = 2
+
 ///|
 /// `offsetof(XINPUT_KEYSTROKE, Flags)` (x64 bytes).
-pub const OFF_XINPUT_KEYSTROKE_Flags : Int = 4
+pub const OFF_XINPUT_KEYSTROKE_Flags : Int32 = 4
+
 ///|
 /// `offsetof(XINPUT_KEYSTROKE, UserIndex)` (x64 bytes).
-pub const OFF_XINPUT_KEYSTROKE_UserIndex : Int = 6
+pub const OFF_XINPUT_KEYSTROKE_UserIndex : Int32 = 6
+
 ///|
 /// `offsetof(XINPUT_KEYSTROKE, HidCode)` (x64 bytes).
-pub const OFF_XINPUT_KEYSTROKE_HidCode : Int = 7
+pub const OFF_XINPUT_KEYSTROKE_HidCode : Int32 = 7
+
 ///|
 /// `offsetof(XINPUT_STATE, dwPacketNumber)` (x64 bytes).
-pub const OFF_XINPUT_STATE_dwPacketNumber : Int = 0
+pub const OFF_XINPUT_STATE_dwPacketNumber : Int32 = 0
+
 ///|
 /// `offsetof(XINPUT_STATE, Gamepad)` (x64 bytes).
-pub const OFF_XINPUT_STATE_Gamepad : Int = 4
+pub const OFF_XINPUT_STATE_Gamepad : Int32 = 4
+
 ///|
 /// `offsetof(XINPUT_VIBRATION, wLeftMotorSpeed)` (x64 bytes).
-pub const OFF_XINPUT_VIBRATION_wLeftMotorSpeed : Int = 0
+pub const OFF_XINPUT_VIBRATION_wLeftMotorSpeed : Int32 = 0
+
 ///|
 /// `offsetof(XINPUT_VIBRATION, wRightMotorSpeed)` (x64 bytes).
-pub const OFF_XINPUT_VIBRATION_wRightMotorSpeed : Int = 2
+pub const OFF_XINPUT_VIBRATION_wRightMotorSpeed : Int32 = 2
 
 ///|
 /// Win32 API `XInputEnable` (`xinput1_4.dll`).
@@ -96,7 +115,13 @@ pub extern "C" fn x_input_enable(enable : Int32) -> Unit = "XInputEnable"
 /// - `p_capture_count`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetaudiodeviceids>
 #cfg(platform="windows")
-pub extern "C" fn x_input_get_audio_device_ids(dw_user_index : UInt32, p_render_device_id : UInt64, p_render_count : UInt64, p_capture_device_id : UInt64, p_capture_count : UInt64) -> UInt32 = "XInputGetAudioDeviceIds"
+pub extern "C" fn x_input_get_audio_device_ids(
+  dw_user_index : UInt32,
+  p_render_device_id : UInt64,
+  p_render_count : UInt64,
+  p_capture_device_id : UInt64,
+  p_capture_count : UInt64,
+) -> UInt32 = "XInputGetAudioDeviceIds"
 
 ///|
 /// Win32 API `XInputGetBatteryInformation` (`xinput1_4.dll`).
@@ -105,7 +130,11 @@ pub extern "C" fn x_input_get_audio_device_ids(dw_user_index : UInt32, p_render_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetbatteryinformation>
 #cfg(platform="windows")
 #borrow(p_battery_information)
-pub extern "C" fn x_input_get_battery_information(dw_user_index : UInt32, dev_type : Byte, p_battery_information : Bytes) -> UInt32 = "XInputGetBatteryInformation"
+pub extern "C" fn x_input_get_battery_information(
+  dw_user_index : UInt32,
+  dev_type : Byte,
+  p_battery_information : Bytes,
+) -> UInt32 = "XInputGetBatteryInformation"
 
 ///|
 /// Win32 API `XInputGetCapabilities` (`xinput1_4.dll`).
@@ -114,7 +143,11 @@ pub extern "C" fn x_input_get_battery_information(dw_user_index : UInt32, dev_ty
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetcapabilities>
 #cfg(platform="windows")
 #borrow(p_capabilities)
-pub extern "C" fn x_input_get_capabilities(dw_user_index : UInt32, dw_flags : UInt32, p_capabilities : Bytes) -> UInt32 = "XInputGetCapabilities"
+pub extern "C" fn x_input_get_capabilities(
+  dw_user_index : UInt32,
+  dw_flags : UInt32,
+  p_capabilities : Bytes,
+) -> UInt32 = "XInputGetCapabilities"
 
 ///|
 /// Win32 API `XInputGetKeystroke` (`xinput1_4.dll`).
@@ -123,7 +156,11 @@ pub extern "C" fn x_input_get_capabilities(dw_user_index : UInt32, dw_flags : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetkeystroke>
 #cfg(platform="windows")
 #borrow(p_keystroke)
-pub extern "C" fn x_input_get_keystroke(dw_user_index : UInt32, dw_reserved : UInt32, p_keystroke : Bytes) -> UInt32 = "XInputGetKeystroke"
+pub extern "C" fn x_input_get_keystroke(
+  dw_user_index : UInt32,
+  dw_reserved : UInt32,
+  p_keystroke : Bytes,
+) -> UInt32 = "XInputGetKeystroke"
 
 ///|
 /// Win32 API `XInputGetState` (`xinput1_4.dll`).
@@ -132,7 +169,10 @@ pub extern "C" fn x_input_get_keystroke(dw_user_index : UInt32, dw_reserved : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetstate>
 #cfg(platform="windows")
 #borrow(p_state)
-pub extern "C" fn x_input_get_state(dw_user_index : UInt32, p_state : Bytes) -> UInt32 = "XInputGetState"
+pub extern "C" fn x_input_get_state(
+  dw_user_index : UInt32,
+  p_state : Bytes,
+) -> UInt32 = "XInputGetState"
 
 ///|
 /// Win32 API `XInputSetState` (`xinput1_4.dll`).
@@ -141,5 +181,7 @@ pub extern "C" fn x_input_get_state(dw_user_index : UInt32, p_state : Bytes) -> 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputsetstate>
 #cfg(platform="windows")
 #borrow(p_vibration)
-pub extern "C" fn x_input_set_state(dw_user_index : UInt32, p_vibration : Bytes) -> UInt32 = "XInputSetState"
-
+pub extern "C" fn x_input_set_state(
+  dw_user_index : UInt32,
+  p_vibration : Bytes,
+) -> UInt32 = "XInputSetState"

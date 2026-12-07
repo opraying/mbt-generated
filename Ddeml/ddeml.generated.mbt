@@ -10,7 +10,11 @@ pub const WIN32_PACKAGE : String = "Ddeml"
 /// Abandons the specified asynchronous transaction and releases all resources associated with the transaction.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeabandontransaction>
 #cfg(platform="windows")
-pub extern "C" fn dde_abandon_transaction(id_inst : UInt32, h_conv : UInt64, id_transaction : UInt32) -> Int32 = "DdeAbandonTransaction"
+pub extern "C" fn dde_abandon_transaction(
+  id_inst : UInt32,
+  h_conv : UInt64,
+  id_transaction : UInt32,
+) -> Int32 = "DdeAbandonTransaction"
 
 ///|
 /// Win32 API `DdeCmpStringHandles` (`USER32.dll`).
@@ -25,7 +29,11 @@ pub extern "C" fn dde_cmp_string_handles(hsz1 : UInt64, hsz2 : UInt64) -> Int32 
 /// - `psz`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecreatestringhandlew>
 #cfg(platform="windows")
-pub extern "C" fn dde_create_string_handle_w(id_inst : UInt32, psz : UInt64, i_code_page : Int32) -> UInt64 = "DdeCreateStringHandleW"
+pub extern "C" fn dde_create_string_handle_w(
+  id_inst : UInt32,
+  psz : UInt64,
+  i_code_page : Int32,
+) -> UInt64 = "DdeCreateStringHandleW"
 
 ///|
 /// Win32 API `DdeDisconnect` (`USER32.dll`).
@@ -46,7 +54,11 @@ pub extern "C" fn dde_disconnect_list(h_conv_list : UInt64) -> Int32 = "DdeDisco
 /// Enables or disables transactions for a specific conversation or for all conversations currently established by the calling application.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeenablecallback>
 #cfg(platform="windows")
-pub extern "C" fn dde_enable_callback(id_inst : UInt32, h_conv : UInt64, w_cmd : UInt32) -> Int32 = "DdeEnableCallback"
+pub extern "C" fn dde_enable_callback(
+  id_inst : UInt32,
+  h_conv : UInt64,
+  w_cmd : UInt32,
+) -> Int32 = "DdeEnableCallback"
 
 ///|
 /// Win32 API `DdeFreeDataHandle` (`USER32.dll`).
@@ -60,7 +72,10 @@ pub extern "C" fn dde_free_data_handle(h_data : UInt64) -> Int32 = "DdeFreeDataH
 /// Frees a string handle in the calling application.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddefreestringhandle>
 #cfg(platform="windows")
-pub extern "C" fn dde_free_string_handle(id_inst : UInt32, hsz : UInt64) -> Int32 = "DdeFreeStringHandle"
+pub extern "C" fn dde_free_string_handle(
+  id_inst : UInt32,
+  hsz : UInt64,
+) -> Int32 = "DdeFreeStringHandle"
 
 ///|
 /// Win32 API `DdeGetLastError` (`USER32.dll`).
@@ -81,7 +96,10 @@ pub extern "C" fn dde_impersonate_client_sys(h_conv : UInt64) -> Int32 = "DdeImp
 /// Increments the usage count associated with the specified handle.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddekeepstringhandle>
 #cfg(platform="windows")
-pub extern "C" fn dde_keep_string_handle(id_inst : UInt32, hsz : UInt64) -> Int32 = "DdeKeepStringHandle"
+pub extern "C" fn dde_keep_string_handle(
+  id_inst : UInt32,
+  hsz : UInt64,
+) -> Int32 = "DdeKeepStringHandle"
 
 ///|
 /// Win32 API `DdeQueryStringW` (`USER32.dll`).
@@ -89,7 +107,13 @@ pub extern "C" fn dde_keep_string_handle(id_inst : UInt32, hsz : UInt64) -> Int3
 /// - `psz`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddequerystringw>
 #cfg(platform="windows")
-pub extern "C" fn dde_query_string_w(id_inst : UInt32, hsz : UInt64, psz : UInt64, cch_max : UInt32, i_code_page : Int32) -> UInt32 = "DdeQueryStringW"
+pub extern "C" fn dde_query_string_w(
+  id_inst : UInt32,
+  hsz : UInt64,
+  psz : UInt64,
+  cch_max : UInt32,
+  i_code_page : Int32,
+) -> UInt32 = "DdeQueryStringW"
 
 ///|
 /// Win32 API `DdeReconnect` (`USER32.dll`).
@@ -119,14 +143,17 @@ pub extern "C" fn dde_uninitialize(id_inst : UInt32) -> Int32 = "DdeUninitialize
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeimpersonateclient>
 #cfg(platform="windows")
-pub fn dde_impersonate_client(conv : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn dde_impersonate_client(
+  conv : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(dde_impersonate_client_sys(conv))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn dde_impersonate_client(conv : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn dde_impersonate_client(
+  conv : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(conv)
   @Win32Runtime.raise_not_implemented()
 }
-

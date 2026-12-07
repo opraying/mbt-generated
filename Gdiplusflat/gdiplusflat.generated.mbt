@@ -7,21 +7,23 @@ pub const WIN32_PACKAGE : String = "Gdiplusflat"
 
 ///|
 /// `sizeof(EncoderParameters)` (x64 bytes).
-pub const SIZEOF_EncoderParameters : Int = 40
+pub const SIZEOF_EncoderParameters : Int32 = 40
 
 ///|
 /// `offsetof(EncoderParameters, Count)` (x64 bytes).
-pub const OFF_EncoderParameters_Count : Int = 0
+pub const OFF_EncoderParameters_Count : Int32 = 0
+
 ///|
 /// `offsetof(EncoderParameters, Parameter)` (x64 bytes).
-pub const OFF_EncoderParameters_Parameter : Int = 8
+pub const OFF_EncoderParameters_Parameter : Int32 = 8
 
 ///|
 /// Fixed inline array length of `EncoderParameters.Parameter`.
-pub const LEN_EncoderParameters_Parameter : Int = 1
+pub const LEN_EncoderParameters_Parameter : Int32 = 1
+
 ///|
 /// Element byte size of `EncoderParameters.Parameter`.
-pub const ELEM_SIZE_EncoderParameters_Parameter : Int = 32
+pub const ELEM_SIZE_EncoderParameters_Parameter : Int32 = 32
 
 ///|
 /// Win32 API `GdipBitmapGetPixel` (`gdiplus.dll`).
@@ -29,7 +31,12 @@ pub const ELEM_SIZE_EncoderParameters_Parameter : Int = 32
 /// - `color`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(bitmap, color)
-pub extern "C" fn gdip_bitmap_get_pixel(bitmap : Bytes, x : Int32, y : Int32, color : Bytes) -> Int32 = "GdipBitmapGetPixel"
+pub extern "C" fn gdip_bitmap_get_pixel(
+  bitmap : Bytes,
+  x : Int32,
+  y : Int32,
+  color : Bytes,
+) -> Int32 = "GdipBitmapGetPixel"
 
 ///|
 /// Win32 API `GdipCreateBitmapFromFile` (`gdiplus.dll`).
@@ -37,7 +44,10 @@ pub extern "C" fn gdip_bitmap_get_pixel(bitmap : Bytes, x : Int32, y : Int32, co
 /// - `bitmap`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(bitmap)
-pub extern "C" fn gdip_create_bitmap_from_file(filename : UInt64, bitmap : Bytes) -> Int32 = "GdipCreateBitmapFromFile"
+pub extern "C" fn gdip_create_bitmap_from_file(
+  filename : UInt64,
+  bitmap : Bytes,
+) -> Int32 = "GdipCreateBitmapFromFile"
 
 ///|
 /// Win32 API `GdipCreateFromHDC` (`gdiplus.dll`).
@@ -51,14 +61,22 @@ pub extern "C" fn gdip_create_from_hdc(hdc : UInt64, graphics : Bytes) -> Int32 
 /// - `pen`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pen)
-pub extern "C" fn gdip_create_pen1(color : UInt32, width : Float, unit : Int32, pen : Bytes) -> Int32 = "GdipCreatePen1"
+pub extern "C" fn gdip_create_pen1(
+  color : UInt32,
+  width : Float,
+  unit : Int32,
+  pen : Bytes,
+) -> Int32 = "GdipCreatePen1"
 
 ///|
 /// Win32 API `GdipCreateSolidFill` (`gdiplus.dll`).
 /// - `brush`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(brush)
-pub extern "C" fn gdip_create_solid_fill(color : UInt32, brush : Bytes) -> Int32 = "GdipCreateSolidFill"
+pub extern "C" fn gdip_create_solid_fill(
+  color : UInt32,
+  brush : Bytes,
+) -> Int32 = "GdipCreateSolidFill"
 
 ///|
 /// Win32 API `GdipDeleteBrush` (`gdiplus.dll`).
@@ -94,7 +112,14 @@ pub extern "C" fn gdip_dispose_image(image : Bytes) -> Int32 = "GdipDisposeImage
 /// - `image`: `*GpImage` (buffer)
 #cfg(platform="windows")
 #borrow(graphics, image)
-pub extern "C" fn gdip_draw_image_rect(graphics : Bytes, image : Bytes, x : Float, y : Float, width : Float, height : Float) -> Int32 = "GdipDrawImageRect"
+pub extern "C" fn gdip_draw_image_rect(
+  graphics : Bytes,
+  image : Bytes,
+  x : Float,
+  y : Float,
+  width : Float,
+  height : Float,
+) -> Int32 = "GdipDrawImageRect"
 
 ///|
 /// Win32 API `GdipDrawRectangle` (`gdiplus.dll`).
@@ -102,7 +127,14 @@ pub extern "C" fn gdip_draw_image_rect(graphics : Bytes, image : Bytes, x : Floa
 /// - `pen`: `*GpPen` (buffer)
 #cfg(platform="windows")
 #borrow(graphics, pen)
-pub extern "C" fn gdip_draw_rectangle(graphics : Bytes, pen : Bytes, x : Float, y : Float, width : Float, height : Float) -> Int32 = "GdipDrawRectangle"
+pub extern "C" fn gdip_draw_rectangle(
+  graphics : Bytes,
+  pen : Bytes,
+  x : Float,
+  y : Float,
+  width : Float,
+  height : Float,
+) -> Int32 = "GdipDrawRectangle"
 
 ///|
 /// Win32 API `GdipFillRectangle` (`gdiplus.dll`).
@@ -110,7 +142,14 @@ pub extern "C" fn gdip_draw_rectangle(graphics : Bytes, pen : Bytes, x : Float, 
 /// - `brush`: `*GpBrush` (buffer)
 #cfg(platform="windows")
 #borrow(graphics, brush)
-pub extern "C" fn gdip_fill_rectangle(graphics : Bytes, brush : Bytes, x : Float, y : Float, width : Float, height : Float) -> Int32 = "GdipFillRectangle"
+pub extern "C" fn gdip_fill_rectangle(
+  graphics : Bytes,
+  brush : Bytes,
+  x : Float,
+  y : Float,
+  width : Float,
+  height : Float,
+) -> Int32 = "GdipFillRectangle"
 
 ///|
 /// Win32 API `GdipFlush` (`gdiplus.dll`).
@@ -125,7 +164,10 @@ pub extern "C" fn gdip_flush(graphics : Bytes, intention : Int32) -> Int32 = "Gd
 /// - `graphics`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(image, graphics)
-pub extern "C" fn gdip_get_image_graphics_context(image : Bytes, graphics : Bytes) -> Int32 = "GdipGetImageGraphicsContext"
+pub extern "C" fn gdip_get_image_graphics_context(
+  image : Bytes,
+  graphics : Bytes,
+) -> Int32 = "GdipGetImageGraphicsContext"
 
 ///|
 /// Win32 API `GdipGetImageHeight` (`gdiplus.dll`).
@@ -148,7 +190,10 @@ pub extern "C" fn gdip_get_image_width(image : Bytes, width : Bytes) -> Int32 = 
 /// - `graphics`: `*GpGraphics` (buffer)
 #cfg(platform="windows")
 #borrow(graphics)
-pub extern "C" fn gdip_graphics_clear(graphics : Bytes, color : UInt32) -> Int32 = "GdipGraphicsClear"
+pub extern "C" fn gdip_graphics_clear(
+  graphics : Bytes,
+  color : UInt32,
+) -> Int32 = "GdipGraphicsClear"
 
 ///|
 /// Win32 API `GdipLoadImageFromFile` (`gdiplus.dll`).
@@ -156,7 +201,10 @@ pub extern "C" fn gdip_graphics_clear(graphics : Bytes, color : UInt32) -> Int32
 /// - `image`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(image)
-pub extern "C" fn gdip_load_image_from_file(filename : UInt64, image : Bytes) -> Int32 = "GdipLoadImageFromFile"
+pub extern "C" fn gdip_load_image_from_file(
+  filename : UInt64,
+  image : Bytes,
+) -> Int32 = "GdipLoadImageFromFile"
 
 ///|
 /// Win32 API `GdipSaveImageToFile` (`gdiplus.dll`).
@@ -166,12 +214,19 @@ pub extern "C" fn gdip_load_image_from_file(filename : UInt64, image : Bytes) ->
 /// - `encoder_params`: `*EncoderParameters` (buffer)
 #cfg(platform="windows")
 #borrow(image, clsid_encoder, encoder_params)
-pub extern "C" fn gdip_save_image_to_file(image : Bytes, filename : UInt64, clsid_encoder : Bytes, encoder_params : Bytes) -> Int32 = "GdipSaveImageToFile"
+pub extern "C" fn gdip_save_image_to_file(
+  image : Bytes,
+  filename : UInt64,
+  clsid_encoder : Bytes,
+  encoder_params : Bytes,
+) -> Int32 = "GdipSaveImageToFile"
 
 ///|
 /// Win32 API `GdipSetSmoothingMode` (`gdiplus.dll`).
 /// - `graphics`: `*GpGraphics` (buffer)
 #cfg(platform="windows")
 #borrow(graphics)
-pub extern "C" fn gdip_set_smoothing_mode(graphics : Bytes, smoothing_mode : Int32) -> Int32 = "GdipSetSmoothingMode"
-
+pub extern "C" fn gdip_set_smoothing_mode(
+  graphics : Bytes,
+  smoothing_mode : Int32,
+) -> Int32 = "GdipSetSmoothingMode"

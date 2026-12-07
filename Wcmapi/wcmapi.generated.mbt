@@ -9,41 +9,49 @@ pub const WIN32_PACKAGE : String = "Wcmapi"
 /// `sizeof(NL_NETWORK_CONNECTIVITY_HINT)` (x64 bytes).
 /// Describes a level of network connectivity, the usage charge for a network connection, and other members reflecting cost factors.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nldef/ns-nldef-nl_network_connectivity_hint>
-pub const SIZEOF_NL_NETWORK_CONNECTIVITY_HINT : Int = 12
+pub const SIZEOF_NL_NETWORK_CONNECTIVITY_HINT : Int32 = 12
+
 ///|
 /// `sizeof(WCM_PROFILE_INFO_LIST)` (x64 bytes).
 /// Contains a list of profiles in preferred order.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/ns-wcmapi-wcm_profile_info_list>
-pub const SIZEOF_WCM_PROFILE_INFO_LIST : Int = 536
+pub const SIZEOF_WCM_PROFILE_INFO_LIST : Int32 = 536
 
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, ConnectivityLevel)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityLevel : Int = 0
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityLevel : Int32 = 0
+
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, ConnectivityCost)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityCost : Int = 4
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityCost : Int32 = 4
+
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, ApproachingDataLimit)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ApproachingDataLimit : Int = 8
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ApproachingDataLimit : Int32 = 8
+
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, OverDataLimit)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_OverDataLimit : Int = 9
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_OverDataLimit : Int32 = 9
+
 ///|
 /// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, Roaming)` (x64 bytes).
-pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int = 10
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int32 = 10
+
 ///|
 /// `offsetof(WCM_PROFILE_INFO_LIST, dwNumberOfItems)` (x64 bytes).
-pub const OFF_WCM_PROFILE_INFO_LIST_dwNumberOfItems : Int = 0
+pub const OFF_WCM_PROFILE_INFO_LIST_dwNumberOfItems : Int32 = 0
+
 ///|
 /// `offsetof(WCM_PROFILE_INFO_LIST, ProfileInfo)` (x64 bytes).
-pub const OFF_WCM_PROFILE_INFO_LIST_ProfileInfo : Int = 4
+pub const OFF_WCM_PROFILE_INFO_LIST_ProfileInfo : Int32 = 4
 
 ///|
 /// Fixed inline array length of `WCM_PROFILE_INFO_LIST.ProfileInfo`.
-pub const LEN_WCM_PROFILE_INFO_LIST_ProfileInfo : Int = 1
+pub const LEN_WCM_PROFILE_INFO_LIST_ProfileInfo : Int32 = 1
+
 ///|
 /// Element byte size of `WCM_PROFILE_INFO_LIST.ProfileInfo`.
-pub const ELEM_SIZE_WCM_PROFILE_INFO_LIST_ProfileInfo : Int = 532
+pub const ELEM_SIZE_WCM_PROFILE_INFO_LIST_ProfileInfo : Int32 = 532
 
 ///|
 /// Win32 API `GetNetworkConnectivityHint` (`IPHLPAPI.dll`).
@@ -52,7 +60,9 @@ pub const ELEM_SIZE_WCM_PROFILE_INFO_LIST_ProfileInfo : Int = 532
 /// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhint>
 #cfg(platform="windows")
-pub fn get_network_connectivity_hint(connectivity_hint : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_network_connectivity_hint(
+  connectivity_hint : Bytes,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   if lazy_get_network_connectivity_hint_ready() == 0 {
     raise @Win32Runtime.requires_windows("GetNetworkConnectivityHint", 19041)
   }
@@ -61,12 +71,14 @@ pub fn get_network_connectivity_hint(connectivity_hint : Bytes) -> UInt32 raise 
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_get_network_connectivity_hint_ready() -> Int = "win32_lazy_Wcmapi_GetNetworkConnectivityHint_ready"
+extern "C" fn lazy_get_network_connectivity_hint_ready() -> Int32 = "win32_lazy_Wcmapi_GetNetworkConnectivityHint_ready"
 
 ///|
 #cfg(platform="windows")
 #borrow(connectivity_hint)
-extern "C" fn lazy_get_network_connectivity_hint(connectivity_hint : Bytes) -> UInt32 = "win32_lazy_Wcmapi_GetNetworkConnectivityHint"
+extern "C" fn lazy_get_network_connectivity_hint(
+  connectivity_hint : Bytes,
+) -> UInt32 = "win32_lazy_Wcmapi_GetNetworkConnectivityHint"
 
 ///|
 /// Whether `GetNetworkConnectivityHint` is available on the running Windows.
@@ -82,21 +94,31 @@ pub fn get_network_connectivity_hint_available() -> Bool {
 /// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhintforinterface>
 #cfg(platform="windows")
-pub fn get_network_connectivity_hint_for_interface(interface_index : UInt32, connectivity_hint : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_network_connectivity_hint_for_interface(
+  interface_index : UInt32,
+  connectivity_hint : Bytes,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   if lazy_get_network_connectivity_hint_for_interface_ready() == 0 {
-    raise @Win32Runtime.requires_windows("GetNetworkConnectivityHintForInterface", 19041)
+    raise @Win32Runtime.requires_windows(
+      "GetNetworkConnectivityHintForInterface", 19041,
+    )
   }
-  lazy_get_network_connectivity_hint_for_interface(interface_index, connectivity_hint)
+  lazy_get_network_connectivity_hint_for_interface(
+    interface_index, connectivity_hint,
+  )
 }
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_get_network_connectivity_hint_for_interface_ready() -> Int = "win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_ready"
+extern "C" fn lazy_get_network_connectivity_hint_for_interface_ready() -> Int32 = "win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_ready"
 
 ///|
 #cfg(platform="windows")
 #borrow(connectivity_hint)
-extern "C" fn lazy_get_network_connectivity_hint_for_interface(interface_index : UInt32, connectivity_hint : Bytes) -> UInt32 = "win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface"
+extern "C" fn lazy_get_network_connectivity_hint_for_interface(
+  interface_index : UInt32,
+  connectivity_hint : Bytes,
+) -> UInt32 = "win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface"
 
 ///|
 /// Whether `GetNetworkConnectivityHintForInterface` is available on the running Windows.
@@ -114,21 +136,35 @@ pub fn get_network_connectivity_hint_for_interface_available() -> Bool {
 /// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-notifynetworkconnectivityhintchange>
 #cfg(platform="windows")
-pub fn notify_network_connectivity_hint_change(callback : UInt64, caller_context : UInt64, initial_notification : Byte, notification_handle : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn notify_network_connectivity_hint_change(
+  callback : UInt64,
+  caller_context : UInt64,
+  initial_notification : Byte,
+  notification_handle : Bytes,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   if lazy_notify_network_connectivity_hint_change_ready() == 0 {
-    raise @Win32Runtime.requires_windows("NotifyNetworkConnectivityHintChange", 19041)
+    raise @Win32Runtime.requires_windows(
+      "NotifyNetworkConnectivityHintChange", 19041,
+    )
   }
-  lazy_notify_network_connectivity_hint_change(callback, caller_context, initial_notification, notification_handle)
+  lazy_notify_network_connectivity_hint_change(
+    callback, caller_context, initial_notification, notification_handle,
+  )
 }
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_notify_network_connectivity_hint_change_ready() -> Int = "win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_ready"
+extern "C" fn lazy_notify_network_connectivity_hint_change_ready() -> Int32 = "win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_ready"
 
 ///|
 #cfg(platform="windows")
 #borrow(notification_handle)
-extern "C" fn lazy_notify_network_connectivity_hint_change(callback : UInt64, caller_context : UInt64, initial_notification : Byte, notification_handle : Bytes) -> UInt32 = "win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange"
+extern "C" fn lazy_notify_network_connectivity_hint_change(
+  callback : UInt64,
+  caller_context : UInt64,
+  initial_notification : Byte,
+  notification_handle : Bytes,
+) -> UInt32 = "win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange"
 
 ///|
 /// Whether `NotifyNetworkConnectivityHintChange` is available on the running Windows.
@@ -145,7 +181,10 @@ pub fn notify_network_connectivity_hint_change_available() -> Bool {
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ondemandconnroutehelper/nf-ondemandconnroutehelper-ondemandgetroutinghint>
 #cfg(platform="windows")
 #borrow(interface_index)
-pub extern "C" fn on_demand_get_routing_hint(destination_host_name : UInt64, interface_index : Bytes) -> Int32 = "OnDemandGetRoutingHint"
+pub extern "C" fn on_demand_get_routing_hint(
+  destination_host_name : UInt64,
+  interface_index : Bytes,
+) -> Int32 = "OnDemandGetRoutingHint"
 
 ///|
 /// Win32 API `OnDemandRegisterNotification` (`OnDemandConnRouteHelper.dll`).
@@ -156,14 +195,20 @@ pub extern "C" fn on_demand_get_routing_hint(destination_host_name : UInt64, int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ondemandconnroutehelper/nf-ondemandconnroutehelper-ondemandregisternotification>
 #cfg(platform="windows")
 #borrow(registration_handle)
-pub extern "C" fn on_demand_register_notification(callback : UInt64, callback_context : UInt64, registration_handle : Bytes) -> Int32 = "OnDemandRegisterNotification"
+pub extern "C" fn on_demand_register_notification(
+  callback : UInt64,
+  callback_context : UInt64,
+  registration_handle : Bytes,
+) -> Int32 = "OnDemandRegisterNotification"
 
 ///|
 /// Win32 API `OnDemandUnRegisterNotification` (`OnDemandConnRouteHelper.dll`).
 /// The OnDemandUnregisterNotification function allows an application to unregister for notifications and clean up resources.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ondemandconnroutehelper/nf-ondemandconnroutehelper-ondemandunregisternotification>
 #cfg(platform="windows")
-pub extern "C" fn on_demand_un_register_notification(registration_handle : UInt64) -> Int32 = "OnDemandUnRegisterNotification"
+pub extern "C" fn on_demand_un_register_notification(
+  registration_handle : UInt64,
+) -> Int32 = "OnDemandUnRegisterNotification"
 
 ///|
 /// Win32 API `WcmFreeMemory` (`wcmapi.dll`).
@@ -181,7 +226,10 @@ pub extern "C" fn wcm_free_memory(p_memory : UInt64) -> Unit = "WcmFreeMemory"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmgetprofilelist>
 #cfg(platform="windows")
 #borrow(pp_profile_list)
-pub extern "C" fn wcm_get_profile_list(p_reserved : UInt64, pp_profile_list : Bytes) -> UInt32 = "WcmGetProfileList"
+pub extern "C" fn wcm_get_profile_list(
+  p_reserved : UInt64,
+  pp_profile_list : Bytes,
+) -> UInt32 = "WcmGetProfileList"
 
 ///|
 /// Win32 API `WcmQueryProperty` (`wcmapi.dll`).
@@ -194,7 +242,14 @@ pub extern "C" fn wcm_get_profile_list(p_reserved : UInt64, pp_profile_list : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmqueryproperty>
 #cfg(platform="windows")
 #borrow(pdw_data_size, pp_data)
-pub extern "C" fn wcm_query_property(p_interface : UInt64, str_profile_name : UInt64, property : Int32, p_reserved : UInt64, pdw_data_size : Bytes, pp_data : Bytes) -> UInt32 = "WcmQueryProperty"
+pub extern "C" fn wcm_query_property(
+  p_interface : UInt64,
+  str_profile_name : UInt64,
+  property : Int32,
+  p_reserved : UInt64,
+  pdw_data_size : Bytes,
+  pp_data : Bytes,
+) -> UInt32 = "WcmQueryProperty"
 
 ///|
 /// Win32 API `WcmSetProfileList` (`wcmapi.dll`).
@@ -204,7 +259,12 @@ pub extern "C" fn wcm_query_property(p_interface : UInt64, str_profile_name : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmsetprofilelist>
 #cfg(platform="windows")
 #borrow(p_profile_list)
-pub extern "C" fn wcm_set_profile_list(p_profile_list : Bytes, dw_position : UInt32, f_ignore_unknown_profiles : Int32, p_reserved : UInt64) -> UInt32 = "WcmSetProfileList"
+pub extern "C" fn wcm_set_profile_list(
+  p_profile_list : Bytes,
+  dw_position : UInt32,
+  f_ignore_unknown_profiles : Int32,
+  p_reserved : UInt64,
+) -> UInt32 = "WcmSetProfileList"
 
 ///|
 /// Win32 API `WcmSetProperty` (`wcmapi.dll`).
@@ -215,5 +275,11 @@ pub extern "C" fn wcm_set_profile_list(p_profile_list : Bytes, dw_position : UIn
 /// - `pb_data`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmsetproperty>
 #cfg(platform="windows")
-pub extern "C" fn wcm_set_property(p_interface : UInt64, str_profile_name : UInt64, property : Int32, p_reserved : UInt64, dw_data_size : UInt32, pb_data : UInt64) -> UInt32 = "WcmSetProperty"
-
+pub extern "C" fn wcm_set_property(
+  p_interface : UInt64,
+  str_profile_name : UInt64,
+  property : Int32,
+  p_reserved : UInt64,
+  dw_data_size : UInt32,
+  pb_data : UInt64,
+) -> UInt32 = "WcmSetProperty"

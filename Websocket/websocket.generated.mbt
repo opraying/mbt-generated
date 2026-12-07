@@ -9,43 +9,53 @@ pub const WIN32_PACKAGE : String = "Websocket"
 /// `sizeof(WEB_SOCKET_BUFFER)` (x64 bytes).
 /// Contains data for a specific WebSocket action.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/websocket/ns-websocket-web_socket_buffer>
-pub const SIZEOF_WEB_SOCKET_BUFFER : Int = 16
+pub const SIZEOF_WEB_SOCKET_BUFFER : Int32 = 16
+
 ///|
 /// `sizeof(WEB_SOCKET_PROPERTY)` (x64 bytes).
 /// Contains a single WebSocket property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/websocket/ns-websocket-web_socket_property>
-pub const SIZEOF_WEB_SOCKET_PROPERTY : Int = 24
+pub const SIZEOF_WEB_SOCKET_PROPERTY : Int32 = 24
 
 ///|
 /// `offsetof(WEB_SOCKET_BUFFER, CloseStatus)` (x64 bytes).
-pub const OFF_WEB_SOCKET_BUFFER_CloseStatus : Int = 0
+pub const OFF_WEB_SOCKET_BUFFER_CloseStatus : Int32 = 0
+
 ///|
 /// `offsetof(WEB_SOCKET_BUFFER, Data)` (x64 bytes).
-pub const OFF_WEB_SOCKET_BUFFER_Data : Int = 0
+pub const OFF_WEB_SOCKET_BUFFER_Data : Int32 = 0
+
 ///|
 /// `offsetof(WEB_SOCKET_BUFFER, pbBuffer)` (x64 bytes).
-pub const OFF_WEB_SOCKET_BUFFER_pbBuffer : Int = 0
+pub const OFF_WEB_SOCKET_BUFFER_pbBuffer : Int32 = 0
+
 ///|
 /// `offsetof(WEB_SOCKET_BUFFER, pbReason)` (x64 bytes).
-pub const OFF_WEB_SOCKET_BUFFER_pbReason : Int = 0
+pub const OFF_WEB_SOCKET_BUFFER_pbReason : Int32 = 0
+
 ///|
 /// `offsetof(WEB_SOCKET_BUFFER, ulBufferLength)` (x64 bytes).
-pub const OFF_WEB_SOCKET_BUFFER_ulBufferLength : Int = 8
+pub const OFF_WEB_SOCKET_BUFFER_ulBufferLength : Int32 = 8
+
 ///|
 /// `offsetof(WEB_SOCKET_BUFFER, ulReasonLength)` (x64 bytes).
-pub const OFF_WEB_SOCKET_BUFFER_ulReasonLength : Int = 8
+pub const OFF_WEB_SOCKET_BUFFER_ulReasonLength : Int32 = 8
+
 ///|
 /// `offsetof(WEB_SOCKET_BUFFER, usStatus)` (x64 bytes).
-pub const OFF_WEB_SOCKET_BUFFER_usStatus : Int = 12
+pub const OFF_WEB_SOCKET_BUFFER_usStatus : Int32 = 12
+
 ///|
 /// `offsetof(WEB_SOCKET_PROPERTY, Type)` (x64 bytes).
-pub const OFF_WEB_SOCKET_PROPERTY_Type : Int = 0
+pub const OFF_WEB_SOCKET_PROPERTY_Type : Int32 = 0
+
 ///|
 /// `offsetof(WEB_SOCKET_PROPERTY, pvValue)` (x64 bytes).
-pub const OFF_WEB_SOCKET_PROPERTY_pvValue : Int = 8
+pub const OFF_WEB_SOCKET_PROPERTY_pvValue : Int32 = 8
+
 ///|
 /// `offsetof(WEB_SOCKET_PROPERTY, ulValueSize)` (x64 bytes).
-pub const OFF_WEB_SOCKET_PROPERTY_ulValueSize : Int = 16
+pub const OFF_WEB_SOCKET_PROPERTY_ulValueSize : Int32 = 16
 
 ///|
 /// Win32 API `WebSocketAbortHandle` (`websocket.dll`).
@@ -60,7 +70,11 @@ pub extern "C" fn web_socket_abort_handle(h_web_socket : UInt64) -> Unit = "WebS
 /// - `pv_action_context`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketcompleteaction>
 #cfg(platform="windows")
-pub extern "C" fn web_socket_complete_action(h_web_socket : UInt64, pv_action_context : UInt64, ul_bytes_transferred : UInt32) -> Unit = "WebSocketCompleteAction"
+pub extern "C" fn web_socket_complete_action(
+  h_web_socket : UInt64,
+  pv_action_context : UInt64,
+  ul_bytes_transferred : UInt32,
+) -> Unit = "WebSocketCompleteAction"
 
 ///|
 /// Win32 API `WebSocketCreateClientHandle` (`websocket.dll`).
@@ -70,7 +84,11 @@ pub extern "C" fn web_socket_complete_action(h_web_socket : UInt64, pv_action_co
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketcreateclienthandle>
 #cfg(platform="windows")
 #borrow(p_properties, ph_web_socket)
-pub extern "C" fn web_socket_create_client_handle(p_properties : Bytes, ul_property_count : UInt32, ph_web_socket : Bytes) -> Int32 = "WebSocketCreateClientHandle"
+pub extern "C" fn web_socket_create_client_handle(
+  p_properties : Bytes,
+  ul_property_count : UInt32,
+  ph_web_socket : Bytes,
+) -> Int32 = "WebSocketCreateClientHandle"
 
 ///|
 /// Win32 API `WebSocketCreateServerHandle` (`websocket.dll`).
@@ -80,7 +98,11 @@ pub extern "C" fn web_socket_create_client_handle(p_properties : Bytes, ul_prope
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketcreateserverhandle>
 #cfg(platform="windows")
 #borrow(p_properties, ph_web_socket)
-pub extern "C" fn web_socket_create_server_handle(p_properties : Bytes, ul_property_count : UInt32, ph_web_socket : Bytes) -> Int32 = "WebSocketCreateServerHandle"
+pub extern "C" fn web_socket_create_server_handle(
+  p_properties : Bytes,
+  ul_property_count : UInt32,
+  ph_web_socket : Bytes,
+) -> Int32 = "WebSocketCreateServerHandle"
 
 ///|
 /// Win32 API `WebSocketDeleteHandle` (`websocket.dll`).
@@ -94,7 +116,9 @@ pub extern "C" fn web_socket_delete_handle(h_web_socket : UInt64) -> Unit = "Web
 /// Completes the server-side handshake.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketendserverhandshake>
 #cfg(platform="windows")
-pub extern "C" fn web_socket_end_server_handshake(h_web_socket : UInt64) -> Int32 = "WebSocketEndServerHandshake"
+pub extern "C" fn web_socket_end_server_handshake(
+  h_web_socket : UInt64,
+) -> Int32 = "WebSocketEndServerHandshake"
 
 ///|
 /// Win32 API `WebSocketGetGlobalProperty` (`websocket.dll`).
@@ -104,7 +128,11 @@ pub extern "C" fn web_socket_end_server_handshake(h_web_socket : UInt64) -> Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketgetglobalproperty>
 #cfg(platform="windows")
 #borrow(ul_size)
-pub extern "C" fn web_socket_get_global_property(e_type : Int32, pv_value : UInt64, ul_size : Bytes) -> Int32 = "WebSocketGetGlobalProperty"
+pub extern "C" fn web_socket_get_global_property(
+  e_type : Int32,
+  pv_value : UInt64,
+  ul_size : Bytes,
+) -> Int32 = "WebSocketGetGlobalProperty"
 
 ///|
 /// Win32 API `WebSocketReceive` (`websocket.dll`).
@@ -113,7 +141,11 @@ pub extern "C" fn web_socket_get_global_property(e_type : Int32, pv_value : UInt
 /// - `pv_context`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketreceive>
 #cfg(platform="windows")
-pub extern "C" fn web_socket_receive(h_web_socket : UInt64, p_buffer : UInt64, pv_context : UInt64) -> Int32 = "WebSocketReceive"
+pub extern "C" fn web_socket_receive(
+  h_web_socket : UInt64,
+  p_buffer : UInt64,
+  pv_context : UInt64,
+) -> Int32 = "WebSocketReceive"
 
 ///|
 /// Win32 API `WebSocketSend` (`websocket.dll`).
@@ -122,5 +154,9 @@ pub extern "C" fn web_socket_receive(h_web_socket : UInt64, p_buffer : UInt64, p
 /// - `context`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketsend>
 #cfg(platform="windows")
-pub extern "C" fn web_socket_send(h_web_socket : UInt64, buffer_type : Int32, p_buffer : UInt64, context : UInt64) -> Int32 = "WebSocketSend"
-
+pub extern "C" fn web_socket_send(
+  h_web_socket : UInt64,
+  buffer_type : Int32,
+  p_buffer : UInt64,
+  context : UInt64,
+) -> Int32 = "WebSocketSend"

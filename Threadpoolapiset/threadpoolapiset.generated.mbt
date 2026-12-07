@@ -9,81 +9,103 @@ pub const WIN32_PACKAGE : String = "Threadpoolapiset"
 /// `sizeof(FILETIME)` (x64 bytes).
 /// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
-pub const SIZEOF_FILETIME : Int = 8
+pub const SIZEOF_FILETIME : Int32 = 8
+
 ///|
 /// `sizeof(TP_CALLBACK_ENVIRON_V3)` (x64 bytes).
-pub const SIZEOF_TP_CALLBACK_ENVIRON_V3 : Int = 72
+pub const SIZEOF_TP_CALLBACK_ENVIRON_V3 : Int32 = 72
 
 ///|
 /// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwLowDateTime : Int = 0
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
 ///|
 /// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwHighDateTime : Int = 4
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, Version)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_Version : Int = 0
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Version : Int32 = 0
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, Pool)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_Pool : Int = 8
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Pool : Int32 = 8
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, CleanupGroup)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_CleanupGroup : Int = 16
+pub const OFF_TP_CALLBACK_ENVIRON_V3_CleanupGroup : Int32 = 16
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, CleanupGroupCancelCallback)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_CleanupGroupCancelCallback : Int = 24
+pub const OFF_TP_CALLBACK_ENVIRON_V3_CleanupGroupCancelCallback : Int32 = 24
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, RaceDll)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_RaceDll : Int = 32
+pub const OFF_TP_CALLBACK_ENVIRON_V3_RaceDll : Int32 = 32
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, ActivationContext)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_ActivationContext : Int = 40
+pub const OFF_TP_CALLBACK_ENVIRON_V3_ActivationContext : Int32 = 40
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, FinalizationCallback)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_FinalizationCallback : Int = 48
+pub const OFF_TP_CALLBACK_ENVIRON_V3_FinalizationCallback : Int32 = 48
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, Flags)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_Flags : Int = 56
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Flags : Int32 = 56
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, s)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_s : Int = 56
+pub const OFF_TP_CALLBACK_ENVIRON_V3_s : Int32 = 56
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, u)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_u : Int = 56
+pub const OFF_TP_CALLBACK_ENVIRON_V3_u : Int32 = 56
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, CallbackPriority)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_CallbackPriority : Int = 60
+pub const OFF_TP_CALLBACK_ENVIRON_V3_CallbackPriority : Int32 = 60
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, Size)` (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_Size : Int = 64
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Size : Int32 = 64
 
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, LongFunction)` backing field (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int = 56
+pub const OFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int32 = 56
+
 ///|
 /// Bit offset of `TP_CALLBACK_ENVIRON_V3.LongFunction`.
-pub const BITOFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int = 0
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int32 = 0
+
 ///|
 /// Bit length of `TP_CALLBACK_ENVIRON_V3.LongFunction`.
-pub const BITLEN_TP_CALLBACK_ENVIRON_V3_LongFunction : Int = 1
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_LongFunction : Int32 = 1
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, Persistent)` backing field (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int = 56
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int32 = 56
+
 ///|
 /// Bit offset of `TP_CALLBACK_ENVIRON_V3.Persistent`.
-pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int = 1
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int32 = 1
+
 ///|
 /// Bit length of `TP_CALLBACK_ENVIRON_V3.Persistent`.
-pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Persistent : Int = 1
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Persistent : Int32 = 1
+
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, Private)` backing field (x64 bytes).
-pub const OFF_TP_CALLBACK_ENVIRON_V3_Private : Int = 56
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Private : Int32 = 56
+
 ///|
 /// Bit offset of `TP_CALLBACK_ENVIRON_V3.Private`.
-pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Private : Int = 2
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Private : Int32 = 2
+
 ///|
 /// Bit length of `TP_CALLBACK_ENVIRON_V3.Private`.
-pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Private : Int = 30
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Private : Int32 = 30
 
 ///|
 /// Win32 API `CancelThreadpoolIo` (`KERNEL32.dll`).
@@ -112,7 +134,11 @@ pub extern "C" fn close_threadpool_cleanup_group(ptpcg : UInt64) -> Unit = "Clos
 /// - `pv_cleanup_context`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolcleanupgroupmembers>
 #cfg(platform="windows")
-pub extern "C" fn close_threadpool_cleanup_group_members(ptpcg : UInt64, f_cancel_pending_callbacks : Int32, pv_cleanup_context : UInt64) -> Unit = "CloseThreadpoolCleanupGroupMembers"
+pub extern "C" fn close_threadpool_cleanup_group_members(
+  ptpcg : UInt64,
+  f_cancel_pending_callbacks : Int32,
+  pv_cleanup_context : UInt64,
+) -> Unit = "CloseThreadpoolCleanupGroupMembers"
 
 ///|
 /// Win32 API `CloseThreadpoolIo` (`KERNEL32.dll`).
@@ -165,7 +191,11 @@ pub extern "C" fn create_threadpool_cleanup_group() -> UInt64 = "CreateThreadpoo
 /// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpooltimer>
 #cfg(platform="windows")
-pub extern "C" fn create_threadpool_timer(pfnti : UInt64, pv : UInt64, pcbe : UInt64) -> UInt64 = "CreateThreadpoolTimer"
+pub extern "C" fn create_threadpool_timer(
+  pfnti : UInt64,
+  pv : UInt64,
+  pcbe : UInt64,
+) -> UInt64 = "CreateThreadpoolTimer"
 
 ///|
 /// Win32 API `CreateThreadpoolWait` (`KERNEL32.dll`).
@@ -175,7 +205,11 @@ pub extern "C" fn create_threadpool_timer(pfnti : UInt64, pv : UInt64, pcbe : UI
 /// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpoolwait>
 #cfg(platform="windows")
-pub extern "C" fn create_threadpool_wait(pfnwa : UInt64, pv : UInt64, pcbe : UInt64) -> UInt64 = "CreateThreadpoolWait"
+pub extern "C" fn create_threadpool_wait(
+  pfnwa : UInt64,
+  pv : UInt64,
+  pcbe : UInt64,
+) -> UInt64 = "CreateThreadpoolWait"
 
 ///|
 /// Win32 API `CreateThreadpoolWork` (`KERNEL32.dll`).
@@ -185,7 +219,11 @@ pub extern "C" fn create_threadpool_wait(pfnwa : UInt64, pv : UInt64, pcbe : UIn
 /// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpoolwork>
 #cfg(platform="windows")
-pub extern "C" fn create_threadpool_work(pfnwk : UInt64, pv : UInt64, pcbe : UInt64) -> UInt64 = "CreateThreadpoolWork"
+pub extern "C" fn create_threadpool_work(
+  pfnwk : UInt64,
+  pv : UInt64,
+  pcbe : UInt64,
+) -> UInt64 = "CreateThreadpoolWork"
 
 ///|
 /// Win32 API `IsThreadpoolTimerSet` (`KERNEL32.dll`).
@@ -199,14 +237,20 @@ pub extern "C" fn is_threadpool_timer_set(pti : UInt64) -> Int32 = "IsThreadpool
 /// Sets the maximum number of threads that the specified thread pool can allocate to process callbacks.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolthreadmaximum>
 #cfg(platform="windows")
-pub extern "C" fn set_threadpool_thread_maximum(ptpp : UInt64, cthrd_most : UInt32) -> Unit = "SetThreadpoolThreadMaximum"
+pub extern "C" fn set_threadpool_thread_maximum(
+  ptpp : UInt64,
+  cthrd_most : UInt32,
+) -> Unit = "SetThreadpoolThreadMaximum"
 
 ///|
 /// Win32 API `SetThreadpoolThreadMinimum` (`KERNEL32.dll`).
 /// Sets the minimum number of threads that the specified thread pool must make available to process callbacks.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolthreadminimum>
 #cfg(platform="windows")
-pub extern "C" fn set_threadpool_thread_minimum_sys(ptpp : UInt64, cthrd_mic : UInt32) -> Int32 = "SetThreadpoolThreadMinimum"
+pub extern "C" fn set_threadpool_thread_minimum_sys(
+  ptpp : UInt64,
+  cthrd_mic : UInt32,
+) -> Int32 = "SetThreadpoolThreadMinimum"
 
 ///|
 /// Win32 API `SetThreadpoolTimer` (`KERNEL32.dll`).
@@ -214,7 +258,12 @@ pub extern "C" fn set_threadpool_thread_minimum_sys(ptpp : UInt64, cthrd_mic : U
 /// - `pft_due_time`: `*FILETIME` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpooltimer>
 #cfg(platform="windows")
-pub extern "C" fn set_threadpool_timer(pti : UInt64, pft_due_time : UInt64, ms_period : UInt32, ms_window_length : UInt32) -> Unit = "SetThreadpoolTimer"
+pub extern "C" fn set_threadpool_timer(
+  pti : UInt64,
+  pft_due_time : UInt64,
+  ms_period : UInt32,
+  ms_window_length : UInt32,
+) -> Unit = "SetThreadpoolTimer"
 
 ///|
 /// Win32 API `SetThreadpoolTimerEx` (`KERNEL32.dll`).
@@ -222,7 +271,12 @@ pub extern "C" fn set_threadpool_timer(pti : UInt64, pft_due_time : UInt64, ms_p
 /// - `pft_due_time`: `*FILETIME` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpooltimerex>
 #cfg(platform="windows")
-pub extern "C" fn set_threadpool_timer_ex(pti : UInt64, pft_due_time : UInt64, ms_period : UInt32, ms_window_length : UInt32) -> Int32 = "SetThreadpoolTimerEx"
+pub extern "C" fn set_threadpool_timer_ex(
+  pti : UInt64,
+  pft_due_time : UInt64,
+  ms_period : UInt32,
+  ms_window_length : UInt32,
+) -> Int32 = "SetThreadpoolTimerEx"
 
 ///|
 /// Win32 API `SetThreadpoolWait` (`KERNEL32.dll`).
@@ -231,7 +285,11 @@ pub extern "C" fn set_threadpool_timer_ex(pti : UInt64, pft_due_time : UInt64, m
 /// - `pft_timeout`: `*FILETIME` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolwait>
 #cfg(platform="windows")
-pub extern "C" fn set_threadpool_wait(pwa : UInt64, h : UInt64, pft_timeout : UInt64) -> Unit = "SetThreadpoolWait"
+pub extern "C" fn set_threadpool_wait(
+  pwa : UInt64,
+  h : UInt64,
+  pft_timeout : UInt64,
+) -> Unit = "SetThreadpoolWait"
 
 ///|
 /// Win32 API `StartThreadpoolIo` (`KERNEL32.dll`).
@@ -255,35 +313,51 @@ pub extern "C" fn submit_threadpool_work(pwk : UInt64) -> Unit = "SubmitThreadpo
 /// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-trysubmitthreadpoolcallback>
 #cfg(platform="windows")
-pub extern "C" fn try_submit_threadpool_callback(pfns : UInt64, pv : UInt64, pcbe : UInt64) -> Int32 = "TrySubmitThreadpoolCallback"
+pub extern "C" fn try_submit_threadpool_callback(
+  pfns : UInt64,
+  pv : UInt64,
+  pcbe : UInt64,
+) -> Int32 = "TrySubmitThreadpoolCallback"
 
 ///|
 /// Win32 API `WaitForThreadpoolIoCallbacks` (`KERNEL32.dll`).
 /// Waits for outstanding I/O completion callbacks to complete and optionally cancels pending callbacks that have not yet started to execute.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpooliocallbacks>
 #cfg(platform="windows")
-pub extern "C" fn wait_for_threadpool_io_callbacks(pio : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolIoCallbacks"
+pub extern "C" fn wait_for_threadpool_io_callbacks(
+  pio : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit = "WaitForThreadpoolIoCallbacks"
 
 ///|
 /// Win32 API `WaitForThreadpoolTimerCallbacks` (`KERNEL32.dll`).
 /// Waits for outstanding timer callbacks to complete and optionally cancels pending callbacks that have not yet started to execute.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpooltimercallbacks>
 #cfg(platform="windows")
-pub extern "C" fn wait_for_threadpool_timer_callbacks(pti : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolTimerCallbacks"
+pub extern "C" fn wait_for_threadpool_timer_callbacks(
+  pti : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit = "WaitForThreadpoolTimerCallbacks"
 
 ///|
 /// Win32 API `WaitForThreadpoolWaitCallbacks` (`KERNEL32.dll`).
 /// Waits for outstanding wait callbacks to complete and optionally cancels pending callbacks that have not yet started to execute.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpoolwaitcallbacks>
 #cfg(platform="windows")
-pub extern "C" fn wait_for_threadpool_wait_callbacks(pwa : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolWaitCallbacks"
+pub extern "C" fn wait_for_threadpool_wait_callbacks(
+  pwa : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit = "WaitForThreadpoolWaitCallbacks"
 
 ///|
 /// Win32 API `WaitForThreadpoolWorkCallbacks` (`KERNEL32.dll`).
 /// Waits for outstanding work callbacks to complete and optionally cancels pending callbacks that have not yet started to execute.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpoolworkcallbacks>
 #cfg(platform="windows")
-pub extern "C" fn wait_for_threadpool_work_callbacks(pwk : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolWorkCallbacks"
+pub extern "C" fn wait_for_threadpool_work_callbacks(
+  pwk : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit = "WaitForThreadpoolWorkCallbacks"
 
 ///|
 /// `SetThreadpoolThreadMinimum` (`KERNEL32.dll`), idiomatic form of the raw `set_threadpool_thread_minimum_sys`.
@@ -292,15 +366,22 @@ pub extern "C" fn wait_for_threadpool_work_callbacks(pwk : UInt64, f_cancel_pend
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolthreadminimum>
 #cfg(platform="windows")
-pub fn set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_threadpool_thread_minimum_sys(ptpp, cthrd_mic))
+pub fn set_threadpool_thread_minimum(
+  ptpp : UInt64,
+  cthrd_mic : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    set_threadpool_thread_minimum_sys(ptpp, cthrd_mic),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_threadpool_thread_minimum(
+  ptpp : UInt64,
+  cthrd_mic : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(ptpp)
   ignore(cthrd_mic)
   @Win32Runtime.raise_not_implemented()
 }
-

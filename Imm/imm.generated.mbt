@@ -9,102 +9,132 @@ pub const WIN32_PACKAGE : String = "Imm"
 /// `sizeof(CANDIDATEFORM)` (x64 bytes).
 /// The CANDIDATEFORM structure (immdev.h) contains position information for the candidate window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/immdev/ns-immdev-candidateform>
-pub const SIZEOF_CANDIDATEFORM : Int = 32
+pub const SIZEOF_CANDIDATEFORM : Int32 = 32
+
 ///|
 /// `sizeof(COMPOSITIONFORM)` (x64 bytes).
 /// The COMPOSITIONFORM structure (immdev.h) contains style and position information for a composition window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/immdev/ns-immdev-compositionform>
-pub const SIZEOF_COMPOSITIONFORM : Int = 28
+pub const SIZEOF_COMPOSITIONFORM : Int32 = 28
+
 ///|
 /// `sizeof(LOGFONTW)` (x64 bytes).
 /// Defines the attributes of a font. (LOGFONTW)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-logfontw>
-pub const SIZEOF_LOGFONTW : Int = 92
+pub const SIZEOF_LOGFONTW : Int32 = 92
 
 ///|
 /// `offsetof(CANDIDATEFORM, dwIndex)` (x64 bytes).
-pub const OFF_CANDIDATEFORM_dwIndex : Int = 0
+pub const OFF_CANDIDATEFORM_dwIndex : Int32 = 0
+
 ///|
 /// `offsetof(CANDIDATEFORM, dwStyle)` (x64 bytes).
-pub const OFF_CANDIDATEFORM_dwStyle : Int = 4
+pub const OFF_CANDIDATEFORM_dwStyle : Int32 = 4
+
 ///|
 /// `offsetof(CANDIDATEFORM, ptCurrentPos)` (x64 bytes).
-pub const OFF_CANDIDATEFORM_ptCurrentPos : Int = 8
+pub const OFF_CANDIDATEFORM_ptCurrentPos : Int32 = 8
+
 ///|
 /// `offsetof(CANDIDATEFORM, rcArea)` (x64 bytes).
-pub const OFF_CANDIDATEFORM_rcArea : Int = 16
+pub const OFF_CANDIDATEFORM_rcArea : Int32 = 16
+
 ///|
 /// `offsetof(COMPOSITIONFORM, dwStyle)` (x64 bytes).
-pub const OFF_COMPOSITIONFORM_dwStyle : Int = 0
+pub const OFF_COMPOSITIONFORM_dwStyle : Int32 = 0
+
 ///|
 /// `offsetof(COMPOSITIONFORM, ptCurrentPos)` (x64 bytes).
-pub const OFF_COMPOSITIONFORM_ptCurrentPos : Int = 4
+pub const OFF_COMPOSITIONFORM_ptCurrentPos : Int32 = 4
+
 ///|
 /// `offsetof(COMPOSITIONFORM, rcArea)` (x64 bytes).
-pub const OFF_COMPOSITIONFORM_rcArea : Int = 12
+pub const OFF_COMPOSITIONFORM_rcArea : Int32 = 12
+
 ///|
 /// `offsetof(LOGFONTW, lfHeight)` (x64 bytes).
-pub const OFF_LOGFONTW_lfHeight : Int = 0
+pub const OFF_LOGFONTW_lfHeight : Int32 = 0
+
 ///|
 /// `offsetof(LOGFONTW, lfWidth)` (x64 bytes).
-pub const OFF_LOGFONTW_lfWidth : Int = 4
+pub const OFF_LOGFONTW_lfWidth : Int32 = 4
+
 ///|
 /// `offsetof(LOGFONTW, lfEscapement)` (x64 bytes).
-pub const OFF_LOGFONTW_lfEscapement : Int = 8
+pub const OFF_LOGFONTW_lfEscapement : Int32 = 8
+
 ///|
 /// `offsetof(LOGFONTW, lfOrientation)` (x64 bytes).
-pub const OFF_LOGFONTW_lfOrientation : Int = 12
+pub const OFF_LOGFONTW_lfOrientation : Int32 = 12
+
 ///|
 /// `offsetof(LOGFONTW, lfWeight)` (x64 bytes).
-pub const OFF_LOGFONTW_lfWeight : Int = 16
+pub const OFF_LOGFONTW_lfWeight : Int32 = 16
+
 ///|
 /// `offsetof(LOGFONTW, lfItalic)` (x64 bytes).
-pub const OFF_LOGFONTW_lfItalic : Int = 20
+pub const OFF_LOGFONTW_lfItalic : Int32 = 20
+
 ///|
 /// `offsetof(LOGFONTW, lfUnderline)` (x64 bytes).
-pub const OFF_LOGFONTW_lfUnderline : Int = 21
+pub const OFF_LOGFONTW_lfUnderline : Int32 = 21
+
 ///|
 /// `offsetof(LOGFONTW, lfStrikeOut)` (x64 bytes).
-pub const OFF_LOGFONTW_lfStrikeOut : Int = 22
+pub const OFF_LOGFONTW_lfStrikeOut : Int32 = 22
+
 ///|
 /// `offsetof(LOGFONTW, lfCharSet)` (x64 bytes).
-pub const OFF_LOGFONTW_lfCharSet : Int = 23
+pub const OFF_LOGFONTW_lfCharSet : Int32 = 23
+
 ///|
 /// `offsetof(LOGFONTW, lfOutPrecision)` (x64 bytes).
-pub const OFF_LOGFONTW_lfOutPrecision : Int = 24
+pub const OFF_LOGFONTW_lfOutPrecision : Int32 = 24
+
 ///|
 /// `offsetof(LOGFONTW, lfClipPrecision)` (x64 bytes).
-pub const OFF_LOGFONTW_lfClipPrecision : Int = 25
+pub const OFF_LOGFONTW_lfClipPrecision : Int32 = 25
+
 ///|
 /// `offsetof(LOGFONTW, lfQuality)` (x64 bytes).
-pub const OFF_LOGFONTW_lfQuality : Int = 26
+pub const OFF_LOGFONTW_lfQuality : Int32 = 26
+
 ///|
 /// `offsetof(LOGFONTW, lfPitchAndFamily)` (x64 bytes).
-pub const OFF_LOGFONTW_lfPitchAndFamily : Int = 27
+pub const OFF_LOGFONTW_lfPitchAndFamily : Int32 = 27
+
 ///|
 /// `offsetof(LOGFONTW, lfFaceName)` (x64 bytes).
-pub const OFF_LOGFONTW_lfFaceName : Int = 28
+pub const OFF_LOGFONTW_lfFaceName : Int32 = 28
 
 ///|
 /// Fixed inline array length of `LOGFONTW.lfFaceName`.
-pub const LEN_LOGFONTW_lfFaceName : Int = 32
+pub const LEN_LOGFONTW_lfFaceName : Int32 = 32
+
 ///|
 /// Element byte size of `LOGFONTW.lfFaceName`.
-pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int = 2
+pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int32 = 2
 
 ///|
 /// Win32 API `ImmAssociateContext` (`IMM32.dll`).
 /// The ImmAssociateContext function (immdev.h) associates the specified input context with the specified window.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immassociatecontext>
 #cfg(platform="windows")
-pub extern "C" fn imm_associate_context(param0 : UInt64, param1 : UInt64) -> UInt64 = "ImmAssociateContext"
+pub extern "C" fn imm_associate_context(
+  param0 : UInt64,
+  param1 : UInt64,
+) -> UInt64 = "ImmAssociateContext"
 
 ///|
 /// Win32 API `ImmAssociateContextEx` (`IMM32.dll`).
 /// The ImmAssociateContextEx function (immdev.h) changes the association between the input method context and the specified window or its children.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immassociatecontextex>
 #cfg(platform="windows")
-pub extern "C" fn imm_associate_context_ex(param0 : UInt64, param1 : UInt64, param2 : UInt32) -> Int32 = "ImmAssociateContextEx"
+pub extern "C" fn imm_associate_context_ex(
+  param0 : UInt64,
+  param1 : UInt64,
+  param2 : UInt32,
+) -> Int32 = "ImmAssociateContextEx"
 
 ///|
 /// Win32 API `ImmCreateContext` (`IMM32.dll`).
@@ -147,7 +177,12 @@ pub extern "C" fn imm_disable_text_frame_service(id_thread : UInt32) -> Int32 = 
 /// - `lp_buf`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetcompositionstringw>
 #cfg(platform="windows")
-pub extern "C" fn imm_get_composition_string_w(param0 : UInt64, param1 : UInt32, lp_buf : UInt64, dw_buf_len : UInt32) -> Int32 = "ImmGetCompositionStringW"
+pub extern "C" fn imm_get_composition_string_w(
+  param0 : UInt64,
+  param1 : UInt32,
+  lp_buf : UInt64,
+  dw_buf_len : UInt32,
+) -> Int32 = "ImmGetCompositionStringW"
 
 ///|
 /// Win32 API `ImmGetContext` (`IMM32.dll`).
@@ -163,7 +198,11 @@ pub extern "C" fn imm_get_context(param0 : UInt64) -> UInt64 = "ImmGetContext"
 /// - `lpfdw_sentence`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetconversionstatus>
 #cfg(platform="windows")
-pub extern "C" fn imm_get_conversion_status_sys(param0 : UInt64, lpfdw_conversion : UInt64, lpfdw_sentence : UInt64) -> Int32 = "ImmGetConversionStatus"
+pub extern "C" fn imm_get_conversion_status_sys(
+  param0 : UInt64,
+  lpfdw_conversion : UInt64,
+  lpfdw_sentence : UInt64,
+) -> Int32 = "ImmGetConversionStatus"
 
 ///|
 /// Win32 API `ImmGetDefaultIMEWnd` (`IMM32.dll`).
@@ -178,7 +217,11 @@ pub extern "C" fn imm_get_default_ime_wnd(param0 : UInt64) -> UInt64 = "ImmGetDe
 /// - `lpsz_description`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetdescriptionw>
 #cfg(platform="windows")
-pub extern "C" fn imm_get_description_w(param0 : UInt64, lpsz_description : UInt64, u_buf_len : UInt32) -> UInt32 = "ImmGetDescriptionW"
+pub extern "C" fn imm_get_description_w(
+  param0 : UInt64,
+  lpsz_description : UInt64,
+  u_buf_len : UInt32,
+) -> UInt32 = "ImmGetDescriptionW"
 
 ///|
 /// Win32 API `ImmGetIMEFileNameW` (`IMM32.dll`).
@@ -186,7 +229,11 @@ pub extern "C" fn imm_get_description_w(param0 : UInt64, lpsz_description : UInt
 /// - `lpsz_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetimefilenamew>
 #cfg(platform="windows")
-pub extern "C" fn imm_get_ime_file_name_w(param0 : UInt64, lpsz_file_name : UInt64, u_buf_len : UInt32) -> UInt32 = "ImmGetIMEFileNameW"
+pub extern "C" fn imm_get_ime_file_name_w(
+  param0 : UInt64,
+  lpsz_file_name : UInt64,
+  u_buf_len : UInt32,
+) -> UInt32 = "ImmGetIMEFileNameW"
 
 ///|
 /// Win32 API `ImmGetOpenStatus` (`IMM32.dll`).
@@ -221,14 +268,22 @@ pub extern "C" fn imm_is_ime(param0 : UInt64) -> Int32 = "ImmIsIME"
 /// The ImmNotifyIME function (immdev.h) notifies the IME about changes to the status of the input context.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immnotifyime>
 #cfg(platform="windows")
-pub extern "C" fn imm_notify_ime(param0 : UInt64, dw_action : UInt32, dw_index : UInt32, dw_value : UInt32) -> Int32 = "ImmNotifyIME"
+pub extern "C" fn imm_notify_ime(
+  param0 : UInt64,
+  dw_action : UInt32,
+  dw_index : UInt32,
+  dw_value : UInt32,
+) -> Int32 = "ImmNotifyIME"
 
 ///|
 /// Win32 API `ImmReleaseContext` (`IMM32.dll`).
 /// The ImmReleaseContext function (immdev.h) releases the input context and unlocks the memory associated in the input context.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immreleasecontext>
 #cfg(platform="windows")
-pub extern "C" fn imm_release_context(param0 : UInt64, param1 : UInt64) -> Int32 = "ImmReleaseContext"
+pub extern "C" fn imm_release_context(
+  param0 : UInt64,
+  param1 : UInt64,
+) -> Int32 = "ImmReleaseContext"
 
 ///|
 /// Win32 API `ImmSetCandidateWindow` (`IMM32.dll`).
@@ -237,7 +292,10 @@ pub extern "C" fn imm_release_context(param0 : UInt64, param1 : UInt64) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetcandidatewindow>
 #cfg(platform="windows")
 #borrow(lp_candidate)
-pub extern "C" fn imm_set_candidate_window(param0 : UInt64, lp_candidate : Bytes) -> Int32 = "ImmSetCandidateWindow"
+pub extern "C" fn imm_set_candidate_window(
+  param0 : UInt64,
+  lp_candidate : Bytes,
+) -> Int32 = "ImmSetCandidateWindow"
 
 ///|
 /// Win32 API `ImmSetCompositionFontW` (`IMM32.dll`).
@@ -246,7 +304,10 @@ pub extern "C" fn imm_set_candidate_window(param0 : UInt64, lp_candidate : Bytes
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetcompositionfontw>
 #cfg(platform="windows")
 #borrow(lplf)
-pub extern "C" fn imm_set_composition_font_w(param0 : UInt64, lplf : Bytes) -> Int32 = "ImmSetCompositionFontW"
+pub extern "C" fn imm_set_composition_font_w(
+  param0 : UInt64,
+  lplf : Bytes,
+) -> Int32 = "ImmSetCompositionFontW"
 
 ///|
 /// Win32 API `ImmSetCompositionWindow` (`IMM32.dll`).
@@ -255,14 +316,21 @@ pub extern "C" fn imm_set_composition_font_w(param0 : UInt64, lplf : Bytes) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetcompositionwindow>
 #cfg(platform="windows")
 #borrow(lp_comp_form)
-pub extern "C" fn imm_set_composition_window(param0 : UInt64, lp_comp_form : Bytes) -> Int32 = "ImmSetCompositionWindow"
+pub extern "C" fn imm_set_composition_window(
+  param0 : UInt64,
+  lp_comp_form : Bytes,
+) -> Int32 = "ImmSetCompositionWindow"
 
 ///|
 /// Win32 API `ImmSetConversionStatus` (`IMM32.dll`).
 /// The ImmSetConversionStatus function (immdev.h) sets the current conversion status.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetconversionstatus>
 #cfg(platform="windows")
-pub extern "C" fn imm_set_conversion_status(param0 : UInt64, param1 : UInt32, param2 : UInt32) -> Int32 = "ImmSetConversionStatus"
+pub extern "C" fn imm_set_conversion_status(
+  param0 : UInt64,
+  param1 : UInt32,
+  param2 : UInt32,
+) -> Int32 = "ImmSetConversionStatus"
 
 ///|
 /// Win32 API `ImmSetOpenStatus` (`IMM32.dll`).
@@ -276,7 +344,10 @@ pub extern "C" fn imm_set_open_status(param0 : UInt64, param1 : Int32) -> Int32 
 /// The ImmSimulateHotKey function (immdev.h) simulates the specified IME hot key, causing the same response as if the user presses the hot key in the specified window.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsimulatehotkey>
 #cfg(platform="windows")
-pub extern "C" fn imm_simulate_hot_key(param0 : UInt64, param1 : UInt32) -> Int32 = "ImmSimulateHotKey"
+pub extern "C" fn imm_simulate_hot_key(
+  param0 : UInt64,
+  param1 : UInt32,
+) -> Int32 = "ImmSimulateHotKey"
 
 ///|
 /// `ImmGetConversionStatus` (`IMM32.dll`), idiomatic form of the raw `imm_get_conversion_status_sys`.
@@ -290,8 +361,22 @@ pub fn imm_get_conversion_status(param0 : UInt64) -> (UInt32, UInt32)? {
   defer @Win32Runtime.keep_alive_fixed(lpfdw_conversion_out)
   let lpfdw_sentence_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(lpfdw_sentence_out)
-  let ok = imm_get_conversion_status_sys(param0, @Win32Runtime.fixed_bytes_ptr(lpfdw_conversion_out), @Win32Runtime.fixed_bytes_ptr(lpfdw_sentence_out)) != 0
-  if ok { Some((@Win32Runtime.read_u32_le_fixed(lpfdw_conversion_out, 0), @Win32Runtime.read_u32_le_fixed(lpfdw_sentence_out, 0))) } else { None }
+  let ok = imm_get_conversion_status_sys(
+      param0,
+      @Win32Runtime.fixed_bytes_ptr(lpfdw_conversion_out),
+      @Win32Runtime.fixed_bytes_ptr(lpfdw_sentence_out),
+    ) !=
+    0
+  if ok {
+    Some(
+      (
+        @Win32Runtime.read_u32_le_fixed(lpfdw_conversion_out, 0),
+        @Win32Runtime.read_u32_le_fixed(lpfdw_sentence_out, 0),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
@@ -300,4 +385,3 @@ pub fn imm_get_conversion_status(param0 : UInt64) -> (UInt32, UInt32)? {
   ignore(param0)
   None
 }
-

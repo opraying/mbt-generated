@@ -26,7 +26,10 @@ pub extern "C" fn convert_thread_to_fiber(lp_parameter : UInt64) -> UInt64 = "Co
 /// - `lp_parameter`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertthreadtofiberex>
 #cfg(platform="windows")
-pub extern "C" fn convert_thread_to_fiber_ex(lp_parameter : UInt64, dw_flags : UInt32) -> UInt64 = "ConvertThreadToFiberEx"
+pub extern "C" fn convert_thread_to_fiber_ex(
+  lp_parameter : UInt64,
+  dw_flags : UInt32,
+) -> UInt64 = "ConvertThreadToFiberEx"
 
 ///|
 /// Win32 API `CreateFiber` (`KERNEL32.dll`).
@@ -35,7 +38,11 @@ pub extern "C" fn convert_thread_to_fiber_ex(lp_parameter : UInt64, dw_flags : U
 /// - `lp_parameter`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createfiber>
 #cfg(platform="windows")
-pub extern "C" fn create_fiber(dw_stack_size : UInt64, lp_start_address : UInt64, lp_parameter : UInt64) -> UInt64 = "CreateFiber"
+pub extern "C" fn create_fiber(
+  dw_stack_size : UInt64,
+  lp_start_address : UInt64,
+  lp_parameter : UInt64,
+) -> UInt64 = "CreateFiber"
 
 ///|
 /// Win32 API `CreateFiberEx` (`KERNEL32.dll`).
@@ -44,7 +51,13 @@ pub extern "C" fn create_fiber(dw_stack_size : UInt64, lp_start_address : UInt64
 /// - `lp_parameter`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createfiberex>
 #cfg(platform="windows")
-pub extern "C" fn create_fiber_ex(dw_stack_commit_size : UInt64, dw_stack_reserve_size : UInt64, dw_flags : UInt32, lp_start_address : UInt64, lp_parameter : UInt64) -> UInt64 = "CreateFiberEx"
+pub extern "C" fn create_fiber_ex(
+  dw_stack_commit_size : UInt64,
+  dw_stack_reserve_size : UInt64,
+  dw_flags : UInt32,
+  lp_start_address : UInt64,
+  lp_parameter : UInt64,
+) -> UInt64 = "CreateFiberEx"
 
 ///|
 /// Win32 API `DeleteFiber` (`KERNEL32.dll`).
@@ -87,7 +100,10 @@ pub extern "C" fn fls_get_value2(dw_tls_index : UInt32) -> UInt64 = "FlsGetValue
 /// - `lp_fls_data`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fibersapi/nf-fibersapi-flssetvalue>
 #cfg(platform="windows")
-pub extern "C" fn fls_set_value(dw_fls_index : UInt32, lp_fls_data : UInt64) -> Int32 = "FlsSetValue"
+pub extern "C" fn fls_set_value(
+  dw_fls_index : UInt32,
+  lp_fls_data : UInt64,
+) -> Int32 = "FlsSetValue"
 
 ///|
 /// Win32 API `IsThreadAFiber` (`KERNEL32.dll`).
@@ -120,4 +136,3 @@ pub fn convert_fiber_to_thread() -> Unit raise @Win32Runtime.Win32Failure {
 pub fn convert_fiber_to_thread() -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_not_implemented()
 }
-

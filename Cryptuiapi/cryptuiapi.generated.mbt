@@ -9,250 +9,325 @@ pub const WIN32_PACKAGE : String = "Cryptuiapi"
 /// `sizeof(CERT_CONTEXT)` (x64 bytes).
 /// Contains both the encoded and decoded representations of a certificate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_context>
-pub const SIZEOF_CERT_CONTEXT : Int = 40
+pub const SIZEOF_CERT_CONTEXT : Int32 = 40
+
 ///|
 /// `sizeof(CERT_SELECTUI_INPUT)` (x64 bytes).
 /// Used by the CertSelectionGetSerializedBlob function to serialize the certificates contained in a store or an array of certificate chains. The returned serialized BLOB can be passed to the CredUIPromptForWindowsCredentials function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cert_selectui_input>
-pub const SIZEOF_CERT_SELECTUI_INPUT : Int = 24
+pub const SIZEOF_CERT_SELECTUI_INPUT : Int32 = 24
+
 ///|
 /// `sizeof(CRYPTUI_CERT_MGR_STRUCT)` (x64 bytes).
 /// Contains information about a certificate manager dialog box.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_cert_mgr_struct>
-pub const SIZEOF_CRYPTUI_CERT_MGR_STRUCT : Int = 40
+pub const SIZEOF_CRYPTUI_CERT_MGR_STRUCT : Int32 = 40
+
 ///|
 /// `sizeof(CRYPTUI_VIEWCERTIFICATE_STRUCTW)` (x64 bytes).
 /// Contains information about a certificate to view. This structure is used in the CryptUIDlgViewCertificate function. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_viewcertificate_structw>
-pub const SIZEOF_CRYPTUI_VIEWCERTIFICATE_STRUCTW : Int = 120
+pub const SIZEOF_CRYPTUI_VIEWCERTIFICATE_STRUCTW : Int32 = 120
+
 ///|
 /// `sizeof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT)` (x64 bytes).
 /// Used with the CryptUIWizDigitalSign function to contain information about a BLOB.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_digital_sign_context>
-pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT : Int = 16
+pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT : Int32 = 16
+
 ///|
 /// `sizeof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO)` (x64 bytes).
 /// Contains information about digital signing.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_digital_sign_info>
-pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO : Int = 56
+pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO : Int32 = 56
+
 ///|
 /// `sizeof(CRYPTUI_WIZ_EXPORT_INFO)` (x64 bytes).
 /// Contains information that controls the operation of the CryptUIWizExport function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_export_info>
-pub const SIZEOF_CRYPTUI_WIZ_EXPORT_INFO : Int = 48
+pub const SIZEOF_CRYPTUI_WIZ_EXPORT_INFO : Int32 = 48
+
 ///|
 /// `sizeof(CRYPTUI_WIZ_IMPORT_SRC_INFO)` (x64 bytes).
 /// Contains the subject to import into the CryptUIWizImport function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_import_src_info>
-pub const SIZEOF_CRYPTUI_WIZ_IMPORT_SRC_INFO : Int = 32
+pub const SIZEOF_CRYPTUI_WIZ_IMPORT_SRC_INFO : Int32 = 32
 
 ///|
 /// `offsetof(CERT_CONTEXT, dwCertEncodingType)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int = 0
+pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int32 = 0
+
 ///|
 /// `offsetof(CERT_CONTEXT, pbCertEncoded)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_pbCertEncoded : Int = 8
+pub const OFF_CERT_CONTEXT_pbCertEncoded : Int32 = 8
+
 ///|
 /// `offsetof(CERT_CONTEXT, cbCertEncoded)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_cbCertEncoded : Int = 16
+pub const OFF_CERT_CONTEXT_cbCertEncoded : Int32 = 16
+
 ///|
 /// `offsetof(CERT_CONTEXT, pCertInfo)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_pCertInfo : Int = 24
+pub const OFF_CERT_CONTEXT_pCertInfo : Int32 = 24
+
 ///|
 /// `offsetof(CERT_CONTEXT, hCertStore)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_hCertStore : Int = 32
+pub const OFF_CERT_CONTEXT_hCertStore : Int32 = 32
+
 ///|
 /// `offsetof(CERT_SELECTUI_INPUT, hStore)` (x64 bytes).
-pub const OFF_CERT_SELECTUI_INPUT_hStore : Int = 0
+pub const OFF_CERT_SELECTUI_INPUT_hStore : Int32 = 0
+
 ///|
 /// `offsetof(CERT_SELECTUI_INPUT, prgpChain)` (x64 bytes).
-pub const OFF_CERT_SELECTUI_INPUT_prgpChain : Int = 8
+pub const OFF_CERT_SELECTUI_INPUT_prgpChain : Int32 = 8
+
 ///|
 /// `offsetof(CERT_SELECTUI_INPUT, cChain)` (x64 bytes).
-pub const OFF_CERT_SELECTUI_INPUT_cChain : Int = 16
+pub const OFF_CERT_SELECTUI_INPUT_cChain : Int32 = 16
+
 ///|
 /// `offsetof(CRYPTUI_CERT_MGR_STRUCT, dwSize)` (x64 bytes).
-pub const OFF_CRYPTUI_CERT_MGR_STRUCT_dwSize : Int = 0
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(CRYPTUI_CERT_MGR_STRUCT, hwndParent)` (x64 bytes).
-pub const OFF_CRYPTUI_CERT_MGR_STRUCT_hwndParent : Int = 8
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_hwndParent : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_CERT_MGR_STRUCT, dwFlags)` (x64 bytes).
-pub const OFF_CRYPTUI_CERT_MGR_STRUCT_dwFlags : Int = 16
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_dwFlags : Int32 = 16
+
 ///|
 /// `offsetof(CRYPTUI_CERT_MGR_STRUCT, pwszTitle)` (x64 bytes).
-pub const OFF_CRYPTUI_CERT_MGR_STRUCT_pwszTitle : Int = 24
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_pwszTitle : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_CERT_MGR_STRUCT, pszInitUsageOID)` (x64 bytes).
-pub const OFF_CRYPTUI_CERT_MGR_STRUCT_pszInitUsageOID : Int = 32
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_pszInitUsageOID : Int32 = 32
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, dwSize)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_dwSize : Int = 0
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, hwndParent)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_hwndParent : Int = 8
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_hwndParent : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, dwFlags)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_dwFlags : Int = 16
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_dwFlags : Int32 = 16
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, szTitle)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_szTitle : Int = 24
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_szTitle : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, pCertContext)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_pCertContext : Int = 32
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_pCertContext : Int32 = 32
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, rgszPurposes)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rgszPurposes : Int = 40
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rgszPurposes : Int32 = 40
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, cPurposes)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cPurposes : Int = 48
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cPurposes : Int32 = 48
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, Anonymous)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_Anonymous : Int = 56
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_Anonymous : Int32 = 56
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, hWVTStateData)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_hWVTStateData : Int = 56
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_hWVTStateData : Int32 = 56
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, pCryptProviderData)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_pCryptProviderData : Int = 56
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_pCryptProviderData : Int32 = 56
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, fpCryptProviderDataTrustedUsage)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fpCryptProviderDataTrustedUsage : Int = 64
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fpCryptProviderDataTrustedUsage : Int32 = 64
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, idxSigner)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxSigner : Int = 68
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxSigner : Int32 = 68
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, idxCert)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxCert : Int = 72
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxCert : Int32 = 72
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, fCounterSigner)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fCounterSigner : Int = 76
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fCounterSigner : Int32 = 76
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, idxCounterSigner)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxCounterSigner : Int = 80
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxCounterSigner : Int32 = 80
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, cStores)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cStores : Int = 84
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cStores : Int32 = 84
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, rghStores)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rghStores : Int = 88
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rghStores : Int32 = 88
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, cPropSheetPages)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cPropSheetPages : Int = 96
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cPropSheetPages : Int32 = 96
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, rgPropSheetPages)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rgPropSheetPages : Int = 104
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rgPropSheetPages : Int32 = 104
+
 ///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, nStartPage)` (x64 bytes).
-pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_nStartPage : Int = 112
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_nStartPage : Int32 = 112
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT, dwSize)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_dwSize : Int = 0
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT, cbBlob)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_cbBlob : Int = 4
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_cbBlob : Int32 = 4
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT, pbBlob)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_pbBlob : Int = 8
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_pbBlob : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSize)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSize : Int = 0
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSubjectChoice)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSubjectChoice : Int = 4
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSubjectChoice : Int32 = 4
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, Anonymous1)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous1 : Int = 8
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous1 : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSignBlobInfo)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSignBlobInfo : Int = 8
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSignBlobInfo : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pwszFileName)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszFileName : Int = 8
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszFileName : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSigningCertChoice)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSigningCertChoice : Int = 16
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSigningCertChoice : Int32 = 16
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, Anonymous2)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous2 : Int = 24
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous2 : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSigningCertContext)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertContext : Int = 24
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertContext : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSigningCertPvkInfo)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertPvkInfo : Int = 24
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertPvkInfo : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSigningCertStore)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertStore : Int = 24
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertStore : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pwszTimestampURL)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszTimestampURL : Int = 32
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszTimestampURL : Int32 = 32
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwAdditionalCertChoice)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwAdditionalCertChoice : Int = 40
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwAdditionalCertChoice : Int32 = 40
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSignExtInfo)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSignExtInfo : Int = 48
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSignExtInfo : Int32 = 48
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, dwSize)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSize : Int = 0
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, pwszExportFileName)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pwszExportFileName : Int = 8
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pwszExportFileName : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, dwSubjectChoice)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSubjectChoice : Int = 16
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSubjectChoice : Int32 = 16
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, Anonymous)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_Anonymous : Int = 24
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_Anonymous : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, hCertStore)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_hCertStore : Int = 24
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_hCertStore : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, pCRLContext)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCRLContext : Int = 24
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCRLContext : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, pCTLContext)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCTLContext : Int = 24
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCTLContext : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, pCertContext)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCertContext : Int = 24
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCertContext : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, cStores)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_cStores : Int = 32
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_cStores : Int32 = 32
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, rghStores)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_rghStores : Int = 40
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_rghStores : Int32 = 40
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwSize)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSize : Int = 0
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwSubjectChoice)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSubjectChoice : Int = 4
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSubjectChoice : Int32 = 4
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, Anonymous)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_Anonymous : Int = 8
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, hCertStore)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_hCertStore : Int = 8
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_hCertStore : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pCRLContext)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCRLContext : Int = 8
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCRLContext : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pCTLContext)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCTLContext : Int = 8
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCTLContext : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pCertContext)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCertContext : Int = 8
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCertContext : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pwszFileName)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszFileName : Int = 8
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszFileName : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwFlags)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwFlags : Int = 16
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwFlags : Int32 = 16
+
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pwszPassword)` (x64 bytes).
-pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszPassword : Int = 24
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszPassword : Int32 = 24
 
 ///|
 /// Win32 API `CertSelectionGetSerializedBlob` (`CRYPTUI.dll`).
@@ -263,7 +338,11 @@ pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszPassword : Int = 24
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-certselectiongetserializedblob>
 #cfg(platform="windows")
 #borrow(pcsi, pp_out_buffer, pul_out_buffer_size)
-pub extern "C" fn cert_selection_get_serialized_blob_sys(pcsi : Bytes, pp_out_buffer : Bytes, pul_out_buffer_size : Bytes) -> Int32 = "CertSelectionGetSerializedBlob"
+pub extern "C" fn cert_selection_get_serialized_blob_sys(
+  pcsi : Bytes,
+  pp_out_buffer : Bytes,
+  pul_out_buffer_size : Bytes,
+) -> Int32 = "CertSelectionGetSerializedBlob"
 
 ///|
 /// Win32 API `CryptUIDlgCertMgr` (`CRYPTUI.dll`).
@@ -283,7 +362,15 @@ pub extern "C" fn crypt_ui_dlg_cert_mgr(p_crypt_ui_cert_mgr : Bytes) -> Int32 = 
 /// - `pv_reserved`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgselectcertificatefromstore>
 #cfg(platform="windows")
-pub extern "C" fn crypt_ui_dlg_select_certificate_from_store_sys(h_cert_store : UInt64, hwnd : UInt64, pwsz_title : UInt64, pwsz_display_string : UInt64, dw_dont_use_column : UInt32, dw_flags : UInt32, pv_reserved : UInt64) -> UInt64 = "CryptUIDlgSelectCertificateFromStore"
+pub extern "C" fn crypt_ui_dlg_select_certificate_from_store_sys(
+  h_cert_store : UInt64,
+  hwnd : UInt64,
+  pwsz_title : UInt64,
+  pwsz_display_string : UInt64,
+  dw_dont_use_column : UInt32,
+  dw_flags : UInt32,
+  pv_reserved : UInt64,
+) -> UInt64 = "CryptUIDlgSelectCertificateFromStore"
 
 ///|
 /// Win32 API `CryptUIDlgViewCertificateW` (`CRYPTUI.dll`).
@@ -293,7 +380,10 @@ pub extern "C" fn crypt_ui_dlg_select_certificate_from_store_sys(h_cert_store : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcertificatew>
 #cfg(platform="windows")
 #borrow(p_cert_view_info, pf_properties_changed)
-pub extern "C" fn crypt_ui_dlg_view_certificate_w(p_cert_view_info : Bytes, pf_properties_changed : Bytes) -> Int32 = "CryptUIDlgViewCertificateW"
+pub extern "C" fn crypt_ui_dlg_view_certificate_w(
+  p_cert_view_info : Bytes,
+  pf_properties_changed : Bytes,
+) -> Int32 = "CryptUIDlgViewCertificateW"
 
 ///|
 /// Win32 API `CryptUIDlgViewContext` (`CRYPTUI.dll`).
@@ -304,7 +394,14 @@ pub extern "C" fn crypt_ui_dlg_view_certificate_w(p_cert_view_info : Bytes, pf_p
 /// - `pv_reserved`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcontext>
 #cfg(platform="windows")
-pub extern "C" fn crypt_ui_dlg_view_context_sys(dw_context_type : UInt32, pv_context : UInt64, hwnd : UInt64, pwsz_title : UInt64, dw_flags : UInt32, pv_reserved : UInt64) -> Int32 = "CryptUIDlgViewContext"
+pub extern "C" fn crypt_ui_dlg_view_context_sys(
+  dw_context_type : UInt32,
+  pv_context : UInt64,
+  hwnd : UInt64,
+  pwsz_title : UInt64,
+  dw_flags : UInt32,
+  pv_reserved : UInt64,
+) -> Int32 = "CryptUIDlgViewContext"
 
 ///|
 /// Win32 API `CryptUIWizDigitalSign` (`CRYPTUI.dll`).
@@ -316,7 +413,13 @@ pub extern "C" fn crypt_ui_dlg_view_context_sys(dw_context_type : UInt32, pv_con
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizdigitalsign>
 #cfg(platform="windows")
 #borrow(p_digital_sign_info)
-pub extern "C" fn crypt_ui_wiz_digital_sign_sys(dw_flags : UInt32, hwnd_parent : UInt64, pwsz_wizard_title : UInt64, p_digital_sign_info : Bytes, pp_sign_context : UInt64) -> Int32 = "CryptUIWizDigitalSign"
+pub extern "C" fn crypt_ui_wiz_digital_sign_sys(
+  dw_flags : UInt32,
+  hwnd_parent : UInt64,
+  pwsz_wizard_title : UInt64,
+  p_digital_sign_info : Bytes,
+  pp_sign_context : UInt64,
+) -> Int32 = "CryptUIWizDigitalSign"
 
 ///|
 /// Win32 API `CryptUIWizExport` (`CRYPTUI.dll`).
@@ -328,7 +431,13 @@ pub extern "C" fn crypt_ui_wiz_digital_sign_sys(dw_flags : UInt32, hwnd_parent :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizexport>
 #cfg(platform="windows")
 #borrow(p_export_info)
-pub extern "C" fn crypt_ui_wiz_export_sys(dw_flags : UInt32, hwnd_parent : UInt64, pwsz_wizard_title : UInt64, p_export_info : Bytes, pvoid : UInt64) -> Int32 = "CryptUIWizExport"
+pub extern "C" fn crypt_ui_wiz_export_sys(
+  dw_flags : UInt32,
+  hwnd_parent : UInt64,
+  pwsz_wizard_title : UInt64,
+  p_export_info : Bytes,
+  pvoid : UInt64,
+) -> Int32 = "CryptUIWizExport"
 
 ///|
 /// Win32 API `CryptUIWizFreeDigitalSignContext` (`CRYPTUI.dll`).
@@ -337,7 +446,9 @@ pub extern "C" fn crypt_ui_wiz_export_sys(dw_flags : UInt32, hwnd_parent : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizfreedigitalsigncontext>
 #cfg(platform="windows")
 #borrow(p_sign_context)
-pub extern "C" fn crypt_ui_wiz_free_digital_sign_context(p_sign_context : Bytes) -> Int32 = "CryptUIWizFreeDigitalSignContext"
+pub extern "C" fn crypt_ui_wiz_free_digital_sign_context(
+  p_sign_context : Bytes,
+) -> Int32 = "CryptUIWizFreeDigitalSignContext"
 
 ///|
 /// Win32 API `CryptUIWizImport` (`CRYPTUI.dll`).
@@ -348,12 +459,22 @@ pub extern "C" fn crypt_ui_wiz_free_digital_sign_context(p_sign_context : Bytes)
 /// - `h_dest_cert_store`: pointer typedef `HCERTSTORE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizimport>
 #cfg(platform="windows")
-pub extern "C" fn crypt_ui_wiz_import_sys(dw_flags : UInt32, hwnd_parent : UInt64, pwsz_wizard_title : UInt64, p_import_src : UInt64, h_dest_cert_store : UInt64) -> Int32 = "CryptUIWizImport"
+pub extern "C" fn crypt_ui_wiz_import_sys(
+  dw_flags : UInt32,
+  hwnd_parent : UInt64,
+  pwsz_wizard_title : UInt64,
+  p_import_src : UInt64,
+  h_dest_cert_store : UInt64,
+) -> Int32 = "CryptUIWizImport"
 
 ///|
 #cfg(platform="windows")
 #borrow(pcsi, pp_out_buffer, pul_out_buffer_size)
-extern "C" fn cert_selection_get_serialized_blob_out_ffi(pcsi : Bytes, pp_out_buffer : FixedArray[Byte], pul_out_buffer_size : FixedArray[Byte]) -> Int32 = "CertSelectionGetSerializedBlob"
+extern "C" fn cert_selection_get_serialized_blob_out_ffi(
+  pcsi : Bytes,
+  pp_out_buffer : FixedArray[Byte],
+  pul_out_buffer_size : FixedArray[Byte],
+) -> Int32 = "CertSelectionGetSerializedBlob"
 
 ///|
 /// `CertSelectionGetSerializedBlob` (`CRYPTUI.dll`), idiomatic form of the raw `cert_selection_get_serialized_blob_sys`.
@@ -363,16 +484,27 @@ extern "C" fn cert_selection_get_serialized_blob_out_ffi(pcsi : Bytes, pp_out_bu
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-certselectiongetserializedblob>
 #cfg(platform="windows")
-pub fn cert_selection_get_serialized_blob(pcsi : Bytes) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn cert_selection_get_serialized_blob(
+  pcsi : Bytes,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   let pp_out_buffer_out = FixedArray::make(8, b'\x00')
   let pul_out_buffer_size_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(cert_selection_get_serialized_blob_out_ffi(pcsi, pp_out_buffer_out, pul_out_buffer_size_out))
-  (@Win32Runtime.read_u64_le_fixed(pp_out_buffer_out, 0), @Win32Runtime.read_u32_le_fixed(pul_out_buffer_size_out, 0))
+  @Win32Runtime.check_hresult(
+    cert_selection_get_serialized_blob_out_ffi(
+      pcsi, pp_out_buffer_out, pul_out_buffer_size_out,
+    ),
+  )
+  (
+    @Win32Runtime.read_u64_le_fixed(pp_out_buffer_out, 0),
+    @Win32Runtime.read_u32_le_fixed(pul_out_buffer_size_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cert_selection_get_serialized_blob(pcsi : Bytes) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn cert_selection_get_serialized_blob(
+  pcsi : Bytes,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(pcsi)
   @Win32Runtime.raise_not_implemented()
 }
@@ -383,17 +515,41 @@ pub fn cert_selection_get_serialized_blob(pcsi : Bytes) -> (UInt64, UInt32) rais
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgselectcertificatefromstore>
 #cfg(platform="windows")
-pub fn crypt_ui_dlg_select_certificate_from_store(cert_store : UInt64, dont_use_column : UInt32, pv_reserved : UInt64, hwnd? : UInt64 = 0UL, title? : String, display_string? : String, flags? : UInt32 = 0U) -> UInt64 {
+pub fn crypt_ui_dlg_select_certificate_from_store(
+  cert_store : UInt64,
+  dont_use_column : UInt32,
+  pv_reserved : UInt64,
+  hwnd~ : UInt64 = 0UL,
+  title? : String,
+  display_string? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 {
   let title_w = title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(title_w)
   let display_string_w = display_string.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(display_string_w)
-  crypt_ui_dlg_select_certificate_from_store_sys(cert_store, hwnd, @Win32Runtime.wide_cstr_ptr_opt(title_w), @Win32Runtime.wide_cstr_ptr_opt(display_string_w), dont_use_column, flags, pv_reserved)
+  crypt_ui_dlg_select_certificate_from_store_sys(
+    cert_store,
+    hwnd,
+    @Win32Runtime.wide_cstr_ptr_opt(title_w),
+    @Win32Runtime.wide_cstr_ptr_opt(display_string_w),
+    dont_use_column,
+    flags,
+    pv_reserved,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_dlg_select_certificate_from_store(cert_store : UInt64, dont_use_column : UInt32, pv_reserved : UInt64, hwnd? : UInt64 = 0UL, title? : String, display_string? : String, flags? : UInt32 = 0U) -> UInt64 {
+pub fn crypt_ui_dlg_select_certificate_from_store(
+  cert_store : UInt64,
+  dont_use_column : UInt32,
+  pv_reserved : UInt64,
+  hwnd~ : UInt64 = 0UL,
+  title? : String,
+  display_string? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 {
   ignore(cert_store)
   ignore(hwnd)
   ignore(title)
@@ -407,7 +563,10 @@ pub fn crypt_ui_dlg_select_certificate_from_store(cert_store : UInt64, dont_use_
 ///|
 #cfg(platform="windows")
 #borrow(p_cert_view_info, pf_properties_changed)
-extern "C" fn crypt_ui_dlg_view_certificate_out_ffi(p_cert_view_info : Bytes, pf_properties_changed : FixedArray[Byte]) -> Int32 = "CryptUIDlgViewCertificateW"
+extern "C" fn crypt_ui_dlg_view_certificate_out_ffi(
+  p_cert_view_info : Bytes,
+  pf_properties_changed : FixedArray[Byte],
+) -> Int32 = "CryptUIDlgViewCertificateW"
 
 ///|
 /// `CryptUIDlgViewCertificateW` (`CRYPTUI.dll`), idiomatic form of the raw `crypt_ui_dlg_view_certificate_w`.
@@ -417,15 +576,23 @@ extern "C" fn crypt_ui_dlg_view_certificate_out_ffi(p_cert_view_info : Bytes, pf
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcertificatew>
 #cfg(platform="windows")
-pub fn crypt_ui_dlg_view_certificate(cert_view_info : Bytes) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_dlg_view_certificate(
+  cert_view_info : Bytes,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let pf_properties_changed_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(crypt_ui_dlg_view_certificate_out_ffi(cert_view_info, pf_properties_changed_out))
+  @Win32Runtime.check_win32_bool(
+    crypt_ui_dlg_view_certificate_out_ffi(
+      cert_view_info, pf_properties_changed_out,
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(pf_properties_changed_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_dlg_view_certificate(cert_view_info : Bytes) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_dlg_view_certificate(
+  cert_view_info : Bytes,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(cert_view_info)
   @Win32Runtime.raise_not_implemented()
 }
@@ -436,15 +603,37 @@ pub fn crypt_ui_dlg_view_certificate(cert_view_info : Bytes) -> Bool raise @Win3
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcontext>
 #cfg(platform="windows")
-pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, pv_reserved : UInt64, hwnd? : UInt64 = 0UL, title? : String, flags? : UInt32 = 0U) -> Bool {
+pub fn crypt_ui_dlg_view_context(
+  context_type : UInt32,
+  pv_context : UInt64,
+  pv_reserved : UInt64,
+  hwnd~ : UInt64 = 0UL,
+  title? : String,
+  flags~ : UInt32 = 0U,
+) -> Bool {
   let title_w = title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(title_w)
-  crypt_ui_dlg_view_context_sys(context_type, pv_context, hwnd, @Win32Runtime.wide_cstr_ptr_opt(title_w), flags, pv_reserved) != 0
+  crypt_ui_dlg_view_context_sys(
+    context_type,
+    pv_context,
+    hwnd,
+    @Win32Runtime.wide_cstr_ptr_opt(title_w),
+    flags,
+    pv_reserved,
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, pv_reserved : UInt64, hwnd? : UInt64 = 0UL, title? : String, flags? : UInt32 = 0U) -> Bool {
+pub fn crypt_ui_dlg_view_context(
+  context_type : UInt32,
+  pv_context : UInt64,
+  pv_reserved : UInt64,
+  hwnd~ : UInt64 = 0UL,
+  title? : String,
+  flags~ : UInt32 = 0U,
+) -> Bool {
   ignore(context_type)
   ignore(pv_context)
   ignore(hwnd)
@@ -461,18 +650,39 @@ pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, pv_
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizdigitalsign>
 #cfg(platform="windows")
-pub fn crypt_ui_wiz_digital_sign(digital_sign_info : Bytes, flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String) -> UInt64? {
+pub fn crypt_ui_wiz_digital_sign(
+  digital_sign_info : Bytes,
+  flags~ : UInt32 = 0U,
+  hwnd_parent~ : UInt64 = 0UL,
+  wizard_title? : String,
+) -> UInt64? {
   let wizard_title_w = wizard_title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(wizard_title_w)
   let pp_sign_context_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(pp_sign_context_out)
-  let ok = crypt_ui_wiz_digital_sign_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), digital_sign_info, @Win32Runtime.fixed_bytes_ptr(pp_sign_context_out)) != 0
-  if ok { Some(@Win32Runtime.read_u64_le_fixed(pp_sign_context_out, 0)) } else { None }
+  let ok = crypt_ui_wiz_digital_sign_sys(
+      flags,
+      hwnd_parent,
+      @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w),
+      digital_sign_info,
+      @Win32Runtime.fixed_bytes_ptr(pp_sign_context_out),
+    ) !=
+    0
+  if ok {
+    Some(@Win32Runtime.read_u64_le_fixed(pp_sign_context_out, 0))
+  } else {
+    None
+  }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_wiz_digital_sign(digital_sign_info : Bytes, flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String) -> UInt64? {
+pub fn crypt_ui_wiz_digital_sign(
+  digital_sign_info : Bytes,
+  flags~ : UInt32 = 0U,
+  hwnd_parent~ : UInt64 = 0UL,
+  wizard_title? : String,
+) -> UInt64? {
   ignore(flags)
   ignore(hwnd_parent)
   ignore(wizard_title)
@@ -487,15 +697,35 @@ pub fn crypt_ui_wiz_digital_sign(digital_sign_info : Bytes, flags? : UInt32 = 0U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizexport>
 #cfg(platform="windows")
-pub fn crypt_ui_wiz_export(export_info : Bytes, flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, pvoid? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_wiz_export(
+  export_info : Bytes,
+  flags~ : UInt32 = 0U,
+  hwnd_parent~ : UInt64 = 0UL,
+  wizard_title? : String,
+  pvoid~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let wizard_title_w = wizard_title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(wizard_title_w)
-  @Win32Runtime.check_win32_bool(crypt_ui_wiz_export_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), export_info, pvoid))
+  @Win32Runtime.check_win32_bool(
+    crypt_ui_wiz_export_sys(
+      flags,
+      hwnd_parent,
+      @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w),
+      export_info,
+      pvoid,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_wiz_export(export_info : Bytes, flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, pvoid? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_wiz_export(
+  export_info : Bytes,
+  flags~ : UInt32 = 0U,
+  hwnd_parent~ : UInt64 = 0UL,
+  wizard_title? : String,
+  pvoid~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(hwnd_parent)
   ignore(wizard_title)
@@ -511,15 +741,35 @@ pub fn crypt_ui_wiz_export(export_info : Bytes, flags? : UInt32 = 0U, hwnd_paren
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizimport>
 #cfg(platform="windows")
-pub fn crypt_ui_wiz_import(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, import_src? : UInt64 = 0UL, dest_cert_store? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_wiz_import(
+  flags~ : UInt32 = 0U,
+  hwnd_parent~ : UInt64 = 0UL,
+  wizard_title? : String,
+  import_src~ : UInt64 = 0UL,
+  dest_cert_store~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let wizard_title_w = wizard_title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(wizard_title_w)
-  @Win32Runtime.check_win32_bool(crypt_ui_wiz_import_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), import_src, dest_cert_store))
+  @Win32Runtime.check_win32_bool(
+    crypt_ui_wiz_import_sys(
+      flags,
+      hwnd_parent,
+      @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w),
+      import_src,
+      dest_cert_store,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_wiz_import(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, import_src? : UInt64 = 0UL, dest_cert_store? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_wiz_import(
+  flags~ : UInt32 = 0U,
+  hwnd_parent~ : UInt64 = 0UL,
+  wizard_title? : String,
+  import_src~ : UInt64 = 0UL,
+  dest_cert_store~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(hwnd_parent)
   ignore(wizard_title)
@@ -527,4 +777,3 @@ pub fn crypt_ui_wiz_import(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wi
   ignore(dest_cert_store)
   @Win32Runtime.raise_not_implemented()
 }
-

@@ -9,174 +9,227 @@ pub const WIN32_PACKAGE : String = "Webauthn"
 /// `sizeof(WEBAUTHN_ASSERTION)` (x64 bytes).
 /// A structure that contains the data necessary to verify an assertion.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_assertion>
-pub const SIZEOF_WEBAUTHN_ASSERTION : Int = 168
+pub const SIZEOF_WEBAUTHN_ASSERTION : Int32 = 168
+
 ///|
 /// `sizeof(WEBAUTHN_AUTHENTICATOR_DETAILS_LIST)` (x64 bytes).
-pub const SIZEOF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST : Int = 16
+pub const SIZEOF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST : Int32 = 16
+
 ///|
 /// `sizeof(WEBAUTHN_CREDENTIAL_ATTESTATION)` (x64 bytes).
 /// Contains the attestation data for a credential.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_credential_attestation>
-pub const SIZEOF_WEBAUTHN_CREDENTIAL_ATTESTATION : Int = 192
+pub const SIZEOF_WEBAUTHN_CREDENTIAL_ATTESTATION : Int32 = 192
+
 ///|
 /// `sizeof(WEBAUTHN_CREDENTIAL_DETAILS_LIST)` (x64 bytes).
 /// The list of credentials.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_credential_details_list>
-pub const SIZEOF_WEBAUTHN_CREDENTIAL_DETAILS_LIST : Int = 16
+pub const SIZEOF_WEBAUTHN_CREDENTIAL_DETAILS_LIST : Int32 = 16
 
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, dwVersion)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_dwVersion : Int = 0
+pub const OFF_WEBAUTHN_ASSERTION_dwVersion : Int32 = 0
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, cbAuthenticatorData)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_cbAuthenticatorData : Int = 4
+pub const OFF_WEBAUTHN_ASSERTION_cbAuthenticatorData : Int32 = 4
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, pbAuthenticatorData)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_pbAuthenticatorData : Int = 8
+pub const OFF_WEBAUTHN_ASSERTION_pbAuthenticatorData : Int32 = 8
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, cbSignature)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_cbSignature : Int = 16
+pub const OFF_WEBAUTHN_ASSERTION_cbSignature : Int32 = 16
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, pbSignature)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_pbSignature : Int = 24
+pub const OFF_WEBAUTHN_ASSERTION_pbSignature : Int32 = 24
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, Credential)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_Credential : Int = 32
+pub const OFF_WEBAUTHN_ASSERTION_Credential : Int32 = 32
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, cbUserId)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_cbUserId : Int = 56
+pub const OFF_WEBAUTHN_ASSERTION_cbUserId : Int32 = 56
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, pbUserId)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_pbUserId : Int = 64
+pub const OFF_WEBAUTHN_ASSERTION_pbUserId : Int32 = 64
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, Extensions)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_Extensions : Int = 72
+pub const OFF_WEBAUTHN_ASSERTION_Extensions : Int32 = 72
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, cbCredLargeBlob)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_cbCredLargeBlob : Int = 88
+pub const OFF_WEBAUTHN_ASSERTION_cbCredLargeBlob : Int32 = 88
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, pbCredLargeBlob)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_pbCredLargeBlob : Int = 96
+pub const OFF_WEBAUTHN_ASSERTION_pbCredLargeBlob : Int32 = 96
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, dwCredLargeBlobStatus)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_dwCredLargeBlobStatus : Int = 104
+pub const OFF_WEBAUTHN_ASSERTION_dwCredLargeBlobStatus : Int32 = 104
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, pHmacSecret)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_pHmacSecret : Int = 112
+pub const OFF_WEBAUTHN_ASSERTION_pHmacSecret : Int32 = 112
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, dwUsedTransport)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_dwUsedTransport : Int = 120
+pub const OFF_WEBAUTHN_ASSERTION_dwUsedTransport : Int32 = 120
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, cbUnsignedExtensionOutputs)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_cbUnsignedExtensionOutputs : Int = 124
+pub const OFF_WEBAUTHN_ASSERTION_cbUnsignedExtensionOutputs : Int32 = 124
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, pbUnsignedExtensionOutputs)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_pbUnsignedExtensionOutputs : Int = 128
+pub const OFF_WEBAUTHN_ASSERTION_pbUnsignedExtensionOutputs : Int32 = 128
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, cbClientDataJSON)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_cbClientDataJSON : Int = 136
+pub const OFF_WEBAUTHN_ASSERTION_cbClientDataJSON : Int32 = 136
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, pbClientDataJSON)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_pbClientDataJSON : Int = 144
+pub const OFF_WEBAUTHN_ASSERTION_pbClientDataJSON : Int32 = 144
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, cbAuthenticationResponseJSON)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_cbAuthenticationResponseJSON : Int = 152
+pub const OFF_WEBAUTHN_ASSERTION_cbAuthenticationResponseJSON : Int32 = 152
+
 ///|
 /// `offsetof(WEBAUTHN_ASSERTION, pbAuthenticationResponseJSON)` (x64 bytes).
-pub const OFF_WEBAUTHN_ASSERTION_pbAuthenticationResponseJSON : Int = 160
+pub const OFF_WEBAUTHN_ASSERTION_pbAuthenticationResponseJSON : Int32 = 160
+
 ///|
 /// `offsetof(WEBAUTHN_AUTHENTICATOR_DETAILS_LIST, cAuthenticatorDetails)` (x64 bytes).
-pub const OFF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST_cAuthenticatorDetails : Int = 0
+pub const OFF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST_cAuthenticatorDetails : Int32 = 0
+
 ///|
 /// `offsetof(WEBAUTHN_AUTHENTICATOR_DETAILS_LIST, ppAuthenticatorDetails)` (x64 bytes).
-pub const OFF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST_ppAuthenticatorDetails : Int = 8
+pub const OFF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST_ppAuthenticatorDetails : Int32 = 8
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, dwVersion)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwVersion : Int = 0
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwVersion : Int32 = 0
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pwszFormatType)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pwszFormatType : Int = 8
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pwszFormatType : Int32 = 8
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, cbAuthenticatorData)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbAuthenticatorData : Int = 16
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbAuthenticatorData : Int32 = 16
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pbAuthenticatorData)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbAuthenticatorData : Int = 24
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbAuthenticatorData : Int32 = 24
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, cbAttestation)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbAttestation : Int = 32
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbAttestation : Int32 = 32
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pbAttestation)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbAttestation : Int = 40
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbAttestation : Int32 = 40
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, dwAttestationDecodeType)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwAttestationDecodeType : Int = 48
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwAttestationDecodeType : Int32 = 48
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pvAttestationDecode)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pvAttestationDecode : Int = 56
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pvAttestationDecode : Int32 = 56
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, cbAttestationObject)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbAttestationObject : Int = 64
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbAttestationObject : Int32 = 64
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pbAttestationObject)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbAttestationObject : Int = 72
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbAttestationObject : Int32 = 72
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, cbCredentialId)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbCredentialId : Int = 80
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbCredentialId : Int32 = 80
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pbCredentialId)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbCredentialId : Int = 88
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbCredentialId : Int32 = 88
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, Extensions)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_Extensions : Int = 96
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_Extensions : Int32 = 96
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, dwUsedTransport)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwUsedTransport : Int = 112
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwUsedTransport : Int32 = 112
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, bEpAtt)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bEpAtt : Int = 116
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bEpAtt : Int32 = 116
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, bLargeBlobSupported)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bLargeBlobSupported : Int = 120
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bLargeBlobSupported : Int32 = 120
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, bResidentKey)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bResidentKey : Int = 124
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bResidentKey : Int32 = 124
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, bPrfEnabled)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bPrfEnabled : Int = 128
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bPrfEnabled : Int32 = 128
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, cbUnsignedExtensionOutputs)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbUnsignedExtensionOutputs : Int = 132
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbUnsignedExtensionOutputs : Int32 = 132
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pbUnsignedExtensionOutputs)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbUnsignedExtensionOutputs : Int = 136
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbUnsignedExtensionOutputs : Int32 = 136
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pHmacSecret)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pHmacSecret : Int = 144
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pHmacSecret : Int32 = 144
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, bThirdPartyPayment)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bThirdPartyPayment : Int = 152
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bThirdPartyPayment : Int32 = 152
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, dwTransports)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwTransports : Int = 156
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwTransports : Int32 = 156
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, cbClientDataJSON)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbClientDataJSON : Int = 160
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbClientDataJSON : Int32 = 160
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pbClientDataJSON)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbClientDataJSON : Int = 168
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbClientDataJSON : Int32 = 168
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, cbRegistrationResponseJSON)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbRegistrationResponseJSON : Int = 176
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbRegistrationResponseJSON : Int32 = 176
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_ATTESTATION, pbRegistrationResponseJSON)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbRegistrationResponseJSON : Int = 184
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbRegistrationResponseJSON : Int32 = 184
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_DETAILS_LIST, cCredentialDetails)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_DETAILS_LIST_cCredentialDetails : Int = 0
+pub const OFF_WEBAUTHN_CREDENTIAL_DETAILS_LIST_cCredentialDetails : Int32 = 0
+
 ///|
 /// `offsetof(WEBAUTHN_CREDENTIAL_DETAILS_LIST, ppCredentialDetails)` (x64 bytes).
-pub const OFF_WEBAUTHN_CREDENTIAL_DETAILS_LIST_ppCredentialDetails : Int = 8
+pub const OFF_WEBAUTHN_CREDENTIAL_DETAILS_LIST_ppCredentialDetails : Int32 = 8
 
 ///|
 /// Win32 API `WebAuthNCancelCurrentOperation` (`webauthn.dll`).
@@ -185,7 +238,9 @@ pub const OFF_WEBAUTHN_CREDENTIAL_DETAILS_LIST_ppCredentialDetails : Int = 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthncancelcurrentoperation>
 #cfg(platform="windows")
 #borrow(p_cancellation_id)
-pub extern "C" fn web_auth_n_cancel_current_operation(p_cancellation_id : Bytes) -> Int32 = "WebAuthNCancelCurrentOperation"
+pub extern "C" fn web_auth_n_cancel_current_operation(
+  p_cancellation_id : Bytes,
+) -> Int32 = "WebAuthNCancelCurrentOperation"
 
 ///|
 /// Win32 API `WebAuthNDeletePlatformCredential` (`webauthn.dll`).
@@ -193,7 +248,10 @@ pub extern "C" fn web_auth_n_cancel_current_operation(p_cancellation_id : Bytes)
 /// - `pb_credential_id`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthndeleteplatformcredential>
 #cfg(platform="windows")
-pub extern "C" fn web_auth_n_delete_platform_credential(cb_credential_id : UInt32, pb_credential_id : UInt64) -> Int32 = "WebAuthNDeletePlatformCredential"
+pub extern "C" fn web_auth_n_delete_platform_credential(
+  cb_credential_id : UInt32,
+  pb_credential_id : UInt64,
+) -> Int32 = "WebAuthNDeletePlatformCredential"
 
 ///|
 /// Win32 API `WebAuthNFreeAssertion` (`webauthn.dll`).
@@ -202,14 +260,18 @@ pub extern "C" fn web_auth_n_delete_platform_credential(cb_credential_id : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnfreeassertion>
 #cfg(platform="windows")
 #borrow(p_web_auth_n_assertion)
-pub extern "C" fn web_auth_n_free_assertion(p_web_auth_n_assertion : Bytes) -> Unit = "WebAuthNFreeAssertion"
+pub extern "C" fn web_auth_n_free_assertion(
+  p_web_auth_n_assertion : Bytes,
+) -> Unit = "WebAuthNFreeAssertion"
 
 ///|
 /// Win32 API `WebAuthNFreeAuthenticatorList` (`webauthn.dll`).
 /// - `p_authenticator_details_list`: `*WEBAUTHN_AUTHENTICATOR_DETAILS_LIST` (buffer)
 #cfg(platform="windows")
 #borrow(p_authenticator_details_list)
-pub extern "C" fn web_auth_n_free_authenticator_list(p_authenticator_details_list : Bytes) -> Unit = "WebAuthNFreeAuthenticatorList"
+pub extern "C" fn web_auth_n_free_authenticator_list(
+  p_authenticator_details_list : Bytes,
+) -> Unit = "WebAuthNFreeAuthenticatorList"
 
 ///|
 /// Win32 API `WebAuthNFreeCredentialAttestation` (`webauthn.dll`).
@@ -217,7 +279,9 @@ pub extern "C" fn web_auth_n_free_authenticator_list(p_authenticator_details_lis
 /// - `p_web_auth_n_credential_attestation`: `*WEBAUTHN_CREDENTIAL_ATTESTATION` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnfreecredentialattestation>
 #cfg(platform="windows")
-pub extern "C" fn web_auth_n_free_credential_attestation(p_web_auth_n_credential_attestation : UInt64) -> Unit = "WebAuthNFreeCredentialAttestation"
+pub extern "C" fn web_auth_n_free_credential_attestation(
+  p_web_auth_n_credential_attestation : UInt64,
+) -> Unit = "WebAuthNFreeCredentialAttestation"
 
 ///|
 /// Win32 API `WebAuthNFreePlatformCredentialList` (`webauthn.dll`).
@@ -226,7 +290,9 @@ pub extern "C" fn web_auth_n_free_credential_attestation(p_web_auth_n_credential
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnfreeplatformcredentiallist>
 #cfg(platform="windows")
 #borrow(p_credential_details_list)
-pub extern "C" fn web_auth_n_free_platform_credential_list(p_credential_details_list : Bytes) -> Unit = "WebAuthNFreePlatformCredentialList"
+pub extern "C" fn web_auth_n_free_platform_credential_list(
+  p_credential_details_list : Bytes,
+) -> Unit = "WebAuthNFreePlatformCredentialList"
 
 ///|
 /// Win32 API `WebAuthNGetApiVersionNumber` (`webauthn.dll`).
@@ -242,7 +308,9 @@ pub extern "C" fn web_auth_n_get_api_version_number() -> UInt32 = "WebAuthNGetAp
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthngetcancellationid>
 #cfg(platform="windows")
 #borrow(p_cancellation_id)
-pub extern "C" fn web_auth_n_get_cancellation_id(p_cancellation_id : Bytes) -> Int32 = "WebAuthNGetCancellationId"
+pub extern "C" fn web_auth_n_get_cancellation_id(
+  p_cancellation_id : Bytes,
+) -> Int32 = "WebAuthNGetCancellationId"
 
 ///|
 /// Win32 API `WebAuthNGetErrorName` (`webauthn.dll`).
@@ -265,5 +333,6 @@ pub extern "C" fn web_auth_n_get_w3c_exception_dom_error(hr : Int32) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnisuserverifyingplatformauthenticatoravailable>
 #cfg(platform="windows")
 #borrow(pb_is_user_verifying_platform_authenticator_available)
-pub extern "C" fn web_auth_n_is_user_verifying_platform_authenticator_available(pb_is_user_verifying_platform_authenticator_available : Bytes) -> Int32 = "WebAuthNIsUserVerifyingPlatformAuthenticatorAvailable"
-
+pub extern "C" fn web_auth_n_is_user_verifying_platform_authenticator_available(
+  pb_is_user_verifying_platform_authenticator_available : Bytes,
+) -> Int32 = "WebAuthNIsUserVerifyingPlatformAuthenticatorAvailable"

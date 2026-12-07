@@ -9,75 +9,95 @@ pub const WIN32_PACKAGE : String = "Dsgetdc"
 /// `sizeof(DOMAIN_CONTROLLER_INFOW)` (x64 bytes).
 /// Used with the DsGetDcName function to receive data about a domain controller. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/ns-dsgetdc-domain_controller_infow>
-pub const SIZEOF_DOMAIN_CONTROLLER_INFOW : Int = 80
+pub const SIZEOF_DOMAIN_CONTROLLER_INFOW : Int32 = 80
+
 ///|
 /// `sizeof(DS_DOMAIN_TRUSTSW)` (x64 bytes).
 /// Used with the DsEnumerateDomainTrusts function to contain trust data for a domain. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/ns-dsgetdc-ds_domain_trustsw>
-pub const SIZEOF_DS_DOMAIN_TRUSTSW : Int = 56
+pub const SIZEOF_DS_DOMAIN_TRUSTSW : Int32 = 56
+
 ///|
 /// `sizeof(SOCKET_ADDRESS)` (x64 bytes).
 /// SOCKET_ADDRESS structure stores protocol-specific address information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ws2def/ns-ws2def-socket_address>
-pub const SIZEOF_SOCKET_ADDRESS : Int = 16
+pub const SIZEOF_SOCKET_ADDRESS : Int32 = 16
 
 ///|
 /// `offsetof(DOMAIN_CONTROLLER_INFOW, DomainControllerName)` (x64 bytes).
-pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainControllerName : Int = 0
+pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainControllerName : Int32 = 0
+
 ///|
 /// `offsetof(DOMAIN_CONTROLLER_INFOW, DomainControllerAddress)` (x64 bytes).
-pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainControllerAddress : Int = 8
+pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainControllerAddress : Int32 = 8
+
 ///|
 /// `offsetof(DOMAIN_CONTROLLER_INFOW, DomainControllerAddressType)` (x64 bytes).
-pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainControllerAddressType : Int = 16
+pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainControllerAddressType : Int32 = 16
+
 ///|
 /// `offsetof(DOMAIN_CONTROLLER_INFOW, DomainGuid)` (x64 bytes).
-pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainGuid : Int = 20
+pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainGuid : Int32 = 20
+
 ///|
 /// `offsetof(DOMAIN_CONTROLLER_INFOW, DomainName)` (x64 bytes).
-pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainName : Int = 40
+pub const OFF_DOMAIN_CONTROLLER_INFOW_DomainName : Int32 = 40
+
 ///|
 /// `offsetof(DOMAIN_CONTROLLER_INFOW, DnsForestName)` (x64 bytes).
-pub const OFF_DOMAIN_CONTROLLER_INFOW_DnsForestName : Int = 48
+pub const OFF_DOMAIN_CONTROLLER_INFOW_DnsForestName : Int32 = 48
+
 ///|
 /// `offsetof(DOMAIN_CONTROLLER_INFOW, Flags)` (x64 bytes).
-pub const OFF_DOMAIN_CONTROLLER_INFOW_Flags : Int = 56
+pub const OFF_DOMAIN_CONTROLLER_INFOW_Flags : Int32 = 56
+
 ///|
 /// `offsetof(DOMAIN_CONTROLLER_INFOW, DcSiteName)` (x64 bytes).
-pub const OFF_DOMAIN_CONTROLLER_INFOW_DcSiteName : Int = 64
+pub const OFF_DOMAIN_CONTROLLER_INFOW_DcSiteName : Int32 = 64
+
 ///|
 /// `offsetof(DOMAIN_CONTROLLER_INFOW, ClientSiteName)` (x64 bytes).
-pub const OFF_DOMAIN_CONTROLLER_INFOW_ClientSiteName : Int = 72
+pub const OFF_DOMAIN_CONTROLLER_INFOW_ClientSiteName : Int32 = 72
+
 ///|
 /// `offsetof(DS_DOMAIN_TRUSTSW, NetbiosDomainName)` (x64 bytes).
-pub const OFF_DS_DOMAIN_TRUSTSW_NetbiosDomainName : Int = 0
+pub const OFF_DS_DOMAIN_TRUSTSW_NetbiosDomainName : Int32 = 0
+
 ///|
 /// `offsetof(DS_DOMAIN_TRUSTSW, DnsDomainName)` (x64 bytes).
-pub const OFF_DS_DOMAIN_TRUSTSW_DnsDomainName : Int = 8
+pub const OFF_DS_DOMAIN_TRUSTSW_DnsDomainName : Int32 = 8
+
 ///|
 /// `offsetof(DS_DOMAIN_TRUSTSW, Flags)` (x64 bytes).
-pub const OFF_DS_DOMAIN_TRUSTSW_Flags : Int = 16
+pub const OFF_DS_DOMAIN_TRUSTSW_Flags : Int32 = 16
+
 ///|
 /// `offsetof(DS_DOMAIN_TRUSTSW, ParentIndex)` (x64 bytes).
-pub const OFF_DS_DOMAIN_TRUSTSW_ParentIndex : Int = 20
+pub const OFF_DS_DOMAIN_TRUSTSW_ParentIndex : Int32 = 20
+
 ///|
 /// `offsetof(DS_DOMAIN_TRUSTSW, TrustType)` (x64 bytes).
-pub const OFF_DS_DOMAIN_TRUSTSW_TrustType : Int = 24
+pub const OFF_DS_DOMAIN_TRUSTSW_TrustType : Int32 = 24
+
 ///|
 /// `offsetof(DS_DOMAIN_TRUSTSW, TrustAttributes)` (x64 bytes).
-pub const OFF_DS_DOMAIN_TRUSTSW_TrustAttributes : Int = 28
+pub const OFF_DS_DOMAIN_TRUSTSW_TrustAttributes : Int32 = 28
+
 ///|
 /// `offsetof(DS_DOMAIN_TRUSTSW, DomainSid)` (x64 bytes).
-pub const OFF_DS_DOMAIN_TRUSTSW_DomainSid : Int = 32
+pub const OFF_DS_DOMAIN_TRUSTSW_DomainSid : Int32 = 32
+
 ///|
 /// `offsetof(DS_DOMAIN_TRUSTSW, DomainGuid)` (x64 bytes).
-pub const OFF_DS_DOMAIN_TRUSTSW_DomainGuid : Int = 40
+pub const OFF_DS_DOMAIN_TRUSTSW_DomainGuid : Int32 = 40
+
 ///|
 /// `offsetof(SOCKET_ADDRESS, lpSockaddr)` (x64 bytes).
-pub const OFF_SOCKET_ADDRESS_lpSockaddr : Int = 0
+pub const OFF_SOCKET_ADDRESS_lpSockaddr : Int32 = 0
+
 ///|
 /// `offsetof(SOCKET_ADDRESS, iSockaddrLength)` (x64 bytes).
-pub const OFF_SOCKET_ADDRESS_iSockaddrLength : Int = 8
+pub const OFF_SOCKET_ADDRESS_iSockaddrLength : Int32 = 8
 
 ///|
 /// Win32 API `DsDeregisterDnsHostRecordsW` (`NETAPI32.dll`).
@@ -89,7 +109,13 @@ pub const OFF_SOCKET_ADDRESS_iSockaddrLength : Int = 8
 /// - `dns_host_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsderegisterdnshostrecordsw>
 #cfg(platform="windows")
-pub extern "C" fn ds_deregister_dns_host_records_w(server_name : UInt64, dns_domain_name : UInt64, domain_guid : UInt64, dsa_guid : UInt64, dns_host_name : UInt64) -> UInt32 = "DsDeregisterDnsHostRecordsW"
+pub extern "C" fn ds_deregister_dns_host_records_w(
+  server_name : UInt64,
+  dns_domain_name : UInt64,
+  domain_guid : UInt64,
+  dsa_guid : UInt64,
+  dns_host_name : UInt64,
+) -> UInt32 = "DsDeregisterDnsHostRecordsW"
 
 ///|
 /// Win32 API `DsEnumerateDomainTrustsW` (`NETAPI32.dll`).
@@ -100,7 +126,12 @@ pub extern "C" fn ds_deregister_dns_host_records_w(server_name : UInt64, dns_dom
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsenumeratedomaintrustsw>
 #cfg(platform="windows")
 #borrow(domains, domain_count)
-pub extern "C" fn ds_enumerate_domain_trusts_w(server_name : UInt64, flags : UInt32, domains : Bytes, domain_count : Bytes) -> UInt32 = "DsEnumerateDomainTrustsW"
+pub extern "C" fn ds_enumerate_domain_trusts_w(
+  server_name : UInt64,
+  flags : UInt32,
+  domains : Bytes,
+  domain_count : Bytes,
+) -> UInt32 = "DsEnumerateDomainTrustsW"
 
 ///|
 /// Win32 API `DsGetDcCloseW` (`NETAPI32.dll`).
@@ -120,7 +151,14 @@ pub extern "C" fn ds_get_dc_close_w(get_dc_context_handle : UInt64) -> Unit = "D
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnamew>
 #cfg(platform="windows")
 #borrow(domain_controller_info)
-pub extern "C" fn ds_get_dc_name_w(computer_name : UInt64, domain_name : UInt64, domain_guid : UInt64, site_name : UInt64, flags : UInt32, domain_controller_info : Bytes) -> UInt32 = "DsGetDcNameW"
+pub extern "C" fn ds_get_dc_name_w(
+  computer_name : UInt64,
+  domain_name : UInt64,
+  domain_guid : UInt64,
+  site_name : UInt64,
+  flags : UInt32,
+  domain_controller_info : Bytes,
+) -> UInt32 = "DsGetDcNameW"
 
 ///|
 /// Win32 API `DsGetDcNextW` (`NETAPI32.dll`).
@@ -130,7 +168,12 @@ pub extern "C" fn ds_get_dc_name_w(computer_name : UInt64, domain_name : UInt64,
 /// - `dns_host_name`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnextw>
 #cfg(platform="windows")
-pub extern "C" fn ds_get_dc_next_w(get_dc_context_handle : UInt64, sock_address_count : UInt64, sock_addresses : UInt64, dns_host_name : UInt64) -> UInt32 = "DsGetDcNextW"
+pub extern "C" fn ds_get_dc_next_w(
+  get_dc_context_handle : UInt64,
+  sock_address_count : UInt64,
+  sock_addresses : UInt64,
+  dns_host_name : UInt64,
+) -> UInt32 = "DsGetDcNextW"
 
 ///|
 /// Win32 API `DsGetDcOpenW` (`NETAPI32.dll`).
@@ -143,7 +186,15 @@ pub extern "C" fn ds_get_dc_next_w(get_dc_context_handle : UInt64, sock_address_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcopenw>
 #cfg(platform="windows")
 #borrow(ret_get_dc_context)
-pub extern "C" fn ds_get_dc_open_w(dns_name : UInt64, option_flags : UInt32, site_name : UInt64, domain_guid : UInt64, dns_forest_name : UInt64, dc_flags : UInt32, ret_get_dc_context : Bytes) -> UInt32 = "DsGetDcOpenW"
+pub extern "C" fn ds_get_dc_open_w(
+  dns_name : UInt64,
+  option_flags : UInt32,
+  site_name : UInt64,
+  domain_guid : UInt64,
+  dns_forest_name : UInt64,
+  dc_flags : UInt32,
+  ret_get_dc_context : Bytes,
+) -> UInt32 = "DsGetDcOpenW"
 
 ///|
 /// Win32 API `DsGetDcSiteCoverageW` (`NETAPI32.dll`).
@@ -154,7 +205,11 @@ pub extern "C" fn ds_get_dc_open_w(dns_name : UInt64, option_flags : UInt32, sit
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcsitecoveragew>
 #cfg(platform="windows")
 #borrow(entry_count, site_names)
-pub extern "C" fn ds_get_dc_site_coverage_w(server_name : UInt64, entry_count : Bytes, site_names : Bytes) -> UInt32 = "DsGetDcSiteCoverageW"
+pub extern "C" fn ds_get_dc_site_coverage_w(
+  server_name : UInt64,
+  entry_count : Bytes,
+  site_names : Bytes,
+) -> UInt32 = "DsGetDcSiteCoverageW"
 
 ///|
 /// Win32 API `DsGetSiteNameW` (`NETAPI32.dll`).
@@ -164,7 +219,10 @@ pub extern "C" fn ds_get_dc_site_coverage_w(server_name : UInt64, entry_count : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetsitenamew>
 #cfg(platform="windows")
 #borrow(site_name)
-pub extern "C" fn ds_get_site_name_w(computer_name : UInt64, site_name : Bytes) -> UInt32 = "DsGetSiteNameW"
+pub extern "C" fn ds_get_site_name_w(
+  computer_name : UInt64,
+  site_name : Bytes,
+) -> UInt32 = "DsGetSiteNameW"
 
 ///|
 /// Win32 API `DsValidateSubnetNameW` (`NETAPI32.dll`).
@@ -180,19 +238,37 @@ pub extern "C" fn ds_validate_subnet_name_w(subnet_name : UInt64) -> UInt32 = "D
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsderegisterdnshostrecordsw>
 #cfg(platform="windows")
-pub fn ds_deregister_dns_host_records(dns_host_name : String, server_name? : String, dns_domain_name? : String, domain_guid? : UInt64 = 0UL, dsa_guid? : UInt64 = 0UL) -> UInt32 {
+pub fn ds_deregister_dns_host_records(
+  dns_host_name : String,
+  server_name? : String,
+  dns_domain_name? : String,
+  domain_guid~ : UInt64 = 0UL,
+  dsa_guid~ : UInt64 = 0UL,
+) -> UInt32 {
   let server_name_w = server_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(server_name_w)
   let dns_domain_name_w = dns_domain_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(dns_domain_name_w)
   let dns_host_name_w = @Win32Runtime.to_wide_cstr(dns_host_name)
   defer @Win32Runtime.keep_alive(dns_host_name_w)
-  ds_deregister_dns_host_records_w(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), @Win32Runtime.wide_cstr_ptr_opt(dns_domain_name_w), domain_guid, dsa_guid, @Win32Runtime.wide_cstr_ptr(dns_host_name_w))
+  ds_deregister_dns_host_records_w(
+    @Win32Runtime.wide_cstr_ptr_opt(server_name_w),
+    @Win32Runtime.wide_cstr_ptr_opt(dns_domain_name_w),
+    domain_guid,
+    dsa_guid,
+    @Win32Runtime.wide_cstr_ptr(dns_host_name_w),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_deregister_dns_host_records(dns_host_name : String, server_name? : String, dns_domain_name? : String, domain_guid? : UInt64 = 0UL, dsa_guid? : UInt64 = 0UL) -> UInt32 {
+pub fn ds_deregister_dns_host_records(
+  dns_host_name : String,
+  server_name? : String,
+  dns_domain_name? : String,
+  domain_guid~ : UInt64 = 0UL,
+  dsa_guid~ : UInt64 = 0UL,
+) -> UInt32 {
   ignore(server_name)
   ignore(dns_domain_name)
   ignore(domain_guid)
@@ -204,7 +280,12 @@ pub fn ds_deregister_dns_host_records(dns_host_name : String, server_name? : Str
 ///|
 #cfg(platform="windows")
 #borrow(domains, domain_count)
-extern "C" fn ds_enumerate_domain_trusts_out_ffi(server_name : UInt64, flags : UInt32, domains : FixedArray[Byte], domain_count : FixedArray[Byte]) -> UInt32 = "DsEnumerateDomainTrustsW"
+extern "C" fn ds_enumerate_domain_trusts_out_ffi(
+  server_name : UInt64,
+  flags : UInt32,
+  domains : FixedArray[Byte],
+  domain_count : FixedArray[Byte],
+) -> UInt32 = "DsEnumerateDomainTrustsW"
 
 ///|
 /// `DsEnumerateDomainTrustsW` (`NETAPI32.dll`), idiomatic form of the raw `ds_enumerate_domain_trusts_w`.
@@ -213,18 +294,33 @@ extern "C" fn ds_enumerate_domain_trusts_out_ffi(server_name : UInt64, flags : U
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsenumeratedomaintrustsw>
 #cfg(platform="windows")
-pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32 = 0U) -> (UInt32, UInt64, UInt32) {
+pub fn ds_enumerate_domain_trusts(
+  server_name? : String,
+  flags~ : UInt32 = 0U,
+) -> (UInt32, UInt64, UInt32) {
   let server_name_w = server_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(server_name_w)
   let domains_out = FixedArray::make(8, b'\x00')
   let domain_count_out = FixedArray::make(8, b'\x00')
-  let r = ds_enumerate_domain_trusts_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), flags, domains_out, domain_count_out)
-  (r, @Win32Runtime.read_u64_le_fixed(domains_out, 0), @Win32Runtime.read_u32_le_fixed(domain_count_out, 0))
+  let r = ds_enumerate_domain_trusts_out_ffi(
+    @Win32Runtime.wide_cstr_ptr_opt(server_name_w),
+    flags,
+    domains_out,
+    domain_count_out,
+  )
+  (
+    r,
+    @Win32Runtime.read_u64_le_fixed(domains_out, 0),
+    @Win32Runtime.read_u32_le_fixed(domain_count_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32 = 0U) -> (UInt32, UInt64, UInt32) {
+pub fn ds_enumerate_domain_trusts(
+  server_name? : String,
+  flags~ : UInt32 = 0U,
+) -> (UInt32, UInt64, UInt32) {
   ignore(server_name)
   ignore(flags)
   (0U, 0UL, 0U)
@@ -233,7 +329,14 @@ pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32 = 0U) -
 ///|
 #cfg(platform="windows")
 #borrow(domain_controller_info)
-extern "C" fn ds_get_dc_name_out_ffi(computer_name : UInt64, domain_name : UInt64, domain_guid : UInt64, site_name : UInt64, flags : UInt32, domain_controller_info : FixedArray[Byte]) -> UInt32 = "DsGetDcNameW"
+extern "C" fn ds_get_dc_name_out_ffi(
+  computer_name : UInt64,
+  domain_name : UInt64,
+  domain_guid : UInt64,
+  site_name : UInt64,
+  flags : UInt32,
+  domain_controller_info : FixedArray[Byte],
+) -> UInt32 = "DsGetDcNameW"
 
 ///|
 /// `DsGetDcNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_name_w`.
@@ -242,7 +345,13 @@ extern "C" fn ds_get_dc_name_out_ffi(computer_name : UInt64, domain_name : UInt6
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnamew>
 #cfg(platform="windows")
-pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_guid? : UInt64 = 0UL, site_name? : String, flags? : UInt32 = 0U) -> (UInt32, UInt64) {
+pub fn ds_get_dc_name(
+  computer_name? : String,
+  domain_name? : String,
+  domain_guid~ : UInt64 = 0UL,
+  site_name? : String,
+  flags~ : UInt32 = 0U,
+) -> (UInt32, UInt64) {
   let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(computer_name_w)
   let domain_name_w = domain_name.map(@Win32Runtime.to_wide_cstr)
@@ -250,13 +359,26 @@ pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_gui
   let site_name_w = site_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(site_name_w)
   let domain_controller_info_out = FixedArray::make(8, b'\x00')
-  let r = ds_get_dc_name_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), @Win32Runtime.wide_cstr_ptr_opt(domain_name_w), domain_guid, @Win32Runtime.wide_cstr_ptr_opt(site_name_w), flags, domain_controller_info_out)
+  let r = ds_get_dc_name_out_ffi(
+    @Win32Runtime.wide_cstr_ptr_opt(computer_name_w),
+    @Win32Runtime.wide_cstr_ptr_opt(domain_name_w),
+    domain_guid,
+    @Win32Runtime.wide_cstr_ptr_opt(site_name_w),
+    flags,
+    domain_controller_info_out,
+  )
   (r, @Win32Runtime.read_u64_le_fixed(domain_controller_info_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_guid? : UInt64 = 0UL, site_name? : String, flags? : UInt32 = 0U) -> (UInt32, UInt64) {
+pub fn ds_get_dc_name(
+  computer_name? : String,
+  domain_name? : String,
+  domain_guid~ : UInt64 = 0UL,
+  site_name? : String,
+  flags~ : UInt32 = 0U,
+) -> (UInt32, UInt64) {
   ignore(computer_name)
   ignore(domain_name)
   ignore(domain_guid)
@@ -268,7 +390,15 @@ pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_gui
 ///|
 #cfg(platform="windows")
 #borrow(ret_get_dc_context)
-extern "C" fn ds_get_dc_open_out_ffi(dns_name : UInt64, option_flags : UInt32, site_name : UInt64, domain_guid : UInt64, dns_forest_name : UInt64, dc_flags : UInt32, ret_get_dc_context : FixedArray[Byte]) -> UInt32 = "DsGetDcOpenW"
+extern "C" fn ds_get_dc_open_out_ffi(
+  dns_name : UInt64,
+  option_flags : UInt32,
+  site_name : UInt64,
+  domain_guid : UInt64,
+  dns_forest_name : UInt64,
+  dc_flags : UInt32,
+  ret_get_dc_context : FixedArray[Byte],
+) -> UInt32 = "DsGetDcOpenW"
 
 ///|
 /// `DsGetDcOpenW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_open_w`.
@@ -277,7 +407,14 @@ extern "C" fn ds_get_dc_open_out_ffi(dns_name : UInt64, option_flags : UInt32, s
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcopenw>
 #cfg(platform="windows")
-pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name? : String, domain_guid? : UInt64 = 0UL, dns_forest_name? : String, dc_flags? : UInt32 = 0U) -> (UInt32, UInt64) {
+pub fn ds_get_dc_open(
+  dns_name : String,
+  option_flags~ : UInt32 = 0U,
+  site_name? : String,
+  domain_guid~ : UInt64 = 0UL,
+  dns_forest_name? : String,
+  dc_flags~ : UInt32 = 0U,
+) -> (UInt32, UInt64) {
   let dns_name_w = @Win32Runtime.to_wide_cstr(dns_name)
   defer @Win32Runtime.keep_alive(dns_name_w)
   let site_name_w = site_name.map(@Win32Runtime.to_wide_cstr)
@@ -285,13 +422,28 @@ pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name?
   let dns_forest_name_w = dns_forest_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(dns_forest_name_w)
   let ret_get_dc_context_out = FixedArray::make(8, b'\x00')
-  let r = ds_get_dc_open_out_ffi(@Win32Runtime.wide_cstr_ptr(dns_name_w), option_flags, @Win32Runtime.wide_cstr_ptr_opt(site_name_w), domain_guid, @Win32Runtime.wide_cstr_ptr_opt(dns_forest_name_w), dc_flags, ret_get_dc_context_out)
+  let r = ds_get_dc_open_out_ffi(
+    @Win32Runtime.wide_cstr_ptr(dns_name_w),
+    option_flags,
+    @Win32Runtime.wide_cstr_ptr_opt(site_name_w),
+    domain_guid,
+    @Win32Runtime.wide_cstr_ptr_opt(dns_forest_name_w),
+    dc_flags,
+    ret_get_dc_context_out,
+  )
   (r, @Win32Runtime.read_u64_le_fixed(ret_get_dc_context_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name? : String, domain_guid? : UInt64 = 0UL, dns_forest_name? : String, dc_flags? : UInt32 = 0U) -> (UInt32, UInt64) {
+pub fn ds_get_dc_open(
+  dns_name : String,
+  option_flags~ : UInt32 = 0U,
+  site_name? : String,
+  domain_guid~ : UInt64 = 0UL,
+  dns_forest_name? : String,
+  dc_flags~ : UInt32 = 0U,
+) -> (UInt32, UInt64) {
   ignore(dns_name)
   ignore(option_flags)
   ignore(site_name)
@@ -304,7 +456,11 @@ pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name?
 ///|
 #cfg(platform="windows")
 #borrow(entry_count, site_names)
-extern "C" fn ds_get_dc_site_coverage_out_ffi(server_name : UInt64, entry_count : FixedArray[Byte], site_names : FixedArray[Byte]) -> UInt32 = "DsGetDcSiteCoverageW"
+extern "C" fn ds_get_dc_site_coverage_out_ffi(
+  server_name : UInt64,
+  entry_count : FixedArray[Byte],
+  site_names : FixedArray[Byte],
+) -> UInt32 = "DsGetDcSiteCoverageW"
 
 ///|
 /// `DsGetDcSiteCoverageW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_site_coverage_w`.
@@ -313,18 +469,30 @@ extern "C" fn ds_get_dc_site_coverage_out_ffi(server_name : UInt64, entry_count 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcsitecoveragew>
 #cfg(platform="windows")
-pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64) {
+pub fn ds_get_dc_site_coverage(
+  server_name? : String,
+) -> (UInt32, UInt32, UInt64) {
   let server_name_w = server_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(server_name_w)
   let entry_count_out = FixedArray::make(8, b'\x00')
   let site_names_out = FixedArray::make(8, b'\x00')
-  let r = ds_get_dc_site_coverage_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), entry_count_out, site_names_out)
-  (r, @Win32Runtime.read_u32_le_fixed(entry_count_out, 0), @Win32Runtime.read_u64_le_fixed(site_names_out, 0))
+  let r = ds_get_dc_site_coverage_out_ffi(
+    @Win32Runtime.wide_cstr_ptr_opt(server_name_w),
+    entry_count_out,
+    site_names_out,
+  )
+  (
+    r,
+    @Win32Runtime.read_u32_le_fixed(entry_count_out, 0),
+    @Win32Runtime.read_u64_le_fixed(site_names_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64) {
+pub fn ds_get_dc_site_coverage(
+  server_name? : String,
+) -> (UInt32, UInt32, UInt64) {
   ignore(server_name)
   (0U, 0U, 0UL)
 }
@@ -332,7 +500,10 @@ pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64
 ///|
 #cfg(platform="windows")
 #borrow(site_name)
-extern "C" fn ds_get_site_name_out_ffi(computer_name : UInt64, site_name : FixedArray[Byte]) -> UInt32 = "DsGetSiteNameW"
+extern "C" fn ds_get_site_name_out_ffi(
+  computer_name : UInt64,
+  site_name : FixedArray[Byte],
+) -> UInt32 = "DsGetSiteNameW"
 
 ///|
 /// `DsGetSiteNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_site_name_w`.
@@ -345,7 +516,10 @@ pub fn ds_get_site_name(computer_name? : String) -> (UInt32, UInt64) {
   let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(computer_name_w)
   let site_name_out = FixedArray::make(8, b'\x00')
-  let r = ds_get_site_name_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), site_name_out)
+  let r = ds_get_site_name_out_ffi(
+    @Win32Runtime.wide_cstr_ptr_opt(computer_name_w),
+    site_name_out,
+  )
   (r, @Win32Runtime.read_u64_le_fixed(site_name_out, 0))
 }
 
@@ -374,4 +548,3 @@ pub fn ds_validate_subnet_name(subnet_name : String) -> UInt32 {
   ignore(subnet_name)
   0U
 }
-

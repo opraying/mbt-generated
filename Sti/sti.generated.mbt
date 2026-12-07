@@ -10,5 +10,9 @@ pub const WIN32_PACKAGE : String = "Sti"
 /// - `pp_sti`: `*IStillImageW` (buffer)
 #cfg(platform="windows")
 #borrow(pp_sti)
-pub extern "C" fn sti_create_instance_w(hinst : UInt64, dw_ver : UInt32, pp_sti : Bytes, punk_outer : UInt64) -> Int32 = "StiCreateInstanceW"
-
+pub extern "C" fn sti_create_instance_w(
+  hinst : UInt64,
+  dw_ver : UInt32,
+  pp_sti : Bytes,
+  punk_outer : UInt64,
+) -> Int32 = "StiCreateInstanceW"

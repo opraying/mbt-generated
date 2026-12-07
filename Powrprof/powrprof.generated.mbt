@@ -50,7 +50,10 @@ pub extern "C" fn get_active_pwr_scheme_sys(pui_id : Bytes) -> Byte = "GetActive
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getpwrdiskspindownrange>
 #cfg(platform="windows")
 #borrow(pui_max, pui_min)
-pub extern "C" fn get_pwr_disk_spindown_range_sys(pui_max : Bytes, pui_min : Bytes) -> Byte = "GetPwrDiskSpindownRange"
+pub extern "C" fn get_pwr_disk_spindown_range_sys(
+  pui_max : Bytes,
+  pui_min : Bytes,
+) -> Byte = "GetPwrDiskSpindownRange"
 
 ///|
 /// Win32 API `IsPwrHibernateAllowed` (`POWRPROF.dll`).
@@ -80,13 +83,17 @@ pub extern "C" fn is_pwr_suspend_allowed() -> Byte = "IsPwrSuspendAllowed"
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-deletepwrscheme>
 #cfg(platform="windows")
-pub fn delete_pwr_scheme(ui_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_pwr_scheme(
+  ui_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(delete_pwr_scheme_sys(ui_id).to_int())
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn delete_pwr_scheme(ui_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_pwr_scheme(
+  ui_id : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(ui_id)
   @Win32Runtime.raise_not_implemented()
 }
@@ -106,7 +113,9 @@ extern "C" fn get_active_pwr_scheme_out_ffi(pui_id : FixedArray[Byte]) -> Byte =
 #cfg(platform="windows")
 pub fn get_active_pwr_scheme() -> UInt32 raise @Win32Runtime.Win32Failure {
   let pui_id_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_active_pwr_scheme_out_ffi(pui_id_out).to_int())
+  @Win32Runtime.check_win32_bool(
+    get_active_pwr_scheme_out_ffi(pui_id_out).to_int(),
+  )
   @Win32Runtime.read_u32_le_fixed(pui_id_out, 0)
 }
 
@@ -119,7 +128,10 @@ pub fn get_active_pwr_scheme() -> UInt32 raise @Win32Runtime.Win32Failure {
 ///|
 #cfg(platform="windows")
 #borrow(pui_max, pui_min)
-extern "C" fn get_pwr_disk_spindown_range_out_ffi(pui_max : FixedArray[Byte], pui_min : FixedArray[Byte]) -> Byte = "GetPwrDiskSpindownRange"
+extern "C" fn get_pwr_disk_spindown_range_out_ffi(
+  pui_max : FixedArray[Byte],
+  pui_min : FixedArray[Byte],
+) -> Byte = "GetPwrDiskSpindownRange"
 
 ///|
 /// `GetPwrDiskSpindownRange` (`POWRPROF.dll`), idiomatic form of the raw `get_pwr_disk_spindown_range_sys`.
@@ -132,8 +144,13 @@ extern "C" fn get_pwr_disk_spindown_range_out_ffi(pui_max : FixedArray[Byte], pu
 pub fn get_pwr_disk_spindown_range() -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   let pui_max_out = FixedArray::make(8, b'\x00')
   let pui_min_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_pwr_disk_spindown_range_out_ffi(pui_max_out, pui_min_out).to_int())
-  (@Win32Runtime.read_u32_le_fixed(pui_max_out, 0), @Win32Runtime.read_u32_le_fixed(pui_min_out, 0))
+  @Win32Runtime.check_win32_bool(
+    get_pwr_disk_spindown_range_out_ffi(pui_max_out, pui_min_out).to_int(),
+  )
+  (
+    @Win32Runtime.read_u32_le_fixed(pui_max_out, 0),
+    @Win32Runtime.read_u32_le_fixed(pui_min_out, 0),
+  )
 }
 
 ///|
@@ -141,4 +158,3 @@ pub fn get_pwr_disk_spindown_range() -> (UInt32, UInt32) raise @Win32Runtime.Win
 pub fn get_pwr_disk_spindown_range() -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_not_implemented()
 }
-

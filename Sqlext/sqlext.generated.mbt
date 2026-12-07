@@ -21,7 +21,11 @@ pub extern "C" fn odbc_set_try_wait_value(dw_value : UInt32) -> Int32 = "ODBCSet
 /// - `ph_output`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ph_output)
-pub extern "C" fn sql_alloc_handle_std(f_handle_type : Int16, h_input : UInt64, ph_output : Bytes) -> Int16 = "SQLAllocHandleStd"
+pub extern "C" fn sql_alloc_handle_std(
+  f_handle_type : Int16,
+  h_input : UInt64,
+  ph_output : Bytes,
+) -> Int16 = "SQLAllocHandleStd"
 
 ///|
 /// Win32 API `SQLBindParameter` (`ODBC32.dll`).
@@ -32,7 +36,18 @@ pub extern "C" fn sql_alloc_handle_std(f_handle_type : Int16, h_input : UInt64, 
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlbindparameter-function>
 #cfg(platform="windows")
 #borrow(pcb_value)
-pub extern "C" fn sql_bind_parameter(hstmt : UInt64, ipar : UInt16, f_param_type : Int16, f_c_type : Int16, f_sql_type : Int16, cb_col_def : UInt64, ib_scale : Int16, rgb_value : UInt64, cb_value_max : Int64, pcb_value : Bytes) -> Int16 = "SQLBindParameter"
+pub extern "C" fn sql_bind_parameter(
+  hstmt : UInt64,
+  ipar : UInt16,
+  f_param_type : Int16,
+  f_c_type : Int16,
+  f_sql_type : Int16,
+  cb_col_def : UInt64,
+  ib_scale : Int16,
+  rgb_value : UInt64,
+  cb_value_max : Int64,
+  pcb_value : Bytes,
+) -> Int16 = "SQLBindParameter"
 
 ///|
 /// Win32 API `SQLBrowseConnect` (`ODBC32.dll`).
@@ -43,7 +58,14 @@ pub extern "C" fn sql_bind_parameter(hstmt : UInt64, ipar : UInt16, f_param_type
 /// - `pcch_conn_str_out`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlbrowseconnect-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_browse_connect(hdbc : UInt64, sz_conn_str_in : UInt64, cch_conn_str_in : Int16, sz_conn_str_out : UInt64, cch_conn_str_out_max : Int16, pcch_conn_str_out : UInt64) -> Int16 = "SQLBrowseConnect"
+pub extern "C" fn sql_browse_connect(
+  hdbc : UInt64,
+  sz_conn_str_in : UInt64,
+  cch_conn_str_in : Int16,
+  sz_conn_str_out : UInt64,
+  cch_conn_str_out_max : Int16,
+  pcch_conn_str_out : UInt64,
+) -> Int16 = "SQLBrowseConnect"
 
 ///|
 /// Win32 API `SQLBulkOperations` (`ODBC32.dll`).
@@ -51,7 +73,10 @@ pub extern "C" fn sql_browse_connect(hdbc : UInt64, sz_conn_str_in : UInt64, cch
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlbulkoperations-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_bulk_operations(statement_handle : UInt64, operation : Int16) -> Int16 = "SQLBulkOperations"
+pub extern "C" fn sql_bulk_operations(
+  statement_handle : UInt64,
+  operation : Int16,
+) -> Int16 = "SQLBulkOperations"
 
 ///|
 /// Win32 API `SQLColAttributes` (`ODBC32.dll`).
@@ -63,7 +88,15 @@ pub extern "C" fn sql_bulk_operations(statement_handle : UInt64, operation : Int
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlcolattributes-function>
 #cfg(platform="windows")
 #borrow(pcb_desc, pf_desc)
-pub extern "C" fn sql_col_attributes(hstmt : UInt64, icol : UInt16, f_desc_type : UInt16, rgb_desc : UInt64, cb_desc_max : Int16, pcb_desc : Bytes, pf_desc : Bytes) -> Int16 = "SQLColAttributes"
+pub extern "C" fn sql_col_attributes(
+  hstmt : UInt64,
+  icol : UInt16,
+  f_desc_type : UInt16,
+  rgb_desc : UInt64,
+  cb_desc_max : Int16,
+  pcb_desc : Bytes,
+  pf_desc : Bytes,
+) -> Int16 = "SQLColAttributes"
 
 ///|
 /// Win32 API `SQLColumnPrivileges` (`ODBC32.dll`).
@@ -75,7 +108,17 @@ pub extern "C" fn sql_col_attributes(hstmt : UInt64, icol : UInt16, f_desc_type 
 /// - `sz_column_name`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlcolumnprivileges-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_column_privileges(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_table_name : UInt64, cch_table_name : Int16, sz_column_name : UInt64, cch_column_name : Int16) -> Int16 = "SQLColumnPrivileges"
+pub extern "C" fn sql_column_privileges(
+  hstmt : UInt64,
+  sz_catalog_name : UInt64,
+  cch_catalog_name : Int16,
+  sz_schema_name : UInt64,
+  cch_schema_name : Int16,
+  sz_table_name : UInt64,
+  cch_table_name : Int16,
+  sz_column_name : UInt64,
+  cch_column_name : Int16,
+) -> Int16 = "SQLColumnPrivileges"
 
 ///|
 /// Win32 API `SQLDescribeParam` (`ODBC32.dll`).
@@ -87,7 +130,14 @@ pub extern "C" fn sql_column_privileges(hstmt : UInt64, sz_catalog_name : UInt64
 /// - `pf_nullable`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqldescribeparam-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_describe_param(hstmt : UInt64, ipar : UInt16, pf_sql_type : UInt64, pcb_param_def : UInt64, pib_scale : UInt64, pf_nullable : UInt64) -> Int16 = "SQLDescribeParam"
+pub extern "C" fn sql_describe_param(
+  hstmt : UInt64,
+  ipar : UInt16,
+  pf_sql_type : UInt64,
+  pcb_param_def : UInt64,
+  pib_scale : UInt64,
+  pf_nullable : UInt64,
+) -> Int16 = "SQLDescribeParam"
 
 ///|
 /// Win32 API `SQLDriverConnect` (`ODBC32.dll`).
@@ -98,7 +148,16 @@ pub extern "C" fn sql_describe_param(hstmt : UInt64, ipar : UInt16, pf_sql_type 
 /// - `pcch_conn_str_out`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqldriverconnect-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_driver_connect(hdbc : UInt64, hwnd : Int64, sz_conn_str_in : UInt64, cch_conn_str_in : Int16, sz_conn_str_out : UInt64, cch_conn_str_out_max : Int16, pcch_conn_str_out : UInt64, f_driver_completion : UInt16) -> Int16 = "SQLDriverConnect"
+pub extern "C" fn sql_driver_connect(
+  hdbc : UInt64,
+  hwnd : Int64,
+  sz_conn_str_in : UInt64,
+  cch_conn_str_in : Int16,
+  sz_conn_str_out : UInt64,
+  cch_conn_str_out_max : Int16,
+  pcch_conn_str_out : UInt64,
+  f_driver_completion : UInt16,
+) -> Int16 = "SQLDriverConnect"
 
 ///|
 /// Win32 API `SQLDrivers` (`ODBC32.dll`).
@@ -110,7 +169,16 @@ pub extern "C" fn sql_driver_connect(hdbc : UInt64, hwnd : Int64, sz_conn_str_in
 /// - `pcch_drvr_attr`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqldrivers-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_drivers(henv : UInt64, f_direction : UInt16, sz_driver_desc : UInt64, cch_driver_desc_max : Int16, pcch_driver_desc : UInt64, sz_driver_attributes : UInt64, cch_drvr_attr_max : Int16, pcch_drvr_attr : UInt64) -> Int16 = "SQLDrivers"
+pub extern "C" fn sql_drivers(
+  henv : UInt64,
+  f_direction : UInt16,
+  sz_driver_desc : UInt64,
+  cch_driver_desc_max : Int16,
+  pcch_driver_desc : UInt64,
+  sz_driver_attributes : UInt64,
+  cch_drvr_attr_max : Int16,
+  pcch_drvr_attr : UInt64,
+) -> Int16 = "SQLDrivers"
 
 ///|
 /// Win32 API `SQLExtendedFetch` (`ODBC32.dll`).
@@ -120,7 +188,13 @@ pub extern "C" fn sql_drivers(henv : UInt64, f_direction : UInt16, sz_driver_des
 /// - `rgf_row_status`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlextendedfetch-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_extended_fetch(hstmt : UInt64, f_fetch_type : UInt16, irow : Int64, pcrow : UInt64, rgf_row_status : UInt64) -> Int16 = "SQLExtendedFetch"
+pub extern "C" fn sql_extended_fetch(
+  hstmt : UInt64,
+  f_fetch_type : UInt16,
+  irow : Int64,
+  pcrow : UInt64,
+  rgf_row_status : UInt64,
+) -> Int16 = "SQLExtendedFetch"
 
 ///|
 /// Win32 API `SQLForeignKeys` (`ODBC32.dll`).
@@ -134,7 +208,21 @@ pub extern "C" fn sql_extended_fetch(hstmt : UInt64, f_fetch_type : UInt16, irow
 /// - `sz_fk_table_name`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlforeignkeys-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_foreign_keys(hstmt : UInt64, sz_pk_catalog_name : UInt64, cch_pk_catalog_name : Int16, sz_pk_schema_name : UInt64, cch_pk_schema_name : Int16, sz_pk_table_name : UInt64, cch_pk_table_name : Int16, sz_fk_catalog_name : UInt64, cch_fk_catalog_name : Int16, sz_fk_schema_name : UInt64, cch_fk_schema_name : Int16, sz_fk_table_name : UInt64, cch_fk_table_name : Int16) -> Int16 = "SQLForeignKeys"
+pub extern "C" fn sql_foreign_keys(
+  hstmt : UInt64,
+  sz_pk_catalog_name : UInt64,
+  cch_pk_catalog_name : Int16,
+  sz_pk_schema_name : UInt64,
+  cch_pk_schema_name : Int16,
+  sz_pk_table_name : UInt64,
+  cch_pk_table_name : Int16,
+  sz_fk_catalog_name : UInt64,
+  cch_fk_catalog_name : Int16,
+  sz_fk_schema_name : UInt64,
+  cch_fk_schema_name : Int16,
+  sz_fk_table_name : UInt64,
+  cch_fk_table_name : Int16,
+) -> Int16 = "SQLForeignKeys"
 
 ///|
 /// Win32 API `SQLMoreResults` (`ODBC32.dll`).
@@ -154,7 +242,14 @@ pub extern "C" fn sql_more_results(hstmt : UInt64) -> Int16 = "SQLMoreResults"
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlnativesql-function>
 #cfg(platform="windows")
 #borrow(pcb_sql_str)
-pub extern "C" fn sql_native_sql(hdbc : UInt64, sz_sql_str_in : UInt64, cch_sql_str_in : Int32, sz_sql_str : UInt64, cch_sql_str_max : Int32, pcb_sql_str : Bytes) -> Int16 = "SQLNativeSql"
+pub extern "C" fn sql_native_sql(
+  hdbc : UInt64,
+  sz_sql_str_in : UInt64,
+  cch_sql_str_in : Int32,
+  sz_sql_str : UInt64,
+  cch_sql_str_max : Int32,
+  pcb_sql_str : Bytes,
+) -> Int16 = "SQLNativeSql"
 
 ///|
 /// Win32 API `SQLNumParams` (`ODBC32.dll`).
@@ -173,7 +268,11 @@ pub extern "C" fn sql_num_params(hstmt : UInt64, pcpar : UInt64) -> Int16 = "SQL
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlparamoptions-function>
 #cfg(platform="windows")
 #borrow(pirow)
-pub extern "C" fn sql_param_options(hstmt : UInt64, crow : UInt64, pirow : Bytes) -> Int16 = "SQLParamOptions"
+pub extern "C" fn sql_param_options(
+  hstmt : UInt64,
+  crow : UInt64,
+  pirow : Bytes,
+) -> Int16 = "SQLParamOptions"
 
 ///|
 /// Win32 API `SQLPrimaryKeys` (`ODBC32.dll`).
@@ -184,7 +283,15 @@ pub extern "C" fn sql_param_options(hstmt : UInt64, crow : UInt64, pirow : Bytes
 /// - `sz_table_name`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlprimarykeys-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_primary_keys(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_table_name : UInt64, cch_table_name : Int16) -> Int16 = "SQLPrimaryKeys"
+pub extern "C" fn sql_primary_keys(
+  hstmt : UInt64,
+  sz_catalog_name : UInt64,
+  cch_catalog_name : Int16,
+  sz_schema_name : UInt64,
+  cch_schema_name : Int16,
+  sz_table_name : UInt64,
+  cch_table_name : Int16,
+) -> Int16 = "SQLPrimaryKeys"
 
 ///|
 /// Win32 API `SQLProcedureColumns` (`ODBC32.dll`).
@@ -196,7 +303,17 @@ pub extern "C" fn sql_primary_keys(hstmt : UInt64, sz_catalog_name : UInt64, cch
 /// - `sz_column_name`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlprocedurecolumns-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_procedure_columns(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_proc_name : UInt64, cch_proc_name : Int16, sz_column_name : UInt64, cch_column_name : Int16) -> Int16 = "SQLProcedureColumns"
+pub extern "C" fn sql_procedure_columns(
+  hstmt : UInt64,
+  sz_catalog_name : UInt64,
+  cch_catalog_name : Int16,
+  sz_schema_name : UInt64,
+  cch_schema_name : Int16,
+  sz_proc_name : UInt64,
+  cch_proc_name : Int16,
+  sz_column_name : UInt64,
+  cch_column_name : Int16,
+) -> Int16 = "SQLProcedureColumns"
 
 ///|
 /// Win32 API `SQLProcedures` (`ODBC32.dll`).
@@ -207,7 +324,15 @@ pub extern "C" fn sql_procedure_columns(hstmt : UInt64, sz_catalog_name : UInt64
 /// - `sz_proc_name`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlprocedures-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_procedures(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_proc_name : UInt64, cch_proc_name : Int16) -> Int16 = "SQLProcedures"
+pub extern "C" fn sql_procedures(
+  hstmt : UInt64,
+  sz_catalog_name : UInt64,
+  cch_catalog_name : Int16,
+  sz_schema_name : UInt64,
+  cch_schema_name : Int16,
+  sz_proc_name : UInt64,
+  cch_proc_name : Int16,
+) -> Int16 = "SQLProcedures"
 
 ///|
 /// Win32 API `SQLSetPos` (`ODBC32.dll`).
@@ -215,7 +340,12 @@ pub extern "C" fn sql_procedures(hstmt : UInt64, sz_catalog_name : UInt64, cch_c
 /// - `hstmt`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetpos-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_set_pos(hstmt : UInt64, irow : UInt64, f_option : UInt16, f_lock : UInt16) -> Int16 = "SQLSetPos"
+pub extern "C" fn sql_set_pos(
+  hstmt : UInt64,
+  irow : UInt64,
+  f_option : UInt16,
+  f_lock : UInt16,
+) -> Int16 = "SQLSetPos"
 
 ///|
 /// Win32 API `SQLSetScrollOptions` (`ODBC32.dll`).
@@ -223,7 +353,12 @@ pub extern "C" fn sql_set_pos(hstmt : UInt64, irow : UInt64, f_option : UInt16, 
 /// - `hstmt`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetscrolloptions-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_set_scroll_options(hstmt : UInt64, f_concurrency : UInt16, crow_keyset : Int64, crow_rowset : UInt16) -> Int16 = "SQLSetScrollOptions"
+pub extern "C" fn sql_set_scroll_options(
+  hstmt : UInt64,
+  f_concurrency : UInt16,
+  crow_keyset : Int64,
+  crow_rowset : UInt16,
+) -> Int16 = "SQLSetScrollOptions"
 
 ///|
 /// Win32 API `SQLTablePrivileges` (`ODBC32.dll`).
@@ -234,5 +369,12 @@ pub extern "C" fn sql_set_scroll_options(hstmt : UInt64, f_concurrency : UInt16,
 /// - `sz_table_name`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqltableprivileges-function>
 #cfg(platform="windows")
-pub extern "C" fn sql_table_privileges(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_table_name : UInt64, cch_table_name : Int16) -> Int16 = "SQLTablePrivileges"
-
+pub extern "C" fn sql_table_privileges(
+  hstmt : UInt64,
+  sz_catalog_name : UInt64,
+  cch_catalog_name : Int16,
+  sz_schema_name : UInt64,
+  cch_schema_name : Int16,
+  sz_table_name : UInt64,
+  cch_table_name : Int16,
+) -> Int16 = "SQLTablePrivileges"

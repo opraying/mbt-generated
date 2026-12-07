@@ -10,7 +10,10 @@ pub const WIN32_PACKAGE : String = "Loadperf"
 /// - `sz_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_comment_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn backup_perf_registry_to_file_w(sz_file_name : UInt64, sz_comment_string : UInt64) -> UInt32 = "BackupPerfRegistryToFileW"
+pub extern "C" fn backup_perf_registry_to_file_w(
+  sz_file_name : UInt64,
+  sz_comment_string : UInt64,
+) -> UInt32 = "BackupPerfRegistryToFileW"
 
 ///|
 /// Win32 API `InstallPerfDllA` (`loadperf.dll`).
@@ -19,7 +22,11 @@ pub extern "C" fn backup_perf_registry_to_file_w(sz_file_name : UInt64, sz_comme
 /// - `lp_ini_file`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdlla>
 #cfg(platform="windows")
-pub extern "C" fn install_perf_dll_a(sz_computer_name : UInt64, lp_ini_file : UInt64, dw_flags : UInt64) -> UInt32 = "InstallPerfDllA"
+pub extern "C" fn install_perf_dll_a(
+  sz_computer_name : UInt64,
+  lp_ini_file : UInt64,
+  dw_flags : UInt64,
+) -> UInt32 = "InstallPerfDllA"
 
 ///|
 /// Win32 API `InstallPerfDllW` (`loadperf.dll`).
@@ -28,7 +35,11 @@ pub extern "C" fn install_perf_dll_a(sz_computer_name : UInt64, lp_ini_file : UI
 /// - `lp_ini_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdllw>
 #cfg(platform="windows")
-pub extern "C" fn install_perf_dll_w(sz_computer_name : UInt64, lp_ini_file : UInt64, dw_flags : UInt64) -> UInt32 = "InstallPerfDllW"
+pub extern "C" fn install_perf_dll_w(
+  sz_computer_name : UInt64,
+  lp_ini_file : UInt64,
+  dw_flags : UInt64,
+) -> UInt32 = "InstallPerfDllW"
 
 ///|
 /// Win32 API `LoadPerfCounterTextStringsA` (`loadperf.dll`).
@@ -36,7 +47,10 @@ pub extern "C" fn install_perf_dll_w(sz_computer_name : UInt64, lp_ini_file : UI
 /// - `lp_command_line`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsa>
 #cfg(platform="windows")
-pub extern "C" fn load_perf_counter_text_strings_a(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "LoadPerfCounterTextStringsA"
+pub extern "C" fn load_perf_counter_text_strings_a(
+  lp_command_line : UInt64,
+  b_quiet_mode_arg : Int32,
+) -> UInt32 = "LoadPerfCounterTextStringsA"
 
 ///|
 /// Win32 API `LoadPerfCounterTextStringsW` (`loadperf.dll`).
@@ -44,28 +58,40 @@ pub extern "C" fn load_perf_counter_text_strings_a(lp_command_line : UInt64, b_q
 /// - `lp_command_line`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsw>
 #cfg(platform="windows")
-pub extern "C" fn load_perf_counter_text_strings_w(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "LoadPerfCounterTextStringsW"
+pub extern "C" fn load_perf_counter_text_strings_w(
+  lp_command_line : UInt64,
+  b_quiet_mode_arg : Int32,
+) -> UInt32 = "LoadPerfCounterTextStringsW"
 
 ///|
 /// Win32 API `RestorePerfRegistryFromFileW` (`loadperf.dll`).
 /// - `sz_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `sz_lang_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn restore_perf_registry_from_file_w(sz_file_name : UInt64, sz_lang_id : UInt64) -> UInt32 = "RestorePerfRegistryFromFileW"
+pub extern "C" fn restore_perf_registry_from_file_w(
+  sz_file_name : UInt64,
+  sz_lang_id : UInt64,
+) -> UInt32 = "RestorePerfRegistryFromFileW"
 
 ///|
 /// Win32 API `SetServiceAsTrustedA` (`loadperf.dll`).
 /// - `sz_reserved`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `sz_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn set_service_as_trusted_a(sz_reserved : UInt64, sz_service_name : UInt64) -> UInt32 = "SetServiceAsTrustedA"
+pub extern "C" fn set_service_as_trusted_a(
+  sz_reserved : UInt64,
+  sz_service_name : UInt64,
+) -> UInt32 = "SetServiceAsTrustedA"
 
 ///|
 /// Win32 API `SetServiceAsTrustedW` (`loadperf.dll`).
 /// - `sz_reserved`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `sz_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn set_service_as_trusted_w(sz_reserved : UInt64, sz_service_name : UInt64) -> UInt32 = "SetServiceAsTrustedW"
+pub extern "C" fn set_service_as_trusted_w(
+  sz_reserved : UInt64,
+  sz_service_name : UInt64,
+) -> UInt32 = "SetServiceAsTrustedW"
 
 ///|
 /// Win32 API `UnloadPerfCounterTextStringsA` (`loadperf.dll`).
@@ -73,7 +99,10 @@ pub extern "C" fn set_service_as_trusted_w(sz_reserved : UInt64, sz_service_name
 /// - `lp_command_line`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsa>
 #cfg(platform="windows")
-pub extern "C" fn unload_perf_counter_text_strings_a(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "UnloadPerfCounterTextStringsA"
+pub extern "C" fn unload_perf_counter_text_strings_a(
+  lp_command_line : UInt64,
+  b_quiet_mode_arg : Int32,
+) -> UInt32 = "UnloadPerfCounterTextStringsA"
 
 ///|
 /// Win32 API `UnloadPerfCounterTextStringsW` (`loadperf.dll`).
@@ -81,7 +110,10 @@ pub extern "C" fn unload_perf_counter_text_strings_a(lp_command_line : UInt64, b
 /// - `lp_command_line`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsw>
 #cfg(platform="windows")
-pub extern "C" fn unload_perf_counter_text_strings_w(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "UnloadPerfCounterTextStringsW"
+pub extern "C" fn unload_perf_counter_text_strings_w(
+  lp_command_line : UInt64,
+  b_quiet_mode_arg : Int32,
+) -> UInt32 = "UnloadPerfCounterTextStringsW"
 
 ///|
 /// Win32 API `UpdatePerfNameFilesA` (`loadperf.dll`).
@@ -89,7 +121,12 @@ pub extern "C" fn unload_perf_counter_text_strings_w(lp_command_line : UInt64, b
 /// - `sz_new_hlp_file_path`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `sz_language_id`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn update_perf_name_files_a(sz_new_ctr_file_path : UInt64, sz_new_hlp_file_path : UInt64, sz_language_id : UInt64, dw_modes : UInt64) -> UInt32 = "UpdatePerfNameFilesA"
+pub extern "C" fn update_perf_name_files_a(
+  sz_new_ctr_file_path : UInt64,
+  sz_new_hlp_file_path : UInt64,
+  sz_language_id : UInt64,
+  dw_modes : UInt64,
+) -> UInt32 = "UpdatePerfNameFilesA"
 
 ///|
 /// Win32 API `UpdatePerfNameFilesW` (`loadperf.dll`).
@@ -97,23 +134,37 @@ pub extern "C" fn update_perf_name_files_a(sz_new_ctr_file_path : UInt64, sz_new
 /// - `sz_new_hlp_file_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `sz_language_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn update_perf_name_files_w(sz_new_ctr_file_path : UInt64, sz_new_hlp_file_path : UInt64, sz_language_id : UInt64, dw_modes : UInt64) -> UInt32 = "UpdatePerfNameFilesW"
+pub extern "C" fn update_perf_name_files_w(
+  sz_new_ctr_file_path : UInt64,
+  sz_new_hlp_file_path : UInt64,
+  sz_language_id : UInt64,
+  dw_modes : UInt64,
+) -> UInt32 = "UpdatePerfNameFilesW"
 
 ///|
 /// `BackupPerfRegistryToFileW` (`loadperf.dll`), idiomatic form of the raw `backup_perf_registry_to_file_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn backup_perf_registry_to_file(file_name : String, comment_string? : String) -> UInt32 {
+pub fn backup_perf_registry_to_file(
+  file_name : String,
+  comment_string? : String,
+) -> UInt32 {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
   let comment_string_w = comment_string.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(comment_string_w)
-  backup_perf_registry_to_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w), @Win32Runtime.wide_cstr_ptr_opt(comment_string_w))
+  backup_perf_registry_to_file_w(
+    @Win32Runtime.wide_cstr_ptr(file_name_w),
+    @Win32Runtime.wide_cstr_ptr_opt(comment_string_w),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn backup_perf_registry_to_file(file_name : String, comment_string? : String) -> UInt32 {
+pub fn backup_perf_registry_to_file(
+  file_name : String,
+  comment_string? : String,
+) -> UInt32 {
   ignore(file_name)
   ignore(comment_string)
   0U
@@ -125,17 +176,29 @@ pub fn backup_perf_registry_to_file(file_name : String, comment_string? : String
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdllw>
 #cfg(platform="windows")
-pub fn install_perf_dll(ini_file : String, computer_name? : String, flags? : UInt64 = 0UL) -> UInt32 {
+pub fn install_perf_dll(
+  ini_file : String,
+  computer_name? : String,
+  flags~ : UInt64 = 0UL,
+) -> UInt32 {
   let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(computer_name_w)
   let ini_file_w = @Win32Runtime.to_wide_cstr(ini_file)
   defer @Win32Runtime.keep_alive(ini_file_w)
-  install_perf_dll_w(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), @Win32Runtime.wide_cstr_ptr(ini_file_w), flags)
+  install_perf_dll_w(
+    @Win32Runtime.wide_cstr_ptr_opt(computer_name_w),
+    @Win32Runtime.wide_cstr_ptr(ini_file_w),
+    flags,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn install_perf_dll(ini_file : String, computer_name? : String, flags? : UInt64 = 0UL) -> UInt32 {
+pub fn install_perf_dll(
+  ini_file : String,
+  computer_name? : String,
+  flags~ : UInt64 = 0UL,
+) -> UInt32 {
   ignore(computer_name)
   ignore(ini_file)
   ignore(flags)
@@ -148,15 +211,28 @@ pub fn install_perf_dll(ini_file : String, computer_name? : String, flags? : UIn
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsw>
 #cfg(platform="windows")
-pub fn load_perf_counter_text_strings(command_line : String, quiet_mode_arg : Bool) -> UInt32 {
+pub fn load_perf_counter_text_strings(
+  command_line : String,
+  quiet_mode_arg : Bool,
+) -> UInt32 {
   let command_line_w = @Win32Runtime.to_wide_cstr(command_line)
   defer @Win32Runtime.keep_alive(command_line_w)
-  load_perf_counter_text_strings_w(@Win32Runtime.wide_cstr_ptr(command_line_w), if quiet_mode_arg { 1 } else { 0 })
+  load_perf_counter_text_strings_w(
+    @Win32Runtime.wide_cstr_ptr(command_line_w),
+    if quiet_mode_arg {
+      1
+    } else {
+      0
+    },
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn load_perf_counter_text_strings(command_line : String, quiet_mode_arg : Bool) -> UInt32 {
+pub fn load_perf_counter_text_strings(
+  command_line : String,
+  quiet_mode_arg : Bool,
+) -> UInt32 {
   ignore(command_line)
   ignore(quiet_mode_arg)
   0U
@@ -166,17 +242,26 @@ pub fn load_perf_counter_text_strings(command_line : String, quiet_mode_arg : Bo
 /// `RestorePerfRegistryFromFileW` (`loadperf.dll`), idiomatic form of the raw `restore_perf_registry_from_file_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn restore_perf_registry_from_file(file_name? : String, lang_id? : String) -> UInt32 {
+pub fn restore_perf_registry_from_file(
+  file_name? : String,
+  lang_id? : String,
+) -> UInt32 {
   let file_name_w = file_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(file_name_w)
   let lang_id_w = lang_id.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(lang_id_w)
-  restore_perf_registry_from_file_w(@Win32Runtime.wide_cstr_ptr_opt(file_name_w), @Win32Runtime.wide_cstr_ptr_opt(lang_id_w))
+  restore_perf_registry_from_file_w(
+    @Win32Runtime.wide_cstr_ptr_opt(file_name_w),
+    @Win32Runtime.wide_cstr_ptr_opt(lang_id_w),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn restore_perf_registry_from_file(file_name? : String, lang_id? : String) -> UInt32 {
+pub fn restore_perf_registry_from_file(
+  file_name? : String,
+  lang_id? : String,
+) -> UInt32 {
   ignore(file_name)
   ignore(lang_id)
   0U
@@ -186,17 +271,26 @@ pub fn restore_perf_registry_from_file(file_name? : String, lang_id? : String) -
 /// `SetServiceAsTrustedW` (`loadperf.dll`), idiomatic form of the raw `set_service_as_trusted_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn set_service_as_trusted(service_name : String, reserved? : String) -> UInt32 {
+pub fn set_service_as_trusted(
+  service_name : String,
+  reserved? : String,
+) -> UInt32 {
   let reserved_w = reserved.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(reserved_w)
   let service_name_w = @Win32Runtime.to_wide_cstr(service_name)
   defer @Win32Runtime.keep_alive(service_name_w)
-  set_service_as_trusted_w(@Win32Runtime.wide_cstr_ptr_opt(reserved_w), @Win32Runtime.wide_cstr_ptr(service_name_w))
+  set_service_as_trusted_w(
+    @Win32Runtime.wide_cstr_ptr_opt(reserved_w),
+    @Win32Runtime.wide_cstr_ptr(service_name_w),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_service_as_trusted(service_name : String, reserved? : String) -> UInt32 {
+pub fn set_service_as_trusted(
+  service_name : String,
+  reserved? : String,
+) -> UInt32 {
   ignore(reserved)
   ignore(service_name)
   0U
@@ -208,15 +302,28 @@ pub fn set_service_as_trusted(service_name : String, reserved? : String) -> UInt
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsw>
 #cfg(platform="windows")
-pub fn unload_perf_counter_text_strings(command_line : String, quiet_mode_arg : Bool) -> UInt32 {
+pub fn unload_perf_counter_text_strings(
+  command_line : String,
+  quiet_mode_arg : Bool,
+) -> UInt32 {
   let command_line_w = @Win32Runtime.to_wide_cstr(command_line)
   defer @Win32Runtime.keep_alive(command_line_w)
-  unload_perf_counter_text_strings_w(@Win32Runtime.wide_cstr_ptr(command_line_w), if quiet_mode_arg { 1 } else { 0 })
+  unload_perf_counter_text_strings_w(
+    @Win32Runtime.wide_cstr_ptr(command_line_w),
+    if quiet_mode_arg {
+      1
+    } else {
+      0
+    },
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn unload_perf_counter_text_strings(command_line : String, quiet_mode_arg : Bool) -> UInt32 {
+pub fn unload_perf_counter_text_strings(
+  command_line : String,
+  quiet_mode_arg : Bool,
+) -> UInt32 {
   ignore(command_line)
   ignore(quiet_mode_arg)
   0U
@@ -226,23 +333,37 @@ pub fn unload_perf_counter_text_strings(command_line : String, quiet_mode_arg : 
 /// `UpdatePerfNameFilesW` (`loadperf.dll`), idiomatic form of the raw `update_perf_name_files_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn update_perf_name_files(new_ctr_file_path : String, language_id : String, modes : UInt64, new_hlp_file_path? : String) -> UInt32 {
+pub fn update_perf_name_files(
+  new_ctr_file_path : String,
+  language_id : String,
+  modes : UInt64,
+  new_hlp_file_path? : String,
+) -> UInt32 {
   let new_ctr_file_path_w = @Win32Runtime.to_wide_cstr(new_ctr_file_path)
   defer @Win32Runtime.keep_alive(new_ctr_file_path_w)
   let new_hlp_file_path_w = new_hlp_file_path.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(new_hlp_file_path_w)
   let language_id_w = @Win32Runtime.to_wide_cstr(language_id)
   defer @Win32Runtime.keep_alive(language_id_w)
-  update_perf_name_files_w(@Win32Runtime.wide_cstr_ptr(new_ctr_file_path_w), @Win32Runtime.wide_cstr_ptr_opt(new_hlp_file_path_w), @Win32Runtime.wide_cstr_ptr(language_id_w), modes)
+  update_perf_name_files_w(
+    @Win32Runtime.wide_cstr_ptr(new_ctr_file_path_w),
+    @Win32Runtime.wide_cstr_ptr_opt(new_hlp_file_path_w),
+    @Win32Runtime.wide_cstr_ptr(language_id_w),
+    modes,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn update_perf_name_files(new_ctr_file_path : String, language_id : String, modes : UInt64, new_hlp_file_path? : String) -> UInt32 {
+pub fn update_perf_name_files(
+  new_ctr_file_path : String,
+  language_id : String,
+  modes : UInt64,
+  new_hlp_file_path? : String,
+) -> UInt32 {
   ignore(new_ctr_file_path)
   ignore(new_hlp_file_path)
   ignore(language_id)
   ignore(modes)
   0U
 }
-

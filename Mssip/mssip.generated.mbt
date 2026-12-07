@@ -9,178 +9,231 @@ pub const WIN32_PACKAGE : String = "Mssip"
 /// `sizeof(SIP_ADD_NEWPROVIDER)` (x64 bytes).
 /// Defines a subject interface package (SIP). This structure is used by the CryptSIPAddProvider function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_add_newprovider>
-pub const SIZEOF_SIP_ADD_NEWPROVIDER : Int = 96
+pub const SIZEOF_SIP_ADD_NEWPROVIDER : Int32 = 96
+
 ///|
 /// `sizeof(SIP_CAP_SET_V3)` (x64 bytes).
 /// The SIP_CAP_SET_V3 structure defines the capabilities of a subject interface package (SIP). (SIP_CAP_SET_V3 structure)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_cap_set_v3>
-pub const SIZEOF_SIP_CAP_SET_V3 : Int = 16
+pub const SIZEOF_SIP_CAP_SET_V3 : Int32 = 16
+
 ///|
 /// `sizeof(SIP_DISPATCH_INFO)` (x64 bytes).
 /// Contains a set of function pointers assigned by the CryptSIPLoad function that your application uses to perform subject interface package (SIP) operations.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_dispatch_info>
-pub const SIZEOF_SIP_DISPATCH_INFO : Int = 56
+pub const SIZEOF_SIP_DISPATCH_INFO : Int32 = 56
+
 ///|
 /// `sizeof(SIP_INDIRECT_DATA)` (x64 bytes).
 /// Contains the digest of the hashed subject information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_indirect_data>
-pub const SIZEOF_SIP_INDIRECT_DATA : Int = 64
+pub const SIZEOF_SIP_INDIRECT_DATA : Int32 = 64
+
 ///|
 /// `sizeof(SIP_SUBJECTINFO)` (x64 bytes).
 /// Specifies subject information data to the subject interface package (SIP) APIs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_subjectinfo>
-pub const SIZEOF_SIP_SUBJECTINFO : Int = 128
+pub const SIZEOF_SIP_SUBJECTINFO : Int32 = 128
 
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, cbStruct)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_cbStruct : Int = 0
+pub const OFF_SIP_ADD_NEWPROVIDER_cbStruct : Int32 = 0
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pgSubject)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pgSubject : Int = 8
+pub const OFF_SIP_ADD_NEWPROVIDER_pgSubject : Int32 = 8
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszDLLFileName)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszDLLFileName : Int = 16
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszDLLFileName : Int32 = 16
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszMagicNumber)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszMagicNumber : Int = 24
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszMagicNumber : Int32 = 24
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszIsFunctionName)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszIsFunctionName : Int = 32
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszIsFunctionName : Int32 = 32
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszGetFuncName)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszGetFuncName : Int = 40
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszGetFuncName : Int32 = 40
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszPutFuncName)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszPutFuncName : Int = 48
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszPutFuncName : Int32 = 48
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszCreateFuncName)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszCreateFuncName : Int = 56
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszCreateFuncName : Int32 = 56
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszVerifyFuncName)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszVerifyFuncName : Int = 64
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszVerifyFuncName : Int32 = 64
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszRemoveFuncName)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszRemoveFuncName : Int = 72
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszRemoveFuncName : Int32 = 72
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszIsFunctionNameFmt2)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszIsFunctionNameFmt2 : Int = 80
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszIsFunctionNameFmt2 : Int32 = 80
+
 ///|
 /// `offsetof(SIP_ADD_NEWPROVIDER, pwszGetCapFuncName)` (x64 bytes).
-pub const OFF_SIP_ADD_NEWPROVIDER_pwszGetCapFuncName : Int = 88
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszGetCapFuncName : Int32 = 88
+
 ///|
 /// `offsetof(SIP_CAP_SET_V3, cbSize)` (x64 bytes).
-pub const OFF_SIP_CAP_SET_V3_cbSize : Int = 0
+pub const OFF_SIP_CAP_SET_V3_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(SIP_CAP_SET_V3, dwVersion)` (x64 bytes).
-pub const OFF_SIP_CAP_SET_V3_dwVersion : Int = 4
+pub const OFF_SIP_CAP_SET_V3_dwVersion : Int32 = 4
+
 ///|
 /// `offsetof(SIP_CAP_SET_V3, isMultiSign)` (x64 bytes).
-pub const OFF_SIP_CAP_SET_V3_isMultiSign : Int = 8
+pub const OFF_SIP_CAP_SET_V3_isMultiSign : Int32 = 8
+
 ///|
 /// `offsetof(SIP_CAP_SET_V3, Anonymous)` (x64 bytes).
-pub const OFF_SIP_CAP_SET_V3_Anonymous : Int = 12
+pub const OFF_SIP_CAP_SET_V3_Anonymous : Int32 = 12
+
 ///|
 /// `offsetof(SIP_CAP_SET_V3, dwFlags)` (x64 bytes).
-pub const OFF_SIP_CAP_SET_V3_dwFlags : Int = 12
+pub const OFF_SIP_CAP_SET_V3_dwFlags : Int32 = 12
+
 ///|
 /// `offsetof(SIP_CAP_SET_V3, dwReserved)` (x64 bytes).
-pub const OFF_SIP_CAP_SET_V3_dwReserved : Int = 12
+pub const OFF_SIP_CAP_SET_V3_dwReserved : Int32 = 12
+
 ///|
 /// `offsetof(SIP_DISPATCH_INFO, cbSize)` (x64 bytes).
-pub const OFF_SIP_DISPATCH_INFO_cbSize : Int = 0
+pub const OFF_SIP_DISPATCH_INFO_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(SIP_DISPATCH_INFO, hSIP)` (x64 bytes).
-pub const OFF_SIP_DISPATCH_INFO_hSIP : Int = 8
+pub const OFF_SIP_DISPATCH_INFO_hSIP : Int32 = 8
+
 ///|
 /// `offsetof(SIP_DISPATCH_INFO, pfGet)` (x64 bytes).
-pub const OFF_SIP_DISPATCH_INFO_pfGet : Int = 16
+pub const OFF_SIP_DISPATCH_INFO_pfGet : Int32 = 16
+
 ///|
 /// `offsetof(SIP_DISPATCH_INFO, pfPut)` (x64 bytes).
-pub const OFF_SIP_DISPATCH_INFO_pfPut : Int = 24
+pub const OFF_SIP_DISPATCH_INFO_pfPut : Int32 = 24
+
 ///|
 /// `offsetof(SIP_DISPATCH_INFO, pfCreate)` (x64 bytes).
-pub const OFF_SIP_DISPATCH_INFO_pfCreate : Int = 32
+pub const OFF_SIP_DISPATCH_INFO_pfCreate : Int32 = 32
+
 ///|
 /// `offsetof(SIP_DISPATCH_INFO, pfVerify)` (x64 bytes).
-pub const OFF_SIP_DISPATCH_INFO_pfVerify : Int = 40
+pub const OFF_SIP_DISPATCH_INFO_pfVerify : Int32 = 40
+
 ///|
 /// `offsetof(SIP_DISPATCH_INFO, pfRemove)` (x64 bytes).
-pub const OFF_SIP_DISPATCH_INFO_pfRemove : Int = 48
+pub const OFF_SIP_DISPATCH_INFO_pfRemove : Int32 = 48
+
 ///|
 /// `offsetof(SIP_INDIRECT_DATA, Data)` (x64 bytes).
-pub const OFF_SIP_INDIRECT_DATA_Data : Int = 0
+pub const OFF_SIP_INDIRECT_DATA_Data : Int32 = 0
+
 ///|
 /// `offsetof(SIP_INDIRECT_DATA, DigestAlgorithm)` (x64 bytes).
-pub const OFF_SIP_INDIRECT_DATA_DigestAlgorithm : Int = 24
+pub const OFF_SIP_INDIRECT_DATA_DigestAlgorithm : Int32 = 24
+
 ///|
 /// `offsetof(SIP_INDIRECT_DATA, Digest)` (x64 bytes).
-pub const OFF_SIP_INDIRECT_DATA_Digest : Int = 48
+pub const OFF_SIP_INDIRECT_DATA_Digest : Int32 = 48
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, cbSize)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_cbSize : Int = 0
+pub const OFF_SIP_SUBJECTINFO_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, pgSubjectType)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_pgSubjectType : Int = 8
+pub const OFF_SIP_SUBJECTINFO_pgSubjectType : Int32 = 8
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, hFile)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_hFile : Int = 16
+pub const OFF_SIP_SUBJECTINFO_hFile : Int32 = 16
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, pwsFileName)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_pwsFileName : Int = 24
+pub const OFF_SIP_SUBJECTINFO_pwsFileName : Int32 = 24
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, pwsDisplayName)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_pwsDisplayName : Int = 32
+pub const OFF_SIP_SUBJECTINFO_pwsDisplayName : Int32 = 32
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, dwReserved1)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_dwReserved1 : Int = 40
+pub const OFF_SIP_SUBJECTINFO_dwReserved1 : Int32 = 40
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, dwIntVersion)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_dwIntVersion : Int = 44
+pub const OFF_SIP_SUBJECTINFO_dwIntVersion : Int32 = 44
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, hProv)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_hProv : Int = 48
+pub const OFF_SIP_SUBJECTINFO_hProv : Int32 = 48
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, DigestAlgorithm)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_DigestAlgorithm : Int = 56
+pub const OFF_SIP_SUBJECTINFO_DigestAlgorithm : Int32 = 56
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, dwFlags)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_dwFlags : Int = 80
+pub const OFF_SIP_SUBJECTINFO_dwFlags : Int32 = 80
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, dwEncodingType)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_dwEncodingType : Int = 84
+pub const OFF_SIP_SUBJECTINFO_dwEncodingType : Int32 = 84
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, dwReserved2)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_dwReserved2 : Int = 88
+pub const OFF_SIP_SUBJECTINFO_dwReserved2 : Int32 = 88
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, fdwCAPISettings)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_fdwCAPISettings : Int = 92
+pub const OFF_SIP_SUBJECTINFO_fdwCAPISettings : Int32 = 92
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, fdwSecuritySettings)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_fdwSecuritySettings : Int = 96
+pub const OFF_SIP_SUBJECTINFO_fdwSecuritySettings : Int32 = 96
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, dwIndex)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_dwIndex : Int = 100
+pub const OFF_SIP_SUBJECTINFO_dwIndex : Int32 = 100
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, dwUnionChoice)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_dwUnionChoice : Int = 104
+pub const OFF_SIP_SUBJECTINFO_dwUnionChoice : Int32 = 104
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, Anonymous)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_Anonymous : Int = 112
+pub const OFF_SIP_SUBJECTINFO_Anonymous : Int32 = 112
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, psBlob)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_psBlob : Int = 112
+pub const OFF_SIP_SUBJECTINFO_psBlob : Int32 = 112
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, psCatMember)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_psCatMember : Int = 112
+pub const OFF_SIP_SUBJECTINFO_psCatMember : Int32 = 112
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, psDetachedSig)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_psDetachedSig : Int = 112
+pub const OFF_SIP_SUBJECTINFO_psDetachedSig : Int32 = 112
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, psFlat)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_psFlat : Int = 112
+pub const OFF_SIP_SUBJECTINFO_psFlat : Int32 = 112
+
 ///|
 /// `offsetof(SIP_SUBJECTINFO, pClientData)` (x64 bytes).
-pub const OFF_SIP_SUBJECTINFO_pClientData : Int = 120
+pub const OFF_SIP_SUBJECTINFO_pClientData : Int32 = 120
 
 ///|
 /// Win32 API `CryptSIPAddProvider` (`CRYPT32.dll`).
@@ -200,7 +253,11 @@ pub extern "C" fn crypt_sip_add_provider_sys(ps_new_prov : Bytes) -> Int32 = "Cr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipcreateindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, pcb_indirect_data, p_indirect_data)
-pub extern "C" fn crypt_sip_create_indirect_data_sys(p_subject_info : Bytes, pcb_indirect_data : Bytes, p_indirect_data : Bytes) -> Int32 = "CryptSIPCreateIndirectData"
+pub extern "C" fn crypt_sip_create_indirect_data_sys(
+  p_subject_info : Bytes,
+  pcb_indirect_data : Bytes,
+  p_indirect_data : Bytes,
+) -> Int32 = "CryptSIPCreateIndirectData"
 
 ///|
 /// Win32 API `CryptSIPGetCaps` (`WINTRUST.dll`).
@@ -210,7 +267,10 @@ pub extern "C" fn crypt_sip_create_indirect_data_sys(p_subject_info : Bytes, pcb
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetcaps>
 #cfg(platform="windows")
 #borrow(p_subj_info, p_caps)
-pub extern "C" fn crypt_sip_get_caps(p_subj_info : Bytes, p_caps : Bytes) -> Int32 = "CryptSIPGetCaps"
+pub extern "C" fn crypt_sip_get_caps(
+  p_subj_info : Bytes,
+  p_caps : Bytes,
+) -> Int32 = "CryptSIPGetCaps"
 
 ///|
 /// Win32 API `CryptSIPGetSealedDigest` (`WINTRUST.dll`).
@@ -220,7 +280,13 @@ pub extern "C" fn crypt_sip_get_caps(p_subj_info : Bytes, p_caps : Bytes) -> Int
 /// - `pcb_digest`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(p_subject_info, pcb_digest)
-pub extern "C" fn crypt_sip_get_sealed_digest(p_subject_info : Bytes, p_sig : UInt64, dw_sig : UInt32, pb_digest : UInt64, pcb_digest : Bytes) -> Int32 = "CryptSIPGetSealedDigest"
+pub extern "C" fn crypt_sip_get_sealed_digest(
+  p_subject_info : Bytes,
+  p_sig : UInt64,
+  dw_sig : UInt32,
+  pb_digest : UInt64,
+  pcb_digest : Bytes,
+) -> Int32 = "CryptSIPGetSealedDigest"
 
 ///|
 /// Win32 API `CryptSIPGetSignedDataMsg` (`WINTRUST.dll`).
@@ -232,7 +298,13 @@ pub extern "C" fn crypt_sip_get_sealed_digest(p_subject_info : Bytes, p_sig : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_encoding_type, pcb_signed_data_msg)
-pub extern "C" fn crypt_sip_get_signed_data_msg_sys(p_subject_info : Bytes, pdw_encoding_type : Bytes, dw_index : UInt32, pcb_signed_data_msg : Bytes, pb_signed_data_msg : UInt64) -> Int32 = "CryptSIPGetSignedDataMsg"
+pub extern "C" fn crypt_sip_get_signed_data_msg_sys(
+  p_subject_info : Bytes,
+  pdw_encoding_type : Bytes,
+  dw_index : UInt32,
+  pcb_signed_data_msg : Bytes,
+  pb_signed_data_msg : UInt64,
+) -> Int32 = "CryptSIPGetSignedDataMsg"
 
 ///|
 /// Win32 API `CryptSIPLoad` (`CRYPT32.dll`).
@@ -242,7 +314,11 @@ pub extern "C" fn crypt_sip_get_signed_data_msg_sys(p_subject_info : Bytes, pdw_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipload>
 #cfg(platform="windows")
 #borrow(pg_subject, p_sip_dispatch)
-pub extern "C" fn crypt_sip_load_sys(pg_subject : Bytes, dw_flags : UInt32, p_sip_dispatch : Bytes) -> Int32 = "CryptSIPLoad"
+pub extern "C" fn crypt_sip_load_sys(
+  pg_subject : Bytes,
+  dw_flags : UInt32,
+  p_sip_dispatch : Bytes,
+) -> Int32 = "CryptSIPLoad"
 
 ///|
 /// Win32 API `CryptSIPPutSignedDataMsg` (`WINTRUST.dll`).
@@ -253,7 +329,13 @@ pub extern "C" fn crypt_sip_load_sys(pg_subject : Bytes, dw_flags : UInt32, p_si
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipputsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_index)
-pub extern "C" fn crypt_sip_put_signed_data_msg_sys(p_subject_info : Bytes, dw_encoding_type : UInt32, pdw_index : Bytes, cb_signed_data_msg : UInt32, pb_signed_data_msg : UInt64) -> Int32 = "CryptSIPPutSignedDataMsg"
+pub extern "C" fn crypt_sip_put_signed_data_msg_sys(
+  p_subject_info : Bytes,
+  dw_encoding_type : UInt32,
+  pdw_index : Bytes,
+  cb_signed_data_msg : UInt32,
+  pb_signed_data_msg : UInt64,
+) -> Int32 = "CryptSIPPutSignedDataMsg"
 
 ///|
 /// Win32 API `CryptSIPRemoveProvider` (`CRYPT32.dll`).
@@ -271,7 +353,10 @@ pub extern "C" fn crypt_sip_remove_provider_sys(pg_prov : Bytes) -> Int32 = "Cry
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremovesigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info)
-pub extern "C" fn crypt_sip_remove_signed_data_msg_sys(p_subject_info : Bytes, dw_index : UInt32) -> Int32 = "CryptSIPRemoveSignedDataMsg"
+pub extern "C" fn crypt_sip_remove_signed_data_msg_sys(
+  p_subject_info : Bytes,
+  dw_index : UInt32,
+) -> Int32 = "CryptSIPRemoveSignedDataMsg"
 
 ///|
 /// Win32 API `CryptSIPRetrieveSubjectGuid` (`CRYPT32.dll`).
@@ -281,7 +366,11 @@ pub extern "C" fn crypt_sip_remove_signed_data_msg_sys(p_subject_info : Bytes, d
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguid>
 #cfg(platform="windows")
 #borrow(pg_subject)
-pub extern "C" fn crypt_sip_retrieve_subject_guid_sys(file_name : UInt64, h_file_in : UInt64, pg_subject : Bytes) -> Int32 = "CryptSIPRetrieveSubjectGuid"
+pub extern "C" fn crypt_sip_retrieve_subject_guid_sys(
+  file_name : UInt64,
+  h_file_in : UInt64,
+  pg_subject : Bytes,
+) -> Int32 = "CryptSIPRetrieveSubjectGuid"
 
 ///|
 /// Win32 API `CryptSIPRetrieveSubjectGuidForCatalogFile` (`CRYPT32.dll`).
@@ -291,7 +380,11 @@ pub extern "C" fn crypt_sip_retrieve_subject_guid_sys(file_name : UInt64, h_file
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguidforcatalogfile>
 #cfg(platform="windows")
 #borrow(pg_subject)
-pub extern "C" fn crypt_sip_retrieve_subject_guid_for_catalog_file_sys(file_name : UInt64, h_file_in : UInt64, pg_subject : Bytes) -> Int32 = "CryptSIPRetrieveSubjectGuidForCatalogFile"
+pub extern "C" fn crypt_sip_retrieve_subject_guid_for_catalog_file_sys(
+  file_name : UInt64,
+  h_file_in : UInt64,
+  pg_subject : Bytes,
+) -> Int32 = "CryptSIPRetrieveSubjectGuidForCatalogFile"
 
 ///|
 /// Win32 API `CryptSIPVerifyIndirectData` (`WINTRUST.dll`).
@@ -301,7 +394,10 @@ pub extern "C" fn crypt_sip_retrieve_subject_guid_for_catalog_file_sys(file_name
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipverifyindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, p_indirect_data)
-pub extern "C" fn crypt_sip_verify_indirect_data_sys(p_subject_info : Bytes, p_indirect_data : Bytes) -> Int32 = "CryptSIPVerifyIndirectData"
+pub extern "C" fn crypt_sip_verify_indirect_data_sys(
+  p_subject_info : Bytes,
+  p_indirect_data : Bytes,
+) -> Int32 = "CryptSIPVerifyIndirectData"
 
 ///|
 /// `CryptSIPAddProvider` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_add_provider_sys`.
@@ -310,13 +406,17 @@ pub extern "C" fn crypt_sip_verify_indirect_data_sys(p_subject_info : Bytes, p_i
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipaddprovider>
 #cfg(platform="windows")
-pub fn crypt_sip_add_provider(ps_new_prov : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_add_provider(
+  ps_new_prov : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(crypt_sip_add_provider_sys(ps_new_prov))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_add_provider(ps_new_prov : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_add_provider(
+  ps_new_prov : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(ps_new_prov)
   @Win32Runtime.raise_not_implemented()
 }
@@ -328,13 +428,25 @@ pub fn crypt_sip_add_provider(ps_new_prov : Bytes) -> Unit raise @Win32Runtime.W
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipcreateindirectdata>
 #cfg(platform="windows")
-pub fn crypt_sip_create_indirect_data(subject_info : Bytes, pcb_indirect_data : Bytes, indirect_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(crypt_sip_create_indirect_data_sys(subject_info, pcb_indirect_data, indirect_data))
+pub fn crypt_sip_create_indirect_data(
+  subject_info : Bytes,
+  pcb_indirect_data : Bytes,
+  indirect_data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    crypt_sip_create_indirect_data_sys(
+      subject_info, pcb_indirect_data, indirect_data,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_create_indirect_data(subject_info : Bytes, pcb_indirect_data : Bytes, indirect_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_create_indirect_data(
+  subject_info : Bytes,
+  pcb_indirect_data : Bytes,
+  indirect_data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(subject_info)
   ignore(pcb_indirect_data)
   ignore(indirect_data)
@@ -348,13 +460,29 @@ pub fn crypt_sip_create_indirect_data(subject_info : Bytes, pcb_indirect_data : 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetsigneddatamsg>
 #cfg(platform="windows")
-pub fn crypt_sip_get_signed_data_msg(subject_info : Bytes, encoding_type : Bytes, index : UInt32, pcb_signed_data_msg : Bytes, pb_signed_data_msg : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(crypt_sip_get_signed_data_msg_sys(subject_info, encoding_type, index, pcb_signed_data_msg, pb_signed_data_msg))
+pub fn crypt_sip_get_signed_data_msg(
+  subject_info : Bytes,
+  encoding_type : Bytes,
+  index : UInt32,
+  pcb_signed_data_msg : Bytes,
+  pb_signed_data_msg : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    crypt_sip_get_signed_data_msg_sys(
+      subject_info, encoding_type, index, pcb_signed_data_msg, pb_signed_data_msg,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_get_signed_data_msg(subject_info : Bytes, encoding_type : Bytes, index : UInt32, pcb_signed_data_msg : Bytes, pb_signed_data_msg : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_get_signed_data_msg(
+  subject_info : Bytes,
+  encoding_type : Bytes,
+  index : UInt32,
+  pcb_signed_data_msg : Bytes,
+  pb_signed_data_msg : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(subject_info)
   ignore(encoding_type)
   ignore(index)
@@ -370,13 +498,23 @@ pub fn crypt_sip_get_signed_data_msg(subject_info : Bytes, encoding_type : Bytes
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipload>
 #cfg(platform="windows")
-pub fn crypt_sip_load(pg_subject : Bytes, sip_dispatch : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(crypt_sip_load_sys(pg_subject, flags, sip_dispatch))
+pub fn crypt_sip_load(
+  pg_subject : Bytes,
+  sip_dispatch : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    crypt_sip_load_sys(pg_subject, flags, sip_dispatch),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_load(pg_subject : Bytes, sip_dispatch : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_load(
+  pg_subject : Bytes,
+  sip_dispatch : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(pg_subject)
   ignore(flags)
   ignore(sip_dispatch)
@@ -390,13 +528,29 @@ pub fn crypt_sip_load(pg_subject : Bytes, sip_dispatch : Bytes, flags? : UInt32 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipputsigneddatamsg>
 #cfg(platform="windows")
-pub fn crypt_sip_put_signed_data_msg(subject_info : Bytes, encoding_type : UInt32, index : Bytes, cb_signed_data_msg : UInt32, pb_signed_data_msg : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(crypt_sip_put_signed_data_msg_sys(subject_info, encoding_type, index, cb_signed_data_msg, pb_signed_data_msg))
+pub fn crypt_sip_put_signed_data_msg(
+  subject_info : Bytes,
+  encoding_type : UInt32,
+  index : Bytes,
+  cb_signed_data_msg : UInt32,
+  pb_signed_data_msg : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    crypt_sip_put_signed_data_msg_sys(
+      subject_info, encoding_type, index, cb_signed_data_msg, pb_signed_data_msg,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_put_signed_data_msg(subject_info : Bytes, encoding_type : UInt32, index : Bytes, cb_signed_data_msg : UInt32, pb_signed_data_msg : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_put_signed_data_msg(
+  subject_info : Bytes,
+  encoding_type : UInt32,
+  index : Bytes,
+  cb_signed_data_msg : UInt32,
+  pb_signed_data_msg : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(subject_info)
   ignore(encoding_type)
   ignore(index)
@@ -412,13 +566,17 @@ pub fn crypt_sip_put_signed_data_msg(subject_info : Bytes, encoding_type : UInt3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremoveprovider>
 #cfg(platform="windows")
-pub fn crypt_sip_remove_provider(pg_prov : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_remove_provider(
+  pg_prov : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(crypt_sip_remove_provider_sys(pg_prov))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_remove_provider(pg_prov : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_remove_provider(
+  pg_prov : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(pg_prov)
   @Win32Runtime.raise_not_implemented()
 }
@@ -430,13 +588,21 @@ pub fn crypt_sip_remove_provider(pg_prov : Bytes) -> Unit raise @Win32Runtime.Wi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremovesigneddatamsg>
 #cfg(platform="windows")
-pub fn crypt_sip_remove_signed_data_msg(subject_info : Bytes, index : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(crypt_sip_remove_signed_data_msg_sys(subject_info, index))
+pub fn crypt_sip_remove_signed_data_msg(
+  subject_info : Bytes,
+  index : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    crypt_sip_remove_signed_data_msg_sys(subject_info, index),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_remove_signed_data_msg(subject_info : Bytes, index : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_remove_signed_data_msg(
+  subject_info : Bytes,
+  index : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(subject_info)
   ignore(index)
   @Win32Runtime.raise_not_implemented()
@@ -449,16 +615,30 @@ pub fn crypt_sip_remove_signed_data_msg(subject_info : Bytes, index : UInt32) ->
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguid>
 #cfg(platform="windows")
-pub fn crypt_sip_retrieve_subject_guid(file_name : String, file_in : @Win32Runtime.OwnedHandle, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_retrieve_subject_guid(
+  file_name : String,
+  file_in : @Win32Runtime.OwnedHandle,
+  pg_subject : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
   defer @Win32Runtime.keep_alive_handle(file_in)
-  @Win32Runtime.check_win32_bool(crypt_sip_retrieve_subject_guid_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), file_in.raw(), pg_subject))
+  @Win32Runtime.check_win32_bool(
+    crypt_sip_retrieve_subject_guid_sys(
+      @Win32Runtime.wide_cstr_ptr(file_name_w),
+      file_in.raw(),
+      pg_subject,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_retrieve_subject_guid(file_name : String, file_in : @Win32Runtime.OwnedHandle, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_retrieve_subject_guid(
+  file_name : String,
+  file_in : @Win32Runtime.OwnedHandle,
+  pg_subject : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(file_name)
   ignore(file_in)
   ignore(pg_subject)
@@ -472,16 +652,30 @@ pub fn crypt_sip_retrieve_subject_guid(file_name : String, file_in : @Win32Runti
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguidforcatalogfile>
 #cfg(platform="windows")
-pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, file_in : @Win32Runtime.OwnedHandle, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(
+  file_name : String,
+  file_in : @Win32Runtime.OwnedHandle,
+  pg_subject : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
   defer @Win32Runtime.keep_alive_handle(file_in)
-  @Win32Runtime.check_win32_bool(crypt_sip_retrieve_subject_guid_for_catalog_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), file_in.raw(), pg_subject))
+  @Win32Runtime.check_win32_bool(
+    crypt_sip_retrieve_subject_guid_for_catalog_file_sys(
+      @Win32Runtime.wide_cstr_ptr(file_name_w),
+      file_in.raw(),
+      pg_subject,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, file_in : @Win32Runtime.OwnedHandle, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(
+  file_name : String,
+  file_in : @Win32Runtime.OwnedHandle,
+  pg_subject : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(file_name)
   ignore(file_in)
   ignore(pg_subject)
@@ -495,15 +689,22 @@ pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, file
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipverifyindirectdata>
 #cfg(platform="windows")
-pub fn crypt_sip_verify_indirect_data(subject_info : Bytes, indirect_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(crypt_sip_verify_indirect_data_sys(subject_info, indirect_data))
+pub fn crypt_sip_verify_indirect_data(
+  subject_info : Bytes,
+  indirect_data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    crypt_sip_verify_indirect_data_sys(subject_info, indirect_data),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_verify_indirect_data(subject_info : Bytes, indirect_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_verify_indirect_data(
+  subject_info : Bytes,
+  indirect_data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(subject_info)
   ignore(indirect_data)
   @Win32Runtime.raise_not_implemented()
 }
-

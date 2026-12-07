@@ -8,108 +8,143 @@ pub const WIN32_PACKAGE : String = "Combaseapi"
 ///|
 /// Win32 constant `CLSCTX_ACTIVATE_32_BIT_SERVER`.
 pub const CLSCTX_ACTIVATE_32_BIT_SERVER : UInt32 = 262144U
+
 ///|
 /// Win32 constant `CLSCTX_ACTIVATE_64_BIT_SERVER`.
 pub const CLSCTX_ACTIVATE_64_BIT_SERVER : UInt32 = 524288U
+
 ///|
 /// Win32 constant `CLSCTX_ACTIVATE_AAA_AS_IU`.
 pub const CLSCTX_ACTIVATE_AAA_AS_IU : UInt32 = 8388608U
+
 ///|
 /// Win32 constant `CLSCTX_ACTIVATE_ARM32_SERVER`.
 pub const CLSCTX_ACTIVATE_ARM32_SERVER : UInt32 = 33554432U
+
 ///|
 /// Win32 constant `CLSCTX_ACTIVATE_X86_SERVER`.
 pub const CLSCTX_ACTIVATE_X86_SERVER : UInt32 = 262144U
+
 ///|
 /// Win32 constant `CLSCTX_ALL`.
 pub const CLSCTX_ALL : UInt32 = 23U
+
 ///|
 /// Win32 constant `CLSCTX_ALLOW_LOWER_TRUST_REGISTRATION`.
 pub const CLSCTX_ALLOW_LOWER_TRUST_REGISTRATION : UInt32 = 67108864U
+
 ///|
 /// Win32 constant `CLSCTX_APPCONTAINER`.
 pub const CLSCTX_APPCONTAINER : UInt32 = 4194304U
+
 ///|
 /// Win32 constant `CLSCTX_DISABLE_AAA`.
 pub const CLSCTX_DISABLE_AAA : UInt32 = 32768U
+
 ///|
 /// Win32 constant `CLSCTX_DO_NOT_ELEVATE_SERVER`.
 pub const CLSCTX_DO_NOT_ELEVATE_SERVER : UInt32 = 268435456U
+
 ///|
 /// Win32 constant `CLSCTX_ENABLE_AAA`.
 pub const CLSCTX_ENABLE_AAA : UInt32 = 65536U
+
 ///|
 /// Win32 constant `CLSCTX_ENABLE_CLOAKING`.
 pub const CLSCTX_ENABLE_CLOAKING : UInt32 = 1048576U
+
 ///|
 /// Win32 constant `CLSCTX_ENABLE_CODE_DOWNLOAD`.
 pub const CLSCTX_ENABLE_CODE_DOWNLOAD : UInt32 = 8192U
+
 ///|
 /// Win32 constant `CLSCTX_FROM_DEFAULT_CONTEXT`.
 pub const CLSCTX_FROM_DEFAULT_CONTEXT : UInt32 = 131072U
+
 ///|
 /// Win32 constant `CLSCTX_INPROC_HANDLER`.
 pub const CLSCTX_INPROC_HANDLER : UInt32 = 2U
+
 ///|
 /// Win32 constant `CLSCTX_INPROC_HANDLER16`.
 pub const CLSCTX_INPROC_HANDLER16 : UInt32 = 32U
+
 ///|
 /// Win32 constant `CLSCTX_INPROC_SERVER`.
 pub const CLSCTX_INPROC_SERVER : UInt32 = 1U
+
 ///|
 /// Win32 constant `CLSCTX_INPROC_SERVER16`.
 pub const CLSCTX_INPROC_SERVER16 : UInt32 = 8U
+
 ///|
 /// Win32 constant `CLSCTX_LOCAL_SERVER`.
 pub const CLSCTX_LOCAL_SERVER : UInt32 = 4U
+
 ///|
 /// Win32 constant `CLSCTX_NO_CODE_DOWNLOAD`.
 pub const CLSCTX_NO_CODE_DOWNLOAD : UInt32 = 1024U
+
 ///|
 /// Win32 constant `CLSCTX_NO_CUSTOM_MARSHAL`.
 pub const CLSCTX_NO_CUSTOM_MARSHAL : UInt32 = 4096U
+
 ///|
 /// Win32 constant `CLSCTX_NO_FAILURE_LOG`.
 pub const CLSCTX_NO_FAILURE_LOG : UInt32 = 16384U
+
 ///|
 /// Win32 constant `CLSCTX_PS_DLL`.
 pub const CLSCTX_PS_DLL : UInt32 = 2147483648U
+
 ///|
 /// Win32 constant `CLSCTX_REMOTE_SERVER`.
 pub const CLSCTX_REMOTE_SERVER : UInt32 = 16U
+
 ///|
 /// Win32 constant `CLSCTX_RESERVED1`.
 pub const CLSCTX_RESERVED1 : UInt32 = 64U
+
 ///|
 /// Win32 constant `CLSCTX_RESERVED2`.
 pub const CLSCTX_RESERVED2 : UInt32 = 128U
+
 ///|
 /// Win32 constant `CLSCTX_RESERVED3`.
 pub const CLSCTX_RESERVED3 : UInt32 = 256U
+
 ///|
 /// Win32 constant `CLSCTX_RESERVED4`.
 pub const CLSCTX_RESERVED4 : UInt32 = 512U
+
 ///|
 /// Win32 constant `CLSCTX_RESERVED5`.
 pub const CLSCTX_RESERVED5 : UInt32 = 2048U
+
 ///|
 /// Win32 constant `CLSCTX_RESERVED6`.
 pub const CLSCTX_RESERVED6 : UInt32 = 16777216U
+
 ///|
 /// Win32 constant `CLSCTX_SERVER`.
 pub const CLSCTX_SERVER : UInt32 = 21U
+
 ///|
 /// Win32 constant `CLSCTX_SERVER_MUST_BE_EQUAL_OR_GREATER_PRIVILEGE`.
 pub const CLSCTX_SERVER_MUST_BE_EQUAL_OR_GREATER_PRIVILEGE : UInt32 = 134217728U
+
 ///|
 /// Win32 constant `COINIT_APARTMENTTHREADED`.
 pub const COINIT_APARTMENTTHREADED : Int32 = 2
+
 ///|
 /// Win32 constant `COINIT_DISABLE_OLE1DDE`.
 pub const COINIT_DISABLE_OLE1DDE : Int32 = 4
+
 ///|
 /// Win32 constant `COINIT_MULTITHREADED`.
 pub const COINIT_MULTITHREADED : Int32 = 0
+
 ///|
 /// Win32 constant `COINIT_SPEED_OVER_MEMORY`.
 pub const COINIT_SPEED_OVER_MEMORY : Int32 = 8
@@ -133,7 +168,13 @@ pub extern "C" fn clsid_from_string(lpsz : UInt64, pclsid : Bytes) -> Int32 = "C
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance>
 #cfg(platform="windows")
 #borrow(rclsid, riid, ppv)
-pub extern "C" fn co_create_instance(rclsid : Bytes, p_unk_outer : UInt64, dw_cls_context : UInt32, riid : Bytes, ppv : Bytes) -> Int32 = "CoCreateInstance"
+pub extern "C" fn co_create_instance(
+  rclsid : Bytes,
+  p_unk_outer : UInt64,
+  dw_cls_context : UInt32,
+  riid : Bytes,
+  ppv : Bytes,
+) -> Int32 = "CoCreateInstance"
 
 ///|
 /// Win32 API `CoInitializeEx` (`OLE32.dll`).
@@ -141,7 +182,10 @@ pub extern "C" fn co_create_instance(rclsid : Bytes, p_unk_outer : UInt64, dw_cl
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coinitializeex>
 #cfg(platform="windows")
-pub extern "C" fn co_initialize_ex(pv_reserved : UInt64, dw_co_init : UInt32) -> Int32 = "CoInitializeEx"
+pub extern "C" fn co_initialize_ex(
+  pv_reserved : UInt64,
+  dw_co_init : UInt32,
+) -> Int32 = "CoInitializeEx"
 
 ///|
 /// Win32 API `CoTaskMemAlloc` (`OLE32.dll`).
@@ -183,5 +227,8 @@ pub extern "C" fn iid_from_string(lpsz : UInt64, lpiid : Bytes) -> Int32 = "IIDF
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-stringfromguid2>
 #cfg(platform="windows")
 #borrow(rguid)
-pub extern "C" fn string_from_guid2(rguid : Bytes, lpsz : UInt64, cch_max : Int32) -> Int32 = "StringFromGUID2"
-
+pub extern "C" fn string_from_guid2(
+  rguid : Bytes,
+  lpsz : UInt64,
+  cch_max : Int32,
+) -> Int32 = "StringFromGUID2"

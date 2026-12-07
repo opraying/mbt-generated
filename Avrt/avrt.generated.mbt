@@ -12,14 +12,19 @@ pub const WIN32_PACKAGE : String = "Avrt"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avquerysystemresponsiveness>
 #cfg(platform="windows")
 #borrow(system_responsiveness_value)
-pub extern "C" fn av_query_system_responsiveness_sys(avrt_handle : UInt64, system_responsiveness_value : Bytes) -> Int32 = "AvQuerySystemResponsiveness"
+pub extern "C" fn av_query_system_responsiveness_sys(
+  avrt_handle : UInt64,
+  system_responsiveness_value : Bytes,
+) -> Int32 = "AvQuerySystemResponsiveness"
 
 ///|
 /// Win32 API `AvRevertMmThreadCharacteristics` (`AVRT.dll`).
 /// Indicates that a thread is no longer performing work associated with the specified task.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrevertmmthreadcharacteristics>
 #cfg(platform="windows")
-pub extern "C" fn av_revert_mm_thread_characteristics_sys(avrt_handle : UInt64) -> Int32 = "AvRevertMmThreadCharacteristics"
+pub extern "C" fn av_revert_mm_thread_characteristics_sys(
+  avrt_handle : UInt64,
+) -> Int32 = "AvRevertMmThreadCharacteristics"
 
 ///|
 /// Win32 API `AvRtCreateThreadOrderingGroup` (`AVRT.dll`).
@@ -31,7 +36,12 @@ pub extern "C" fn av_revert_mm_thread_characteristics_sys(avrt_handle : UInt64) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroup>
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
-pub extern "C" fn av_rt_create_thread_ordering_group_sys(context : Bytes, period : Bytes, thread_ordering_guid : Bytes, timeout : UInt64) -> Int32 = "AvRtCreateThreadOrderingGroup"
+pub extern "C" fn av_rt_create_thread_ordering_group_sys(
+  context : Bytes,
+  period : Bytes,
+  thread_ordering_guid : Bytes,
+  timeout : UInt64,
+) -> Int32 = "AvRtCreateThreadOrderingGroup"
 
 ///|
 /// Win32 API `AvRtCreateThreadOrderingGroupExA` (`AVRT.dll`).
@@ -44,7 +54,13 @@ pub extern "C" fn av_rt_create_thread_ordering_group_sys(context : Bytes, period
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroupexa>
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
-pub extern "C" fn av_rt_create_thread_ordering_group_ex_a(context : Bytes, period : Bytes, thread_ordering_guid : Bytes, timeout : UInt64, task_name : UInt64) -> Int32 = "AvRtCreateThreadOrderingGroupExA"
+pub extern "C" fn av_rt_create_thread_ordering_group_ex_a(
+  context : Bytes,
+  period : Bytes,
+  thread_ordering_guid : Bytes,
+  timeout : UInt64,
+  task_name : UInt64,
+) -> Int32 = "AvRtCreateThreadOrderingGroupExA"
 
 ///|
 /// Win32 API `AvRtCreateThreadOrderingGroupExW` (`AVRT.dll`).
@@ -57,14 +73,22 @@ pub extern "C" fn av_rt_create_thread_ordering_group_ex_a(context : Bytes, perio
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroupexw>
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
-pub extern "C" fn av_rt_create_thread_ordering_group_ex_w(context : Bytes, period : Bytes, thread_ordering_guid : Bytes, timeout : UInt64, task_name : UInt64) -> Int32 = "AvRtCreateThreadOrderingGroupExW"
+pub extern "C" fn av_rt_create_thread_ordering_group_ex_w(
+  context : Bytes,
+  period : Bytes,
+  thread_ordering_guid : Bytes,
+  timeout : UInt64,
+  task_name : UInt64,
+) -> Int32 = "AvRtCreateThreadOrderingGroupExW"
 
 ///|
 /// Win32 API `AvRtDeleteThreadOrderingGroup` (`AVRT.dll`).
 /// Deletes the specified thread ordering group created by the caller. It cleans up resources for the thread ordering group, including the context information, and returns.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtdeletethreadorderinggroup>
 #cfg(platform="windows")
-pub extern "C" fn av_rt_delete_thread_ordering_group_sys(context : UInt64) -> Int32 = "AvRtDeleteThreadOrderingGroup"
+pub extern "C" fn av_rt_delete_thread_ordering_group_sys(
+  context : UInt64,
+) -> Int32 = "AvRtDeleteThreadOrderingGroup"
 
 ///|
 /// Win32 API `AvRtJoinThreadOrderingGroup` (`AVRT.dll`).
@@ -74,21 +98,29 @@ pub extern "C" fn av_rt_delete_thread_ordering_group_sys(context : UInt64) -> In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtjointhreadorderinggroup>
 #cfg(platform="windows")
 #borrow(context, thread_ordering_guid)
-pub extern "C" fn av_rt_join_thread_ordering_group_sys(context : Bytes, thread_ordering_guid : Bytes, before : Int32) -> Int32 = "AvRtJoinThreadOrderingGroup"
+pub extern "C" fn av_rt_join_thread_ordering_group_sys(
+  context : Bytes,
+  thread_ordering_guid : Bytes,
+  before : Int32,
+) -> Int32 = "AvRtJoinThreadOrderingGroup"
 
 ///|
 /// Win32 API `AvRtLeaveThreadOrderingGroup` (`AVRT.dll`).
 /// Enables client threads to leave a thread ordering group.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtleavethreadorderinggroup>
 #cfg(platform="windows")
-pub extern "C" fn av_rt_leave_thread_ordering_group_sys(context : UInt64) -> Int32 = "AvRtLeaveThreadOrderingGroup"
+pub extern "C" fn av_rt_leave_thread_ordering_group_sys(
+  context : UInt64,
+) -> Int32 = "AvRtLeaveThreadOrderingGroup"
 
 ///|
 /// Win32 API `AvRtWaitOnThreadOrderingGroup` (`AVRT.dll`).
 /// Enables client threads of a thread ordering group to wait until they should execute.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtwaitonthreadorderinggroup>
 #cfg(platform="windows")
-pub extern "C" fn av_rt_wait_on_thread_ordering_group_sys(context : UInt64) -> Int32 = "AvRtWaitOnThreadOrderingGroup"
+pub extern "C" fn av_rt_wait_on_thread_ordering_group_sys(
+  context : UInt64,
+) -> Int32 = "AvRtWaitOnThreadOrderingGroup"
 
 ///|
 /// Win32 API `AvSetMmMaxThreadCharacteristicsA` (`AVRT.dll`).
@@ -99,7 +131,11 @@ pub extern "C" fn av_rt_wait_on_thread_ordering_group_sys(context : UInt64) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmmaxthreadcharacteristicsa>
 #cfg(platform="windows")
 #borrow(task_index)
-pub extern "C" fn av_set_mm_max_thread_characteristics_a(first_task : UInt64, second_task : UInt64, task_index : Bytes) -> UInt64 = "AvSetMmMaxThreadCharacteristicsA"
+pub extern "C" fn av_set_mm_max_thread_characteristics_a(
+  first_task : UInt64,
+  second_task : UInt64,
+  task_index : Bytes,
+) -> UInt64 = "AvSetMmMaxThreadCharacteristicsA"
 
 ///|
 /// Win32 API `AvSetMmMaxThreadCharacteristicsW` (`AVRT.dll`).
@@ -110,7 +146,11 @@ pub extern "C" fn av_set_mm_max_thread_characteristics_a(first_task : UInt64, se
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmmaxthreadcharacteristicsw>
 #cfg(platform="windows")
 #borrow(task_index)
-pub extern "C" fn av_set_mm_max_thread_characteristics_w(first_task : UInt64, second_task : UInt64, task_index : Bytes) -> UInt64 = "AvSetMmMaxThreadCharacteristicsW"
+pub extern "C" fn av_set_mm_max_thread_characteristics_w(
+  first_task : UInt64,
+  second_task : UInt64,
+  task_index : Bytes,
+) -> UInt64 = "AvSetMmMaxThreadCharacteristicsW"
 
 ///|
 /// Win32 API `AvSetMmThreadCharacteristicsA` (`AVRT.dll`).
@@ -120,7 +160,10 @@ pub extern "C" fn av_set_mm_max_thread_characteristics_w(first_task : UInt64, se
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadcharacteristicsa>
 #cfg(platform="windows")
 #borrow(task_index)
-pub extern "C" fn av_set_mm_thread_characteristics_a(task_name : UInt64, task_index : Bytes) -> UInt64 = "AvSetMmThreadCharacteristicsA"
+pub extern "C" fn av_set_mm_thread_characteristics_a(
+  task_name : UInt64,
+  task_index : Bytes,
+) -> UInt64 = "AvSetMmThreadCharacteristicsA"
 
 ///|
 /// Win32 API `AvSetMmThreadCharacteristicsW` (`AVRT.dll`).
@@ -130,19 +173,28 @@ pub extern "C" fn av_set_mm_thread_characteristics_a(task_name : UInt64, task_in
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadcharacteristicsw>
 #cfg(platform="windows")
 #borrow(task_index)
-pub extern "C" fn av_set_mm_thread_characteristics_w(task_name : UInt64, task_index : Bytes) -> UInt64 = "AvSetMmThreadCharacteristicsW"
+pub extern "C" fn av_set_mm_thread_characteristics_w(
+  task_name : UInt64,
+  task_index : Bytes,
+) -> UInt64 = "AvSetMmThreadCharacteristicsW"
 
 ///|
 /// Win32 API `AvSetMmThreadPriority` (`AVRT.dll`).
 /// Adjusts the thread priority of the calling thread relative to other threads performing the same task.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadpriority>
 #cfg(platform="windows")
-pub extern "C" fn av_set_mm_thread_priority_sys(avrt_handle : UInt64, priority : Int32) -> Int32 = "AvSetMmThreadPriority"
+pub extern "C" fn av_set_mm_thread_priority_sys(
+  avrt_handle : UInt64,
+  priority : Int32,
+) -> Int32 = "AvSetMmThreadPriority"
 
 ///|
 #cfg(platform="windows")
 #borrow(system_responsiveness_value)
-extern "C" fn av_query_system_responsiveness_out_ffi(avrt_handle : UInt64, system_responsiveness_value : FixedArray[Byte]) -> Int32 = "AvQuerySystemResponsiveness"
+extern "C" fn av_query_system_responsiveness_out_ffi(
+  avrt_handle : UInt64,
+  system_responsiveness_value : FixedArray[Byte],
+) -> Int32 = "AvQuerySystemResponsiveness"
 
 ///|
 /// `AvQuerySystemResponsiveness` (`AVRT.dll`), idiomatic form of the raw `av_query_system_responsiveness_sys`.
@@ -152,15 +204,23 @@ extern "C" fn av_query_system_responsiveness_out_ffi(avrt_handle : UInt64, syste
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avquerysystemresponsiveness>
 #cfg(platform="windows")
-pub fn av_query_system_responsiveness(avrt_handle : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn av_query_system_responsiveness(
+  avrt_handle : UInt64,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let system_responsiveness_value_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(av_query_system_responsiveness_out_ffi(avrt_handle, system_responsiveness_value_out))
+  @Win32Runtime.check_win32_bool(
+    av_query_system_responsiveness_out_ffi(
+      avrt_handle, system_responsiveness_value_out,
+    ),
+  )
   @Win32Runtime.read_u32_le_fixed(system_responsiveness_value_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_query_system_responsiveness(avrt_handle : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn av_query_system_responsiveness(
+  avrt_handle : UInt64,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(avrt_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -172,13 +232,19 @@ pub fn av_query_system_responsiveness(avrt_handle : UInt64) -> UInt32 raise @Win
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrevertmmthreadcharacteristics>
 #cfg(platform="windows")
-pub fn av_revert_mm_thread_characteristics(avrt_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(av_revert_mm_thread_characteristics_sys(avrt_handle))
+pub fn av_revert_mm_thread_characteristics(
+  avrt_handle : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    av_revert_mm_thread_characteristics_sys(avrt_handle),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_revert_mm_thread_characteristics(avrt_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn av_revert_mm_thread_characteristics(
+  avrt_handle : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(avrt_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -186,7 +252,12 @@ pub fn av_revert_mm_thread_characteristics(avrt_handle : UInt64) -> Unit raise @
 ///|
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
-extern "C" fn av_rt_create_thread_ordering_group_out_ffi(context : FixedArray[Byte], period : Bytes, thread_ordering_guid : Bytes, timeout : UInt64) -> Int32 = "AvRtCreateThreadOrderingGroup"
+extern "C" fn av_rt_create_thread_ordering_group_out_ffi(
+  context : FixedArray[Byte],
+  period : Bytes,
+  thread_ordering_guid : Bytes,
+  timeout : UInt64,
+) -> Int32 = "AvRtCreateThreadOrderingGroup"
 
 ///|
 /// `AvRtCreateThreadOrderingGroup` (`AVRT.dll`), idiomatic form of the raw `av_rt_create_thread_ordering_group_sys`.
@@ -196,15 +267,27 @@ extern "C" fn av_rt_create_thread_ordering_group_out_ffi(context : FixedArray[By
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroup>
 #cfg(platform="windows")
-pub fn av_rt_create_thread_ordering_group(period : Bytes, thread_ordering_guid : Bytes, timeout? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn av_rt_create_thread_ordering_group(
+  period : Bytes,
+  thread_ordering_guid : Bytes,
+  timeout~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let context_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(av_rt_create_thread_ordering_group_out_ffi(context_out, period, thread_ordering_guid, timeout))
+  @Win32Runtime.check_win32_bool(
+    av_rt_create_thread_ordering_group_out_ffi(
+      context_out, period, thread_ordering_guid, timeout,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(context_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_rt_create_thread_ordering_group(period : Bytes, thread_ordering_guid : Bytes, timeout? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn av_rt_create_thread_ordering_group(
+  period : Bytes,
+  thread_ordering_guid : Bytes,
+  timeout~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(period)
   ignore(thread_ordering_guid)
   ignore(timeout)
@@ -218,13 +301,19 @@ pub fn av_rt_create_thread_ordering_group(period : Bytes, thread_ordering_guid :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtdeletethreadorderinggroup>
 #cfg(platform="windows")
-pub fn av_rt_delete_thread_ordering_group(context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(av_rt_delete_thread_ordering_group_sys(context))
+pub fn av_rt_delete_thread_ordering_group(
+  context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    av_rt_delete_thread_ordering_group_sys(context),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_rt_delete_thread_ordering_group(context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn av_rt_delete_thread_ordering_group(
+  context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(context)
   @Win32Runtime.raise_not_implemented()
 }
@@ -232,7 +321,11 @@ pub fn av_rt_delete_thread_ordering_group(context : UInt64) -> Unit raise @Win32
 ///|
 #cfg(platform="windows")
 #borrow(context, thread_ordering_guid)
-extern "C" fn av_rt_join_thread_ordering_group_out_ffi(context : FixedArray[Byte], thread_ordering_guid : Bytes, before : Int32) -> Int32 = "AvRtJoinThreadOrderingGroup"
+extern "C" fn av_rt_join_thread_ordering_group_out_ffi(
+  context : FixedArray[Byte],
+  thread_ordering_guid : Bytes,
+  before : Int32,
+) -> Int32 = "AvRtJoinThreadOrderingGroup"
 
 ///|
 /// `AvRtJoinThreadOrderingGroup` (`AVRT.dll`), idiomatic form of the raw `av_rt_join_thread_ordering_group_sys`.
@@ -242,15 +335,31 @@ extern "C" fn av_rt_join_thread_ordering_group_out_ffi(context : FixedArray[Byte
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtjointhreadorderinggroup>
 #cfg(platform="windows")
-pub fn av_rt_join_thread_ordering_group(thread_ordering_guid : Bytes, before : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn av_rt_join_thread_ordering_group(
+  thread_ordering_guid : Bytes,
+  before : Bool,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let context_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(av_rt_join_thread_ordering_group_out_ffi(context_out, thread_ordering_guid, if before { 1 } else { 0 }))
+  @Win32Runtime.check_win32_bool(
+    av_rt_join_thread_ordering_group_out_ffi(
+      context_out,
+      thread_ordering_guid,
+      if before {
+        1
+      } else {
+        0
+      },
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(context_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_rt_join_thread_ordering_group(thread_ordering_guid : Bytes, before : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn av_rt_join_thread_ordering_group(
+  thread_ordering_guid : Bytes,
+  before : Bool,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(thread_ordering_guid)
   ignore(before)
   @Win32Runtime.raise_not_implemented()
@@ -263,13 +372,17 @@ pub fn av_rt_join_thread_ordering_group(thread_ordering_guid : Bytes, before : B
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtleavethreadorderinggroup>
 #cfg(platform="windows")
-pub fn av_rt_leave_thread_ordering_group(context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn av_rt_leave_thread_ordering_group(
+  context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(av_rt_leave_thread_ordering_group_sys(context))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_rt_leave_thread_ordering_group(context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn av_rt_leave_thread_ordering_group(
+  context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(context)
   @Win32Runtime.raise_not_implemented()
 }
@@ -281,13 +394,19 @@ pub fn av_rt_leave_thread_ordering_group(context : UInt64) -> Unit raise @Win32R
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtwaitonthreadorderinggroup>
 #cfg(platform="windows")
-pub fn av_rt_wait_on_thread_ordering_group(context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(av_rt_wait_on_thread_ordering_group_sys(context))
+pub fn av_rt_wait_on_thread_ordering_group(
+  context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    av_rt_wait_on_thread_ordering_group_sys(context),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_rt_wait_on_thread_ordering_group(context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn av_rt_wait_on_thread_ordering_group(
+  context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(context)
   @Win32Runtime.raise_not_implemented()
 }
@@ -299,17 +418,31 @@ pub fn av_rt_wait_on_thread_ordering_group(context : UInt64) -> Unit raise @Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmmaxthreadcharacteristicsw>
 #cfg(platform="windows")
-pub fn av_set_mm_max_thread_characteristics(first_task : String, second_task : String, task_index : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn av_set_mm_max_thread_characteristics(
+  first_task : String,
+  second_task : String,
+  task_index : Bytes,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let first_task_w = @Win32Runtime.to_wide_cstr(first_task)
   defer @Win32Runtime.keep_alive(first_task_w)
   let second_task_w = @Win32Runtime.to_wide_cstr(second_task)
   defer @Win32Runtime.keep_alive(second_task_w)
-  @Win32Runtime.check_win32_handle(av_set_mm_max_thread_characteristics_w(@Win32Runtime.wide_cstr_ptr(first_task_w), @Win32Runtime.wide_cstr_ptr(second_task_w), task_index))
+  @Win32Runtime.check_win32_handle(
+    av_set_mm_max_thread_characteristics_w(
+      @Win32Runtime.wide_cstr_ptr(first_task_w),
+      @Win32Runtime.wide_cstr_ptr(second_task_w),
+      task_index,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_set_mm_max_thread_characteristics(first_task : String, second_task : String, task_index : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn av_set_mm_max_thread_characteristics(
+  first_task : String,
+  second_task : String,
+  task_index : Bytes,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(first_task)
   ignore(second_task)
   ignore(task_index)
@@ -323,15 +456,26 @@ pub fn av_set_mm_max_thread_characteristics(first_task : String, second_task : S
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadcharacteristicsw>
 #cfg(platform="windows")
-pub fn av_set_mm_thread_characteristics(task_name : String, task_index : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn av_set_mm_thread_characteristics(
+  task_name : String,
+  task_index : Bytes,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let task_name_w = @Win32Runtime.to_wide_cstr(task_name)
   defer @Win32Runtime.keep_alive(task_name_w)
-  @Win32Runtime.check_win32_handle(av_set_mm_thread_characteristics_w(@Win32Runtime.wide_cstr_ptr(task_name_w), task_index))
+  @Win32Runtime.check_win32_handle(
+    av_set_mm_thread_characteristics_w(
+      @Win32Runtime.wide_cstr_ptr(task_name_w),
+      task_index,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_set_mm_thread_characteristics(task_name : String, task_index : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn av_set_mm_thread_characteristics(
+  task_name : String,
+  task_index : Bytes,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(task_name)
   ignore(task_index)
   @Win32Runtime.raise_not_implemented()
@@ -344,15 +488,22 @@ pub fn av_set_mm_thread_characteristics(task_name : String, task_index : Bytes) 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadpriority>
 #cfg(platform="windows")
-pub fn av_set_mm_thread_priority(avrt_handle : UInt64, priority : Int32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(av_set_mm_thread_priority_sys(avrt_handle, priority))
+pub fn av_set_mm_thread_priority(
+  avrt_handle : UInt64,
+  priority : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    av_set_mm_thread_priority_sys(avrt_handle, priority),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn av_set_mm_thread_priority(avrt_handle : UInt64, priority : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn av_set_mm_thread_priority(
+  avrt_handle : UInt64,
+  priority : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(avrt_handle)
   ignore(priority)
   @Win32Runtime.raise_not_implemented()
 }
-

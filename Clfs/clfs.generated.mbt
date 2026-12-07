@@ -9,107 +9,137 @@ pub const WIN32_PACKAGE : String = "Clfs"
 /// `sizeof(CLS_INFORMATION)` (x64 bytes).
 /// Describes general information about a log.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfs/ns-clfs-cls_information>
-pub const SIZEOF_CLS_INFORMATION : Int = 120
+pub const SIZEOF_CLS_INFORMATION : Int32 = 120
+
 ///|
 /// `sizeof(CLS_LSN)` (x64 bytes).
 /// Represents a valid log address.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfs/ns-clfs-cls_lsn>
-pub const SIZEOF_CLS_LSN : Int = 8
+pub const SIZEOF_CLS_LSN : Int32 = 8
+
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
 /// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
-pub const SIZEOF_OVERLAPPED : Int = 32
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
 /// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
-pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 ///|
 /// `offsetof(CLS_INFORMATION, TotalAvailable)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_TotalAvailable : Int = 0
+pub const OFF_CLS_INFORMATION_TotalAvailable : Int32 = 0
+
 ///|
 /// `offsetof(CLS_INFORMATION, CurrentAvailable)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_CurrentAvailable : Int = 8
+pub const OFF_CLS_INFORMATION_CurrentAvailable : Int32 = 8
+
 ///|
 /// `offsetof(CLS_INFORMATION, TotalReservation)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_TotalReservation : Int = 16
+pub const OFF_CLS_INFORMATION_TotalReservation : Int32 = 16
+
 ///|
 /// `offsetof(CLS_INFORMATION, BaseFileSize)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_BaseFileSize : Int = 24
+pub const OFF_CLS_INFORMATION_BaseFileSize : Int32 = 24
+
 ///|
 /// `offsetof(CLS_INFORMATION, ContainerSize)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_ContainerSize : Int = 32
+pub const OFF_CLS_INFORMATION_ContainerSize : Int32 = 32
+
 ///|
 /// `offsetof(CLS_INFORMATION, TotalContainers)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_TotalContainers : Int = 40
+pub const OFF_CLS_INFORMATION_TotalContainers : Int32 = 40
+
 ///|
 /// `offsetof(CLS_INFORMATION, FreeContainers)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_FreeContainers : Int = 44
+pub const OFF_CLS_INFORMATION_FreeContainers : Int32 = 44
+
 ///|
 /// `offsetof(CLS_INFORMATION, TotalClients)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_TotalClients : Int = 48
+pub const OFF_CLS_INFORMATION_TotalClients : Int32 = 48
+
 ///|
 /// `offsetof(CLS_INFORMATION, Attributes)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_Attributes : Int = 52
+pub const OFF_CLS_INFORMATION_Attributes : Int32 = 52
+
 ///|
 /// `offsetof(CLS_INFORMATION, FlushThreshold)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_FlushThreshold : Int = 56
+pub const OFF_CLS_INFORMATION_FlushThreshold : Int32 = 56
+
 ///|
 /// `offsetof(CLS_INFORMATION, SectorSize)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_SectorSize : Int = 60
+pub const OFF_CLS_INFORMATION_SectorSize : Int32 = 60
+
 ///|
 /// `offsetof(CLS_INFORMATION, MinArchiveTailLsn)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_MinArchiveTailLsn : Int = 64
+pub const OFF_CLS_INFORMATION_MinArchiveTailLsn : Int32 = 64
+
 ///|
 /// `offsetof(CLS_INFORMATION, BaseLsn)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_BaseLsn : Int = 72
+pub const OFF_CLS_INFORMATION_BaseLsn : Int32 = 72
+
 ///|
 /// `offsetof(CLS_INFORMATION, LastFlushedLsn)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_LastFlushedLsn : Int = 80
+pub const OFF_CLS_INFORMATION_LastFlushedLsn : Int32 = 80
+
 ///|
 /// `offsetof(CLS_INFORMATION, LastLsn)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_LastLsn : Int = 88
+pub const OFF_CLS_INFORMATION_LastLsn : Int32 = 88
+
 ///|
 /// `offsetof(CLS_INFORMATION, RestartLsn)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_RestartLsn : Int = 96
+pub const OFF_CLS_INFORMATION_RestartLsn : Int32 = 96
+
 ///|
 /// `offsetof(CLS_INFORMATION, Identity)` (x64 bytes).
-pub const OFF_CLS_INFORMATION_Identity : Int = 104
+pub const OFF_CLS_INFORMATION_Identity : Int32 = 104
+
 ///|
 /// `offsetof(CLS_LSN, Internal)` (x64 bytes).
-pub const OFF_CLS_LSN_Internal : Int = 0
+pub const OFF_CLS_LSN_Internal : Int32 = 0
+
 ///|
 /// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
-pub const OFF_OVERLAPPED_Internal : Int = 0
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
 ///|
 /// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
-pub const OFF_OVERLAPPED_InternalHigh : Int = 8
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
 ///|
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
-pub const OFF_OVERLAPPED_Anonymous : Int = 16
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
 ///|
 /// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
-pub const OFF_OVERLAPPED_Offset : Int = 16
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
 ///|
 /// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
-pub const OFF_OVERLAPPED_Pointer : Int = 16
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
+
 ///|
 /// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
-pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
 ///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
-pub const OFF_OVERLAPPED_hEvent : Int = 24
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 
 ///|
 /// Win32 API `CloseAndResetLogFile` (`clfsw32.dll`).
@@ -125,7 +155,14 @@ pub extern "C" fn close_and_reset_log_file_sys(h_log : UInt64) -> Int32 = "Close
 /// - `psa_log_file`: `*SECURITY_ATTRIBUTES` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-createlogfile>
 #cfg(platform="windows")
-pub extern "C" fn create_log_file_sys(psz_log_file_name : UInt64, f_desired_access : UInt32, dw_share_mode : UInt32, psa_log_file : UInt64, f_create_disposition : UInt32, f_flags_and_attributes : UInt32) -> UInt64 = "CreateLogFile"
+pub extern "C" fn create_log_file_sys(
+  psz_log_file_name : UInt64,
+  f_desired_access : UInt32,
+  dw_share_mode : UInt32,
+  psa_log_file : UInt64,
+  f_create_disposition : UInt32,
+  f_flags_and_attributes : UInt32,
+) -> UInt64 = "CreateLogFile"
 
 ///|
 /// Win32 API `DeleteLogByHandle` (`clfsw32.dll`).
@@ -141,7 +178,10 @@ pub extern "C" fn delete_log_by_handle_sys(h_log : UInt64) -> Int32 = "DeleteLog
 /// - `pv_reserved`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogfile>
 #cfg(platform="windows")
-pub extern "C" fn delete_log_file_sys(psz_log_file_name : UInt64, pv_reserved : UInt64) -> Int32 = "DeleteLogFile"
+pub extern "C" fn delete_log_file_sys(
+  psz_log_file_name : UInt64,
+  pv_reserved : UInt64,
+) -> Int32 = "DeleteLogFile"
 
 ///|
 /// Win32 API `FlushLogBuffers` (`clfsw32.dll`).
@@ -150,7 +190,10 @@ pub extern "C" fn delete_log_file_sys(psz_log_file_name : UInt64, pv_reserved : 
 /// - `p_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-flushlogbuffers>
 #cfg(platform="windows")
-pub extern "C" fn flush_log_buffers_sys(pv_marshal : UInt64, p_overlapped : UInt64) -> Int32 = "FlushLogBuffers"
+pub extern "C" fn flush_log_buffers_sys(
+  pv_marshal : UInt64,
+  p_overlapped : UInt64,
+) -> Int32 = "FlushLogBuffers"
 
 ///|
 /// Win32 API `GetLogFileInformation` (`clfsw32.dll`).
@@ -160,7 +203,11 @@ pub extern "C" fn flush_log_buffers_sys(pv_marshal : UInt64, p_overlapped : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-getlogfileinformation>
 #cfg(platform="windows")
 #borrow(pinfo_buffer, cb_buffer)
-pub extern "C" fn get_log_file_information_sys(h_log : UInt64, pinfo_buffer : Bytes, cb_buffer : Bytes) -> Int32 = "GetLogFileInformation"
+pub extern "C" fn get_log_file_information_sys(
+  h_log : UInt64,
+  pinfo_buffer : Bytes,
+  cb_buffer : Bytes,
+) -> Int32 = "GetLogFileInformation"
 
 ///|
 /// Win32 API `LsnBlockOffset` (`clfsw32.dll`).
@@ -186,7 +233,11 @@ pub extern "C" fn lsn_container(plsn : Bytes) -> UInt32 = "LsnContainer"
 /// - returns: `CLS_LSN` by-value (8 bytes in RAX; `@Win32Runtime.struct_from_bits(v, 8)`)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-lsncreate>
 #cfg(platform="windows")
-pub extern "C" fn lsn_create(cid_container : UInt32, off_block : UInt32, c_record : UInt32) -> UInt64 = "LsnCreate"
+pub extern "C" fn lsn_create(
+  cid_container : UInt32,
+  off_block : UInt32,
+  c_record : UInt32,
+) -> UInt64 = "LsnCreate"
 
 ///|
 /// Win32 API `LsnEqual` (`clfsw32.dll`).
@@ -248,7 +299,10 @@ pub extern "C" fn lsn_record_sequence(plsn : Bytes) -> UInt32 = "LsnRecordSequen
 /// Enables or disables log archive support for a specified log.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-setlogarchivemode>
 #cfg(platform="windows")
-pub extern "C" fn set_log_archive_mode_sys(h_log : UInt64, e_mode : Int32) -> Int32 = "SetLogArchiveMode"
+pub extern "C" fn set_log_archive_mode_sys(
+  h_log : UInt64,
+  e_mode : Int32,
+) -> Int32 = "SetLogArchiveMode"
 
 ///|
 /// Win32 API `TerminateLogArchive` (`clfsw32.dll`).
@@ -256,7 +310,9 @@ pub extern "C" fn set_log_archive_mode_sys(h_log : UInt64, e_mode : Int32) -> In
 /// - `pv_archive_context`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-terminatelogarchive>
 #cfg(platform="windows")
-pub extern "C" fn terminate_log_archive_sys(pv_archive_context : UInt64) -> Int32 = "TerminateLogArchive"
+pub extern "C" fn terminate_log_archive_sys(
+  pv_archive_context : UInt64,
+) -> Int32 = "TerminateLogArchive"
 
 ///|
 /// Win32 API `TerminateReadLog` (`clfsw32.dll`).
@@ -276,7 +332,12 @@ pub extern "C" fn terminate_read_log_sys(pv_cursor_context : UInt64) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-validatelog>
 #cfg(platform="windows")
 #borrow(pinfo_buffer, pcb_buffer)
-pub extern "C" fn validate_log_sys(psz_log_file_name : UInt64, psa_log_file : UInt64, pinfo_buffer : Bytes, pcb_buffer : Bytes) -> Int32 = "ValidateLog"
+pub extern "C" fn validate_log_sys(
+  psz_log_file_name : UInt64,
+  psa_log_file : UInt64,
+  pinfo_buffer : Bytes,
+  pcb_buffer : Bytes,
+) -> Int32 = "ValidateLog"
 
 ///|
 /// `CloseAndResetLogFile` (`clfsw32.dll`), idiomatic form of the raw `close_and_reset_log_file_sys`.
@@ -285,14 +346,18 @@ pub extern "C" fn validate_log_sys(psz_log_file_name : UInt64, psa_log_file : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-closeandresetlogfile>
 #cfg(platform="windows")
-pub fn close_and_reset_log_file(log : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_and_reset_log_file(
+  log : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(log)
   @Win32Runtime.check_win32_bool(close_and_reset_log_file_sys(log.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_and_reset_log_file(log : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_and_reset_log_file(
+  log : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(log)
   @Win32Runtime.raise_not_implemented()
 }
@@ -304,15 +369,38 @@ pub fn close_and_reset_log_file(log : @Win32Runtime.OwnedHandle) -> Unit raise @
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-createlogfile>
 #cfg(platform="windows")
-pub fn create_log_file(log_file_name : String, desired_access : UInt32, share_mode : UInt32, psa_log_file : UInt64, create_disposition : UInt32, flags_and_attributes : UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_log_file(
+  log_file_name : String,
+  desired_access : UInt32,
+  share_mode : UInt32,
+  psa_log_file : UInt64,
+  create_disposition : UInt32,
+  flags_and_attributes : UInt32,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   let log_file_name_w = @Win32Runtime.to_wide_cstr(log_file_name)
   defer @Win32Runtime.keep_alive(log_file_name_w)
-  @Win32Runtime.OwnedHandle::from_raw_checked(create_log_file_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w), desired_access, share_mode, psa_log_file, create_disposition, flags_and_attributes))
+  @Win32Runtime.OwnedHandle::from_raw_checked(
+    create_log_file_sys(
+      @Win32Runtime.wide_cstr_ptr(log_file_name_w),
+      desired_access,
+      share_mode,
+      psa_log_file,
+      create_disposition,
+      flags_and_attributes,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_log_file(log_file_name : String, desired_access : UInt32, share_mode : UInt32, psa_log_file : UInt64, create_disposition : UInt32, flags_and_attributes : UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_log_file(
+  log_file_name : String,
+  desired_access : UInt32,
+  share_mode : UInt32,
+  psa_log_file : UInt64,
+  create_disposition : UInt32,
+  flags_and_attributes : UInt32,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(log_file_name)
   ignore(desired_access)
   ignore(share_mode)
@@ -329,14 +417,18 @@ pub fn create_log_file(log_file_name : String, desired_access : UInt32, share_mo
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogbyhandle>
 #cfg(platform="windows")
-pub fn delete_log_by_handle(log : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_log_by_handle(
+  log : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(log)
   @Win32Runtime.check_win32_bool(delete_log_by_handle_sys(log.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn delete_log_by_handle(log : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_log_by_handle(
+  log : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(log)
   @Win32Runtime.raise_not_implemented()
 }
@@ -348,15 +440,26 @@ pub fn delete_log_by_handle(log : @Win32Runtime.OwnedHandle) -> Unit raise @Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogfile>
 #cfg(platform="windows")
-pub fn delete_log_file(log_file_name : String, pv_reserved : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_log_file(
+  log_file_name : String,
+  pv_reserved : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let log_file_name_w = @Win32Runtime.to_wide_cstr(log_file_name)
   defer @Win32Runtime.keep_alive(log_file_name_w)
-  @Win32Runtime.check_win32_bool(delete_log_file_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w), pv_reserved))
+  @Win32Runtime.check_win32_bool(
+    delete_log_file_sys(
+      @Win32Runtime.wide_cstr_ptr(log_file_name_w),
+      pv_reserved,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn delete_log_file(log_file_name : String, pv_reserved : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_log_file(
+  log_file_name : String,
+  pv_reserved : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(log_file_name)
   ignore(pv_reserved)
   @Win32Runtime.raise_not_implemented()
@@ -369,13 +472,19 @@ pub fn delete_log_file(log_file_name : String, pv_reserved : UInt64) -> Unit rai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-flushlogbuffers>
 #cfg(platform="windows")
-pub fn flush_log_buffers(pv_marshal : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn flush_log_buffers(
+  pv_marshal : UInt64,
+  overlapped~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(flush_log_buffers_sys(pv_marshal, overlapped))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn flush_log_buffers(pv_marshal : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn flush_log_buffers(
+  pv_marshal : UInt64,
+  overlapped~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(pv_marshal)
   ignore(overlapped)
   @Win32Runtime.raise_not_implemented()
@@ -388,14 +497,24 @@ pub fn flush_log_buffers(pv_marshal : UInt64, overlapped? : UInt64 = 0UL) -> Uni
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-getlogfileinformation>
 #cfg(platform="windows")
-pub fn get_log_file_information(log : @Win32Runtime.OwnedHandle, pinfo_buffer : Bytes, cb_buffer : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_log_file_information(
+  log : @Win32Runtime.OwnedHandle,
+  pinfo_buffer : Bytes,
+  cb_buffer : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(log)
-  @Win32Runtime.check_win32_bool(get_log_file_information_sys(log.raw(), pinfo_buffer, cb_buffer))
+  @Win32Runtime.check_win32_bool(
+    get_log_file_information_sys(log.raw(), pinfo_buffer, cb_buffer),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_log_file_information(log : @Win32Runtime.OwnedHandle, pinfo_buffer : Bytes, cb_buffer : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_log_file_information(
+  log : @Win32Runtime.OwnedHandle,
+  pinfo_buffer : Bytes,
+  cb_buffer : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(log)
   ignore(pinfo_buffer)
   ignore(cb_buffer)
@@ -409,14 +528,20 @@ pub fn get_log_file_information(log : @Win32Runtime.OwnedHandle, pinfo_buffer : 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-setlogarchivemode>
 #cfg(platform="windows")
-pub fn set_log_archive_mode(log : @Win32Runtime.OwnedHandle, e_mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_log_archive_mode(
+  log : @Win32Runtime.OwnedHandle,
+  e_mode : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(log)
   @Win32Runtime.check_win32_bool(set_log_archive_mode_sys(log.raw(), e_mode))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_log_archive_mode(log : @Win32Runtime.OwnedHandle, e_mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_log_archive_mode(
+  log : @Win32Runtime.OwnedHandle,
+  e_mode : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(log)
   ignore(e_mode)
   @Win32Runtime.raise_not_implemented()
@@ -429,13 +554,17 @@ pub fn set_log_archive_mode(log : @Win32Runtime.OwnedHandle, e_mode : Int32) -> 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-terminatelogarchive>
 #cfg(platform="windows")
-pub fn terminate_log_archive(pv_archive_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn terminate_log_archive(
+  pv_archive_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(terminate_log_archive_sys(pv_archive_context))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn terminate_log_archive(pv_archive_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn terminate_log_archive(
+  pv_archive_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(pv_archive_context)
   @Win32Runtime.raise_not_implemented()
 }
@@ -447,13 +576,17 @@ pub fn terminate_log_archive(pv_archive_context : UInt64) -> Unit raise @Win32Ru
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-terminatereadlog>
 #cfg(platform="windows")
-pub fn terminate_read_log(pv_cursor_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn terminate_read_log(
+  pv_cursor_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(terminate_read_log_sys(pv_cursor_context))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn terminate_read_log(pv_cursor_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn terminate_read_log(
+  pv_cursor_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(pv_cursor_context)
   @Win32Runtime.raise_not_implemented()
 }
@@ -465,19 +598,35 @@ pub fn terminate_read_log(pv_cursor_context : UInt64) -> Unit raise @Win32Runtim
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-validatelog>
 #cfg(platform="windows")
-pub fn validate_log(log_file_name : String, psa_log_file : UInt64, pinfo_buffer : Bytes, pcb_buffer : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn validate_log(
+  log_file_name : String,
+  psa_log_file : UInt64,
+  pinfo_buffer : Bytes,
+  pcb_buffer : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let log_file_name_w = @Win32Runtime.to_wide_cstr(log_file_name)
   defer @Win32Runtime.keep_alive(log_file_name_w)
-  @Win32Runtime.check_win32_bool(validate_log_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w), psa_log_file, pinfo_buffer, pcb_buffer))
+  @Win32Runtime.check_win32_bool(
+    validate_log_sys(
+      @Win32Runtime.wide_cstr_ptr(log_file_name_w),
+      psa_log_file,
+      pinfo_buffer,
+      pcb_buffer,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn validate_log(log_file_name : String, psa_log_file : UInt64, pinfo_buffer : Bytes, pcb_buffer : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn validate_log(
+  log_file_name : String,
+  psa_log_file : UInt64,
+  pinfo_buffer : Bytes,
+  pcb_buffer : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(log_file_name)
   ignore(psa_log_file)
   ignore(pinfo_buffer)
   ignore(pcb_buffer)
   @Win32Runtime.raise_not_implemented()
 }
-

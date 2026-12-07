@@ -9,21 +9,23 @@ pub const WIN32_PACKAGE : String = "Propapi"
 /// `sizeof(SERIALIZEDPROPERTYVALUE)` (x64 bytes).
 /// A range of memory of arbitrary type that represents a serialized PROPVARIANT structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propidl/ns-propidl-serializedpropertyvalue>
-pub const SIZEOF_SERIALIZEDPROPERTYVALUE : Int = 8
+pub const SIZEOF_SERIALIZEDPROPERTYVALUE : Int32 = 8
 
 ///|
 /// `offsetof(SERIALIZEDPROPERTYVALUE, dwType)` (x64 bytes).
-pub const OFF_SERIALIZEDPROPERTYVALUE_dwType : Int = 0
+pub const OFF_SERIALIZEDPROPERTYVALUE_dwType : Int32 = 0
+
 ///|
 /// `offsetof(SERIALIZEDPROPERTYVALUE, rgb)` (x64 bytes).
-pub const OFF_SERIALIZEDPROPERTYVALUE_rgb : Int = 4
+pub const OFF_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 4
 
 ///|
 /// Fixed inline array length of `SERIALIZEDPROPERTYVALUE.rgb`.
-pub const LEN_SERIALIZEDPROPERTYVALUE_rgb : Int = 1
+pub const LEN_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 1
+
 ///|
 /// Element byte size of `SERIALIZEDPROPERTYVALUE.rgb`.
-pub const ELEM_SIZE_SERIALIZEDPROPERTYVALUE_rgb : Int = 1
+pub const ELEM_SIZE_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 1
 
 ///|
 /// Win32 API `StgPropertyLengthAsVariant` (`ole32.dll`).
@@ -32,5 +34,9 @@ pub const ELEM_SIZE_SERIALIZEDPROPERTYVALUE_rgb : Int = 1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propapi/nf-propapi-stgpropertylengthasvariant>
 #cfg(platform="windows")
 #borrow(p_prop)
-pub extern "C" fn stg_property_length_as_variant(p_prop : Bytes, cb_prop : UInt32, code_page : UInt16, b_reserved : Byte) -> UInt32 = "StgPropertyLengthAsVariant"
-
+pub extern "C" fn stg_property_length_as_variant(
+  p_prop : Bytes,
+  cb_prop : UInt32,
+  code_page : UInt16,
+  b_reserved : Byte,
+) -> UInt32 = "StgPropertyLengthAsVariant"

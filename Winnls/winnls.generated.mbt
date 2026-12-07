@@ -88,4 +88,3 @@ pub extern "C" fn is_dbcs_lead_byte(test_char : Byte) -> Int32 = "IsDBCSLeadByte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-isvalidcodepage>
 #cfg(platform="windows")
 pub extern "C" fn is_valid_code_page(code_page : UInt32) -> Int32 = "IsValidCodePage"
-

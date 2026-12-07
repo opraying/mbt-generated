@@ -14,7 +14,12 @@ pub const WIN32_PACKAGE : String = "Shcore"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shcore/nf-shcore-createrandomaccessstreamonfile>
 #cfg(platform="windows")
 #borrow(riid, ppv)
-pub extern "C" fn create_random_access_stream_on_file(file_path : UInt64, access_mode : UInt32, riid : Bytes, ppv : Bytes) -> Int32 = "CreateRandomAccessStreamOnFile"
+pub extern "C" fn create_random_access_stream_on_file(
+  file_path : UInt64,
+  access_mode : UInt32,
+  riid : Bytes,
+  ppv : Bytes,
+) -> Int32 = "CreateRandomAccessStreamOnFile"
 
 ///|
 /// Win32 API `CreateRandomAccessStreamOverStream` (`api-ms-win-shcore-stream-winrt-l1-1-0.dll`).
@@ -24,7 +29,12 @@ pub extern "C" fn create_random_access_stream_on_file(file_path : UInt64, access
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shcore/nf-shcore-createrandomaccessstreamoverstream>
 #cfg(platform="windows")
 #borrow(riid, ppv)
-pub extern "C" fn create_random_access_stream_over_stream(stream : UInt64, options : Int32, riid : Bytes, ppv : Bytes) -> Int32 = "CreateRandomAccessStreamOverStream"
+pub extern "C" fn create_random_access_stream_over_stream(
+  stream : UInt64,
+  options : Int32,
+  riid : Bytes,
+  ppv : Bytes,
+) -> Int32 = "CreateRandomAccessStreamOverStream"
 
 ///|
 /// Win32 API `CreateStreamOverRandomAccessStream` (`api-ms-win-shcore-stream-winrt-l1-1-0.dll`).
@@ -34,5 +44,8 @@ pub extern "C" fn create_random_access_stream_over_stream(stream : UInt64, optio
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shcore/nf-shcore-createstreamoverrandomaccessstream>
 #cfg(platform="windows")
 #borrow(riid, ppv)
-pub extern "C" fn create_stream_over_random_access_stream(random_access_stream : UInt64, riid : Bytes, ppv : Bytes) -> Int32 = "CreateStreamOverRandomAccessStream"
-
+pub extern "C" fn create_stream_over_random_access_stream(
+  random_access_stream : UInt64,
+  riid : Bytes,
+  ppv : Bytes,
+) -> Int32 = "CreateStreamOverRandomAccessStream"

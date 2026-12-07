@@ -12,7 +12,9 @@ pub const WIN32_PACKAGE : String = "Expandedresources"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-getexpandedresourceexclusivecpucount>
 #cfg(platform="windows")
 #borrow(exclusive_cpu_count)
-pub extern "C" fn get_expanded_resource_exclusive_cpu_count(exclusive_cpu_count : Bytes) -> Int32 = "GetExpandedResourceExclusiveCpuCount"
+pub extern "C" fn get_expanded_resource_exclusive_cpu_count(
+  exclusive_cpu_count : Bytes,
+) -> Int32 = "GetExpandedResourceExclusiveCpuCount"
 
 ///|
 /// Win32 API `HasExpandedResources` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`).
@@ -21,7 +23,9 @@ pub extern "C" fn get_expanded_resource_exclusive_cpu_count(exclusive_cpu_count 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-hasexpandedresources>
 #cfg(platform="windows")
 #borrow(has_expanded_resources)
-pub extern "C" fn has_expanded_resources(has_expanded_resources : Bytes) -> Int32 = "HasExpandedResources"
+pub extern "C" fn has_expanded_resources(
+  has_expanded_resources : Bytes,
+) -> Int32 = "HasExpandedResources"
 
 ///|
 /// Win32 API `ReleaseExclusiveCpuSets` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`).
@@ -29,4 +33,3 @@ pub extern "C" fn has_expanded_resources(has_expanded_resources : Bytes) -> Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-releaseexclusivecpusets>
 #cfg(platform="windows")
 pub extern "C" fn release_exclusive_cpu_sets() -> Int32 = "ReleaseExclusiveCpuSets"
-

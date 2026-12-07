@@ -7,20 +7,23 @@ pub const WIN32_PACKAGE : String = "Hidsdi"
 
 ///|
 /// `sizeof(HIDD_ATTRIBUTES)` (x64 bytes).
-pub const SIZEOF_HIDD_ATTRIBUTES : Int = 12
+pub const SIZEOF_HIDD_ATTRIBUTES : Int32 = 12
 
 ///|
 /// `offsetof(HIDD_ATTRIBUTES, Size)` (x64 bytes).
-pub const OFF_HIDD_ATTRIBUTES_Size : Int = 0
+pub const OFF_HIDD_ATTRIBUTES_Size : Int32 = 0
+
 ///|
 /// `offsetof(HIDD_ATTRIBUTES, VendorID)` (x64 bytes).
-pub const OFF_HIDD_ATTRIBUTES_VendorID : Int = 4
+pub const OFF_HIDD_ATTRIBUTES_VendorID : Int32 = 4
+
 ///|
 /// `offsetof(HIDD_ATTRIBUTES, ProductID)` (x64 bytes).
-pub const OFF_HIDD_ATTRIBUTES_ProductID : Int = 6
+pub const OFF_HIDD_ATTRIBUTES_ProductID : Int32 = 6
+
 ///|
 /// `offsetof(HIDD_ATTRIBUTES, VersionNumber)` (x64 bytes).
-pub const OFF_HIDD_ATTRIBUTES_VersionNumber : Int = 8
+pub const OFF_HIDD_ATTRIBUTES_VersionNumber : Int32 = 8
 
 ///|
 /// Win32 API `HidD_FlushQueue` (`HID.dll`).
@@ -36,13 +39,20 @@ pub extern "C" fn hid_d_free_preparsed_data(preparsed_data : UInt64) -> Byte = "
 /// Win32 API `HidD_GetAttributes` (`HID.dll`).
 /// - `attributes`: `*HIDD_ATTRIBUTES` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_d_get_attributes(hid_device_object : UInt64, attributes : UInt64) -> Byte = "HidD_GetAttributes"
+pub extern "C" fn hid_d_get_attributes(
+  hid_device_object : UInt64,
+  attributes : UInt64,
+) -> Byte = "HidD_GetAttributes"
 
 ///|
 /// Win32 API `HidD_GetFeature` (`HID.dll`).
 /// - `report_buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_d_get_feature(hid_device_object : UInt64, report_buffer : UInt64, report_buffer_length : UInt32) -> Byte = "HidD_GetFeature"
+pub extern "C" fn hid_d_get_feature(
+  hid_device_object : UInt64,
+  report_buffer : UInt64,
+  report_buffer_length : UInt32,
+) -> Byte = "HidD_GetFeature"
 
 ///|
 /// Win32 API `HidD_GetHidGuid` (`HID.dll`).
@@ -55,77 +65,125 @@ pub extern "C" fn hid_d_get_hid_guid(hid_guid : Bytes) -> Unit = "HidD_GetHidGui
 /// Win32 API `HidD_GetInputReport` (`HID.dll`).
 /// - `report_buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_d_get_input_report(hid_device_object : UInt64, report_buffer : UInt64, report_buffer_length : UInt32) -> Byte = "HidD_GetInputReport"
+pub extern "C" fn hid_d_get_input_report(
+  hid_device_object : UInt64,
+  report_buffer : UInt64,
+  report_buffer_length : UInt32,
+) -> Byte = "HidD_GetInputReport"
 
 ///|
 /// Win32 API `HidD_GetManufacturerString` (`HID.dll`).
 /// - `buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_d_get_manufacturer_string(hid_device_object : UInt64, buffer : UInt64, buffer_length : UInt32) -> Byte = "HidD_GetManufacturerString"
+pub extern "C" fn hid_d_get_manufacturer_string(
+  hid_device_object : UInt64,
+  buffer : UInt64,
+  buffer_length : UInt32,
+) -> Byte = "HidD_GetManufacturerString"
 
 ///|
 /// Win32 API `HidD_GetNumInputBuffers` (`HID.dll`).
 /// - `number_buffers`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(number_buffers)
-pub extern "C" fn hid_d_get_num_input_buffers_sys(hid_device_object : UInt64, number_buffers : Bytes) -> Byte = "HidD_GetNumInputBuffers"
+pub extern "C" fn hid_d_get_num_input_buffers_sys(
+  hid_device_object : UInt64,
+  number_buffers : Bytes,
+) -> Byte = "HidD_GetNumInputBuffers"
 
 ///|
 /// Win32 API `HidD_GetPreparsedData` (`HID.dll`).
 /// - `preparsed_data`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(preparsed_data)
-pub extern "C" fn hid_d_get_preparsed_data_sys(hid_device_object : UInt64, preparsed_data : Bytes) -> Byte = "HidD_GetPreparsedData"
+pub extern "C" fn hid_d_get_preparsed_data_sys(
+  hid_device_object : UInt64,
+  preparsed_data : Bytes,
+) -> Byte = "HidD_GetPreparsedData"
 
 ///|
 /// Win32 API `HidD_GetProductString` (`HID.dll`).
 /// - `buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_d_get_product_string(hid_device_object : UInt64, buffer : UInt64, buffer_length : UInt32) -> Byte = "HidD_GetProductString"
+pub extern "C" fn hid_d_get_product_string(
+  hid_device_object : UInt64,
+  buffer : UInt64,
+  buffer_length : UInt32,
+) -> Byte = "HidD_GetProductString"
 
 ///|
 /// Win32 API `HidD_GetSerialNumberString` (`HID.dll`).
 /// - `buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_d_get_serial_number_string(hid_device_object : UInt64, buffer : UInt64, buffer_length : UInt32) -> Byte = "HidD_GetSerialNumberString"
+pub extern "C" fn hid_d_get_serial_number_string(
+  hid_device_object : UInt64,
+  buffer : UInt64,
+  buffer_length : UInt32,
+) -> Byte = "HidD_GetSerialNumberString"
 
 ///|
 /// Win32 API `HidD_SetFeature` (`HID.dll`).
 /// - `report_buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_d_set_feature(hid_device_object : UInt64, report_buffer : UInt64, report_buffer_length : UInt32) -> Byte = "HidD_SetFeature"
+pub extern "C" fn hid_d_set_feature(
+  hid_device_object : UInt64,
+  report_buffer : UInt64,
+  report_buffer_length : UInt32,
+) -> Byte = "HidD_SetFeature"
 
 ///|
 /// Win32 API `HidD_SetNumInputBuffers` (`HID.dll`).
 #cfg(platform="windows")
-pub extern "C" fn hid_d_set_num_input_buffers(hid_device_object : UInt64, number_buffers : UInt32) -> Byte = "HidD_SetNumInputBuffers"
+pub extern "C" fn hid_d_set_num_input_buffers(
+  hid_device_object : UInt64,
+  number_buffers : UInt32,
+) -> Byte = "HidD_SetNumInputBuffers"
 
 ///|
 /// Win32 API `HidD_SetOutputReport` (`HID.dll`).
 /// - `report_buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_d_set_output_report(hid_device_object : UInt64, report_buffer : UInt64, report_buffer_length : UInt32) -> Byte = "HidD_SetOutputReport"
+pub extern "C" fn hid_d_set_output_report(
+  hid_device_object : UInt64,
+  report_buffer : UInt64,
+  report_buffer_length : UInt32,
+) -> Byte = "HidD_SetOutputReport"
 
 ///|
 #cfg(platform="windows")
 #borrow(number_buffers)
-extern "C" fn hid_d_get_num_input_buffers_out_ffi(hid_device_object : UInt64, number_buffers : FixedArray[Byte]) -> Byte = "HidD_GetNumInputBuffers"
+extern "C" fn hid_d_get_num_input_buffers_out_ffi(
+  hid_device_object : UInt64,
+  number_buffers : FixedArray[Byte],
+) -> Byte = "HidD_GetNumInputBuffers"
 
 ///|
 /// `HidD_GetNumInputBuffers` (`HID.dll`), idiomatic form of the raw `hid_d_get_num_input_buffers_sys`.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn hid_d_get_num_input_buffers(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt32? {
+pub fn hid_d_get_num_input_buffers(
+  hid_device_object : @Win32Runtime.OwnedHandle,
+) -> UInt32? {
   defer @Win32Runtime.keep_alive_handle(hid_device_object)
   let number_buffers_out = FixedArray::make(8, b'\x00')
-  let ok = hid_d_get_num_input_buffers_out_ffi(hid_device_object.raw(), number_buffers_out) != b'\x00'
-  if ok { Some(@Win32Runtime.read_u32_le_fixed(number_buffers_out, 0)) } else { None }
+  let ok = hid_d_get_num_input_buffers_out_ffi(
+      hid_device_object.raw(),
+      number_buffers_out,
+    ) !=
+    b'\x00'
+  if ok {
+    Some(@Win32Runtime.read_u32_le_fixed(number_buffers_out, 0))
+  } else {
+    None
+  }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn hid_d_get_num_input_buffers(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt32? {
+pub fn hid_d_get_num_input_buffers(
+  hid_device_object : @Win32Runtime.OwnedHandle,
+) -> UInt32? {
   ignore(hid_device_object)
   None
 }
@@ -133,24 +191,38 @@ pub fn hid_d_get_num_input_buffers(hid_device_object : @Win32Runtime.OwnedHandle
 ///|
 #cfg(platform="windows")
 #borrow(preparsed_data)
-extern "C" fn hid_d_get_preparsed_data_out_ffi(hid_device_object : UInt64, preparsed_data : FixedArray[Byte]) -> Byte = "HidD_GetPreparsedData"
+extern "C" fn hid_d_get_preparsed_data_out_ffi(
+  hid_device_object : UInt64,
+  preparsed_data : FixedArray[Byte],
+) -> Byte = "HidD_GetPreparsedData"
 
 ///|
 /// `HidD_GetPreparsedData` (`HID.dll`), idiomatic form of the raw `hid_d_get_preparsed_data_sys`.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn hid_d_get_preparsed_data(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt64? {
+pub fn hid_d_get_preparsed_data(
+  hid_device_object : @Win32Runtime.OwnedHandle,
+) -> UInt64? {
   defer @Win32Runtime.keep_alive_handle(hid_device_object)
   let preparsed_data_out = FixedArray::make(8, b'\x00')
-  let ok = hid_d_get_preparsed_data_out_ffi(hid_device_object.raw(), preparsed_data_out) != b'\x00'
-  if ok { Some(@Win32Runtime.read_u64_le_fixed(preparsed_data_out, 0)) } else { None }
+  let ok = hid_d_get_preparsed_data_out_ffi(
+      hid_device_object.raw(),
+      preparsed_data_out,
+    ) !=
+    b'\x00'
+  if ok {
+    Some(@Win32Runtime.read_u64_le_fixed(preparsed_data_out, 0))
+  } else {
+    None
+  }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn hid_d_get_preparsed_data(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt64? {
+pub fn hid_d_get_preparsed_data(
+  hid_device_object : @Win32Runtime.OwnedHandle,
+) -> UInt64? {
   ignore(hid_device_object)
   None
 }
-

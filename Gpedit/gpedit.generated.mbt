@@ -9,219 +9,283 @@ pub const WIN32_PACKAGE : String = "Gpedit"
 /// `sizeof(GENERIC_MAPPING)` (x64 bytes).
 /// Defines the mapping of generic access rights to specific and standard access rights for an object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-generic_mapping>
-pub const SIZEOF_GENERIC_MAPPING : Int = 16
+pub const SIZEOF_GENERIC_MAPPING : Int32 = 16
+
 ///|
 /// `sizeof(GPOBROWSEINFO)` (x64 bytes).
 /// The GPOBROWSEINFO structure contains information that the BrowseForGPO function uses to initialize a GPO browser dialog box. After the user closes the dialog box, the system returns information about the user's actions in this structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/ns-gpedit-gpobrowseinfo>
-pub const SIZEOF_GPOBROWSEINFO : Int = 72
+pub const SIZEOF_GPOBROWSEINFO : Int32 = 72
+
 ///|
 /// `sizeof(GROUP_POLICY_OBJECTA)` (x64 bytes).
 /// The GROUP_POLICY_OBJECT structure provides information about a GPO in a GPO list. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/ns-userenv-group_policy_objecta>
-pub const SIZEOF_GROUP_POLICY_OBJECTA : Int = 136
+pub const SIZEOF_GROUP_POLICY_OBJECTA : Int32 = 136
+
 ///|
 /// `sizeof(GROUP_POLICY_OBJECTW)` (x64 bytes).
 /// The GROUP_POLICY_OBJECT structure provides information about a GPO in a GPO list. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/ns-userenv-group_policy_objectw>
-pub const SIZEOF_GROUP_POLICY_OBJECTW : Int = 184
+pub const SIZEOF_GROUP_POLICY_OBJECTW : Int32 = 184
+
 ///|
 /// `sizeof(OBJECT_TYPE_LIST)` (x64 bytes).
 /// Identifies an object type element in a hierarchy of object types.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-object_type_list>
-pub const SIZEOF_OBJECT_TYPE_LIST : Int = 16
+pub const SIZEOF_OBJECT_TYPE_LIST : Int32 = 16
+
 ///|
 /// `sizeof(POLICYSETTINGSTATUSINFO)` (x64 bytes).
 /// The POLICYSETTINGSTATUSINFO structure provides information about a policy-setting event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/ns-userenv-policysettingstatusinfo>
-pub const SIZEOF_POLICYSETTINGSTATUSINFO : Int = 56
+pub const SIZEOF_POLICYSETTINGSTATUSINFO : Int32 = 56
+
 ///|
 /// `sizeof(PRIVILEGE_SET)` (x64 bytes).
 /// Specifies a set of privileges.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-privilege_set>
-pub const SIZEOF_PRIVILEGE_SET : Int = 20
+pub const SIZEOF_PRIVILEGE_SET : Int32 = 20
 
 ///|
 /// `offsetof(GENERIC_MAPPING, GenericRead)` (x64 bytes).
-pub const OFF_GENERIC_MAPPING_GenericRead : Int = 0
+pub const OFF_GENERIC_MAPPING_GenericRead : Int32 = 0
+
 ///|
 /// `offsetof(GENERIC_MAPPING, GenericWrite)` (x64 bytes).
-pub const OFF_GENERIC_MAPPING_GenericWrite : Int = 4
+pub const OFF_GENERIC_MAPPING_GenericWrite : Int32 = 4
+
 ///|
 /// `offsetof(GENERIC_MAPPING, GenericExecute)` (x64 bytes).
-pub const OFF_GENERIC_MAPPING_GenericExecute : Int = 8
+pub const OFF_GENERIC_MAPPING_GenericExecute : Int32 = 8
+
 ///|
 /// `offsetof(GENERIC_MAPPING, GenericAll)` (x64 bytes).
-pub const OFF_GENERIC_MAPPING_GenericAll : Int = 12
+pub const OFF_GENERIC_MAPPING_GenericAll : Int32 = 12
+
 ///|
 /// `offsetof(GPOBROWSEINFO, dwSize)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_dwSize : Int = 0
+pub const OFF_GPOBROWSEINFO_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(GPOBROWSEINFO, dwFlags)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_dwFlags : Int = 4
+pub const OFF_GPOBROWSEINFO_dwFlags : Int32 = 4
+
 ///|
 /// `offsetof(GPOBROWSEINFO, hwndOwner)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_hwndOwner : Int = 8
+pub const OFF_GPOBROWSEINFO_hwndOwner : Int32 = 8
+
 ///|
 /// `offsetof(GPOBROWSEINFO, lpTitle)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_lpTitle : Int = 16
+pub const OFF_GPOBROWSEINFO_lpTitle : Int32 = 16
+
 ///|
 /// `offsetof(GPOBROWSEINFO, lpInitialOU)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_lpInitialOU : Int = 24
+pub const OFF_GPOBROWSEINFO_lpInitialOU : Int32 = 24
+
 ///|
 /// `offsetof(GPOBROWSEINFO, lpDSPath)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_lpDSPath : Int = 32
+pub const OFF_GPOBROWSEINFO_lpDSPath : Int32 = 32
+
 ///|
 /// `offsetof(GPOBROWSEINFO, dwDSPathSize)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_dwDSPathSize : Int = 40
+pub const OFF_GPOBROWSEINFO_dwDSPathSize : Int32 = 40
+
 ///|
 /// `offsetof(GPOBROWSEINFO, lpName)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_lpName : Int = 48
+pub const OFF_GPOBROWSEINFO_lpName : Int32 = 48
+
 ///|
 /// `offsetof(GPOBROWSEINFO, dwNameSize)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_dwNameSize : Int = 56
+pub const OFF_GPOBROWSEINFO_dwNameSize : Int32 = 56
+
 ///|
 /// `offsetof(GPOBROWSEINFO, gpoType)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_gpoType : Int = 60
+pub const OFF_GPOBROWSEINFO_gpoType : Int32 = 60
+
 ///|
 /// `offsetof(GPOBROWSEINFO, gpoHint)` (x64 bytes).
-pub const OFF_GPOBROWSEINFO_gpoHint : Int = 64
+pub const OFF_GPOBROWSEINFO_gpoHint : Int32 = 64
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, dwOptions)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_dwOptions : Int = 0
+pub const OFF_GROUP_POLICY_OBJECTA_dwOptions : Int32 = 0
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, dwVersion)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_dwVersion : Int = 4
+pub const OFF_GROUP_POLICY_OBJECTA_dwVersion : Int32 = 4
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, lpDSPath)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_lpDSPath : Int = 8
+pub const OFF_GROUP_POLICY_OBJECTA_lpDSPath : Int32 = 8
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, lpFileSysPath)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_lpFileSysPath : Int = 16
+pub const OFF_GROUP_POLICY_OBJECTA_lpFileSysPath : Int32 = 16
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, lpDisplayName)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_lpDisplayName : Int = 24
+pub const OFF_GROUP_POLICY_OBJECTA_lpDisplayName : Int32 = 24
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, szGPOName)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_szGPOName : Int = 32
+pub const OFF_GROUP_POLICY_OBJECTA_szGPOName : Int32 = 32
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, GPOLink)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_GPOLink : Int = 84
+pub const OFF_GROUP_POLICY_OBJECTA_GPOLink : Int32 = 84
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, lParam)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_lParam : Int = 88
+pub const OFF_GROUP_POLICY_OBJECTA_lParam : Int32 = 88
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, pNext)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_pNext : Int = 96
+pub const OFF_GROUP_POLICY_OBJECTA_pNext : Int32 = 96
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, pPrev)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_pPrev : Int = 104
+pub const OFF_GROUP_POLICY_OBJECTA_pPrev : Int32 = 104
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, lpExtensions)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_lpExtensions : Int = 112
+pub const OFF_GROUP_POLICY_OBJECTA_lpExtensions : Int32 = 112
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, lParam2)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_lParam2 : Int = 120
+pub const OFF_GROUP_POLICY_OBJECTA_lParam2 : Int32 = 120
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTA, lpLink)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTA_lpLink : Int = 128
+pub const OFF_GROUP_POLICY_OBJECTA_lpLink : Int32 = 128
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, dwOptions)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_dwOptions : Int = 0
+pub const OFF_GROUP_POLICY_OBJECTW_dwOptions : Int32 = 0
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, dwVersion)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_dwVersion : Int = 4
+pub const OFF_GROUP_POLICY_OBJECTW_dwVersion : Int32 = 4
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, lpDSPath)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_lpDSPath : Int = 8
+pub const OFF_GROUP_POLICY_OBJECTW_lpDSPath : Int32 = 8
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, lpFileSysPath)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_lpFileSysPath : Int = 16
+pub const OFF_GROUP_POLICY_OBJECTW_lpFileSysPath : Int32 = 16
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, lpDisplayName)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_lpDisplayName : Int = 24
+pub const OFF_GROUP_POLICY_OBJECTW_lpDisplayName : Int32 = 24
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, szGPOName)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_szGPOName : Int = 32
+pub const OFF_GROUP_POLICY_OBJECTW_szGPOName : Int32 = 32
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, GPOLink)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_GPOLink : Int = 132
+pub const OFF_GROUP_POLICY_OBJECTW_GPOLink : Int32 = 132
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, lParam)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_lParam : Int = 136
+pub const OFF_GROUP_POLICY_OBJECTW_lParam : Int32 = 136
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, pNext)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_pNext : Int = 144
+pub const OFF_GROUP_POLICY_OBJECTW_pNext : Int32 = 144
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, pPrev)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_pPrev : Int = 152
+pub const OFF_GROUP_POLICY_OBJECTW_pPrev : Int32 = 152
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, lpExtensions)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_lpExtensions : Int = 160
+pub const OFF_GROUP_POLICY_OBJECTW_lpExtensions : Int32 = 160
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, lParam2)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_lParam2 : Int = 168
+pub const OFF_GROUP_POLICY_OBJECTW_lParam2 : Int32 = 168
+
 ///|
 /// `offsetof(GROUP_POLICY_OBJECTW, lpLink)` (x64 bytes).
-pub const OFF_GROUP_POLICY_OBJECTW_lpLink : Int = 176
+pub const OFF_GROUP_POLICY_OBJECTW_lpLink : Int32 = 176
+
 ///|
 /// `offsetof(OBJECT_TYPE_LIST, Level)` (x64 bytes).
-pub const OFF_OBJECT_TYPE_LIST_Level : Int = 0
+pub const OFF_OBJECT_TYPE_LIST_Level : Int32 = 0
+
 ///|
 /// `offsetof(OBJECT_TYPE_LIST, Sbz)` (x64 bytes).
-pub const OFF_OBJECT_TYPE_LIST_Sbz : Int = 2
+pub const OFF_OBJECT_TYPE_LIST_Sbz : Int32 = 2
+
 ///|
 /// `offsetof(OBJECT_TYPE_LIST, ObjectType)` (x64 bytes).
-pub const OFF_OBJECT_TYPE_LIST_ObjectType : Int = 8
+pub const OFF_OBJECT_TYPE_LIST_ObjectType : Int32 = 8
+
 ///|
 /// `offsetof(POLICYSETTINGSTATUSINFO, szKey)` (x64 bytes).
-pub const OFF_POLICYSETTINGSTATUSINFO_szKey : Int = 0
+pub const OFF_POLICYSETTINGSTATUSINFO_szKey : Int32 = 0
+
 ///|
 /// `offsetof(POLICYSETTINGSTATUSINFO, szEventSource)` (x64 bytes).
-pub const OFF_POLICYSETTINGSTATUSINFO_szEventSource : Int = 8
+pub const OFF_POLICYSETTINGSTATUSINFO_szEventSource : Int32 = 8
+
 ///|
 /// `offsetof(POLICYSETTINGSTATUSINFO, szEventLogName)` (x64 bytes).
-pub const OFF_POLICYSETTINGSTATUSINFO_szEventLogName : Int = 16
+pub const OFF_POLICYSETTINGSTATUSINFO_szEventLogName : Int32 = 16
+
 ///|
 /// `offsetof(POLICYSETTINGSTATUSINFO, dwEventID)` (x64 bytes).
-pub const OFF_POLICYSETTINGSTATUSINFO_dwEventID : Int = 24
+pub const OFF_POLICYSETTINGSTATUSINFO_dwEventID : Int32 = 24
+
 ///|
 /// `offsetof(POLICYSETTINGSTATUSINFO, dwErrorCode)` (x64 bytes).
-pub const OFF_POLICYSETTINGSTATUSINFO_dwErrorCode : Int = 28
+pub const OFF_POLICYSETTINGSTATUSINFO_dwErrorCode : Int32 = 28
+
 ///|
 /// `offsetof(POLICYSETTINGSTATUSINFO, status)` (x64 bytes).
-pub const OFF_POLICYSETTINGSTATUSINFO_status : Int = 32
+pub const OFF_POLICYSETTINGSTATUSINFO_status : Int32 = 32
+
 ///|
 /// `offsetof(POLICYSETTINGSTATUSINFO, timeLogged)` (x64 bytes).
-pub const OFF_POLICYSETTINGSTATUSINFO_timeLogged : Int = 36
+pub const OFF_POLICYSETTINGSTATUSINFO_timeLogged : Int32 = 36
+
 ///|
 /// `offsetof(PRIVILEGE_SET, PrivilegeCount)` (x64 bytes).
-pub const OFF_PRIVILEGE_SET_PrivilegeCount : Int = 0
+pub const OFF_PRIVILEGE_SET_PrivilegeCount : Int32 = 0
+
 ///|
 /// `offsetof(PRIVILEGE_SET, Control)` (x64 bytes).
-pub const OFF_PRIVILEGE_SET_Control : Int = 4
+pub const OFF_PRIVILEGE_SET_Control : Int32 = 4
+
 ///|
 /// `offsetof(PRIVILEGE_SET, Privilege)` (x64 bytes).
-pub const OFF_PRIVILEGE_SET_Privilege : Int = 8
+pub const OFF_PRIVILEGE_SET_Privilege : Int32 = 8
 
 ///|
 /// Fixed inline array length of `GROUP_POLICY_OBJECTA.szGPOName`.
-pub const LEN_GROUP_POLICY_OBJECTA_szGPOName : Int = 50
+pub const LEN_GROUP_POLICY_OBJECTA_szGPOName : Int32 = 50
+
 ///|
 /// Element byte size of `GROUP_POLICY_OBJECTA.szGPOName`.
-pub const ELEM_SIZE_GROUP_POLICY_OBJECTA_szGPOName : Int = 1
+pub const ELEM_SIZE_GROUP_POLICY_OBJECTA_szGPOName : Int32 = 1
+
 ///|
 /// Fixed inline array length of `GROUP_POLICY_OBJECTW.szGPOName`.
-pub const LEN_GROUP_POLICY_OBJECTW_szGPOName : Int = 50
+pub const LEN_GROUP_POLICY_OBJECTW_szGPOName : Int32 = 50
+
 ///|
 /// Element byte size of `GROUP_POLICY_OBJECTW.szGPOName`.
-pub const ELEM_SIZE_GROUP_POLICY_OBJECTW_szGPOName : Int = 2
+pub const ELEM_SIZE_GROUP_POLICY_OBJECTW_szGPOName : Int32 = 2
+
 ///|
 /// Fixed inline array length of `PRIVILEGE_SET.Privilege`.
-pub const LEN_PRIVILEGE_SET_Privilege : Int = 1
+pub const LEN_PRIVILEGE_SET_Privilege : Int32 = 1
+
 ///|
 /// Element byte size of `PRIVILEGE_SET.Privilege`.
-pub const ELEM_SIZE_PRIVILEGE_SET_Privilege : Int = 12
+pub const ELEM_SIZE_PRIVILEGE_SET_Privilege : Int32 = 12
 
 ///|
 /// Win32 API `BrowseForGPO` (`GPEDIT.dll`).
@@ -239,7 +303,11 @@ pub extern "C" fn browse_for_gpo(lp_browse_info : Bytes) -> Int32 = "BrowseForGP
 /// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-creategpolink>
 #cfg(platform="windows")
-pub extern "C" fn create_gpo_link_sys(lp_gpo : UInt64, lp_container : UInt64, f_high_priority : Int32) -> Int32 = "CreateGPOLink"
+pub extern "C" fn create_gpo_link_sys(
+  lp_gpo : UInt64,
+  lp_container : UInt64,
+  f_high_priority : Int32,
+) -> Int32 = "CreateGPOLink"
 
 ///|
 /// Win32 API `DeleteAllGPOLinks` (`GPEDIT.dll`).
@@ -256,7 +324,10 @@ pub extern "C" fn delete_all_gpo_links_sys(lp_container : UInt64) -> Int32 = "De
 /// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deletegpolink>
 #cfg(platform="windows")
-pub extern "C" fn delete_gpo_link_sys(lp_gpo : UInt64, lp_container : UInt64) -> Int32 = "DeleteGPOLink"
+pub extern "C" fn delete_gpo_link_sys(
+  lp_gpo : UInt64,
+  lp_container : UInt64,
+) -> Int32 = "DeleteGPOLink"
 
 ///|
 /// Win32 API `ExportRSoPData` (`GPEDIT.dll`).
@@ -265,7 +336,10 @@ pub extern "C" fn delete_gpo_link_sys(lp_gpo : UInt64, lp_container : UInt64) ->
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-exportrsopdata>
 #cfg(platform="windows")
-pub extern "C" fn export_r_so_p_data_sys(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ExportRSoPData"
+pub extern "C" fn export_r_so_p_data_sys(
+  lp_name_space : UInt64,
+  lp_file_name : UInt64,
+) -> Int32 = "ExportRSoPData"
 
 ///|
 /// Win32 API `FreeGPOListA` (`USERENV.dll`).
@@ -295,7 +369,13 @@ pub extern "C" fn free_gpo_list_w(p_gpo_list : Bytes) -> Int32 = "FreeGPOListW"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getappliedgpolista>
 #cfg(platform="windows")
 #borrow(p_guid_extension, pp_gpo_list)
-pub extern "C" fn get_applied_gpo_list_a(dw_flags : UInt32, p_machine_name : UInt64, p_sid_user : UInt64, p_guid_extension : Bytes, pp_gpo_list : Bytes) -> UInt32 = "GetAppliedGPOListA"
+pub extern "C" fn get_applied_gpo_list_a(
+  dw_flags : UInt32,
+  p_machine_name : UInt64,
+  p_sid_user : UInt64,
+  p_guid_extension : Bytes,
+  pp_gpo_list : Bytes,
+) -> UInt32 = "GetAppliedGPOListA"
 
 ///|
 /// Win32 API `GetAppliedGPOListW` (`USERENV.dll`).
@@ -307,7 +387,13 @@ pub extern "C" fn get_applied_gpo_list_a(dw_flags : UInt32, p_machine_name : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getappliedgpolistw>
 #cfg(platform="windows")
 #borrow(p_guid_extension, pp_gpo_list)
-pub extern "C" fn get_applied_gpo_list_w(dw_flags : UInt32, p_machine_name : UInt64, p_sid_user : UInt64, p_guid_extension : Bytes, pp_gpo_list : Bytes) -> UInt32 = "GetAppliedGPOListW"
+pub extern "C" fn get_applied_gpo_list_w(
+  dw_flags : UInt32,
+  p_machine_name : UInt64,
+  p_sid_user : UInt64,
+  p_guid_extension : Bytes,
+  pp_gpo_list : Bytes,
+) -> UInt32 = "GetAppliedGPOListW"
 
 ///|
 /// Win32 API `GetGPOListA` (`USERENV.dll`).
@@ -320,7 +406,14 @@ pub extern "C" fn get_applied_gpo_list_w(dw_flags : UInt32, p_machine_name : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getgpolista>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
-pub extern "C" fn get_gpo_list_a(h_token : UInt64, lp_name : UInt64, lp_host_name : UInt64, lp_computer_name : UInt64, dw_flags : UInt32, p_gpo_list : Bytes) -> Int32 = "GetGPOListA"
+pub extern "C" fn get_gpo_list_a(
+  h_token : UInt64,
+  lp_name : UInt64,
+  lp_host_name : UInt64,
+  lp_computer_name : UInt64,
+  dw_flags : UInt32,
+  p_gpo_list : Bytes,
+) -> Int32 = "GetGPOListA"
 
 ///|
 /// Win32 API `GetGPOListW` (`USERENV.dll`).
@@ -333,7 +426,14 @@ pub extern "C" fn get_gpo_list_a(h_token : UInt64, lp_name : UInt64, lp_host_nam
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getgpolistw>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
-pub extern "C" fn get_gpo_list_w(h_token : UInt64, lp_name : UInt64, lp_host_name : UInt64, lp_computer_name : UInt64, dw_flags : UInt32, p_gpo_list : Bytes) -> Int32 = "GetGPOListW"
+pub extern "C" fn get_gpo_list_w(
+  h_token : UInt64,
+  lp_name : UInt64,
+  lp_host_name : UInt64,
+  lp_computer_name : UInt64,
+  dw_flags : UInt32,
+  p_gpo_list : Bytes,
+) -> Int32 = "GetGPOListW"
 
 ///|
 /// Win32 API `ImportRSoPData` (`GPEDIT.dll`).
@@ -342,7 +442,10 @@ pub extern "C" fn get_gpo_list_w(h_token : UInt64, lp_name : UInt64, lp_host_nam
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-importrsopdata>
 #cfg(platform="windows")
-pub extern "C" fn import_r_so_p_data_sys(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ImportRSoPData"
+pub extern "C" fn import_r_so_p_data_sys(
+  lp_name_space : UInt64,
+  lp_file_name : UInt64,
+) -> Int32 = "ImportRSoPData"
 
 ///|
 /// Win32 API `RsopAccessCheckByType` (`USERENV.dll`).
@@ -358,7 +461,19 @@ pub extern "C" fn import_r_so_p_data_sys(lp_name_space : UInt64, lp_file_name : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopaccesscheckbytype>
 #cfg(platform="windows")
 #borrow(p_generic_mapping, pdw_granted_access_mask, pb_access_status)
-pub extern "C" fn rsop_access_check_by_type_sys(p_security_descriptor : UInt64, p_principal_self_sid : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, p_object_type_list : UInt64, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set : UInt64, pdw_privilege_set_length : UInt64, pdw_granted_access_mask : Bytes, pb_access_status : Bytes) -> Int32 = "RsopAccessCheckByType"
+pub extern "C" fn rsop_access_check_by_type_sys(
+  p_security_descriptor : UInt64,
+  p_principal_self_sid : UInt64,
+  p_rsop_token : UInt64,
+  dw_desired_access_mask : UInt32,
+  p_object_type_list : UInt64,
+  object_type_list_length : UInt32,
+  p_generic_mapping : Bytes,
+  p_privilege_set : UInt64,
+  pdw_privilege_set_length : UInt64,
+  pdw_granted_access_mask : Bytes,
+  pb_access_status : Bytes,
+) -> Int32 = "RsopAccessCheckByType"
 
 ///|
 /// Win32 API `RsopFileAccessCheck` (`USERENV.dll`).
@@ -370,14 +485,24 @@ pub extern "C" fn rsop_access_check_by_type_sys(p_security_descriptor : UInt64, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopfileaccesscheck>
 #cfg(platform="windows")
 #borrow(pdw_granted_access_mask, pb_access_status)
-pub extern "C" fn rsop_file_access_check_sys(psz_file_name : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, pdw_granted_access_mask : Bytes, pb_access_status : Bytes) -> Int32 = "RsopFileAccessCheck"
+pub extern "C" fn rsop_file_access_check_sys(
+  psz_file_name : UInt64,
+  p_rsop_token : UInt64,
+  dw_desired_access_mask : UInt32,
+  pdw_granted_access_mask : Bytes,
+  pb_access_status : Bytes,
+) -> Int32 = "RsopFileAccessCheck"
 
 ///|
 /// Win32 API `RsopResetPolicySettingStatus` (`USERENV.dll`).
 /// The RSoPResetPolicySettingStatus function unlinks the RSOP_PolicySettingStatus instance from its RSOP_PolicySetting instance.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopresetpolicysettingstatus>
 #cfg(platform="windows")
-pub extern "C" fn rsop_reset_policy_setting_status_sys(dw_flags : UInt32, p_services : UInt64, p_setting_instance : UInt64) -> Int32 = "RsopResetPolicySettingStatus"
+pub extern "C" fn rsop_reset_policy_setting_status_sys(
+  dw_flags : UInt32,
+  p_services : UInt64,
+  p_setting_instance : UInt64,
+) -> Int32 = "RsopResetPolicySettingStatus"
 
 ///|
 /// Win32 API `RsopSetPolicySettingStatus` (`USERENV.dll`).
@@ -386,7 +511,13 @@ pub extern "C" fn rsop_reset_policy_setting_status_sys(dw_flags : UInt32, p_serv
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopsetpolicysettingstatus>
 #cfg(platform="windows")
 #borrow(p_status)
-pub extern "C" fn rsop_set_policy_setting_status_sys(dw_flags : UInt32, p_services : UInt64, p_setting_instance : UInt64, n_info : UInt32, p_status : Bytes) -> Int32 = "RsopSetPolicySettingStatus"
+pub extern "C" fn rsop_set_policy_setting_status_sys(
+  dw_flags : UInt32,
+  p_services : UInt64,
+  p_setting_instance : UInt64,
+  n_info : UInt32,
+  p_status : Bytes,
+) -> Int32 = "RsopSetPolicySettingStatus"
 
 ///|
 /// `CreateGPOLink` (`GPEDIT.dll`), idiomatic form of the raw `create_gpo_link_sys`.
@@ -395,17 +526,35 @@ pub extern "C" fn rsop_set_policy_setting_status_sys(dw_flags : UInt32, p_servic
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-creategpolink>
 #cfg(platform="windows")
-pub fn create_gpo_link(gpo : String, container : String, high_priority : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn create_gpo_link(
+  gpo : String,
+  container : String,
+  high_priority : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let gpo_w = @Win32Runtime.to_wide_cstr(gpo)
   defer @Win32Runtime.keep_alive(gpo_w)
   let container_w = @Win32Runtime.to_wide_cstr(container)
   defer @Win32Runtime.keep_alive(container_w)
-  @Win32Runtime.check_hresult(create_gpo_link_sys(@Win32Runtime.wide_cstr_ptr(gpo_w), @Win32Runtime.wide_cstr_ptr(container_w), if high_priority { 1 } else { 0 }))
+  @Win32Runtime.check_hresult(
+    create_gpo_link_sys(
+      @Win32Runtime.wide_cstr_ptr(gpo_w),
+      @Win32Runtime.wide_cstr_ptr(container_w),
+      if high_priority {
+        1
+      } else {
+        0
+      },
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_gpo_link(gpo : String, container : String, high_priority : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn create_gpo_link(
+  gpo : String,
+  container : String,
+  high_priority : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(gpo)
   ignore(container)
   ignore(high_priority)
@@ -419,15 +568,21 @@ pub fn create_gpo_link(gpo : String, container : String, high_priority : Bool) -
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deleteallgpolinks>
 #cfg(platform="windows")
-pub fn delete_all_gpo_links(container : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_all_gpo_links(
+  container : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let container_w = @Win32Runtime.to_wide_cstr(container)
   defer @Win32Runtime.keep_alive(container_w)
-  @Win32Runtime.check_hresult(delete_all_gpo_links_sys(@Win32Runtime.wide_cstr_ptr(container_w)))
+  @Win32Runtime.check_hresult(
+    delete_all_gpo_links_sys(@Win32Runtime.wide_cstr_ptr(container_w)),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn delete_all_gpo_links(container : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_all_gpo_links(
+  container : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(container)
   @Win32Runtime.raise_not_implemented()
 }
@@ -439,17 +594,28 @@ pub fn delete_all_gpo_links(container : String) -> Unit raise @Win32Runtime.Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deletegpolink>
 #cfg(platform="windows")
-pub fn delete_gpo_link(gpo : String, container : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_gpo_link(
+  gpo : String,
+  container : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let gpo_w = @Win32Runtime.to_wide_cstr(gpo)
   defer @Win32Runtime.keep_alive(gpo_w)
   let container_w = @Win32Runtime.to_wide_cstr(container)
   defer @Win32Runtime.keep_alive(container_w)
-  @Win32Runtime.check_hresult(delete_gpo_link_sys(@Win32Runtime.wide_cstr_ptr(gpo_w), @Win32Runtime.wide_cstr_ptr(container_w)))
+  @Win32Runtime.check_hresult(
+    delete_gpo_link_sys(
+      @Win32Runtime.wide_cstr_ptr(gpo_w),
+      @Win32Runtime.wide_cstr_ptr(container_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn delete_gpo_link(gpo : String, container : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_gpo_link(
+  gpo : String,
+  container : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(gpo)
   ignore(container)
   @Win32Runtime.raise_not_implemented()
@@ -462,17 +628,28 @@ pub fn delete_gpo_link(gpo : String, container : String) -> Unit raise @Win32Run
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-exportrsopdata>
 #cfg(platform="windows")
-pub fn export_r_so_p_data(name_space : String, file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn export_r_so_p_data(
+  name_space : String,
+  file_name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let name_space_w = @Win32Runtime.to_wide_cstr(name_space)
   defer @Win32Runtime.keep_alive(name_space_w)
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  @Win32Runtime.check_hresult(export_r_so_p_data_sys(@Win32Runtime.wide_cstr_ptr(name_space_w), @Win32Runtime.wide_cstr_ptr(file_name_w)))
+  @Win32Runtime.check_hresult(
+    export_r_so_p_data_sys(
+      @Win32Runtime.wide_cstr_ptr(name_space_w),
+      @Win32Runtime.wide_cstr_ptr(file_name_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn export_r_so_p_data(name_space : String, file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn export_r_so_p_data(
+  name_space : String,
+  file_name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(name_space)
   ignore(file_name)
   @Win32Runtime.raise_not_implemented()
@@ -499,7 +676,14 @@ pub fn free_gpo_list(gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failure 
 ///|
 #cfg(platform="windows")
 #borrow(p_gpo_list)
-extern "C" fn get_gpo_list_out_ffi(h_token : UInt64, lp_name : UInt64, lp_host_name : UInt64, lp_computer_name : UInt64, dw_flags : UInt32, p_gpo_list : FixedArray[Byte]) -> Int32 = "GetGPOListW"
+extern "C" fn get_gpo_list_out_ffi(
+  h_token : UInt64,
+  lp_name : UInt64,
+  lp_host_name : UInt64,
+  lp_computer_name : UInt64,
+  dw_flags : UInt32,
+  p_gpo_list : FixedArray[Byte],
+) -> Int32 = "GetGPOListW"
 
 ///|
 /// `GetGPOListW` (`USERENV.dll`), idiomatic form of the raw `get_gpo_list_w`.
@@ -509,7 +693,13 @@ extern "C" fn get_gpo_list_out_ffi(h_token : UInt64, lp_name : UInt64, lp_host_n
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getgpolistw>
 #cfg(platform="windows")
-pub fn get_gpo_list(token? : @Win32Runtime.OwnedHandle, name? : String, host_name? : String, computer_name? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn get_gpo_list(
+  token? : @Win32Runtime.OwnedHandle,
+  name? : String,
+  host_name? : String,
+  computer_name? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle_opt(token)
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
@@ -518,13 +708,28 @@ pub fn get_gpo_list(token? : @Win32Runtime.OwnedHandle, name? : String, host_nam
   let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(computer_name_w)
   let gpo_list_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_gpo_list_out_ffi(@Win32Runtime.owned_handle_raw_opt(token), @Win32Runtime.wide_cstr_ptr_opt(name_w), @Win32Runtime.wide_cstr_ptr_opt(host_name_w), @Win32Runtime.wide_cstr_ptr_opt(computer_name_w), flags, gpo_list_out))
+  @Win32Runtime.check_win32_bool(
+    get_gpo_list_out_ffi(
+      @Win32Runtime.owned_handle_raw_opt(token),
+      @Win32Runtime.wide_cstr_ptr_opt(name_w),
+      @Win32Runtime.wide_cstr_ptr_opt(host_name_w),
+      @Win32Runtime.wide_cstr_ptr_opt(computer_name_w),
+      flags,
+      gpo_list_out,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(gpo_list_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_gpo_list(token? : @Win32Runtime.OwnedHandle, name? : String, host_name? : String, computer_name? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn get_gpo_list(
+  token? : @Win32Runtime.OwnedHandle,
+  name? : String,
+  host_name? : String,
+  computer_name? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(token)
   ignore(name)
   ignore(host_name)
@@ -540,17 +745,28 @@ pub fn get_gpo_list(token? : @Win32Runtime.OwnedHandle, name? : String, host_nam
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-importrsopdata>
 #cfg(platform="windows")
-pub fn import_r_so_p_data(name_space : String, file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn import_r_so_p_data(
+  name_space : String,
+  file_name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let name_space_w = @Win32Runtime.to_wide_cstr(name_space)
   defer @Win32Runtime.keep_alive(name_space_w)
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  @Win32Runtime.check_hresult(import_r_so_p_data_sys(@Win32Runtime.wide_cstr_ptr(name_space_w), @Win32Runtime.wide_cstr_ptr(file_name_w)))
+  @Win32Runtime.check_hresult(
+    import_r_so_p_data_sys(
+      @Win32Runtime.wide_cstr_ptr(name_space_w),
+      @Win32Runtime.wide_cstr_ptr(file_name_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn import_r_so_p_data(name_space : String, file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn import_r_so_p_data(
+  name_space : String,
+  file_name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(name_space)
   ignore(file_name)
   @Win32Runtime.raise_not_implemented()
@@ -559,7 +775,19 @@ pub fn import_r_so_p_data(name_space : String, file_name : String) -> Unit raise
 ///|
 #cfg(platform="windows")
 #borrow(p_generic_mapping, pdw_granted_access_mask, pb_access_status)
-extern "C" fn rsop_access_check_by_type_out_ffi(p_security_descriptor : UInt64, p_principal_self_sid : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, p_object_type_list : UInt64, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set : UInt64, pdw_privilege_set_length : UInt64, pdw_granted_access_mask : FixedArray[Byte], pb_access_status : FixedArray[Byte]) -> Int32 = "RsopAccessCheckByType"
+extern "C" fn rsop_access_check_by_type_out_ffi(
+  p_security_descriptor : UInt64,
+  p_principal_self_sid : UInt64,
+  p_rsop_token : UInt64,
+  dw_desired_access_mask : UInt32,
+  p_object_type_list : UInt64,
+  object_type_list_length : UInt32,
+  p_generic_mapping : Bytes,
+  p_privilege_set : UInt64,
+  pdw_privilege_set_length : UInt64,
+  pdw_granted_access_mask : FixedArray[Byte],
+  pb_access_status : FixedArray[Byte],
+) -> Int32 = "RsopAccessCheckByType"
 
 ///|
 /// `RsopAccessCheckByType` (`USERENV.dll`), idiomatic form of the raw `rsop_access_check_by_type_sys`.
@@ -569,16 +797,45 @@ extern "C" fn rsop_access_check_by_type_out_ffi(p_security_descriptor : UInt64, 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopaccesscheckbytype>
 #cfg(platform="windows")
-pub fn rsop_access_check_by_type(security_descriptor : UInt64, rsop_token : UInt64, desired_access_mask : UInt32, object_type_list_length : UInt32, generic_mapping : Bytes, principal_self_sid? : UInt64 = 0UL, object_type_list? : UInt64 = 0UL, privilege_set? : UInt64 = 0UL, privilege_set_length? : UInt64 = 0UL) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+pub fn rsop_access_check_by_type(
+  security_descriptor : UInt64,
+  rsop_token : UInt64,
+  desired_access_mask : UInt32,
+  object_type_list_length : UInt32,
+  generic_mapping : Bytes,
+  principal_self_sid~ : UInt64 = 0UL,
+  object_type_list~ : UInt64 = 0UL,
+  privilege_set~ : UInt64 = 0UL,
+  privilege_set_length~ : UInt64 = 0UL,
+) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
   let granted_access_mask_out = FixedArray::make(8, b'\x00')
   let pb_access_status_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(rsop_access_check_by_type_out_ffi(security_descriptor, principal_self_sid, rsop_token, desired_access_mask, object_type_list, object_type_list_length, generic_mapping, privilege_set, privilege_set_length, granted_access_mask_out, pb_access_status_out))
-  (@Win32Runtime.read_u32_le_fixed(granted_access_mask_out, 0), @Win32Runtime.read_i32_le_fixed(pb_access_status_out, 0) != 0)
+  @Win32Runtime.check_hresult(
+    rsop_access_check_by_type_out_ffi(
+      security_descriptor, principal_self_sid, rsop_token, desired_access_mask, object_type_list,
+      object_type_list_length, generic_mapping, privilege_set, privilege_set_length,
+      granted_access_mask_out, pb_access_status_out,
+    ),
+  )
+  (
+    @Win32Runtime.read_u32_le_fixed(granted_access_mask_out, 0),
+    @Win32Runtime.read_i32_le_fixed(pb_access_status_out, 0) != 0,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rsop_access_check_by_type(security_descriptor : UInt64, rsop_token : UInt64, desired_access_mask : UInt32, object_type_list_length : UInt32, generic_mapping : Bytes, principal_self_sid? : UInt64 = 0UL, object_type_list? : UInt64 = 0UL, privilege_set? : UInt64 = 0UL, privilege_set_length? : UInt64 = 0UL) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+pub fn rsop_access_check_by_type(
+  security_descriptor : UInt64,
+  rsop_token : UInt64,
+  desired_access_mask : UInt32,
+  object_type_list_length : UInt32,
+  generic_mapping : Bytes,
+  principal_self_sid~ : UInt64 = 0UL,
+  object_type_list~ : UInt64 = 0UL,
+  privilege_set~ : UInt64 = 0UL,
+  privilege_set_length~ : UInt64 = 0UL,
+) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
   ignore(security_descriptor)
   ignore(principal_self_sid)
   ignore(rsop_token)
@@ -594,7 +851,13 @@ pub fn rsop_access_check_by_type(security_descriptor : UInt64, rsop_token : UInt
 ///|
 #cfg(platform="windows")
 #borrow(pdw_granted_access_mask, pb_access_status)
-extern "C" fn rsop_file_access_check_out_ffi(psz_file_name : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, pdw_granted_access_mask : FixedArray[Byte], pb_access_status : FixedArray[Byte]) -> Int32 = "RsopFileAccessCheck"
+extern "C" fn rsop_file_access_check_out_ffi(
+  psz_file_name : UInt64,
+  p_rsop_token : UInt64,
+  dw_desired_access_mask : UInt32,
+  pdw_granted_access_mask : FixedArray[Byte],
+  pb_access_status : FixedArray[Byte],
+) -> Int32 = "RsopFileAccessCheck"
 
 ///|
 /// `RsopFileAccessCheck` (`USERENV.dll`), idiomatic form of the raw `rsop_file_access_check_sys`.
@@ -604,18 +867,37 @@ extern "C" fn rsop_file_access_check_out_ffi(psz_file_name : UInt64, p_rsop_toke
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopfileaccesscheck>
 #cfg(platform="windows")
-pub fn rsop_file_access_check(file_name : String, rsop_token : UInt64, desired_access_mask : UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+pub fn rsop_file_access_check(
+  file_name : String,
+  rsop_token : UInt64,
+  desired_access_mask : UInt32,
+) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
   let granted_access_mask_out = FixedArray::make(8, b'\x00')
   let pb_access_status_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(rsop_file_access_check_out_ffi(@Win32Runtime.wide_cstr_ptr(file_name_w), rsop_token, desired_access_mask, granted_access_mask_out, pb_access_status_out))
-  (@Win32Runtime.read_u32_le_fixed(granted_access_mask_out, 0), @Win32Runtime.read_i32_le_fixed(pb_access_status_out, 0) != 0)
+  @Win32Runtime.check_hresult(
+    rsop_file_access_check_out_ffi(
+      @Win32Runtime.wide_cstr_ptr(file_name_w),
+      rsop_token,
+      desired_access_mask,
+      granted_access_mask_out,
+      pb_access_status_out,
+    ),
+  )
+  (
+    @Win32Runtime.read_u32_le_fixed(granted_access_mask_out, 0),
+    @Win32Runtime.read_i32_le_fixed(pb_access_status_out, 0) != 0,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rsop_file_access_check(file_name : String, rsop_token : UInt64, desired_access_mask : UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+pub fn rsop_file_access_check(
+  file_name : String,
+  rsop_token : UInt64,
+  desired_access_mask : UInt32,
+) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
   ignore(file_name)
   ignore(rsop_token)
   ignore(desired_access_mask)
@@ -629,13 +911,23 @@ pub fn rsop_file_access_check(file_name : String, rsop_token : UInt64, desired_a
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopresetpolicysettingstatus>
 #cfg(platform="windows")
-pub fn rsop_reset_policy_setting_status(services : UInt64, setting_instance : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(rsop_reset_policy_setting_status_sys(flags, services, setting_instance))
+pub fn rsop_reset_policy_setting_status(
+  services : UInt64,
+  setting_instance : UInt64,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    rsop_reset_policy_setting_status_sys(flags, services, setting_instance),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rsop_reset_policy_setting_status(services : UInt64, setting_instance : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rsop_reset_policy_setting_status(
+  services : UInt64,
+  setting_instance : UInt64,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(services)
   ignore(setting_instance)
@@ -649,13 +941,29 @@ pub fn rsop_reset_policy_setting_status(services : UInt64, setting_instance : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopsetpolicysettingstatus>
 #cfg(platform="windows")
-pub fn rsop_set_policy_setting_status(services : UInt64, setting_instance : UInt64, info : UInt32, status : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(rsop_set_policy_setting_status_sys(flags, services, setting_instance, info, status))
+pub fn rsop_set_policy_setting_status(
+  services : UInt64,
+  setting_instance : UInt64,
+  info : UInt32,
+  status : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    rsop_set_policy_setting_status_sys(
+      flags, services, setting_instance, info, status,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rsop_set_policy_setting_status(services : UInt64, setting_instance : UInt64, info : UInt32, status : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rsop_set_policy_setting_status(
+  services : UInt64,
+  setting_instance : UInt64,
+  info : UInt32,
+  status : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(services)
   ignore(setting_instance)
@@ -663,4 +971,3 @@ pub fn rsop_set_policy_setting_status(services : UInt64, setting_instance : UInt
   ignore(status)
   @Win32Runtime.raise_not_implemented()
 }
-

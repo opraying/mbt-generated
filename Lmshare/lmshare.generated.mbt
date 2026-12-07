@@ -17,7 +17,16 @@ pub const WIN32_PACKAGE : String = "Lmshare"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netconnectionenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_connection_enum(servername : UInt64, qualifier : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetConnectionEnum"
+pub extern "C" fn net_connection_enum(
+  servername : UInt64,
+  qualifier : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  resume_handle : UInt64,
+) -> UInt32 = "NetConnectionEnum"
 
 ///|
 /// Win32 API `NetFileClose` (`NETAPI32.dll`).
@@ -25,7 +34,10 @@ pub extern "C" fn net_connection_enum(servername : UInt64, qualifier : UInt64, l
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netfileclose>
 #cfg(platform="windows")
-pub extern "C" fn net_file_close(servername : UInt64, fileid : UInt32) -> UInt32 = "NetFileClose"
+pub extern "C" fn net_file_close(
+  servername : UInt64,
+  fileid : UInt32,
+) -> UInt32 = "NetFileClose"
 
 ///|
 /// Win32 API `NetFileEnum` (`NETAPI32.dll`).
@@ -40,7 +52,17 @@ pub extern "C" fn net_file_close(servername : UInt64, fileid : UInt32) -> UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netfileenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_file_enum(servername : UInt64, basepath : UInt64, username : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetFileEnum"
+pub extern "C" fn net_file_enum(
+  servername : UInt64,
+  basepath : UInt64,
+  username : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  resume_handle : UInt64,
+) -> UInt32 = "NetFileEnum"
 
 ///|
 /// Win32 API `NetFileGetInfo` (`NETAPI32.dll`).
@@ -50,21 +72,34 @@ pub extern "C" fn net_file_enum(servername : UInt64, basepath : UInt64, username
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netfilegetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
-pub extern "C" fn net_file_get_info(servername : UInt64, fileid : UInt32, level : UInt32, bufptr : Bytes) -> UInt32 = "NetFileGetInfo"
+pub extern "C" fn net_file_get_info(
+  servername : UInt64,
+  fileid : UInt32,
+  level : UInt32,
+  bufptr : Bytes,
+) -> UInt32 = "NetFileGetInfo"
 
 ///|
 /// Win32 API `NetServerAliasAdd` (`NETAPI32.dll`).
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn net_server_alias_add(servername : UInt64, level : UInt32, buf : UInt64) -> UInt32 = "NetServerAliasAdd"
+pub extern "C" fn net_server_alias_add(
+  servername : UInt64,
+  level : UInt32,
+  buf : UInt64,
+) -> UInt32 = "NetServerAliasAdd"
 
 ///|
 /// Win32 API `NetServerAliasDel` (`NETAPI32.dll`).
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn net_server_alias_del(servername : UInt64, level : UInt32, buf : UInt64) -> UInt32 = "NetServerAliasDel"
+pub extern "C" fn net_server_alias_del(
+  servername : UInt64,
+  level : UInt32,
+  buf : UInt64,
+) -> UInt32 = "NetServerAliasDel"
 
 ///|
 /// Win32 API `NetServerAliasEnum` (`NETAPI32.dll`).
@@ -75,7 +110,15 @@ pub extern "C" fn net_server_alias_del(servername : UInt64, level : UInt32, buf 
 /// - `resumehandle`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_server_alias_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resumehandle : UInt64) -> UInt32 = "NetServerAliasEnum"
+pub extern "C" fn net_server_alias_enum(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  resumehandle : UInt64,
+) -> UInt32 = "NetServerAliasEnum"
 
 ///|
 /// Win32 API `NetSessionDel` (`NETAPI32.dll`).
@@ -85,7 +128,11 @@ pub extern "C" fn net_server_alias_enum(servername : UInt64, level : UInt32, buf
 /// - `username`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsessiondel>
 #cfg(platform="windows")
-pub extern "C" fn net_session_del(servername : UInt64, unc_client_name : UInt64, username : UInt64) -> UInt32 = "NetSessionDel"
+pub extern "C" fn net_session_del(
+  servername : UInt64,
+  unc_client_name : UInt64,
+  username : UInt64,
+) -> UInt32 = "NetSessionDel"
 
 ///|
 /// Win32 API `NetSessionEnum` (`NETAPI32.dll`).
@@ -100,7 +147,17 @@ pub extern "C" fn net_session_del(servername : UInt64, unc_client_name : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsessionenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_session_enum(servername : UInt64, unc_client_name : UInt64, username : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetSessionEnum"
+pub extern "C" fn net_session_enum(
+  servername : UInt64,
+  unc_client_name : UInt64,
+  username : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  resume_handle : UInt64,
+) -> UInt32 = "NetSessionEnum"
 
 ///|
 /// Win32 API `NetSessionGetInfo` (`NETAPI32.dll`).
@@ -112,7 +169,13 @@ pub extern "C" fn net_session_enum(servername : UInt64, unc_client_name : UInt64
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsessiongetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
-pub extern "C" fn net_session_get_info(servername : UInt64, unc_client_name : UInt64, username : UInt64, level : UInt32, bufptr : Bytes) -> UInt32 = "NetSessionGetInfo"
+pub extern "C" fn net_session_get_info(
+  servername : UInt64,
+  unc_client_name : UInt64,
+  username : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+) -> UInt32 = "NetSessionGetInfo"
 
 ///|
 /// Win32 API `NetShareAdd` (`NETAPI32.dll`).
@@ -122,7 +185,12 @@ pub extern "C" fn net_session_get_info(servername : UInt64, unc_client_name : UI
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netshareadd>
 #cfg(platform="windows")
-pub extern "C" fn net_share_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetShareAdd"
+pub extern "C" fn net_share_add(
+  servername : UInt64,
+  level : UInt32,
+  buf : UInt64,
+  parm_err : UInt64,
+) -> UInt32 = "NetShareAdd"
 
 ///|
 /// Win32 API `NetShareCheck` (`NETAPI32.dll`).
@@ -133,7 +201,11 @@ pub extern "C" fn net_share_add(servername : UInt64, level : UInt32, buf : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharecheck>
 #cfg(platform="windows")
 #borrow(type_)
-pub extern "C" fn net_share_check(servername : UInt64, device : UInt64, type_ : Bytes) -> UInt32 = "NetShareCheck"
+pub extern "C" fn net_share_check(
+  servername : UInt64,
+  device : UInt64,
+  type_ : Bytes,
+) -> UInt32 = "NetShareCheck"
 
 ///|
 /// Win32 API `NetShareDel` (`NETAPI32.dll`).
@@ -142,7 +214,11 @@ pub extern "C" fn net_share_check(servername : UInt64, device : UInt64, type_ : 
 /// - `netname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharedel>
 #cfg(platform="windows")
-pub extern "C" fn net_share_del(servername : UInt64, netname : UInt64, reserved : UInt32) -> UInt32 = "NetShareDel"
+pub extern "C" fn net_share_del(
+  servername : UInt64,
+  netname : UInt64,
+  reserved : UInt32,
+) -> UInt32 = "NetShareDel"
 
 ///|
 /// Win32 API `NetShareDelEx` (`NETAPI32.dll`).
@@ -151,14 +227,22 @@ pub extern "C" fn net_share_del(servername : UInt64, netname : UInt64, reserved 
 /// - `buf`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharedelex>
 #cfg(platform="windows")
-pub extern "C" fn net_share_del_ex(servername : UInt64, level : UInt32, buf : UInt64) -> UInt32 = "NetShareDelEx"
+pub extern "C" fn net_share_del_ex(
+  servername : UInt64,
+  level : UInt32,
+  buf : UInt64,
+) -> UInt32 = "NetShareDelEx"
 
 ///|
 /// Win32 API `NetShareDelSticky` (`NETAPI32.dll`).
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `netname`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn net_share_del_sticky(servername : UInt64, netname : UInt64, reserved : UInt32) -> UInt32 = "NetShareDelSticky"
+pub extern "C" fn net_share_del_sticky(
+  servername : UInt64,
+  netname : UInt64,
+  reserved : UInt32,
+) -> UInt32 = "NetShareDelSticky"
 
 ///|
 /// Win32 API `NetShareEnum` (`NETAPI32.dll`).
@@ -171,7 +255,15 @@ pub extern "C" fn net_share_del_sticky(servername : UInt64, netname : UInt64, re
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netshareenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_share_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetShareEnum"
+pub extern "C" fn net_share_enum(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  resume_handle : UInt64,
+) -> UInt32 = "NetShareEnum"
 
 ///|
 /// Win32 API `NetShareEnumSticky` (`NETAPI32.dll`).
@@ -182,7 +274,15 @@ pub extern "C" fn net_share_enum(servername : UInt64, level : UInt32, bufptr : B
 /// - `resume_handle`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_share_enum_sticky(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetShareEnumSticky"
+pub extern "C" fn net_share_enum_sticky(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  resume_handle : UInt64,
+) -> UInt32 = "NetShareEnumSticky"
 
 ///|
 /// Win32 API `NetShareGetInfo` (`NETAPI32.dll`).
@@ -193,7 +293,12 @@ pub extern "C" fn net_share_enum_sticky(servername : UInt64, level : UInt32, buf
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharegetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
-pub extern "C" fn net_share_get_info(servername : UInt64, netname : UInt64, level : UInt32, bufptr : Bytes) -> UInt32 = "NetShareGetInfo"
+pub extern "C" fn net_share_get_info(
+  servername : UInt64,
+  netname : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+) -> UInt32 = "NetShareGetInfo"
 
 ///|
 /// Win32 API `NetShareSetInfo` (`NETAPI32.dll`).
@@ -204,5 +309,10 @@ pub extern "C" fn net_share_get_info(servername : UInt64, netname : UInt64, leve
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharesetinfo>
 #cfg(platform="windows")
-pub extern "C" fn net_share_set_info(servername : UInt64, netname : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetShareSetInfo"
-
+pub extern "C" fn net_share_set_info(
+  servername : UInt64,
+  netname : UInt64,
+  level : UInt32,
+  buf : UInt64,
+  parm_err : UInt64,
+) -> UInt32 = "NetShareSetInfo"

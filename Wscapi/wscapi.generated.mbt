@@ -19,7 +19,10 @@ pub extern "C" fn wsc_get_anti_malware_uri(ppsz_uri : Bytes) -> Int32 = "WscGetA
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wscapi/nf-wscapi-wscgetsecurityproviderhealth>
 #cfg(platform="windows")
 #borrow(p_health)
-pub extern "C" fn wsc_get_security_provider_health(providers : UInt32, p_health : Bytes) -> Int32 = "WscGetSecurityProviderHealth"
+pub extern "C" fn wsc_get_security_provider_health(
+  providers : UInt32,
+  p_health : Bytes,
+) -> Int32 = "WscGetSecurityProviderHealth"
 
 ///|
 /// Win32 API `WscQueryAntiMalwareUri` (`WSCAPI.dll`).
@@ -36,7 +39,12 @@ pub extern "C" fn wsc_query_anti_malware_uri() -> Int32 = "WscQueryAntiMalwareUr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wscapi/nf-wscapi-wscregisterforchanges>
 #cfg(platform="windows")
 #borrow(ph_callback_registration)
-pub extern "C" fn wsc_register_for_changes(reserved : UInt64, ph_callback_registration : Bytes, lp_callback_address : UInt64, p_context : UInt64) -> Int32 = "WscRegisterForChanges"
+pub extern "C" fn wsc_register_for_changes(
+  reserved : UInt64,
+  ph_callback_registration : Bytes,
+  lp_callback_address : UInt64,
+  p_context : UInt64,
+) -> Int32 = "WscRegisterForChanges"
 
 ///|
 /// Win32 API `WscRegisterForUserNotifications` (`WSCAPI.dll`).
@@ -48,5 +56,6 @@ pub extern "C" fn wsc_register_for_user_notifications() -> Int32 = "WscRegisterF
 /// Cancels a callback registration that was made by a call to the WscRegisterForChanges function.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wscapi/nf-wscapi-wscunregisterchanges>
 #cfg(platform="windows")
-pub extern "C" fn wsc_un_register_changes(h_registration_handle : UInt64) -> Int32 = "WscUnRegisterChanges"
-
+pub extern "C" fn wsc_un_register_changes(
+  h_registration_handle : UInt64,
+) -> Int32 = "WscUnRegisterChanges"

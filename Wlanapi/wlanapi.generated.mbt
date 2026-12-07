@@ -34,7 +34,11 @@ pub extern "C" fn wfd_close_session(h_session_handle : UInt64) -> UInt32 = "WFDC
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wfdopenhandle>
 #cfg(platform="windows")
 #borrow(pdw_negotiated_version, ph_client_handle)
-pub extern "C" fn wfd_open_handle(dw_client_version : UInt32, pdw_negotiated_version : Bytes, ph_client_handle : Bytes) -> UInt32 = "WFDOpenHandle"
+pub extern "C" fn wfd_open_handle(
+  dw_client_version : UInt32,
+  pdw_negotiated_version : Bytes,
+  ph_client_handle : Bytes,
+) -> UInt32 = "WFDOpenHandle"
 
 ///|
 /// Win32 API `WlanAllocateMemory` (`wlanapi.dll`).
@@ -49,7 +53,10 @@ pub extern "C" fn wlan_allocate_memory(dw_memory_size : UInt32) -> UInt64 = "Wla
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanclosehandle>
 #cfg(platform="windows")
-pub extern "C" fn wlan_close_handle(h_client_handle : UInt64, p_reserved : UInt64) -> UInt32 = "WlanCloseHandle"
+pub extern "C" fn wlan_close_handle(
+  h_client_handle : UInt64,
+  p_reserved : UInt64,
+) -> UInt32 = "WlanCloseHandle"
 
 ///|
 /// Win32 API `WlanDeleteProfile` (`wlanapi.dll`).
@@ -60,7 +67,12 @@ pub extern "C" fn wlan_close_handle(h_client_handle : UInt64, p_reserved : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlandeleteprofile>
 #cfg(platform="windows")
 #borrow(p_interface_guid)
-pub extern "C" fn wlan_delete_profile(h_client_handle : UInt64, p_interface_guid : Bytes, str_profile_name : UInt64, p_reserved : UInt64) -> UInt32 = "WlanDeleteProfile"
+pub extern "C" fn wlan_delete_profile(
+  h_client_handle : UInt64,
+  p_interface_guid : Bytes,
+  str_profile_name : UInt64,
+  p_reserved : UInt64,
+) -> UInt32 = "WlanDeleteProfile"
 
 ///|
 /// Win32 API `WlanDisconnect` (`wlanapi.dll`).
@@ -70,7 +82,11 @@ pub extern "C" fn wlan_delete_profile(h_client_handle : UInt64, p_interface_guid
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlandisconnect>
 #cfg(platform="windows")
 #borrow(p_interface_guid)
-pub extern "C" fn wlan_disconnect(h_client_handle : UInt64, p_interface_guid : Bytes, p_reserved : UInt64) -> UInt32 = "WlanDisconnect"
+pub extern "C" fn wlan_disconnect(
+  h_client_handle : UInt64,
+  p_interface_guid : Bytes,
+  p_reserved : UInt64,
+) -> UInt32 = "WlanDisconnect"
 
 ///|
 /// Win32 API `WlanFreeMemory` (`wlanapi.dll`).
@@ -87,7 +103,11 @@ pub extern "C" fn wlan_free_memory(p_memory : UInt64) -> Unit = "WlanFreeMemory"
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanhostednetworkforcestop>
 #cfg(platform="windows")
-pub extern "C" fn wlan_hosted_network_force_stop(h_client_handle : UInt64, p_fail_reason : UInt64, pv_reserved : UInt64) -> UInt32 = "WlanHostedNetworkForceStop"
+pub extern "C" fn wlan_hosted_network_force_stop(
+  h_client_handle : UInt64,
+  p_fail_reason : UInt64,
+  pv_reserved : UInt64,
+) -> UInt32 = "WlanHostedNetworkForceStop"
 
 ///|
 /// Win32 API `WlanOpenHandle` (`wlanapi.dll`).
@@ -98,7 +118,12 @@ pub extern "C" fn wlan_hosted_network_force_stop(h_client_handle : UInt64, p_fai
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanopenhandle>
 #cfg(platform="windows")
 #borrow(pdw_negotiated_version, ph_client_handle)
-pub extern "C" fn wlan_open_handle(dw_client_version : UInt32, p_reserved : UInt64, pdw_negotiated_version : Bytes, ph_client_handle : Bytes) -> UInt32 = "WlanOpenHandle"
+pub extern "C" fn wlan_open_handle(
+  dw_client_version : UInt32,
+  p_reserved : UInt64,
+  pdw_negotiated_version : Bytes,
+  ph_client_handle : Bytes,
+) -> UInt32 = "WlanOpenHandle"
 
 ///|
 /// Win32 API `WlanReasonCodeToString` (`wlanapi.dll`).
@@ -107,5 +132,9 @@ pub extern "C" fn wlan_open_handle(dw_client_version : UInt32, p_reserved : UInt
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanreasoncodetostring>
 #cfg(platform="windows")
-pub extern "C" fn wlan_reason_code_to_string(dw_reason_code : UInt32, dw_buffer_size : UInt32, p_string_buffer : UInt64, p_reserved : UInt64) -> UInt32 = "WlanReasonCodeToString"
-
+pub extern "C" fn wlan_reason_code_to_string(
+  dw_reason_code : UInt32,
+  dw_buffer_size : UInt32,
+  p_string_buffer : UInt64,
+  p_reserved : UInt64,
+) -> UInt32 = "WlanReasonCodeToString"

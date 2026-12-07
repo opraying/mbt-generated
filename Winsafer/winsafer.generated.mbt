@@ -9,66 +9,83 @@ pub const WIN32_PACKAGE : String = "Winsafer"
 /// `sizeof(SAFER_CODE_PROPERTIES_V2)` (x64 bytes).
 /// Contains code image information and criteria to be checked on the code image.S
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/ns-winsafer-safer_code_properties_v2>
-pub const SIZEOF_SAFER_CODE_PROPERTIES_V2 : Int = 176
+pub const SIZEOF_SAFER_CODE_PROPERTIES_V2 : Int32 = 176
 
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, cbSize)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_cbSize : Int = 0
+pub const OFF_SAFER_CODE_PROPERTIES_V2_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, dwCheckFlags)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_dwCheckFlags : Int = 4
+pub const OFF_SAFER_CODE_PROPERTIES_V2_dwCheckFlags : Int32 = 4
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, ImagePath)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_ImagePath : Int = 8
+pub const OFF_SAFER_CODE_PROPERTIES_V2_ImagePath : Int32 = 8
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, hImageFileHandle)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_hImageFileHandle : Int = 16
+pub const OFF_SAFER_CODE_PROPERTIES_V2_hImageFileHandle : Int32 = 16
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, UrlZoneId)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_UrlZoneId : Int = 24
+pub const OFF_SAFER_CODE_PROPERTIES_V2_UrlZoneId : Int32 = 24
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, ImageHash)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_ImageHash : Int = 28
+pub const OFF_SAFER_CODE_PROPERTIES_V2_ImageHash : Int32 = 28
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, dwImageHashSize)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_dwImageHashSize : Int = 92
+pub const OFF_SAFER_CODE_PROPERTIES_V2_dwImageHashSize : Int32 = 92
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, ImageSize)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_ImageSize : Int = 96
+pub const OFF_SAFER_CODE_PROPERTIES_V2_ImageSize : Int32 = 96
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, HashAlgorithm)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_HashAlgorithm : Int = 104
+pub const OFF_SAFER_CODE_PROPERTIES_V2_HashAlgorithm : Int32 = 104
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, pByteBlock)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_pByteBlock : Int = 112
+pub const OFF_SAFER_CODE_PROPERTIES_V2_pByteBlock : Int32 = 112
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, hWndParent)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_hWndParent : Int = 120
+pub const OFF_SAFER_CODE_PROPERTIES_V2_hWndParent : Int32 = 120
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, dwWVTUIChoice)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_dwWVTUIChoice : Int = 128
+pub const OFF_SAFER_CODE_PROPERTIES_V2_dwWVTUIChoice : Int32 = 128
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, PackageMoniker)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageMoniker : Int = 136
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageMoniker : Int32 = 136
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, PackagePublisher)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_PackagePublisher : Int = 144
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackagePublisher : Int32 = 144
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, PackageName)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageName : Int = 152
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageName : Int32 = 152
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, PackageVersion)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageVersion : Int = 160
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageVersion : Int32 = 160
+
 ///|
 /// `offsetof(SAFER_CODE_PROPERTIES_V2, PackageIsFramework)` (x64 bytes).
-pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageIsFramework : Int = 168
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageIsFramework : Int32 = 168
 
 ///|
 /// Fixed inline array length of `SAFER_CODE_PROPERTIES_V2.ImageHash`.
-pub const LEN_SAFER_CODE_PROPERTIES_V2_ImageHash : Int = 64
+pub const LEN_SAFER_CODE_PROPERTIES_V2_ImageHash : Int32 = 64
+
 ///|
 /// Element byte size of `SAFER_CODE_PROPERTIES_V2.ImageHash`.
-pub const ELEM_SIZE_SAFER_CODE_PROPERTIES_V2_ImageHash : Int = 1
+pub const ELEM_SIZE_SAFER_CODE_PROPERTIES_V2_ImageHash : Int32 = 1
 
 ///|
 /// Win32 API `SaferCloseLevel` (`ADVAPI32.dll`).
@@ -86,7 +103,13 @@ pub extern "C" fn safer_close_level_sys(h_level_handle : UInt64) -> Int32 = "Saf
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercomputetokenfromlevel>
 #cfg(platform="windows")
 #borrow(out_access_token)
-pub extern "C" fn safer_compute_token_from_level_sys(level_handle : UInt64, in_access_token : UInt64, out_access_token : Bytes, dw_flags : UInt32, lp_reserved : UInt64) -> Int32 = "SaferComputeTokenFromLevel"
+pub extern "C" fn safer_compute_token_from_level_sys(
+  level_handle : UInt64,
+  in_access_token : UInt64,
+  out_access_token : Bytes,
+  dw_flags : UInt32,
+  lp_reserved : UInt64,
+) -> Int32 = "SaferComputeTokenFromLevel"
 
 ///|
 /// Win32 API `SaferCreateLevel` (`ADVAPI32.dll`).
@@ -96,7 +119,13 @@ pub extern "C" fn safer_compute_token_from_level_sys(level_handle : UInt64, in_a
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercreatelevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
-pub extern "C" fn safer_create_level_sys(dw_scope_id : UInt32, dw_level_id : UInt32, open_flags : UInt32, p_level_handle : Bytes, lp_reserved : UInt64) -> Int32 = "SaferCreateLevel"
+pub extern "C" fn safer_create_level_sys(
+  dw_scope_id : UInt32,
+  dw_level_id : UInt32,
+  open_flags : UInt32,
+  p_level_handle : Bytes,
+  lp_reserved : UInt64,
+) -> Int32 = "SaferCreateLevel"
 
 ///|
 /// Win32 API `SaferIdentifyLevel` (`ADVAPI32.dll`).
@@ -107,7 +136,12 @@ pub extern "C" fn safer_create_level_sys(dw_scope_id : UInt32, dw_level_id : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferidentifylevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
-pub extern "C" fn safer_identify_level_sys(dw_num_properties : UInt32, p_code_properties : UInt64, p_level_handle : Bytes, lp_reserved : UInt64) -> Int32 = "SaferIdentifyLevel"
+pub extern "C" fn safer_identify_level_sys(
+  dw_num_properties : UInt32,
+  p_code_properties : UInt64,
+  p_level_handle : Bytes,
+  lp_reserved : UInt64,
+) -> Int32 = "SaferIdentifyLevel"
 
 ///|
 /// Win32 API `SaferRecordEventLogEntry` (`ADVAPI32.dll`).
@@ -116,7 +150,11 @@ pub extern "C" fn safer_identify_level_sys(dw_num_properties : UInt32, p_code_pr
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferrecordeventlogentry>
 #cfg(platform="windows")
-pub extern "C" fn safer_record_event_log_entry_sys(h_level : UInt64, sz_target_path : UInt64, lp_reserved : UInt64) -> Int32 = "SaferRecordEventLogEntry"
+pub extern "C" fn safer_record_event_log_entry_sys(
+  h_level : UInt64,
+  sz_target_path : UInt64,
+  lp_reserved : UInt64,
+) -> Int32 = "SaferRecordEventLogEntry"
 
 ///|
 /// Win32 API `SaferiIsExecutableFileType` (`ADVAPI32.dll`).
@@ -124,7 +162,10 @@ pub extern "C" fn safer_record_event_log_entry_sys(h_level : UInt64, sz_target_p
 /// - `sz_full_pathname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferiisexecutablefiletype>
 #cfg(platform="windows")
-pub extern "C" fn saferi_is_executable_file_type(sz_full_pathname : UInt64, b_from_shell_execute : Byte) -> Int32 = "SaferiIsExecutableFileType"
+pub extern "C" fn saferi_is_executable_file_type(
+  sz_full_pathname : UInt64,
+  b_from_shell_execute : Byte,
+) -> Int32 = "SaferiIsExecutableFileType"
 
 ///|
 /// `SaferCloseLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_close_level_sys`.
@@ -133,13 +174,17 @@ pub extern "C" fn saferi_is_executable_file_type(sz_full_pathname : UInt64, b_fr
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercloselevel>
 #cfg(platform="windows")
-pub fn safer_close_level(level_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn safer_close_level(
+  level_handle : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(safer_close_level_sys(level_handle))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn safer_close_level(level_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn safer_close_level(
+  level_handle : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(level_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -147,7 +192,13 @@ pub fn safer_close_level(level_handle : UInt64) -> Unit raise @Win32Runtime.Win3
 ///|
 #cfg(platform="windows")
 #borrow(out_access_token)
-extern "C" fn safer_compute_token_from_level_out_ffi(level_handle : UInt64, in_access_token : UInt64, out_access_token : FixedArray[Byte], dw_flags : UInt32, lp_reserved : UInt64) -> Int32 = "SaferComputeTokenFromLevel"
+extern "C" fn safer_compute_token_from_level_out_ffi(
+  level_handle : UInt64,
+  in_access_token : UInt64,
+  out_access_token : FixedArray[Byte],
+  dw_flags : UInt32,
+  lp_reserved : UInt64,
+) -> Int32 = "SaferComputeTokenFromLevel"
 
 ///|
 /// `SaferComputeTokenFromLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_compute_token_from_level_sys`.
@@ -157,16 +208,34 @@ extern "C" fn safer_compute_token_from_level_out_ffi(level_handle : UInt64, in_a
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercomputetokenfromlevel>
 #cfg(platform="windows")
-pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn safer_compute_token_from_level(
+  level_handle : UInt64,
+  in_access_token? : @Win32Runtime.OwnedHandle,
+  flags~ : UInt32 = 0U,
+  reserved~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle_opt(in_access_token)
   let out_access_token_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(safer_compute_token_from_level_out_ffi(level_handle, @Win32Runtime.owned_handle_raw_opt(in_access_token), out_access_token_out, flags, reserved))
+  @Win32Runtime.check_win32_bool(
+    safer_compute_token_from_level_out_ffi(
+      level_handle,
+      @Win32Runtime.owned_handle_raw_opt(in_access_token),
+      out_access_token_out,
+      flags,
+      reserved,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(out_access_token_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn safer_compute_token_from_level(
+  level_handle : UInt64,
+  in_access_token? : @Win32Runtime.OwnedHandle,
+  flags~ : UInt32 = 0U,
+  reserved~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(level_handle)
   ignore(in_access_token)
   ignore(flags)
@@ -177,7 +246,13 @@ pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : 
 ///|
 #cfg(platform="windows")
 #borrow(p_level_handle)
-extern "C" fn safer_create_level_out_ffi(dw_scope_id : UInt32, dw_level_id : UInt32, open_flags : UInt32, p_level_handle : FixedArray[Byte], lp_reserved : UInt64) -> Int32 = "SaferCreateLevel"
+extern "C" fn safer_create_level_out_ffi(
+  dw_scope_id : UInt32,
+  dw_level_id : UInt32,
+  open_flags : UInt32,
+  p_level_handle : FixedArray[Byte],
+  lp_reserved : UInt64,
+) -> Int32 = "SaferCreateLevel"
 
 ///|
 /// `SaferCreateLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_create_level_sys`.
@@ -187,15 +262,27 @@ extern "C" fn safer_create_level_out_ffi(dw_scope_id : UInt32, dw_level_id : UIn
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercreatelevel>
 #cfg(platform="windows")
-pub fn safer_create_level(scope_id : UInt32, level_id : UInt32, open_flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn safer_create_level(
+  scope_id : UInt32,
+  level_id : UInt32,
+  open_flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let level_handle_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(safer_create_level_out_ffi(scope_id, level_id, open_flags, level_handle_out, 0UL))
+  @Win32Runtime.check_win32_bool(
+    safer_create_level_out_ffi(
+      scope_id, level_id, open_flags, level_handle_out, 0UL,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(level_handle_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn safer_create_level(scope_id : UInt32, level_id : UInt32, open_flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn safer_create_level(
+  scope_id : UInt32,
+  level_id : UInt32,
+  open_flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(scope_id)
   ignore(level_id)
   ignore(open_flags)
@@ -205,7 +292,12 @@ pub fn safer_create_level(scope_id : UInt32, level_id : UInt32, open_flags? : UI
 ///|
 #cfg(platform="windows")
 #borrow(p_level_handle)
-extern "C" fn safer_identify_level_out_ffi(dw_num_properties : UInt32, p_code_properties : UInt64, p_level_handle : FixedArray[Byte], lp_reserved : UInt64) -> Int32 = "SaferIdentifyLevel"
+extern "C" fn safer_identify_level_out_ffi(
+  dw_num_properties : UInt32,
+  p_code_properties : UInt64,
+  p_level_handle : FixedArray[Byte],
+  lp_reserved : UInt64,
+) -> Int32 = "SaferIdentifyLevel"
 
 ///|
 /// `SaferIdentifyLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_identify_level_sys`.
@@ -215,15 +307,27 @@ extern "C" fn safer_identify_level_out_ffi(dw_num_properties : UInt32, p_code_pr
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferidentifylevel>
 #cfg(platform="windows")
-pub fn safer_identify_level(num_properties : UInt32, code_properties? : UInt64 = 0UL, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn safer_identify_level(
+  num_properties : UInt32,
+  code_properties~ : UInt64 = 0UL,
+  reserved~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let level_handle_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(safer_identify_level_out_ffi(num_properties, code_properties, level_handle_out, reserved))
+  @Win32Runtime.check_win32_bool(
+    safer_identify_level_out_ffi(
+      num_properties, code_properties, level_handle_out, reserved,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(level_handle_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn safer_identify_level(num_properties : UInt32, code_properties? : UInt64 = 0UL, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn safer_identify_level(
+  num_properties : UInt32,
+  code_properties~ : UInt64 = 0UL,
+  reserved~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(num_properties)
   ignore(code_properties)
   ignore(reserved)
@@ -237,17 +341,28 @@ pub fn safer_identify_level(num_properties : UInt32, code_properties? : UInt64 =
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferrecordeventlogentry>
 #cfg(platform="windows")
-pub fn safer_record_event_log_entry(level : UInt64, target_path : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn safer_record_event_log_entry(
+  level : UInt64,
+  target_path : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let target_path_w = @Win32Runtime.to_wide_cstr(target_path)
   defer @Win32Runtime.keep_alive(target_path_w)
-  @Win32Runtime.check_win32_bool(safer_record_event_log_entry_sys(level, @Win32Runtime.wide_cstr_ptr(target_path_w), 0UL))
+  @Win32Runtime.check_win32_bool(
+    safer_record_event_log_entry_sys(
+      level,
+      @Win32Runtime.wide_cstr_ptr(target_path_w),
+      0UL,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn safer_record_event_log_entry(level : UInt64, target_path : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn safer_record_event_log_entry(
+  level : UInt64,
+  target_path : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(level)
   ignore(target_path)
   @Win32Runtime.raise_not_implemented()
 }
-

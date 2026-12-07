@@ -12,7 +12,12 @@ pub const WIN32_PACKAGE : String = "Htmlhelp"
 /// - `psz_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/htmlhelp/nf-htmlhelp-htmlhelpw>
 #cfg(platform="windows")
-pub extern "C" fn html_help_w(hwnd_caller : UInt64, psz_file : UInt64, u_command : UInt32, dw_data : UInt64) -> UInt64 = "HtmlHelpW"
+pub extern "C" fn html_help_w(
+  hwnd_caller : UInt64,
+  psz_file : UInt64,
+  u_command : UInt32,
+  dw_data : UInt64,
+) -> UInt64 = "HtmlHelpW"
 
 ///|
 /// `HtmlHelpW` (`hhctrl.ocx`), idiomatic form of the raw `html_help_w`.
@@ -20,7 +25,12 @@ pub extern "C" fn html_help_w(hwnd_caller : UInt64, psz_file : UInt64, u_command
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/htmlhelp/nf-htmlhelp-htmlhelpw>
 #cfg(platform="windows")
-pub fn html_help(file : String, command : UInt32, data : UInt64, hwnd_caller? : UInt64 = 0UL) -> UInt64 {
+pub fn html_help(
+  file : String,
+  command : UInt32,
+  data : UInt64,
+  hwnd_caller~ : UInt64 = 0UL,
+) -> UInt64 {
   let file_w = @Win32Runtime.to_wide_cstr(file)
   defer @Win32Runtime.keep_alive(file_w)
   html_help_w(hwnd_caller, @Win32Runtime.wide_cstr_ptr(file_w), command, data)
@@ -28,11 +38,15 @@ pub fn html_help(file : String, command : UInt32, data : UInt64, hwnd_caller? : 
 
 ///|
 #cfg(not(platform="windows"))
-pub fn html_help(file : String, command : UInt32, data : UInt64, hwnd_caller? : UInt64 = 0UL) -> UInt64 {
+pub fn html_help(
+  file : String,
+  command : UInt32,
+  data : UInt64,
+  hwnd_caller~ : UInt64 = 0UL,
+) -> UInt64 {
   ignore(hwnd_caller)
   ignore(file)
   ignore(command)
   ignore(data)
   0UL
 }
-

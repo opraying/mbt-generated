@@ -9,92 +9,117 @@ pub const WIN32_PACKAGE : String = "Icm"
 /// `sizeof(PROFILE)` (x64 bytes).
 /// Contains information that defines a color profile.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/icm/ns-icm-profile>
-pub const SIZEOF_PROFILE : Int = 24
+pub const SIZEOF_PROFILE : Int32 = 24
+
 ///|
 /// `sizeof(PROFILEHEADER)` (x64 bytes).
 /// Contains information that describes the contents of a device profile file. This header occurs at the beginning of a device profile file.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/icm/ns-icm-profileheader>
-pub const SIZEOF_PROFILEHEADER : Int = 128
+pub const SIZEOF_PROFILEHEADER : Int32 = 128
 
 ///|
 /// `offsetof(PROFILE, dwType)` (x64 bytes).
-pub const OFF_PROFILE_dwType : Int = 0
+pub const OFF_PROFILE_dwType : Int32 = 0
+
 ///|
 /// `offsetof(PROFILE, pProfileData)` (x64 bytes).
-pub const OFF_PROFILE_pProfileData : Int = 8
+pub const OFF_PROFILE_pProfileData : Int32 = 8
+
 ///|
 /// `offsetof(PROFILE, cbDataSize)` (x64 bytes).
-pub const OFF_PROFILE_cbDataSize : Int = 16
+pub const OFF_PROFILE_cbDataSize : Int32 = 16
+
 ///|
 /// `offsetof(PROFILEHEADER, phSize)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phSize : Int = 0
+pub const OFF_PROFILEHEADER_phSize : Int32 = 0
+
 ///|
 /// `offsetof(PROFILEHEADER, phCMMType)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phCMMType : Int = 4
+pub const OFF_PROFILEHEADER_phCMMType : Int32 = 4
+
 ///|
 /// `offsetof(PROFILEHEADER, phVersion)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phVersion : Int = 8
+pub const OFF_PROFILEHEADER_phVersion : Int32 = 8
+
 ///|
 /// `offsetof(PROFILEHEADER, phClass)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phClass : Int = 12
+pub const OFF_PROFILEHEADER_phClass : Int32 = 12
+
 ///|
 /// `offsetof(PROFILEHEADER, phDataColorSpace)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phDataColorSpace : Int = 16
+pub const OFF_PROFILEHEADER_phDataColorSpace : Int32 = 16
+
 ///|
 /// `offsetof(PROFILEHEADER, phConnectionSpace)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phConnectionSpace : Int = 20
+pub const OFF_PROFILEHEADER_phConnectionSpace : Int32 = 20
+
 ///|
 /// `offsetof(PROFILEHEADER, phDateTime)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phDateTime : Int = 24
+pub const OFF_PROFILEHEADER_phDateTime : Int32 = 24
+
 ///|
 /// `offsetof(PROFILEHEADER, phSignature)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phSignature : Int = 36
+pub const OFF_PROFILEHEADER_phSignature : Int32 = 36
+
 ///|
 /// `offsetof(PROFILEHEADER, phPlatform)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phPlatform : Int = 40
+pub const OFF_PROFILEHEADER_phPlatform : Int32 = 40
+
 ///|
 /// `offsetof(PROFILEHEADER, phProfileFlags)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phProfileFlags : Int = 44
+pub const OFF_PROFILEHEADER_phProfileFlags : Int32 = 44
+
 ///|
 /// `offsetof(PROFILEHEADER, phManufacturer)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phManufacturer : Int = 48
+pub const OFF_PROFILEHEADER_phManufacturer : Int32 = 48
+
 ///|
 /// `offsetof(PROFILEHEADER, phModel)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phModel : Int = 52
+pub const OFF_PROFILEHEADER_phModel : Int32 = 52
+
 ///|
 /// `offsetof(PROFILEHEADER, phAttributes)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phAttributes : Int = 56
+pub const OFF_PROFILEHEADER_phAttributes : Int32 = 56
+
 ///|
 /// `offsetof(PROFILEHEADER, phRenderingIntent)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phRenderingIntent : Int = 64
+pub const OFF_PROFILEHEADER_phRenderingIntent : Int32 = 64
+
 ///|
 /// `offsetof(PROFILEHEADER, phIlluminant)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phIlluminant : Int = 68
+pub const OFF_PROFILEHEADER_phIlluminant : Int32 = 68
+
 ///|
 /// `offsetof(PROFILEHEADER, phCreator)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phCreator : Int = 80
+pub const OFF_PROFILEHEADER_phCreator : Int32 = 80
+
 ///|
 /// `offsetof(PROFILEHEADER, phReserved)` (x64 bytes).
-pub const OFF_PROFILEHEADER_phReserved : Int = 84
+pub const OFF_PROFILEHEADER_phReserved : Int32 = 84
 
 ///|
 /// Fixed inline array length of `PROFILEHEADER.phAttributes`.
-pub const LEN_PROFILEHEADER_phAttributes : Int = 2
+pub const LEN_PROFILEHEADER_phAttributes : Int32 = 2
+
 ///|
 /// Element byte size of `PROFILEHEADER.phAttributes`.
-pub const ELEM_SIZE_PROFILEHEADER_phAttributes : Int = 4
+pub const ELEM_SIZE_PROFILEHEADER_phAttributes : Int32 = 4
+
 ///|
 /// Fixed inline array length of `PROFILEHEADER.phDateTime`.
-pub const LEN_PROFILEHEADER_phDateTime : Int = 3
+pub const LEN_PROFILEHEADER_phDateTime : Int32 = 3
+
 ///|
 /// Element byte size of `PROFILEHEADER.phDateTime`.
-pub const ELEM_SIZE_PROFILEHEADER_phDateTime : Int = 4
+pub const ELEM_SIZE_PROFILEHEADER_phDateTime : Int32 = 4
+
 ///|
 /// Fixed inline array length of `PROFILEHEADER.phReserved`.
-pub const LEN_PROFILEHEADER_phReserved : Int = 44
+pub const LEN_PROFILEHEADER_phReserved : Int32 = 44
+
 ///|
 /// Element byte size of `PROFILEHEADER.phReserved`.
-pub const ELEM_SIZE_PROFILEHEADER_phReserved : Int = 1
+pub const ELEM_SIZE_PROFILEHEADER_phReserved : Int32 = 1
 
 ///|
 /// Win32 API `AssociateColorProfileWithDeviceW` (`mscms.dll`).
@@ -104,7 +129,11 @@ pub const ELEM_SIZE_PROFILEHEADER_phReserved : Int = 1
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-associatecolorprofilewithdevicew>
 #cfg(platform="windows")
-pub extern "C" fn associate_color_profile_with_device_w(p_machine_name : UInt64, p_profile_name : UInt64, p_device_name : UInt64) -> Int32 = "AssociateColorProfileWithDeviceW"
+pub extern "C" fn associate_color_profile_with_device_w(
+  p_machine_name : UInt64,
+  p_profile_name : UInt64,
+  p_device_name : UInt64,
+) -> Int32 = "AssociateColorProfileWithDeviceW"
 
 ///|
 /// Win32 API `CloseColorProfile` (`mscms.dll`).
@@ -128,7 +157,11 @@ pub extern "C" fn delete_color_transform(hxform : Int64) -> Int32 = "DeleteColor
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-disassociatecolorprofilefromdevicew>
 #cfg(platform="windows")
-pub extern "C" fn disassociate_color_profile_from_device_w(p_machine_name : UInt64, p_profile_name : UInt64, p_device_name : UInt64) -> Int32 = "DisassociateColorProfileFromDeviceW"
+pub extern "C" fn disassociate_color_profile_from_device_w(
+  p_machine_name : UInt64,
+  p_profile_name : UInt64,
+  p_device_name : UInt64,
+) -> Int32 = "DisassociateColorProfileFromDeviceW"
 
 ///|
 /// Win32 API `GetColorDirectoryW` (`mscms.dll`).
@@ -139,7 +172,11 @@ pub extern "C" fn disassociate_color_profile_from_device_w(p_machine_name : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-getcolordirectoryw>
 #cfg(platform="windows")
 #borrow(pdw_size)
-pub extern "C" fn get_color_directory_w(p_machine_name : UInt64, p_buffer : UInt64, pdw_size : Bytes) -> Int32 = "GetColorDirectoryW"
+pub extern "C" fn get_color_directory_w(
+  p_machine_name : UInt64,
+  p_buffer : UInt64,
+  pdw_size : Bytes,
+) -> Int32 = "GetColorDirectoryW"
 
 ///|
 /// Win32 API `GetColorProfileElementTag` (`mscms.dll`).
@@ -148,7 +185,11 @@ pub extern "C" fn get_color_directory_w(p_machine_name : UInt64, p_buffer : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-getcolorprofileelementtag>
 #cfg(platform="windows")
 #borrow(p_tag)
-pub extern "C" fn get_color_profile_element_tag(h_profile : Int64, dw_index : UInt32, p_tag : Bytes) -> Int32 = "GetColorProfileElementTag"
+pub extern "C" fn get_color_profile_element_tag(
+  h_profile : Int64,
+  dw_index : UInt32,
+  p_tag : Bytes,
+) -> Int32 = "GetColorProfileElementTag"
 
 ///|
 /// Win32 API `GetColorProfileHeader` (`mscms.dll`).
@@ -157,7 +198,10 @@ pub extern "C" fn get_color_profile_element_tag(h_profile : Int64, dw_index : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-getcolorprofileheader>
 #cfg(platform="windows")
 #borrow(p_header)
-pub extern "C" fn get_color_profile_header(h_profile : Int64, p_header : Bytes) -> Int32 = "GetColorProfileHeader"
+pub extern "C" fn get_color_profile_header(
+  h_profile : Int64,
+  p_header : Bytes,
+) -> Int32 = "GetColorProfileHeader"
 
 ///|
 /// Win32 API `GetCountColorProfileElements` (`mscms.dll`).
@@ -166,7 +210,10 @@ pub extern "C" fn get_color_profile_header(h_profile : Int64, p_header : Bytes) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-getcountcolorprofileelements>
 #cfg(platform="windows")
 #borrow(pn_element_count)
-pub extern "C" fn get_count_color_profile_elements(h_profile : Int64, pn_element_count : Bytes) -> Int32 = "GetCountColorProfileElements"
+pub extern "C" fn get_count_color_profile_elements(
+  h_profile : Int64,
+  pn_element_count : Bytes,
+) -> Int32 = "GetCountColorProfileElements"
 
 ///|
 /// Win32 API `GetStandardColorSpaceProfileW` (`mscms.dll`).
@@ -177,7 +224,12 @@ pub extern "C" fn get_count_color_profile_elements(h_profile : Int64, pn_element
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-getstandardcolorspaceprofilew>
 #cfg(platform="windows")
 #borrow(pcb_size)
-pub extern "C" fn get_standard_color_space_profile_w(p_machine_name : UInt64, dw_scs : UInt32, p_buffer : UInt64, pcb_size : Bytes) -> Int32 = "GetStandardColorSpaceProfileW"
+pub extern "C" fn get_standard_color_space_profile_w(
+  p_machine_name : UInt64,
+  dw_scs : UInt32,
+  p_buffer : UInt64,
+  pcb_size : Bytes,
+) -> Int32 = "GetStandardColorSpaceProfileW"
 
 ///|
 /// Win32 API `InstallColorProfileW` (`mscms.dll`).
@@ -186,7 +238,10 @@ pub extern "C" fn get_standard_color_space_profile_w(p_machine_name : UInt64, dw
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-installcolorprofilew>
 #cfg(platform="windows")
-pub extern "C" fn install_color_profile_w(p_machine_name : UInt64, p_profile_name : UInt64) -> Int32 = "InstallColorProfileW"
+pub extern "C" fn install_color_profile_w(
+  p_machine_name : UInt64,
+  p_profile_name : UInt64,
+) -> Int32 = "InstallColorProfileW"
 
 ///|
 /// Win32 API `IsColorProfileTagPresent` (`mscms.dll`).
@@ -195,7 +250,11 @@ pub extern "C" fn install_color_profile_w(p_machine_name : UInt64, p_profile_nam
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-iscolorprofiletagpresent>
 #cfg(platform="windows")
 #borrow(pb_present)
-pub extern "C" fn is_color_profile_tag_present(h_profile : Int64, tag : UInt32, pb_present : Bytes) -> Int32 = "IsColorProfileTagPresent"
+pub extern "C" fn is_color_profile_tag_present(
+  h_profile : Int64,
+  tag : UInt32,
+  pb_present : Bytes,
+) -> Int32 = "IsColorProfileTagPresent"
 
 ///|
 /// Win32 API `IsColorProfileValid` (`mscms.dll`).
@@ -204,7 +263,10 @@ pub extern "C" fn is_color_profile_tag_present(h_profile : Int64, tag : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-iscolorprofilevalid>
 #cfg(platform="windows")
 #borrow(pb_valid)
-pub extern "C" fn is_color_profile_valid(h_profile : Int64, pb_valid : Bytes) -> Int32 = "IsColorProfileValid"
+pub extern "C" fn is_color_profile_valid(
+  h_profile : Int64,
+  pb_valid : Bytes,
+) -> Int32 = "IsColorProfileValid"
 
 ///|
 /// Win32 API `OpenColorProfileW` (`mscms.dll`).
@@ -213,7 +275,12 @@ pub extern "C" fn is_color_profile_valid(h_profile : Int64, pb_valid : Bytes) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-opencolorprofilew>
 #cfg(platform="windows")
 #borrow(p_profile)
-pub extern "C" fn open_color_profile_w(p_profile : Bytes, dw_desired_access : UInt32, dw_share_mode : UInt32, dw_creation_mode : UInt32) -> Int64 = "OpenColorProfileW"
+pub extern "C" fn open_color_profile_w(
+  p_profile : Bytes,
+  dw_desired_access : UInt32,
+  dw_share_mode : UInt32,
+  dw_creation_mode : UInt32,
+) -> Int64 = "OpenColorProfileW"
 
 ///|
 /// Win32 API `SetStandardColorSpaceProfileW` (`mscms.dll`).
@@ -222,7 +289,11 @@ pub extern "C" fn open_color_profile_w(p_profile : Bytes, dw_desired_access : UI
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-setstandardcolorspaceprofilew>
 #cfg(platform="windows")
-pub extern "C" fn set_standard_color_space_profile_w(p_machine_name : UInt64, dw_profile_id : UInt32, p_profile_name : UInt64) -> Int32 = "SetStandardColorSpaceProfileW"
+pub extern "C" fn set_standard_color_space_profile_w(
+  p_machine_name : UInt64,
+  dw_profile_id : UInt32,
+  p_profile_name : UInt64,
+) -> Int32 = "SetStandardColorSpaceProfileW"
 
 ///|
 /// Win32 API `UninstallColorProfileW` (`mscms.dll`).
@@ -231,7 +302,11 @@ pub extern "C" fn set_standard_color_space_profile_w(p_machine_name : UInt64, dw
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-uninstallcolorprofilew>
 #cfg(platform="windows")
-pub extern "C" fn uninstall_color_profile_w(p_machine_name : UInt64, p_profile_name : UInt64, b_delete : Int32) -> Int32 = "UninstallColorProfileW"
+pub extern "C" fn uninstall_color_profile_w(
+  p_machine_name : UInt64,
+  p_profile_name : UInt64,
+  b_delete : Int32,
+) -> Int32 = "UninstallColorProfileW"
 
 ///|
 /// Win32 API `WcsAssociateColorProfileWithDevice` (`mscms.dll`).
@@ -240,7 +315,11 @@ pub extern "C" fn uninstall_color_profile_w(p_machine_name : UInt64, p_profile_n
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsassociatecolorprofilewithdevice>
 #cfg(platform="windows")
-pub extern "C" fn wcs_associate_color_profile_with_device(scope : Int32, p_profile_name : UInt64, p_device_name : UInt64) -> Int32 = "WcsAssociateColorProfileWithDevice"
+pub extern "C" fn wcs_associate_color_profile_with_device(
+  scope : Int32,
+  p_profile_name : UInt64,
+  p_device_name : UInt64,
+) -> Int32 = "WcsAssociateColorProfileWithDevice"
 
 ///|
 /// Win32 API `WcsDisassociateColorProfileFromDevice` (`mscms.dll`).
@@ -249,7 +328,11 @@ pub extern "C" fn wcs_associate_color_profile_with_device(scope : Int32, p_profi
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsdisassociatecolorprofilefromdevice>
 #cfg(platform="windows")
-pub extern "C" fn wcs_disassociate_color_profile_from_device(scope : Int32, p_profile_name : UInt64, p_device_name : UInt64) -> Int32 = "WcsDisassociateColorProfileFromDevice"
+pub extern "C" fn wcs_disassociate_color_profile_from_device(
+  scope : Int32,
+  p_profile_name : UInt64,
+  p_device_name : UInt64,
+) -> Int32 = "WcsDisassociateColorProfileFromDevice"
 
 ///|
 /// Win32 API `WcsGetCalibrationManagementState` (`mscms.dll`).
@@ -258,7 +341,9 @@ pub extern "C" fn wcs_disassociate_color_profile_from_device(scope : Int32, p_pr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsgetcalibrationmanagementstate>
 #cfg(platform="windows")
 #borrow(pb_is_enabled)
-pub extern "C" fn wcs_get_calibration_management_state(pb_is_enabled : Bytes) -> Int32 = "WcsGetCalibrationManagementState"
+pub extern "C" fn wcs_get_calibration_management_state(
+  pb_is_enabled : Bytes,
+) -> Int32 = "WcsGetCalibrationManagementState"
 
 ///|
 /// Win32 API `WcsGetDefaultRenderingIntent` (`mscms.dll`).
@@ -267,7 +352,10 @@ pub extern "C" fn wcs_get_calibration_management_state(pb_is_enabled : Bytes) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsgetdefaultrenderingintent>
 #cfg(platform="windows")
 #borrow(pdw_rendering_intent)
-pub extern "C" fn wcs_get_default_rendering_intent(scope : Int32, pdw_rendering_intent : Bytes) -> Int32 = "WcsGetDefaultRenderingIntent"
+pub extern "C" fn wcs_get_default_rendering_intent(
+  scope : Int32,
+  pdw_rendering_intent : Bytes,
+) -> Int32 = "WcsGetDefaultRenderingIntent"
 
 ///|
 /// Win32 API `WcsGetUsePerUserProfiles` (`mscms.dll`).
@@ -277,21 +365,30 @@ pub extern "C" fn wcs_get_default_rendering_intent(scope : Int32, pdw_rendering_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsgetuseperuserprofiles>
 #cfg(platform="windows")
 #borrow(p_use_per_user_profiles)
-pub extern "C" fn wcs_get_use_per_user_profiles(p_device_name : UInt64, dw_device_class : UInt32, p_use_per_user_profiles : Bytes) -> Int32 = "WcsGetUsePerUserProfiles"
+pub extern "C" fn wcs_get_use_per_user_profiles(
+  p_device_name : UInt64,
+  dw_device_class : UInt32,
+  p_use_per_user_profiles : Bytes,
+) -> Int32 = "WcsGetUsePerUserProfiles"
 
 ///|
 /// Win32 API `WcsSetCalibrationManagementState` (`mscms.dll`).
 /// Enables or disables system management of the display calibration state.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcssetcalibrationmanagementstate>
 #cfg(platform="windows")
-pub extern "C" fn wcs_set_calibration_management_state(b_is_enabled : Int32) -> Int32 = "WcsSetCalibrationManagementState"
+pub extern "C" fn wcs_set_calibration_management_state(
+  b_is_enabled : Int32,
+) -> Int32 = "WcsSetCalibrationManagementState"
 
 ///|
 /// Win32 API `WcsSetDefaultRenderingIntent` (`mscms.dll`).
 /// Sets the default rendering intent in the specified profile management scope.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcssetdefaultrenderingintent>
 #cfg(platform="windows")
-pub extern "C" fn wcs_set_default_rendering_intent(scope : Int32, dw_rendering_intent : UInt32) -> Int32 = "WcsSetDefaultRenderingIntent"
+pub extern "C" fn wcs_set_default_rendering_intent(
+  scope : Int32,
+  dw_rendering_intent : UInt32,
+) -> Int32 = "WcsSetDefaultRenderingIntent"
 
 ///|
 /// Win32 API `WcsSetUsePerUserProfiles` (`mscms.dll`).
@@ -299,5 +396,8 @@ pub extern "C" fn wcs_set_default_rendering_intent(scope : Int32, dw_rendering_i
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcssetuseperuserprofiles>
 #cfg(platform="windows")
-pub extern "C" fn wcs_set_use_per_user_profiles(p_device_name : UInt64, dw_device_class : UInt32, use_per_user_profiles : Int32) -> Int32 = "WcsSetUsePerUserProfiles"
-
+pub extern "C" fn wcs_set_use_per_user_profiles(
+  p_device_name : UInt64,
+  dw_device_class : UInt32,
+  use_per_user_profiles : Int32,
+) -> Int32 = "WcsSetUsePerUserProfiles"

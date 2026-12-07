@@ -9,154 +9,197 @@ pub const WIN32_PACKAGE : String = "Sysinfoapi"
 /// `sizeof(FILETIME)` (x64 bytes).
 /// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
-pub const SIZEOF_FILETIME : Int = 8
+pub const SIZEOF_FILETIME : Int32 = 8
+
 ///|
 /// `sizeof(MEMORYSTATUSEX)` (x64 bytes).
 /// Contains information about the current state of both physical and virtual memory, including extended memory.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/ns-sysinfoapi-memorystatusex>
-pub const SIZEOF_MEMORYSTATUSEX : Int = 64
+pub const SIZEOF_MEMORYSTATUSEX : Int32 = 64
+
 ///|
 /// `sizeof(OSVERSIONINFOEXW)` (x64 bytes).
 /// Contains operating system version information. The information includes major and minor version numbers, a build number, a platform identifier, and information about product suites and the latest Service Pack installed on the system. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-osversioninfoexw>
-pub const SIZEOF_OSVERSIONINFOEXW : Int = 284
+pub const SIZEOF_OSVERSIONINFOEXW : Int32 = 284
+
 ///|
 /// `sizeof(OSVERSIONINFOW)` (x64 bytes).
 /// Contains operating system version information. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-osversioninfow>
-pub const SIZEOF_OSVERSIONINFOW : Int = 276
+pub const SIZEOF_OSVERSIONINFOW : Int32 = 276
+
 ///|
 /// `sizeof(SYSTEMTIME)` (x64 bytes).
 /// Specifies a date and time, using individual members for the month, day, year, weekday, hour, minute, second, and millisecond. The time is either in coordinated universal time (UTC) or local time, depending on the function that is being called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
-pub const SIZEOF_SYSTEMTIME : Int = 16
+pub const SIZEOF_SYSTEMTIME : Int32 = 16
+
 ///|
 /// `sizeof(SYSTEM_INFO)` (x64 bytes).
 /// Contains information about the current computer system. This includes the architecture and type of the processor, the number of processors in the system, the page size, and other such information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/ns-sysinfoapi-system_info>
-pub const SIZEOF_SYSTEM_INFO : Int = 48
+pub const SIZEOF_SYSTEM_INFO : Int32 = 48
 
 ///|
 /// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwLowDateTime : Int = 0
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
 ///|
 /// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwHighDateTime : Int = 4
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
 ///|
 /// `offsetof(MEMORYSTATUSEX, dwLength)` (x64 bytes).
-pub const OFF_MEMORYSTATUSEX_dwLength : Int = 0
+pub const OFF_MEMORYSTATUSEX_dwLength : Int32 = 0
+
 ///|
 /// `offsetof(MEMORYSTATUSEX, dwMemoryLoad)` (x64 bytes).
-pub const OFF_MEMORYSTATUSEX_dwMemoryLoad : Int = 4
+pub const OFF_MEMORYSTATUSEX_dwMemoryLoad : Int32 = 4
+
 ///|
 /// `offsetof(MEMORYSTATUSEX, ullTotalPhys)` (x64 bytes).
-pub const OFF_MEMORYSTATUSEX_ullTotalPhys : Int = 8
+pub const OFF_MEMORYSTATUSEX_ullTotalPhys : Int32 = 8
+
 ///|
 /// `offsetof(MEMORYSTATUSEX, ullAvailPhys)` (x64 bytes).
-pub const OFF_MEMORYSTATUSEX_ullAvailPhys : Int = 16
+pub const OFF_MEMORYSTATUSEX_ullAvailPhys : Int32 = 16
+
 ///|
 /// `offsetof(MEMORYSTATUSEX, ullTotalPageFile)` (x64 bytes).
-pub const OFF_MEMORYSTATUSEX_ullTotalPageFile : Int = 24
+pub const OFF_MEMORYSTATUSEX_ullTotalPageFile : Int32 = 24
+
 ///|
 /// `offsetof(MEMORYSTATUSEX, ullAvailPageFile)` (x64 bytes).
-pub const OFF_MEMORYSTATUSEX_ullAvailPageFile : Int = 32
+pub const OFF_MEMORYSTATUSEX_ullAvailPageFile : Int32 = 32
+
 ///|
 /// `offsetof(MEMORYSTATUSEX, ullTotalVirtual)` (x64 bytes).
-pub const OFF_MEMORYSTATUSEX_ullTotalVirtual : Int = 40
+pub const OFF_MEMORYSTATUSEX_ullTotalVirtual : Int32 = 40
+
 ///|
 /// `offsetof(MEMORYSTATUSEX, ullAvailVirtual)` (x64 bytes).
-pub const OFF_MEMORYSTATUSEX_ullAvailVirtual : Int = 48
+pub const OFF_MEMORYSTATUSEX_ullAvailVirtual : Int32 = 48
+
 ///|
 /// `offsetof(MEMORYSTATUSEX, ullAvailExtendedVirtual)` (x64 bytes).
-pub const OFF_MEMORYSTATUSEX_ullAvailExtendedVirtual : Int = 56
+pub const OFF_MEMORYSTATUSEX_ullAvailExtendedVirtual : Int32 = 56
+
 ///|
 /// `offsetof(OSVERSIONINFOW, dwOSVersionInfoSize)` (x64 bytes).
-pub const OFF_OSVERSIONINFOW_dwOSVersionInfoSize : Int = 0
+pub const OFF_OSVERSIONINFOW_dwOSVersionInfoSize : Int32 = 0
+
 ///|
 /// `offsetof(OSVERSIONINFOW, dwMajorVersion)` (x64 bytes).
-pub const OFF_OSVERSIONINFOW_dwMajorVersion : Int = 4
+pub const OFF_OSVERSIONINFOW_dwMajorVersion : Int32 = 4
+
 ///|
 /// `offsetof(OSVERSIONINFOW, dwMinorVersion)` (x64 bytes).
-pub const OFF_OSVERSIONINFOW_dwMinorVersion : Int = 8
+pub const OFF_OSVERSIONINFOW_dwMinorVersion : Int32 = 8
+
 ///|
 /// `offsetof(OSVERSIONINFOW, dwBuildNumber)` (x64 bytes).
-pub const OFF_OSVERSIONINFOW_dwBuildNumber : Int = 12
+pub const OFF_OSVERSIONINFOW_dwBuildNumber : Int32 = 12
+
 ///|
 /// `offsetof(OSVERSIONINFOW, dwPlatformId)` (x64 bytes).
-pub const OFF_OSVERSIONINFOW_dwPlatformId : Int = 16
+pub const OFF_OSVERSIONINFOW_dwPlatformId : Int32 = 16
+
 ///|
 /// `offsetof(OSVERSIONINFOW, szCSDVersion)` (x64 bytes).
-pub const OFF_OSVERSIONINFOW_szCSDVersion : Int = 20
+pub const OFF_OSVERSIONINFOW_szCSDVersion : Int32 = 20
+
 ///|
 /// `offsetof(SYSTEMTIME, wYear)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wYear : Int = 0
+pub const OFF_SYSTEMTIME_wYear : Int32 = 0
+
 ///|
 /// `offsetof(SYSTEMTIME, wMonth)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMonth : Int = 2
+pub const OFF_SYSTEMTIME_wMonth : Int32 = 2
+
 ///|
 /// `offsetof(SYSTEMTIME, wDayOfWeek)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wDayOfWeek : Int = 4
+pub const OFF_SYSTEMTIME_wDayOfWeek : Int32 = 4
+
 ///|
 /// `offsetof(SYSTEMTIME, wDay)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wDay : Int = 6
+pub const OFF_SYSTEMTIME_wDay : Int32 = 6
+
 ///|
 /// `offsetof(SYSTEMTIME, wHour)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wHour : Int = 8
+pub const OFF_SYSTEMTIME_wHour : Int32 = 8
+
 ///|
 /// `offsetof(SYSTEMTIME, wMinute)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMinute : Int = 10
+pub const OFF_SYSTEMTIME_wMinute : Int32 = 10
+
 ///|
 /// `offsetof(SYSTEMTIME, wSecond)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wSecond : Int = 12
+pub const OFF_SYSTEMTIME_wSecond : Int32 = 12
+
 ///|
 /// `offsetof(SYSTEMTIME, wMilliseconds)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
+pub const OFF_SYSTEMTIME_wMilliseconds : Int32 = 14
+
 ///|
 /// `offsetof(SYSTEM_INFO, Anonymous)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_Anonymous : Int = 0
+pub const OFF_SYSTEM_INFO_Anonymous : Int32 = 0
+
 ///|
 /// `offsetof(SYSTEM_INFO, dwOemId)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_dwOemId : Int = 0
+pub const OFF_SYSTEM_INFO_dwOemId : Int32 = 0
+
 ///|
 /// `offsetof(SYSTEM_INFO, wProcessorArchitecture)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_wProcessorArchitecture : Int = 0
+pub const OFF_SYSTEM_INFO_wProcessorArchitecture : Int32 = 0
+
 ///|
 /// `offsetof(SYSTEM_INFO, wReserved)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_wReserved : Int = 2
+pub const OFF_SYSTEM_INFO_wReserved : Int32 = 2
+
 ///|
 /// `offsetof(SYSTEM_INFO, dwPageSize)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_dwPageSize : Int = 4
+pub const OFF_SYSTEM_INFO_dwPageSize : Int32 = 4
+
 ///|
 /// `offsetof(SYSTEM_INFO, lpMinimumApplicationAddress)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_lpMinimumApplicationAddress : Int = 8
+pub const OFF_SYSTEM_INFO_lpMinimumApplicationAddress : Int32 = 8
+
 ///|
 /// `offsetof(SYSTEM_INFO, lpMaximumApplicationAddress)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_lpMaximumApplicationAddress : Int = 16
+pub const OFF_SYSTEM_INFO_lpMaximumApplicationAddress : Int32 = 16
+
 ///|
 /// `offsetof(SYSTEM_INFO, dwActiveProcessorMask)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_dwActiveProcessorMask : Int = 24
+pub const OFF_SYSTEM_INFO_dwActiveProcessorMask : Int32 = 24
+
 ///|
 /// `offsetof(SYSTEM_INFO, dwNumberOfProcessors)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_dwNumberOfProcessors : Int = 32
+pub const OFF_SYSTEM_INFO_dwNumberOfProcessors : Int32 = 32
+
 ///|
 /// `offsetof(SYSTEM_INFO, dwProcessorType)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_dwProcessorType : Int = 36
+pub const OFF_SYSTEM_INFO_dwProcessorType : Int32 = 36
+
 ///|
 /// `offsetof(SYSTEM_INFO, dwAllocationGranularity)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_dwAllocationGranularity : Int = 40
+pub const OFF_SYSTEM_INFO_dwAllocationGranularity : Int32 = 40
+
 ///|
 /// `offsetof(SYSTEM_INFO, wProcessorLevel)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_wProcessorLevel : Int = 44
+pub const OFF_SYSTEM_INFO_wProcessorLevel : Int32 = 44
+
 ///|
 /// `offsetof(SYSTEM_INFO, wProcessorRevision)` (x64 bytes).
-pub const OFF_SYSTEM_INFO_wProcessorRevision : Int = 46
+pub const OFF_SYSTEM_INFO_wProcessorRevision : Int32 = 46
 
 ///|
 /// Fixed inline array length of `OSVERSIONINFOW.szCSDVersion`.
-pub const LEN_OSVERSIONINFOW_szCSDVersion : Int = 128
+pub const LEN_OSVERSIONINFOW_szCSDVersion : Int32 = 128
+
 ///|
 /// Element byte size of `OSVERSIONINFOW.szCSDVersion`.
-pub const ELEM_SIZE_OSVERSIONINFOW_szCSDVersion : Int = 2
+pub const ELEM_SIZE_OSVERSIONINFOW_szCSDVersion : Int32 = 2
 
 ///|
 /// Win32 API `GetComputerNameExW` (`KERNEL32.dll`).
@@ -166,7 +209,11 @@ pub const ELEM_SIZE_OSVERSIONINFOW_szCSDVersion : Int = 2
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexw>
 #cfg(platform="windows")
 #borrow(n_size)
-pub extern "C" fn get_computer_name_ex_w(name_type : Int32, lp_buffer : UInt64, n_size : Bytes) -> Int32 = "GetComputerNameExW"
+pub extern "C" fn get_computer_name_ex_w(
+  name_type : Int32,
+  lp_buffer : UInt64,
+  n_size : Bytes,
+) -> Int32 = "GetComputerNameExW"
 
 ///|
 /// Win32 API `GetLocalTime` (`KERNEL32.dll`).
@@ -193,7 +240,9 @@ pub extern "C" fn get_native_system_info(lp_system_info : Bytes) -> Unit = "GetN
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getphysicallyinstalledsystemmemory>
 #cfg(platform="windows")
 #borrow(total_memory_in_kilobytes)
-pub extern "C" fn get_physically_installed_system_memory(total_memory_in_kilobytes : Bytes) -> Int32 = "GetPhysicallyInstalledSystemMemory"
+pub extern "C" fn get_physically_installed_system_memory(
+  total_memory_in_kilobytes : Bytes,
+) -> Int32 = "GetPhysicallyInstalledSystemMemory"
 
 ///|
 /// Win32 API `GetProductInfo` (`KERNEL32.dll`).
@@ -202,7 +251,13 @@ pub extern "C" fn get_physically_installed_system_memory(total_memory_in_kilobyt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getproductinfo>
 #cfg(platform="windows")
 #borrow(pdw_returned_product_type)
-pub extern "C" fn get_product_info(dw_os_major_version : UInt32, dw_os_minor_version : UInt32, dw_sp_major_version : UInt32, dw_sp_minor_version : UInt32, pdw_returned_product_type : Bytes) -> Int32 = "GetProductInfo"
+pub extern "C" fn get_product_info(
+  dw_os_major_version : UInt32,
+  dw_os_minor_version : UInt32,
+  dw_sp_major_version : UInt32,
+  dw_sp_minor_version : UInt32,
+  pdw_returned_product_type : Bytes,
+) -> Int32 = "GetProductInfo"
 
 ///|
 /// Win32 API `GetSystemDirectoryW` (`KERNEL32.dll`).
@@ -210,7 +265,10 @@ pub extern "C" fn get_product_info(dw_os_major_version : UInt32, dw_os_minor_ver
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemdirectoryw>
 #cfg(platform="windows")
-pub extern "C" fn get_system_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemDirectoryW"
+pub extern "C" fn get_system_directory_w(
+  lp_buffer : UInt64,
+  u_size : UInt32,
+) -> UInt32 = "GetSystemDirectoryW"
 
 ///|
 /// Win32 API `GetSystemInfo` (`KERNEL32.dll`).
@@ -237,7 +295,9 @@ pub extern "C" fn get_system_time(lp_system_time : Bytes) -> Unit = "GetSystemTi
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeasfiletime>
 #cfg(platform="windows")
 #borrow(lp_system_time_as_file_time)
-pub extern "C" fn get_system_time_as_file_time(lp_system_time_as_file_time : Bytes) -> Unit = "GetSystemTimeAsFileTime"
+pub extern "C" fn get_system_time_as_file_time(
+  lp_system_time_as_file_time : Bytes,
+) -> Unit = "GetSystemTimeAsFileTime"
 
 ///|
 /// Win32 API `GetSystemTimePreciseAsFileTime` (`KERNEL32.dll`).
@@ -246,7 +306,9 @@ pub extern "C" fn get_system_time_as_file_time(lp_system_time_as_file_time : Byt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimepreciseasfiletime>
 #cfg(platform="windows")
 #borrow(lp_system_time_as_file_time)
-pub extern "C" fn get_system_time_precise_as_file_time(lp_system_time_as_file_time : Bytes) -> Unit = "GetSystemTimePreciseAsFileTime"
+pub extern "C" fn get_system_time_precise_as_file_time(
+  lp_system_time_as_file_time : Bytes,
+) -> Unit = "GetSystemTimePreciseAsFileTime"
 
 ///|
 /// Win32 API `GetSystemWindowsDirectoryW` (`KERNEL32.dll`).
@@ -254,7 +316,10 @@ pub extern "C" fn get_system_time_precise_as_file_time(lp_system_time_as_file_ti
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemwindowsdirectoryw>
 #cfg(platform="windows")
-pub extern "C" fn get_system_windows_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemWindowsDirectoryW"
+pub extern "C" fn get_system_windows_directory_w(
+  lp_buffer : UInt64,
+  u_size : UInt32,
+) -> UInt32 = "GetSystemWindowsDirectoryW"
 
 ///|
 /// Win32 API `GetTickCount` (`KERNEL32.dll`).
@@ -285,7 +350,10 @@ pub extern "C" fn get_version_ex_w(lp_version_information : Bytes) -> Int32 = "G
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getwindowsdirectoryw>
 #cfg(platform="windows")
-pub extern "C" fn get_windows_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetWindowsDirectoryW"
+pub extern "C" fn get_windows_directory_w(
+  lp_buffer : UInt64,
+  u_size : UInt32,
+) -> UInt32 = "GetWindowsDirectoryW"
 
 ///|
 /// Win32 API `GlobalMemoryStatusEx` (`KERNEL32.dll`).
@@ -321,13 +389,17 @@ pub extern "C" fn set_system_time_sys(lp_system_time : Bytes) -> Int32 = "SetSys
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setlocaltime>
 #cfg(platform="windows")
-pub fn set_local_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_local_time(
+  system_time : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(set_local_time_sys(system_time))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_local_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_local_time(
+  system_time : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(system_time)
   @Win32Runtime.raise_not_implemented()
 }
@@ -339,14 +411,17 @@ pub fn set_local_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Fail
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setsystemtime>
 #cfg(platform="windows")
-pub fn set_system_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_system_time(
+  system_time : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(set_system_time_sys(system_time))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_system_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_system_time(
+  system_time : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(system_time)
   @Win32Runtime.raise_not_implemented()
 }
-

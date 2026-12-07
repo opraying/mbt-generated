@@ -134,7 +134,11 @@ pub extern "C" fn dsa_destroy(hdsa : UInt64) -> Int32 = "DSA_Destroy"
 /// - `pitem`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_getitem>
 #cfg(platform="windows")
-pub extern "C" fn dsa_get_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int32 = "DSA_GetItem"
+pub extern "C" fn dsa_get_item(
+  hdsa : UInt64,
+  i : Int32,
+  pitem : UInt64,
+) -> Int32 = "DSA_GetItem"
 
 ///|
 /// Win32 API `DSA_GetItemPtr` (`COMCTL32.dll`).
@@ -156,7 +160,11 @@ pub extern "C" fn dsa_get_size(hdsa : UInt64) -> UInt64 = "DSA_GetSize"
 /// - `pitem`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_insertitem>
 #cfg(platform="windows")
-pub extern "C" fn dsa_insert_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int32 = "DSA_InsertItem"
+pub extern "C" fn dsa_insert_item(
+  hdsa : UInt64,
+  i : Int32,
+  pitem : UInt64,
+) -> Int32 = "DSA_InsertItem"
 
 ///|
 /// Win32 API `DSA_SetItem` (`COMCTL32.dll`).
@@ -164,7 +172,11 @@ pub extern "C" fn dsa_insert_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> I
 /// - `pitem`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_setitem>
 #cfg(platform="windows")
-pub extern "C" fn dsa_set_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int32 = "DSA_SetItem"
+pub extern "C" fn dsa_set_item(
+  hdsa : UInt64,
+  i : Int32,
+  pitem : UInt64,
+) -> Int32 = "DSA_SetItem"
 
 ///|
 /// Win32 API `Str_SetPtrW` (`COMCTL32.dll`).
@@ -195,4 +207,3 @@ pub fn str_set_ptr(ppsz : Bytes, psz? : String) -> Bool {
   ignore(psz)
   false
 }
-

@@ -9,139 +9,179 @@ pub const WIN32_PACKAGE : String = "Winbio"
 /// `sizeof(WINBIO_BSP_SCHEMA)` (x64 bytes).
 /// Describes the capabilities of a biometric service provider.
 /// Docs: <https://learn.microsoft.com/windows/win32/SecBioMet/winbio-bsp-schema>
-pub const SIZEOF_WINBIO_BSP_SCHEMA : Int = 1052
+pub const SIZEOF_WINBIO_BSP_SCHEMA : Int32 = 1052
+
 ///|
 /// `sizeof(WINBIO_STORAGE_SCHEMA)` (x64 bytes).
 /// Describes the capabilities of a biometric storage adapter.
 /// Docs: <https://learn.microsoft.com/windows/win32/SecBioMet/winbio-storage-schema>
-pub const SIZEOF_WINBIO_STORAGE_SCHEMA : Int = 1064
+pub const SIZEOF_WINBIO_STORAGE_SCHEMA : Int32 = 1064
+
 ///|
 /// `sizeof(WINBIO_UNIT_SCHEMA)` (x64 bytes).
 /// Describes the capabilities of a biometric unit.
 /// Docs: <https://learn.microsoft.com/windows/win32/SecBioMet/winbio-unit-schema>
-pub const SIZEOF_WINBIO_UNIT_SCHEMA : Int = 2588
+pub const SIZEOF_WINBIO_UNIT_SCHEMA : Int32 = 2588
 
 ///|
 /// `offsetof(WINBIO_BSP_SCHEMA, BiometricFactor)` (x64 bytes).
-pub const OFF_WINBIO_BSP_SCHEMA_BiometricFactor : Int = 0
+pub const OFF_WINBIO_BSP_SCHEMA_BiometricFactor : Int32 = 0
+
 ///|
 /// `offsetof(WINBIO_BSP_SCHEMA, BspId)` (x64 bytes).
-pub const OFF_WINBIO_BSP_SCHEMA_BspId : Int = 4
+pub const OFF_WINBIO_BSP_SCHEMA_BspId : Int32 = 4
+
 ///|
 /// `offsetof(WINBIO_BSP_SCHEMA, Description)` (x64 bytes).
-pub const OFF_WINBIO_BSP_SCHEMA_Description : Int = 20
+pub const OFF_WINBIO_BSP_SCHEMA_Description : Int32 = 20
+
 ///|
 /// `offsetof(WINBIO_BSP_SCHEMA, Vendor)` (x64 bytes).
-pub const OFF_WINBIO_BSP_SCHEMA_Vendor : Int = 532
+pub const OFF_WINBIO_BSP_SCHEMA_Vendor : Int32 = 532
+
 ///|
 /// `offsetof(WINBIO_BSP_SCHEMA, Version)` (x64 bytes).
-pub const OFF_WINBIO_BSP_SCHEMA_Version : Int = 1044
+pub const OFF_WINBIO_BSP_SCHEMA_Version : Int32 = 1044
+
 ///|
 /// `offsetof(WINBIO_STORAGE_SCHEMA, BiometricFactor)` (x64 bytes).
-pub const OFF_WINBIO_STORAGE_SCHEMA_BiometricFactor : Int = 0
+pub const OFF_WINBIO_STORAGE_SCHEMA_BiometricFactor : Int32 = 0
+
 ///|
 /// `offsetof(WINBIO_STORAGE_SCHEMA, DatabaseId)` (x64 bytes).
-pub const OFF_WINBIO_STORAGE_SCHEMA_DatabaseId : Int = 4
+pub const OFF_WINBIO_STORAGE_SCHEMA_DatabaseId : Int32 = 4
+
 ///|
 /// `offsetof(WINBIO_STORAGE_SCHEMA, DataFormat)` (x64 bytes).
-pub const OFF_WINBIO_STORAGE_SCHEMA_DataFormat : Int = 20
+pub const OFF_WINBIO_STORAGE_SCHEMA_DataFormat : Int32 = 20
+
 ///|
 /// `offsetof(WINBIO_STORAGE_SCHEMA, Attributes)` (x64 bytes).
-pub const OFF_WINBIO_STORAGE_SCHEMA_Attributes : Int = 36
+pub const OFF_WINBIO_STORAGE_SCHEMA_Attributes : Int32 = 36
+
 ///|
 /// `offsetof(WINBIO_STORAGE_SCHEMA, FilePath)` (x64 bytes).
-pub const OFF_WINBIO_STORAGE_SCHEMA_FilePath : Int = 40
+pub const OFF_WINBIO_STORAGE_SCHEMA_FilePath : Int32 = 40
+
 ///|
 /// `offsetof(WINBIO_STORAGE_SCHEMA, ConnectionString)` (x64 bytes).
-pub const OFF_WINBIO_STORAGE_SCHEMA_ConnectionString : Int = 552
+pub const OFF_WINBIO_STORAGE_SCHEMA_ConnectionString : Int32 = 552
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, UnitId)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_UnitId : Int = 0
+pub const OFF_WINBIO_UNIT_SCHEMA_UnitId : Int32 = 0
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, PoolType)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_PoolType : Int = 4
+pub const OFF_WINBIO_UNIT_SCHEMA_PoolType : Int32 = 4
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, BiometricFactor)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_BiometricFactor : Int = 8
+pub const OFF_WINBIO_UNIT_SCHEMA_BiometricFactor : Int32 = 8
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, SensorSubType)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_SensorSubType : Int = 12
+pub const OFF_WINBIO_UNIT_SCHEMA_SensorSubType : Int32 = 12
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, Capabilities)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_Capabilities : Int = 16
+pub const OFF_WINBIO_UNIT_SCHEMA_Capabilities : Int32 = 16
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, DeviceInstanceId)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int = 20
+pub const OFF_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int32 = 20
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, Description)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_Description : Int = 532
+pub const OFF_WINBIO_UNIT_SCHEMA_Description : Int32 = 532
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, Manufacturer)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_Manufacturer : Int = 1044
+pub const OFF_WINBIO_UNIT_SCHEMA_Manufacturer : Int32 = 1044
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, Model)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_Model : Int = 1556
+pub const OFF_WINBIO_UNIT_SCHEMA_Model : Int32 = 1556
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, SerialNumber)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_SerialNumber : Int = 2068
+pub const OFF_WINBIO_UNIT_SCHEMA_SerialNumber : Int32 = 2068
+
 ///|
 /// `offsetof(WINBIO_UNIT_SCHEMA, FirmwareVersion)` (x64 bytes).
-pub const OFF_WINBIO_UNIT_SCHEMA_FirmwareVersion : Int = 2580
+pub const OFF_WINBIO_UNIT_SCHEMA_FirmwareVersion : Int32 = 2580
 
 ///|
 /// Fixed inline array length of `WINBIO_BSP_SCHEMA.Description`.
-pub const LEN_WINBIO_BSP_SCHEMA_Description : Int = 256
+pub const LEN_WINBIO_BSP_SCHEMA_Description : Int32 = 256
+
 ///|
 /// Element byte size of `WINBIO_BSP_SCHEMA.Description`.
-pub const ELEM_SIZE_WINBIO_BSP_SCHEMA_Description : Int = 2
+pub const ELEM_SIZE_WINBIO_BSP_SCHEMA_Description : Int32 = 2
+
 ///|
 /// Fixed inline array length of `WINBIO_BSP_SCHEMA.Vendor`.
-pub const LEN_WINBIO_BSP_SCHEMA_Vendor : Int = 256
+pub const LEN_WINBIO_BSP_SCHEMA_Vendor : Int32 = 256
+
 ///|
 /// Element byte size of `WINBIO_BSP_SCHEMA.Vendor`.
-pub const ELEM_SIZE_WINBIO_BSP_SCHEMA_Vendor : Int = 2
+pub const ELEM_SIZE_WINBIO_BSP_SCHEMA_Vendor : Int32 = 2
+
 ///|
 /// Fixed inline array length of `WINBIO_STORAGE_SCHEMA.ConnectionString`.
-pub const LEN_WINBIO_STORAGE_SCHEMA_ConnectionString : Int = 256
+pub const LEN_WINBIO_STORAGE_SCHEMA_ConnectionString : Int32 = 256
+
 ///|
 /// Element byte size of `WINBIO_STORAGE_SCHEMA.ConnectionString`.
-pub const ELEM_SIZE_WINBIO_STORAGE_SCHEMA_ConnectionString : Int = 2
+pub const ELEM_SIZE_WINBIO_STORAGE_SCHEMA_ConnectionString : Int32 = 2
+
 ///|
 /// Fixed inline array length of `WINBIO_STORAGE_SCHEMA.FilePath`.
-pub const LEN_WINBIO_STORAGE_SCHEMA_FilePath : Int = 256
+pub const LEN_WINBIO_STORAGE_SCHEMA_FilePath : Int32 = 256
+
 ///|
 /// Element byte size of `WINBIO_STORAGE_SCHEMA.FilePath`.
-pub const ELEM_SIZE_WINBIO_STORAGE_SCHEMA_FilePath : Int = 2
+pub const ELEM_SIZE_WINBIO_STORAGE_SCHEMA_FilePath : Int32 = 2
+
 ///|
 /// Fixed inline array length of `WINBIO_UNIT_SCHEMA.Description`.
-pub const LEN_WINBIO_UNIT_SCHEMA_Description : Int = 256
+pub const LEN_WINBIO_UNIT_SCHEMA_Description : Int32 = 256
+
 ///|
 /// Element byte size of `WINBIO_UNIT_SCHEMA.Description`.
-pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Description : Int = 2
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Description : Int32 = 2
+
 ///|
 /// Fixed inline array length of `WINBIO_UNIT_SCHEMA.DeviceInstanceId`.
-pub const LEN_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int = 256
+pub const LEN_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int32 = 256
+
 ///|
 /// Element byte size of `WINBIO_UNIT_SCHEMA.DeviceInstanceId`.
-pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int = 2
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int32 = 2
+
 ///|
 /// Fixed inline array length of `WINBIO_UNIT_SCHEMA.Manufacturer`.
-pub const LEN_WINBIO_UNIT_SCHEMA_Manufacturer : Int = 256
+pub const LEN_WINBIO_UNIT_SCHEMA_Manufacturer : Int32 = 256
+
 ///|
 /// Element byte size of `WINBIO_UNIT_SCHEMA.Manufacturer`.
-pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Manufacturer : Int = 2
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Manufacturer : Int32 = 2
+
 ///|
 /// Fixed inline array length of `WINBIO_UNIT_SCHEMA.Model`.
-pub const LEN_WINBIO_UNIT_SCHEMA_Model : Int = 256
+pub const LEN_WINBIO_UNIT_SCHEMA_Model : Int32 = 256
+
 ///|
 /// Element byte size of `WINBIO_UNIT_SCHEMA.Model`.
-pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Model : Int = 2
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Model : Int32 = 2
+
 ///|
 /// Fixed inline array length of `WINBIO_UNIT_SCHEMA.SerialNumber`.
-pub const LEN_WINBIO_UNIT_SCHEMA_SerialNumber : Int = 256
+pub const LEN_WINBIO_UNIT_SCHEMA_SerialNumber : Int32 = 256
+
 ///|
 /// Element byte size of `WINBIO_UNIT_SCHEMA.SerialNumber`.
-pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_SerialNumber : Int = 2
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_SerialNumber : Int32 = 2
 
 ///|
 /// Win32 API `WinBioAcquireFocus` (`winbio.dll`).
@@ -176,7 +216,11 @@ pub extern "C" fn win_bio_close_session(session_handle : UInt32) -> Int32 = "Win
 /// Initiates a biometric enrollment sequence and creates an empty biometric template. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioenrollbegin>
 #cfg(platform="windows")
-pub extern "C" fn win_bio_enroll_begin(session_handle : UInt32, sub_factor : Byte, unit_id : UInt32) -> Int32 = "WinBioEnrollBegin"
+pub extern "C" fn win_bio_enroll_begin(
+  session_handle : UInt32,
+  sub_factor : Byte,
+  unit_id : UInt32,
+) -> Int32 = "WinBioEnrollBegin"
 
 ///|
 /// Win32 API `WinBioEnrollDiscard` (`winbio.dll`).
@@ -193,7 +237,11 @@ pub extern "C" fn win_bio_enroll_discard(session_handle : UInt32) -> Int32 = "Wi
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioenumbiometricunits>
 #cfg(platform="windows")
 #borrow(unit_schema_array, unit_count)
-pub extern "C" fn win_bio_enum_biometric_units(factor : UInt32, unit_schema_array : Bytes, unit_count : Bytes) -> Int32 = "WinBioEnumBiometricUnits"
+pub extern "C" fn win_bio_enum_biometric_units(
+  factor : UInt32,
+  unit_schema_array : Bytes,
+  unit_count : Bytes,
+) -> Int32 = "WinBioEnumBiometricUnits"
 
 ///|
 /// Win32 API `WinBioEnumDatabases` (`winbio.dll`).
@@ -203,7 +251,11 @@ pub extern "C" fn win_bio_enum_biometric_units(factor : UInt32, unit_schema_arra
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioenumdatabases>
 #cfg(platform="windows")
 #borrow(storage_schema_array, storage_count)
-pub extern "C" fn win_bio_enum_databases(factor : UInt32, storage_schema_array : Bytes, storage_count : Bytes) -> Int32 = "WinBioEnumDatabases"
+pub extern "C" fn win_bio_enum_databases(
+  factor : UInt32,
+  storage_schema_array : Bytes,
+  storage_count : Bytes,
+) -> Int32 = "WinBioEnumDatabases"
 
 ///|
 /// Win32 API `WinBioEnumServiceProviders` (`winbio.dll`).
@@ -213,7 +265,11 @@ pub extern "C" fn win_bio_enum_databases(factor : UInt32, storage_schema_array :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioenumserviceproviders>
 #cfg(platform="windows")
 #borrow(bsp_schema_array, bsp_count)
-pub extern "C" fn win_bio_enum_service_providers(factor : UInt32, bsp_schema_array : Bytes, bsp_count : Bytes) -> Int32 = "WinBioEnumServiceProviders"
+pub extern "C" fn win_bio_enum_service_providers(
+  factor : UInt32,
+  bsp_schema_array : Bytes,
+  bsp_count : Bytes,
+) -> Int32 = "WinBioEnumServiceProviders"
 
 ///|
 /// Win32 API `WinBioFree` (`winbio.dll`).
@@ -226,7 +282,10 @@ pub extern "C" fn win_bio_free(address : UInt64) -> Int32 = "WinBioFree"
 ///|
 /// Win32 API `WinBioImproveBegin` (`winbio.dll`).
 #cfg(platform="windows")
-pub extern "C" fn win_bio_improve_begin(session_handle : UInt32, unit_id : UInt32) -> Int32 = "WinBioImproveBegin"
+pub extern "C" fn win_bio_improve_begin(
+  session_handle : UInt32,
+  unit_id : UInt32,
+) -> Int32 = "WinBioImproveBegin"
 
 ///|
 /// Win32 API `WinBioImproveEnd` (`winbio.dll`).
@@ -245,28 +304,39 @@ pub extern "C" fn win_bio_is_ess_capable(value : UInt64) -> Int32 = "WinBioIsESS
 /// - `unit_id`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiolocatesensor>
 #cfg(platform="windows")
-pub extern "C" fn win_bio_locate_sensor(session_handle : UInt32, unit_id : UInt64) -> Int32 = "WinBioLocateSensor"
+pub extern "C" fn win_bio_locate_sensor(
+  session_handle : UInt32,
+  unit_id : UInt64,
+) -> Int32 = "WinBioLocateSensor"
 
 ///|
 /// Win32 API `WinBioLockUnit` (`winbio.dll`).
 /// Locks a biometric unit for exclusive use by a single session. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiolockunit>
 #cfg(platform="windows")
-pub extern "C" fn win_bio_lock_unit(session_handle : UInt32, unit_id : UInt32) -> Int32 = "WinBioLockUnit"
+pub extern "C" fn win_bio_lock_unit(
+  session_handle : UInt32,
+  unit_id : UInt32,
+) -> Int32 = "WinBioLockUnit"
 
 ///|
 /// Win32 API `WinBioLogonIdentifiedUser` (`winbio.dll`).
 /// Causes a fast user switch to the account associated with the last successful identification operation performed by the biometric session.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiologonidentifieduser>
 #cfg(platform="windows")
-pub extern "C" fn win_bio_logon_identified_user(session_handle : UInt32) -> Int32 = "WinBioLogonIdentifiedUser"
+pub extern "C" fn win_bio_logon_identified_user(
+  session_handle : UInt32,
+) -> Int32 = "WinBioLogonIdentifiedUser"
 
 ///|
 /// Win32 API `WinBioMonitorPresence` (`winbio.dll`).
 /// Turns on the face-recognition or iris-monitoring mechanism for the specified biometric unit. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiomonitorpresence>
 #cfg(platform="windows")
-pub extern "C" fn win_bio_monitor_presence(session_handle : UInt32, unit_id : UInt32) -> Int32 = "WinBioMonitorPresence"
+pub extern "C" fn win_bio_monitor_presence(
+  session_handle : UInt32,
+  unit_id : UInt32,
+) -> Int32 = "WinBioMonitorPresence"
 
 ///|
 /// Win32 API `WinBioOpenSession` (`winbio.dll`).
@@ -277,7 +347,15 @@ pub extern "C" fn win_bio_monitor_presence(session_handle : UInt32, unit_id : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioopensession>
 #cfg(platform="windows")
 #borrow(session_handle)
-pub extern "C" fn win_bio_open_session(factor : UInt32, pool_type : UInt32, flags : UInt32, unit_array : UInt64, unit_count : UInt64, database_id : UInt64, session_handle : Bytes) -> Int32 = "WinBioOpenSession"
+pub extern "C" fn win_bio_open_session(
+  factor : UInt32,
+  pool_type : UInt32,
+  flags : UInt32,
+  unit_array : UInt64,
+  unit_count : UInt64,
+  database_id : UInt64,
+  session_handle : Bytes,
+) -> Int32 = "WinBioOpenSession"
 
 ///|
 /// Win32 API `WinBioReleaseFocus` (`winbio.dll`).
@@ -291,14 +369,19 @@ pub extern "C" fn win_bio_release_focus() -> Int32 = "WinBioReleaseFocus"
 /// Releases the session lock on the specified biometric unit.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiounlockunit>
 #cfg(platform="windows")
-pub extern "C" fn win_bio_unlock_unit(session_handle : UInt32, unit_id : UInt32) -> Int32 = "WinBioUnlockUnit"
+pub extern "C" fn win_bio_unlock_unit(
+  session_handle : UInt32,
+  unit_id : UInt32,
+) -> Int32 = "WinBioUnlockUnit"
 
 ///|
 /// Win32 API `WinBioUnregisterEventMonitor` (`winbio.dll`).
 /// Cancels event notifications from the service provider associated with an open biometric session.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiounregistereventmonitor>
 #cfg(platform="windows")
-pub extern "C" fn win_bio_unregister_event_monitor(session_handle : UInt32) -> Int32 = "WinBioUnregisterEventMonitor"
+pub extern "C" fn win_bio_unregister_event_monitor(
+  session_handle : UInt32,
+) -> Int32 = "WinBioUnregisterEventMonitor"
 
 ///|
 /// Win32 API `WinBioWait` (`winbio.dll`).
@@ -306,4 +389,3 @@ pub extern "C" fn win_bio_unregister_event_monitor(session_handle : UInt32) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiowait>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_wait(session_handle : UInt32) -> Int32 = "WinBioWait"
-

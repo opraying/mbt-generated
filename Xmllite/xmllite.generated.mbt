@@ -11,7 +11,11 @@ pub const WIN32_PACKAGE : String = "Xmllite"
 /// - `ppv_object`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(riid, ppv_object)
-pub extern "C" fn create_xml_reader(riid : Bytes, ppv_object : Bytes, p_malloc : UInt64) -> Int32 = "CreateXmlReader"
+pub extern "C" fn create_xml_reader(
+  riid : Bytes,
+  ppv_object : Bytes,
+  p_malloc : UInt64,
+) -> Int32 = "CreateXmlReader"
 
 ///|
 /// Win32 API `CreateXmlReaderInputWithEncodingCodePage` (`XmlLite.dll`).
@@ -19,7 +23,14 @@ pub extern "C" fn create_xml_reader(riid : Bytes, ppv_object : Bytes, p_malloc :
 /// - `pp_input`: `*IUnknown` (buffer)
 #cfg(platform="windows")
 #borrow(pp_input)
-pub extern "C" fn create_xml_reader_input_with_encoding_code_page(p_input_stream : UInt64, p_malloc : UInt64, n_encoding_code_page : UInt32, f_encoding_hint : Int32, pwsz_base_uri : UInt64, pp_input : Bytes) -> Int32 = "CreateXmlReaderInputWithEncodingCodePage"
+pub extern "C" fn create_xml_reader_input_with_encoding_code_page(
+  p_input_stream : UInt64,
+  p_malloc : UInt64,
+  n_encoding_code_page : UInt32,
+  f_encoding_hint : Int32,
+  pwsz_base_uri : UInt64,
+  pp_input : Bytes,
+) -> Int32 = "CreateXmlReaderInputWithEncodingCodePage"
 
 ///|
 /// Win32 API `CreateXmlReaderInputWithEncodingName` (`XmlLite.dll`).
@@ -28,7 +39,14 @@ pub extern "C" fn create_xml_reader_input_with_encoding_code_page(p_input_stream
 /// - `pp_input`: `*IUnknown` (buffer)
 #cfg(platform="windows")
 #borrow(pp_input)
-pub extern "C" fn create_xml_reader_input_with_encoding_name(p_input_stream : UInt64, p_malloc : UInt64, pwsz_encoding_name : UInt64, f_encoding_hint : Int32, pwsz_base_uri : UInt64, pp_input : Bytes) -> Int32 = "CreateXmlReaderInputWithEncodingName"
+pub extern "C" fn create_xml_reader_input_with_encoding_name(
+  p_input_stream : UInt64,
+  p_malloc : UInt64,
+  pwsz_encoding_name : UInt64,
+  f_encoding_hint : Int32,
+  pwsz_base_uri : UInt64,
+  pp_input : Bytes,
+) -> Int32 = "CreateXmlReaderInputWithEncodingName"
 
 ///|
 /// Win32 API `CreateXmlWriter` (`XmlLite.dll`).
@@ -36,14 +54,23 @@ pub extern "C" fn create_xml_reader_input_with_encoding_name(p_input_stream : UI
 /// - `ppv_object`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(riid, ppv_object)
-pub extern "C" fn create_xml_writer(riid : Bytes, ppv_object : Bytes, p_malloc : UInt64) -> Int32 = "CreateXmlWriter"
+pub extern "C" fn create_xml_writer(
+  riid : Bytes,
+  ppv_object : Bytes,
+  p_malloc : UInt64,
+) -> Int32 = "CreateXmlWriter"
 
 ///|
 /// Win32 API `CreateXmlWriterOutputWithEncodingCodePage` (`XmlLite.dll`).
 /// - `pp_output`: `*IUnknown` (buffer)
 #cfg(platform="windows")
 #borrow(pp_output)
-pub extern "C" fn create_xml_writer_output_with_encoding_code_page(p_output_stream : UInt64, p_malloc : UInt64, n_encoding_code_page : UInt32, pp_output : Bytes) -> Int32 = "CreateXmlWriterOutputWithEncodingCodePage"
+pub extern "C" fn create_xml_writer_output_with_encoding_code_page(
+  p_output_stream : UInt64,
+  p_malloc : UInt64,
+  n_encoding_code_page : UInt32,
+  pp_output : Bytes,
+) -> Int32 = "CreateXmlWriterOutputWithEncodingCodePage"
 
 ///|
 /// Win32 API `CreateXmlWriterOutputWithEncodingName` (`XmlLite.dll`).
@@ -51,5 +78,9 @@ pub extern "C" fn create_xml_writer_output_with_encoding_code_page(p_output_stre
 /// - `pp_output`: `*IUnknown` (buffer)
 #cfg(platform="windows")
 #borrow(pp_output)
-pub extern "C" fn create_xml_writer_output_with_encoding_name(p_output_stream : UInt64, p_malloc : UInt64, pwsz_encoding_name : UInt64, pp_output : Bytes) -> Int32 = "CreateXmlWriterOutputWithEncodingName"
-
+pub extern "C" fn create_xml_writer_output_with_encoding_name(
+  p_output_stream : UInt64,
+  p_malloc : UInt64,
+  pwsz_encoding_name : UInt64,
+  pp_output : Bytes,
+) -> Int32 = "CreateXmlWriterOutputWithEncodingName"

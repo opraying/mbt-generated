@@ -14,14 +14,25 @@ pub const WIN32_PACKAGE : String = "Hlink"
 /// - `ppwz_shortcut_file`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ppwz_shortcut_file)
-pub extern "C" fn hlink_create_shortcut_from_string(grf_hlshortcutf : UInt32, pwz_target : UInt64, pwz_location : UInt64, pwz_dir : UInt64, pwz_file_name : UInt64, ppwz_shortcut_file : Bytes, dw_reserved : UInt32) -> Int32 = "HlinkCreateShortcutFromString"
+pub extern "C" fn hlink_create_shortcut_from_string(
+  grf_hlshortcutf : UInt32,
+  pwz_target : UInt64,
+  pwz_location : UInt64,
+  pwz_dir : UInt64,
+  pwz_file_name : UInt64,
+  ppwz_shortcut_file : Bytes,
+  dw_reserved : UInt32,
+) -> Int32 = "HlinkCreateShortcutFromString"
 
 ///|
 /// Win32 API `HlinkGetSpecialReference` (`hlink.dll`).
 /// - `ppwz_reference`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ppwz_reference)
-pub extern "C" fn hlink_get_special_reference(u_reference : UInt32, ppwz_reference : Bytes) -> Int32 = "HlinkGetSpecialReference"
+pub extern "C" fn hlink_get_special_reference(
+  u_reference : UInt32,
+  ppwz_reference : Bytes,
+) -> Int32 = "HlinkGetSpecialReference"
 
 ///|
 /// Win32 API `HlinkGetValueFromParams` (`hlink.dll`).
@@ -30,7 +41,11 @@ pub extern "C" fn hlink_get_special_reference(u_reference : UInt32, ppwz_referen
 /// - `ppwz_value`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ppwz_value)
-pub extern "C" fn hlink_get_value_from_params(pwz_params : UInt64, pwz_name : UInt64, ppwz_value : Bytes) -> Int32 = "HlinkGetValueFromParams"
+pub extern "C" fn hlink_get_value_from_params(
+  pwz_params : UInt64,
+  pwz_name : UInt64,
+  ppwz_value : Bytes,
+) -> Int32 = "HlinkGetValueFromParams"
 
 ///|
 /// Win32 API `HlinkIsShortcut` (`hlink.dll`).
@@ -45,13 +60,20 @@ pub extern "C" fn hlink_is_shortcut(pwz_file_name : UInt64) -> Int32 = "HlinkIsS
 /// - `ppwz_location`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ppwz_target, ppwz_location)
-pub extern "C" fn hlink_resolve_shortcut_to_string(pwz_shortcut_file_name : UInt64, ppwz_target : Bytes, ppwz_location : Bytes) -> Int32 = "HlinkResolveShortcutToString"
+pub extern "C" fn hlink_resolve_shortcut_to_string(
+  pwz_shortcut_file_name : UInt64,
+  ppwz_target : Bytes,
+  ppwz_location : Bytes,
+) -> Int32 = "HlinkResolveShortcutToString"
 
 ///|
 /// Win32 API `HlinkSetSpecialReference` (`hlink.dll`).
 /// - `pwz_reference`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hlink_set_special_reference(u_reference : UInt32, pwz_reference : UInt64) -> Int32 = "HlinkSetSpecialReference"
+pub extern "C" fn hlink_set_special_reference(
+  u_reference : UInt32,
+  pwz_reference : UInt64,
+) -> Int32 = "HlinkSetSpecialReference"
 
 ///|
 /// Win32 API `HlinkTranslateURL` (`hlink.dll`).
@@ -59,5 +81,8 @@ pub extern "C" fn hlink_set_special_reference(u_reference : UInt32, pwz_referenc
 /// - `ppwz_translated_url`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ppwz_translated_url)
-pub extern "C" fn hlink_translate_url(pwz_url : UInt64, grf_flags : UInt32, ppwz_translated_url : Bytes) -> Int32 = "HlinkTranslateURL"
-
+pub extern "C" fn hlink_translate_url(
+  pwz_url : UInt64,
+  grf_flags : UInt32,
+  ppwz_translated_url : Bytes,
+) -> Int32 = "HlinkTranslateURL"

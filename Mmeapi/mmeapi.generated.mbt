@@ -19,21 +19,32 @@ pub extern "C" fn aux_get_num_devs() -> UInt32 = "auxGetNumDevs"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxgetvolume>
 #cfg(platform="windows")
 #borrow(pdw_volume)
-pub extern "C" fn aux_get_volume(u_device_id : UInt32, pdw_volume : Bytes) -> UInt32 = "auxGetVolume"
+pub extern "C" fn aux_get_volume(
+  u_device_id : UInt32,
+  pdw_volume : Bytes,
+) -> UInt32 = "auxGetVolume"
 
 ///|
 /// Win32 API `auxOutMessage` (`WINMM.dll`).
 /// The auxOutMessage function sends a message to the given auxiliary output device. This function also performs error checking on the device identifier passed as part of the message.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxoutmessage>
 #cfg(platform="windows")
-pub extern "C" fn aux_out_message(u_device_id : UInt32, u_msg : UInt32, dw1 : UInt64, dw2 : UInt64) -> UInt32 = "auxOutMessage"
+pub extern "C" fn aux_out_message(
+  u_device_id : UInt32,
+  u_msg : UInt32,
+  dw1 : UInt64,
+  dw2 : UInt64,
+) -> UInt32 = "auxOutMessage"
 
 ///|
 /// Win32 API `auxSetVolume` (`WINMM.dll`).
 /// The auxSetVolume function sets the volume of the specified auxiliary output device.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxsetvolume>
 #cfg(platform="windows")
-pub extern "C" fn aux_set_volume(u_device_id : UInt32, dw_volume : UInt32) -> UInt32 = "auxSetVolume"
+pub extern "C" fn aux_set_volume(
+  u_device_id : UInt32,
+  dw_volume : UInt32,
+) -> UInt32 = "auxSetVolume"
 
 ///|
 /// Win32 API `midiInGetErrorTextW` (`WINMM.dll`).
@@ -41,7 +52,11 @@ pub extern "C" fn aux_set_volume(u_device_id : UInt32, dw_volume : UInt32) -> UI
 /// - `psz_text`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiingeterrortextw>
 #cfg(platform="windows")
-pub extern "C" fn midi_in_get_error_text_w(mmr_error : UInt32, psz_text : UInt64, cch_text : UInt32) -> UInt32 = "midiInGetErrorTextW"
+pub extern "C" fn midi_in_get_error_text_w(
+  mmr_error : UInt32,
+  psz_text : UInt64,
+  cch_text : UInt32,
+) -> UInt32 = "midiInGetErrorTextW"
 
 ///|
 /// Win32 API `midiInGetNumDevs` (`WINMM.dll`).
@@ -56,7 +71,11 @@ pub extern "C" fn midi_in_get_num_devs() -> UInt32 = "midiInGetNumDevs"
 /// - `psz_text`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgeterrortextw>
 #cfg(platform="windows")
-pub extern "C" fn midi_out_get_error_text_w(mmr_error : UInt32, psz_text : UInt64, cch_text : UInt32) -> UInt32 = "midiOutGetErrorTextW"
+pub extern "C" fn midi_out_get_error_text_w(
+  mmr_error : UInt32,
+  psz_text : UInt64,
+  cch_text : UInt32,
+) -> UInt32 = "midiOutGetErrorTextW"
 
 ///|
 /// Win32 API `midiOutGetNumDevs` (`WINMM.dll`).
@@ -76,7 +95,11 @@ pub extern "C" fn mixer_get_num_devs() -> UInt32 = "mixerGetNumDevs"
 /// Win32 API `waveInGetErrorTextW` (`WINMM.dll`).
 /// - `psz_text`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn wave_in_get_error_text_w(mmr_error : UInt32, psz_text : UInt64, cch_text : UInt32) -> UInt32 = "waveInGetErrorTextW"
+pub extern "C" fn wave_in_get_error_text_w(
+  mmr_error : UInt32,
+  psz_text : UInt64,
+  cch_text : UInt32,
+) -> UInt32 = "waveInGetErrorTextW"
 
 ///|
 /// Win32 API `waveInGetNumDevs` (`WINMM.dll`).
@@ -89,7 +112,11 @@ pub extern "C" fn wave_in_get_num_devs() -> UInt32 = "waveInGetNumDevs"
 /// Win32 API `waveOutGetErrorTextW` (`WINMM.dll`).
 /// - `psz_text`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn wave_out_get_error_text_w(mmr_error : UInt32, psz_text : UInt64, cch_text : UInt32) -> UInt32 = "waveOutGetErrorTextW"
+pub extern "C" fn wave_out_get_error_text_w(
+  mmr_error : UInt32,
+  psz_text : UInt64,
+  cch_text : UInt32,
+) -> UInt32 = "waveOutGetErrorTextW"
 
 ///|
 /// Win32 API `waveOutGetNumDevs` (`WINMM.dll`).
@@ -97,4 +124,3 @@ pub extern "C" fn wave_out_get_error_text_w(mmr_error : UInt32, psz_text : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutgetnumdevs>
 #cfg(platform="windows")
 pub extern "C" fn wave_out_get_num_devs() -> UInt32 = "waveOutGetNumDevs"
-

@@ -9,94 +9,121 @@ pub const WIN32_PACKAGE : String = "Lmjoin"
 /// `sizeof(DSREG_JOIN_INFO)` (x64 bytes).
 /// Contains information about how a device is joined to Microsoft Azure Active Directory.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/ns-lmjoin-dsreg_join_info>
-pub const SIZEOF_DSREG_JOIN_INFO : Int = 96
+pub const SIZEOF_DSREG_JOIN_INFO : Int32 = 96
+
 ///|
 /// `sizeof(NETSETUP_PROVISIONING_PARAMS)` (x64 bytes).
 /// The NETSETUP_PROVISIONING_PARAMS structure contains information that is used when creating a provisioning package using the NetCreateProvisionPackage function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/ns-lmjoin-netsetup_provisioning_params>
-pub const SIZEOF_NETSETUP_PROVISIONING_PARAMS : Int = 120
+pub const SIZEOF_NETSETUP_PROVISIONING_PARAMS : Int32 = 120
 
 ///|
 /// `offsetof(DSREG_JOIN_INFO, joinType)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_joinType : Int = 0
+pub const OFF_DSREG_JOIN_INFO_joinType : Int32 = 0
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pJoinCertificate)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pJoinCertificate : Int = 8
+pub const OFF_DSREG_JOIN_INFO_pJoinCertificate : Int32 = 8
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pszDeviceId)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pszDeviceId : Int = 16
+pub const OFF_DSREG_JOIN_INFO_pszDeviceId : Int32 = 16
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pszIdpDomain)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pszIdpDomain : Int = 24
+pub const OFF_DSREG_JOIN_INFO_pszIdpDomain : Int32 = 24
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pszTenantId)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pszTenantId : Int = 32
+pub const OFF_DSREG_JOIN_INFO_pszTenantId : Int32 = 32
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pszJoinUserEmail)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pszJoinUserEmail : Int = 40
+pub const OFF_DSREG_JOIN_INFO_pszJoinUserEmail : Int32 = 40
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pszTenantDisplayName)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pszTenantDisplayName : Int = 48
+pub const OFF_DSREG_JOIN_INFO_pszTenantDisplayName : Int32 = 48
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pszMdmEnrollmentUrl)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pszMdmEnrollmentUrl : Int = 56
+pub const OFF_DSREG_JOIN_INFO_pszMdmEnrollmentUrl : Int32 = 56
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pszMdmTermsOfUseUrl)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pszMdmTermsOfUseUrl : Int = 64
+pub const OFF_DSREG_JOIN_INFO_pszMdmTermsOfUseUrl : Int32 = 64
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pszMdmComplianceUrl)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pszMdmComplianceUrl : Int = 72
+pub const OFF_DSREG_JOIN_INFO_pszMdmComplianceUrl : Int32 = 72
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pszUserSettingSyncUrl)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pszUserSettingSyncUrl : Int = 80
+pub const OFF_DSREG_JOIN_INFO_pszUserSettingSyncUrl : Int32 = 80
+
 ///|
 /// `offsetof(DSREG_JOIN_INFO, pUserInfo)` (x64 bytes).
-pub const OFF_DSREG_JOIN_INFO_pUserInfo : Int = 88
+pub const OFF_DSREG_JOIN_INFO_pUserInfo : Int32 = 88
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, dwVersion)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_dwVersion : Int = 0
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_dwVersion : Int32 = 0
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, lpDomain)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpDomain : Int = 8
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpDomain : Int32 = 8
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, lpHostName)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpHostName : Int = 16
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpHostName : Int32 = 16
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, lpMachineAccountOU)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpMachineAccountOU : Int = 24
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpMachineAccountOU : Int32 = 24
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, lpDcName)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpDcName : Int = 32
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpDcName : Int32 = 32
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, dwProvisionOptions)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_dwProvisionOptions : Int = 40
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_dwProvisionOptions : Int32 = 40
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, aCertTemplateNames)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_aCertTemplateNames : Int = 48
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_aCertTemplateNames : Int32 = 48
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, cCertTemplateNames)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_cCertTemplateNames : Int = 56
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_cCertTemplateNames : Int32 = 56
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, aMachinePolicyNames)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_aMachinePolicyNames : Int = 64
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_aMachinePolicyNames : Int32 = 64
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, cMachinePolicyNames)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_cMachinePolicyNames : Int = 72
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_cMachinePolicyNames : Int32 = 72
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, aMachinePolicyPaths)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_aMachinePolicyPaths : Int = 80
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_aMachinePolicyPaths : Int32 = 80
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, cMachinePolicyPaths)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_cMachinePolicyPaths : Int = 88
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_cMachinePolicyPaths : Int32 = 88
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, lpNetbiosName)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpNetbiosName : Int = 96
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpNetbiosName : Int32 = 96
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, lpSiteName)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpSiteName : Int = 104
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpSiteName : Int32 = 104
+
 ///|
 /// `offsetof(NETSETUP_PROVISIONING_PARAMS, lpPrimaryDNSDomain)` (x64 bytes).
-pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpPrimaryDNSDomain : Int = 112
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpPrimaryDNSDomain : Int32 = 112
 
 ///|
 /// Win32 API `NetAddAlternateComputerName` (`NETAPI32.dll`).
@@ -107,7 +134,13 @@ pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpPrimaryDNSDomain : Int = 112
 /// - `domain_account_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netaddalternatecomputername>
 #cfg(platform="windows")
-pub extern "C" fn net_add_alternate_computer_name(server : UInt64, alternate_name : UInt64, domain_account : UInt64, domain_account_password : UInt64, reserved : UInt32) -> UInt32 = "NetAddAlternateComputerName"
+pub extern "C" fn net_add_alternate_computer_name(
+  server : UInt64,
+  alternate_name : UInt64,
+  domain_account : UInt64,
+  domain_account_password : UInt64,
+  reserved : UInt32,
+) -> UInt32 = "NetAddAlternateComputerName"
 
 ///|
 /// Win32 API `NetCreateProvisioningPackage` (`NETAPI32.dll`).
@@ -119,7 +152,12 @@ pub extern "C" fn net_add_alternate_computer_name(server : UInt64, alternate_nam
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netcreateprovisioningpackage>
 #cfg(platform="windows")
 #borrow(p_provisioning_params)
-pub extern "C" fn net_create_provisioning_package(p_provisioning_params : Bytes, pp_package_bin_data : UInt64, pdw_package_bin_data_size : UInt64, pp_package_text_data : UInt64) -> UInt32 = "NetCreateProvisioningPackage"
+pub extern "C" fn net_create_provisioning_package(
+  p_provisioning_params : Bytes,
+  pp_package_bin_data : UInt64,
+  pdw_package_bin_data_size : UInt64,
+  pp_package_text_data : UInt64,
+) -> UInt32 = "NetCreateProvisioningPackage"
 
 ///|
 /// Win32 API `NetEnumerateComputerNames` (`NETAPI32.dll`).
@@ -130,7 +168,13 @@ pub extern "C" fn net_create_provisioning_package(p_provisioning_params : Bytes,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netenumeratecomputernames>
 #cfg(platform="windows")
 #borrow(entry_count, computer_names)
-pub extern "C" fn net_enumerate_computer_names(server : UInt64, name_type : Int32, reserved : UInt32, entry_count : Bytes, computer_names : Bytes) -> UInt32 = "NetEnumerateComputerNames"
+pub extern "C" fn net_enumerate_computer_names(
+  server : UInt64,
+  name_type : Int32,
+  reserved : UInt32,
+  entry_count : Bytes,
+  computer_names : Bytes,
+) -> UInt32 = "NetEnumerateComputerNames"
 
 ///|
 /// Win32 API `NetFreeAadJoinInformation` (`NETAPI32.dll`).
@@ -148,7 +192,10 @@ pub extern "C" fn net_free_aad_join_information(p_join_info : UInt64) -> Unit = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netgetaadjoininformation>
 #cfg(platform="windows")
 #borrow(pp_join_info)
-pub extern "C" fn net_get_aad_join_information(pcsz_tenant_id : UInt64, pp_join_info : Bytes) -> Int32 = "NetGetAadJoinInformation"
+pub extern "C" fn net_get_aad_join_information(
+  pcsz_tenant_id : UInt64,
+  pp_join_info : Bytes,
+) -> Int32 = "NetGetAadJoinInformation"
 
 ///|
 /// Win32 API `NetGetJoinInformation` (`NETAPI32.dll`).
@@ -159,7 +206,11 @@ pub extern "C" fn net_get_aad_join_information(pcsz_tenant_id : UInt64, pp_join_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netgetjoininformation>
 #cfg(platform="windows")
 #borrow(lp_name_buffer, buffer_type)
-pub extern "C" fn net_get_join_information_sys(lp_server : UInt64, lp_name_buffer : Bytes, buffer_type : Bytes) -> UInt32 = "NetGetJoinInformation"
+pub extern "C" fn net_get_join_information_sys(
+  lp_server : UInt64,
+  lp_name_buffer : Bytes,
+  buffer_type : Bytes,
+) -> UInt32 = "NetGetJoinInformation"
 
 ///|
 /// Win32 API `NetGetJoinableOUs` (`NETAPI32.dll`).
@@ -173,7 +224,14 @@ pub extern "C" fn net_get_join_information_sys(lp_server : UInt64, lp_name_buffe
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netgetjoinableous>
 #cfg(platform="windows")
 #borrow(ou_count, o_us)
-pub extern "C" fn net_get_joinable_o_us(lp_server : UInt64, lp_domain : UInt64, lp_account : UInt64, lp_password : UInt64, ou_count : Bytes, o_us : Bytes) -> UInt32 = "NetGetJoinableOUs"
+pub extern "C" fn net_get_joinable_o_us(
+  lp_server : UInt64,
+  lp_domain : UInt64,
+  lp_account : UInt64,
+  lp_password : UInt64,
+  ou_count : Bytes,
+  o_us : Bytes,
+) -> UInt32 = "NetGetJoinableOUs"
 
 ///|
 /// Win32 API `NetJoinDomain` (`NETAPI32.dll`).
@@ -185,7 +243,14 @@ pub extern "C" fn net_get_joinable_o_us(lp_server : UInt64, lp_domain : UInt64, 
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netjoindomain>
 #cfg(platform="windows")
-pub extern "C" fn net_join_domain(lp_server : UInt64, lp_domain : UInt64, lp_machine_account_ou : UInt64, lp_account : UInt64, lp_password : UInt64, f_join_options : UInt32) -> UInt32 = "NetJoinDomain"
+pub extern "C" fn net_join_domain(
+  lp_server : UInt64,
+  lp_domain : UInt64,
+  lp_machine_account_ou : UInt64,
+  lp_account : UInt64,
+  lp_password : UInt64,
+  f_join_options : UInt32,
+) -> UInt32 = "NetJoinDomain"
 
 ///|
 /// Win32 API `NetProvisionComputerAccount` (`NETAPI32.dll`).
@@ -199,7 +264,16 @@ pub extern "C" fn net_join_domain(lp_server : UInt64, lp_domain : UInt64, lp_mac
 /// - `p_provision_text_data`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netprovisioncomputeraccount>
 #cfg(platform="windows")
-pub extern "C" fn net_provision_computer_account(lp_domain : UInt64, lp_machine_name : UInt64, lp_machine_account_ou : UInt64, lp_dc_name : UInt64, dw_options : UInt32, p_provision_bin_data : UInt64, pdw_provision_bin_data_size : UInt64, p_provision_text_data : UInt64) -> UInt32 = "NetProvisionComputerAccount"
+pub extern "C" fn net_provision_computer_account(
+  lp_domain : UInt64,
+  lp_machine_name : UInt64,
+  lp_machine_account_ou : UInt64,
+  lp_dc_name : UInt64,
+  dw_options : UInt32,
+  p_provision_bin_data : UInt64,
+  pdw_provision_bin_data_size : UInt64,
+  p_provision_text_data : UInt64,
+) -> UInt32 = "NetProvisionComputerAccount"
 
 ///|
 /// Win32 API `NetRemoveAlternateComputerName` (`NETAPI32.dll`).
@@ -210,7 +284,13 @@ pub extern "C" fn net_provision_computer_account(lp_domain : UInt64, lp_machine_
 /// - `domain_account_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netremovealternatecomputername>
 #cfg(platform="windows")
-pub extern "C" fn net_remove_alternate_computer_name(server : UInt64, alternate_name : UInt64, domain_account : UInt64, domain_account_password : UInt64, reserved : UInt32) -> UInt32 = "NetRemoveAlternateComputerName"
+pub extern "C" fn net_remove_alternate_computer_name(
+  server : UInt64,
+  alternate_name : UInt64,
+  domain_account : UInt64,
+  domain_account_password : UInt64,
+  reserved : UInt32,
+) -> UInt32 = "NetRemoveAlternateComputerName"
 
 ///|
 /// Win32 API `NetRenameMachineInDomain` (`NETAPI32.dll`).
@@ -221,7 +301,13 @@ pub extern "C" fn net_remove_alternate_computer_name(server : UInt64, alternate_
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netrenamemachineindomain>
 #cfg(platform="windows")
-pub extern "C" fn net_rename_machine_in_domain(lp_server : UInt64, lp_new_machine_name : UInt64, lp_account : UInt64, lp_password : UInt64, f_rename_options : UInt32) -> UInt32 = "NetRenameMachineInDomain"
+pub extern "C" fn net_rename_machine_in_domain(
+  lp_server : UInt64,
+  lp_new_machine_name : UInt64,
+  lp_account : UInt64,
+  lp_password : UInt64,
+  f_rename_options : UInt32,
+) -> UInt32 = "NetRenameMachineInDomain"
 
 ///|
 /// Win32 API `NetRequestOfflineDomainJoin` (`NETAPI32.dll`).
@@ -230,7 +316,12 @@ pub extern "C" fn net_rename_machine_in_domain(lp_server : UInt64, lp_new_machin
 /// - `lp_windows_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netrequestofflinedomainjoin>
 #cfg(platform="windows")
-pub extern "C" fn net_request_offline_domain_join(p_provision_bin_data : UInt64, cb_provision_bin_data_size : UInt32, dw_options : UInt32, lp_windows_path : UInt64) -> UInt32 = "NetRequestOfflineDomainJoin"
+pub extern "C" fn net_request_offline_domain_join(
+  p_provision_bin_data : UInt64,
+  cb_provision_bin_data_size : UInt32,
+  dw_options : UInt32,
+  lp_windows_path : UInt64,
+) -> UInt32 = "NetRequestOfflineDomainJoin"
 
 ///|
 /// Win32 API `NetRequestProvisioningPackageInstall` (`NETAPI32.dll`).
@@ -240,7 +331,13 @@ pub extern "C" fn net_request_offline_domain_join(p_provision_bin_data : UInt64,
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netrequestprovisioningpackageinstall>
 #cfg(platform="windows")
-pub extern "C" fn net_request_provisioning_package_install(p_package_bin_data : UInt64, dw_package_bin_data_size : UInt32, dw_provision_options : UInt32, lp_windows_path : UInt64, pv_reserved : UInt64) -> UInt32 = "NetRequestProvisioningPackageInstall"
+pub extern "C" fn net_request_provisioning_package_install(
+  p_package_bin_data : UInt64,
+  dw_package_bin_data_size : UInt32,
+  dw_provision_options : UInt32,
+  lp_windows_path : UInt64,
+  pv_reserved : UInt64,
+) -> UInt32 = "NetRequestProvisioningPackageInstall"
 
 ///|
 /// Win32 API `NetSetPrimaryComputerName` (`NETAPI32.dll`).
@@ -251,7 +348,13 @@ pub extern "C" fn net_request_provisioning_package_install(p_package_bin_data : 
 /// - `domain_account_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netsetprimarycomputername>
 #cfg(platform="windows")
-pub extern "C" fn net_set_primary_computer_name(server : UInt64, primary_name : UInt64, domain_account : UInt64, domain_account_password : UInt64, reserved : UInt32) -> UInt32 = "NetSetPrimaryComputerName"
+pub extern "C" fn net_set_primary_computer_name(
+  server : UInt64,
+  primary_name : UInt64,
+  domain_account : UInt64,
+  domain_account_password : UInt64,
+  reserved : UInt32,
+) -> UInt32 = "NetSetPrimaryComputerName"
 
 ///|
 /// Win32 API `NetUnjoinDomain` (`NETAPI32.dll`).
@@ -261,7 +364,12 @@ pub extern "C" fn net_set_primary_computer_name(server : UInt64, primary_name : 
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netunjoindomain>
 #cfg(platform="windows")
-pub extern "C" fn net_unjoin_domain_sys(lp_server : UInt64, lp_account : UInt64, lp_password : UInt64, f_unjoin_options : UInt32) -> UInt32 = "NetUnjoinDomain"
+pub extern "C" fn net_unjoin_domain_sys(
+  lp_server : UInt64,
+  lp_account : UInt64,
+  lp_password : UInt64,
+  f_unjoin_options : UInt32,
+) -> UInt32 = "NetUnjoinDomain"
 
 ///|
 /// Win32 API `NetValidateName` (`NETAPI32.dll`).
@@ -272,12 +380,22 @@ pub extern "C" fn net_unjoin_domain_sys(lp_server : UInt64, lp_account : UInt64,
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netvalidatename>
 #cfg(platform="windows")
-pub extern "C" fn net_validate_name(lp_server : UInt64, lp_name : UInt64, lp_account : UInt64, lp_password : UInt64, name_type : Int32) -> UInt32 = "NetValidateName"
+pub extern "C" fn net_validate_name(
+  lp_server : UInt64,
+  lp_name : UInt64,
+  lp_account : UInt64,
+  lp_password : UInt64,
+  name_type : Int32,
+) -> UInt32 = "NetValidateName"
 
 ///|
 #cfg(platform="windows")
 #borrow(lp_name_buffer, buffer_type)
-extern "C" fn net_get_join_information_out_ffi(lp_server : UInt64, lp_name_buffer : FixedArray[Byte], buffer_type : FixedArray[Byte]) -> UInt32 = "NetGetJoinInformation"
+extern "C" fn net_get_join_information_out_ffi(
+  lp_server : UInt64,
+  lp_name_buffer : FixedArray[Byte],
+  buffer_type : FixedArray[Byte],
+) -> UInt32 = "NetGetJoinInformation"
 
 ///|
 /// `NetGetJoinInformation` (`NETAPI32.dll`), idiomatic form of the raw `net_get_join_information_sys`.
@@ -291,8 +409,16 @@ pub fn net_get_join_information(server? : String) -> (UInt32, UInt64, Int32) {
   defer @Win32Runtime.keep_alive_opt(server_w)
   let name_buffer_out = FixedArray::make(8, b'\x00')
   let buffer_type_out = FixedArray::make(8, b'\x00')
-  let r = net_get_join_information_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(server_w), name_buffer_out, buffer_type_out)
-  (r, @Win32Runtime.read_u64_le_fixed(name_buffer_out, 0), @Win32Runtime.read_i32_le_fixed(buffer_type_out, 0))
+  let r = net_get_join_information_out_ffi(
+    @Win32Runtime.wide_cstr_ptr_opt(server_w),
+    name_buffer_out,
+    buffer_type_out,
+  )
+  (
+    r,
+    @Win32Runtime.read_u64_le_fixed(name_buffer_out, 0),
+    @Win32Runtime.read_i32_le_fixed(buffer_type_out, 0),
+  )
 }
 
 ///|
@@ -308,23 +434,37 @@ pub fn net_get_join_information(server? : String) -> (UInt32, UInt64, Int32) {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netunjoindomain>
 #cfg(platform="windows")
-pub fn net_unjoin_domain(unjoin_options : UInt32, server? : String, account? : String, password? : String) -> UInt32 {
+pub fn net_unjoin_domain(
+  unjoin_options : UInt32,
+  server? : String,
+  account? : String,
+  password? : String,
+) -> UInt32 {
   let server_w = server.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(server_w)
   let account_w = account.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(account_w)
   let password_w = password.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(password_w)
-  net_unjoin_domain_sys(@Win32Runtime.wide_cstr_ptr_opt(server_w), @Win32Runtime.wide_cstr_ptr_opt(account_w), @Win32Runtime.wide_cstr_ptr_opt(password_w), unjoin_options)
+  net_unjoin_domain_sys(
+    @Win32Runtime.wide_cstr_ptr_opt(server_w),
+    @Win32Runtime.wide_cstr_ptr_opt(account_w),
+    @Win32Runtime.wide_cstr_ptr_opt(password_w),
+    unjoin_options,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn net_unjoin_domain(unjoin_options : UInt32, server? : String, account? : String, password? : String) -> UInt32 {
+pub fn net_unjoin_domain(
+  unjoin_options : UInt32,
+  server? : String,
+  account? : String,
+  password? : String,
+) -> UInt32 {
   ignore(server)
   ignore(account)
   ignore(password)
   ignore(unjoin_options)
   0U
 }
-

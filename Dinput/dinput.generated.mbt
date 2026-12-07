@@ -11,5 +11,10 @@ pub const WIN32_PACKAGE : String = "Dinput"
 /// - `ppv_out`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(riidltf, ppv_out)
-pub extern "C" fn direct_input8_create(hinst : UInt64, dw_version : UInt32, riidltf : Bytes, ppv_out : Bytes, punk_outer : UInt64) -> Int32 = "DirectInput8Create"
-
+pub extern "C" fn direct_input8_create(
+  hinst : UInt64,
+  dw_version : UInt32,
+  riidltf : Bytes,
+  ppv_out : Bytes,
+  punk_outer : UInt64,
+) -> Int32 = "DirectInput8Create"

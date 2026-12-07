@@ -9,225 +9,291 @@ pub const WIN32_PACKAGE : String = "Virtdisk"
 /// `sizeof(COMPACT_VIRTUAL_DISK_PARAMETERS)` (x64 bytes).
 /// Contains virtual hard disk (VHD) compacting parameters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-compact_virtual_disk_parameters>
-pub const SIZEOF_COMPACT_VIRTUAL_DISK_PARAMETERS : Int = 8
+pub const SIZEOF_COMPACT_VIRTUAL_DISK_PARAMETERS : Int32 = 8
+
 ///|
 /// `sizeof(EXPAND_VIRTUAL_DISK_PARAMETERS)` (x64 bytes).
 /// Contains virtual disk expansion request parameters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-expand_virtual_disk_parameters>
-pub const SIZEOF_EXPAND_VIRTUAL_DISK_PARAMETERS : Int = 16
+pub const SIZEOF_EXPAND_VIRTUAL_DISK_PARAMETERS : Int32 = 16
+
 ///|
 /// `sizeof(GET_VIRTUAL_DISK_INFO)` (x64 bytes).
 /// Contains virtual hard disk (VHD) information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-get_virtual_disk_info>
-pub const SIZEOF_GET_VIRTUAL_DISK_INFO : Int = 32
+pub const SIZEOF_GET_VIRTUAL_DISK_INFO : Int32 = 32
+
 ///|
 /// `sizeof(MERGE_VIRTUAL_DISK_PARAMETERS)` (x64 bytes).
 /// Contains virtual hard disk (VHD) merge request parameters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-merge_virtual_disk_parameters>
-pub const SIZEOF_MERGE_VIRTUAL_DISK_PARAMETERS : Int = 12
+pub const SIZEOF_MERGE_VIRTUAL_DISK_PARAMETERS : Int32 = 12
+
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
 /// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
-pub const SIZEOF_OVERLAPPED : Int = 32
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
 ///|
 /// `sizeof(RESIZE_VIRTUAL_DISK_PARAMETERS)` (x64 bytes).
 /// Contains the parameters for a ResizeVirtualDisk function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-resize_virtual_disk_parameters>
-pub const SIZEOF_RESIZE_VIRTUAL_DISK_PARAMETERS : Int = 16
+pub const SIZEOF_RESIZE_VIRTUAL_DISK_PARAMETERS : Int32 = 16
+
 ///|
 /// `sizeof(VIRTUAL_DISK_PROGRESS)` (x64 bytes).
 /// Contains the progress and result data for the current virtual hard disk (VHD) operation, used by the GetVirtualDiskOperationProgress function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-virtual_disk_progress>
-pub const SIZEOF_VIRTUAL_DISK_PROGRESS : Int = 24
+pub const SIZEOF_VIRTUAL_DISK_PROGRESS : Int32 = 24
 
 ///|
 /// `offsetof(COMPACT_VIRTUAL_DISK_PARAMETERS, Version)` (x64 bytes).
-pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Version : Int = 0
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
 ///|
 /// `offsetof(COMPACT_VIRTUAL_DISK_PARAMETERS, Anonymous)` (x64 bytes).
-pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Anonymous : Int = 4
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 4
+
 ///|
 /// `offsetof(COMPACT_VIRTUAL_DISK_PARAMETERS, Reserved)` (x64 bytes).
-pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Reserved : Int = 4
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Reserved : Int32 = 4
+
 ///|
 /// `offsetof(COMPACT_VIRTUAL_DISK_PARAMETERS, Version1)` (x64 bytes).
-pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Version1 : Int = 4
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Version1 : Int32 = 4
+
 ///|
 /// `offsetof(EXPAND_VIRTUAL_DISK_PARAMETERS, Version)` (x64 bytes).
-pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Version : Int = 0
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
 ///|
 /// `offsetof(EXPAND_VIRTUAL_DISK_PARAMETERS, Anonymous)` (x64 bytes).
-pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Anonymous : Int = 8
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(EXPAND_VIRTUAL_DISK_PARAMETERS, NewSize)` (x64 bytes).
-pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_NewSize : Int = 8
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_NewSize : Int32 = 8
+
 ///|
 /// `offsetof(EXPAND_VIRTUAL_DISK_PARAMETERS, Version1)` (x64 bytes).
-pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Version1 : Int = 8
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Version1 : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, Version)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_Version : Int = 0
+pub const OFF_GET_VIRTUAL_DISK_INFO_Version : Int32 = 0
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, Anonymous)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_Anonymous : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, ChangeTrackingState)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_ChangeTrackingState : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_ChangeTrackingState : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, Enabled)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_Enabled : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_Enabled : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, FragmentationPercentage)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_FragmentationPercentage : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_FragmentationPercentage : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, Identifier)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_Identifier : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_Identifier : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, Is4kAligned)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_Is4kAligned : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_Is4kAligned : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, IsLoaded)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_IsLoaded : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_IsLoaded : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, LogicalSectorSize)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_LogicalSectorSize : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_LogicalSectorSize : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, ParentIdentifier)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_ParentIdentifier : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentIdentifier : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, ParentLocation)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_ParentLocation : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentLocation : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, ParentResolved)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_ParentResolved : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentResolved : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, ParentTimestamp)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_ParentTimestamp : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentTimestamp : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, PhysicalDisk)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalDisk : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalDisk : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, ProviderSubtype)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_ProviderSubtype : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_ProviderSubtype : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, Size)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_Size : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_Size : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, SmallestSafeVirtualSize)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_SmallestSafeVirtualSize : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_SmallestSafeVirtualSize : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, VhdPhysicalSectorSize)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_VhdPhysicalSectorSize : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_VhdPhysicalSectorSize : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, VirtualDiskId)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualDiskId : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualDiskId : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, VirtualSize)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualSize : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualSize : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, VirtualStorageType)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualStorageType : Int = 8
+pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualStorageType : Int32 = 8
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, NewerChanges)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_NewerChanges : Int = 12
+pub const OFF_GET_VIRTUAL_DISK_INFO_NewerChanges : Int32 = 12
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, ParentLocationBuffer)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int = 12
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int32 = 12
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, PhysicalSectorSize)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalSectorSize : Int = 12
+pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalSectorSize : Int32 = 12
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, IsRemote)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_IsRemote : Int = 16
+pub const OFF_GET_VIRTUAL_DISK_INFO_IsRemote : Int32 = 16
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, MostRecentId)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_MostRecentId : Int = 16
+pub const OFF_GET_VIRTUAL_DISK_INFO_MostRecentId : Int32 = 16
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, PhysicalSize)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalSize : Int = 16
+pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalSize : Int32 = 16
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, BlockSize)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_BlockSize : Int = 24
+pub const OFF_GET_VIRTUAL_DISK_INFO_BlockSize : Int32 = 24
+
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, SectorSize)` (x64 bytes).
-pub const OFF_GET_VIRTUAL_DISK_INFO_SectorSize : Int = 28
+pub const OFF_GET_VIRTUAL_DISK_INFO_SectorSize : Int32 = 28
+
 ///|
 /// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, Version)` (x64 bytes).
-pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version : Int = 0
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
 ///|
 /// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, Anonymous)` (x64 bytes).
-pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int = 4
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 4
+
 ///|
 /// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, MergeDepth)` (x64 bytes).
-pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeDepth : Int = 4
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeDepth : Int32 = 4
+
 ///|
 /// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, MergeSourceDepth)` (x64 bytes).
-pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeSourceDepth : Int = 4
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeSourceDepth : Int32 = 4
+
 ///|
 /// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, Version1)` (x64 bytes).
-pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version1 : Int = 4
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version1 : Int32 = 4
+
 ///|
 /// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, Version2)` (x64 bytes).
-pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version2 : Int = 4
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version2 : Int32 = 4
+
 ///|
 /// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, MergeTargetDepth)` (x64 bytes).
-pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeTargetDepth : Int = 8
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeTargetDepth : Int32 = 8
+
 ///|
 /// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
-pub const OFF_OVERLAPPED_Internal : Int = 0
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
 ///|
 /// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
-pub const OFF_OVERLAPPED_InternalHigh : Int = 8
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
 ///|
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
-pub const OFF_OVERLAPPED_Anonymous : Int = 16
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
 ///|
 /// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
-pub const OFF_OVERLAPPED_Offset : Int = 16
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
 ///|
 /// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
-pub const OFF_OVERLAPPED_Pointer : Int = 16
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
+
 ///|
 /// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
-pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
 ///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
-pub const OFF_OVERLAPPED_hEvent : Int = 24
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
 ///|
 /// `offsetof(RESIZE_VIRTUAL_DISK_PARAMETERS, Version)` (x64 bytes).
-pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Version : Int = 0
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
 ///|
 /// `offsetof(RESIZE_VIRTUAL_DISK_PARAMETERS, Anonymous)` (x64 bytes).
-pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int = 8
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(RESIZE_VIRTUAL_DISK_PARAMETERS, NewSize)` (x64 bytes).
-pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_NewSize : Int = 8
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_NewSize : Int32 = 8
+
 ///|
 /// `offsetof(RESIZE_VIRTUAL_DISK_PARAMETERS, Version1)` (x64 bytes).
-pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Version1 : Int = 8
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Version1 : Int32 = 8
+
 ///|
 /// `offsetof(VIRTUAL_DISK_PROGRESS, OperationStatus)` (x64 bytes).
-pub const OFF_VIRTUAL_DISK_PROGRESS_OperationStatus : Int = 0
+pub const OFF_VIRTUAL_DISK_PROGRESS_OperationStatus : Int32 = 0
+
 ///|
 /// `offsetof(VIRTUAL_DISK_PROGRESS, CurrentValue)` (x64 bytes).
-pub const OFF_VIRTUAL_DISK_PROGRESS_CurrentValue : Int = 8
+pub const OFF_VIRTUAL_DISK_PROGRESS_CurrentValue : Int32 = 8
+
 ///|
 /// `offsetof(VIRTUAL_DISK_PROGRESS, CompletionValue)` (x64 bytes).
-pub const OFF_VIRTUAL_DISK_PROGRESS_CompletionValue : Int = 16
+pub const OFF_VIRTUAL_DISK_PROGRESS_CompletionValue : Int32 = 16
 
 ///|
 /// Fixed inline array length of `GET_VIRTUAL_DISK_INFO.MostRecentId`.
-pub const LEN_GET_VIRTUAL_DISK_INFO_MostRecentId : Int = 1
+pub const LEN_GET_VIRTUAL_DISK_INFO_MostRecentId : Int32 = 1
+
 ///|
 /// Element byte size of `GET_VIRTUAL_DISK_INFO.MostRecentId`.
-pub const ELEM_SIZE_GET_VIRTUAL_DISK_INFO_MostRecentId : Int = 2
+pub const ELEM_SIZE_GET_VIRTUAL_DISK_INFO_MostRecentId : Int32 = 2
+
 ///|
 /// Fixed inline array length of `GET_VIRTUAL_DISK_INFO.ParentLocationBuffer`.
-pub const LEN_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int = 1
+pub const LEN_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int32 = 1
+
 ///|
 /// Element byte size of `GET_VIRTUAL_DISK_INFO.ParentLocationBuffer`.
-pub const ELEM_SIZE_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int = 2
+pub const ELEM_SIZE_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int32 = 2
 
 ///|
 /// Win32 API `AddVirtualDiskParent` (`VirtDisk.dll`).
@@ -235,14 +301,19 @@ pub const ELEM_SIZE_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int = 2
 /// - `parent_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-addvirtualdiskparent>
 #cfg(platform="windows")
-pub extern "C" fn add_virtual_disk_parent(virtual_disk_handle : UInt64, parent_path : UInt64) -> UInt32 = "AddVirtualDiskParent"
+pub extern "C" fn add_virtual_disk_parent(
+  virtual_disk_handle : UInt64,
+  parent_path : UInt64,
+) -> UInt32 = "AddVirtualDiskParent"
 
 ///|
 /// Win32 API `BreakMirrorVirtualDisk` (`VirtDisk.dll`).
 /// Breaks a previously initiated mirror operation and sets the mirror to be the active virtual disk.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-breakmirrorvirtualdisk>
 #cfg(platform="windows")
-pub extern "C" fn break_mirror_virtual_disk(virtual_disk_handle : UInt64) -> UInt32 = "BreakMirrorVirtualDisk"
+pub extern "C" fn break_mirror_virtual_disk(
+  virtual_disk_handle : UInt64,
+) -> UInt32 = "BreakMirrorVirtualDisk"
 
 ///|
 /// Win32 API `CompactVirtualDisk` (`VirtDisk.dll`).
@@ -251,12 +322,19 @@ pub extern "C" fn break_mirror_virtual_disk(virtual_disk_handle : UInt64) -> UIn
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-compactvirtualdisk>
 #cfg(platform="windows")
-pub extern "C" fn compact_virtual_disk(virtual_disk_handle : UInt64, flags : Int32, parameters : UInt64, overlapped : UInt64) -> UInt32 = "CompactVirtualDisk"
+pub extern "C" fn compact_virtual_disk(
+  virtual_disk_handle : UInt64,
+  flags : Int32,
+  parameters : UInt64,
+  overlapped : UInt64,
+) -> UInt32 = "CompactVirtualDisk"
 
 ///|
 /// Win32 API `CompleteForkVirtualDisk` (`VirtDisk.dll`).
 #cfg(platform="windows")
-pub extern "C" fn complete_fork_virtual_disk(virtual_disk_handle : UInt64) -> UInt32 = "CompleteForkVirtualDisk"
+pub extern "C" fn complete_fork_virtual_disk(
+  virtual_disk_handle : UInt64,
+) -> UInt32 = "CompleteForkVirtualDisk"
 
 ///|
 /// Win32 API `DeleteVirtualDiskMetadata` (`VirtDisk.dll`).
@@ -265,14 +343,21 @@ pub extern "C" fn complete_fork_virtual_disk(virtual_disk_handle : UInt64) -> UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-deletevirtualdiskmetadata>
 #cfg(platform="windows")
 #borrow(item)
-pub extern "C" fn delete_virtual_disk_metadata(virtual_disk_handle : UInt64, item : Bytes) -> UInt32 = "DeleteVirtualDiskMetadata"
+pub extern "C" fn delete_virtual_disk_metadata(
+  virtual_disk_handle : UInt64,
+  item : Bytes,
+) -> UInt32 = "DeleteVirtualDiskMetadata"
 
 ///|
 /// Win32 API `DetachVirtualDisk` (`VirtDisk.dll`).
 /// Detaches a virtual hard disk (VHD) or CD or DVD image file (ISO) by locating an appropriate virtual disk provider to accomplish the operation.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-detachvirtualdisk>
 #cfg(platform="windows")
-pub extern "C" fn detach_virtual_disk(virtual_disk_handle : UInt64, flags : Int32, provider_specific_flags : UInt32) -> UInt32 = "DetachVirtualDisk"
+pub extern "C" fn detach_virtual_disk(
+  virtual_disk_handle : UInt64,
+  flags : Int32,
+  provider_specific_flags : UInt32,
+) -> UInt32 = "DetachVirtualDisk"
 
 ///|
 /// Win32 API `EnumerateVirtualDiskMetadata` (`VirtDisk.dll`).
@@ -282,7 +367,11 @@ pub extern "C" fn detach_virtual_disk(virtual_disk_handle : UInt64, flags : Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-enumeratevirtualdiskmetadata>
 #cfg(platform="windows")
 #borrow(number_of_items, items)
-pub extern "C" fn enumerate_virtual_disk_metadata(virtual_disk_handle : UInt64, number_of_items : Bytes, items : Bytes) -> UInt32 = "EnumerateVirtualDiskMetadata"
+pub extern "C" fn enumerate_virtual_disk_metadata(
+  virtual_disk_handle : UInt64,
+  number_of_items : Bytes,
+  items : Bytes,
+) -> UInt32 = "EnumerateVirtualDiskMetadata"
 
 ///|
 /// Win32 API `ExpandVirtualDisk` (`VirtDisk.dll`).
@@ -292,7 +381,12 @@ pub extern "C" fn enumerate_virtual_disk_metadata(virtual_disk_handle : UInt64, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-expandvirtualdisk>
 #cfg(platform="windows")
 #borrow(parameters)
-pub extern "C" fn expand_virtual_disk(virtual_disk_handle : UInt64, flags : Int32, parameters : Bytes, overlapped : UInt64) -> UInt32 = "ExpandVirtualDisk"
+pub extern "C" fn expand_virtual_disk(
+  virtual_disk_handle : UInt64,
+  flags : Int32,
+  parameters : Bytes,
+  overlapped : UInt64,
+) -> UInt32 = "ExpandVirtualDisk"
 
 ///|
 /// Win32 API `GetAllAttachedVirtualDiskPhysicalPaths` (`VirtDisk.dll`).
@@ -300,7 +394,10 @@ pub extern "C" fn expand_virtual_disk(virtual_disk_handle : UInt64, flags : Int3
 /// - `paths_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(paths_buffer_size_in_bytes)
-pub extern "C" fn get_all_attached_virtual_disk_physical_paths(paths_buffer_size_in_bytes : Bytes, paths_buffer : UInt64) -> UInt32 = "GetAllAttachedVirtualDiskPhysicalPaths"
+pub extern "C" fn get_all_attached_virtual_disk_physical_paths(
+  paths_buffer_size_in_bytes : Bytes,
+  paths_buffer : UInt64,
+) -> UInt32 = "GetAllAttachedVirtualDiskPhysicalPaths"
 
 ///|
 /// Win32 API `GetVirtualDiskInformation` (`VirtDisk.dll`).
@@ -311,7 +408,12 @@ pub extern "C" fn get_all_attached_virtual_disk_physical_paths(paths_buffer_size
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskinformation>
 #cfg(platform="windows")
 #borrow(virtual_disk_info_size, virtual_disk_info)
-pub extern "C" fn get_virtual_disk_information(virtual_disk_handle : UInt64, virtual_disk_info_size : Bytes, virtual_disk_info : Bytes, size_used : UInt64) -> UInt32 = "GetVirtualDiskInformation"
+pub extern "C" fn get_virtual_disk_information(
+  virtual_disk_handle : UInt64,
+  virtual_disk_info_size : Bytes,
+  virtual_disk_info : Bytes,
+  size_used : UInt64,
+) -> UInt32 = "GetVirtualDiskInformation"
 
 ///|
 /// Win32 API `GetVirtualDiskMetadata` (`VirtDisk.dll`).
@@ -322,7 +424,12 @@ pub extern "C" fn get_virtual_disk_information(virtual_disk_handle : UInt64, vir
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskmetadata>
 #cfg(platform="windows")
 #borrow(item, meta_data_size)
-pub extern "C" fn get_virtual_disk_metadata(virtual_disk_handle : UInt64, item : Bytes, meta_data_size : Bytes, meta_data : UInt64) -> UInt32 = "GetVirtualDiskMetadata"
+pub extern "C" fn get_virtual_disk_metadata(
+  virtual_disk_handle : UInt64,
+  item : Bytes,
+  meta_data_size : Bytes,
+  meta_data : UInt64,
+) -> UInt32 = "GetVirtualDiskMetadata"
 
 ///|
 /// Win32 API `GetVirtualDiskOperationProgress` (`VirtDisk.dll`).
@@ -332,7 +439,11 @@ pub extern "C" fn get_virtual_disk_metadata(virtual_disk_handle : UInt64, item :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskoperationprogress>
 #cfg(platform="windows")
 #borrow(progress)
-pub extern "C" fn get_virtual_disk_operation_progress(virtual_disk_handle : UInt64, overlapped : UInt64, progress : Bytes) -> UInt32 = "GetVirtualDiskOperationProgress"
+pub extern "C" fn get_virtual_disk_operation_progress(
+  virtual_disk_handle : UInt64,
+  overlapped : UInt64,
+  progress : Bytes,
+) -> UInt32 = "GetVirtualDiskOperationProgress"
 
 ///|
 /// Win32 API `GetVirtualDiskPhysicalPath` (`VirtDisk.dll`).
@@ -342,7 +453,11 @@ pub extern "C" fn get_virtual_disk_operation_progress(virtual_disk_handle : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskphysicalpath>
 #cfg(platform="windows")
 #borrow(disk_path_size_in_bytes)
-pub extern "C" fn get_virtual_disk_physical_path(virtual_disk_handle : UInt64, disk_path_size_in_bytes : Bytes, disk_path : UInt64) -> UInt32 = "GetVirtualDiskPhysicalPath"
+pub extern "C" fn get_virtual_disk_physical_path(
+  virtual_disk_handle : UInt64,
+  disk_path_size_in_bytes : Bytes,
+  disk_path : UInt64,
+) -> UInt32 = "GetVirtualDiskPhysicalPath"
 
 ///|
 /// Win32 API `MergeVirtualDisk` (`VirtDisk.dll`).
@@ -352,7 +467,12 @@ pub extern "C" fn get_virtual_disk_physical_path(virtual_disk_handle : UInt64, d
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-mergevirtualdisk>
 #cfg(platform="windows")
 #borrow(parameters)
-pub extern "C" fn merge_virtual_disk(virtual_disk_handle : UInt64, flags : Int32, parameters : Bytes, overlapped : UInt64) -> UInt32 = "MergeVirtualDisk"
+pub extern "C" fn merge_virtual_disk(
+  virtual_disk_handle : UInt64,
+  flags : Int32,
+  parameters : Bytes,
+  overlapped : UInt64,
+) -> UInt32 = "MergeVirtualDisk"
 
 ///|
 /// Win32 API `ResizeVirtualDisk` (`VirtDisk.dll`).
@@ -362,7 +482,12 @@ pub extern "C" fn merge_virtual_disk(virtual_disk_handle : UInt64, flags : Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-resizevirtualdisk>
 #cfg(platform="windows")
 #borrow(parameters)
-pub extern "C" fn resize_virtual_disk(virtual_disk_handle : UInt64, flags : Int32, parameters : Bytes, overlapped : UInt64) -> UInt32 = "ResizeVirtualDisk"
+pub extern "C" fn resize_virtual_disk(
+  virtual_disk_handle : UInt64,
+  flags : Int32,
+  parameters : Bytes,
+  overlapped : UInt64,
+) -> UInt32 = "ResizeVirtualDisk"
 
 ///|
 /// Win32 API `SetVirtualDiskMetadata` (`VirtDisk.dll`).
@@ -372,5 +497,9 @@ pub extern "C" fn resize_virtual_disk(virtual_disk_handle : UInt64, flags : Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-setvirtualdiskmetadata>
 #cfg(platform="windows")
 #borrow(item)
-pub extern "C" fn set_virtual_disk_metadata(virtual_disk_handle : UInt64, item : Bytes, meta_data_size : UInt32, meta_data : UInt64) -> UInt32 = "SetVirtualDiskMetadata"
-
+pub extern "C" fn set_virtual_disk_metadata(
+  virtual_disk_handle : UInt64,
+  item : Bytes,
+  meta_data_size : UInt32,
+  meta_data : UInt64,
+) -> UInt32 = "SetVirtualDiskMetadata"

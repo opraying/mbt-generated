@@ -10,32 +10,50 @@ pub const WIN32_PACKAGE : String = "Playsoundapi"
 /// - `psz_sound`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `hmod`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn play_sound_a(psz_sound : UInt64, hmod : UInt64, fdw_sound : UInt32) -> Int32 = "PlaySoundA"
+pub extern "C" fn play_sound_a(
+  psz_sound : UInt64,
+  hmod : UInt64,
+  fdw_sound : UInt32,
+) -> Int32 = "PlaySoundA"
 
 ///|
 /// Win32 API `PlaySoundW` (`WINMM.dll`).
 /// - `psz_sound`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `hmod`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn play_sound_w(psz_sound : UInt64, hmod : UInt64, fdw_sound : UInt32) -> Int32 = "PlaySoundW"
+pub extern "C" fn play_sound_w(
+  psz_sound : UInt64,
+  hmod : UInt64,
+  fdw_sound : UInt32,
+) -> Int32 = "PlaySoundW"
 
 ///|
 /// Win32 API `sndPlaySoundA` (`WINMM.dll`).
 /// - `psz_sound`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn snd_play_sound_a(psz_sound : UInt64, fu_sound : UInt32) -> Int32 = "sndPlaySoundA"
+pub extern "C" fn snd_play_sound_a(
+  psz_sound : UInt64,
+  fu_sound : UInt32,
+) -> Int32 = "sndPlaySoundA"
 
 ///|
 /// Win32 API `sndPlaySoundW` (`WINMM.dll`).
 /// - `psz_sound`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn snd_play_sound_w(psz_sound : UInt64, fu_sound : UInt32) -> Int32 = "sndPlaySoundW"
+pub extern "C" fn snd_play_sound_w(
+  psz_sound : UInt64,
+  fu_sound : UInt32,
+) -> Int32 = "sndPlaySoundW"
 
 ///|
 /// `PlaySoundW` (`WINMM.dll`), idiomatic form of the raw `play_sound_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn play_sound(fdw_sound : UInt32, sound? : String, hmod? : UInt64 = 0UL) -> Bool {
+pub fn play_sound(
+  fdw_sound : UInt32,
+  sound? : String,
+  hmod~ : UInt64 = 0UL,
+) -> Bool {
   let sound_w = sound.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(sound_w)
   play_sound_w(@Win32Runtime.wide_cstr_ptr_opt(sound_w), hmod, fdw_sound) != 0
@@ -43,7 +61,11 @@ pub fn play_sound(fdw_sound : UInt32, sound? : String, hmod? : UInt64 = 0UL) -> 
 
 ///|
 #cfg(not(platform="windows"))
-pub fn play_sound(fdw_sound : UInt32, sound? : String, hmod? : UInt64 = 0UL) -> Bool {
+pub fn play_sound(
+  fdw_sound : UInt32,
+  sound? : String,
+  hmod~ : UInt64 = 0UL,
+) -> Bool {
   ignore(sound)
   ignore(hmod)
   ignore(fdw_sound)
@@ -67,4 +89,3 @@ pub fn snd_play_sound(fu_sound : UInt32, sound? : String) -> Bool {
   ignore(fu_sound)
   false
 }
-

@@ -15,5 +15,10 @@ pub const WIN32_PACKAGE : String = "Securityappcontainer"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securityappcontainer/nf-securityappcontainer-getappcontainernamedobjectpath>
 #cfg(platform="windows")
 #borrow(return_length)
-pub extern "C" fn get_app_container_named_object_path(token : UInt64, app_container_sid : UInt64, object_path_length : UInt32, object_path : UInt64, return_length : Bytes) -> Int32 = "GetAppContainerNamedObjectPath"
-
+pub extern "C" fn get_app_container_named_object_path(
+  token : UInt64,
+  app_container_sid : UInt64,
+  object_path_length : UInt32,
+  object_path : UInt64,
+  return_length : Bytes,
+) -> Int32 = "GetAppContainerNamedObjectPath"

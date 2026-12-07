@@ -9,119 +9,153 @@ pub const WIN32_PACKAGE : String = "Processtopologyapi"
 /// `sizeof(GROUP_AFFINITY)` (x64 bytes).
 /// Represents a processor group-specific affinity, such as the affinity of a thread.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-group_affinity>
-pub const SIZEOF_GROUP_AFFINITY : Int = 16
+pub const SIZEOF_GROUP_AFFINITY : Int32 = 16
+
 ///|
 /// `sizeof(SYSTEM_CPU_SET_INFORMATION)` (x64 bytes).
 /// This structure is returned by GetSystemCpuSetInformation. It is used to enumerate the CPU Sets on the system and determine their current state.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_cpu_set_information>
-pub const SIZEOF_SYSTEM_CPU_SET_INFORMATION : Int = 32
+pub const SIZEOF_SYSTEM_CPU_SET_INFORMATION : Int32 = 32
 
 ///|
 /// `offsetof(GROUP_AFFINITY, Mask)` (x64 bytes).
-pub const OFF_GROUP_AFFINITY_Mask : Int = 0
+pub const OFF_GROUP_AFFINITY_Mask : Int32 = 0
+
 ///|
 /// `offsetof(GROUP_AFFINITY, Group)` (x64 bytes).
-pub const OFF_GROUP_AFFINITY_Group : Int = 8
+pub const OFF_GROUP_AFFINITY_Group : Int32 = 8
+
 ///|
 /// `offsetof(GROUP_AFFINITY, Reserved)` (x64 bytes).
-pub const OFF_GROUP_AFFINITY_Reserved : Int = 10
+pub const OFF_GROUP_AFFINITY_Reserved : Int32 = 10
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, Size)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_Size : Int = 0
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Size : Int32 = 0
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, Type)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_Type : Int = 4
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Type : Int32 = 4
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, Anonymous)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_Anonymous : Int = 8
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, CpuSet)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_CpuSet : Int = 8
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_CpuSet : Int32 = 8
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, Id)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_Id : Int = 8
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Id : Int32 = 8
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, Group)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_Group : Int = 12
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Group : Int32 = 12
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, LogicalProcessorIndex)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_LogicalProcessorIndex : Int = 14
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_LogicalProcessorIndex : Int32 = 14
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, CoreIndex)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_CoreIndex : Int = 15
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_CoreIndex : Int32 = 15
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, LastLevelCacheIndex)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_LastLevelCacheIndex : Int = 16
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_LastLevelCacheIndex : Int32 = 16
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, NumaNodeIndex)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_NumaNodeIndex : Int = 17
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_NumaNodeIndex : Int32 = 17
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, EfficiencyClass)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_EfficiencyClass : Int = 18
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_EfficiencyClass : Int32 = 18
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, AllFlags)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_AllFlags : Int = 19
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_AllFlags : Int32 = 19
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, Reserved)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_Reserved : Int = 20
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Reserved : Int32 = 20
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, SchedulingClass)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_SchedulingClass : Int = 20
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_SchedulingClass : Int32 = 20
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, AllocationTag)` (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_AllocationTag : Int = 24
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_AllocationTag : Int32 = 24
 
 ///|
 /// Fixed inline array length of `GROUP_AFFINITY.Reserved`.
-pub const LEN_GROUP_AFFINITY_Reserved : Int = 3
+pub const LEN_GROUP_AFFINITY_Reserved : Int32 = 3
+
 ///|
 /// Element byte size of `GROUP_AFFINITY.Reserved`.
-pub const ELEM_SIZE_GROUP_AFFINITY_Reserved : Int = 2
+pub const ELEM_SIZE_GROUP_AFFINITY_Reserved : Int32 = 2
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, Parked)` backing field (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_Parked : Int = 19
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Parked : Int32 = 19
+
 ///|
 /// Bit offset of `SYSTEM_CPU_SET_INFORMATION.Parked`.
-pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_Parked : Int = 0
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_Parked : Int32 = 0
+
 ///|
 /// Bit length of `SYSTEM_CPU_SET_INFORMATION.Parked`.
-pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_Parked : Int = 1
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_Parked : Int32 = 1
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, Allocated)` backing field (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_Allocated : Int = 19
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Allocated : Int32 = 19
+
 ///|
 /// Bit offset of `SYSTEM_CPU_SET_INFORMATION.Allocated`.
-pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_Allocated : Int = 1
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_Allocated : Int32 = 1
+
 ///|
 /// Bit length of `SYSTEM_CPU_SET_INFORMATION.Allocated`.
-pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_Allocated : Int = 1
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_Allocated : Int32 = 1
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, AllocatedToTargetProcess)` backing field (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_AllocatedToTargetProcess : Int = 19
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_AllocatedToTargetProcess : Int32 = 19
+
 ///|
 /// Bit offset of `SYSTEM_CPU_SET_INFORMATION.AllocatedToTargetProcess`.
-pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_AllocatedToTargetProcess : Int = 2
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_AllocatedToTargetProcess : Int32 = 2
+
 ///|
 /// Bit length of `SYSTEM_CPU_SET_INFORMATION.AllocatedToTargetProcess`.
-pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_AllocatedToTargetProcess : Int = 1
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_AllocatedToTargetProcess : Int32 = 1
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, RealTime)` backing field (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_RealTime : Int = 19
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_RealTime : Int32 = 19
+
 ///|
 /// Bit offset of `SYSTEM_CPU_SET_INFORMATION.RealTime`.
-pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_RealTime : Int = 3
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_RealTime : Int32 = 3
+
 ///|
 /// Bit length of `SYSTEM_CPU_SET_INFORMATION.RealTime`.
-pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_RealTime : Int = 1
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_RealTime : Int32 = 1
+
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, ReservedFlags)` backing field (x64 bytes).
-pub const OFF_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int = 19
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int32 = 19
+
 ///|
 /// Bit offset of `SYSTEM_CPU_SET_INFORMATION.ReservedFlags`.
-pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int = 4
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int32 = 4
+
 ///|
 /// Bit length of `SYSTEM_CPU_SET_INFORMATION.ReservedFlags`.
-pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int = 4
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int32 = 4
 
 ///|
 /// Win32 API `GetProcessDefaultCpuSetMasks` (`KERNEL32.dll`).
@@ -130,7 +164,12 @@ pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int = 4
 /// - `required_mask_count`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusetmasks>
 #cfg(platform="windows")
-pub extern "C" fn get_process_default_cpu_set_masks_sys(process : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetProcessDefaultCpuSetMasks"
+pub extern "C" fn get_process_default_cpu_set_masks_sys(
+  process : UInt64,
+  cpu_set_masks : UInt64,
+  cpu_set_mask_count : UInt16,
+  required_mask_count : UInt64,
+) -> Int32 = "GetProcessDefaultCpuSetMasks"
 
 ///|
 /// Win32 API `GetProcessDefaultCpuSets` (`KERNEL32.dll`).
@@ -140,7 +179,12 @@ pub extern "C" fn get_process_default_cpu_set_masks_sys(process : UInt64, cpu_se
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusets>
 #cfg(platform="windows")
 #borrow(required_id_count)
-pub extern "C" fn get_process_default_cpu_sets(process : UInt64, cpu_set_ids : UInt64, cpu_set_id_count : UInt32, required_id_count : Bytes) -> Int32 = "GetProcessDefaultCpuSets"
+pub extern "C" fn get_process_default_cpu_sets(
+  process : UInt64,
+  cpu_set_ids : UInt64,
+  cpu_set_id_count : UInt32,
+  required_id_count : Bytes,
+) -> Int32 = "GetProcessDefaultCpuSets"
 
 ///|
 /// Win32 API `GetProcessGroupAffinity` (`KERNEL32.dll`).
@@ -149,7 +193,11 @@ pub extern "C" fn get_process_default_cpu_sets(process : UInt64, cpu_set_ids : U
 /// - `group_array`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-getprocessgroupaffinity>
 #cfg(platform="windows")
-pub extern "C" fn get_process_group_affinity(h_process : UInt64, group_count : UInt64, group_array : UInt64) -> Int32 = "GetProcessGroupAffinity"
+pub extern "C" fn get_process_group_affinity(
+  h_process : UInt64,
+  group_count : UInt64,
+  group_array : UInt64,
+) -> Int32 = "GetProcessGroupAffinity"
 
 ///|
 /// Win32 API `GetSystemCpuSetInformation` (`KERNEL32.dll`).
@@ -160,7 +208,13 @@ pub extern "C" fn get_process_group_affinity(h_process : UInt64, group_count : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/ProcThread/getsystemcpusetinformation>
 #cfg(platform="windows")
 #borrow(returned_length)
-pub extern "C" fn get_system_cpu_set_information(information : UInt64, buffer_length : UInt32, returned_length : Bytes, process : UInt64, flags : UInt32) -> Int32 = "GetSystemCpuSetInformation"
+pub extern "C" fn get_system_cpu_set_information(
+  information : UInt64,
+  buffer_length : UInt32,
+  returned_length : Bytes,
+  process : UInt64,
+  flags : UInt32,
+) -> Int32 = "GetSystemCpuSetInformation"
 
 ///|
 /// Win32 API `GetThreadGroupAffinity` (`KERNEL32.dll`).
@@ -169,7 +223,10 @@ pub extern "C" fn get_system_cpu_set_information(information : UInt64, buffer_le
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-getthreadgroupaffinity>
 #cfg(platform="windows")
 #borrow(group_affinity)
-pub extern "C" fn get_thread_group_affinity(h_thread : UInt64, group_affinity : Bytes) -> Int32 = "GetThreadGroupAffinity"
+pub extern "C" fn get_thread_group_affinity(
+  h_thread : UInt64,
+  group_affinity : Bytes,
+) -> Int32 = "GetThreadGroupAffinity"
 
 ///|
 /// Win32 API `GetThreadSelectedCpuSetMasks` (`KERNEL32.dll`).
@@ -178,7 +235,12 @@ pub extern "C" fn get_thread_group_affinity(h_thread : UInt64, group_affinity : 
 /// - `required_mask_count`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusetmasks>
 #cfg(platform="windows")
-pub extern "C" fn get_thread_selected_cpu_set_masks_sys(thread : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetThreadSelectedCpuSetMasks"
+pub extern "C" fn get_thread_selected_cpu_set_masks_sys(
+  thread : UInt64,
+  cpu_set_masks : UInt64,
+  cpu_set_mask_count : UInt16,
+  required_mask_count : UInt64,
+) -> Int32 = "GetThreadSelectedCpuSetMasks"
 
 ///|
 /// Win32 API `GetThreadSelectedCpuSets` (`KERNEL32.dll`).
@@ -188,7 +250,12 @@ pub extern "C" fn get_thread_selected_cpu_set_masks_sys(thread : UInt64, cpu_set
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusets>
 #cfg(platform="windows")
 #borrow(required_id_count)
-pub extern "C" fn get_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : UInt64, cpu_set_id_count : UInt32, required_id_count : Bytes) -> Int32 = "GetThreadSelectedCpuSets"
+pub extern "C" fn get_thread_selected_cpu_sets(
+  thread : UInt64,
+  cpu_set_ids : UInt64,
+  cpu_set_id_count : UInt32,
+  required_id_count : Bytes,
+) -> Int32 = "GetThreadSelectedCpuSets"
 
 ///|
 /// Win32 API `ReleaseExclusiveCpuSets` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`).
@@ -203,7 +270,11 @@ pub extern "C" fn release_exclusive_cpu_sets_sys() -> Int32 = "ReleaseExclusiveC
 /// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessdefaultcpusetmasks>
 #cfg(platform="windows")
-pub extern "C" fn set_process_default_cpu_set_masks(process : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16) -> Int32 = "SetProcessDefaultCpuSetMasks"
+pub extern "C" fn set_process_default_cpu_set_masks(
+  process : UInt64,
+  cpu_set_masks : UInt64,
+  cpu_set_mask_count : UInt16,
+) -> Int32 = "SetProcessDefaultCpuSetMasks"
 
 ///|
 /// Win32 API `SetProcessDefaultCpuSets` (`KERNEL32.dll`).
@@ -211,7 +282,11 @@ pub extern "C" fn set_process_default_cpu_set_masks(process : UInt64, cpu_set_ma
 /// - `cpu_set_ids`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessdefaultcpusets>
 #cfg(platform="windows")
-pub extern "C" fn set_process_default_cpu_sets(process : UInt64, cpu_set_ids : UInt64, cpu_set_id_count : UInt32) -> Int32 = "SetProcessDefaultCpuSets"
+pub extern "C" fn set_process_default_cpu_sets(
+  process : UInt64,
+  cpu_set_ids : UInt64,
+  cpu_set_id_count : UInt32,
+) -> Int32 = "SetProcessDefaultCpuSets"
 
 ///|
 /// Win32 API `SetThreadGroupAffinity` (`KERNEL32.dll`).
@@ -221,7 +296,11 @@ pub extern "C" fn set_process_default_cpu_sets(process : UInt64, cpu_set_ids : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-setthreadgroupaffinity>
 #cfg(platform="windows")
 #borrow(group_affinity)
-pub extern "C" fn set_thread_group_affinity(h_thread : UInt64, group_affinity : Bytes, previous_group_affinity : UInt64) -> Int32 = "SetThreadGroupAffinity"
+pub extern "C" fn set_thread_group_affinity(
+  h_thread : UInt64,
+  group_affinity : Bytes,
+  previous_group_affinity : UInt64,
+) -> Int32 = "SetThreadGroupAffinity"
 
 ///|
 /// Win32 API `SetThreadSelectedCpuSetMasks` (`KERNEL32.dll`).
@@ -229,7 +308,11 @@ pub extern "C" fn set_thread_group_affinity(h_thread : UInt64, group_affinity : 
 /// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadselectedcpusetmasks>
 #cfg(platform="windows")
-pub extern "C" fn set_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16) -> Int32 = "SetThreadSelectedCpuSetMasks"
+pub extern "C" fn set_thread_selected_cpu_set_masks(
+  thread : UInt64,
+  cpu_set_masks : UInt64,
+  cpu_set_mask_count : UInt16,
+) -> Int32 = "SetThreadSelectedCpuSetMasks"
 
 ///|
 /// Win32 API `SetThreadSelectedCpuSets` (`KERNEL32.dll`).
@@ -238,7 +321,11 @@ pub extern "C" fn set_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_mas
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadselectedcpusets>
 #cfg(platform="windows")
 #borrow(cpu_set_ids)
-pub extern "C" fn set_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : Bytes, cpu_set_id_count : UInt32) -> Int32 = "SetThreadSelectedCpuSets"
+pub extern "C" fn set_thread_selected_cpu_sets(
+  thread : UInt64,
+  cpu_set_ids : Bytes,
+  cpu_set_id_count : UInt32,
+) -> Int32 = "SetThreadSelectedCpuSets"
 
 ///|
 /// `GetProcessDefaultCpuSetMasks` (`KERNEL32.dll`), idiomatic form of the raw `get_process_default_cpu_set_masks_sys`.
@@ -247,18 +334,36 @@ pub extern "C" fn set_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : By
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusetmasks>
 #cfg(platform="windows")
-pub fn get_process_default_cpu_set_masks(process : @Win32Runtime.OwnedHandle, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_process_default_cpu_set_masks(
+  process : @Win32Runtime.OwnedHandle,
+  cpu_set_mask_count : UInt16,
+  cpu_set_masks? : FixedArray[Byte],
+) -> UInt16? {
   defer @Win32Runtime.keep_alive_handle(process)
   defer @Win32Runtime.keep_alive_fixed_opt(cpu_set_masks)
   let required_mask_count_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(required_mask_count_out)
-  let ok = get_process_default_cpu_set_masks_sys(process.raw(), @Win32Runtime.fixed_bytes_ptr_opt(cpu_set_masks), cpu_set_mask_count, @Win32Runtime.fixed_bytes_ptr(required_mask_count_out)) != 0
-  if ok { Some(@Win32Runtime.read_u16_le_fixed(required_mask_count_out, 0)) } else { None }
+  let ok = get_process_default_cpu_set_masks_sys(
+      process.raw(),
+      @Win32Runtime.fixed_bytes_ptr_opt(cpu_set_masks),
+      cpu_set_mask_count,
+      @Win32Runtime.fixed_bytes_ptr(required_mask_count_out),
+    ) !=
+    0
+  if ok {
+    Some(@Win32Runtime.read_u16_le_fixed(required_mask_count_out, 0))
+  } else {
+    None
+  }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_process_default_cpu_set_masks(process : @Win32Runtime.OwnedHandle, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_process_default_cpu_set_masks(
+  process : @Win32Runtime.OwnedHandle,
+  cpu_set_mask_count : UInt16,
+  cpu_set_masks? : FixedArray[Byte],
+) -> UInt16? {
   ignore(process)
   ignore(cpu_set_masks)
   ignore(cpu_set_mask_count)
@@ -272,18 +377,36 @@ pub fn get_process_default_cpu_set_masks(process : @Win32Runtime.OwnedHandle, cp
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusetmasks>
 #cfg(platform="windows")
-pub fn get_thread_selected_cpu_set_masks(thread : @Win32Runtime.OwnedHandle, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_thread_selected_cpu_set_masks(
+  thread : @Win32Runtime.OwnedHandle,
+  cpu_set_mask_count : UInt16,
+  cpu_set_masks? : FixedArray[Byte],
+) -> UInt16? {
   defer @Win32Runtime.keep_alive_handle(thread)
   defer @Win32Runtime.keep_alive_fixed_opt(cpu_set_masks)
   let required_mask_count_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(required_mask_count_out)
-  let ok = get_thread_selected_cpu_set_masks_sys(thread.raw(), @Win32Runtime.fixed_bytes_ptr_opt(cpu_set_masks), cpu_set_mask_count, @Win32Runtime.fixed_bytes_ptr(required_mask_count_out)) != 0
-  if ok { Some(@Win32Runtime.read_u16_le_fixed(required_mask_count_out, 0)) } else { None }
+  let ok = get_thread_selected_cpu_set_masks_sys(
+      thread.raw(),
+      @Win32Runtime.fixed_bytes_ptr_opt(cpu_set_masks),
+      cpu_set_mask_count,
+      @Win32Runtime.fixed_bytes_ptr(required_mask_count_out),
+    ) !=
+    0
+  if ok {
+    Some(@Win32Runtime.read_u16_le_fixed(required_mask_count_out, 0))
+  } else {
+    None
+  }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_thread_selected_cpu_set_masks(thread : @Win32Runtime.OwnedHandle, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_thread_selected_cpu_set_masks(
+  thread : @Win32Runtime.OwnedHandle,
+  cpu_set_mask_count : UInt16,
+  cpu_set_masks? : FixedArray[Byte],
+) -> UInt16? {
   ignore(thread)
   ignore(cpu_set_masks)
   ignore(cpu_set_mask_count)
@@ -306,4 +429,3 @@ pub fn release_exclusive_cpu_sets() -> Unit raise @Win32Runtime.Win32Failure {
 pub fn release_exclusive_cpu_sets() -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_not_implemented()
 }
-

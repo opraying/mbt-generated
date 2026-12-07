@@ -26,7 +26,10 @@ pub extern "C" fn gdip_delete_effect(effect : Bytes) -> Int32 = "GdipDeleteEffec
 /// - `size`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(effect, size)
-pub extern "C" fn gdip_get_effect_parameter_size(effect : Bytes, size : Bytes) -> Int32 = "GdipGetEffectParameterSize"
+pub extern "C" fn gdip_get_effect_parameter_size(
+  effect : Bytes,
+  size : Bytes,
+) -> Int32 = "GdipGetEffectParameterSize"
 
 ///|
 /// Win32 API `GdipGetEffectParameters` (`gdiplus.dll`).
@@ -35,7 +38,11 @@ pub extern "C" fn gdip_get_effect_parameter_size(effect : Bytes, size : Bytes) -
 /// - `params`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(effect, size)
-pub extern "C" fn gdip_get_effect_parameters(effect : Bytes, size : Bytes, params : UInt64) -> Int32 = "GdipGetEffectParameters"
+pub extern "C" fn gdip_get_effect_parameters(
+  effect : Bytes,
+  size : Bytes,
+  params : UInt64,
+) -> Int32 = "GdipGetEffectParameters"
 
 ///|
 /// Win32 API `GdipSetEffectParameters` (`gdiplus.dll`).
@@ -43,5 +50,8 @@ pub extern "C" fn gdip_get_effect_parameters(effect : Bytes, size : Bytes, param
 /// - `params`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(effect)
-pub extern "C" fn gdip_set_effect_parameters(effect : Bytes, params : UInt64, size : UInt32) -> Int32 = "GdipSetEffectParameters"
-
+pub extern "C" fn gdip_set_effect_parameters(
+  effect : Bytes,
+  params : UInt64,
+  size : UInt32,
+) -> Int32 = "GdipSetEffectParameters"

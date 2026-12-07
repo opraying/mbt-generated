@@ -7,9 +7,26 @@
 pub const WINRT_NAMESPACE : String = "Windows.System"
 
 ///|
-fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
-  let b = fn(s : Int) { (d4 >> s).to_byte() }
-  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
+fn winrt_guid(
+  d1 : UInt32,
+  d2 : UInt16,
+  d3 : UInt16,
+  d4 : UInt64,
+) -> @Win32Runtime.Guid {
+  let b = fn(s : Int32) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(
+    d1,
+    d2,
+    d3,
+    b(56),
+    b(48),
+    b(40),
+    b(32),
+    b(24),
+    b(16),
+    b(8),
+    b(0),
+  )
 }
 
 ///|
@@ -40,22 +57,22 @@ fn winrt_adopt_opt(raw : UInt64) -> @Win32Runtime.ComPtr? {
 ///|
 /// `Windows.System.AppMemoryUsageLevel::Low` = `0`.
 /// Low app memory usage.
-pub const APP_MEMORY_USAGE_LEVEL_LOW : Int = 0
+pub const APP_MEMORY_USAGE_LEVEL_LOW : Int32 = 0
 
 ///|
 /// `Windows.System.AppMemoryUsageLevel::Medium` = `1`.
 /// Medium app memory usage.
-pub const APP_MEMORY_USAGE_LEVEL_MEDIUM : Int = 1
+pub const APP_MEMORY_USAGE_LEVEL_MEDIUM : Int32 = 1
 
 ///|
 /// `Windows.System.AppMemoryUsageLevel::High` = `2`.
 /// High app memory usage.
-pub const APP_MEMORY_USAGE_LEVEL_HIGH : Int = 2
+pub const APP_MEMORY_USAGE_LEVEL_HIGH : Int32 = 2
 
 ///|
 /// `Windows.System.AppMemoryUsageLevel::OverLimit` = `3`.
 /// App memory usage is over the limit.
-pub const APP_MEMORY_USAGE_LEVEL_OVER_LIMIT : Int = 3
+pub const APP_MEMORY_USAGE_LEVEL_OVER_LIMIT : Int32 = 3
 
 ///|
 /// `Windows.System.AppMemoryUsageLevel` (WinRT enum, Int32). `Unrecognized(v)` carries values
@@ -69,7 +86,7 @@ pub(all) enum AppMemoryUsageLevel {
   Medium
   High
   OverLimit
-  Unrecognized(Int)
+  Unrecognized(Int32)
 }
 
 ///|
@@ -83,7 +100,7 @@ pub extend AppMemoryUsageLevel with @debug.Debug::{to_repr}
 
 ///|
 /// The ABI value.
-pub fn AppMemoryUsageLevel::to_int(self : AppMemoryUsageLevel) -> Int {
+pub fn AppMemoryUsageLevel::to_int(self : AppMemoryUsageLevel) -> Int32 {
   match self {
     Low => 0
     Medium => 1
@@ -95,7 +112,7 @@ pub fn AppMemoryUsageLevel::to_int(self : AppMemoryUsageLevel) -> Int {
 
 ///|
 /// From the ABI value (unknown values → `Unrecognized(v)`).
-pub fn AppMemoryUsageLevel::from_int(v : Int) -> AppMemoryUsageLevel {
+pub fn AppMemoryUsageLevel::from_int(v : Int32) -> AppMemoryUsageLevel {
   match v {
     0 => Low
     1 => Medium
@@ -118,7 +135,7 @@ pub fn AppMemoryUsageLevel::name(self : AppMemoryUsageLevel) -> String {
 }
 
 ///|
-pub impl Show for AppMemoryUsageLevel with output(self, logger) {
+pub impl Show for AppMemoryUsageLevel with fn output(self, logger) {
   logger.write_string(self.name())
 }
 
@@ -130,37 +147,37 @@ pub extend AppMemoryUsageLevel with Show::{output, to_string}
 ///|
 /// `Windows.System.ProcessorArchitecture::X86` = `0`.
 /// The x86 processor architecture.
-pub const PROCESSOR_ARCHITECTURE_X86 : Int = 0
+pub const PROCESSOR_ARCHITECTURE_X86 : Int32 = 0
 
 ///|
 /// `Windows.System.ProcessorArchitecture::Arm` = `5`.
 /// The ARM processor architecture.
-pub const PROCESSOR_ARCHITECTURE_ARM : Int = 5
+pub const PROCESSOR_ARCHITECTURE_ARM : Int32 = 5
 
 ///|
 /// `Windows.System.ProcessorArchitecture::X64` = `9`.
 /// The x64 processor architecture.
-pub const PROCESSOR_ARCHITECTURE_X64 : Int = 9
+pub const PROCESSOR_ARCHITECTURE_X64 : Int32 = 9
 
 ///|
 /// `Windows.System.ProcessorArchitecture::Neutral` = `11`.
 /// A neutral processor architecture.
-pub const PROCESSOR_ARCHITECTURE_NEUTRAL : Int = 11
+pub const PROCESSOR_ARCHITECTURE_NEUTRAL : Int32 = 11
 
 ///|
 /// `Windows.System.ProcessorArchitecture::Arm64` = `12`.
 /// The Arm64 processor architecture
-pub const PROCESSOR_ARCHITECTURE_ARM64 : Int = 12
+pub const PROCESSOR_ARCHITECTURE_ARM64 : Int32 = 12
 
 ///|
 /// `Windows.System.ProcessorArchitecture::X86OnArm64` = `14`.
 /// The Arm64 processor architecture emulating the X86 architecture
-pub const PROCESSOR_ARCHITECTURE_X86_ON_ARM64 : Int = 14
+pub const PROCESSOR_ARCHITECTURE_X86_ON_ARM64 : Int32 = 14
 
 ///|
 /// `Windows.System.ProcessorArchitecture::Unknown` = `65535`.
 /// An unknown processor architecture.
-pub const PROCESSOR_ARCHITECTURE_UNKNOWN : Int = 65535
+pub const PROCESSOR_ARCHITECTURE_UNKNOWN : Int32 = 65535
 
 ///|
 /// `Windows.System.ProcessorArchitecture` (WinRT enum, Int32). `Unrecognized(v)` carries values
@@ -177,7 +194,7 @@ pub(all) enum ProcessorArchitecture {
   Arm64
   X86OnArm64
   Unknown
-  Unrecognized(Int)
+  Unrecognized(Int32)
 }
 
 ///|
@@ -191,7 +208,7 @@ pub extend ProcessorArchitecture with @debug.Debug::{to_repr}
 
 ///|
 /// The ABI value.
-pub fn ProcessorArchitecture::to_int(self : ProcessorArchitecture) -> Int {
+pub fn ProcessorArchitecture::to_int(self : ProcessorArchitecture) -> Int32 {
   match self {
     X86 => 0
     Arm => 5
@@ -206,7 +223,7 @@ pub fn ProcessorArchitecture::to_int(self : ProcessorArchitecture) -> Int {
 
 ///|
 /// From the ABI value (unknown values → `Unrecognized(v)`).
-pub fn ProcessorArchitecture::from_int(v : Int) -> ProcessorArchitecture {
+pub fn ProcessorArchitecture::from_int(v : Int32) -> ProcessorArchitecture {
   match v {
     0 => X86
     5 => Arm
@@ -235,7 +252,7 @@ pub fn ProcessorArchitecture::name(self : ProcessorArchitecture) -> String {
 }
 
 ///|
-pub impl Show for ProcessorArchitecture with output(self, logger) {
+pub impl Show for ProcessorArchitecture with fn output(self, logger) {
   logger.write_string(self.name())
 }
 
@@ -247,17 +264,17 @@ pub extend ProcessorArchitecture with Show::{output, to_string}
 ///|
 /// `Windows.System.DispatcherQueuePriority::Low` = `-10`.
 /// **Low** priority work will be scheduled when there isn't any other work to process. Work at **Low** priority can be preempted by new incoming **High** and **Normal** priority tasks.
-pub const DISPATCHER_QUEUE_PRIORITY_LOW : Int = -10
+pub const DISPATCHER_QUEUE_PRIORITY_LOW : Int32 = -10
 
 ///|
 /// `Windows.System.DispatcherQueuePriority::Normal` = `0`.
 /// Work will be dispatched once all **High** priority tasks are dispatched. If a new **High** priority work is scheduled, all new **High** priority tasks are processed before resuming **Normal** tasks. This is the default priority.
-pub const DISPATCHER_QUEUE_PRIORITY_NORMAL : Int = 0
+pub const DISPATCHER_QUEUE_PRIORITY_NORMAL : Int32 = 0
 
 ///|
 /// `Windows.System.DispatcherQueuePriority::High` = `10`.
 /// Work scheduled at **High** priority will be dispatched first, along with other **High** priority System tasks, before processing **Normal** or **Low** priority work.
-pub const DISPATCHER_QUEUE_PRIORITY_HIGH : Int = 10
+pub const DISPATCHER_QUEUE_PRIORITY_HIGH : Int32 = 10
 
 ///|
 /// `Windows.System.DispatcherQueuePriority` (WinRT enum, Int32). `Unrecognized(v)` carries values
@@ -270,7 +287,7 @@ pub(all) enum DispatcherQueuePriority {
   Low
   Normal
   High
-  Unrecognized(Int)
+  Unrecognized(Int32)
 }
 
 ///|
@@ -284,7 +301,7 @@ pub extend DispatcherQueuePriority with @debug.Debug::{to_repr}
 
 ///|
 /// The ABI value.
-pub fn DispatcherQueuePriority::to_int(self : DispatcherQueuePriority) -> Int {
+pub fn DispatcherQueuePriority::to_int(self : DispatcherQueuePriority) -> Int32 {
   match self {
     Low => -10
     Normal => 0
@@ -295,7 +312,7 @@ pub fn DispatcherQueuePriority::to_int(self : DispatcherQueuePriority) -> Int {
 
 ///|
 /// From the ABI value (unknown values → `Unrecognized(v)`).
-pub fn DispatcherQueuePriority::from_int(v : Int) -> DispatcherQueuePriority {
+pub fn DispatcherQueuePriority::from_int(v : Int32) -> DispatcherQueuePriority {
   match v {
     -10 => Low
     0 => Normal
@@ -316,7 +333,7 @@ pub fn DispatcherQueuePriority::name(self : DispatcherQueuePriority) -> String {
 }
 
 ///|
-pub impl Show for DispatcherQueuePriority with output(self, logger) {
+pub impl Show for DispatcherQueuePriority with fn output(self, logger) {
   logger.write_string(self.name())
 }
 
@@ -341,88 +358,111 @@ pub fn IDispatcherQueue::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IDispatcherQueue` (no QueryInterface).
-pub fn IDispatcherQueue::from_com(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueue {
+pub fn IDispatcherQueue::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDispatcherQueue {
   IDispatcherQueue(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IDispatcherQueue` (`IsComInterface` alias).
-pub fn IDispatcherQueue::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueue {
+pub fn IDispatcherQueue::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDispatcherQueue {
   IDispatcherQueue(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IDispatcherQueue` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IDispatcherQueue::query(obj : @Win32Runtime.ComPtr) -> IDispatcherQueue raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueue::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDispatcherQueue raise @Win32Runtime.Win32Failure {
   IDispatcherQueue(obj.query_interface(IDispatcherQueue::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IDispatcherQueue::as_com(self : IDispatcherQueue) -> @Win32Runtime.ComPtr {
+pub fn IDispatcherQueue::as_com(
+  self : IDispatcherQueue,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IDispatcherQueue::as_com_ptr(self : IDispatcherQueue) -> @Win32Runtime.ComPtr {
+pub fn IDispatcherQueue::as_com_ptr(
+  self : IDispatcherQueue,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDispatcherQueue with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueue with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDispatcherQueue with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDispatcherQueue with fn com_iid(_) {
   IDispatcherQueue::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDispatcherQueue with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDispatcherQueue with fn com_from_ptr(p) {
   IDispatcherQueue::from_com(p)
 }
 
 ///|
 #deprecated("use IDispatcherQueue::iid / IDispatcherQueue::from_com")
-pub extend IDispatcherQueue with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDispatcherQueue with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueue with iid() {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueue with fn iid() {
   IDispatcherQueue::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueue with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueue with fn from_com_ptr(
+  p,
+) {
   IDispatcherQueue::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueue with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueue with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IDispatcherQueue`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueue::cast(x : T) -> IDispatcherQueue? {
-  try Some(IDispatcherQueue::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueue::cast(
+  x : T,
+) -> IDispatcherQueue? {
+  Some(IDispatcherQueue::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueue::query_as(self : IDispatcherQueue) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueue::query_as(
+  self : IDispatcherQueue,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueue::cast_as(self : IDispatcherQueue) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueue::cast_as(
+  self : IDispatcherQueue,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -437,7 +477,9 @@ pub fn IDispatcherQueue::release(self : IDispatcherQueue) -> Unit {
 /// `IDispatcherQueue::CreateTimer` (vtable slot 6).
 /// Creates a **DispatcherQueueTimer** on the **DispatcherQueue** to execute a task periodically after a time interval has elapsed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.createtimer>
-pub fn IDispatcherQueue::create_timer(self : IDispatcherQueue) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueue::create_timer(
+  self : IDispatcherQueue,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -448,10 +490,17 @@ pub fn IDispatcherQueue::create_timer(self : IDispatcherQueue) -> @Win32Runtime.
 /// `IDispatcherQueue::TryEnqueue` (vtable slot 7).
 /// Adds a task to the **DispatcherQueue** which will be executed on the thread associated with the **DispatcherQueue**.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.tryenqueue>
-pub fn IDispatcherQueue::try_enqueue(self : IDispatcherQueue, callback : @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueue::try_enqueue(
+  self : IDispatcherQueue,
+  callback : @Win32Runtime.ComPtr,
+) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(callback)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(7, callback.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    7,
+    callback.raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -460,10 +509,19 @@ pub fn IDispatcherQueue::try_enqueue(self : IDispatcherQueue, callback : @Win32R
 /// `IDispatcherQueue::TryEnqueueWithPriority` (vtable slot 8).
 /// Adds a task to the **DispatcherQueue** which will be executed on the thread associated with the **DispatcherQueue**.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.tryenqueue>
-pub fn IDispatcherQueue::try_enqueue_with_priority(self : IDispatcherQueue, priority : DispatcherQueuePriority, callback : @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueue::try_enqueue_with_priority(
+  self : IDispatcherQueue,
+  priority : DispatcherQueuePriority,
+  callback : @Win32Runtime.ComPtr,
+) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(callback)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(8, priority.to_int().reinterpret_as_uint().to_uint64(), callback.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    8,
+    priority.to_int().reinterpret_as_uint().to_uint64(),
+    callback.raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -472,10 +530,17 @@ pub fn IDispatcherQueue::try_enqueue_with_priority(self : IDispatcherQueue, prio
 /// `IDispatcherQueue::add_ShutdownStarting` [event] (vtable slot 9).
 /// Fires before the dispatcher queue initiates an exit from its event loop.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.shutdownstarting>
-pub fn IDispatcherQueue::add_shutdown_starting(self : IDispatcherQueue, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueue::add_shutdown_starting(
+  self : IDispatcherQueue,
+  handler : @Win32Runtime.ComPtr,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(9, handler.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    9,
+    handler.raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -484,7 +549,10 @@ pub fn IDispatcherQueue::add_shutdown_starting(self : IDispatcherQueue, handler 
 /// `IDispatcherQueue::remove_ShutdownStarting` [event] (vtable slot 10).
 /// Fires before the dispatcher queue initiates an exit from its event loop.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.shutdownstarting>
-pub fn IDispatcherQueue::remove_shutdown_starting(self : IDispatcherQueue, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueue::remove_shutdown_starting(
+  self : IDispatcherQueue,
+  token : Int64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call1(10, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -493,10 +561,17 @@ pub fn IDispatcherQueue::remove_shutdown_starting(self : IDispatcherQueue, token
 /// `IDispatcherQueue::add_ShutdownCompleted` [event] (vtable slot 11).
 /// Fires after the **DispatcherQueue** event loop stops which is the last step in the **DispatcherQueue** shutdown process.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.shutdowncompleted>
-pub fn IDispatcherQueue::add_shutdown_completed(self : IDispatcherQueue, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueue::add_shutdown_completed(
+  self : IDispatcherQueue,
+  handler : @Win32Runtime.ComPtr,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(11, handler.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    11,
+    handler.raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -505,7 +580,10 @@ pub fn IDispatcherQueue::add_shutdown_completed(self : IDispatcherQueue, handler
 /// `IDispatcherQueue::remove_ShutdownCompleted` [event] (vtable slot 12).
 /// Fires after the **DispatcherQueue** event loop stops which is the last step in the **DispatcherQueue** shutdown process.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.shutdowncompleted>
-pub fn IDispatcherQueue::remove_shutdown_completed(self : IDispatcherQueue, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueue::remove_shutdown_completed(
+  self : IDispatcherQueue,
+  token : Int64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call1(12, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -531,88 +609,115 @@ pub fn IMemoryManagerStatics::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IMemoryManagerStatics` (no QueryInterface).
-pub fn IMemoryManagerStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics {
+pub fn IMemoryManagerStatics::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics {
   IMemoryManagerStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IMemoryManagerStatics` (`IsComInterface` alias).
-pub fn IMemoryManagerStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics {
+pub fn IMemoryManagerStatics::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics {
   IMemoryManagerStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IMemoryManagerStatics` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IMemoryManagerStatics::query(obj : @Win32Runtime.ComPtr) -> IMemoryManagerStatics raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics(obj.query_interface(IMemoryManagerStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IMemoryManagerStatics::as_com(self : IMemoryManagerStatics) -> @Win32Runtime.ComPtr {
+pub fn IMemoryManagerStatics::as_com(
+  self : IMemoryManagerStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IMemoryManagerStatics::as_com_ptr(self : IMemoryManagerStatics) -> @Win32Runtime.ComPtr {
+pub fn IMemoryManagerStatics::as_com_ptr(
+  self : IMemoryManagerStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics with fn com_iid(_) {
   IMemoryManagerStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics with fn com_from_ptr(
+  p,
+) {
   IMemoryManagerStatics::from_com(p)
 }
 
 ///|
 #deprecated("use IMemoryManagerStatics::iid / IMemoryManagerStatics::from_com")
-pub extend IMemoryManagerStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IMemoryManagerStatics with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with iid() {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with fn iid() {
   IMemoryManagerStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with fn from_com_ptr(
+  p,
+) {
   IMemoryManagerStatics::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMemoryManagerStatics`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics::cast(x : T) -> IMemoryManagerStatics? {
-  try Some(IMemoryManagerStatics::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics::cast(
+  x : T,
+) -> IMemoryManagerStatics? {
+  Some(IMemoryManagerStatics::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics::query_as(self : IMemoryManagerStatics) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics::query_as(
+  self : IMemoryManagerStatics,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics::cast_as(self : IMemoryManagerStatics) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics::cast_as(
+  self : IMemoryManagerStatics,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -627,7 +732,9 @@ pub fn IMemoryManagerStatics::release(self : IMemoryManagerStatics) -> Unit {
 /// `IMemoryManagerStatics::get_AppMemoryUsage` [propget] (vtable slot 6).
 /// Gets the app's current memory usage.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusage>
-pub fn IMemoryManagerStatics::app_memory_usage(self : IMemoryManagerStatics) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::app_memory_usage(
+  self : IMemoryManagerStatics,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -638,7 +745,9 @@ pub fn IMemoryManagerStatics::app_memory_usage(self : IMemoryManagerStatics) -> 
 /// `IMemoryManagerStatics::get_AppMemoryUsageLimit` [propget] (vtable slot 7).
 /// Gets the app's memory usage limit.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagelimit>
-pub fn IMemoryManagerStatics::app_memory_usage_limit(self : IMemoryManagerStatics) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::app_memory_usage_limit(
+  self : IMemoryManagerStatics,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -649,7 +758,9 @@ pub fn IMemoryManagerStatics::app_memory_usage_limit(self : IMemoryManagerStatic
 /// `IMemoryManagerStatics::get_AppMemoryUsageLevel` [propget] (vtable slot 8).
 /// Gets the app's memory usage level.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagelevel>
-pub fn IMemoryManagerStatics::app_memory_usage_level(self : IMemoryManagerStatics) -> AppMemoryUsageLevel raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::app_memory_usage_level(
+  self : IMemoryManagerStatics,
+) -> AppMemoryUsageLevel raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -660,10 +771,17 @@ pub fn IMemoryManagerStatics::app_memory_usage_level(self : IMemoryManagerStatic
 /// `IMemoryManagerStatics::add_AppMemoryUsageIncreased` [event] (vtable slot 9).
 /// Raised when the app's memory consumption has increased to a higher value in the AppMemoryUsageLevel enumeration.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusageincreased>
-pub fn IMemoryManagerStatics::add_app_memory_usage_increased(self : IMemoryManagerStatics, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::add_app_memory_usage_increased(
+  self : IMemoryManagerStatics,
+  handler : @Win32Runtime.ComPtr,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(9, handler.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    9,
+    handler.raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -672,7 +790,10 @@ pub fn IMemoryManagerStatics::add_app_memory_usage_increased(self : IMemoryManag
 /// `IMemoryManagerStatics::remove_AppMemoryUsageIncreased` [event] (vtable slot 10).
 /// Raised when the app's memory consumption has increased to a higher value in the AppMemoryUsageLevel enumeration.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusageincreased>
-pub fn IMemoryManagerStatics::remove_app_memory_usage_increased(self : IMemoryManagerStatics, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::remove_app_memory_usage_increased(
+  self : IMemoryManagerStatics,
+  token : Int64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call1(10, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -681,10 +802,17 @@ pub fn IMemoryManagerStatics::remove_app_memory_usage_increased(self : IMemoryMa
 /// `IMemoryManagerStatics::add_AppMemoryUsageDecreased` [event] (vtable slot 11).
 /// Raised when the app's memory consumption has decreased to a lower value in the AppMemoryUsageLevel enumeration.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagedecreased>
-pub fn IMemoryManagerStatics::add_app_memory_usage_decreased(self : IMemoryManagerStatics, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::add_app_memory_usage_decreased(
+  self : IMemoryManagerStatics,
+  handler : @Win32Runtime.ComPtr,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(11, handler.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    11,
+    handler.raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -693,7 +821,10 @@ pub fn IMemoryManagerStatics::add_app_memory_usage_decreased(self : IMemoryManag
 /// `IMemoryManagerStatics::remove_AppMemoryUsageDecreased` [event] (vtable slot 12).
 /// Raised when the app's memory consumption has decreased to a lower value in the AppMemoryUsageLevel enumeration.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagedecreased>
-pub fn IMemoryManagerStatics::remove_app_memory_usage_decreased(self : IMemoryManagerStatics, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::remove_app_memory_usage_decreased(
+  self : IMemoryManagerStatics,
+  token : Int64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call1(12, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -702,10 +833,17 @@ pub fn IMemoryManagerStatics::remove_app_memory_usage_decreased(self : IMemoryMa
 /// `IMemoryManagerStatics::add_AppMemoryUsageLimitChanging` [event] (vtable slot 13).
 /// Raised just before the limit of how much total memory the app can use is changed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagelimitchanging>
-pub fn IMemoryManagerStatics::add_app_memory_usage_limit_changing(self : IMemoryManagerStatics, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::add_app_memory_usage_limit_changing(
+  self : IMemoryManagerStatics,
+  handler : @Win32Runtime.ComPtr,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(13, handler.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    13,
+    handler.raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -714,7 +852,10 @@ pub fn IMemoryManagerStatics::add_app_memory_usage_limit_changing(self : IMemory
 /// `IMemoryManagerStatics::remove_AppMemoryUsageLimitChanging` [event] (vtable slot 14).
 /// Raised just before the limit of how much total memory the app can use is changed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagelimitchanging>
-pub fn IMemoryManagerStatics::remove_app_memory_usage_limit_changing(self : IMemoryManagerStatics, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics::remove_app_memory_usage_limit_changing(
+  self : IMemoryManagerStatics,
+  token : Int64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call1(14, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -740,88 +881,117 @@ pub fn IMemoryManagerStatics2::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IMemoryManagerStatics2` (no QueryInterface).
-pub fn IMemoryManagerStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics2 {
+pub fn IMemoryManagerStatics2::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics2 {
   IMemoryManagerStatics2(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IMemoryManagerStatics2` (`IsComInterface` alias).
-pub fn IMemoryManagerStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics2 {
+pub fn IMemoryManagerStatics2::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics2 {
   IMemoryManagerStatics2(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IMemoryManagerStatics2` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IMemoryManagerStatics2::query(obj : @Win32Runtime.ComPtr) -> IMemoryManagerStatics2 raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics2::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics2 raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics2(obj.query_interface(IMemoryManagerStatics2::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IMemoryManagerStatics2::as_com(self : IMemoryManagerStatics2) -> @Win32Runtime.ComPtr {
+pub fn IMemoryManagerStatics2::as_com(
+  self : IMemoryManagerStatics2,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IMemoryManagerStatics2::as_com_ptr(self : IMemoryManagerStatics2) -> @Win32Runtime.ComPtr {
+pub fn IMemoryManagerStatics2::as_com_ptr(
+  self : IMemoryManagerStatics2,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics2 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics2 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics2 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics2 with fn com_iid(
+  _,
+) {
   IMemoryManagerStatics2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics2 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics2 with fn com_from_ptr(
+  p,
+) {
   IMemoryManagerStatics2::from_com(p)
 }
 
 ///|
 #deprecated("use IMemoryManagerStatics2::iid / IMemoryManagerStatics2::from_com")
-pub extend IMemoryManagerStatics2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IMemoryManagerStatics2 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2 with iid() {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2 with fn iid() {
   IMemoryManagerStatics2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2 with fn from_com_ptr(
+  p,
+) {
   IMemoryManagerStatics2::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMemoryManagerStatics2`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics2::cast(x : T) -> IMemoryManagerStatics2? {
-  try Some(IMemoryManagerStatics2::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics2::cast(
+  x : T,
+) -> IMemoryManagerStatics2? {
+  Some(IMemoryManagerStatics2::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics2::query_as(self : IMemoryManagerStatics2) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics2::query_as(
+  self : IMemoryManagerStatics2,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics2::cast_as(self : IMemoryManagerStatics2) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics2::cast_as(
+  self : IMemoryManagerStatics2,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -836,7 +1006,9 @@ pub fn IMemoryManagerStatics2::release(self : IMemoryManagerStatics2) -> Unit {
 /// `IMemoryManagerStatics2::GetAppMemoryReport` (vtable slot 6).
 /// Gets an AppMemoryReport for the app, which provides information about its memory usage.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics2.getappmemoryreport>
-pub fn IMemoryManagerStatics2::get_app_memory_report(self : IMemoryManagerStatics2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics2::get_app_memory_report(
+  self : IMemoryManagerStatics2,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -847,7 +1019,9 @@ pub fn IMemoryManagerStatics2::get_app_memory_report(self : IMemoryManagerStatic
 /// `IMemoryManagerStatics2::GetProcessMemoryReport` (vtable slot 7).
 /// Gets a ProcessMemoryReport for a process, which provides information about its memory usage.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics2.getprocessmemoryreport>
-pub fn IMemoryManagerStatics2::get_process_memory_report(self : IMemoryManagerStatics2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics2::get_process_memory_report(
+  self : IMemoryManagerStatics2,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -875,88 +1049,117 @@ pub fn IMemoryManagerStatics3::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IMemoryManagerStatics3` (no QueryInterface).
-pub fn IMemoryManagerStatics3::from_com(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics3 {
+pub fn IMemoryManagerStatics3::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics3 {
   IMemoryManagerStatics3(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IMemoryManagerStatics3` (`IsComInterface` alias).
-pub fn IMemoryManagerStatics3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics3 {
+pub fn IMemoryManagerStatics3::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics3 {
   IMemoryManagerStatics3(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IMemoryManagerStatics3` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IMemoryManagerStatics3::query(obj : @Win32Runtime.ComPtr) -> IMemoryManagerStatics3 raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics3::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics3 raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics3(obj.query_interface(IMemoryManagerStatics3::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IMemoryManagerStatics3::as_com(self : IMemoryManagerStatics3) -> @Win32Runtime.ComPtr {
+pub fn IMemoryManagerStatics3::as_com(
+  self : IMemoryManagerStatics3,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IMemoryManagerStatics3::as_com_ptr(self : IMemoryManagerStatics3) -> @Win32Runtime.ComPtr {
+pub fn IMemoryManagerStatics3::as_com_ptr(
+  self : IMemoryManagerStatics3,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics3 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics3 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics3 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics3 with fn com_iid(
+  _,
+) {
   IMemoryManagerStatics3::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics3 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics3 with fn com_from_ptr(
+  p,
+) {
   IMemoryManagerStatics3::from_com(p)
 }
 
 ///|
 #deprecated("use IMemoryManagerStatics3::iid / IMemoryManagerStatics3::from_com")
-pub extend IMemoryManagerStatics3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IMemoryManagerStatics3 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3 with iid() {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3 with fn iid() {
   IMemoryManagerStatics3::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3 with fn from_com_ptr(
+  p,
+) {
   IMemoryManagerStatics3::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMemoryManagerStatics3`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics3::cast(x : T) -> IMemoryManagerStatics3? {
-  try Some(IMemoryManagerStatics3::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics3::cast(
+  x : T,
+) -> IMemoryManagerStatics3? {
+  Some(IMemoryManagerStatics3::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics3::query_as(self : IMemoryManagerStatics3) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics3::query_as(
+  self : IMemoryManagerStatics3,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics3::cast_as(self : IMemoryManagerStatics3) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics3::cast_as(
+  self : IMemoryManagerStatics3,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -971,7 +1174,10 @@ pub fn IMemoryManagerStatics3::release(self : IMemoryManagerStatics3) -> Unit {
 /// `IMemoryManagerStatics3::TrySetAppMemoryUsageLimit` (vtable slot 6).
 /// Tries to set a specific memory cap for the current app or task. In cases where memory caps are shared between foreground and background components, any difference between the default cap and the new request will be assigned to the other component.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics3.trysetappmemoryusagelimit>
-pub fn IMemoryManagerStatics3::try_set_app_memory_usage_limit(self : IMemoryManagerStatics3, value : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics3::try_set_app_memory_usage_limit(
+  self : IMemoryManagerStatics3,
+  value : UInt64,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call2(6, value, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -999,88 +1205,117 @@ pub fn IMemoryManagerStatics4::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IMemoryManagerStatics4` (no QueryInterface).
-pub fn IMemoryManagerStatics4::from_com(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics4 {
+pub fn IMemoryManagerStatics4::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics4 {
   IMemoryManagerStatics4(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IMemoryManagerStatics4` (`IsComInterface` alias).
-pub fn IMemoryManagerStatics4::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics4 {
+pub fn IMemoryManagerStatics4::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics4 {
   IMemoryManagerStatics4(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IMemoryManagerStatics4` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IMemoryManagerStatics4::query(obj : @Win32Runtime.ComPtr) -> IMemoryManagerStatics4 raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics4::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IMemoryManagerStatics4 raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics4(obj.query_interface(IMemoryManagerStatics4::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IMemoryManagerStatics4::as_com(self : IMemoryManagerStatics4) -> @Win32Runtime.ComPtr {
+pub fn IMemoryManagerStatics4::as_com(
+  self : IMemoryManagerStatics4,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IMemoryManagerStatics4::as_com_ptr(self : IMemoryManagerStatics4) -> @Win32Runtime.ComPtr {
+pub fn IMemoryManagerStatics4::as_com_ptr(
+  self : IMemoryManagerStatics4,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics4 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics4 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics4 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics4 with fn com_iid(
+  _,
+) {
   IMemoryManagerStatics4::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics4 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics4 with fn com_from_ptr(
+  p,
+) {
   IMemoryManagerStatics4::from_com(p)
 }
 
 ///|
 #deprecated("use IMemoryManagerStatics4::iid / IMemoryManagerStatics4::from_com")
-pub extend IMemoryManagerStatics4 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IMemoryManagerStatics4 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with iid() {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with fn iid() {
   IMemoryManagerStatics4::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with fn from_com_ptr(
+  p,
+) {
   IMemoryManagerStatics4::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMemoryManagerStatics4`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics4::cast(x : T) -> IMemoryManagerStatics4? {
-  try Some(IMemoryManagerStatics4::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics4::cast(
+  x : T,
+) -> IMemoryManagerStatics4? {
+  Some(IMemoryManagerStatics4::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics4::query_as(self : IMemoryManagerStatics4) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics4::query_as(
+  self : IMemoryManagerStatics4,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics4::cast_as(self : IMemoryManagerStatics4) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics4::cast_as(
+  self : IMemoryManagerStatics4,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1095,7 +1330,9 @@ pub fn IMemoryManagerStatics4::release(self : IMemoryManagerStatics4) -> Unit {
 /// `IMemoryManagerStatics4::get_ExpectedAppMemoryUsageLimit` [propget] (vtable slot 6).
 /// Gets the amount of memory that your app may expect to have available.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics4.expectedappmemoryusagelimit>
-pub fn IMemoryManagerStatics4::expected_app_memory_usage_limit(self : IMemoryManagerStatics4) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn IMemoryManagerStatics4::expected_app_memory_usage_limit(
+  self : IMemoryManagerStatics4,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1123,88 +1360,117 @@ pub fn IDispatcherQueueStatics::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IDispatcherQueueStatics` (no QueryInterface).
-pub fn IDispatcherQueueStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueueStatics {
+pub fn IDispatcherQueueStatics::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDispatcherQueueStatics {
   IDispatcherQueueStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IDispatcherQueueStatics` (`IsComInterface` alias).
-pub fn IDispatcherQueueStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueueStatics {
+pub fn IDispatcherQueueStatics::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDispatcherQueueStatics {
   IDispatcherQueueStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IDispatcherQueueStatics` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IDispatcherQueueStatics::query(obj : @Win32Runtime.ComPtr) -> IDispatcherQueueStatics raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueueStatics::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDispatcherQueueStatics raise @Win32Runtime.Win32Failure {
   IDispatcherQueueStatics(obj.query_interface(IDispatcherQueueStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IDispatcherQueueStatics::as_com(self : IDispatcherQueueStatics) -> @Win32Runtime.ComPtr {
+pub fn IDispatcherQueueStatics::as_com(
+  self : IDispatcherQueueStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IDispatcherQueueStatics::as_com_ptr(self : IDispatcherQueueStatics) -> @Win32Runtime.ComPtr {
+pub fn IDispatcherQueueStatics::as_com_ptr(
+  self : IDispatcherQueueStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDispatcherQueueStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueueStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDispatcherQueueStatics with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueStatics with fn com_iid(
+  _,
+) {
   IDispatcherQueueStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDispatcherQueueStatics with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueStatics with fn com_from_ptr(
+  p,
+) {
   IDispatcherQueueStatics::from_com(p)
 }
 
 ///|
 #deprecated("use IDispatcherQueueStatics::iid / IDispatcherQueueStatics::from_com")
-pub extend IDispatcherQueueStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDispatcherQueueStatics with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics with iid() {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics with fn iid() {
   IDispatcherQueueStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics with fn from_com_ptr(
+  p,
+) {
   IDispatcherQueueStatics::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IDispatcherQueueStatics`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueStatics::cast(x : T) -> IDispatcherQueueStatics? {
-  try Some(IDispatcherQueueStatics::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueStatics::cast(
+  x : T,
+) -> IDispatcherQueueStatics? {
+  Some(IDispatcherQueueStatics::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueStatics::query_as(self : IDispatcherQueueStatics) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueStatics::query_as(
+  self : IDispatcherQueueStatics,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueStatics::cast_as(self : IDispatcherQueueStatics) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueStatics::cast_as(
+  self : IDispatcherQueueStatics,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1219,7 +1485,9 @@ pub fn IDispatcherQueueStatics::release(self : IDispatcherQueueStatics) -> Unit 
 /// `IDispatcherQueueStatics::GetForCurrentThread` (vtable slot 6).
 /// Gets the **DispatcherQueue** associated with the current thread.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuestatics.getforcurrentthread>
-pub fn IDispatcherQueueStatics::get_for_current_thread(self : IDispatcherQueueStatics) -> IDispatcherQueue raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueueStatics::get_for_current_thread(
+  self : IDispatcherQueueStatics,
+) -> IDispatcherQueue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1247,95 +1515,128 @@ pub fn IDispatcherQueueController::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IDispatcherQueueController` (no QueryInterface).
-pub fn IDispatcherQueueController::from_com(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueueController {
+pub fn IDispatcherQueueController::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDispatcherQueueController {
   IDispatcherQueueController(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IDispatcherQueueController` (`IsComInterface` alias).
-pub fn IDispatcherQueueController::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueueController {
+pub fn IDispatcherQueueController::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDispatcherQueueController {
   IDispatcherQueueController(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IDispatcherQueueController` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IDispatcherQueueController::query(obj : @Win32Runtime.ComPtr) -> IDispatcherQueueController raise @Win32Runtime.Win32Failure {
-  IDispatcherQueueController(obj.query_interface(IDispatcherQueueController::iid()))
+pub fn IDispatcherQueueController::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDispatcherQueueController raise @Win32Runtime.Win32Failure {
+  IDispatcherQueueController(
+    obj.query_interface(IDispatcherQueueController::iid()),
+  )
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IDispatcherQueueController::as_com(self : IDispatcherQueueController) -> @Win32Runtime.ComPtr {
+pub fn IDispatcherQueueController::as_com(
+  self : IDispatcherQueueController,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IDispatcherQueueController::as_com_ptr(self : IDispatcherQueueController) -> @Win32Runtime.ComPtr {
+pub fn IDispatcherQueueController::as_com_ptr(
+  self : IDispatcherQueueController,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDispatcherQueueController with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueueController with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDispatcherQueueController with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueController with fn com_iid(
+  _,
+) {
   IDispatcherQueueController::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDispatcherQueueController with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueController with fn com_from_ptr(
+  p,
+) {
   IDispatcherQueueController::from_com(p)
 }
 
 ///|
 #deprecated("use IDispatcherQueueController::iid / IDispatcherQueueController::from_com")
-pub extend IDispatcherQueueController with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDispatcherQueueController with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with iid() {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with fn iid() {
   IDispatcherQueueController::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with fn from_com_ptr(
+  p,
+) {
   IDispatcherQueueController::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IDispatcherQueueController`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueController::cast(x : T) -> IDispatcherQueueController? {
-  try Some(IDispatcherQueueController::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueController::cast(
+  x : T,
+) -> IDispatcherQueueController? {
+  Some(IDispatcherQueueController::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueController::query_as(self : IDispatcherQueueController) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueController::query_as(
+  self : IDispatcherQueueController,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueController::cast_as(self : IDispatcherQueueController) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueController::cast_as(
+  self : IDispatcherQueueController,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Release the interface pointer.
-pub fn IDispatcherQueueController::release(self : IDispatcherQueueController) -> Unit {
+pub fn IDispatcherQueueController::release(
+  self : IDispatcherQueueController,
+) -> Unit {
   ignore(self.0.release())
 }
 
@@ -1343,7 +1644,9 @@ pub fn IDispatcherQueueController::release(self : IDispatcherQueueController) ->
 /// `IDispatcherQueueController::get_DispatcherQueue` [propget] (vtable slot 6).
 /// Gets the **DispatcherQueue** associated with this **DispatcherQueueController**.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontroller.dispatcherqueue>
-pub fn IDispatcherQueueController::dispatcher_queue(self : IDispatcherQueueController) -> IDispatcherQueue? raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueueController::dispatcher_queue(
+  self : IDispatcherQueueController,
+) -> IDispatcherQueue? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1354,11 +1657,20 @@ pub fn IDispatcherQueueController::dispatcher_queue(self : IDispatcherQueueContr
 /// `IDispatcherQueueController::ShutdownQueueAsync` (vtable slot 7).
 /// Stops the **DispatcherQueue** associated with this **DispatcherQueueController**. Shuts down the thread if the **DispatcherQueueController** was created by **CreateOnDedicatedThread**.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontroller.shutdownqueueasync>
-pub fn IDispatcherQueueController::shutdown_queue_op(self : IDispatcherQueueController) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueueController::shutdown_queue_op(
+  self : IDispatcherQueueController,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1366,7 +1678,9 @@ pub fn IDispatcherQueueController::shutdown_queue_op(self : IDispatcherQueueCont
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Stops the **DispatcherQueue** associated with this **DispatcherQueueController**. Shuts down the thread if the **DispatcherQueueController** was created by **CreateOnDedicatedThread**.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontroller.shutdownqueueasync>
-pub async fn IDispatcherQueueController::shutdown_queue_async(self : IDispatcherQueueController) -> Unit {
+pub async fn IDispatcherQueueController::shutdown_queue_async(
+  self : IDispatcherQueueController,
+) -> Unit {
   let w_op = self.shutdown_queue_op()
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1400,95 +1714,128 @@ pub fn IDispatcherQueueControllerStatics::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IDispatcherQueueControllerStatics` (no QueryInterface).
-pub fn IDispatcherQueueControllerStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueueControllerStatics {
+pub fn IDispatcherQueueControllerStatics::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDispatcherQueueControllerStatics {
   IDispatcherQueueControllerStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IDispatcherQueueControllerStatics` (`IsComInterface` alias).
-pub fn IDispatcherQueueControllerStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueueControllerStatics {
+pub fn IDispatcherQueueControllerStatics::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDispatcherQueueControllerStatics {
   IDispatcherQueueControllerStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IDispatcherQueueControllerStatics` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IDispatcherQueueControllerStatics::query(obj : @Win32Runtime.ComPtr) -> IDispatcherQueueControllerStatics raise @Win32Runtime.Win32Failure {
-  IDispatcherQueueControllerStatics(obj.query_interface(IDispatcherQueueControllerStatics::iid()))
+pub fn IDispatcherQueueControllerStatics::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDispatcherQueueControllerStatics raise @Win32Runtime.Win32Failure {
+  IDispatcherQueueControllerStatics(
+    obj.query_interface(IDispatcherQueueControllerStatics::iid()),
+  )
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IDispatcherQueueControllerStatics::as_com(self : IDispatcherQueueControllerStatics) -> @Win32Runtime.ComPtr {
+pub fn IDispatcherQueueControllerStatics::as_com(
+  self : IDispatcherQueueControllerStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IDispatcherQueueControllerStatics::as_com_ptr(self : IDispatcherQueueControllerStatics) -> @Win32Runtime.ComPtr {
+pub fn IDispatcherQueueControllerStatics::as_com_ptr(
+  self : IDispatcherQueueControllerStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDispatcherQueueControllerStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueueControllerStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDispatcherQueueControllerStatics with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueControllerStatics with fn com_iid(
+  _,
+) {
   IDispatcherQueueControllerStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDispatcherQueueControllerStatics with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueControllerStatics with fn com_from_ptr(
+  p,
+) {
   IDispatcherQueueControllerStatics::from_com(p)
 }
 
 ///|
 #deprecated("use IDispatcherQueueControllerStatics::iid / IDispatcherQueueControllerStatics::from_com")
-pub extend IDispatcherQueueControllerStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDispatcherQueueControllerStatics with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with iid() {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with fn iid() {
   IDispatcherQueueControllerStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with fn from_com_ptr(
+  p,
+) {
   IDispatcherQueueControllerStatics::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IDispatcherQueueControllerStatics`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueControllerStatics::cast(x : T) -> IDispatcherQueueControllerStatics? {
-  try Some(IDispatcherQueueControllerStatics::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueControllerStatics::cast(
+  x : T,
+) -> IDispatcherQueueControllerStatics? {
+  Some(IDispatcherQueueControllerStatics::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueControllerStatics::query_as(self : IDispatcherQueueControllerStatics) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueControllerStatics::query_as(
+  self : IDispatcherQueueControllerStatics,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueControllerStatics::cast_as(self : IDispatcherQueueControllerStatics) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueControllerStatics::cast_as(
+  self : IDispatcherQueueControllerStatics,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Release the interface pointer.
-pub fn IDispatcherQueueControllerStatics::release(self : IDispatcherQueueControllerStatics) -> Unit {
+pub fn IDispatcherQueueControllerStatics::release(
+  self : IDispatcherQueueControllerStatics,
+) -> Unit {
   ignore(self.0.release())
 }
 
@@ -1496,7 +1843,9 @@ pub fn IDispatcherQueueControllerStatics::release(self : IDispatcherQueueControl
 /// `IDispatcherQueueControllerStatics::CreateOnDedicatedThread` (vtable slot 6).
 /// Creates a DispatcherQueue that you can use to run tasks on a dedicated thread.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontrollerstatics.createondedicatedthread>
-pub fn IDispatcherQueueControllerStatics::create_on_dedicated_thread(self : IDispatcherQueueControllerStatics) -> IDispatcherQueueController raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueueControllerStatics::create_on_dedicated_thread(
+  self : IDispatcherQueueControllerStatics,
+) -> IDispatcherQueueController raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1524,25 +1873,45 @@ pub const MEMORY_MANAGER_SIG : String = "rc(Windows.System.MemoryManager;)"
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics`, via RoGetActivationFactory).
 pub fn memory_manager_statics() -> IMemoryManagerStatics raise @Win32Runtime.Win32Failure {
-  IMemoryManagerStatics::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics::iid()))
+  IMemoryManagerStatics::from_com(
+    @Roapi.ro_get_activation_factory(
+      MEMORY_MANAGER_CLASS,
+      IMemoryManagerStatics::iid(),
+    ),
+  )
 }
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics3`, via RoGetActivationFactory).
 pub fn memory_manager_statics3() -> IMemoryManagerStatics3 raise @Win32Runtime.Win32Failure {
-  IMemoryManagerStatics3::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics3::iid()))
+  IMemoryManagerStatics3::from_com(
+    @Roapi.ro_get_activation_factory(
+      MEMORY_MANAGER_CLASS,
+      IMemoryManagerStatics3::iid(),
+    ),
+  )
 }
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics4`, via RoGetActivationFactory).
 pub fn memory_manager_statics4() -> IMemoryManagerStatics4 raise @Win32Runtime.Win32Failure {
-  IMemoryManagerStatics4::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics4::iid()))
+  IMemoryManagerStatics4::from_com(
+    @Roapi.ro_get_activation_factory(
+      MEMORY_MANAGER_CLASS,
+      IMemoryManagerStatics4::iid(),
+    ),
+  )
 }
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics2`, via RoGetActivationFactory).
 pub fn memory_manager_statics2() -> IMemoryManagerStatics2 raise @Win32Runtime.Win32Failure {
-  IMemoryManagerStatics2::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics2::iid()))
+  IMemoryManagerStatics2::from_com(
+    @Roapi.ro_get_activation_factory(
+      MEMORY_MANAGER_CLASS,
+      IMemoryManagerStatics2::iid(),
+    ),
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -1569,7 +1938,12 @@ pub fn dispatcher_queue_default_iid() -> @Win32Runtime.Guid {
 ///|
 /// `DispatcherQueue` statics (`IDispatcherQueueStatics`, via RoGetActivationFactory).
 pub fn dispatcher_queue_statics() -> IDispatcherQueueStatics raise @Win32Runtime.Win32Failure {
-  IDispatcherQueueStatics::from_com(@Roapi.ro_get_activation_factory(DISPATCHER_QUEUE_CLASS, IDispatcherQueueStatics::iid()))
+  IDispatcherQueueStatics::from_com(
+    @Roapi.ro_get_activation_factory(
+      DISPATCHER_QUEUE_CLASS,
+      IDispatcherQueueStatics::iid(),
+    ),
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -1596,5 +1970,10 @@ pub fn dispatcher_queue_controller_default_iid() -> @Win32Runtime.Guid {
 ///|
 /// `DispatcherQueueController` statics (`IDispatcherQueueControllerStatics`, via RoGetActivationFactory).
 pub fn dispatcher_queue_controller_statics() -> IDispatcherQueueControllerStatics raise @Win32Runtime.Win32Failure {
-  IDispatcherQueueControllerStatics::from_com(@Roapi.ro_get_activation_factory(DISPATCHER_QUEUE_CONTROLLER_CLASS, IDispatcherQueueControllerStatics::iid()))
+  IDispatcherQueueControllerStatics::from_com(
+    @Roapi.ro_get_activation_factory(
+      DISPATCHER_QUEUE_CONTROLLER_CLASS,
+      IDispatcherQueueControllerStatics::iid(),
+    ),
+  )
 }

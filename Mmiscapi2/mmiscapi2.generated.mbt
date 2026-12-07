@@ -9,4 +9,3 @@ pub const WIN32_PACKAGE : String = "Mmiscapi2"
 /// Win32 API `timeKillEvent` (`WINMM.dll`).
 #cfg(platform="windows")
 pub extern "C" fn time_kill_event(u_timer_id : UInt32) -> UInt32 = "timeKillEvent"
-

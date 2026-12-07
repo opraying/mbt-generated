@@ -7,40 +7,49 @@ pub const WIN32_PACKAGE : String = "Synchapi"
 
 ///|
 /// `sizeof(CRITICAL_SECTION)` (x64 bytes).
-pub const SIZEOF_CRITICAL_SECTION : Int = 40
+pub const SIZEOF_CRITICAL_SECTION : Int32 = 40
+
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
 /// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
-pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 ///|
 /// `offsetof(CRITICAL_SECTION, DebugInfo)` (x64 bytes).
-pub const OFF_CRITICAL_SECTION_DebugInfo : Int = 0
+pub const OFF_CRITICAL_SECTION_DebugInfo : Int32 = 0
+
 ///|
 /// `offsetof(CRITICAL_SECTION, LockCount)` (x64 bytes).
-pub const OFF_CRITICAL_SECTION_LockCount : Int = 8
+pub const OFF_CRITICAL_SECTION_LockCount : Int32 = 8
+
 ///|
 /// `offsetof(CRITICAL_SECTION, RecursionCount)` (x64 bytes).
-pub const OFF_CRITICAL_SECTION_RecursionCount : Int = 12
+pub const OFF_CRITICAL_SECTION_RecursionCount : Int32 = 12
+
 ///|
 /// `offsetof(CRITICAL_SECTION, OwningThread)` (x64 bytes).
-pub const OFF_CRITICAL_SECTION_OwningThread : Int = 16
+pub const OFF_CRITICAL_SECTION_OwningThread : Int32 = 16
+
 ///|
 /// `offsetof(CRITICAL_SECTION, LockSemaphore)` (x64 bytes).
-pub const OFF_CRITICAL_SECTION_LockSemaphore : Int = 24
+pub const OFF_CRITICAL_SECTION_LockSemaphore : Int32 = 24
+
 ///|
 /// `offsetof(CRITICAL_SECTION, SpinCount)` (x64 bytes).
-pub const OFF_CRITICAL_SECTION_SpinCount : Int = 32
+pub const OFF_CRITICAL_SECTION_SpinCount : Int32 = 32
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 
 ///|
 /// Win32 API `CreateEventA` (`KERNEL32.dll`).
@@ -49,7 +58,12 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventa>
 #cfg(platform="windows")
-pub extern "C" fn create_event_a(lp_event_attributes : UInt64, b_manual_reset : Int32, b_initial_state : Int32, lp_name : UInt64) -> UInt64 = "CreateEventA"
+pub extern "C" fn create_event_a(
+  lp_event_attributes : UInt64,
+  b_manual_reset : Int32,
+  b_initial_state : Int32,
+  lp_name : UInt64,
+) -> UInt64 = "CreateEventA"
 
 ///|
 /// Win32 API `CreateEventW` (`KERNEL32.dll`).
@@ -58,7 +72,12 @@ pub extern "C" fn create_event_a(lp_event_attributes : UInt64, b_manual_reset : 
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventw>
 #cfg(platform="windows")
-pub extern "C" fn create_event_w(lp_event_attributes : UInt64, b_manual_reset : Int32, b_initial_state : Int32, lp_name : UInt64) -> UInt64 = "CreateEventW"
+pub extern "C" fn create_event_w(
+  lp_event_attributes : UInt64,
+  b_manual_reset : Int32,
+  b_initial_state : Int32,
+  lp_name : UInt64,
+) -> UInt64 = "CreateEventW"
 
 ///|
 /// Win32 API `CreateMutexA` (`KERNEL32.dll`).
@@ -67,7 +86,11 @@ pub extern "C" fn create_event_w(lp_event_attributes : UInt64, b_manual_reset : 
 /// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexa>
 #cfg(platform="windows")
-pub extern "C" fn create_mutex_a(lp_mutex_attributes : UInt64, b_initial_owner : Int32, lp_name : UInt64) -> UInt64 = "CreateMutexA"
+pub extern "C" fn create_mutex_a(
+  lp_mutex_attributes : UInt64,
+  b_initial_owner : Int32,
+  lp_name : UInt64,
+) -> UInt64 = "CreateMutexA"
 
 ///|
 /// Win32 API `CreateMutexW` (`KERNEL32.dll`).
@@ -76,7 +99,11 @@ pub extern "C" fn create_mutex_a(lp_mutex_attributes : UInt64, b_initial_owner :
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexw>
 #cfg(platform="windows")
-pub extern "C" fn create_mutex_w(lp_mutex_attributes : UInt64, b_initial_owner : Int32, lp_name : UInt64) -> UInt64 = "CreateMutexW"
+pub extern "C" fn create_mutex_w(
+  lp_mutex_attributes : UInt64,
+  b_initial_owner : Int32,
+  lp_name : UInt64,
+) -> UInt64 = "CreateMutexW"
 
 ///|
 /// Win32 API `CreateSemaphoreW` (`KERNEL32.dll`).
@@ -85,7 +112,12 @@ pub extern "C" fn create_mutex_w(lp_mutex_attributes : UInt64, b_initial_owner :
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createsemaphorew>
 #cfg(platform="windows")
-pub extern "C" fn create_semaphore_w(lp_semaphore_attributes : UInt64, l_initial_count : Int32, l_maximum_count : Int32, lp_name : UInt64) -> UInt64 = "CreateSemaphoreW"
+pub extern "C" fn create_semaphore_w(
+  lp_semaphore_attributes : UInt64,
+  l_initial_count : Int32,
+  l_maximum_count : Int32,
+  lp_name : UInt64,
+) -> UInt64 = "CreateSemaphoreW"
 
 ///|
 /// Win32 API `DeleteCriticalSection` (`KERNEL32.dll`).
@@ -112,7 +144,9 @@ pub extern "C" fn enter_critical_section(lp_critical_section : Bytes) -> Unit = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-initializecriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
-pub extern "C" fn initialize_critical_section(lp_critical_section : Bytes) -> Unit = "InitializeCriticalSection"
+pub extern "C" fn initialize_critical_section(
+  lp_critical_section : Bytes,
+) -> Unit = "InitializeCriticalSection"
 
 ///|
 /// Win32 API `LeaveCriticalSection` (`KERNEL32.dll`).
@@ -129,7 +163,11 @@ pub extern "C" fn leave_critical_section(lp_critical_section : Bytes) -> Unit = 
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-openeventw>
 #cfg(platform="windows")
-pub extern "C" fn open_event_w(dw_desired_access : UInt32, b_inherit_handle : Int32, lp_name : UInt64) -> UInt64 = "OpenEventW"
+pub extern "C" fn open_event_w(
+  dw_desired_access : UInt32,
+  b_inherit_handle : Int32,
+  lp_name : UInt64,
+) -> UInt64 = "OpenEventW"
 
 ///|
 /// Win32 API `ReleaseMutex` (`KERNEL32.dll`).
@@ -144,7 +182,11 @@ pub extern "C" fn release_mutex_sys(h_mutex : UInt64) -> Int32 = "ReleaseMutex"
 /// - `lp_previous_count`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasesemaphore>
 #cfg(platform="windows")
-pub extern "C" fn release_semaphore(h_semaphore : UInt64, l_release_count : Int32, lp_previous_count : UInt64) -> Int32 = "ReleaseSemaphore"
+pub extern "C" fn release_semaphore(
+  h_semaphore : UInt64,
+  l_release_count : Int32,
+  lp_previous_count : UInt64,
+) -> Int32 = "ReleaseSemaphore"
 
 ///|
 /// Win32 API `ResetEvent` (`KERNEL32.dll`).
@@ -174,7 +216,10 @@ pub extern "C" fn sleep(dw_milliseconds : UInt32) -> Unit = "win32_nogil_Synchap
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-sleepex>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn sleep_ex(dw_milliseconds : UInt32, b_alertable : Int32) -> UInt32 = "win32_nogil_Synchapi_SleepEx"
+pub extern "C" fn sleep_ex(
+  dw_milliseconds : UInt32,
+  b_alertable : Int32,
+) -> UInt32 = "win32_nogil_Synchapi_SleepEx"
 
 ///|
 /// Win32 API `TryEnterCriticalSection` (`KERNEL32.dll`).
@@ -183,7 +228,9 @@ pub extern "C" fn sleep_ex(dw_milliseconds : UInt32, b_alertable : Int32) -> UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-tryentercriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
-pub extern "C" fn try_enter_critical_section(lp_critical_section : Bytes) -> Int32 = "TryEnterCriticalSection"
+pub extern "C" fn try_enter_critical_section(
+  lp_critical_section : Bytes,
+) -> Int32 = "TryEnterCriticalSection"
 
 ///|
 /// Win32 API `WaitForMultipleObjects` (`KERNEL32.dll`).
@@ -193,7 +240,12 @@ pub extern "C" fn try_enter_critical_section(lp_critical_section : Bytes) -> Int
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(lp_handles)
-pub extern "C" fn wait_for_multiple_objects(n_count : UInt32, lp_handles : Bytes, b_wait_all : Int32, dw_milliseconds : UInt32) -> UInt32 = "win32_nogil_Synchapi_WaitForMultipleObjects"
+pub extern "C" fn wait_for_multiple_objects(
+  n_count : UInt32,
+  lp_handles : Bytes,
+  b_wait_all : Int32,
+  dw_milliseconds : UInt32,
+) -> UInt32 = "win32_nogil_Synchapi_WaitForMultipleObjects"
 
 ///|
 /// Win32 API `WaitForMultipleObjectsEx` (`KERNEL32.dll`).
@@ -203,7 +255,13 @@ pub extern "C" fn wait_for_multiple_objects(n_count : UInt32, lp_handles : Bytes
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(lp_handles)
-pub extern "C" fn wait_for_multiple_objects_ex(n_count : UInt32, lp_handles : Bytes, b_wait_all : Int32, dw_milliseconds : UInt32, b_alertable : Int32) -> UInt32 = "win32_nogil_Synchapi_WaitForMultipleObjectsEx"
+pub extern "C" fn wait_for_multiple_objects_ex(
+  n_count : UInt32,
+  lp_handles : Bytes,
+  b_wait_all : Int32,
+  dw_milliseconds : UInt32,
+  b_alertable : Int32,
+) -> UInt32 = "win32_nogil_Synchapi_WaitForMultipleObjectsEx"
 
 ///|
 /// Win32 API `WaitForSingleObject` (`KERNEL32.dll`).
@@ -211,7 +269,10 @@ pub extern "C" fn wait_for_multiple_objects_ex(n_count : UInt32, lp_handles : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn wait_for_single_object(h_handle : UInt64, dw_milliseconds : UInt32) -> UInt32 = "win32_nogil_Synchapi_WaitForSingleObject"
+pub extern "C" fn wait_for_single_object(
+  h_handle : UInt64,
+  dw_milliseconds : UInt32,
+) -> UInt32 = "win32_nogil_Synchapi_WaitForSingleObject"
 
 ///|
 /// Win32 API `WaitForSingleObjectEx` (`KERNEL32.dll`).
@@ -219,7 +280,11 @@ pub extern "C" fn wait_for_single_object(h_handle : UInt64, dw_milliseconds : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitforsingleobjectex>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn wait_for_single_object_ex(h_handle : UInt64, dw_milliseconds : UInt32, b_alertable : Int32) -> UInt32 = "win32_nogil_Synchapi_WaitForSingleObjectEx"
+pub extern "C" fn wait_for_single_object_ex(
+  h_handle : UInt64,
+  dw_milliseconds : UInt32,
+  b_alertable : Int32,
+) -> UInt32 = "win32_nogil_Synchapi_WaitForSingleObjectEx"
 
 ///|
 /// `CreateEventW` (`KERNEL32.dll`), idiomatic form of the raw `create_event_w`.
@@ -228,15 +293,40 @@ pub extern "C" fn wait_for_single_object_ex(h_handle : UInt64, dw_milliseconds :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventw>
 #cfg(platform="windows")
-pub fn create_event(manual_reset : Bool, initial_state : Bool, event_attributes? : UInt64 = 0UL, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_event(
+  manual_reset : Bool,
+  initial_state : Bool,
+  event_attributes~ : UInt64 = 0UL,
+  name? : String,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
-  @Win32Runtime.OwnedHandle::from_raw_checked(create_event_w(event_attributes, if manual_reset { 1 } else { 0 }, if initial_state { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
+  @Win32Runtime.OwnedHandle::from_raw_checked(
+    create_event_w(
+      event_attributes,
+      if manual_reset {
+        1
+      } else {
+        0
+      },
+      if initial_state {
+        1
+      } else {
+        0
+      },
+      @Win32Runtime.wide_cstr_ptr_opt(name_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_event(manual_reset : Bool, initial_state : Bool, event_attributes? : UInt64 = 0UL, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_event(
+  manual_reset : Bool,
+  initial_state : Bool,
+  event_attributes~ : UInt64 = 0UL,
+  name? : String,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(event_attributes)
   ignore(manual_reset)
   ignore(initial_state)
@@ -251,15 +341,33 @@ pub fn create_event(manual_reset : Bool, initial_state : Bool, event_attributes?
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexw>
 #cfg(platform="windows")
-pub fn create_mutex(initial_owner : Bool, mutex_attributes? : UInt64 = 0UL, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_mutex(
+  initial_owner : Bool,
+  mutex_attributes~ : UInt64 = 0UL,
+  name? : String,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
-  @Win32Runtime.OwnedHandle::from_raw_checked(create_mutex_w(mutex_attributes, if initial_owner { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
+  @Win32Runtime.OwnedHandle::from_raw_checked(
+    create_mutex_w(
+      mutex_attributes,
+      if initial_owner {
+        1
+      } else {
+        0
+      },
+      @Win32Runtime.wide_cstr_ptr_opt(name_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_mutex(initial_owner : Bool, mutex_attributes? : UInt64 = 0UL, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_mutex(
+  initial_owner : Bool,
+  mutex_attributes~ : UInt64 = 0UL,
+  name? : String,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(mutex_attributes)
   ignore(initial_owner)
   ignore(name)
@@ -273,14 +381,18 @@ pub fn create_mutex(initial_owner : Bool, mutex_attributes? : UInt64 = 0UL, name
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasemutex>
 #cfg(platform="windows")
-pub fn release_mutex(mutex : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn release_mutex(
+  mutex : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(mutex)
   @Win32Runtime.check_win32_bool(release_mutex_sys(mutex.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn release_mutex(mutex : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn release_mutex(
+  mutex : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(mutex)
   @Win32Runtime.raise_not_implemented()
 }
@@ -292,14 +404,18 @@ pub fn release_mutex(mutex : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runt
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-resetevent>
 #cfg(platform="windows")
-pub fn reset_event(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn reset_event(
+  event : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(event)
   @Win32Runtime.check_win32_bool(reset_event_sys(event.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn reset_event(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn reset_event(
+  event : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(event)
   @Win32Runtime.raise_not_implemented()
 }
@@ -311,15 +427,18 @@ pub fn reset_event(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtim
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-setevent>
 #cfg(platform="windows")
-pub fn set_event(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_event(
+  event : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(event)
   @Win32Runtime.check_win32_bool(set_event_sys(event.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_event(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_event(
+  event : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(event)
   @Win32Runtime.raise_not_implemented()
 }
-

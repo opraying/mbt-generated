@@ -9,161 +9,209 @@ pub const WIN32_PACKAGE : String = "Xps"
 /// `sizeof(DEVMODEW)` (x64 bytes).
 /// The DEVMODEW structure is used for specifying characteristics of display and print devices in the Unicode (wide) character set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-devmodew>
-pub const SIZEOF_DEVMODEW : Int = 220
+pub const SIZEOF_DEVMODEW : Int32 = 220
+
 ///|
 /// `sizeof(DOCINFOW)` (x64 bytes).
 /// The DOCINFO structure contains the input and output file names and other information used by the StartDoc function. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-docinfow>
-pub const SIZEOF_DOCINFOW : Int = 40
+pub const SIZEOF_DOCINFOW : Int32 = 40
 
 ///|
 /// `offsetof(DEVMODEW, dmDeviceName)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDeviceName : Int = 0
+pub const OFF_DEVMODEW_dmDeviceName : Int32 = 0
+
 ///|
 /// `offsetof(DEVMODEW, dmSpecVersion)` (x64 bytes).
-pub const OFF_DEVMODEW_dmSpecVersion : Int = 64
+pub const OFF_DEVMODEW_dmSpecVersion : Int32 = 64
+
 ///|
 /// `offsetof(DEVMODEW, dmDriverVersion)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDriverVersion : Int = 66
+pub const OFF_DEVMODEW_dmDriverVersion : Int32 = 66
+
 ///|
 /// `offsetof(DEVMODEW, dmSize)` (x64 bytes).
-pub const OFF_DEVMODEW_dmSize : Int = 68
+pub const OFF_DEVMODEW_dmSize : Int32 = 68
+
 ///|
 /// `offsetof(DEVMODEW, dmDriverExtra)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDriverExtra : Int = 70
+pub const OFF_DEVMODEW_dmDriverExtra : Int32 = 70
+
 ///|
 /// `offsetof(DEVMODEW, dmFields)` (x64 bytes).
-pub const OFF_DEVMODEW_dmFields : Int = 72
+pub const OFF_DEVMODEW_dmFields : Int32 = 72
+
 ///|
 /// `offsetof(DEVMODEW, Anonymous1)` (x64 bytes).
-pub const OFF_DEVMODEW_Anonymous1 : Int = 76
+pub const OFF_DEVMODEW_Anonymous1 : Int32 = 76
+
 ///|
 /// `offsetof(DEVMODEW, dmOrientation)` (x64 bytes).
-pub const OFF_DEVMODEW_dmOrientation : Int = 76
+pub const OFF_DEVMODEW_dmOrientation : Int32 = 76
+
 ///|
 /// `offsetof(DEVMODEW, dmPosition)` (x64 bytes).
-pub const OFF_DEVMODEW_dmPosition : Int = 76
+pub const OFF_DEVMODEW_dmPosition : Int32 = 76
+
 ///|
 /// `offsetof(DEVMODEW, dmPaperSize)` (x64 bytes).
-pub const OFF_DEVMODEW_dmPaperSize : Int = 78
+pub const OFF_DEVMODEW_dmPaperSize : Int32 = 78
+
 ///|
 /// `offsetof(DEVMODEW, dmPaperLength)` (x64 bytes).
-pub const OFF_DEVMODEW_dmPaperLength : Int = 80
+pub const OFF_DEVMODEW_dmPaperLength : Int32 = 80
+
 ///|
 /// `offsetof(DEVMODEW, dmPaperWidth)` (x64 bytes).
-pub const OFF_DEVMODEW_dmPaperWidth : Int = 82
+pub const OFF_DEVMODEW_dmPaperWidth : Int32 = 82
+
 ///|
 /// `offsetof(DEVMODEW, dmDisplayOrientation)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDisplayOrientation : Int = 84
+pub const OFF_DEVMODEW_dmDisplayOrientation : Int32 = 84
+
 ///|
 /// `offsetof(DEVMODEW, dmScale)` (x64 bytes).
-pub const OFF_DEVMODEW_dmScale : Int = 84
+pub const OFF_DEVMODEW_dmScale : Int32 = 84
+
 ///|
 /// `offsetof(DEVMODEW, dmCopies)` (x64 bytes).
-pub const OFF_DEVMODEW_dmCopies : Int = 86
+pub const OFF_DEVMODEW_dmCopies : Int32 = 86
+
 ///|
 /// `offsetof(DEVMODEW, dmDefaultSource)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDefaultSource : Int = 88
+pub const OFF_DEVMODEW_dmDefaultSource : Int32 = 88
+
 ///|
 /// `offsetof(DEVMODEW, dmDisplayFixedOutput)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDisplayFixedOutput : Int = 88
+pub const OFF_DEVMODEW_dmDisplayFixedOutput : Int32 = 88
+
 ///|
 /// `offsetof(DEVMODEW, dmPrintQuality)` (x64 bytes).
-pub const OFF_DEVMODEW_dmPrintQuality : Int = 90
+pub const OFF_DEVMODEW_dmPrintQuality : Int32 = 90
+
 ///|
 /// `offsetof(DEVMODEW, dmColor)` (x64 bytes).
-pub const OFF_DEVMODEW_dmColor : Int = 92
+pub const OFF_DEVMODEW_dmColor : Int32 = 92
+
 ///|
 /// `offsetof(DEVMODEW, dmDuplex)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDuplex : Int = 94
+pub const OFF_DEVMODEW_dmDuplex : Int32 = 94
+
 ///|
 /// `offsetof(DEVMODEW, dmYResolution)` (x64 bytes).
-pub const OFF_DEVMODEW_dmYResolution : Int = 96
+pub const OFF_DEVMODEW_dmYResolution : Int32 = 96
+
 ///|
 /// `offsetof(DEVMODEW, dmTTOption)` (x64 bytes).
-pub const OFF_DEVMODEW_dmTTOption : Int = 98
+pub const OFF_DEVMODEW_dmTTOption : Int32 = 98
+
 ///|
 /// `offsetof(DEVMODEW, dmCollate)` (x64 bytes).
-pub const OFF_DEVMODEW_dmCollate : Int = 100
+pub const OFF_DEVMODEW_dmCollate : Int32 = 100
+
 ///|
 /// `offsetof(DEVMODEW, dmFormName)` (x64 bytes).
-pub const OFF_DEVMODEW_dmFormName : Int = 102
+pub const OFF_DEVMODEW_dmFormName : Int32 = 102
+
 ///|
 /// `offsetof(DEVMODEW, dmLogPixels)` (x64 bytes).
-pub const OFF_DEVMODEW_dmLogPixels : Int = 166
+pub const OFF_DEVMODEW_dmLogPixels : Int32 = 166
+
 ///|
 /// `offsetof(DEVMODEW, dmBitsPerPel)` (x64 bytes).
-pub const OFF_DEVMODEW_dmBitsPerPel : Int = 168
+pub const OFF_DEVMODEW_dmBitsPerPel : Int32 = 168
+
 ///|
 /// `offsetof(DEVMODEW, dmPelsWidth)` (x64 bytes).
-pub const OFF_DEVMODEW_dmPelsWidth : Int = 172
+pub const OFF_DEVMODEW_dmPelsWidth : Int32 = 172
+
 ///|
 /// `offsetof(DEVMODEW, dmPelsHeight)` (x64 bytes).
-pub const OFF_DEVMODEW_dmPelsHeight : Int = 176
+pub const OFF_DEVMODEW_dmPelsHeight : Int32 = 176
+
 ///|
 /// `offsetof(DEVMODEW, Anonymous2)` (x64 bytes).
-pub const OFF_DEVMODEW_Anonymous2 : Int = 180
+pub const OFF_DEVMODEW_Anonymous2 : Int32 = 180
+
 ///|
 /// `offsetof(DEVMODEW, dmDisplayFlags)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDisplayFlags : Int = 180
+pub const OFF_DEVMODEW_dmDisplayFlags : Int32 = 180
+
 ///|
 /// `offsetof(DEVMODEW, dmNup)` (x64 bytes).
-pub const OFF_DEVMODEW_dmNup : Int = 180
+pub const OFF_DEVMODEW_dmNup : Int32 = 180
+
 ///|
 /// `offsetof(DEVMODEW, dmDisplayFrequency)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDisplayFrequency : Int = 184
+pub const OFF_DEVMODEW_dmDisplayFrequency : Int32 = 184
+
 ///|
 /// `offsetof(DEVMODEW, dmICMMethod)` (x64 bytes).
-pub const OFF_DEVMODEW_dmICMMethod : Int = 188
+pub const OFF_DEVMODEW_dmICMMethod : Int32 = 188
+
 ///|
 /// `offsetof(DEVMODEW, dmICMIntent)` (x64 bytes).
-pub const OFF_DEVMODEW_dmICMIntent : Int = 192
+pub const OFF_DEVMODEW_dmICMIntent : Int32 = 192
+
 ///|
 /// `offsetof(DEVMODEW, dmMediaType)` (x64 bytes).
-pub const OFF_DEVMODEW_dmMediaType : Int = 196
+pub const OFF_DEVMODEW_dmMediaType : Int32 = 196
+
 ///|
 /// `offsetof(DEVMODEW, dmDitherType)` (x64 bytes).
-pub const OFF_DEVMODEW_dmDitherType : Int = 200
+pub const OFF_DEVMODEW_dmDitherType : Int32 = 200
+
 ///|
 /// `offsetof(DEVMODEW, dmReserved1)` (x64 bytes).
-pub const OFF_DEVMODEW_dmReserved1 : Int = 204
+pub const OFF_DEVMODEW_dmReserved1 : Int32 = 204
+
 ///|
 /// `offsetof(DEVMODEW, dmReserved2)` (x64 bytes).
-pub const OFF_DEVMODEW_dmReserved2 : Int = 208
+pub const OFF_DEVMODEW_dmReserved2 : Int32 = 208
+
 ///|
 /// `offsetof(DEVMODEW, dmPanningWidth)` (x64 bytes).
-pub const OFF_DEVMODEW_dmPanningWidth : Int = 212
+pub const OFF_DEVMODEW_dmPanningWidth : Int32 = 212
+
 ///|
 /// `offsetof(DEVMODEW, dmPanningHeight)` (x64 bytes).
-pub const OFF_DEVMODEW_dmPanningHeight : Int = 216
+pub const OFF_DEVMODEW_dmPanningHeight : Int32 = 216
+
 ///|
 /// `offsetof(DOCINFOW, cbSize)` (x64 bytes).
-pub const OFF_DOCINFOW_cbSize : Int = 0
+pub const OFF_DOCINFOW_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(DOCINFOW, lpszDocName)` (x64 bytes).
-pub const OFF_DOCINFOW_lpszDocName : Int = 8
+pub const OFF_DOCINFOW_lpszDocName : Int32 = 8
+
 ///|
 /// `offsetof(DOCINFOW, lpszOutput)` (x64 bytes).
-pub const OFF_DOCINFOW_lpszOutput : Int = 16
+pub const OFF_DOCINFOW_lpszOutput : Int32 = 16
+
 ///|
 /// `offsetof(DOCINFOW, lpszDatatype)` (x64 bytes).
-pub const OFF_DOCINFOW_lpszDatatype : Int = 24
+pub const OFF_DOCINFOW_lpszDatatype : Int32 = 24
+
 ///|
 /// `offsetof(DOCINFOW, fwType)` (x64 bytes).
-pub const OFF_DOCINFOW_fwType : Int = 32
+pub const OFF_DOCINFOW_fwType : Int32 = 32
 
 ///|
 /// Fixed inline array length of `DEVMODEW.dmDeviceName`.
-pub const LEN_DEVMODEW_dmDeviceName : Int = 32
+pub const LEN_DEVMODEW_dmDeviceName : Int32 = 32
+
 ///|
 /// Element byte size of `DEVMODEW.dmDeviceName`.
-pub const ELEM_SIZE_DEVMODEW_dmDeviceName : Int = 2
+pub const ELEM_SIZE_DEVMODEW_dmDeviceName : Int32 = 2
+
 ///|
 /// Fixed inline array length of `DEVMODEW.dmFormName`.
-pub const LEN_DEVMODEW_dmFormName : Int = 32
+pub const LEN_DEVMODEW_dmFormName : Int32 = 32
+
 ///|
 /// Element byte size of `DEVMODEW.dmFormName`.
-pub const ELEM_SIZE_DEVMODEW_dmFormName : Int = 2
+pub const ELEM_SIZE_DEVMODEW_dmFormName : Int32 = 2
 
 ///|
 /// Typed Win32 struct `DOCINFOW` (40 bytes, x64 layout).
@@ -176,7 +224,7 @@ pub(all) struct DOCINFOW {
 }
 
 ///|
-pub fn DOCINFOW::size() -> Int {
+pub fn DOCINFOW::size() -> Int32 {
   40
 }
 
@@ -192,7 +240,7 @@ pub fn DOCINFOW::zero() -> DOCINFOW {
 }
 
 ///|
-pub fn DOCINFOW::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DOCINFOW {
+pub fn DOCINFOW::from_fixed(b : FixedArray[Byte], off~ : Int32 = 0) -> DOCINFOW {
   {
     cb_size: @Win32Runtime.read_i32_le_fixed(b, off),
     lpsz_doc_name: @Win32Runtime.read_u64_le_fixed(b, off + 8),
@@ -203,13 +251,23 @@ pub fn DOCINFOW::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DOCINFOW {
 }
 
 ///|
-pub fn DOCINFOW::from_buf(b : Bytes, off? : Int = 0) -> DOCINFOW {
-  let tmp = FixedArray::makei(40, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn DOCINFOW::from_buf(b : Bytes, off~ : Int32 = 0) -> DOCINFOW {
+  let tmp = FixedArray::makei(40, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   DOCINFOW::from_fixed(tmp)
 }
 
 ///|
-pub fn DOCINFOW::to_buf(self : DOCINFOW, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn DOCINFOW::to_buf(
+  self : DOCINFOW,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_i32_le(buf, off, self.cb_size)
   @Win32Runtime.write_u64_le(buf, off + 8, self.lpsz_doc_name)
   @Win32Runtime.write_u64_le(buf, off + 16, self.lpsz_output)
@@ -240,7 +298,13 @@ pub extern "C" fn abort_doc(hdc : UInt64) -> Int32 = "AbortDoc"
 /// - `p_dev_mode`: `*DEVMODEW` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-devicecapabilitiesw>
 #cfg(platform="windows")
-pub extern "C" fn device_capabilities_w(p_device : UInt64, p_port : UInt64, fw_capability : UInt16, p_output : UInt64, p_dev_mode : UInt64) -> Int32 = "DeviceCapabilitiesW"
+pub extern "C" fn device_capabilities_w(
+  p_device : UInt64,
+  p_port : UInt64,
+  fw_capability : UInt16,
+  p_output : UInt64,
+  p_dev_mode : UInt64,
+) -> Int32 = "DeviceCapabilitiesW"
 
 ///|
 /// Win32 API `EndDoc` (`GDI32.dll`).
@@ -261,7 +325,11 @@ pub extern "C" fn end_page(hdc : UInt64) -> Int32 = "EndPage"
 /// The PrintWindow function copies a visual window into the specified device context (DC), typically a printer DC.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-printwindow>
 #cfg(platform="windows")
-pub extern "C" fn print_window(hwnd : UInt64, hdc_blt : UInt64, n_flags : UInt32) -> Int32 = "PrintWindow"
+pub extern "C" fn print_window(
+  hwnd : UInt64,
+  hdc_blt : UInt64,
+  n_flags : UInt32,
+) -> Int32 = "PrintWindow"
 
 ///|
 /// Win32 API `StartDocW` (`GDI32.dll`).
@@ -278,4 +346,3 @@ pub extern "C" fn start_doc_w(hdc : UInt64, lpdi : Bytes) -> Int32 = "StartDocW"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-startpage>
 #cfg(platform="windows")
 pub extern "C" fn start_page(hdc : UInt64) -> Int32 = "StartPage"
-

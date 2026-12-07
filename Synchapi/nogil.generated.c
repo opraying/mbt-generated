@@ -2,6 +2,8 @@
 // [nogil] GIL-releasing trampolines for opraying/win32/Synchapi (see Win32Tools/TRANSLATOR.md).
 #include <moonbit.h>
 #include <stdint.h>
+#include <stddef.h>
+#include <string.h>
 
 #ifdef _WIN32
 // Win32Runtime/runtime.c
@@ -34,10 +36,16 @@ uint32_t win32_nogil_Synchapi_SleepEx(uint32_t a0, int32_t a1) {
 // WaitForMultipleObjects (dll: KERNEL32.dll)
 __declspec(dllimport) uint32_t __stdcall WaitForMultipleObjects(uint32_t, uint8_t *, int32_t, uint32_t);
 uint32_t win32_nogil_Synchapi_WaitForMultipleObjects(uint32_t a0, uint8_t * a1, int32_t a2, uint32_t a3) {
+  if (a1 != NULL) {
+    moonbit_incref(a1);
+  }
   int32_t tok = win32_gil_release();
   uint32_t r = WaitForMultipleObjects(a0, a1, a2, a3);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
+  if (a1 != NULL) {
+    moonbit_decref(a1);
+  }
   SetLastError(err);
   return r;
 }
@@ -45,10 +53,16 @@ uint32_t win32_nogil_Synchapi_WaitForMultipleObjects(uint32_t a0, uint8_t * a1, 
 // WaitForMultipleObjectsEx (dll: KERNEL32.dll)
 __declspec(dllimport) uint32_t __stdcall WaitForMultipleObjectsEx(uint32_t, uint8_t *, int32_t, uint32_t, int32_t);
 uint32_t win32_nogil_Synchapi_WaitForMultipleObjectsEx(uint32_t a0, uint8_t * a1, int32_t a2, uint32_t a3, int32_t a4) {
+  if (a1 != NULL) {
+    moonbit_incref(a1);
+  }
   int32_t tok = win32_gil_release();
   uint32_t r = WaitForMultipleObjectsEx(a0, a1, a2, a3, a4);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
+  if (a1 != NULL) {
+    moonbit_decref(a1);
+  }
   SetLastError(err);
   return r;
 }

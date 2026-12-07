@@ -9,360 +9,465 @@ pub const WIN32_PACKAGE : String = "Dxgi"
 /// `sizeof(DXGI_ADAPTER_DESC)` (x64 bytes).
 /// Describes an adapter (or video card) by using DXGI 1.0.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc>
-pub const SIZEOF_DXGI_ADAPTER_DESC : Int = 304
+pub const SIZEOF_DXGI_ADAPTER_DESC : Int32 = 304
+
 ///|
 /// `sizeof(DXGI_ADAPTER_DESC1)` (x64 bytes).
 /// Describes an adapter (or video card) using DXGI 1.1.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc1>
-pub const SIZEOF_DXGI_ADAPTER_DESC1 : Int = 312
+pub const SIZEOF_DXGI_ADAPTER_DESC1 : Int32 = 312
+
 ///|
 /// `sizeof(DXGI_FRAME_STATISTICS)` (x64 bytes).
 /// Describes timing and presentation statistics for a frame.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_frame_statistics>
-pub const SIZEOF_DXGI_FRAME_STATISTICS : Int = 32
+pub const SIZEOF_DXGI_FRAME_STATISTICS : Int32 = 32
+
 ///|
 /// `sizeof(DXGI_MAPPED_RECT)` (x64 bytes).
 /// Describes a mapped rectangle that is used to access a surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_mapped_rect>
-pub const SIZEOF_DXGI_MAPPED_RECT : Int = 16
+pub const SIZEOF_DXGI_MAPPED_RECT : Int32 = 16
+
 ///|
 /// `sizeof(DXGI_MATRIX_3X2_F)` (x64 bytes).
 /// Represents a 3x2 matrix. Used with GetMatrixTransform and SetMatrixTransform to indicate the scaling and translation transform for SwapChainPanel swap chains.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_3/ns-dxgi1_3-dxgi_matrix_3x2_f>
-pub const SIZEOF_DXGI_MATRIX_3X2_F : Int = 24
+pub const SIZEOF_DXGI_MATRIX_3X2_F : Int32 = 24
+
 ///|
 /// `sizeof(DXGI_MODE_DESC)` (x64 bytes).
-pub const SIZEOF_DXGI_MODE_DESC : Int = 28
+pub const SIZEOF_DXGI_MODE_DESC : Int32 = 28
+
 ///|
 /// `sizeof(DXGI_OUTPUT_DESC)` (x64 bytes).
 /// Describes an output or physical connection between the adapter (video card) and a device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_output_desc>
-pub const SIZEOF_DXGI_OUTPUT_DESC : Int = 96
+pub const SIZEOF_DXGI_OUTPUT_DESC : Int32 = 96
+
 ///|
 /// `sizeof(DXGI_PRESENT_PARAMETERS)` (x64 bytes).
 /// Describes information about present that helps the operating system optimize presentation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_present_parameters>
-pub const SIZEOF_DXGI_PRESENT_PARAMETERS : Int = 32
+pub const SIZEOF_DXGI_PRESENT_PARAMETERS : Int32 = 32
+
 ///|
 /// `sizeof(DXGI_RATIONAL)` (x64 bytes).
 /// Represents a rational number.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgicommon/ns-dxgicommon-dxgi_rational>
-pub const SIZEOF_DXGI_RATIONAL : Int = 8
+pub const SIZEOF_DXGI_RATIONAL : Int32 = 8
+
 ///|
 /// `sizeof(DXGI_RGBA)` (x64 bytes).
 /// DXGI_RGBA structure - Represents a color value with alpha, which is used for transparency.
 /// Docs: <https://learn.microsoft.com/windows/win32/direct3ddxgi/dxgi-rgba>
-pub const SIZEOF_DXGI_RGBA : Int = 16
+pub const SIZEOF_DXGI_RGBA : Int32 = 16
+
 ///|
 /// `sizeof(DXGI_SAMPLE_DESC)` (x64 bytes).
 /// Describes multi-sampling parameters for a resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgicommon/ns-dxgicommon-dxgi_sample_desc>
-pub const SIZEOF_DXGI_SAMPLE_DESC : Int = 8
+pub const SIZEOF_DXGI_SAMPLE_DESC : Int32 = 8
+
 ///|
 /// `sizeof(DXGI_SHARED_RESOURCE)` (x64 bytes).
 /// Represents a handle to a shared resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_shared_resource>
-pub const SIZEOF_DXGI_SHARED_RESOURCE : Int = 8
+pub const SIZEOF_DXGI_SHARED_RESOURCE : Int32 = 8
+
 ///|
 /// `sizeof(DXGI_SURFACE_DESC)` (x64 bytes).
 /// Describes a surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_surface_desc>
-pub const SIZEOF_DXGI_SURFACE_DESC : Int = 20
+pub const SIZEOF_DXGI_SURFACE_DESC : Int32 = 20
+
 ///|
 /// `sizeof(DXGI_SWAP_CHAIN_DESC)` (x64 bytes).
 /// Describes a swap chain. (DXGI_SWAP_CHAIN_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_swap_chain_desc>
-pub const SIZEOF_DXGI_SWAP_CHAIN_DESC : Int = 72
+pub const SIZEOF_DXGI_SWAP_CHAIN_DESC : Int32 = 72
+
 ///|
 /// `sizeof(DXGI_SWAP_CHAIN_DESC1)` (x64 bytes).
 /// Describes a swap chain. (DXGI_SWAP_CHAIN_DESC1)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_swap_chain_desc1>
-pub const SIZEOF_DXGI_SWAP_CHAIN_DESC1 : Int = 48
+pub const SIZEOF_DXGI_SWAP_CHAIN_DESC1 : Int32 = 48
+
 ///|
 /// `sizeof(DXGI_SWAP_CHAIN_FULLSCREEN_DESC)` (x64 bytes).
 /// Describes full-screen mode for a swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_swap_chain_fullscreen_desc>
-pub const SIZEOF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC : Int = 20
+pub const SIZEOF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC : Int32 = 20
+
 ///|
 /// `sizeof(LUID)` (x64 bytes).
 /// The LUID structure is an opaque structure that specifies an identifier that is guaranteed to be unique on the local machine. For more information, see the reference page for LUID in the Microsoft Windows SDK documentation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-luid>
-pub const SIZEOF_LUID : Int = 8
+pub const SIZEOF_LUID : Int32 = 8
 
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC, Description)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC_Description : Int = 0
+pub const OFF_DXGI_ADAPTER_DESC_Description : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC, VendorId)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC_VendorId : Int = 256
+pub const OFF_DXGI_ADAPTER_DESC_VendorId : Int32 = 256
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC, DeviceId)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC_DeviceId : Int = 260
+pub const OFF_DXGI_ADAPTER_DESC_DeviceId : Int32 = 260
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC, SubSysId)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC_SubSysId : Int = 264
+pub const OFF_DXGI_ADAPTER_DESC_SubSysId : Int32 = 264
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC, Revision)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC_Revision : Int = 268
+pub const OFF_DXGI_ADAPTER_DESC_Revision : Int32 = 268
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC, DedicatedVideoMemory)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC_DedicatedVideoMemory : Int = 272
+pub const OFF_DXGI_ADAPTER_DESC_DedicatedVideoMemory : Int32 = 272
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC, DedicatedSystemMemory)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC_DedicatedSystemMemory : Int = 280
+pub const OFF_DXGI_ADAPTER_DESC_DedicatedSystemMemory : Int32 = 280
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC, SharedSystemMemory)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC_SharedSystemMemory : Int = 288
+pub const OFF_DXGI_ADAPTER_DESC_SharedSystemMemory : Int32 = 288
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC, AdapterLuid)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC_AdapterLuid : Int = 296
+pub const OFF_DXGI_ADAPTER_DESC_AdapterLuid : Int32 = 296
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, Description)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_Description : Int = 0
+pub const OFF_DXGI_ADAPTER_DESC1_Description : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, VendorId)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_VendorId : Int = 256
+pub const OFF_DXGI_ADAPTER_DESC1_VendorId : Int32 = 256
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, DeviceId)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_DeviceId : Int = 260
+pub const OFF_DXGI_ADAPTER_DESC1_DeviceId : Int32 = 260
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, SubSysId)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_SubSysId : Int = 264
+pub const OFF_DXGI_ADAPTER_DESC1_SubSysId : Int32 = 264
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, Revision)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_Revision : Int = 268
+pub const OFF_DXGI_ADAPTER_DESC1_Revision : Int32 = 268
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, DedicatedVideoMemory)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_DedicatedVideoMemory : Int = 272
+pub const OFF_DXGI_ADAPTER_DESC1_DedicatedVideoMemory : Int32 = 272
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, DedicatedSystemMemory)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_DedicatedSystemMemory : Int = 280
+pub const OFF_DXGI_ADAPTER_DESC1_DedicatedSystemMemory : Int32 = 280
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, SharedSystemMemory)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_SharedSystemMemory : Int = 288
+pub const OFF_DXGI_ADAPTER_DESC1_SharedSystemMemory : Int32 = 288
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, AdapterLuid)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_AdapterLuid : Int = 296
+pub const OFF_DXGI_ADAPTER_DESC1_AdapterLuid : Int32 = 296
+
 ///|
 /// `offsetof(DXGI_ADAPTER_DESC1, Flags)` (x64 bytes).
-pub const OFF_DXGI_ADAPTER_DESC1_Flags : Int = 304
+pub const OFF_DXGI_ADAPTER_DESC1_Flags : Int32 = 304
+
 ///|
 /// `offsetof(DXGI_FRAME_STATISTICS, PresentCount)` (x64 bytes).
-pub const OFF_DXGI_FRAME_STATISTICS_PresentCount : Int = 0
+pub const OFF_DXGI_FRAME_STATISTICS_PresentCount : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_FRAME_STATISTICS, PresentRefreshCount)` (x64 bytes).
-pub const OFF_DXGI_FRAME_STATISTICS_PresentRefreshCount : Int = 4
+pub const OFF_DXGI_FRAME_STATISTICS_PresentRefreshCount : Int32 = 4
+
 ///|
 /// `offsetof(DXGI_FRAME_STATISTICS, SyncRefreshCount)` (x64 bytes).
-pub const OFF_DXGI_FRAME_STATISTICS_SyncRefreshCount : Int = 8
+pub const OFF_DXGI_FRAME_STATISTICS_SyncRefreshCount : Int32 = 8
+
 ///|
 /// `offsetof(DXGI_FRAME_STATISTICS, SyncQPCTime)` (x64 bytes).
-pub const OFF_DXGI_FRAME_STATISTICS_SyncQPCTime : Int = 16
+pub const OFF_DXGI_FRAME_STATISTICS_SyncQPCTime : Int32 = 16
+
 ///|
 /// `offsetof(DXGI_FRAME_STATISTICS, SyncGPUTime)` (x64 bytes).
-pub const OFF_DXGI_FRAME_STATISTICS_SyncGPUTime : Int = 24
+pub const OFF_DXGI_FRAME_STATISTICS_SyncGPUTime : Int32 = 24
+
 ///|
 /// `offsetof(DXGI_MAPPED_RECT, Pitch)` (x64 bytes).
-pub const OFF_DXGI_MAPPED_RECT_Pitch : Int = 0
+pub const OFF_DXGI_MAPPED_RECT_Pitch : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_MAPPED_RECT, pBits)` (x64 bytes).
-pub const OFF_DXGI_MAPPED_RECT_pBits : Int = 8
+pub const OFF_DXGI_MAPPED_RECT_pBits : Int32 = 8
+
 ///|
 /// `offsetof(DXGI_MATRIX_3X2_F, _11)` (x64 bytes).
-pub const OFF_DXGI_MATRIX_3X2_F__11 : Int = 0
+pub const OFF_DXGI_MATRIX_3X2_F__11 : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_MATRIX_3X2_F, _12)` (x64 bytes).
-pub const OFF_DXGI_MATRIX_3X2_F__12 : Int = 4
+pub const OFF_DXGI_MATRIX_3X2_F__12 : Int32 = 4
+
 ///|
 /// `offsetof(DXGI_MATRIX_3X2_F, _21)` (x64 bytes).
-pub const OFF_DXGI_MATRIX_3X2_F__21 : Int = 8
+pub const OFF_DXGI_MATRIX_3X2_F__21 : Int32 = 8
+
 ///|
 /// `offsetof(DXGI_MATRIX_3X2_F, _22)` (x64 bytes).
-pub const OFF_DXGI_MATRIX_3X2_F__22 : Int = 12
+pub const OFF_DXGI_MATRIX_3X2_F__22 : Int32 = 12
+
 ///|
 /// `offsetof(DXGI_MATRIX_3X2_F, _31)` (x64 bytes).
-pub const OFF_DXGI_MATRIX_3X2_F__31 : Int = 16
+pub const OFF_DXGI_MATRIX_3X2_F__31 : Int32 = 16
+
 ///|
 /// `offsetof(DXGI_MATRIX_3X2_F, _32)` (x64 bytes).
-pub const OFF_DXGI_MATRIX_3X2_F__32 : Int = 20
+pub const OFF_DXGI_MATRIX_3X2_F__32 : Int32 = 20
+
 ///|
 /// `offsetof(DXGI_MODE_DESC, Width)` (x64 bytes).
-pub const OFF_DXGI_MODE_DESC_Width : Int = 0
+pub const OFF_DXGI_MODE_DESC_Width : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_MODE_DESC, Height)` (x64 bytes).
-pub const OFF_DXGI_MODE_DESC_Height : Int = 4
+pub const OFF_DXGI_MODE_DESC_Height : Int32 = 4
+
 ///|
 /// `offsetof(DXGI_MODE_DESC, RefreshRate)` (x64 bytes).
-pub const OFF_DXGI_MODE_DESC_RefreshRate : Int = 8
+pub const OFF_DXGI_MODE_DESC_RefreshRate : Int32 = 8
+
 ///|
 /// `offsetof(DXGI_MODE_DESC, Format)` (x64 bytes).
-pub const OFF_DXGI_MODE_DESC_Format : Int = 16
+pub const OFF_DXGI_MODE_DESC_Format : Int32 = 16
+
 ///|
 /// `offsetof(DXGI_MODE_DESC, ScanlineOrdering)` (x64 bytes).
-pub const OFF_DXGI_MODE_DESC_ScanlineOrdering : Int = 20
+pub const OFF_DXGI_MODE_DESC_ScanlineOrdering : Int32 = 20
+
 ///|
 /// `offsetof(DXGI_MODE_DESC, Scaling)` (x64 bytes).
-pub const OFF_DXGI_MODE_DESC_Scaling : Int = 24
+pub const OFF_DXGI_MODE_DESC_Scaling : Int32 = 24
+
 ///|
 /// `offsetof(DXGI_OUTPUT_DESC, DeviceName)` (x64 bytes).
-pub const OFF_DXGI_OUTPUT_DESC_DeviceName : Int = 0
+pub const OFF_DXGI_OUTPUT_DESC_DeviceName : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_OUTPUT_DESC, DesktopCoordinates)` (x64 bytes).
-pub const OFF_DXGI_OUTPUT_DESC_DesktopCoordinates : Int = 64
+pub const OFF_DXGI_OUTPUT_DESC_DesktopCoordinates : Int32 = 64
+
 ///|
 /// `offsetof(DXGI_OUTPUT_DESC, AttachedToDesktop)` (x64 bytes).
-pub const OFF_DXGI_OUTPUT_DESC_AttachedToDesktop : Int = 80
+pub const OFF_DXGI_OUTPUT_DESC_AttachedToDesktop : Int32 = 80
+
 ///|
 /// `offsetof(DXGI_OUTPUT_DESC, Rotation)` (x64 bytes).
-pub const OFF_DXGI_OUTPUT_DESC_Rotation : Int = 84
+pub const OFF_DXGI_OUTPUT_DESC_Rotation : Int32 = 84
+
 ///|
 /// `offsetof(DXGI_OUTPUT_DESC, Monitor)` (x64 bytes).
-pub const OFF_DXGI_OUTPUT_DESC_Monitor : Int = 88
+pub const OFF_DXGI_OUTPUT_DESC_Monitor : Int32 = 88
+
 ///|
 /// `offsetof(DXGI_PRESENT_PARAMETERS, DirtyRectsCount)` (x64 bytes).
-pub const OFF_DXGI_PRESENT_PARAMETERS_DirtyRectsCount : Int = 0
+pub const OFF_DXGI_PRESENT_PARAMETERS_DirtyRectsCount : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_PRESENT_PARAMETERS, pDirtyRects)` (x64 bytes).
-pub const OFF_DXGI_PRESENT_PARAMETERS_pDirtyRects : Int = 8
+pub const OFF_DXGI_PRESENT_PARAMETERS_pDirtyRects : Int32 = 8
+
 ///|
 /// `offsetof(DXGI_PRESENT_PARAMETERS, pScrollRect)` (x64 bytes).
-pub const OFF_DXGI_PRESENT_PARAMETERS_pScrollRect : Int = 16
+pub const OFF_DXGI_PRESENT_PARAMETERS_pScrollRect : Int32 = 16
+
 ///|
 /// `offsetof(DXGI_PRESENT_PARAMETERS, pScrollOffset)` (x64 bytes).
-pub const OFF_DXGI_PRESENT_PARAMETERS_pScrollOffset : Int = 24
+pub const OFF_DXGI_PRESENT_PARAMETERS_pScrollOffset : Int32 = 24
+
 ///|
 /// `offsetof(DXGI_RATIONAL, Numerator)` (x64 bytes).
-pub const OFF_DXGI_RATIONAL_Numerator : Int = 0
+pub const OFF_DXGI_RATIONAL_Numerator : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_RATIONAL, Denominator)` (x64 bytes).
-pub const OFF_DXGI_RATIONAL_Denominator : Int = 4
+pub const OFF_DXGI_RATIONAL_Denominator : Int32 = 4
+
 ///|
 /// `offsetof(DXGI_RGBA, r)` (x64 bytes).
-pub const OFF_DXGI_RGBA_r : Int = 0
+pub const OFF_DXGI_RGBA_r : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_RGBA, g)` (x64 bytes).
-pub const OFF_DXGI_RGBA_g : Int = 4
+pub const OFF_DXGI_RGBA_g : Int32 = 4
+
 ///|
 /// `offsetof(DXGI_RGBA, b)` (x64 bytes).
-pub const OFF_DXGI_RGBA_b : Int = 8
+pub const OFF_DXGI_RGBA_b : Int32 = 8
+
 ///|
 /// `offsetof(DXGI_RGBA, a)` (x64 bytes).
-pub const OFF_DXGI_RGBA_a : Int = 12
+pub const OFF_DXGI_RGBA_a : Int32 = 12
+
 ///|
 /// `offsetof(DXGI_SAMPLE_DESC, Count)` (x64 bytes).
-pub const OFF_DXGI_SAMPLE_DESC_Count : Int = 0
+pub const OFF_DXGI_SAMPLE_DESC_Count : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_SAMPLE_DESC, Quality)` (x64 bytes).
-pub const OFF_DXGI_SAMPLE_DESC_Quality : Int = 4
+pub const OFF_DXGI_SAMPLE_DESC_Quality : Int32 = 4
+
 ///|
 /// `offsetof(DXGI_SHARED_RESOURCE, Handle)` (x64 bytes).
-pub const OFF_DXGI_SHARED_RESOURCE_Handle : Int = 0
+pub const OFF_DXGI_SHARED_RESOURCE_Handle : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_SURFACE_DESC, Width)` (x64 bytes).
-pub const OFF_DXGI_SURFACE_DESC_Width : Int = 0
+pub const OFF_DXGI_SURFACE_DESC_Width : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_SURFACE_DESC, Height)` (x64 bytes).
-pub const OFF_DXGI_SURFACE_DESC_Height : Int = 4
+pub const OFF_DXGI_SURFACE_DESC_Height : Int32 = 4
+
 ///|
 /// `offsetof(DXGI_SURFACE_DESC, Format)` (x64 bytes).
-pub const OFF_DXGI_SURFACE_DESC_Format : Int = 8
+pub const OFF_DXGI_SURFACE_DESC_Format : Int32 = 8
+
 ///|
 /// `offsetof(DXGI_SURFACE_DESC, SampleDesc)` (x64 bytes).
-pub const OFF_DXGI_SURFACE_DESC_SampleDesc : Int = 12
+pub const OFF_DXGI_SURFACE_DESC_SampleDesc : Int32 = 12
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC, BufferDesc)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferDesc : Int = 0
+pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferDesc : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC, SampleDesc)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC_SampleDesc : Int = 28
+pub const OFF_DXGI_SWAP_CHAIN_DESC_SampleDesc : Int32 = 28
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC, BufferUsage)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferUsage : Int = 36
+pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferUsage : Int32 = 36
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC, BufferCount)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferCount : Int = 40
+pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferCount : Int32 = 40
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC, OutputWindow)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC_OutputWindow : Int = 48
+pub const OFF_DXGI_SWAP_CHAIN_DESC_OutputWindow : Int32 = 48
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC, Windowed)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC_Windowed : Int = 56
+pub const OFF_DXGI_SWAP_CHAIN_DESC_Windowed : Int32 = 56
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC, SwapEffect)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC_SwapEffect : Int = 60
+pub const OFF_DXGI_SWAP_CHAIN_DESC_SwapEffect : Int32 = 60
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC, Flags)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC_Flags : Int = 64
+pub const OFF_DXGI_SWAP_CHAIN_DESC_Flags : Int32 = 64
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, Width)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_Width : Int = 0
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_Width : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, Height)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_Height : Int = 4
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_Height : Int32 = 4
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, Format)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_Format : Int = 8
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_Format : Int32 = 8
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, Stereo)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_Stereo : Int = 12
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_Stereo : Int32 = 12
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, SampleDesc)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_SampleDesc : Int = 16
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_SampleDesc : Int32 = 16
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, BufferUsage)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_BufferUsage : Int = 24
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_BufferUsage : Int32 = 24
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, BufferCount)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_BufferCount : Int = 28
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_BufferCount : Int32 = 28
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, Scaling)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_Scaling : Int = 32
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_Scaling : Int32 = 32
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, SwapEffect)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_SwapEffect : Int = 36
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_SwapEffect : Int32 = 36
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, AlphaMode)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_AlphaMode : Int = 40
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_AlphaMode : Int32 = 40
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_DESC1, Flags)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_DESC1_Flags : Int = 44
+pub const OFF_DXGI_SWAP_CHAIN_DESC1_Flags : Int32 = 44
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_FULLSCREEN_DESC, RefreshRate)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC_RefreshRate : Int = 0
+pub const OFF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC_RefreshRate : Int32 = 0
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_FULLSCREEN_DESC, ScanlineOrdering)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC_ScanlineOrdering : Int = 8
+pub const OFF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC_ScanlineOrdering : Int32 = 8
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_FULLSCREEN_DESC, Scaling)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC_Scaling : Int = 12
+pub const OFF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC_Scaling : Int32 = 12
+
 ///|
 /// `offsetof(DXGI_SWAP_CHAIN_FULLSCREEN_DESC, Windowed)` (x64 bytes).
-pub const OFF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC_Windowed : Int = 16
+pub const OFF_DXGI_SWAP_CHAIN_FULLSCREEN_DESC_Windowed : Int32 = 16
+
 ///|
 /// `offsetof(LUID, LowPart)` (x64 bytes).
-pub const OFF_LUID_LowPart : Int = 0
+pub const OFF_LUID_LowPart : Int32 = 0
+
 ///|
 /// `offsetof(LUID, HighPart)` (x64 bytes).
-pub const OFF_LUID_HighPart : Int = 4
+pub const OFF_LUID_HighPart : Int32 = 4
 
 ///|
 /// Fixed inline array length of `DXGI_ADAPTER_DESC.Description`.
-pub const LEN_DXGI_ADAPTER_DESC_Description : Int = 128
+pub const LEN_DXGI_ADAPTER_DESC_Description : Int32 = 128
+
 ///|
 /// Element byte size of `DXGI_ADAPTER_DESC.Description`.
-pub const ELEM_SIZE_DXGI_ADAPTER_DESC_Description : Int = 2
+pub const ELEM_SIZE_DXGI_ADAPTER_DESC_Description : Int32 = 2
+
 ///|
 /// Fixed inline array length of `DXGI_ADAPTER_DESC1.Description`.
-pub const LEN_DXGI_ADAPTER_DESC1_Description : Int = 128
+pub const LEN_DXGI_ADAPTER_DESC1_Description : Int32 = 128
+
 ///|
 /// Element byte size of `DXGI_ADAPTER_DESC1.Description`.
-pub const ELEM_SIZE_DXGI_ADAPTER_DESC1_Description : Int = 2
+pub const ELEM_SIZE_DXGI_ADAPTER_DESC1_Description : Int32 = 2
+
 ///|
 /// Fixed inline array length of `DXGI_OUTPUT_DESC.DeviceName`.
-pub const LEN_DXGI_OUTPUT_DESC_DeviceName : Int = 32
+pub const LEN_DXGI_OUTPUT_DESC_DeviceName : Int32 = 32
+
 ///|
 /// Element byte size of `DXGI_OUTPUT_DESC.DeviceName`.
-pub const ELEM_SIZE_DXGI_OUTPUT_DESC_DeviceName : Int = 2
+pub const ELEM_SIZE_DXGI_OUTPUT_DESC_DeviceName : Int32 = 2
 
 ///|
 /// Typed Win32 struct `DXGI_MODE_DESC` (28 bytes, x64 layout).
@@ -376,7 +481,7 @@ pub(all) struct DXGI_MODE_DESC {
 }
 
 ///|
-pub fn DXGI_MODE_DESC::size() -> Int {
+pub fn DXGI_MODE_DESC::size() -> Int32 {
   28
 }
 
@@ -393,7 +498,10 @@ pub fn DXGI_MODE_DESC::zero() -> DXGI_MODE_DESC {
 }
 
 ///|
-pub fn DXGI_MODE_DESC::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DXGI_MODE_DESC {
+pub fn DXGI_MODE_DESC::from_fixed(
+  b : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> DXGI_MODE_DESC {
   {
     width: @Win32Runtime.read_u32_le_fixed(b, off),
     height: @Win32Runtime.read_u32_le_fixed(b, off + 4),
@@ -405,13 +513,23 @@ pub fn DXGI_MODE_DESC::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DXGI_
 }
 
 ///|
-pub fn DXGI_MODE_DESC::from_buf(b : Bytes, off? : Int = 0) -> DXGI_MODE_DESC {
-  let tmp = FixedArray::makei(28, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn DXGI_MODE_DESC::from_buf(b : Bytes, off~ : Int32 = 0) -> DXGI_MODE_DESC {
+  let tmp = FixedArray::makei(28, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   DXGI_MODE_DESC::from_fixed(tmp)
 }
 
 ///|
-pub fn DXGI_MODE_DESC::to_buf(self : DXGI_MODE_DESC, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn DXGI_MODE_DESC::to_buf(
+  self : DXGI_MODE_DESC,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_u32_le(buf, off, self.width)
   @Win32Runtime.write_u32_le(buf, off + 4, self.height)
   self.refresh_rate.to_buf(buf, off=off + 8)
@@ -435,20 +553,20 @@ pub(all) struct DXGI_RATIONAL {
 }
 
 ///|
-pub fn DXGI_RATIONAL::size() -> Int {
+pub fn DXGI_RATIONAL::size() -> Int32 {
   8
 }
 
 ///|
 pub fn DXGI_RATIONAL::zero() -> DXGI_RATIONAL {
-  {
-    numerator: 0U,
-    denominator: 0U,
-  }
+  { numerator: 0U, denominator: 0U, }
 }
 
 ///|
-pub fn DXGI_RATIONAL::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DXGI_RATIONAL {
+pub fn DXGI_RATIONAL::from_fixed(
+  b : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> DXGI_RATIONAL {
   {
     numerator: @Win32Runtime.read_u32_le_fixed(b, off),
     denominator: @Win32Runtime.read_u32_le_fixed(b, off + 4),
@@ -456,13 +574,23 @@ pub fn DXGI_RATIONAL::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DXGI_R
 }
 
 ///|
-pub fn DXGI_RATIONAL::from_buf(b : Bytes, off? : Int = 0) -> DXGI_RATIONAL {
-  let tmp = FixedArray::makei(8, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn DXGI_RATIONAL::from_buf(b : Bytes, off~ : Int32 = 0) -> DXGI_RATIONAL {
+  let tmp = FixedArray::makei(8, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   DXGI_RATIONAL::from_fixed(tmp)
 }
 
 ///|
-pub fn DXGI_RATIONAL::to_buf(self : DXGI_RATIONAL, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn DXGI_RATIONAL::to_buf(
+  self : DXGI_RATIONAL,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_u32_le(buf, off, self.numerator)
   @Win32Runtime.write_u32_le(buf, off + 4, self.denominator)
 }
@@ -482,20 +610,20 @@ pub(all) struct DXGI_SAMPLE_DESC {
 }
 
 ///|
-pub fn DXGI_SAMPLE_DESC::size() -> Int {
+pub fn DXGI_SAMPLE_DESC::size() -> Int32 {
   8
 }
 
 ///|
 pub fn DXGI_SAMPLE_DESC::zero() -> DXGI_SAMPLE_DESC {
-  {
-    count: 0U,
-    quality: 0U,
-  }
+  { count: 0U, quality: 0U, }
 }
 
 ///|
-pub fn DXGI_SAMPLE_DESC::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DXGI_SAMPLE_DESC {
+pub fn DXGI_SAMPLE_DESC::from_fixed(
+  b : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> DXGI_SAMPLE_DESC {
   {
     count: @Win32Runtime.read_u32_le_fixed(b, off),
     quality: @Win32Runtime.read_u32_le_fixed(b, off + 4),
@@ -503,13 +631,26 @@ pub fn DXGI_SAMPLE_DESC::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DXG
 }
 
 ///|
-pub fn DXGI_SAMPLE_DESC::from_buf(b : Bytes, off? : Int = 0) -> DXGI_SAMPLE_DESC {
-  let tmp = FixedArray::makei(8, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn DXGI_SAMPLE_DESC::from_buf(
+  b : Bytes,
+  off~ : Int32 = 0,
+) -> DXGI_SAMPLE_DESC {
+  let tmp = FixedArray::makei(8, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   DXGI_SAMPLE_DESC::from_fixed(tmp)
 }
 
 ///|
-pub fn DXGI_SAMPLE_DESC::to_buf(self : DXGI_SAMPLE_DESC, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn DXGI_SAMPLE_DESC::to_buf(
+  self : DXGI_SAMPLE_DESC,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_u32_le(buf, off, self.count)
   @Win32Runtime.write_u32_le(buf, off + 4, self.quality)
 }
@@ -535,7 +676,7 @@ pub(all) struct DXGI_SWAP_CHAIN_DESC {
 }
 
 ///|
-pub fn DXGI_SWAP_CHAIN_DESC::size() -> Int {
+pub fn DXGI_SWAP_CHAIN_DESC::size() -> Int32 {
   72
 }
 
@@ -554,28 +695,44 @@ pub fn DXGI_SWAP_CHAIN_DESC::zero() -> DXGI_SWAP_CHAIN_DESC {
 }
 
 ///|
-pub fn DXGI_SWAP_CHAIN_DESC::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DXGI_SWAP_CHAIN_DESC {
+pub fn DXGI_SWAP_CHAIN_DESC::from_fixed(
+  b : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> DXGI_SWAP_CHAIN_DESC {
   {
-    buffer_desc: DXGI_MODE_DESC::from_fixed(b, off=off),
+    buffer_desc: DXGI_MODE_DESC::from_fixed(b, off~),
     sample_desc: DXGI_SAMPLE_DESC::from_fixed(b, off=off + 28),
     buffer_usage: @Win32Runtime.read_u32_le_fixed(b, off + 36),
     buffer_count: @Win32Runtime.read_u32_le_fixed(b, off + 40),
     output_window: @Win32Runtime.read_u64_le_fixed(b, off + 48),
-    windowed: (@Win32Runtime.read_i32_le_fixed(b, off + 56) != 0),
+    windowed: @Win32Runtime.read_i32_le_fixed(b, off + 56) != 0,
     swap_effect: @Win32Runtime.read_i32_le_fixed(b, off + 60),
     flags: @Win32Runtime.read_u32_le_fixed(b, off + 64),
   }
 }
 
 ///|
-pub fn DXGI_SWAP_CHAIN_DESC::from_buf(b : Bytes, off? : Int = 0) -> DXGI_SWAP_CHAIN_DESC {
-  let tmp = FixedArray::makei(72, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn DXGI_SWAP_CHAIN_DESC::from_buf(
+  b : Bytes,
+  off~ : Int32 = 0,
+) -> DXGI_SWAP_CHAIN_DESC {
+  let tmp = FixedArray::makei(72, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   DXGI_SWAP_CHAIN_DESC::from_fixed(tmp)
 }
 
 ///|
-pub fn DXGI_SWAP_CHAIN_DESC::to_buf(self : DXGI_SWAP_CHAIN_DESC, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
-  self.buffer_desc.to_buf(buf, off=off)
+pub fn DXGI_SWAP_CHAIN_DESC::to_buf(
+  self : DXGI_SWAP_CHAIN_DESC,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
+  self.buffer_desc.to_buf(buf, off~)
   self.sample_desc.to_buf(buf, off=off + 28)
   @Win32Runtime.write_u32_le(buf, off + 36, self.buffer_usage)
   @Win32Runtime.write_u32_le(buf, off + 40, self.buffer_count)
@@ -609,7 +766,7 @@ pub(all) struct DXGI_SWAP_CHAIN_DESC1 {
 }
 
 ///|
-pub fn DXGI_SWAP_CHAIN_DESC1::size() -> Int {
+pub fn DXGI_SWAP_CHAIN_DESC1::size() -> Int32 {
   48
 }
 
@@ -631,12 +788,15 @@ pub fn DXGI_SWAP_CHAIN_DESC1::zero() -> DXGI_SWAP_CHAIN_DESC1 {
 }
 
 ///|
-pub fn DXGI_SWAP_CHAIN_DESC1::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> DXGI_SWAP_CHAIN_DESC1 {
+pub fn DXGI_SWAP_CHAIN_DESC1::from_fixed(
+  b : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> DXGI_SWAP_CHAIN_DESC1 {
   {
     width: @Win32Runtime.read_u32_le_fixed(b, off),
     height: @Win32Runtime.read_u32_le_fixed(b, off + 4),
     format: @Win32Runtime.read_i32_le_fixed(b, off + 8),
-    stereo: (@Win32Runtime.read_i32_le_fixed(b, off + 12) != 0),
+    stereo: @Win32Runtime.read_i32_le_fixed(b, off + 12) != 0,
     sample_desc: DXGI_SAMPLE_DESC::from_fixed(b, off=off + 16),
     buffer_usage: @Win32Runtime.read_u32_le_fixed(b, off + 24),
     buffer_count: @Win32Runtime.read_u32_le_fixed(b, off + 28),
@@ -648,13 +808,26 @@ pub fn DXGI_SWAP_CHAIN_DESC1::from_fixed(b : FixedArray[Byte], off? : Int = 0) -
 }
 
 ///|
-pub fn DXGI_SWAP_CHAIN_DESC1::from_buf(b : Bytes, off? : Int = 0) -> DXGI_SWAP_CHAIN_DESC1 {
-  let tmp = FixedArray::makei(48, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn DXGI_SWAP_CHAIN_DESC1::from_buf(
+  b : Bytes,
+  off~ : Int32 = 0,
+) -> DXGI_SWAP_CHAIN_DESC1 {
+  let tmp = FixedArray::makei(48, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   DXGI_SWAP_CHAIN_DESC1::from_fixed(tmp)
 }
 
 ///|
-pub fn DXGI_SWAP_CHAIN_DESC1::to_buf(self : DXGI_SWAP_CHAIN_DESC1, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn DXGI_SWAP_CHAIN_DESC1::to_buf(
+  self : DXGI_SWAP_CHAIN_DESC1,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_u32_le(buf, off, self.width)
   @Win32Runtime.write_u32_le(buf, off + 4, self.height)
   @Win32Runtime.write_i32_le(buf, off + 8, self.format)
@@ -678,402 +851,535 @@ pub fn DXGI_SWAP_CHAIN_DESC1::to_bytes(self : DXGI_SWAP_CHAIN_DESC1) -> Bytes {
 ///|
 /// Win32 constant `DXGI_ALPHA_MODE_IGNORE`.
 pub const DXGI_ALPHA_MODE_IGNORE : Int32 = 3
+
 ///|
 /// Win32 constant `DXGI_ALPHA_MODE_PREMULTIPLIED`.
 pub const DXGI_ALPHA_MODE_PREMULTIPLIED : Int32 = 1
+
 ///|
 /// Win32 constant `DXGI_ALPHA_MODE_STRAIGHT`.
 pub const DXGI_ALPHA_MODE_STRAIGHT : Int32 = 2
+
 ///|
 /// Win32 constant `DXGI_ALPHA_MODE_UNSPECIFIED`.
 pub const DXGI_ALPHA_MODE_UNSPECIFIED : Int32 = 0
+
 ///|
 /// Win32 constant `DXGI_CREATE_FACTORY_DEBUG`.
 pub const DXGI_CREATE_FACTORY_DEBUG : UInt32 = 1U
+
 ///|
 /// Win32 constant `DXGI_FORMAT_420_OPAQUE`.
 pub const DXGI_FORMAT_420_OPAQUE : Int32 = 106
+
 ///|
 /// Win32 constant `DXGI_FORMAT_A4B4G4R4_UNORM`.
 pub const DXGI_FORMAT_A4B4G4R4_UNORM : Int32 = 191
+
 ///|
 /// Win32 constant `DXGI_FORMAT_A8P8`.
 pub const DXGI_FORMAT_A8P8 : Int32 = 114
+
 ///|
 /// Win32 constant `DXGI_FORMAT_A8_UNORM`.
 pub const DXGI_FORMAT_A8_UNORM : Int32 = 65
+
 ///|
 /// Win32 constant `DXGI_FORMAT_AI44`.
 pub const DXGI_FORMAT_AI44 : Int32 = 111
+
 ///|
 /// Win32 constant `DXGI_FORMAT_AYUV`.
 pub const DXGI_FORMAT_AYUV : Int32 = 100
+
 ///|
 /// Win32 constant `DXGI_FORMAT_B4G4R4A4_UNORM`.
 pub const DXGI_FORMAT_B4G4R4A4_UNORM : Int32 = 115
+
 ///|
 /// Win32 constant `DXGI_FORMAT_B5G5R5A1_UNORM`.
 pub const DXGI_FORMAT_B5G5R5A1_UNORM : Int32 = 86
+
 ///|
 /// Win32 constant `DXGI_FORMAT_B5G6R5_UNORM`.
 pub const DXGI_FORMAT_B5G6R5_UNORM : Int32 = 85
+
 ///|
 /// Win32 constant `DXGI_FORMAT_B8G8R8A8_TYPELESS`.
 pub const DXGI_FORMAT_B8G8R8A8_TYPELESS : Int32 = 90
+
 ///|
 /// Win32 constant `DXGI_FORMAT_B8G8R8A8_UNORM`.
 pub const DXGI_FORMAT_B8G8R8A8_UNORM : Int32 = 87
+
 ///|
 /// Win32 constant `DXGI_FORMAT_B8G8R8A8_UNORM_SRGB`.
 pub const DXGI_FORMAT_B8G8R8A8_UNORM_SRGB : Int32 = 91
+
 ///|
 /// Win32 constant `DXGI_FORMAT_B8G8R8X8_TYPELESS`.
 pub const DXGI_FORMAT_B8G8R8X8_TYPELESS : Int32 = 92
+
 ///|
 /// Win32 constant `DXGI_FORMAT_B8G8R8X8_UNORM`.
 pub const DXGI_FORMAT_B8G8R8X8_UNORM : Int32 = 88
+
 ///|
 /// Win32 constant `DXGI_FORMAT_B8G8R8X8_UNORM_SRGB`.
 pub const DXGI_FORMAT_B8G8R8X8_UNORM_SRGB : Int32 = 93
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC1_TYPELESS`.
 pub const DXGI_FORMAT_BC1_TYPELESS : Int32 = 70
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC1_UNORM`.
 pub const DXGI_FORMAT_BC1_UNORM : Int32 = 71
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC1_UNORM_SRGB`.
 pub const DXGI_FORMAT_BC1_UNORM_SRGB : Int32 = 72
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC2_TYPELESS`.
 pub const DXGI_FORMAT_BC2_TYPELESS : Int32 = 73
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC2_UNORM`.
 pub const DXGI_FORMAT_BC2_UNORM : Int32 = 74
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC2_UNORM_SRGB`.
 pub const DXGI_FORMAT_BC2_UNORM_SRGB : Int32 = 75
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC3_TYPELESS`.
 pub const DXGI_FORMAT_BC3_TYPELESS : Int32 = 76
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC3_UNORM`.
 pub const DXGI_FORMAT_BC3_UNORM : Int32 = 77
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC3_UNORM_SRGB`.
 pub const DXGI_FORMAT_BC3_UNORM_SRGB : Int32 = 78
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC4_SNORM`.
 pub const DXGI_FORMAT_BC4_SNORM : Int32 = 81
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC4_TYPELESS`.
 pub const DXGI_FORMAT_BC4_TYPELESS : Int32 = 79
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC4_UNORM`.
 pub const DXGI_FORMAT_BC4_UNORM : Int32 = 80
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC5_SNORM`.
 pub const DXGI_FORMAT_BC5_SNORM : Int32 = 84
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC5_TYPELESS`.
 pub const DXGI_FORMAT_BC5_TYPELESS : Int32 = 82
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC5_UNORM`.
 pub const DXGI_FORMAT_BC5_UNORM : Int32 = 83
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC6H_SF16`.
 pub const DXGI_FORMAT_BC6H_SF16 : Int32 = 96
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC6H_TYPELESS`.
 pub const DXGI_FORMAT_BC6H_TYPELESS : Int32 = 94
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC6H_UF16`.
 pub const DXGI_FORMAT_BC6H_UF16 : Int32 = 95
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC7_TYPELESS`.
 pub const DXGI_FORMAT_BC7_TYPELESS : Int32 = 97
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC7_UNORM`.
 pub const DXGI_FORMAT_BC7_UNORM : Int32 = 98
+
 ///|
 /// Win32 constant `DXGI_FORMAT_BC7_UNORM_SRGB`.
 pub const DXGI_FORMAT_BC7_UNORM_SRGB : Int32 = 99
+
 ///|
 /// Win32 constant `DXGI_FORMAT_D16_UNORM`.
 pub const DXGI_FORMAT_D16_UNORM : Int32 = 55
+
 ///|
 /// Win32 constant `DXGI_FORMAT_D24_UNORM_S8_UINT`.
 pub const DXGI_FORMAT_D24_UNORM_S8_UINT : Int32 = 45
+
 ///|
 /// Win32 constant `DXGI_FORMAT_D32_FLOAT`.
 pub const DXGI_FORMAT_D32_FLOAT : Int32 = 40
+
 ///|
 /// Win32 constant `DXGI_FORMAT_D32_FLOAT_S8X24_UINT`.
 pub const DXGI_FORMAT_D32_FLOAT_S8X24_UINT : Int32 = 20
+
 ///|
 /// Win32 constant `DXGI_FORMAT_G8R8_G8B8_UNORM`.
 pub const DXGI_FORMAT_G8R8_G8B8_UNORM : Int32 = 69
+
 ///|
 /// Win32 constant `DXGI_FORMAT_IA44`.
 pub const DXGI_FORMAT_IA44 : Int32 = 112
+
 ///|
 /// Win32 constant `DXGI_FORMAT_NV11`.
 pub const DXGI_FORMAT_NV11 : Int32 = 110
+
 ///|
 /// Win32 constant `DXGI_FORMAT_NV12`.
 pub const DXGI_FORMAT_NV12 : Int32 = 103
+
 ///|
 /// Win32 constant `DXGI_FORMAT_P010`.
 pub const DXGI_FORMAT_P010 : Int32 = 104
+
 ///|
 /// Win32 constant `DXGI_FORMAT_P016`.
 pub const DXGI_FORMAT_P016 : Int32 = 105
+
 ///|
 /// Win32 constant `DXGI_FORMAT_P208`.
 pub const DXGI_FORMAT_P208 : Int32 = 130
+
 ///|
 /// Win32 constant `DXGI_FORMAT_P8`.
 pub const DXGI_FORMAT_P8 : Int32 = 113
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R10G10B10A2_TYPELESS`.
 pub const DXGI_FORMAT_R10G10B10A2_TYPELESS : Int32 = 23
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R10G10B10A2_UINT`.
 pub const DXGI_FORMAT_R10G10B10A2_UINT : Int32 = 25
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R10G10B10A2_UNORM`.
 pub const DXGI_FORMAT_R10G10B10A2_UNORM : Int32 = 24
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM`.
 pub const DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM : Int32 = 89
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R11G11B10_FLOAT`.
 pub const DXGI_FORMAT_R11G11B10_FLOAT : Int32 = 26
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16B16A16_FLOAT`.
 pub const DXGI_FORMAT_R16G16B16A16_FLOAT : Int32 = 10
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16B16A16_SINT`.
 pub const DXGI_FORMAT_R16G16B16A16_SINT : Int32 = 14
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16B16A16_SNORM`.
 pub const DXGI_FORMAT_R16G16B16A16_SNORM : Int32 = 13
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16B16A16_TYPELESS`.
 pub const DXGI_FORMAT_R16G16B16A16_TYPELESS : Int32 = 9
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16B16A16_UINT`.
 pub const DXGI_FORMAT_R16G16B16A16_UINT : Int32 = 12
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16B16A16_UNORM`.
 pub const DXGI_FORMAT_R16G16B16A16_UNORM : Int32 = 11
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16_FLOAT`.
 pub const DXGI_FORMAT_R16G16_FLOAT : Int32 = 34
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16_SINT`.
 pub const DXGI_FORMAT_R16G16_SINT : Int32 = 38
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16_SNORM`.
 pub const DXGI_FORMAT_R16G16_SNORM : Int32 = 37
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16_TYPELESS`.
 pub const DXGI_FORMAT_R16G16_TYPELESS : Int32 = 33
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16_UINT`.
 pub const DXGI_FORMAT_R16G16_UINT : Int32 = 36
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16G16_UNORM`.
 pub const DXGI_FORMAT_R16G16_UNORM : Int32 = 35
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16_FLOAT`.
 pub const DXGI_FORMAT_R16_FLOAT : Int32 = 54
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16_SINT`.
 pub const DXGI_FORMAT_R16_SINT : Int32 = 59
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16_SNORM`.
 pub const DXGI_FORMAT_R16_SNORM : Int32 = 58
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16_TYPELESS`.
 pub const DXGI_FORMAT_R16_TYPELESS : Int32 = 53
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16_UINT`.
 pub const DXGI_FORMAT_R16_UINT : Int32 = 57
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R16_UNORM`.
 pub const DXGI_FORMAT_R16_UNORM : Int32 = 56
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R1_UNORM`.
 pub const DXGI_FORMAT_R1_UNORM : Int32 = 66
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R24G8_TYPELESS`.
 pub const DXGI_FORMAT_R24G8_TYPELESS : Int32 = 44
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R24_UNORM_X8_TYPELESS`.
 pub const DXGI_FORMAT_R24_UNORM_X8_TYPELESS : Int32 = 46
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32B32A32_FLOAT`.
 pub const DXGI_FORMAT_R32G32B32A32_FLOAT : Int32 = 2
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32B32A32_SINT`.
 pub const DXGI_FORMAT_R32G32B32A32_SINT : Int32 = 4
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32B32A32_TYPELESS`.
 pub const DXGI_FORMAT_R32G32B32A32_TYPELESS : Int32 = 1
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32B32A32_UINT`.
 pub const DXGI_FORMAT_R32G32B32A32_UINT : Int32 = 3
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32B32_FLOAT`.
 pub const DXGI_FORMAT_R32G32B32_FLOAT : Int32 = 6
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32B32_SINT`.
 pub const DXGI_FORMAT_R32G32B32_SINT : Int32 = 8
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32B32_TYPELESS`.
 pub const DXGI_FORMAT_R32G32B32_TYPELESS : Int32 = 5
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32B32_UINT`.
 pub const DXGI_FORMAT_R32G32B32_UINT : Int32 = 7
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32_FLOAT`.
 pub const DXGI_FORMAT_R32G32_FLOAT : Int32 = 16
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32_SINT`.
 pub const DXGI_FORMAT_R32G32_SINT : Int32 = 18
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32_TYPELESS`.
 pub const DXGI_FORMAT_R32G32_TYPELESS : Int32 = 15
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G32_UINT`.
 pub const DXGI_FORMAT_R32G32_UINT : Int32 = 17
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32G8X24_TYPELESS`.
 pub const DXGI_FORMAT_R32G8X24_TYPELESS : Int32 = 19
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32_FLOAT`.
 pub const DXGI_FORMAT_R32_FLOAT : Int32 = 41
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS`.
 pub const DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS : Int32 = 21
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32_SINT`.
 pub const DXGI_FORMAT_R32_SINT : Int32 = 43
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32_TYPELESS`.
 pub const DXGI_FORMAT_R32_TYPELESS : Int32 = 39
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R32_UINT`.
 pub const DXGI_FORMAT_R32_UINT : Int32 = 42
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8B8A8_SINT`.
 pub const DXGI_FORMAT_R8G8B8A8_SINT : Int32 = 32
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8B8A8_SNORM`.
 pub const DXGI_FORMAT_R8G8B8A8_SNORM : Int32 = 31
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8B8A8_TYPELESS`.
 pub const DXGI_FORMAT_R8G8B8A8_TYPELESS : Int32 = 27
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8B8A8_UINT`.
 pub const DXGI_FORMAT_R8G8B8A8_UINT : Int32 = 30
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8B8A8_UNORM`.
 pub const DXGI_FORMAT_R8G8B8A8_UNORM : Int32 = 28
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8B8A8_UNORM_SRGB`.
 pub const DXGI_FORMAT_R8G8B8A8_UNORM_SRGB : Int32 = 29
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8_B8G8_UNORM`.
 pub const DXGI_FORMAT_R8G8_B8G8_UNORM : Int32 = 68
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8_SINT`.
 pub const DXGI_FORMAT_R8G8_SINT : Int32 = 52
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8_SNORM`.
 pub const DXGI_FORMAT_R8G8_SNORM : Int32 = 51
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8_TYPELESS`.
 pub const DXGI_FORMAT_R8G8_TYPELESS : Int32 = 48
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8_UINT`.
 pub const DXGI_FORMAT_R8G8_UINT : Int32 = 50
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8G8_UNORM`.
 pub const DXGI_FORMAT_R8G8_UNORM : Int32 = 49
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8_SINT`.
 pub const DXGI_FORMAT_R8_SINT : Int32 = 64
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8_SNORM`.
 pub const DXGI_FORMAT_R8_SNORM : Int32 = 63
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8_TYPELESS`.
 pub const DXGI_FORMAT_R8_TYPELESS : Int32 = 60
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8_UINT`.
 pub const DXGI_FORMAT_R8_UINT : Int32 = 62
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R8_UNORM`.
 pub const DXGI_FORMAT_R8_UNORM : Int32 = 61
+
 ///|
 /// Win32 constant `DXGI_FORMAT_R9G9B9E5_SHAREDEXP`.
 pub const DXGI_FORMAT_R9G9B9E5_SHAREDEXP : Int32 = 67
+
 ///|
 /// Win32 constant `DXGI_FORMAT_SAMPLER_FEEDBACK_MIN_MIP_OPAQUE`.
 pub const DXGI_FORMAT_SAMPLER_FEEDBACK_MIN_MIP_OPAQUE : Int32 = 189
+
 ///|
 /// Win32 constant `DXGI_FORMAT_SAMPLER_FEEDBACK_MIP_REGION_USED_OPAQUE`.
 pub const DXGI_FORMAT_SAMPLER_FEEDBACK_MIP_REGION_USED_OPAQUE : Int32 = 190
+
 ///|
 /// Win32 constant `DXGI_FORMAT_UNKNOWN`.
 pub const DXGI_FORMAT_UNKNOWN : Int32 = 0
+
 ///|
 /// Win32 constant `DXGI_FORMAT_V208`.
 pub const DXGI_FORMAT_V208 : Int32 = 131
+
 ///|
 /// Win32 constant `DXGI_FORMAT_V408`.
 pub const DXGI_FORMAT_V408 : Int32 = 132
+
 ///|
 /// Win32 constant `DXGI_FORMAT_X24_TYPELESS_G8_UINT`.
 pub const DXGI_FORMAT_X24_TYPELESS_G8_UINT : Int32 = 47
+
 ///|
 /// Win32 constant `DXGI_FORMAT_X32_TYPELESS_G8X24_UINT`.
 pub const DXGI_FORMAT_X32_TYPELESS_G8X24_UINT : Int32 = 22
+
 ///|
 /// Win32 constant `DXGI_FORMAT_Y210`.
 pub const DXGI_FORMAT_Y210 : Int32 = 108
+
 ///|
 /// Win32 constant `DXGI_FORMAT_Y216`.
 pub const DXGI_FORMAT_Y216 : Int32 = 109
+
 ///|
 /// Win32 constant `DXGI_FORMAT_Y410`.
 pub const DXGI_FORMAT_Y410 : Int32 = 101
+
 ///|
 /// Win32 constant `DXGI_FORMAT_Y416`.
 pub const DXGI_FORMAT_Y416 : Int32 = 102
+
 ///|
 /// Win32 constant `DXGI_FORMAT_YUY2`.
 pub const DXGI_FORMAT_YUY2 : Int32 = 107
+
 ///|
 /// Win32 constant `DXGI_SCALING_ASPECT_RATIO_STRETCH`.
 pub const DXGI_SCALING_ASPECT_RATIO_STRETCH : Int32 = 2
+
 ///|
 /// Win32 constant `DXGI_SCALING_NONE`.
 pub const DXGI_SCALING_NONE : Int32 = 1
+
 ///|
 /// Win32 constant `DXGI_SCALING_STRETCH`.
 pub const DXGI_SCALING_STRETCH : Int32 = 0
+
 ///|
 /// Win32 constant `DXGI_SWAP_EFFECT_DISCARD`.
 pub const DXGI_SWAP_EFFECT_DISCARD : Int32 = 0
+
 ///|
 /// Win32 constant `DXGI_SWAP_EFFECT_FLIP_DISCARD`.
 pub const DXGI_SWAP_EFFECT_FLIP_DISCARD : Int32 = 4
+
 ///|
 /// Win32 constant `DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL`.
 pub const DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL : Int32 = 3
+
 ///|
 /// Win32 constant `DXGI_SWAP_EFFECT_SEQUENTIAL`.
 pub const DXGI_SWAP_EFFECT_SEQUENTIAL : Int32 = 1
@@ -1086,7 +1392,10 @@ pub const DXGI_SWAP_EFFECT_SEQUENTIAL : Int32 = 1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-createdxgifactory>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
-pub extern "C" fn create_dxgi_factory(riid : Bytes, pp_factory : Bytes) -> Int32 = "CreateDXGIFactory"
+pub extern "C" fn create_dxgi_factory(
+  riid : Bytes,
+  pp_factory : Bytes,
+) -> Int32 = "CreateDXGIFactory"
 
 ///|
 /// Win32 API `CreateDXGIFactory1` (`dxgi.dll`).
@@ -1096,7 +1405,10 @@ pub extern "C" fn create_dxgi_factory(riid : Bytes, pp_factory : Bytes) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-createdxgifactory1>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
-pub extern "C" fn create_dxgi_factory1(riid : Bytes, pp_factory : Bytes) -> Int32 = "CreateDXGIFactory1"
+pub extern "C" fn create_dxgi_factory1(
+  riid : Bytes,
+  pp_factory : Bytes,
+) -> Int32 = "CreateDXGIFactory1"
 
 ///|
 /// Win32 API `CreateDXGIFactory2` (`dxgi.dll`).
@@ -1106,7 +1418,11 @@ pub extern "C" fn create_dxgi_factory1(riid : Bytes, pp_factory : Bytes) -> Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-createdxgifactory2>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
-pub extern "C" fn create_dxgi_factory2(flags : UInt32, riid : Bytes, pp_factory : Bytes) -> Int32 = "CreateDXGIFactory2"
+pub extern "C" fn create_dxgi_factory2(
+  flags : UInt32,
+  riid : Bytes,
+  pp_factory : Bytes,
+) -> Int32 = "CreateDXGIFactory2"
 
 ///|
 /// Win32 API `DXGIDeclareAdapterRemovalSupport` (`dxgi.dll`).
@@ -1119,17 +1435,8 @@ pub extern "C" fn dxgi_declare_adapter_removal_support() -> Int32 = "DXGIDeclare
 /// `IID_IDXGIAdapter` = `{2411e7e1-12ac-4ccf-bd14-9798e8534dc0}`.
 pub fn iid_idxgi_adapter() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x2411E7E1U,
-    0x12AC,
-    0x4CCF,
-    b'\xBD',
-    b'\x14',
-    b'\x97',
-    b'\x98',
-    b'\xE8',
-    b'\x53',
-    b'\x4D',
-    b'\xC0',
+    0x2411E7E1U, 0x12AC, 0x4CCF, b'\xBD', b'\x14', b'\x97', b'\x98', b'\xE8', b'\x53',
+    b'\x4D', b'\xC0',
   )
 }
 
@@ -1180,17 +1487,19 @@ pub fn IDXGIAdapter::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGIAdapter`.
-pub fn IDXGIAdapter::query(obj : @Win32Runtime.ComPtr) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
   IDXGIAdapter(obj.query_interface(IDXGIAdapter::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIAdapter with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGIAdapter with fn com_iid(_) {
   IDXGIAdapter::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIAdapter with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGIAdapter with fn com_from_ptr(p) {
   IDXGIAdapter::from_com_ptr(p)
 }
 
@@ -1199,47 +1508,56 @@ pub impl @Win32Runtime.ComInterface for IDXGIAdapter with com_from_ptr(p) {
 pub extend IDXGIAdapter with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with fn iid() {
   IDXGIAdapter::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with fn from_com_ptr(p) {
   IDXGIAdapter::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGIAdapter with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGIAdapter with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGIAdapter::query_interface(self : IDXGIAdapter, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter::query_interface(
+  self : IDXGIAdapter,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter::cast(self : IDXGIAdapter) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter::cast(
+  self : IDXGIAdapter,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::query_as(self : IDXGIAdapter) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::query_as(
+  self : IDXGIAdapter,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::cast_as(self : IDXGIAdapter) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::cast_as(
+  self : IDXGIAdapter,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1252,7 +1570,11 @@ pub fn IDXGIAdapter::to_idxgi_object(self : IDXGIAdapter) -> IDXGIObject {
 
 ///|
 /// vtable[0]: `IDXGIAdapter::QueryInterface`
-pub fn IDXGIAdapter::query_interface_v0(self : IDXGIAdapter, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGIAdapter::query_interface_v0(
+  self : IDXGIAdapter,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -1266,70 +1588,120 @@ pub fn IDXGIAdapter::add_ref(self : IDXGIAdapter) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGIAdapter::SetPrivateData`
-pub fn IDXGIAdapter::set_private_data(self : IDXGIAdapter, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGIAdapter::set_private_data(
+  self : IDXGIAdapter,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter::SetPrivateData`.
-pub fn IDXGIAdapter::set_private_data_checked(self : IDXGIAdapter, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter::set_private_data_checked(
+  self : IDXGIAdapter,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGIAdapter::SetPrivateDataInterface`
-pub fn IDXGIAdapter::set_private_data_interface(self : IDXGIAdapter, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGIAdapter::set_private_data_interface(
+  self : IDXGIAdapter,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter::SetPrivateDataInterface`.
-pub fn IDXGIAdapter::set_private_data_interface_checked(self : IDXGIAdapter, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter::set_private_data_interface_checked(
+  self : IDXGIAdapter,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGIAdapter::GetPrivateData`
-pub fn IDXGIAdapter::get_private_data(self : IDXGIAdapter, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGIAdapter::get_private_data(
+  self : IDXGIAdapter,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter::GetPrivateData`.
-pub fn IDXGIAdapter::get_private_data_checked(self : IDXGIAdapter, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter::get_private_data_checked(
+  self : IDXGIAdapter,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGIAdapter::GetParent`
-pub fn IDXGIAdapter::get_parent(self : IDXGIAdapter, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGIAdapter::get_parent(
+  self : IDXGIAdapter,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter::GetParent`.
-pub fn IDXGIAdapter::get_parent_checked(self : IDXGIAdapter, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter::get_parent_checked(
+  self : IDXGIAdapter,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGIAdapter::EnumOutputs`
 /// Enumerate adapter (video card) outputs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-enumoutputs>
-pub fn IDXGIAdapter::enum_outputs(self : IDXGIAdapter, output : UInt32, pp_output : UInt64) -> Int32 {
+pub fn IDXGIAdapter::enum_outputs(
+  self : IDXGIAdapter,
+  output : UInt32,
+  pp_output : UInt64,
+) -> Int32 {
   self.0.call2(7, output.to_uint64(), pp_output)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter::EnumOutputs`.
-pub fn IDXGIAdapter::enum_outputs_checked(self : IDXGIAdapter, output : UInt32) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter::enum_outputs_checked(
+  self : IDXGIAdapter,
+  output : UInt32,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.enum_outputs(output, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -1342,7 +1714,10 @@ pub fn IDXGIAdapter::get_desc(self : IDXGIAdapter, p_desc : UInt64) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter::GetDesc`.
-pub fn IDXGIAdapter::get_desc_checked(self : IDXGIAdapter, p_desc : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter::get_desc_checked(
+  self : IDXGIAdapter,
+  p_desc : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_desc(p_desc))
 }
 
@@ -1350,16 +1725,25 @@ pub fn IDXGIAdapter::get_desc_checked(self : IDXGIAdapter, p_desc : UInt64) -> U
 /// vtable[9]: `IDXGIAdapter::CheckInterfaceSupport`
 /// Checks whether the system supports a device interface for a graphics component.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-checkinterfacesupport>
-pub fn IDXGIAdapter::check_interface_support(self : IDXGIAdapter, interface_name : UInt64, p_umd_version : UInt64) -> Int32 {
+pub fn IDXGIAdapter::check_interface_support(
+  self : IDXGIAdapter,
+  interface_name : UInt64,
+  p_umd_version : UInt64,
+) -> Int32 {
   self.0.call2(9, interface_name, p_umd_version)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter::CheckInterfaceSupport`.
-pub fn IDXGIAdapter::check_interface_support_checked(self : IDXGIAdapter, interface_name : UInt64) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter::check_interface_support_checked(
+  self : IDXGIAdapter,
+  interface_name : UInt64,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.check_interface_support(interface_name, w_out_0))
+  @Win32Runtime.check_hresult(
+    self.check_interface_support(interface_name, w_out_0),
+  )
   @Win32Runtime.com_out_slot_read_i64(w_out_0)
 }
 
@@ -1370,17 +1754,8 @@ pub extend IDXGIAdapter with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGIAdapter1` = `{29038f61-3839-4626-91fd-086879011a05}`.
 pub fn iid_idxgi_adapter1() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x29038F61U,
-    0x3839,
-    0x4626,
-    b'\x91',
-    b'\xFD',
-    b'\x08',
-    b'\x68',
-    b'\x79',
-    b'\x01',
-    b'\x1A',
-    b'\x05',
+    0x29038F61U, 0x3839, 0x4626, b'\x91', b'\xFD', b'\x08', b'\x68', b'\x79', b'\x01',
+    b'\x1A', b'\x05',
   )
 }
 
@@ -1431,66 +1806,80 @@ pub fn IDXGIAdapter1::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGIAdapter1`.
-pub fn IDXGIAdapter1::query(obj : @Win32Runtime.ComPtr) -> IDXGIAdapter1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGIAdapter1 raise @Win32Runtime.Win32Failure {
   IDXGIAdapter1(obj.query_interface(IDXGIAdapter1::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIAdapter1 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGIAdapter1 with fn com_iid(_) {
   IDXGIAdapter1::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIAdapter1 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGIAdapter1 with fn com_from_ptr(p) {
   IDXGIAdapter1::from_com_ptr(p)
 }
 
 ///|
 #deprecated("use IDXGIAdapter1::iid / IDXGIAdapter1::from_com_ptr")
-pub extend IDXGIAdapter1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDXGIAdapter1 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with fn iid() {
   IDXGIAdapter1::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with fn from_com_ptr(p) {
   IDXGIAdapter1::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGIAdapter1 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGIAdapter1 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGIAdapter1::query_interface(self : IDXGIAdapter1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::query_interface(
+  self : IDXGIAdapter1,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter1::cast(self : IDXGIAdapter1) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter1::cast(
+  self : IDXGIAdapter1,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::query_as(self : IDXGIAdapter1) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::query_as(
+  self : IDXGIAdapter1,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::cast_as(self : IDXGIAdapter1) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::cast_as(
+  self : IDXGIAdapter1,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1503,7 +1892,11 @@ pub fn IDXGIAdapter1::to_idxgi_adapter(self : IDXGIAdapter1) -> IDXGIAdapter {
 
 ///|
 /// vtable[0]: `IDXGIAdapter1::QueryInterface`
-pub fn IDXGIAdapter1::query_interface_v0(self : IDXGIAdapter1, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGIAdapter1::query_interface_v0(
+  self : IDXGIAdapter1,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -1517,68 +1910,118 @@ pub fn IDXGIAdapter1::add_ref(self : IDXGIAdapter1) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGIAdapter1::SetPrivateData`
-pub fn IDXGIAdapter1::set_private_data(self : IDXGIAdapter1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGIAdapter1::set_private_data(
+  self : IDXGIAdapter1,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter1::SetPrivateData`.
-pub fn IDXGIAdapter1::set_private_data_checked(self : IDXGIAdapter1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::set_private_data_checked(
+  self : IDXGIAdapter1,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGIAdapter1::SetPrivateDataInterface`
-pub fn IDXGIAdapter1::set_private_data_interface(self : IDXGIAdapter1, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGIAdapter1::set_private_data_interface(
+  self : IDXGIAdapter1,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter1::SetPrivateDataInterface`.
-pub fn IDXGIAdapter1::set_private_data_interface_checked(self : IDXGIAdapter1, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::set_private_data_interface_checked(
+  self : IDXGIAdapter1,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGIAdapter1::GetPrivateData`
-pub fn IDXGIAdapter1::get_private_data(self : IDXGIAdapter1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGIAdapter1::get_private_data(
+  self : IDXGIAdapter1,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter1::GetPrivateData`.
-pub fn IDXGIAdapter1::get_private_data_checked(self : IDXGIAdapter1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::get_private_data_checked(
+  self : IDXGIAdapter1,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGIAdapter1::GetParent`
-pub fn IDXGIAdapter1::get_parent(self : IDXGIAdapter1, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGIAdapter1::get_parent(
+  self : IDXGIAdapter1,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter1::GetParent`.
-pub fn IDXGIAdapter1::get_parent_checked(self : IDXGIAdapter1, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::get_parent_checked(
+  self : IDXGIAdapter1,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGIAdapter1::EnumOutputs`
-pub fn IDXGIAdapter1::enum_outputs(self : IDXGIAdapter1, output : UInt32, pp_output : UInt64) -> Int32 {
+pub fn IDXGIAdapter1::enum_outputs(
+  self : IDXGIAdapter1,
+  output : UInt32,
+  pp_output : UInt64,
+) -> Int32 {
   self.0.call2(7, output.to_uint64(), pp_output)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter1::EnumOutputs`.
-pub fn IDXGIAdapter1::enum_outputs_checked(self : IDXGIAdapter1, output : UInt32) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::enum_outputs_checked(
+  self : IDXGIAdapter1,
+  output : UInt32,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.enum_outputs(output, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -1589,22 +2032,34 @@ pub fn IDXGIAdapter1::get_desc(self : IDXGIAdapter1, p_desc : UInt64) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter1::GetDesc`.
-pub fn IDXGIAdapter1::get_desc_checked(self : IDXGIAdapter1, p_desc : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::get_desc_checked(
+  self : IDXGIAdapter1,
+  p_desc : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_desc(p_desc))
 }
 
 ///|
 /// vtable[9]: `IDXGIAdapter1::CheckInterfaceSupport`
-pub fn IDXGIAdapter1::check_interface_support(self : IDXGIAdapter1, interface_name : UInt64, p_umd_version : UInt64) -> Int32 {
+pub fn IDXGIAdapter1::check_interface_support(
+  self : IDXGIAdapter1,
+  interface_name : UInt64,
+  p_umd_version : UInt64,
+) -> Int32 {
   self.0.call2(9, interface_name, p_umd_version)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter1::CheckInterfaceSupport`.
-pub fn IDXGIAdapter1::check_interface_support_checked(self : IDXGIAdapter1, interface_name : UInt64) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::check_interface_support_checked(
+  self : IDXGIAdapter1,
+  interface_name : UInt64,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.check_interface_support(interface_name, w_out_0))
+  @Win32Runtime.check_hresult(
+    self.check_interface_support(interface_name, w_out_0),
+  )
   @Win32Runtime.com_out_slot_read_i64(w_out_0)
 }
 
@@ -1618,7 +2073,10 @@ pub fn IDXGIAdapter1::get_desc1(self : IDXGIAdapter1, p_desc : UInt64) -> Int32 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIAdapter1::GetDesc1`.
-pub fn IDXGIAdapter1::get_desc1_checked(self : IDXGIAdapter1, p_desc : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIAdapter1::get_desc1_checked(
+  self : IDXGIAdapter1,
+  p_desc : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_desc1(p_desc))
 }
 
@@ -1629,17 +2087,8 @@ pub extend IDXGIAdapter1 with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGIDevice` = `{54ec77fa-1377-44e6-8c32-88fd5f44c84c}`.
 pub fn iid_idxgi_device() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x54EC77FAU,
-    0x1377,
-    0x44E6,
-    b'\x8C',
-    b'\x32',
-    b'\x88',
-    b'\xFD',
-    b'\x5F',
-    b'\x44',
-    b'\xC8',
-    b'\x4C',
+    0x54EC77FAU, 0x1377, 0x44E6, b'\x8C', b'\x32', b'\x88', b'\xFD', b'\x5F', b'\x44',
+    b'\xC8', b'\x4C',
   )
 }
 
@@ -1690,17 +2139,19 @@ pub fn IDXGIDevice::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGIDevice`.
-pub fn IDXGIDevice::query(obj : @Win32Runtime.ComPtr) -> IDXGIDevice raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGIDevice raise @Win32Runtime.Win32Failure {
   IDXGIDevice(obj.query_interface(IDXGIDevice::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIDevice with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGIDevice with fn com_iid(_) {
   IDXGIDevice::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIDevice with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGIDevice with fn com_from_ptr(p) {
   IDXGIDevice::from_com_ptr(p)
 }
 
@@ -1709,47 +2160,56 @@ pub impl @Win32Runtime.ComInterface for IDXGIDevice with com_from_ptr(p) {
 pub extend IDXGIDevice with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIDevice with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice with fn iid() {
   IDXGIDevice::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIDevice with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice with fn from_com_ptr(p) {
   IDXGIDevice::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIDevice with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGIDevice with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGIDevice with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGIDevice::query_interface(self : IDXGIDevice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice::query_interface(
+  self : IDXGIDevice,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice::cast(self : IDXGIDevice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice::cast(
+  self : IDXGIDevice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::query_as(self : IDXGIDevice) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::query_as(
+  self : IDXGIDevice,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::cast_as(self : IDXGIDevice) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::cast_as(
+  self : IDXGIDevice,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1762,7 +2222,11 @@ pub fn IDXGIDevice::to_idxgi_object(self : IDXGIDevice) -> IDXGIObject {
 
 ///|
 /// vtable[0]: `IDXGIDevice::QueryInterface`
-pub fn IDXGIDevice::query_interface_v0(self : IDXGIDevice, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGIDevice::query_interface_v0(
+  self : IDXGIDevice,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -1776,111 +2240,204 @@ pub fn IDXGIDevice::add_ref(self : IDXGIDevice) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGIDevice::SetPrivateData`
-pub fn IDXGIDevice::set_private_data(self : IDXGIDevice, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGIDevice::set_private_data(
+  self : IDXGIDevice,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice::SetPrivateData`.
-pub fn IDXGIDevice::set_private_data_checked(self : IDXGIDevice, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice::set_private_data_checked(
+  self : IDXGIDevice,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGIDevice::SetPrivateDataInterface`
-pub fn IDXGIDevice::set_private_data_interface(self : IDXGIDevice, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGIDevice::set_private_data_interface(
+  self : IDXGIDevice,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice::SetPrivateDataInterface`.
-pub fn IDXGIDevice::set_private_data_interface_checked(self : IDXGIDevice, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice::set_private_data_interface_checked(
+  self : IDXGIDevice,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGIDevice::GetPrivateData`
-pub fn IDXGIDevice::get_private_data(self : IDXGIDevice, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGIDevice::get_private_data(
+  self : IDXGIDevice,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice::GetPrivateData`.
-pub fn IDXGIDevice::get_private_data_checked(self : IDXGIDevice, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice::get_private_data_checked(
+  self : IDXGIDevice,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGIDevice::GetParent`
-pub fn IDXGIDevice::get_parent(self : IDXGIDevice, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGIDevice::get_parent(
+  self : IDXGIDevice,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice::GetParent`.
-pub fn IDXGIDevice::get_parent_checked(self : IDXGIDevice, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice::get_parent_checked(
+  self : IDXGIDevice,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGIDevice::GetAdapter`
 /// Returns the adapter for the specified device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-getadapter>
-pub fn IDXGIDevice::get_adapter(self : IDXGIDevice, p_adapter : UInt64) -> Int32 {
+pub fn IDXGIDevice::get_adapter(
+  self : IDXGIDevice,
+  p_adapter : UInt64,
+) -> Int32 {
   self.0.call1(7, p_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice::GetAdapter`.
-pub fn IDXGIDevice::get_adapter_checked(self : IDXGIDevice) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice::get_adapter_checked(
+  self : IDXGIDevice,
+) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_adapter(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[8]: `IDXGIDevice::CreateSurface`
 /// Returns a surface. This method is used internally and you should not call it directly in your application.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-createsurface>
-pub fn IDXGIDevice::create_surface(self : IDXGIDevice, p_desc : UInt64, num_surfaces : UInt32, usage : UInt32, p_shared_resource : UInt64, pp_surface : UInt64) -> Int32 {
-  self.0.call5(8, p_desc, num_surfaces.to_uint64(), usage.to_uint64(), p_shared_resource, pp_surface)
+pub fn IDXGIDevice::create_surface(
+  self : IDXGIDevice,
+  p_desc : UInt64,
+  num_surfaces : UInt32,
+  usage : UInt32,
+  p_shared_resource : UInt64,
+  pp_surface : UInt64,
+) -> Int32 {
+  self.0.call5(
+    8,
+    p_desc,
+    num_surfaces.to_uint64(),
+    usage.to_uint64(),
+    p_shared_resource,
+    pp_surface,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice::CreateSurface`.
-pub fn IDXGIDevice::create_surface_checked(self : IDXGIDevice, p_desc : UInt64, num_surfaces : UInt32, usage : UInt32, p_shared_resource : UInt64, pp_surface : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.create_surface(p_desc, num_surfaces, usage, p_shared_resource, pp_surface))
+pub fn IDXGIDevice::create_surface_checked(
+  self : IDXGIDevice,
+  p_desc : UInt64,
+  num_surfaces : UInt32,
+  usage : UInt32,
+  p_shared_resource : UInt64,
+  pp_surface : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.create_surface(
+      p_desc, num_surfaces, usage, p_shared_resource, pp_surface,
+    ),
+  )
 }
 
 ///|
 /// vtable[9]: `IDXGIDevice::QueryResourceResidency`
 /// Gets the residency status of an array of resources.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-queryresourceresidency>
-pub fn IDXGIDevice::query_resource_residency(self : IDXGIDevice, pp_resources : UInt64, p_residency_status : UInt64, num_resources : UInt32) -> Int32 {
+pub fn IDXGIDevice::query_resource_residency(
+  self : IDXGIDevice,
+  pp_resources : UInt64,
+  p_residency_status : UInt64,
+  num_resources : UInt32,
+) -> Int32 {
   self.0.call3(9, pp_resources, p_residency_status, num_resources.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice::QueryResourceResidency`.
-pub fn IDXGIDevice::query_resource_residency_checked(self : IDXGIDevice, pp_resources : UInt64, p_residency_status : UInt64, num_resources : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.query_resource_residency(pp_resources, p_residency_status, num_resources))
+pub fn IDXGIDevice::query_resource_residency_checked(
+  self : IDXGIDevice,
+  pp_resources : UInt64,
+  p_residency_status : UInt64,
+  num_resources : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.query_resource_residency(
+      pp_resources, p_residency_status, num_resources,
+    ),
+  )
 }
 
 ///|
 /// vtable[10]: `IDXGIDevice::SetGPUThreadPriority`
 /// Sets the GPU thread priority.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-setgputhreadpriority>
-pub fn IDXGIDevice::set_gpu_thread_priority(self : IDXGIDevice, priority : Int32) -> Int32 {
+pub fn IDXGIDevice::set_gpu_thread_priority(
+  self : IDXGIDevice,
+  priority : Int32,
+) -> Int32 {
   self.0.call1(10, priority.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice::SetGPUThreadPriority`.
-pub fn IDXGIDevice::set_gpu_thread_priority_checked(self : IDXGIDevice, priority : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice::set_gpu_thread_priority_checked(
+  self : IDXGIDevice,
+  priority : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_gpu_thread_priority(priority))
 }
 
@@ -1888,13 +2445,18 @@ pub fn IDXGIDevice::set_gpu_thread_priority_checked(self : IDXGIDevice, priority
 /// vtable[11]: `IDXGIDevice::GetGPUThreadPriority`
 /// Gets the GPU thread priority.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-getgputhreadpriority>
-pub fn IDXGIDevice::get_gpu_thread_priority(self : IDXGIDevice, p_priority : UInt64) -> Int32 {
+pub fn IDXGIDevice::get_gpu_thread_priority(
+  self : IDXGIDevice,
+  p_priority : UInt64,
+) -> Int32 {
   self.0.call1(11, p_priority)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice::GetGPUThreadPriority`.
-pub fn IDXGIDevice::get_gpu_thread_priority_checked(self : IDXGIDevice) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice::get_gpu_thread_priority_checked(
+  self : IDXGIDevice,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_gpu_thread_priority(w_out_0))
@@ -1908,17 +2470,8 @@ pub extend IDXGIDevice with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGIDevice1` = `{77db970f-6276-48ba-ba28-070143b4392c}`.
 pub fn iid_idxgi_device1() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x77DB970FU,
-    0x6276,
-    0x48BA,
-    b'\xBA',
-    b'\x28',
-    b'\x07',
-    b'\x01',
-    b'\x43',
-    b'\xB4',
-    b'\x39',
-    b'\x2C',
+    0x77DB970FU, 0x6276, 0x48BA, b'\xBA', b'\x28', b'\x07', b'\x01', b'\x43', b'\xB4',
+    b'\x39', b'\x2C',
   )
 }
 
@@ -1969,17 +2522,19 @@ pub fn IDXGIDevice1::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGIDevice1`.
-pub fn IDXGIDevice1::query(obj : @Win32Runtime.ComPtr) -> IDXGIDevice1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGIDevice1 raise @Win32Runtime.Win32Failure {
   IDXGIDevice1(obj.query_interface(IDXGIDevice1::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIDevice1 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGIDevice1 with fn com_iid(_) {
   IDXGIDevice1::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIDevice1 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGIDevice1 with fn com_from_ptr(p) {
   IDXGIDevice1::from_com_ptr(p)
 }
 
@@ -1988,47 +2543,56 @@ pub impl @Win32Runtime.ComInterface for IDXGIDevice1 with com_from_ptr(p) {
 pub extend IDXGIDevice1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with fn iid() {
   IDXGIDevice1::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with fn from_com_ptr(p) {
   IDXGIDevice1::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGIDevice1 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGIDevice1 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGIDevice1::query_interface(self : IDXGIDevice1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::query_interface(
+  self : IDXGIDevice1,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice1::cast(self : IDXGIDevice1) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice1::cast(
+  self : IDXGIDevice1,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::query_as(self : IDXGIDevice1) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::query_as(
+  self : IDXGIDevice1,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::cast_as(self : IDXGIDevice1) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::cast_as(
+  self : IDXGIDevice1,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2041,7 +2605,11 @@ pub fn IDXGIDevice1::to_idxgi_device(self : IDXGIDevice1) -> IDXGIDevice {
 
 ///|
 /// vtable[0]: `IDXGIDevice1::QueryInterface`
-pub fn IDXGIDevice1::query_interface_v0(self : IDXGIDevice1, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGIDevice1::query_interface_v0(
+  self : IDXGIDevice1,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -2055,115 +2623,213 @@ pub fn IDXGIDevice1::add_ref(self : IDXGIDevice1) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGIDevice1::SetPrivateData`
-pub fn IDXGIDevice1::set_private_data(self : IDXGIDevice1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGIDevice1::set_private_data(
+  self : IDXGIDevice1,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::SetPrivateData`.
-pub fn IDXGIDevice1::set_private_data_checked(self : IDXGIDevice1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::set_private_data_checked(
+  self : IDXGIDevice1,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGIDevice1::SetPrivateDataInterface`
-pub fn IDXGIDevice1::set_private_data_interface(self : IDXGIDevice1, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGIDevice1::set_private_data_interface(
+  self : IDXGIDevice1,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::SetPrivateDataInterface`.
-pub fn IDXGIDevice1::set_private_data_interface_checked(self : IDXGIDevice1, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::set_private_data_interface_checked(
+  self : IDXGIDevice1,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGIDevice1::GetPrivateData`
-pub fn IDXGIDevice1::get_private_data(self : IDXGIDevice1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGIDevice1::get_private_data(
+  self : IDXGIDevice1,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::GetPrivateData`.
-pub fn IDXGIDevice1::get_private_data_checked(self : IDXGIDevice1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::get_private_data_checked(
+  self : IDXGIDevice1,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGIDevice1::GetParent`
-pub fn IDXGIDevice1::get_parent(self : IDXGIDevice1, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGIDevice1::get_parent(
+  self : IDXGIDevice1,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::GetParent`.
-pub fn IDXGIDevice1::get_parent_checked(self : IDXGIDevice1, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::get_parent_checked(
+  self : IDXGIDevice1,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGIDevice1::GetAdapter`
-pub fn IDXGIDevice1::get_adapter(self : IDXGIDevice1, p_adapter : UInt64) -> Int32 {
+pub fn IDXGIDevice1::get_adapter(
+  self : IDXGIDevice1,
+  p_adapter : UInt64,
+) -> Int32 {
   self.0.call1(7, p_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::GetAdapter`.
-pub fn IDXGIDevice1::get_adapter_checked(self : IDXGIDevice1) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::get_adapter_checked(
+  self : IDXGIDevice1,
+) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_adapter(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[8]: `IDXGIDevice1::CreateSurface`
-pub fn IDXGIDevice1::create_surface(self : IDXGIDevice1, p_desc : UInt64, num_surfaces : UInt32, usage : UInt32, p_shared_resource : UInt64, pp_surface : UInt64) -> Int32 {
-  self.0.call5(8, p_desc, num_surfaces.to_uint64(), usage.to_uint64(), p_shared_resource, pp_surface)
+pub fn IDXGIDevice1::create_surface(
+  self : IDXGIDevice1,
+  p_desc : UInt64,
+  num_surfaces : UInt32,
+  usage : UInt32,
+  p_shared_resource : UInt64,
+  pp_surface : UInt64,
+) -> Int32 {
+  self.0.call5(
+    8,
+    p_desc,
+    num_surfaces.to_uint64(),
+    usage.to_uint64(),
+    p_shared_resource,
+    pp_surface,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::CreateSurface`.
-pub fn IDXGIDevice1::create_surface_checked(self : IDXGIDevice1, p_desc : UInt64, num_surfaces : UInt32, usage : UInt32, p_shared_resource : UInt64, pp_surface : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.create_surface(p_desc, num_surfaces, usage, p_shared_resource, pp_surface))
+pub fn IDXGIDevice1::create_surface_checked(
+  self : IDXGIDevice1,
+  p_desc : UInt64,
+  num_surfaces : UInt32,
+  usage : UInt32,
+  p_shared_resource : UInt64,
+  pp_surface : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.create_surface(
+      p_desc, num_surfaces, usage, p_shared_resource, pp_surface,
+    ),
+  )
 }
 
 ///|
 /// vtable[9]: `IDXGIDevice1::QueryResourceResidency`
-pub fn IDXGIDevice1::query_resource_residency(self : IDXGIDevice1, pp_resources : UInt64, p_residency_status : UInt64, num_resources : UInt32) -> Int32 {
+pub fn IDXGIDevice1::query_resource_residency(
+  self : IDXGIDevice1,
+  pp_resources : UInt64,
+  p_residency_status : UInt64,
+  num_resources : UInt32,
+) -> Int32 {
   self.0.call3(9, pp_resources, p_residency_status, num_resources.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::QueryResourceResidency`.
-pub fn IDXGIDevice1::query_resource_residency_checked(self : IDXGIDevice1, pp_resources : UInt64, p_residency_status : UInt64, num_resources : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.query_resource_residency(pp_resources, p_residency_status, num_resources))
+pub fn IDXGIDevice1::query_resource_residency_checked(
+  self : IDXGIDevice1,
+  pp_resources : UInt64,
+  p_residency_status : UInt64,
+  num_resources : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.query_resource_residency(
+      pp_resources, p_residency_status, num_resources,
+    ),
+  )
 }
 
 ///|
 /// vtable[10]: `IDXGIDevice1::SetGPUThreadPriority`
-pub fn IDXGIDevice1::set_gpu_thread_priority(self : IDXGIDevice1, priority : Int32) -> Int32 {
+pub fn IDXGIDevice1::set_gpu_thread_priority(
+  self : IDXGIDevice1,
+  priority : Int32,
+) -> Int32 {
   self.0.call1(10, priority.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::SetGPUThreadPriority`.
-pub fn IDXGIDevice1::set_gpu_thread_priority_checked(self : IDXGIDevice1, priority : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::set_gpu_thread_priority_checked(
+  self : IDXGIDevice1,
+  priority : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_gpu_thread_priority(priority))
 }
 
 ///|
 /// vtable[11]: `IDXGIDevice1::GetGPUThreadPriority`
-pub fn IDXGIDevice1::get_gpu_thread_priority(self : IDXGIDevice1, p_priority : UInt64) -> Int32 {
+pub fn IDXGIDevice1::get_gpu_thread_priority(
+  self : IDXGIDevice1,
+  p_priority : UInt64,
+) -> Int32 {
   self.0.call1(11, p_priority)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::GetGPUThreadPriority`.
-pub fn IDXGIDevice1::get_gpu_thread_priority_checked(self : IDXGIDevice1) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::get_gpu_thread_priority_checked(
+  self : IDXGIDevice1,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_gpu_thread_priority(w_out_0))
@@ -2174,13 +2840,19 @@ pub fn IDXGIDevice1::get_gpu_thread_priority_checked(self : IDXGIDevice1) -> Int
 /// vtable[12]: `IDXGIDevice1::SetMaximumFrameLatency`
 /// Sets the number of frames that the system is allowed to queue for rendering.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice1-setmaximumframelatency>
-pub fn IDXGIDevice1::set_maximum_frame_latency(self : IDXGIDevice1, max_latency : UInt32) -> Int32 {
+pub fn IDXGIDevice1::set_maximum_frame_latency(
+  self : IDXGIDevice1,
+  max_latency : UInt32,
+) -> Int32 {
   self.0.call1(12, max_latency.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::SetMaximumFrameLatency`.
-pub fn IDXGIDevice1::set_maximum_frame_latency_checked(self : IDXGIDevice1, max_latency : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::set_maximum_frame_latency_checked(
+  self : IDXGIDevice1,
+  max_latency : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_maximum_frame_latency(max_latency))
 }
 
@@ -2188,13 +2860,18 @@ pub fn IDXGIDevice1::set_maximum_frame_latency_checked(self : IDXGIDevice1, max_
 /// vtable[13]: `IDXGIDevice1::GetMaximumFrameLatency`
 /// Gets the number of frames that the system is allowed to queue for rendering.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice1-getmaximumframelatency>
-pub fn IDXGIDevice1::get_maximum_frame_latency(self : IDXGIDevice1, p_max_latency : UInt64) -> Int32 {
+pub fn IDXGIDevice1::get_maximum_frame_latency(
+  self : IDXGIDevice1,
+  p_max_latency : UInt64,
+) -> Int32 {
   self.0.call1(13, p_max_latency)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIDevice1::GetMaximumFrameLatency`.
-pub fn IDXGIDevice1::get_maximum_frame_latency_checked(self : IDXGIDevice1) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIDevice1::get_maximum_frame_latency_checked(
+  self : IDXGIDevice1,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_maximum_frame_latency(w_out_0))
@@ -2208,17 +2885,8 @@ pub extend IDXGIDevice1 with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGIFactory` = `{7b7166ec-21c7-44ae-b21a-c9ae321ae369}`.
 pub fn iid_idxgi_factory() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x7B7166ECU,
-    0x21C7,
-    0x44AE,
-    b'\xB2',
-    b'\x1A',
-    b'\xC9',
-    b'\xAE',
-    b'\x32',
-    b'\x1A',
-    b'\xE3',
-    b'\x69',
+    0x7B7166ECU, 0x21C7, 0x44AE, b'\xB2', b'\x1A', b'\xC9', b'\xAE', b'\x32', b'\x1A',
+    b'\xE3', b'\x69',
   )
 }
 
@@ -2269,17 +2937,19 @@ pub fn IDXGIFactory::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGIFactory`.
-pub fn IDXGIFactory::query(obj : @Win32Runtime.ComPtr) -> IDXGIFactory raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGIFactory raise @Win32Runtime.Win32Failure {
   IDXGIFactory(obj.query_interface(IDXGIFactory::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIFactory with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGIFactory with fn com_iid(_) {
   IDXGIFactory::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIFactory with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGIFactory with fn com_from_ptr(p) {
   IDXGIFactory::from_com_ptr(p)
 }
 
@@ -2288,47 +2958,56 @@ pub impl @Win32Runtime.ComInterface for IDXGIFactory with com_from_ptr(p) {
 pub extend IDXGIFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIFactory with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory with fn iid() {
   IDXGIFactory::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIFactory with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory with fn from_com_ptr(p) {
   IDXGIFactory::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIFactory with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGIFactory with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGIFactory with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGIFactory::query_interface(self : IDXGIFactory, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::query_interface(
+  self : IDXGIFactory,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory::cast(self : IDXGIFactory) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory::cast(
+  self : IDXGIFactory,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::query_as(self : IDXGIFactory) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::query_as(
+  self : IDXGIFactory,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::cast_as(self : IDXGIFactory) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::cast_as(
+  self : IDXGIFactory,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2341,7 +3020,11 @@ pub fn IDXGIFactory::to_idxgi_object(self : IDXGIFactory) -> IDXGIObject {
 
 ///|
 /// vtable[0]: `IDXGIFactory::QueryInterface`
-pub fn IDXGIFactory::query_interface_v0(self : IDXGIFactory, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGIFactory::query_interface_v0(
+  self : IDXGIFactory,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -2355,97 +3038,162 @@ pub fn IDXGIFactory::add_ref(self : IDXGIFactory) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGIFactory::SetPrivateData`
-pub fn IDXGIFactory::set_private_data(self : IDXGIFactory, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGIFactory::set_private_data(
+  self : IDXGIFactory,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory::SetPrivateData`.
-pub fn IDXGIFactory::set_private_data_checked(self : IDXGIFactory, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::set_private_data_checked(
+  self : IDXGIFactory,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGIFactory::SetPrivateDataInterface`
-pub fn IDXGIFactory::set_private_data_interface(self : IDXGIFactory, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGIFactory::set_private_data_interface(
+  self : IDXGIFactory,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory::SetPrivateDataInterface`.
-pub fn IDXGIFactory::set_private_data_interface_checked(self : IDXGIFactory, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::set_private_data_interface_checked(
+  self : IDXGIFactory,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGIFactory::GetPrivateData`
-pub fn IDXGIFactory::get_private_data(self : IDXGIFactory, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGIFactory::get_private_data(
+  self : IDXGIFactory,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory::GetPrivateData`.
-pub fn IDXGIFactory::get_private_data_checked(self : IDXGIFactory, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::get_private_data_checked(
+  self : IDXGIFactory,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGIFactory::GetParent`
-pub fn IDXGIFactory::get_parent(self : IDXGIFactory, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGIFactory::get_parent(
+  self : IDXGIFactory,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory::GetParent`.
-pub fn IDXGIFactory::get_parent_checked(self : IDXGIFactory, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::get_parent_checked(
+  self : IDXGIFactory,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGIFactory::EnumAdapters`
 /// Enumerates the adapters (video cards).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-enumadapters>
-pub fn IDXGIFactory::enum_adapters(self : IDXGIFactory, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
+pub fn IDXGIFactory::enum_adapters(
+  self : IDXGIFactory,
+  adapter : UInt32,
+  pp_adapter : UInt64,
+) -> Int32 {
   self.0.call2(7, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory::EnumAdapters`.
-pub fn IDXGIFactory::enum_adapters_checked(self : IDXGIFactory, adapter : UInt32) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::enum_adapters_checked(
+  self : IDXGIFactory,
+  adapter : UInt32,
+) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.enum_adapters(adapter, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[8]: `IDXGIFactory::MakeWindowAssociation`
 /// Allows DXGI to monitor an application's message queue for the alt-enter key sequence (which causes the application to switch from windowed to full screen or vice versa).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-makewindowassociation>
-pub fn IDXGIFactory::make_window_association(self : IDXGIFactory, window_handle : UInt64, flags : UInt32) -> Int32 {
+pub fn IDXGIFactory::make_window_association(
+  self : IDXGIFactory,
+  window_handle : UInt64,
+  flags : UInt32,
+) -> Int32 {
   self.0.call2(8, window_handle, flags.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory::MakeWindowAssociation`.
-pub fn IDXGIFactory::make_window_association_checked(self : IDXGIFactory, window_handle : UInt64, flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.make_window_association(window_handle, flags))
+pub fn IDXGIFactory::make_window_association_checked(
+  self : IDXGIFactory,
+  window_handle : UInt64,
+  flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.make_window_association(window_handle, flags),
+  )
 }
 
 ///|
 /// vtable[9]: `IDXGIFactory::GetWindowAssociation`
 /// Get the window through which the user controls the transition to and from full screen.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-getwindowassociation>
-pub fn IDXGIFactory::get_window_association(self : IDXGIFactory, p_window_handle : UInt64) -> Int32 {
+pub fn IDXGIFactory::get_window_association(
+  self : IDXGIFactory,
+  p_window_handle : UInt64,
+) -> Int32 {
   self.0.call1(9, p_window_handle)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory::GetWindowAssociation`.
-pub fn IDXGIFactory::get_window_association_checked(self : IDXGIFactory) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::get_window_association_checked(
+  self : IDXGIFactory,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_window_association(w_out_0))
@@ -2456,36 +3204,62 @@ pub fn IDXGIFactory::get_window_association_checked(self : IDXGIFactory) -> UInt
 /// vtable[10]: `IDXGIFactory::CreateSwapChain`
 /// Creates a swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createswapchain>
-pub fn IDXGIFactory::create_swap_chain(self : IDXGIFactory, p_device : UInt64, p_desc : UInt64, pp_swap_chain : UInt64) -> Int32 {
+pub fn IDXGIFactory::create_swap_chain(
+  self : IDXGIFactory,
+  p_device : UInt64,
+  p_desc : UInt64,
+  pp_swap_chain : UInt64,
+) -> Int32 {
   self.0.call3(10, p_device, p_desc, pp_swap_chain)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory::CreateSwapChain`.
-pub fn IDXGIFactory::create_swap_chain_checked(self : IDXGIFactory, p_device : UInt64, p_desc : DXGI_SWAP_CHAIN_DESC) -> IDXGISwapChain raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::create_swap_chain_checked(
+  self : IDXGIFactory,
+  p_device : UInt64,
+  p_desc : DXGI_SWAP_CHAIN_DESC,
+) -> IDXGISwapChain raise @Win32Runtime.Win32Failure {
   let w_in_1 = p_desc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_1)
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.create_swap_chain(p_device, @Win32Runtime.bytes_ptr(w_in_1), w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGISwapChain::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(
+    self.create_swap_chain(p_device, @Win32Runtime.bytes_ptr(w_in_1), w_out_0),
+  )
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGISwapChain::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[11]: `IDXGIFactory::CreateSoftwareAdapter`
 /// Create an adapter interface that represents a software adapter.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createsoftwareadapter>
-pub fn IDXGIFactory::create_software_adapter(self : IDXGIFactory, module_ : UInt64, pp_adapter : UInt64) -> Int32 {
+pub fn IDXGIFactory::create_software_adapter(
+  self : IDXGIFactory,
+  module_ : UInt64,
+  pp_adapter : UInt64,
+) -> Int32 {
   self.0.call2(11, module_, pp_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory::CreateSoftwareAdapter`.
-pub fn IDXGIFactory::create_software_adapter_checked(self : IDXGIFactory, module_ : UInt64) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory::create_software_adapter_checked(
+  self : IDXGIFactory,
+  module_ : UInt64,
+) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.create_software_adapter(module_, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -2495,17 +3269,8 @@ pub extend IDXGIFactory with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGIFactory1` = `{770aae78-f26f-4dba-a829-253c83d1b387}`.
 pub fn iid_idxgi_factory1() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x770AAE78U,
-    0xF26F,
-    0x4DBA,
-    b'\xA8',
-    b'\x29',
-    b'\x25',
-    b'\x3C',
-    b'\x83',
-    b'\xD1',
-    b'\xB3',
-    b'\x87',
+    0x770AAE78U, 0xF26F, 0x4DBA, b'\xA8', b'\x29', b'\x25', b'\x3C', b'\x83', b'\xD1',
+    b'\xB3', b'\x87',
   )
 }
 
@@ -2556,66 +3321,80 @@ pub fn IDXGIFactory1::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGIFactory1`.
-pub fn IDXGIFactory1::query(obj : @Win32Runtime.ComPtr) -> IDXGIFactory1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGIFactory1 raise @Win32Runtime.Win32Failure {
   IDXGIFactory1(obj.query_interface(IDXGIFactory1::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIFactory1 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGIFactory1 with fn com_iid(_) {
   IDXGIFactory1::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIFactory1 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGIFactory1 with fn com_from_ptr(p) {
   IDXGIFactory1::from_com_ptr(p)
 }
 
 ///|
 #deprecated("use IDXGIFactory1::iid / IDXGIFactory1::from_com_ptr")
-pub extend IDXGIFactory1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDXGIFactory1 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with fn iid() {
   IDXGIFactory1::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with fn from_com_ptr(p) {
   IDXGIFactory1::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGIFactory1 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGIFactory1 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGIFactory1::query_interface(self : IDXGIFactory1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::query_interface(
+  self : IDXGIFactory1,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory1::cast(self : IDXGIFactory1) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory1::cast(
+  self : IDXGIFactory1,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::query_as(self : IDXGIFactory1) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::query_as(
+  self : IDXGIFactory1,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::cast_as(self : IDXGIFactory1) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::cast_as(
+  self : IDXGIFactory1,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2628,7 +3407,11 @@ pub fn IDXGIFactory1::to_idxgi_factory(self : IDXGIFactory1) -> IDXGIFactory {
 
 ///|
 /// vtable[0]: `IDXGIFactory1::QueryInterface`
-pub fn IDXGIFactory1::query_interface_v0(self : IDXGIFactory1, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGIFactory1::query_interface_v0(
+  self : IDXGIFactory1,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -2642,91 +3425,156 @@ pub fn IDXGIFactory1::add_ref(self : IDXGIFactory1) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGIFactory1::SetPrivateData`
-pub fn IDXGIFactory1::set_private_data(self : IDXGIFactory1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGIFactory1::set_private_data(
+  self : IDXGIFactory1,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::SetPrivateData`.
-pub fn IDXGIFactory1::set_private_data_checked(self : IDXGIFactory1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::set_private_data_checked(
+  self : IDXGIFactory1,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGIFactory1::SetPrivateDataInterface`
-pub fn IDXGIFactory1::set_private_data_interface(self : IDXGIFactory1, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGIFactory1::set_private_data_interface(
+  self : IDXGIFactory1,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::SetPrivateDataInterface`.
-pub fn IDXGIFactory1::set_private_data_interface_checked(self : IDXGIFactory1, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::set_private_data_interface_checked(
+  self : IDXGIFactory1,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGIFactory1::GetPrivateData`
-pub fn IDXGIFactory1::get_private_data(self : IDXGIFactory1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGIFactory1::get_private_data(
+  self : IDXGIFactory1,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::GetPrivateData`.
-pub fn IDXGIFactory1::get_private_data_checked(self : IDXGIFactory1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::get_private_data_checked(
+  self : IDXGIFactory1,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGIFactory1::GetParent`
-pub fn IDXGIFactory1::get_parent(self : IDXGIFactory1, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGIFactory1::get_parent(
+  self : IDXGIFactory1,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::GetParent`.
-pub fn IDXGIFactory1::get_parent_checked(self : IDXGIFactory1, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::get_parent_checked(
+  self : IDXGIFactory1,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGIFactory1::EnumAdapters`
-pub fn IDXGIFactory1::enum_adapters(self : IDXGIFactory1, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
+pub fn IDXGIFactory1::enum_adapters(
+  self : IDXGIFactory1,
+  adapter : UInt32,
+  pp_adapter : UInt64,
+) -> Int32 {
   self.0.call2(7, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::EnumAdapters`.
-pub fn IDXGIFactory1::enum_adapters_checked(self : IDXGIFactory1, adapter : UInt32) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::enum_adapters_checked(
+  self : IDXGIFactory1,
+  adapter : UInt32,
+) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.enum_adapters(adapter, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[8]: `IDXGIFactory1::MakeWindowAssociation`
-pub fn IDXGIFactory1::make_window_association(self : IDXGIFactory1, window_handle : UInt64, flags : UInt32) -> Int32 {
+pub fn IDXGIFactory1::make_window_association(
+  self : IDXGIFactory1,
+  window_handle : UInt64,
+  flags : UInt32,
+) -> Int32 {
   self.0.call2(8, window_handle, flags.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::MakeWindowAssociation`.
-pub fn IDXGIFactory1::make_window_association_checked(self : IDXGIFactory1, window_handle : UInt64, flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.make_window_association(window_handle, flags))
+pub fn IDXGIFactory1::make_window_association_checked(
+  self : IDXGIFactory1,
+  window_handle : UInt64,
+  flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.make_window_association(window_handle, flags),
+  )
 }
 
 ///|
 /// vtable[9]: `IDXGIFactory1::GetWindowAssociation`
-pub fn IDXGIFactory1::get_window_association(self : IDXGIFactory1, p_window_handle : UInt64) -> Int32 {
+pub fn IDXGIFactory1::get_window_association(
+  self : IDXGIFactory1,
+  p_window_handle : UInt64,
+) -> Int32 {
   self.0.call1(9, p_window_handle)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::GetWindowAssociation`.
-pub fn IDXGIFactory1::get_window_association_checked(self : IDXGIFactory1) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::get_window_association_checked(
+  self : IDXGIFactory1,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_window_association(w_out_0))
@@ -2735,51 +3583,88 @@ pub fn IDXGIFactory1::get_window_association_checked(self : IDXGIFactory1) -> UI
 
 ///|
 /// vtable[10]: `IDXGIFactory1::CreateSwapChain`
-pub fn IDXGIFactory1::create_swap_chain(self : IDXGIFactory1, p_device : UInt64, p_desc : UInt64, pp_swap_chain : UInt64) -> Int32 {
+pub fn IDXGIFactory1::create_swap_chain(
+  self : IDXGIFactory1,
+  p_device : UInt64,
+  p_desc : UInt64,
+  pp_swap_chain : UInt64,
+) -> Int32 {
   self.0.call3(10, p_device, p_desc, pp_swap_chain)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::CreateSwapChain`.
-pub fn IDXGIFactory1::create_swap_chain_checked(self : IDXGIFactory1, p_device : UInt64, p_desc : DXGI_SWAP_CHAIN_DESC) -> IDXGISwapChain raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::create_swap_chain_checked(
+  self : IDXGIFactory1,
+  p_device : UInt64,
+  p_desc : DXGI_SWAP_CHAIN_DESC,
+) -> IDXGISwapChain raise @Win32Runtime.Win32Failure {
   let w_in_1 = p_desc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_1)
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.create_swap_chain(p_device, @Win32Runtime.bytes_ptr(w_in_1), w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGISwapChain::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(
+    self.create_swap_chain(p_device, @Win32Runtime.bytes_ptr(w_in_1), w_out_0),
+  )
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGISwapChain::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[11]: `IDXGIFactory1::CreateSoftwareAdapter`
-pub fn IDXGIFactory1::create_software_adapter(self : IDXGIFactory1, module_ : UInt64, pp_adapter : UInt64) -> Int32 {
+pub fn IDXGIFactory1::create_software_adapter(
+  self : IDXGIFactory1,
+  module_ : UInt64,
+  pp_adapter : UInt64,
+) -> Int32 {
   self.0.call2(11, module_, pp_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::CreateSoftwareAdapter`.
-pub fn IDXGIFactory1::create_software_adapter_checked(self : IDXGIFactory1, module_ : UInt64) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::create_software_adapter_checked(
+  self : IDXGIFactory1,
+  module_ : UInt64,
+) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.create_software_adapter(module_, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[12]: `IDXGIFactory1::EnumAdapters1`
 /// Enumerates both adapters (video cards) with or without outputs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory1-enumadapters1>
-pub fn IDXGIFactory1::enum_adapters1(self : IDXGIFactory1, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
+pub fn IDXGIFactory1::enum_adapters1(
+  self : IDXGIFactory1,
+  adapter : UInt32,
+  pp_adapter : UInt64,
+) -> Int32 {
   self.0.call2(12, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory1::EnumAdapters1`.
-pub fn IDXGIFactory1::enum_adapters1_checked(self : IDXGIFactory1, adapter : UInt32) -> IDXGIAdapter1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory1::enum_adapters1_checked(
+  self : IDXGIFactory1,
+  adapter : UInt32,
+) -> IDXGIAdapter1 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.enum_adapters1(adapter, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter1::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -2797,17 +3682,8 @@ pub extend IDXGIFactory1 with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGIFactory2` = `{50c83a1c-e072-4c48-87b0-3630fa36a6d0}`.
 pub fn iid_idxgi_factory2() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x50C83A1CU,
-    0xE072,
-    0x4C48,
-    b'\x87',
-    b'\xB0',
-    b'\x36',
-    b'\x30',
-    b'\xFA',
-    b'\x36',
-    b'\xA6',
-    b'\xD0',
+    0x50C83A1CU, 0xE072, 0x4C48, b'\x87', b'\xB0', b'\x36', b'\x30', b'\xFA', b'\x36',
+    b'\xA6', b'\xD0',
   )
 }
 
@@ -2858,66 +3734,80 @@ pub fn IDXGIFactory2::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGIFactory2`.
-pub fn IDXGIFactory2::query(obj : @Win32Runtime.ComPtr) -> IDXGIFactory2 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGIFactory2 raise @Win32Runtime.Win32Failure {
   IDXGIFactory2(obj.query_interface(IDXGIFactory2::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIFactory2 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGIFactory2 with fn com_iid(_) {
   IDXGIFactory2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIFactory2 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGIFactory2 with fn com_from_ptr(p) {
   IDXGIFactory2::from_com_ptr(p)
 }
 
 ///|
 #deprecated("use IDXGIFactory2::iid / IDXGIFactory2::from_com_ptr")
-pub extend IDXGIFactory2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDXGIFactory2 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with fn iid() {
   IDXGIFactory2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with fn from_com_ptr(p) {
   IDXGIFactory2::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGIFactory2 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGIFactory2 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGIFactory2::query_interface(self : IDXGIFactory2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::query_interface(
+  self : IDXGIFactory2,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory2::cast(self : IDXGIFactory2) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory2::cast(
+  self : IDXGIFactory2,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::query_as(self : IDXGIFactory2) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::query_as(
+  self : IDXGIFactory2,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::cast_as(self : IDXGIFactory2) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::cast_as(
+  self : IDXGIFactory2,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2930,7 +3820,11 @@ pub fn IDXGIFactory2::to_idxgi_factory1(self : IDXGIFactory2) -> IDXGIFactory1 {
 
 ///|
 /// vtable[0]: `IDXGIFactory2::QueryInterface`
-pub fn IDXGIFactory2::query_interface_v0(self : IDXGIFactory2, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGIFactory2::query_interface_v0(
+  self : IDXGIFactory2,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -2944,91 +3838,156 @@ pub fn IDXGIFactory2::add_ref(self : IDXGIFactory2) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGIFactory2::SetPrivateData`
-pub fn IDXGIFactory2::set_private_data(self : IDXGIFactory2, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGIFactory2::set_private_data(
+  self : IDXGIFactory2,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::SetPrivateData`.
-pub fn IDXGIFactory2::set_private_data_checked(self : IDXGIFactory2, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::set_private_data_checked(
+  self : IDXGIFactory2,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGIFactory2::SetPrivateDataInterface`
-pub fn IDXGIFactory2::set_private_data_interface(self : IDXGIFactory2, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGIFactory2::set_private_data_interface(
+  self : IDXGIFactory2,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::SetPrivateDataInterface`.
-pub fn IDXGIFactory2::set_private_data_interface_checked(self : IDXGIFactory2, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::set_private_data_interface_checked(
+  self : IDXGIFactory2,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGIFactory2::GetPrivateData`
-pub fn IDXGIFactory2::get_private_data(self : IDXGIFactory2, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGIFactory2::get_private_data(
+  self : IDXGIFactory2,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::GetPrivateData`.
-pub fn IDXGIFactory2::get_private_data_checked(self : IDXGIFactory2, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::get_private_data_checked(
+  self : IDXGIFactory2,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGIFactory2::GetParent`
-pub fn IDXGIFactory2::get_parent(self : IDXGIFactory2, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGIFactory2::get_parent(
+  self : IDXGIFactory2,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::GetParent`.
-pub fn IDXGIFactory2::get_parent_checked(self : IDXGIFactory2, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::get_parent_checked(
+  self : IDXGIFactory2,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGIFactory2::EnumAdapters`
-pub fn IDXGIFactory2::enum_adapters(self : IDXGIFactory2, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
+pub fn IDXGIFactory2::enum_adapters(
+  self : IDXGIFactory2,
+  adapter : UInt32,
+  pp_adapter : UInt64,
+) -> Int32 {
   self.0.call2(7, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::EnumAdapters`.
-pub fn IDXGIFactory2::enum_adapters_checked(self : IDXGIFactory2, adapter : UInt32) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::enum_adapters_checked(
+  self : IDXGIFactory2,
+  adapter : UInt32,
+) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.enum_adapters(adapter, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[8]: `IDXGIFactory2::MakeWindowAssociation`
-pub fn IDXGIFactory2::make_window_association(self : IDXGIFactory2, window_handle : UInt64, flags : UInt32) -> Int32 {
+pub fn IDXGIFactory2::make_window_association(
+  self : IDXGIFactory2,
+  window_handle : UInt64,
+  flags : UInt32,
+) -> Int32 {
   self.0.call2(8, window_handle, flags.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::MakeWindowAssociation`.
-pub fn IDXGIFactory2::make_window_association_checked(self : IDXGIFactory2, window_handle : UInt64, flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.make_window_association(window_handle, flags))
+pub fn IDXGIFactory2::make_window_association_checked(
+  self : IDXGIFactory2,
+  window_handle : UInt64,
+  flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.make_window_association(window_handle, flags),
+  )
 }
 
 ///|
 /// vtable[9]: `IDXGIFactory2::GetWindowAssociation`
-pub fn IDXGIFactory2::get_window_association(self : IDXGIFactory2, p_window_handle : UInt64) -> Int32 {
+pub fn IDXGIFactory2::get_window_association(
+  self : IDXGIFactory2,
+  p_window_handle : UInt64,
+) -> Int32 {
   self.0.call1(9, p_window_handle)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::GetWindowAssociation`.
-pub fn IDXGIFactory2::get_window_association_checked(self : IDXGIFactory2) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::get_window_association_checked(
+  self : IDXGIFactory2,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_window_association(w_out_0))
@@ -3037,49 +3996,86 @@ pub fn IDXGIFactory2::get_window_association_checked(self : IDXGIFactory2) -> UI
 
 ///|
 /// vtable[10]: `IDXGIFactory2::CreateSwapChain`
-pub fn IDXGIFactory2::create_swap_chain(self : IDXGIFactory2, p_device : UInt64, p_desc : UInt64, pp_swap_chain : UInt64) -> Int32 {
+pub fn IDXGIFactory2::create_swap_chain(
+  self : IDXGIFactory2,
+  p_device : UInt64,
+  p_desc : UInt64,
+  pp_swap_chain : UInt64,
+) -> Int32 {
   self.0.call3(10, p_device, p_desc, pp_swap_chain)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::CreateSwapChain`.
-pub fn IDXGIFactory2::create_swap_chain_checked(self : IDXGIFactory2, p_device : UInt64, p_desc : DXGI_SWAP_CHAIN_DESC) -> IDXGISwapChain raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::create_swap_chain_checked(
+  self : IDXGIFactory2,
+  p_device : UInt64,
+  p_desc : DXGI_SWAP_CHAIN_DESC,
+) -> IDXGISwapChain raise @Win32Runtime.Win32Failure {
   let w_in_1 = p_desc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_1)
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.create_swap_chain(p_device, @Win32Runtime.bytes_ptr(w_in_1), w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGISwapChain::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(
+    self.create_swap_chain(p_device, @Win32Runtime.bytes_ptr(w_in_1), w_out_0),
+  )
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGISwapChain::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[11]: `IDXGIFactory2::CreateSoftwareAdapter`
-pub fn IDXGIFactory2::create_software_adapter(self : IDXGIFactory2, module_ : UInt64, pp_adapter : UInt64) -> Int32 {
+pub fn IDXGIFactory2::create_software_adapter(
+  self : IDXGIFactory2,
+  module_ : UInt64,
+  pp_adapter : UInt64,
+) -> Int32 {
   self.0.call2(11, module_, pp_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::CreateSoftwareAdapter`.
-pub fn IDXGIFactory2::create_software_adapter_checked(self : IDXGIFactory2, module_ : UInt64) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::create_software_adapter_checked(
+  self : IDXGIFactory2,
+  module_ : UInt64,
+) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.create_software_adapter(module_, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[12]: `IDXGIFactory2::EnumAdapters1`
-pub fn IDXGIFactory2::enum_adapters1(self : IDXGIFactory2, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
+pub fn IDXGIFactory2::enum_adapters1(
+  self : IDXGIFactory2,
+  adapter : UInt32,
+  pp_adapter : UInt64,
+) -> Int32 {
   self.0.call2(12, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::EnumAdapters1`.
-pub fn IDXGIFactory2::enum_adapters1_checked(self : IDXGIFactory2, adapter : UInt32) -> IDXGIAdapter1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::enum_adapters1_checked(
+  self : IDXGIFactory2,
+  adapter : UInt32,
+) -> IDXGIAdapter1 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.enum_adapters1(adapter, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIAdapter1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIAdapter1::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -3100,70 +4096,148 @@ pub fn IDXGIFactory2::is_windowed_stereo_enabled(self : IDXGIFactory2) -> Int32 
 /// vtable[15]: `IDXGIFactory2::CreateSwapChainForHwnd`
 /// Creates a swap chain that is associated with an HWND handle to the output window for the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-createswapchainforhwnd>
-pub fn IDXGIFactory2::create_swap_chain_for_hwnd(self : IDXGIFactory2, p_device : UInt64, h_wnd : UInt64, p_desc : UInt64, p_fullscreen_desc : UInt64, p_restrict_to_output : UInt64, pp_swap_chain : UInt64) -> Int32 {
-  self.0.call6(15, p_device, h_wnd, p_desc, p_fullscreen_desc, p_restrict_to_output, pp_swap_chain)
+pub fn IDXGIFactory2::create_swap_chain_for_hwnd(
+  self : IDXGIFactory2,
+  p_device : UInt64,
+  h_wnd : UInt64,
+  p_desc : UInt64,
+  p_fullscreen_desc : UInt64,
+  p_restrict_to_output : UInt64,
+  pp_swap_chain : UInt64,
+) -> Int32 {
+  self.0.call6(
+    15, p_device, h_wnd, p_desc, p_fullscreen_desc, p_restrict_to_output, pp_swap_chain,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::CreateSwapChainForHwnd`.
-pub fn IDXGIFactory2::create_swap_chain_for_hwnd_checked(self : IDXGIFactory2, p_device : UInt64, h_wnd : UInt64, p_desc : DXGI_SWAP_CHAIN_DESC1, p_fullscreen_desc : UInt64, p_restrict_to_output : IDXGIOutput) -> IDXGISwapChain1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::create_swap_chain_for_hwnd_checked(
+  self : IDXGIFactory2,
+  p_device : UInt64,
+  h_wnd : UInt64,
+  p_desc : DXGI_SWAP_CHAIN_DESC1,
+  p_fullscreen_desc : UInt64,
+  p_restrict_to_output : IDXGIOutput,
+) -> IDXGISwapChain1 raise @Win32Runtime.Win32Failure {
   let w_in_2 = p_desc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_2)
   defer @Win32Runtime.keep_alive_com(p_restrict_to_output.as_com_ptr())
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.create_swap_chain_for_hwnd(p_device, h_wnd, @Win32Runtime.bytes_ptr(w_in_2), p_fullscreen_desc, p_restrict_to_output.raw_ptr(), w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGISwapChain1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(
+    self.create_swap_chain_for_hwnd(
+      p_device,
+      h_wnd,
+      @Win32Runtime.bytes_ptr(w_in_2),
+      p_fullscreen_desc,
+      p_restrict_to_output.raw_ptr(),
+      w_out_0,
+    ),
+  )
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGISwapChain1::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[16]: `IDXGIFactory2::CreateSwapChainForCoreWindow`
 /// Creates a swap chain that is associated with the CoreWindow object for the output window for the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-createswapchainforcorewindow>
-pub fn IDXGIFactory2::create_swap_chain_for_core_window(self : IDXGIFactory2, p_device : UInt64, p_window : UInt64, p_desc : UInt64, p_restrict_to_output : UInt64, pp_swap_chain : UInt64) -> Int32 {
-  self.0.call5(16, p_device, p_window, p_desc, p_restrict_to_output, pp_swap_chain)
+pub fn IDXGIFactory2::create_swap_chain_for_core_window(
+  self : IDXGIFactory2,
+  p_device : UInt64,
+  p_window : UInt64,
+  p_desc : UInt64,
+  p_restrict_to_output : UInt64,
+  pp_swap_chain : UInt64,
+) -> Int32 {
+  self.0.call5(
+    16, p_device, p_window, p_desc, p_restrict_to_output, pp_swap_chain,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::CreateSwapChainForCoreWindow`.
-pub fn IDXGIFactory2::create_swap_chain_for_core_window_checked(self : IDXGIFactory2, p_device : UInt64, p_window : UInt64, p_desc : DXGI_SWAP_CHAIN_DESC1, p_restrict_to_output : IDXGIOutput) -> IDXGISwapChain1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::create_swap_chain_for_core_window_checked(
+  self : IDXGIFactory2,
+  p_device : UInt64,
+  p_window : UInt64,
+  p_desc : DXGI_SWAP_CHAIN_DESC1,
+  p_restrict_to_output : IDXGIOutput,
+) -> IDXGISwapChain1 raise @Win32Runtime.Win32Failure {
   let w_in_2 = p_desc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_2)
   defer @Win32Runtime.keep_alive_com(p_restrict_to_output.as_com_ptr())
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.create_swap_chain_for_core_window(p_device, p_window, @Win32Runtime.bytes_ptr(w_in_2), p_restrict_to_output.raw_ptr(), w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGISwapChain1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(
+    self.create_swap_chain_for_core_window(
+      p_device,
+      p_window,
+      @Win32Runtime.bytes_ptr(w_in_2),
+      p_restrict_to_output.raw_ptr(),
+      w_out_0,
+    ),
+  )
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGISwapChain1::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[17]: `IDXGIFactory2::GetSharedResourceAdapterLuid`
 /// Identifies the adapter on which a shared resource object was created.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-getsharedresourceadapterluid>
-pub fn IDXGIFactory2::get_shared_resource_adapter_luid(self : IDXGIFactory2, h_resource : UInt64, p_luid : UInt64) -> Int32 {
+pub fn IDXGIFactory2::get_shared_resource_adapter_luid(
+  self : IDXGIFactory2,
+  h_resource : UInt64,
+  p_luid : UInt64,
+) -> Int32 {
   self.0.call2(17, h_resource, p_luid)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::GetSharedResourceAdapterLuid`.
-pub fn IDXGIFactory2::get_shared_resource_adapter_luid_checked(self : IDXGIFactory2, h_resource : UInt64, p_luid : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.get_shared_resource_adapter_luid(h_resource, p_luid))
+pub fn IDXGIFactory2::get_shared_resource_adapter_luid_checked(
+  self : IDXGIFactory2,
+  h_resource : UInt64,
+  p_luid : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.get_shared_resource_adapter_luid(h_resource, p_luid),
+  )
 }
 
 ///|
 /// vtable[18]: `IDXGIFactory2::RegisterStereoStatusWindow`
 /// Registers an application window to receive notification messages of changes of stereo status.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerstereostatuswindow>
-pub fn IDXGIFactory2::register_stereo_status_window(self : IDXGIFactory2, window_handle : UInt64, w_msg : UInt32, pdw_cookie : UInt64) -> Int32 {
+pub fn IDXGIFactory2::register_stereo_status_window(
+  self : IDXGIFactory2,
+  window_handle : UInt64,
+  w_msg : UInt32,
+  pdw_cookie : UInt64,
+) -> Int32 {
   self.0.call3(18, window_handle, w_msg.to_uint64(), pdw_cookie)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::RegisterStereoStatusWindow`.
-pub fn IDXGIFactory2::register_stereo_status_window_checked(self : IDXGIFactory2, window_handle : UInt64, w_msg : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::register_stereo_status_window_checked(
+  self : IDXGIFactory2,
+  window_handle : UInt64,
+  w_msg : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.register_stereo_status_window(window_handle, w_msg, w_out_0))
+  @Win32Runtime.check_hresult(
+    self.register_stereo_status_window(window_handle, w_msg, w_out_0),
+  )
   @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
@@ -3171,16 +4245,25 @@ pub fn IDXGIFactory2::register_stereo_status_window_checked(self : IDXGIFactory2
 /// vtable[19]: `IDXGIFactory2::RegisterStereoStatusEvent`
 /// Registers to receive notification of changes in stereo status by using event signaling.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerstereostatusevent>
-pub fn IDXGIFactory2::register_stereo_status_event(self : IDXGIFactory2, h_event : UInt64, pdw_cookie : UInt64) -> Int32 {
+pub fn IDXGIFactory2::register_stereo_status_event(
+  self : IDXGIFactory2,
+  h_event : UInt64,
+  pdw_cookie : UInt64,
+) -> Int32 {
   self.0.call2(19, h_event, pdw_cookie)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::RegisterStereoStatusEvent`.
-pub fn IDXGIFactory2::register_stereo_status_event_checked(self : IDXGIFactory2, h_event : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::register_stereo_status_event_checked(
+  self : IDXGIFactory2,
+  h_event : UInt64,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.register_stereo_status_event(h_event, w_out_0))
+  @Win32Runtime.check_hresult(
+    self.register_stereo_status_event(h_event, w_out_0),
+  )
   @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
@@ -3188,7 +4271,10 @@ pub fn IDXGIFactory2::register_stereo_status_event_checked(self : IDXGIFactory2,
 /// vtable[20]: `IDXGIFactory2::UnregisterStereoStatus`
 /// Unregisters a window or an event to stop it from receiving notification when stereo status changes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-unregisterstereostatus>
-pub fn IDXGIFactory2::unregister_stereo_status(self : IDXGIFactory2, dw_cookie : UInt32) -> Unit {
+pub fn IDXGIFactory2::unregister_stereo_status(
+  self : IDXGIFactory2,
+  dw_cookie : UInt32,
+) -> Unit {
   ignore(self.0.call1(20, dw_cookie.to_uint64()))
 }
 
@@ -3196,16 +4282,27 @@ pub fn IDXGIFactory2::unregister_stereo_status(self : IDXGIFactory2, dw_cookie :
 /// vtable[21]: `IDXGIFactory2::RegisterOcclusionStatusWindow`
 /// Registers an application window to receive notification messages of changes of occlusion status.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerocclusionstatuswindow>
-pub fn IDXGIFactory2::register_occlusion_status_window(self : IDXGIFactory2, window_handle : UInt64, w_msg : UInt32, pdw_cookie : UInt64) -> Int32 {
+pub fn IDXGIFactory2::register_occlusion_status_window(
+  self : IDXGIFactory2,
+  window_handle : UInt64,
+  w_msg : UInt32,
+  pdw_cookie : UInt64,
+) -> Int32 {
   self.0.call3(21, window_handle, w_msg.to_uint64(), pdw_cookie)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::RegisterOcclusionStatusWindow`.
-pub fn IDXGIFactory2::register_occlusion_status_window_checked(self : IDXGIFactory2, window_handle : UInt64, w_msg : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::register_occlusion_status_window_checked(
+  self : IDXGIFactory2,
+  window_handle : UInt64,
+  w_msg : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.register_occlusion_status_window(window_handle, w_msg, w_out_0))
+  @Win32Runtime.check_hresult(
+    self.register_occlusion_status_window(window_handle, w_msg, w_out_0),
+  )
   @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
@@ -3213,16 +4310,25 @@ pub fn IDXGIFactory2::register_occlusion_status_window_checked(self : IDXGIFacto
 /// vtable[22]: `IDXGIFactory2::RegisterOcclusionStatusEvent`
 /// Registers to receive notification of changes in occlusion status by using event signaling.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerocclusionstatusevent>
-pub fn IDXGIFactory2::register_occlusion_status_event(self : IDXGIFactory2, h_event : UInt64, pdw_cookie : UInt64) -> Int32 {
+pub fn IDXGIFactory2::register_occlusion_status_event(
+  self : IDXGIFactory2,
+  h_event : UInt64,
+  pdw_cookie : UInt64,
+) -> Int32 {
   self.0.call2(22, h_event, pdw_cookie)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::RegisterOcclusionStatusEvent`.
-pub fn IDXGIFactory2::register_occlusion_status_event_checked(self : IDXGIFactory2, h_event : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::register_occlusion_status_event_checked(
+  self : IDXGIFactory2,
+  h_event : UInt64,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.register_occlusion_status_event(h_event, w_out_0))
+  @Win32Runtime.check_hresult(
+    self.register_occlusion_status_event(h_event, w_out_0),
+  )
   @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
@@ -3230,7 +4336,10 @@ pub fn IDXGIFactory2::register_occlusion_status_event_checked(self : IDXGIFactor
 /// vtable[23]: `IDXGIFactory2::UnregisterOcclusionStatus`
 /// Unregisters a window or an event to stop it from receiving notification when occlusion status changes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-unregisterocclusionstatus>
-pub fn IDXGIFactory2::unregister_occlusion_status(self : IDXGIFactory2, dw_cookie : UInt32) -> Unit {
+pub fn IDXGIFactory2::unregister_occlusion_status(
+  self : IDXGIFactory2,
+  dw_cookie : UInt32,
+) -> Unit {
   ignore(self.0.call1(23, dw_cookie.to_uint64()))
 }
 
@@ -3238,20 +4347,42 @@ pub fn IDXGIFactory2::unregister_occlusion_status(self : IDXGIFactory2, dw_cooki
 /// vtable[24]: `IDXGIFactory2::CreateSwapChainForComposition`
 /// Creates a swap chain that you can use to send Direct3D content into the DirectComposition API or a Xaml framework to compose in a window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-createswapchainforcomposition>
-pub fn IDXGIFactory2::create_swap_chain_for_composition(self : IDXGIFactory2, p_device : UInt64, p_desc : UInt64, p_restrict_to_output : UInt64, pp_swap_chain : UInt64) -> Int32 {
+pub fn IDXGIFactory2::create_swap_chain_for_composition(
+  self : IDXGIFactory2,
+  p_device : UInt64,
+  p_desc : UInt64,
+  p_restrict_to_output : UInt64,
+  pp_swap_chain : UInt64,
+) -> Int32 {
   self.0.call4(24, p_device, p_desc, p_restrict_to_output, pp_swap_chain)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIFactory2::CreateSwapChainForComposition`.
-pub fn IDXGIFactory2::create_swap_chain_for_composition_checked(self : IDXGIFactory2, p_device : UInt64, p_desc : DXGI_SWAP_CHAIN_DESC1, p_restrict_to_output : IDXGIOutput) -> IDXGISwapChain1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGIFactory2::create_swap_chain_for_composition_checked(
+  self : IDXGIFactory2,
+  p_device : UInt64,
+  p_desc : DXGI_SWAP_CHAIN_DESC1,
+  p_restrict_to_output : IDXGIOutput,
+) -> IDXGISwapChain1 raise @Win32Runtime.Win32Failure {
   let w_in_1 = p_desc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_1)
   defer @Win32Runtime.keep_alive_com(p_restrict_to_output.as_com_ptr())
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.create_swap_chain_for_composition(p_device, @Win32Runtime.bytes_ptr(w_in_1), p_restrict_to_output.raw_ptr(), w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGISwapChain1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(
+    self.create_swap_chain_for_composition(
+      p_device,
+      @Win32Runtime.bytes_ptr(w_in_1),
+      p_restrict_to_output.raw_ptr(),
+      w_out_0,
+    ),
+  )
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGISwapChain1::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -3261,17 +4392,8 @@ pub extend IDXGIFactory2 with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGIObject` = `{aec22fb8-76f3-4639-9be0-28eb43a67a2e}`.
 pub fn iid_idxgi_object() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0xAEC22FB8U,
-    0x76F3,
-    0x4639,
-    b'\x9B',
-    b'\xE0',
-    b'\x28',
-    b'\xEB',
-    b'\x43',
-    b'\xA6',
-    b'\x7A',
-    b'\x2E',
+    0xAEC22FB8U, 0x76F3, 0x4639, b'\x9B', b'\xE0', b'\x28', b'\xEB', b'\x43', b'\xA6',
+    b'\x7A', b'\x2E',
   )
 }
 
@@ -3322,17 +4444,19 @@ pub fn IDXGIObject::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGIObject`.
-pub fn IDXGIObject::query(obj : @Win32Runtime.ComPtr) -> IDXGIObject raise @Win32Runtime.Win32Failure {
+pub fn IDXGIObject::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGIObject raise @Win32Runtime.Win32Failure {
   IDXGIObject(obj.query_interface(IDXGIObject::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIObject with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGIObject with fn com_iid(_) {
   IDXGIObject::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIObject with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGIObject with fn com_from_ptr(p) {
   IDXGIObject::from_com_ptr(p)
 }
 
@@ -3341,54 +4465,67 @@ pub impl @Win32Runtime.ComInterface for IDXGIObject with com_from_ptr(p) {
 pub extend IDXGIObject with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIObject with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGIObject with fn iid() {
   IDXGIObject::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIObject with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGIObject with fn from_com_ptr(p) {
   IDXGIObject::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIObject with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGIObject with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGIObject with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGIObject with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGIObject::query_interface(self : IDXGIObject, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIObject::query_interface(
+  self : IDXGIObject,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGIObject::cast(self : IDXGIObject) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGIObject::cast(
+  self : IDXGIObject,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::query_as(self : IDXGIObject) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::query_as(
+  self : IDXGIObject,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::cast_as(self : IDXGIObject) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::cast_as(
+  self : IDXGIObject,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IDXGIObject::QueryInterface`
-pub fn IDXGIObject::query_interface_v0(self : IDXGIObject, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGIObject::query_interface_v0(
+  self : IDXGIObject,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -3404,13 +4541,23 @@ pub fn IDXGIObject::add_ref(self : IDXGIObject) -> UInt32 {
 /// vtable[3]: `IDXGIObject::SetPrivateData`
 /// Sets application-defined data to the object and associates that data with a GUID.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-setprivatedata>
-pub fn IDXGIObject::set_private_data(self : IDXGIObject, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGIObject::set_private_data(
+  self : IDXGIObject,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIObject::SetPrivateData`.
-pub fn IDXGIObject::set_private_data_checked(self : IDXGIObject, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIObject::set_private_data_checked(
+  self : IDXGIObject,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
@@ -3418,13 +4565,21 @@ pub fn IDXGIObject::set_private_data_checked(self : IDXGIObject, name : UInt64, 
 /// vtable[4]: `IDXGIObject::SetPrivateDataInterface`
 /// Set an interface in the object's private data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-setprivatedatainterface>
-pub fn IDXGIObject::set_private_data_interface(self : IDXGIObject, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGIObject::set_private_data_interface(
+  self : IDXGIObject,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIObject::SetPrivateDataInterface`.
-pub fn IDXGIObject::set_private_data_interface_checked(self : IDXGIObject, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIObject::set_private_data_interface_checked(
+  self : IDXGIObject,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
@@ -3432,13 +4587,23 @@ pub fn IDXGIObject::set_private_data_interface_checked(self : IDXGIObject, name 
 /// vtable[5]: `IDXGIObject::GetPrivateData`
 /// Get a pointer to the object's data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-getprivatedata>
-pub fn IDXGIObject::get_private_data(self : IDXGIObject, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGIObject::get_private_data(
+  self : IDXGIObject,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIObject::GetPrivateData`.
-pub fn IDXGIObject::get_private_data_checked(self : IDXGIObject, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIObject::get_private_data_checked(
+  self : IDXGIObject,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
@@ -3446,17 +4611,28 @@ pub fn IDXGIObject::get_private_data_checked(self : IDXGIObject, name : UInt64, 
 /// vtable[6]: `IDXGIObject::GetParent`
 /// Gets the parent of the object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-getparent>
-pub fn IDXGIObject::get_parent(self : IDXGIObject, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGIObject::get_parent(
+  self : IDXGIObject,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIObject::GetParent`.
-pub fn IDXGIObject::get_parent_checked(self : IDXGIObject, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIObject::get_parent_checked(
+  self : IDXGIObject,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -3466,17 +4642,8 @@ pub extend IDXGIObject with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGIOutput` = `{ae02eedb-c735-4690-8d52-5a8dc20213aa}`.
 pub fn iid_idxgi_output() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0xAE02EEDBU,
-    0xC735,
-    0x4690,
-    b'\x8D',
-    b'\x52',
-    b'\x5A',
-    b'\x8D',
-    b'\xC2',
-    b'\x02',
-    b'\x13',
-    b'\xAA',
+    0xAE02EEDBU, 0xC735, 0x4690, b'\x8D', b'\x52', b'\x5A', b'\x8D', b'\xC2', b'\x02',
+    b'\x13', b'\xAA',
   )
 }
 
@@ -3527,17 +4694,19 @@ pub fn IDXGIOutput::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGIOutput`.
-pub fn IDXGIOutput::query(obj : @Win32Runtime.ComPtr) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   IDXGIOutput(obj.query_interface(IDXGIOutput::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIOutput with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGIOutput with fn com_iid(_) {
   IDXGIOutput::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGIOutput with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGIOutput with fn com_from_ptr(p) {
   IDXGIOutput::from_com_ptr(p)
 }
 
@@ -3546,47 +4715,56 @@ pub impl @Win32Runtime.ComInterface for IDXGIOutput with com_from_ptr(p) {
 pub extend IDXGIOutput with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIOutput with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGIOutput with fn iid() {
   IDXGIOutput::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIOutput with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGIOutput with fn from_com_ptr(p) {
   IDXGIOutput::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGIOutput with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGIOutput with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGIOutput with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGIOutput with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGIOutput::query_interface(self : IDXGIOutput, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::query_interface(
+  self : IDXGIOutput,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGIOutput::cast(self : IDXGIOutput) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGIOutput::cast(
+  self : IDXGIOutput,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::query_as(self : IDXGIOutput) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::query_as(
+  self : IDXGIOutput,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::cast_as(self : IDXGIOutput) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::cast_as(
+  self : IDXGIOutput,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3599,7 +4777,11 @@ pub fn IDXGIOutput::to_idxgi_object(self : IDXGIOutput) -> IDXGIObject {
 
 ///|
 /// vtable[0]: `IDXGIOutput::QueryInterface`
-pub fn IDXGIOutput::query_interface_v0(self : IDXGIOutput, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGIOutput::query_interface_v0(
+  self : IDXGIOutput,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -3613,53 +4795,92 @@ pub fn IDXGIOutput::add_ref(self : IDXGIOutput) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGIOutput::SetPrivateData`
-pub fn IDXGIOutput::set_private_data(self : IDXGIOutput, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGIOutput::set_private_data(
+  self : IDXGIOutput,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::SetPrivateData`.
-pub fn IDXGIOutput::set_private_data_checked(self : IDXGIOutput, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::set_private_data_checked(
+  self : IDXGIOutput,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGIOutput::SetPrivateDataInterface`
-pub fn IDXGIOutput::set_private_data_interface(self : IDXGIOutput, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGIOutput::set_private_data_interface(
+  self : IDXGIOutput,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::SetPrivateDataInterface`.
-pub fn IDXGIOutput::set_private_data_interface_checked(self : IDXGIOutput, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::set_private_data_interface_checked(
+  self : IDXGIOutput,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGIOutput::GetPrivateData`
-pub fn IDXGIOutput::get_private_data(self : IDXGIOutput, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGIOutput::get_private_data(
+  self : IDXGIOutput,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::GetPrivateData`.
-pub fn IDXGIOutput::get_private_data_checked(self : IDXGIOutput, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::get_private_data_checked(
+  self : IDXGIOutput,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGIOutput::GetParent`
-pub fn IDXGIOutput::get_parent(self : IDXGIOutput, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGIOutput::get_parent(
+  self : IDXGIOutput,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::GetParent`.
-pub fn IDXGIOutput::get_parent_checked(self : IDXGIOutput, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::get_parent_checked(
+  self : IDXGIOutput,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -3672,7 +4893,10 @@ pub fn IDXGIOutput::get_desc(self : IDXGIOutput, p_desc : UInt64) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::GetDesc`.
-pub fn IDXGIOutput::get_desc_checked(self : IDXGIOutput, p_desc : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::get_desc_checked(
+  self : IDXGIOutput,
+  p_desc : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_desc(p_desc))
 }
 
@@ -3680,32 +4904,67 @@ pub fn IDXGIOutput::get_desc_checked(self : IDXGIOutput, p_desc : UInt64) -> Uni
 /// vtable[8]: `IDXGIOutput::GetDisplayModeList`
 /// Gets the display modes that match the requested format and other input options. (IDXGIOutput.GetDisplayModeList)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getdisplaymodelist>
-pub fn IDXGIOutput::get_display_mode_list(self : IDXGIOutput, enum_format : Int32, flags : UInt32, p_num_modes : UInt64, p_desc : UInt64) -> Int32 {
-  self.0.call4(8, enum_format.to_int64().reinterpret_as_uint64(), flags.to_uint64(), p_num_modes, p_desc)
+pub fn IDXGIOutput::get_display_mode_list(
+  self : IDXGIOutput,
+  enum_format : Int32,
+  flags : UInt32,
+  p_num_modes : UInt64,
+  p_desc : UInt64,
+) -> Int32 {
+  self.0.call4(
+    8,
+    enum_format.to_int64().reinterpret_as_uint64(),
+    flags.to_uint64(),
+    p_num_modes,
+    p_desc,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::GetDisplayModeList`.
-pub fn IDXGIOutput::get_display_mode_list_checked(self : IDXGIOutput, enum_format : Int32, flags : UInt32, p_num_modes : UInt64, p_desc? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.get_display_mode_list(enum_format, flags, p_num_modes, p_desc))
+pub fn IDXGIOutput::get_display_mode_list_checked(
+  self : IDXGIOutput,
+  enum_format : Int32,
+  flags : UInt32,
+  p_num_modes : UInt64,
+  p_desc~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.get_display_mode_list(enum_format, flags, p_num_modes, p_desc),
+  )
 }
 
 ///|
 /// vtable[9]: `IDXGIOutput::FindClosestMatchingMode`
 /// Finds the display mode that most closely matches the requested display mode. (IDXGIOutput.FindClosestMatchingMode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-findclosestmatchingmode>
-pub fn IDXGIOutput::find_closest_matching_mode(self : IDXGIOutput, p_mode_to_match : UInt64, p_closest_match : UInt64, p_concerned_device : UInt64) -> Int32 {
+pub fn IDXGIOutput::find_closest_matching_mode(
+  self : IDXGIOutput,
+  p_mode_to_match : UInt64,
+  p_closest_match : UInt64,
+  p_concerned_device : UInt64,
+) -> Int32 {
   self.0.call3(9, p_mode_to_match, p_closest_match, p_concerned_device)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::FindClosestMatchingMode`.
-pub fn IDXGIOutput::find_closest_matching_mode_checked(self : IDXGIOutput, p_mode_to_match : DXGI_MODE_DESC, p_concerned_device : UInt64) -> DXGI_MODE_DESC raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::find_closest_matching_mode_checked(
+  self : IDXGIOutput,
+  p_mode_to_match : DXGI_MODE_DESC,
+  p_concerned_device : UInt64,
+) -> DXGI_MODE_DESC raise @Win32Runtime.Win32Failure {
   let w_in_0 = p_mode_to_match.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
   let w_out_0 = FixedArray::make(28, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.find_closest_matching_mode(@Win32Runtime.bytes_ptr(w_in_0), @Win32Runtime.fixed_bytes_ptr(w_out_0), p_concerned_device))
+  @Win32Runtime.check_hresult(
+    self.find_closest_matching_mode(
+      @Win32Runtime.bytes_ptr(w_in_0),
+      @Win32Runtime.fixed_bytes_ptr(w_out_0),
+      p_concerned_device,
+    ),
+  )
   DXGI_MODE_DESC::from_fixed(w_out_0)
 }
 
@@ -3719,7 +4978,9 @@ pub fn IDXGIOutput::wait_for_v_blank(self : IDXGIOutput) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::WaitForVBlank`.
-pub fn IDXGIOutput::wait_for_v_blank_checked(self : IDXGIOutput) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::wait_for_v_blank_checked(
+  self : IDXGIOutput,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.wait_for_v_blank())
 }
 
@@ -3727,14 +4988,24 @@ pub fn IDXGIOutput::wait_for_v_blank_checked(self : IDXGIOutput) -> Unit raise @
 /// vtable[11]: `IDXGIOutput::TakeOwnership`
 /// Takes ownership of an output.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-takeownership>
-pub fn IDXGIOutput::take_ownership(self : IDXGIOutput, p_device : UInt64, exclusive : Int32) -> Int32 {
+pub fn IDXGIOutput::take_ownership(
+  self : IDXGIOutput,
+  p_device : UInt64,
+  exclusive : Int32,
+) -> Int32 {
   self.0.call2(11, p_device, exclusive.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::TakeOwnership`.
-pub fn IDXGIOutput::take_ownership_checked(self : IDXGIOutput, p_device : UInt64, exclusive : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.take_ownership(p_device, if exclusive { 1 } else { 0 }))
+pub fn IDXGIOutput::take_ownership_checked(
+  self : IDXGIOutput,
+  p_device : UInt64,
+  exclusive : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.take_ownership(p_device, if exclusive { 1 } else { 0 }),
+  )
 }
 
 ///|
@@ -3749,13 +5020,19 @@ pub fn IDXGIOutput::release_ownership(self : IDXGIOutput) -> Unit {
 /// vtable[13]: `IDXGIOutput::GetGammaControlCapabilities`
 /// Gets a description of the gamma-control capabilities.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getgammacontrolcapabilities>
-pub fn IDXGIOutput::get_gamma_control_capabilities(self : IDXGIOutput, p_gamma_caps : UInt64) -> Int32 {
+pub fn IDXGIOutput::get_gamma_control_capabilities(
+  self : IDXGIOutput,
+  p_gamma_caps : UInt64,
+) -> Int32 {
   self.0.call1(13, p_gamma_caps)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::GetGammaControlCapabilities`.
-pub fn IDXGIOutput::get_gamma_control_capabilities_checked(self : IDXGIOutput, p_gamma_caps : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::get_gamma_control_capabilities_checked(
+  self : IDXGIOutput,
+  p_gamma_caps : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_gamma_control_capabilities(p_gamma_caps))
 }
 
@@ -3763,13 +5040,19 @@ pub fn IDXGIOutput::get_gamma_control_capabilities_checked(self : IDXGIOutput, p
 /// vtable[14]: `IDXGIOutput::SetGammaControl`
 /// Sets the gamma controls.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-setgammacontrol>
-pub fn IDXGIOutput::set_gamma_control(self : IDXGIOutput, p_array : UInt64) -> Int32 {
+pub fn IDXGIOutput::set_gamma_control(
+  self : IDXGIOutput,
+  p_array : UInt64,
+) -> Int32 {
   self.0.call1(14, p_array)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::SetGammaControl`.
-pub fn IDXGIOutput::set_gamma_control_checked(self : IDXGIOutput, p_array : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::set_gamma_control_checked(
+  self : IDXGIOutput,
+  p_array : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_gamma_control(p_array))
 }
 
@@ -3777,13 +5060,19 @@ pub fn IDXGIOutput::set_gamma_control_checked(self : IDXGIOutput, p_array : UInt
 /// vtable[15]: `IDXGIOutput::GetGammaControl`
 /// Gets the gamma control settings.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getgammacontrol>
-pub fn IDXGIOutput::get_gamma_control(self : IDXGIOutput, p_array : UInt64) -> Int32 {
+pub fn IDXGIOutput::get_gamma_control(
+  self : IDXGIOutput,
+  p_array : UInt64,
+) -> Int32 {
   self.0.call1(15, p_array)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::GetGammaControl`.
-pub fn IDXGIOutput::get_gamma_control_checked(self : IDXGIOutput, p_array : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::get_gamma_control_checked(
+  self : IDXGIOutput,
+  p_array : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_gamma_control(p_array))
 }
 
@@ -3791,43 +5080,65 @@ pub fn IDXGIOutput::get_gamma_control_checked(self : IDXGIOutput, p_array : UInt
 /// vtable[16]: `IDXGIOutput::SetDisplaySurface`
 /// Changes the display mode.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-setdisplaysurface>
-pub fn IDXGIOutput::set_display_surface(self : IDXGIOutput, p_scanout_surface : UInt64) -> Int32 {
+pub fn IDXGIOutput::set_display_surface(
+  self : IDXGIOutput,
+  p_scanout_surface : UInt64,
+) -> Int32 {
   self.0.call1(16, p_scanout_surface)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::SetDisplaySurface`.
-pub fn IDXGIOutput::set_display_surface_checked(self : IDXGIOutput, p_scanout_surface : IDXGISurface) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::set_display_surface_checked(
+  self : IDXGIOutput,
+  p_scanout_surface : IDXGISurface,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_scanout_surface.as_com_ptr())
-  @Win32Runtime.check_hresult(self.set_display_surface(p_scanout_surface.raw_ptr()))
+  @Win32Runtime.check_hresult(
+    self.set_display_surface(p_scanout_surface.raw_ptr()),
+  )
 }
 
 ///|
 /// vtable[17]: `IDXGIOutput::GetDisplaySurfaceData`
 /// Gets a copy of the current display surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getdisplaysurfacedata>
-pub fn IDXGIOutput::get_display_surface_data(self : IDXGIOutput, p_destination : UInt64) -> Int32 {
+pub fn IDXGIOutput::get_display_surface_data(
+  self : IDXGIOutput,
+  p_destination : UInt64,
+) -> Int32 {
   self.0.call1(17, p_destination)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::GetDisplaySurfaceData`.
-pub fn IDXGIOutput::get_display_surface_data_checked(self : IDXGIOutput, p_destination : IDXGISurface) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::get_display_surface_data_checked(
+  self : IDXGIOutput,
+  p_destination : IDXGISurface,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_destination.as_com_ptr())
-  @Win32Runtime.check_hresult(self.get_display_surface_data(p_destination.raw_ptr()))
+  @Win32Runtime.check_hresult(
+    self.get_display_surface_data(p_destination.raw_ptr()),
+  )
 }
 
 ///|
 /// vtable[18]: `IDXGIOutput::GetFrameStatistics`
 /// Gets statistics about recently rendered frames.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getframestatistics>
-pub fn IDXGIOutput::get_frame_statistics(self : IDXGIOutput, p_stats : UInt64) -> Int32 {
+pub fn IDXGIOutput::get_frame_statistics(
+  self : IDXGIOutput,
+  p_stats : UInt64,
+) -> Int32 {
   self.0.call1(18, p_stats)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGIOutput::GetFrameStatistics`.
-pub fn IDXGIOutput::get_frame_statistics_checked(self : IDXGIOutput, p_stats : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGIOutput::get_frame_statistics_checked(
+  self : IDXGIOutput,
+  p_stats : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_frame_statistics(p_stats))
 }
 
@@ -3838,17 +5149,8 @@ pub extend IDXGIOutput with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGISurface` = `{cafcb56c-6ac3-4889-bf47-9e23bbd260ec}`.
 pub fn iid_idxgi_surface() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0xCAFCB56CU,
-    0x6AC3,
-    0x4889,
-    b'\xBF',
-    b'\x47',
-    b'\x9E',
-    b'\x23',
-    b'\xBB',
-    b'\xD2',
-    b'\x60',
-    b'\xEC',
+    0xCAFCB56CU, 0x6AC3, 0x4889, b'\xBF', b'\x47', b'\x9E', b'\x23', b'\xBB', b'\xD2',
+    b'\x60', b'\xEC',
   )
 }
 
@@ -3899,17 +5201,19 @@ pub fn IDXGISurface::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGISurface`.
-pub fn IDXGISurface::query(obj : @Win32Runtime.ComPtr) -> IDXGISurface raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGISurface raise @Win32Runtime.Win32Failure {
   IDXGISurface(obj.query_interface(IDXGISurface::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGISurface with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGISurface with fn com_iid(_) {
   IDXGISurface::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGISurface with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGISurface with fn com_from_ptr(p) {
   IDXGISurface::from_com_ptr(p)
 }
 
@@ -3918,54 +5222,67 @@ pub impl @Win32Runtime.ComInterface for IDXGISurface with com_from_ptr(p) {
 pub extend IDXGISurface with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISurface with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGISurface with fn iid() {
   IDXGISurface::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISurface with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGISurface with fn from_com_ptr(p) {
   IDXGISurface::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISurface with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGISurface with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGISurface with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGISurface with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGISurface::query_interface(self : IDXGISurface, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::query_interface(
+  self : IDXGISurface,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGISurface::cast(self : IDXGISurface) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGISurface::cast(
+  self : IDXGISurface,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::query_as(self : IDXGISurface) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::query_as(
+  self : IDXGISurface,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::cast_as(self : IDXGISurface) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::cast_as(
+  self : IDXGISurface,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IDXGISurface::QueryInterface`
-pub fn IDXGISurface::query_interface_v0(self : IDXGISurface, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGISurface::query_interface_v0(
+  self : IDXGISurface,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -3979,68 +5296,118 @@ pub fn IDXGISurface::add_ref(self : IDXGISurface) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGISurface::SetPrivateData`
-pub fn IDXGISurface::set_private_data(self : IDXGISurface, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGISurface::set_private_data(
+  self : IDXGISurface,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISurface::SetPrivateData`.
-pub fn IDXGISurface::set_private_data_checked(self : IDXGISurface, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::set_private_data_checked(
+  self : IDXGISurface,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGISurface::SetPrivateDataInterface`
-pub fn IDXGISurface::set_private_data_interface(self : IDXGISurface, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGISurface::set_private_data_interface(
+  self : IDXGISurface,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISurface::SetPrivateDataInterface`.
-pub fn IDXGISurface::set_private_data_interface_checked(self : IDXGISurface, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::set_private_data_interface_checked(
+  self : IDXGISurface,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGISurface::GetPrivateData`
-pub fn IDXGISurface::get_private_data(self : IDXGISurface, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGISurface::get_private_data(
+  self : IDXGISurface,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISurface::GetPrivateData`.
-pub fn IDXGISurface::get_private_data_checked(self : IDXGISurface, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::get_private_data_checked(
+  self : IDXGISurface,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGISurface::GetParent`
-pub fn IDXGISurface::get_parent(self : IDXGISurface, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGISurface::get_parent(
+  self : IDXGISurface,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISurface::GetParent`.
-pub fn IDXGISurface::get_parent_checked(self : IDXGISurface, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::get_parent_checked(
+  self : IDXGISurface,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGISurface::GetDevice`
-pub fn IDXGISurface::get_device(self : IDXGISurface, riid : UInt64, pp_device : UInt64) -> Int32 {
+pub fn IDXGISurface::get_device(
+  self : IDXGISurface,
+  riid : UInt64,
+  pp_device : UInt64,
+) -> Int32 {
   self.0.call2(7, riid, pp_device)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISurface::GetDevice`.
-pub fn IDXGISurface::get_device_checked(self : IDXGISurface, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::get_device_checked(
+  self : IDXGISurface,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_device(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -4053,7 +5420,10 @@ pub fn IDXGISurface::get_desc(self : IDXGISurface, p_desc : UInt64) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISurface::GetDesc`.
-pub fn IDXGISurface::get_desc_checked(self : IDXGISurface, p_desc : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::get_desc_checked(
+  self : IDXGISurface,
+  p_desc : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_desc(p_desc))
 }
 
@@ -4061,13 +5431,21 @@ pub fn IDXGISurface::get_desc_checked(self : IDXGISurface, p_desc : UInt64) -> U
 /// vtable[9]: `IDXGISurface::Map`
 /// Get a pointer to the data contained in the surface, and deny GPU access to the surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgisurface-map>
-pub fn IDXGISurface::map(self : IDXGISurface, p_locked_rect : UInt64, map_flags : UInt32) -> Int32 {
+pub fn IDXGISurface::map(
+  self : IDXGISurface,
+  p_locked_rect : UInt64,
+  map_flags : UInt32,
+) -> Int32 {
   self.0.call2(9, p_locked_rect, map_flags.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISurface::Map`.
-pub fn IDXGISurface::map_checked(self : IDXGISurface, p_locked_rect : UInt64, map_flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::map_checked(
+  self : IDXGISurface,
+  p_locked_rect : UInt64,
+  map_flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.map(p_locked_rect, map_flags))
 }
 
@@ -4081,7 +5459,9 @@ pub fn IDXGISurface::unmap(self : IDXGISurface) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISurface::Unmap`.
-pub fn IDXGISurface::unmap_checked(self : IDXGISurface) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISurface::unmap_checked(
+  self : IDXGISurface,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.unmap())
 }
 
@@ -4092,17 +5472,8 @@ pub extend IDXGISurface with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGISwapChain` = `{310d36a0-d2e7-4c0a-aa04-6a9d23b8886a}`.
 pub fn iid_idxgi_swap_chain() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x310D36A0U,
-    0xD2E7,
-    0x4C0A,
-    b'\xAA',
-    b'\x04',
-    b'\x6A',
-    b'\x9D',
-    b'\x23',
-    b'\xB8',
-    b'\x88',
-    b'\x6A',
+    0x310D36A0U, 0xD2E7, 0x4C0A, b'\xAA', b'\x04', b'\x6A', b'\x9D', b'\x23', b'\xB8',
+    b'\x88', b'\x6A',
   )
 }
 
@@ -4114,7 +5485,9 @@ pub struct IDXGISwapChain(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGISwapChain` (no QueryInterface).
-pub fn IDXGISwapChain::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGISwapChain {
+pub fn IDXGISwapChain::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDXGISwapChain {
   IDXGISwapChain(ptr)
 }
 
@@ -4129,7 +5502,9 @@ pub fn IDXGISwapChain::from_raw(raw : UInt64) -> IDXGISwapChain? {
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IDXGISwapChain::as_com_ptr(self : IDXGISwapChain) -> @Win32Runtime.ComPtr {
+pub fn IDXGISwapChain::as_com_ptr(
+  self : IDXGISwapChain,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -4153,73 +5528,93 @@ pub fn IDXGISwapChain::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGISwapChain`.
-pub fn IDXGISwapChain::query(obj : @Win32Runtime.ComPtr) -> IDXGISwapChain raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGISwapChain raise @Win32Runtime.Win32Failure {
   IDXGISwapChain(obj.query_interface(IDXGISwapChain::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGISwapChain with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGISwapChain with fn com_iid(_) {
   IDXGISwapChain::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGISwapChain with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGISwapChain with fn com_from_ptr(p) {
   IDXGISwapChain::from_com_ptr(p)
 }
 
 ///|
 #deprecated("use IDXGISwapChain::iid / IDXGISwapChain::from_com_ptr")
-pub extend IDXGISwapChain with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDXGISwapChain with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with fn iid() {
   IDXGISwapChain::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with fn from_com_ptr(p) {
   IDXGISwapChain::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGISwapChain with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGISwapChain with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGISwapChain::query_interface(self : IDXGISwapChain, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::query_interface(
+  self : IDXGISwapChain,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain::cast(self : IDXGISwapChain) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain::cast(
+  self : IDXGISwapChain,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::query_as(self : IDXGISwapChain) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::query_as(
+  self : IDXGISwapChain,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::cast_as(self : IDXGISwapChain) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::cast_as(
+  self : IDXGISwapChain,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IDXGISwapChain::QueryInterface`
-pub fn IDXGISwapChain::query_interface_v0(self : IDXGISwapChain, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGISwapChain::query_interface_v0(
+  self : IDXGISwapChain,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -4233,81 +5628,139 @@ pub fn IDXGISwapChain::add_ref(self : IDXGISwapChain) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGISwapChain::SetPrivateData`
-pub fn IDXGISwapChain::set_private_data(self : IDXGISwapChain, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGISwapChain::set_private_data(
+  self : IDXGISwapChain,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::SetPrivateData`.
-pub fn IDXGISwapChain::set_private_data_checked(self : IDXGISwapChain, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::set_private_data_checked(
+  self : IDXGISwapChain,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGISwapChain::SetPrivateDataInterface`
-pub fn IDXGISwapChain::set_private_data_interface(self : IDXGISwapChain, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGISwapChain::set_private_data_interface(
+  self : IDXGISwapChain,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::SetPrivateDataInterface`.
-pub fn IDXGISwapChain::set_private_data_interface_checked(self : IDXGISwapChain, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::set_private_data_interface_checked(
+  self : IDXGISwapChain,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGISwapChain::GetPrivateData`
-pub fn IDXGISwapChain::get_private_data(self : IDXGISwapChain, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGISwapChain::get_private_data(
+  self : IDXGISwapChain,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::GetPrivateData`.
-pub fn IDXGISwapChain::get_private_data_checked(self : IDXGISwapChain, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::get_private_data_checked(
+  self : IDXGISwapChain,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGISwapChain::GetParent`
-pub fn IDXGISwapChain::get_parent(self : IDXGISwapChain, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGISwapChain::get_parent(
+  self : IDXGISwapChain,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::GetParent`.
-pub fn IDXGISwapChain::get_parent_checked(self : IDXGISwapChain, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::get_parent_checked(
+  self : IDXGISwapChain,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGISwapChain::GetDevice`
-pub fn IDXGISwapChain::get_device(self : IDXGISwapChain, riid : UInt64, pp_device : UInt64) -> Int32 {
+pub fn IDXGISwapChain::get_device(
+  self : IDXGISwapChain,
+  riid : UInt64,
+  pp_device : UInt64,
+) -> Int32 {
   self.0.call2(7, riid, pp_device)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::GetDevice`.
-pub fn IDXGISwapChain::get_device_checked(self : IDXGISwapChain, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::get_device_checked(
+  self : IDXGISwapChain,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_device(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[8]: `IDXGISwapChain::Present`
 /// Presents a rendered image to the user.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-present>
-pub fn IDXGISwapChain::present(self : IDXGISwapChain, sync_interval : UInt32, flags : UInt32) -> Int32 {
+pub fn IDXGISwapChain::present(
+  self : IDXGISwapChain,
+  sync_interval : UInt32,
+  flags : UInt32,
+) -> Int32 {
   self.0.call2(8, sync_interval.to_uint64(), flags.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::Present`.
-pub fn IDXGISwapChain::present_checked(self : IDXGISwapChain, sync_interval : UInt32, flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::present_checked(
+  self : IDXGISwapChain,
+  sync_interval : UInt32,
+  flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.present(sync_interval, flags))
 }
 
@@ -4315,65 +5768,113 @@ pub fn IDXGISwapChain::present_checked(self : IDXGISwapChain, sync_interval : UI
 /// vtable[9]: `IDXGISwapChain::GetBuffer`
 /// Accesses one of the swap-chain's back buffers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getbuffer>
-pub fn IDXGISwapChain::get_buffer(self : IDXGISwapChain, buffer : UInt32, riid : UInt64, pp_surface : UInt64) -> Int32 {
+pub fn IDXGISwapChain::get_buffer(
+  self : IDXGISwapChain,
+  buffer : UInt32,
+  riid : UInt64,
+  pp_surface : UInt64,
+) -> Int32 {
   self.0.call3(9, buffer.to_uint64(), riid, pp_surface)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::GetBuffer`.
-pub fn IDXGISwapChain::get_buffer_checked(self : IDXGISwapChain, buffer : UInt32, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::get_buffer_checked(
+  self : IDXGISwapChain,
+  buffer : UInt32,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_buffer(buffer, riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[10]: `IDXGISwapChain::SetFullscreenState`
 /// Sets the display state to windowed or full screen.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-setfullscreenstate>
-pub fn IDXGISwapChain::set_fullscreen_state(self : IDXGISwapChain, fullscreen : Int32, p_target : UInt64) -> Int32 {
+pub fn IDXGISwapChain::set_fullscreen_state(
+  self : IDXGISwapChain,
+  fullscreen : Int32,
+  p_target : UInt64,
+) -> Int32 {
   self.0.call2(10, fullscreen.to_int64().reinterpret_as_uint64(), p_target)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::SetFullscreenState`.
-pub fn IDXGISwapChain::set_fullscreen_state_checked(self : IDXGISwapChain, fullscreen : Bool, p_target : IDXGIOutput) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::set_fullscreen_state_checked(
+  self : IDXGISwapChain,
+  fullscreen : Bool,
+  p_target : IDXGIOutput,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_target.as_com_ptr())
-  @Win32Runtime.check_hresult(self.set_fullscreen_state(if fullscreen { 1 } else { 0 }, p_target.raw_ptr()))
+  @Win32Runtime.check_hresult(
+    self.set_fullscreen_state(
+      if fullscreen {
+        1
+      } else {
+        0
+      },
+      p_target.raw_ptr(),
+    ),
+  )
 }
 
 ///|
 /// vtable[11]: `IDXGISwapChain::GetFullscreenState`
 /// Get the state associated with full-screen mode.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getfullscreenstate>
-pub fn IDXGISwapChain::get_fullscreen_state(self : IDXGISwapChain, p_fullscreen : UInt64, pp_target : UInt64) -> Int32 {
+pub fn IDXGISwapChain::get_fullscreen_state(
+  self : IDXGISwapChain,
+  p_fullscreen : UInt64,
+  pp_target : UInt64,
+) -> Int32 {
   self.0.call2(11, p_fullscreen, pp_target)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::GetFullscreenState`.
-pub fn IDXGISwapChain::get_fullscreen_state_checked(self : IDXGISwapChain, p_fullscreen? : UInt64 = 0UL) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::get_fullscreen_state_checked(
+  self : IDXGISwapChain,
+  p_fullscreen~ : UInt64 = 0UL,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_fullscreen_state(p_fullscreen, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[12]: `IDXGISwapChain::GetDesc`
 /// Get a description of the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getdesc>
-pub fn IDXGISwapChain::get_desc(self : IDXGISwapChain, p_desc : UInt64) -> Int32 {
+pub fn IDXGISwapChain::get_desc(
+  self : IDXGISwapChain,
+  p_desc : UInt64,
+) -> Int32 {
   self.0.call1(12, p_desc)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::GetDesc`.
-pub fn IDXGISwapChain::get_desc_checked(self : IDXGISwapChain) -> DXGI_SWAP_CHAIN_DESC raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::get_desc_checked(
+  self : IDXGISwapChain,
+) -> DXGI_SWAP_CHAIN_DESC raise @Win32Runtime.Win32Failure {
   let w_out_0 = FixedArray::make(72, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_desc(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.check_hresult(
+    self.get_desc(@Win32Runtime.fixed_bytes_ptr(w_out_0)),
+  )
   DXGI_SWAP_CHAIN_DESC::from_fixed(w_out_0)
 }
 
@@ -4381,60 +5882,108 @@ pub fn IDXGISwapChain::get_desc_checked(self : IDXGISwapChain) -> DXGI_SWAP_CHAI
 /// vtable[13]: `IDXGISwapChain::ResizeBuffers`
 /// Changes the swap chain's back buffer size, format, and number of buffers. This should be called when the application window is resized.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-resizebuffers>
-pub fn IDXGISwapChain::resize_buffers(self : IDXGISwapChain, buffer_count : UInt32, width : UInt32, height : UInt32, new_format : Int32, swap_chain_flags : UInt32) -> Int32 {
-  self.0.call5(13, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), new_format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64())
+pub fn IDXGISwapChain::resize_buffers(
+  self : IDXGISwapChain,
+  buffer_count : UInt32,
+  width : UInt32,
+  height : UInt32,
+  new_format : Int32,
+  swap_chain_flags : UInt32,
+) -> Int32 {
+  self.0.call5(
+    13,
+    buffer_count.to_uint64(),
+    width.to_uint64(),
+    height.to_uint64(),
+    new_format.to_int64().reinterpret_as_uint64(),
+    swap_chain_flags.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::ResizeBuffers`.
-pub fn IDXGISwapChain::resize_buffers_checked(self : IDXGISwapChain, buffer_count : UInt32, width : UInt32, height : UInt32, new_format : Int32, swap_chain_flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.resize_buffers(buffer_count, width, height, new_format, swap_chain_flags))
+pub fn IDXGISwapChain::resize_buffers_checked(
+  self : IDXGISwapChain,
+  buffer_count : UInt32,
+  width : UInt32,
+  height : UInt32,
+  new_format : Int32,
+  swap_chain_flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.resize_buffers(
+      buffer_count, width, height, new_format, swap_chain_flags,
+    ),
+  )
 }
 
 ///|
 /// vtable[14]: `IDXGISwapChain::ResizeTarget`
 /// Resizes the output target.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-resizetarget>
-pub fn IDXGISwapChain::resize_target(self : IDXGISwapChain, p_new_target_parameters : UInt64) -> Int32 {
+pub fn IDXGISwapChain::resize_target(
+  self : IDXGISwapChain,
+  p_new_target_parameters : UInt64,
+) -> Int32 {
   self.0.call1(14, p_new_target_parameters)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::ResizeTarget`.
-pub fn IDXGISwapChain::resize_target_checked(self : IDXGISwapChain, p_new_target_parameters : DXGI_MODE_DESC) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::resize_target_checked(
+  self : IDXGISwapChain,
+  p_new_target_parameters : DXGI_MODE_DESC,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = p_new_target_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.resize_target(@Win32Runtime.bytes_ptr(w_in_0)))
+  @Win32Runtime.check_hresult(
+    self.resize_target(@Win32Runtime.bytes_ptr(w_in_0)),
+  )
 }
 
 ///|
 /// vtable[15]: `IDXGISwapChain::GetContainingOutput`
 /// Get the output (the display monitor) that contains the majority of the client area of the target window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getcontainingoutput>
-pub fn IDXGISwapChain::get_containing_output(self : IDXGISwapChain, pp_output : UInt64) -> Int32 {
+pub fn IDXGISwapChain::get_containing_output(
+  self : IDXGISwapChain,
+  pp_output : UInt64,
+) -> Int32 {
   self.0.call1(15, pp_output)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::GetContainingOutput`.
-pub fn IDXGISwapChain::get_containing_output_checked(self : IDXGISwapChain) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::get_containing_output_checked(
+  self : IDXGISwapChain,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_containing_output(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[16]: `IDXGISwapChain::GetFrameStatistics`
 /// Gets performance statistics about the last render frame.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getframestatistics>
-pub fn IDXGISwapChain::get_frame_statistics(self : IDXGISwapChain, p_stats : UInt64) -> Int32 {
+pub fn IDXGISwapChain::get_frame_statistics(
+  self : IDXGISwapChain,
+  p_stats : UInt64,
+) -> Int32 {
   self.0.call1(16, p_stats)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::GetFrameStatistics`.
-pub fn IDXGISwapChain::get_frame_statistics_checked(self : IDXGISwapChain, p_stats : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::get_frame_statistics_checked(
+  self : IDXGISwapChain,
+  p_stats : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_frame_statistics(p_stats))
 }
 
@@ -4442,13 +5991,18 @@ pub fn IDXGISwapChain::get_frame_statistics_checked(self : IDXGISwapChain, p_sta
 /// vtable[17]: `IDXGISwapChain::GetLastPresentCount`
 /// Gets the number of times that IDXGISwapChain::Present or IDXGISwapChain1::Present1 has been called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getlastpresentcount>
-pub fn IDXGISwapChain::get_last_present_count(self : IDXGISwapChain, p_last_present_count : UInt64) -> Int32 {
+pub fn IDXGISwapChain::get_last_present_count(
+  self : IDXGISwapChain,
+  p_last_present_count : UInt64,
+) -> Int32 {
   self.0.call1(17, p_last_present_count)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain::GetLastPresentCount`.
-pub fn IDXGISwapChain::get_last_present_count_checked(self : IDXGISwapChain) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain::get_last_present_count_checked(
+  self : IDXGISwapChain,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_last_present_count(w_out_0))
@@ -4462,17 +6016,8 @@ pub extend IDXGISwapChain with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGISwapChain1` = `{790a45f7-0d42-4876-983a-0a55cfe6f4aa}`.
 pub fn iid_idxgi_swap_chain1() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x790A45F7U,
-    0x0D42,
-    0x4876,
-    b'\x98',
-    b'\x3A',
-    b'\x0A',
-    b'\x55',
-    b'\xCF',
-    b'\xE6',
-    b'\xF4',
-    b'\xAA',
+    0x790A45F7U, 0x0D42, 0x4876, b'\x98', b'\x3A', b'\x0A', b'\x55', b'\xCF', b'\xE6',
+    b'\xF4', b'\xAA',
   )
 }
 
@@ -4484,7 +6029,9 @@ pub struct IDXGISwapChain1(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGISwapChain1` (no QueryInterface).
-pub fn IDXGISwapChain1::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGISwapChain1 {
+pub fn IDXGISwapChain1::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDXGISwapChain1 {
   IDXGISwapChain1(ptr)
 }
 
@@ -4499,7 +6046,9 @@ pub fn IDXGISwapChain1::from_raw(raw : UInt64) -> IDXGISwapChain1? {
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IDXGISwapChain1::as_com_ptr(self : IDXGISwapChain1) -> @Win32Runtime.ComPtr {
+pub fn IDXGISwapChain1::as_com_ptr(
+  self : IDXGISwapChain1,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -4523,79 +6072,103 @@ pub fn IDXGISwapChain1::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGISwapChain1`.
-pub fn IDXGISwapChain1::query(obj : @Win32Runtime.ComPtr) -> IDXGISwapChain1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGISwapChain1 raise @Win32Runtime.Win32Failure {
   IDXGISwapChain1(obj.query_interface(IDXGISwapChain1::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGISwapChain1 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGISwapChain1 with fn com_iid(_) {
   IDXGISwapChain1::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGISwapChain1 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGISwapChain1 with fn com_from_ptr(p) {
   IDXGISwapChain1::from_com_ptr(p)
 }
 
 ///|
 #deprecated("use IDXGISwapChain1::iid / IDXGISwapChain1::from_com_ptr")
-pub extend IDXGISwapChain1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDXGISwapChain1 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with fn iid() {
   IDXGISwapChain1::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with fn from_com_ptr(
+  p,
+) {
   IDXGISwapChain1::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGISwapChain1 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGISwapChain1 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGISwapChain1::query_interface(self : IDXGISwapChain1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::query_interface(
+  self : IDXGISwapChain1,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain1::cast(self : IDXGISwapChain1) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain1::cast(
+  self : IDXGISwapChain1,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::query_as(self : IDXGISwapChain1) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::query_as(
+  self : IDXGISwapChain1,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::cast_as(self : IDXGISwapChain1) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::cast_as(
+  self : IDXGISwapChain1,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Upcast `IDXGISwapChain1` to its base interface `IDXGISwapChain` (increments refcount).
-pub fn IDXGISwapChain1::to_idxgi_swap_chain(self : IDXGISwapChain1) -> IDXGISwapChain {
+pub fn IDXGISwapChain1::to_idxgi_swap_chain(
+  self : IDXGISwapChain1,
+) -> IDXGISwapChain {
   IDXGISwapChain::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGISwapChain1::QueryInterface`
-pub fn IDXGISwapChain1::query_interface_v0(self : IDXGISwapChain1, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::query_interface_v0(
+  self : IDXGISwapChain1,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -4609,202 +6182,361 @@ pub fn IDXGISwapChain1::add_ref(self : IDXGISwapChain1) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGISwapChain1::SetPrivateData`
-pub fn IDXGISwapChain1::set_private_data(self : IDXGISwapChain1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::set_private_data(
+  self : IDXGISwapChain1,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::SetPrivateData`.
-pub fn IDXGISwapChain1::set_private_data_checked(self : IDXGISwapChain1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::set_private_data_checked(
+  self : IDXGISwapChain1,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGISwapChain1::SetPrivateDataInterface`
-pub fn IDXGISwapChain1::set_private_data_interface(self : IDXGISwapChain1, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::set_private_data_interface(
+  self : IDXGISwapChain1,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::SetPrivateDataInterface`.
-pub fn IDXGISwapChain1::set_private_data_interface_checked(self : IDXGISwapChain1, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::set_private_data_interface_checked(
+  self : IDXGISwapChain1,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGISwapChain1::GetPrivateData`
-pub fn IDXGISwapChain1::get_private_data(self : IDXGISwapChain1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_private_data(
+  self : IDXGISwapChain1,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetPrivateData`.
-pub fn IDXGISwapChain1::get_private_data_checked(self : IDXGISwapChain1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_private_data_checked(
+  self : IDXGISwapChain1,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGISwapChain1::GetParent`
-pub fn IDXGISwapChain1::get_parent(self : IDXGISwapChain1, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_parent(
+  self : IDXGISwapChain1,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetParent`.
-pub fn IDXGISwapChain1::get_parent_checked(self : IDXGISwapChain1, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_parent_checked(
+  self : IDXGISwapChain1,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGISwapChain1::GetDevice`
-pub fn IDXGISwapChain1::get_device(self : IDXGISwapChain1, riid : UInt64, pp_device : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_device(
+  self : IDXGISwapChain1,
+  riid : UInt64,
+  pp_device : UInt64,
+) -> Int32 {
   self.0.call2(7, riid, pp_device)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetDevice`.
-pub fn IDXGISwapChain1::get_device_checked(self : IDXGISwapChain1, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_device_checked(
+  self : IDXGISwapChain1,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_device(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[8]: `IDXGISwapChain1::Present`
-pub fn IDXGISwapChain1::present(self : IDXGISwapChain1, sync_interval : UInt32, flags : UInt32) -> Int32 {
+pub fn IDXGISwapChain1::present(
+  self : IDXGISwapChain1,
+  sync_interval : UInt32,
+  flags : UInt32,
+) -> Int32 {
   self.0.call2(8, sync_interval.to_uint64(), flags.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::Present`.
-pub fn IDXGISwapChain1::present_checked(self : IDXGISwapChain1, sync_interval : UInt32, flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::present_checked(
+  self : IDXGISwapChain1,
+  sync_interval : UInt32,
+  flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.present(sync_interval, flags))
 }
 
 ///|
 /// vtable[9]: `IDXGISwapChain1::GetBuffer`
-pub fn IDXGISwapChain1::get_buffer(self : IDXGISwapChain1, buffer : UInt32, riid : UInt64, pp_surface : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_buffer(
+  self : IDXGISwapChain1,
+  buffer : UInt32,
+  riid : UInt64,
+  pp_surface : UInt64,
+) -> Int32 {
   self.0.call3(9, buffer.to_uint64(), riid, pp_surface)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetBuffer`.
-pub fn IDXGISwapChain1::get_buffer_checked(self : IDXGISwapChain1, buffer : UInt32, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_buffer_checked(
+  self : IDXGISwapChain1,
+  buffer : UInt32,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_buffer(buffer, riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[10]: `IDXGISwapChain1::SetFullscreenState`
-pub fn IDXGISwapChain1::set_fullscreen_state(self : IDXGISwapChain1, fullscreen : Int32, p_target : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::set_fullscreen_state(
+  self : IDXGISwapChain1,
+  fullscreen : Int32,
+  p_target : UInt64,
+) -> Int32 {
   self.0.call2(10, fullscreen.to_int64().reinterpret_as_uint64(), p_target)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::SetFullscreenState`.
-pub fn IDXGISwapChain1::set_fullscreen_state_checked(self : IDXGISwapChain1, fullscreen : Bool, p_target : IDXGIOutput) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::set_fullscreen_state_checked(
+  self : IDXGISwapChain1,
+  fullscreen : Bool,
+  p_target : IDXGIOutput,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_target.as_com_ptr())
-  @Win32Runtime.check_hresult(self.set_fullscreen_state(if fullscreen { 1 } else { 0 }, p_target.raw_ptr()))
+  @Win32Runtime.check_hresult(
+    self.set_fullscreen_state(
+      if fullscreen {
+        1
+      } else {
+        0
+      },
+      p_target.raw_ptr(),
+    ),
+  )
 }
 
 ///|
 /// vtable[11]: `IDXGISwapChain1::GetFullscreenState`
-pub fn IDXGISwapChain1::get_fullscreen_state(self : IDXGISwapChain1, p_fullscreen : UInt64, pp_target : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_fullscreen_state(
+  self : IDXGISwapChain1,
+  p_fullscreen : UInt64,
+  pp_target : UInt64,
+) -> Int32 {
   self.0.call2(11, p_fullscreen, pp_target)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetFullscreenState`.
-pub fn IDXGISwapChain1::get_fullscreen_state_checked(self : IDXGISwapChain1, p_fullscreen? : UInt64 = 0UL) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_fullscreen_state_checked(
+  self : IDXGISwapChain1,
+  p_fullscreen~ : UInt64 = 0UL,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_fullscreen_state(p_fullscreen, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[12]: `IDXGISwapChain1::GetDesc`
-pub fn IDXGISwapChain1::get_desc(self : IDXGISwapChain1, p_desc : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_desc(
+  self : IDXGISwapChain1,
+  p_desc : UInt64,
+) -> Int32 {
   self.0.call1(12, p_desc)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetDesc`.
-pub fn IDXGISwapChain1::get_desc_checked(self : IDXGISwapChain1) -> DXGI_SWAP_CHAIN_DESC raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_desc_checked(
+  self : IDXGISwapChain1,
+) -> DXGI_SWAP_CHAIN_DESC raise @Win32Runtime.Win32Failure {
   let w_out_0 = FixedArray::make(72, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_desc(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.check_hresult(
+    self.get_desc(@Win32Runtime.fixed_bytes_ptr(w_out_0)),
+  )
   DXGI_SWAP_CHAIN_DESC::from_fixed(w_out_0)
 }
 
 ///|
 /// vtable[13]: `IDXGISwapChain1::ResizeBuffers`
-pub fn IDXGISwapChain1::resize_buffers(self : IDXGISwapChain1, buffer_count : UInt32, width : UInt32, height : UInt32, new_format : Int32, swap_chain_flags : UInt32) -> Int32 {
-  self.0.call5(13, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), new_format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64())
+pub fn IDXGISwapChain1::resize_buffers(
+  self : IDXGISwapChain1,
+  buffer_count : UInt32,
+  width : UInt32,
+  height : UInt32,
+  new_format : Int32,
+  swap_chain_flags : UInt32,
+) -> Int32 {
+  self.0.call5(
+    13,
+    buffer_count.to_uint64(),
+    width.to_uint64(),
+    height.to_uint64(),
+    new_format.to_int64().reinterpret_as_uint64(),
+    swap_chain_flags.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::ResizeBuffers`.
-pub fn IDXGISwapChain1::resize_buffers_checked(self : IDXGISwapChain1, buffer_count : UInt32, width : UInt32, height : UInt32, new_format : Int32, swap_chain_flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.resize_buffers(buffer_count, width, height, new_format, swap_chain_flags))
+pub fn IDXGISwapChain1::resize_buffers_checked(
+  self : IDXGISwapChain1,
+  buffer_count : UInt32,
+  width : UInt32,
+  height : UInt32,
+  new_format : Int32,
+  swap_chain_flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.resize_buffers(
+      buffer_count, width, height, new_format, swap_chain_flags,
+    ),
+  )
 }
 
 ///|
 /// vtable[14]: `IDXGISwapChain1::ResizeTarget`
-pub fn IDXGISwapChain1::resize_target(self : IDXGISwapChain1, p_new_target_parameters : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::resize_target(
+  self : IDXGISwapChain1,
+  p_new_target_parameters : UInt64,
+) -> Int32 {
   self.0.call1(14, p_new_target_parameters)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::ResizeTarget`.
-pub fn IDXGISwapChain1::resize_target_checked(self : IDXGISwapChain1, p_new_target_parameters : DXGI_MODE_DESC) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::resize_target_checked(
+  self : IDXGISwapChain1,
+  p_new_target_parameters : DXGI_MODE_DESC,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = p_new_target_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.resize_target(@Win32Runtime.bytes_ptr(w_in_0)))
+  @Win32Runtime.check_hresult(
+    self.resize_target(@Win32Runtime.bytes_ptr(w_in_0)),
+  )
 }
 
 ///|
 /// vtable[15]: `IDXGISwapChain1::GetContainingOutput`
-pub fn IDXGISwapChain1::get_containing_output(self : IDXGISwapChain1, pp_output : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_containing_output(
+  self : IDXGISwapChain1,
+  pp_output : UInt64,
+) -> Int32 {
   self.0.call1(15, pp_output)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetContainingOutput`.
-pub fn IDXGISwapChain1::get_containing_output_checked(self : IDXGISwapChain1) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_containing_output_checked(
+  self : IDXGISwapChain1,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_containing_output(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[16]: `IDXGISwapChain1::GetFrameStatistics`
-pub fn IDXGISwapChain1::get_frame_statistics(self : IDXGISwapChain1, p_stats : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_frame_statistics(
+  self : IDXGISwapChain1,
+  p_stats : UInt64,
+) -> Int32 {
   self.0.call1(16, p_stats)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetFrameStatistics`.
-pub fn IDXGISwapChain1::get_frame_statistics_checked(self : IDXGISwapChain1, p_stats : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_frame_statistics_checked(
+  self : IDXGISwapChain1,
+  p_stats : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_frame_statistics(p_stats))
 }
 
 ///|
 /// vtable[17]: `IDXGISwapChain1::GetLastPresentCount`
-pub fn IDXGISwapChain1::get_last_present_count(self : IDXGISwapChain1, p_last_present_count : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_last_present_count(
+  self : IDXGISwapChain1,
+  p_last_present_count : UInt64,
+) -> Int32 {
   self.0.call1(17, p_last_present_count)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetLastPresentCount`.
-pub fn IDXGISwapChain1::get_last_present_count_checked(self : IDXGISwapChain1) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_last_present_count_checked(
+  self : IDXGISwapChain1,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_last_present_count(w_out_0))
@@ -4815,16 +6547,23 @@ pub fn IDXGISwapChain1::get_last_present_count_checked(self : IDXGISwapChain1) -
 /// vtable[18]: `IDXGISwapChain1::GetDesc1`
 /// Gets a description of the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getdesc1>
-pub fn IDXGISwapChain1::get_desc1(self : IDXGISwapChain1, p_desc : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_desc1(
+  self : IDXGISwapChain1,
+  p_desc : UInt64,
+) -> Int32 {
   self.0.call1(18, p_desc)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetDesc1`.
-pub fn IDXGISwapChain1::get_desc1_checked(self : IDXGISwapChain1) -> DXGI_SWAP_CHAIN_DESC1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_desc1_checked(
+  self : IDXGISwapChain1,
+) -> DXGI_SWAP_CHAIN_DESC1 raise @Win32Runtime.Win32Failure {
   let w_out_0 = FixedArray::make(48, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_desc1(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.check_hresult(
+    self.get_desc1(@Win32Runtime.fixed_bytes_ptr(w_out_0)),
+  )
   DXGI_SWAP_CHAIN_DESC1::from_fixed(w_out_0)
 }
 
@@ -4832,13 +6571,19 @@ pub fn IDXGISwapChain1::get_desc1_checked(self : IDXGISwapChain1) -> DXGI_SWAP_C
 /// vtable[19]: `IDXGISwapChain1::GetFullscreenDesc`
 /// Gets a description of a full-screen swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getfullscreendesc>
-pub fn IDXGISwapChain1::get_fullscreen_desc(self : IDXGISwapChain1, p_desc : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_fullscreen_desc(
+  self : IDXGISwapChain1,
+  p_desc : UInt64,
+) -> Int32 {
   self.0.call1(19, p_desc)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetFullscreenDesc`.
-pub fn IDXGISwapChain1::get_fullscreen_desc_checked(self : IDXGISwapChain1, p_desc : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_fullscreen_desc_checked(
+  self : IDXGISwapChain1,
+  p_desc : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_fullscreen_desc(p_desc))
 }
 
@@ -4846,13 +6591,18 @@ pub fn IDXGISwapChain1::get_fullscreen_desc_checked(self : IDXGISwapChain1, p_de
 /// vtable[20]: `IDXGISwapChain1::GetHwnd`
 /// Retrieves the underlying HWND for this swap-chain object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-gethwnd>
-pub fn IDXGISwapChain1::get_hwnd(self : IDXGISwapChain1, p_hwnd : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_hwnd(
+  self : IDXGISwapChain1,
+  p_hwnd : UInt64,
+) -> Int32 {
   self.0.call1(20, p_hwnd)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetHwnd`.
-pub fn IDXGISwapChain1::get_hwnd_checked(self : IDXGISwapChain1) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_hwnd_checked(
+  self : IDXGISwapChain1,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_hwnd(w_out_0))
@@ -4863,38 +6613,68 @@ pub fn IDXGISwapChain1::get_hwnd_checked(self : IDXGISwapChain1) -> UInt64 raise
 /// vtable[21]: `IDXGISwapChain1::GetCoreWindow`
 /// Retrieves the underlying CoreWindow object for this swap-chain object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getcorewindow>
-pub fn IDXGISwapChain1::get_core_window(self : IDXGISwapChain1, refiid : UInt64, pp_unk : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_core_window(
+  self : IDXGISwapChain1,
+  refiid : UInt64,
+  pp_unk : UInt64,
+) -> Int32 {
   self.0.call2(21, refiid, pp_unk)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetCoreWindow`.
-pub fn IDXGISwapChain1::get_core_window_checked(self : IDXGISwapChain1, refiid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_core_window_checked(
+  self : IDXGISwapChain1,
+  refiid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_core_window(refiid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[22]: `IDXGISwapChain1::Present1`
 /// Presents a frame on the display screen.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-present1>
-pub fn IDXGISwapChain1::present1(self : IDXGISwapChain1, sync_interval : UInt32, present_flags : UInt32, p_present_parameters : UInt64) -> Int32 {
-  self.0.call3(22, sync_interval.to_uint64(), present_flags.to_uint64(), p_present_parameters)
+pub fn IDXGISwapChain1::present1(
+  self : IDXGISwapChain1,
+  sync_interval : UInt32,
+  present_flags : UInt32,
+  p_present_parameters : UInt64,
+) -> Int32 {
+  self.0.call3(
+    22,
+    sync_interval.to_uint64(),
+    present_flags.to_uint64(),
+    p_present_parameters,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::Present1`.
-pub fn IDXGISwapChain1::present1_checked(self : IDXGISwapChain1, sync_interval : UInt32, present_flags : UInt32, p_present_parameters : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.present1(sync_interval, present_flags, p_present_parameters))
+pub fn IDXGISwapChain1::present1_checked(
+  self : IDXGISwapChain1,
+  sync_interval : UInt32,
+  present_flags : UInt32,
+  p_present_parameters : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.present1(sync_interval, present_flags, p_present_parameters),
+  )
 }
 
 ///|
 /// vtable[23]: `IDXGISwapChain1::IsTemporaryMonoSupported`
 /// Determines whether a swap chain supports “temporary mono.”
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-istemporarymonosupported>
-pub fn IDXGISwapChain1::is_temporary_mono_supported(self : IDXGISwapChain1) -> Int32 {
+pub fn IDXGISwapChain1::is_temporary_mono_supported(
+  self : IDXGISwapChain1,
+) -> Int32 {
   self.0.call0(23)
 }
 
@@ -4902,30 +6682,45 @@ pub fn IDXGISwapChain1::is_temporary_mono_supported(self : IDXGISwapChain1) -> I
 /// vtable[24]: `IDXGISwapChain1::GetRestrictToOutput`
 /// Gets the output (the display monitor) to which you can restrict the contents of a present operation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getrestricttooutput>
-pub fn IDXGISwapChain1::get_restrict_to_output(self : IDXGISwapChain1, pp_restrict_to_output : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_restrict_to_output(
+  self : IDXGISwapChain1,
+  pp_restrict_to_output : UInt64,
+) -> Int32 {
   self.0.call1(24, pp_restrict_to_output)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetRestrictToOutput`.
-pub fn IDXGISwapChain1::get_restrict_to_output_checked(self : IDXGISwapChain1) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_restrict_to_output_checked(
+  self : IDXGISwapChain1,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_restrict_to_output(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[25]: `IDXGISwapChain1::SetBackgroundColor`
 /// Changes the background color of the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-setbackgroundcolor>
-pub fn IDXGISwapChain1::set_background_color(self : IDXGISwapChain1, p_color : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::set_background_color(
+  self : IDXGISwapChain1,
+  p_color : UInt64,
+) -> Int32 {
   self.0.call1(25, p_color)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::SetBackgroundColor`.
-pub fn IDXGISwapChain1::set_background_color_checked(self : IDXGISwapChain1, p_color : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::set_background_color_checked(
+  self : IDXGISwapChain1,
+  p_color : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_background_color(p_color))
 }
 
@@ -4933,13 +6728,19 @@ pub fn IDXGISwapChain1::set_background_color_checked(self : IDXGISwapChain1, p_c
 /// vtable[26]: `IDXGISwapChain1::GetBackgroundColor`
 /// Retrieves the background color of the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getbackgroundcolor>
-pub fn IDXGISwapChain1::get_background_color(self : IDXGISwapChain1, p_color : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_background_color(
+  self : IDXGISwapChain1,
+  p_color : UInt64,
+) -> Int32 {
   self.0.call1(26, p_color)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetBackgroundColor`.
-pub fn IDXGISwapChain1::get_background_color_checked(self : IDXGISwapChain1, p_color : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_background_color_checked(
+  self : IDXGISwapChain1,
+  p_color : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_background_color(p_color))
 }
 
@@ -4947,13 +6748,19 @@ pub fn IDXGISwapChain1::get_background_color_checked(self : IDXGISwapChain1, p_c
 /// vtable[27]: `IDXGISwapChain1::SetRotation`
 /// Sets the rotation of the back buffers for the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-setrotation>
-pub fn IDXGISwapChain1::set_rotation(self : IDXGISwapChain1, rotation : Int32) -> Int32 {
+pub fn IDXGISwapChain1::set_rotation(
+  self : IDXGISwapChain1,
+  rotation : Int32,
+) -> Int32 {
   self.0.call1(27, rotation.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::SetRotation`.
-pub fn IDXGISwapChain1::set_rotation_checked(self : IDXGISwapChain1, rotation : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::set_rotation_checked(
+  self : IDXGISwapChain1,
+  rotation : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_rotation(rotation))
 }
 
@@ -4961,13 +6768,18 @@ pub fn IDXGISwapChain1::set_rotation_checked(self : IDXGISwapChain1, rotation : 
 /// vtable[28]: `IDXGISwapChain1::GetRotation`
 /// Gets the rotation of the back buffers for the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getrotation>
-pub fn IDXGISwapChain1::get_rotation(self : IDXGISwapChain1, p_rotation : UInt64) -> Int32 {
+pub fn IDXGISwapChain1::get_rotation(
+  self : IDXGISwapChain1,
+  p_rotation : UInt64,
+) -> Int32 {
   self.0.call1(28, p_rotation)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain1::GetRotation`.
-pub fn IDXGISwapChain1::get_rotation_checked(self : IDXGISwapChain1) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain1::get_rotation_checked(
+  self : IDXGISwapChain1,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_rotation(w_out_0))
@@ -4981,17 +6793,8 @@ pub extend IDXGISwapChain1 with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDXGISwapChain3` = `{94d99bdb-f1f8-4ab0-b236-7da0170edab1}`.
 pub fn iid_idxgi_swap_chain3() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x94D99BDBU,
-    0xF1F8,
-    0x4AB0,
-    b'\xB2',
-    b'\x36',
-    b'\x7D',
-    b'\xA0',
-    b'\x17',
-    b'\x0E',
-    b'\xDA',
-    b'\xB1',
+    0x94D99BDBU, 0xF1F8, 0x4AB0, b'\xB2', b'\x36', b'\x7D', b'\xA0', b'\x17', b'\x0E',
+    b'\xDA', b'\xB1',
   )
 }
 
@@ -5003,7 +6806,9 @@ pub struct IDXGISwapChain3(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGISwapChain3` (no QueryInterface).
-pub fn IDXGISwapChain3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGISwapChain3 {
+pub fn IDXGISwapChain3::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IDXGISwapChain3 {
   IDXGISwapChain3(ptr)
 }
 
@@ -5018,7 +6823,9 @@ pub fn IDXGISwapChain3::from_raw(raw : UInt64) -> IDXGISwapChain3? {
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IDXGISwapChain3::as_com_ptr(self : IDXGISwapChain3) -> @Win32Runtime.ComPtr {
+pub fn IDXGISwapChain3::as_com_ptr(
+  self : IDXGISwapChain3,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -5042,73 +6849,95 @@ pub fn IDXGISwapChain3::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDXGISwapChain3`.
-pub fn IDXGISwapChain3::query(obj : @Win32Runtime.ComPtr) -> IDXGISwapChain3 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDXGISwapChain3 raise @Win32Runtime.Win32Failure {
   IDXGISwapChain3(obj.query_interface(IDXGISwapChain3::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGISwapChain3 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDXGISwapChain3 with fn com_iid(_) {
   IDXGISwapChain3::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDXGISwapChain3 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDXGISwapChain3 with fn com_from_ptr(p) {
   IDXGISwapChain3::from_com_ptr(p)
 }
 
 ///|
 #deprecated("use IDXGISwapChain3::iid / IDXGISwapChain3::from_com_ptr")
-pub extend IDXGISwapChain3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IDXGISwapChain3 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with iid() {
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with fn iid() {
   IDXGISwapChain3::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with fn from_com_ptr(
+  p,
+) {
   IDXGISwapChain3::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDXGISwapChain3 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDXGISwapChain3 with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDXGISwapChain3::query_interface(self : IDXGISwapChain3, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::query_interface(
+  self : IDXGISwapChain3,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain3::cast(self : IDXGISwapChain3) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain3::cast(
+  self : IDXGISwapChain3,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::query_as(self : IDXGISwapChain3) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::query_as(
+  self : IDXGISwapChain3,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::cast_as(self : IDXGISwapChain3) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::cast_as(
+  self : IDXGISwapChain3,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IDXGISwapChain3::QueryInterface`
-pub fn IDXGISwapChain3::query_interface_v0(self : IDXGISwapChain3, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::query_interface_v0(
+  self : IDXGISwapChain3,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -5122,202 +6951,361 @@ pub fn IDXGISwapChain3::add_ref(self : IDXGISwapChain3) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGISwapChain3::SetPrivateData`
-pub fn IDXGISwapChain3::set_private_data(self : IDXGISwapChain3, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::set_private_data(
+  self : IDXGISwapChain3,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::SetPrivateData`.
-pub fn IDXGISwapChain3::set_private_data_checked(self : IDXGISwapChain3, name : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::set_private_data_checked(
+  self : IDXGISwapChain3,
+  name : UInt64,
+  data_size : UInt32,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data(name, data_size, p_data))
 }
 
 ///|
 /// vtable[4]: `IDXGISwapChain3::SetPrivateDataInterface`
-pub fn IDXGISwapChain3::set_private_data_interface(self : IDXGISwapChain3, name : UInt64, p_unknown : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::set_private_data_interface(
+  self : IDXGISwapChain3,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Int32 {
   self.0.call2(4, name, p_unknown)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::SetPrivateDataInterface`.
-pub fn IDXGISwapChain3::set_private_data_interface_checked(self : IDXGISwapChain3, name : UInt64, p_unknown : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::set_private_data_interface_checked(
+  self : IDXGISwapChain3,
+  name : UInt64,
+  p_unknown : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_private_data_interface(name, p_unknown))
 }
 
 ///|
 /// vtable[5]: `IDXGISwapChain3::GetPrivateData`
-pub fn IDXGISwapChain3::get_private_data(self : IDXGISwapChain3, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_private_data(
+  self : IDXGISwapChain3,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Int32 {
   self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetPrivateData`.
-pub fn IDXGISwapChain3::get_private_data_checked(self : IDXGISwapChain3, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_private_data_checked(
+  self : IDXGISwapChain3,
+  name : UInt64,
+  p_data_size : UInt64,
+  p_data : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_private_data(name, p_data_size, p_data))
 }
 
 ///|
 /// vtable[6]: `IDXGISwapChain3::GetParent`
-pub fn IDXGISwapChain3::get_parent(self : IDXGISwapChain3, riid : UInt64, pp_parent : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_parent(
+  self : IDXGISwapChain3,
+  riid : UInt64,
+  pp_parent : UInt64,
+) -> Int32 {
   self.0.call2(6, riid, pp_parent)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetParent`.
-pub fn IDXGISwapChain3::get_parent_checked(self : IDXGISwapChain3, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_parent_checked(
+  self : IDXGISwapChain3,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_parent(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[7]: `IDXGISwapChain3::GetDevice`
-pub fn IDXGISwapChain3::get_device(self : IDXGISwapChain3, riid : UInt64, pp_device : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_device(
+  self : IDXGISwapChain3,
+  riid : UInt64,
+  pp_device : UInt64,
+) -> Int32 {
   self.0.call2(7, riid, pp_device)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetDevice`.
-pub fn IDXGISwapChain3::get_device_checked(self : IDXGISwapChain3, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_device_checked(
+  self : IDXGISwapChain3,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_device(riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[8]: `IDXGISwapChain3::Present`
-pub fn IDXGISwapChain3::present(self : IDXGISwapChain3, sync_interval : UInt32, flags : UInt32) -> Int32 {
+pub fn IDXGISwapChain3::present(
+  self : IDXGISwapChain3,
+  sync_interval : UInt32,
+  flags : UInt32,
+) -> Int32 {
   self.0.call2(8, sync_interval.to_uint64(), flags.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::Present`.
-pub fn IDXGISwapChain3::present_checked(self : IDXGISwapChain3, sync_interval : UInt32, flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::present_checked(
+  self : IDXGISwapChain3,
+  sync_interval : UInt32,
+  flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.present(sync_interval, flags))
 }
 
 ///|
 /// vtable[9]: `IDXGISwapChain3::GetBuffer`
-pub fn IDXGISwapChain3::get_buffer(self : IDXGISwapChain3, buffer : UInt32, riid : UInt64, pp_surface : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_buffer(
+  self : IDXGISwapChain3,
+  buffer : UInt32,
+  riid : UInt64,
+  pp_surface : UInt64,
+) -> Int32 {
   self.0.call3(9, buffer.to_uint64(), riid, pp_surface)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetBuffer`.
-pub fn IDXGISwapChain3::get_buffer_checked(self : IDXGISwapChain3, buffer : UInt32, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_buffer_checked(
+  self : IDXGISwapChain3,
+  buffer : UInt32,
+  riid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_buffer(buffer, riid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[10]: `IDXGISwapChain3::SetFullscreenState`
-pub fn IDXGISwapChain3::set_fullscreen_state(self : IDXGISwapChain3, fullscreen : Int32, p_target : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::set_fullscreen_state(
+  self : IDXGISwapChain3,
+  fullscreen : Int32,
+  p_target : UInt64,
+) -> Int32 {
   self.0.call2(10, fullscreen.to_int64().reinterpret_as_uint64(), p_target)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::SetFullscreenState`.
-pub fn IDXGISwapChain3::set_fullscreen_state_checked(self : IDXGISwapChain3, fullscreen : Bool, p_target : IDXGIOutput) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::set_fullscreen_state_checked(
+  self : IDXGISwapChain3,
+  fullscreen : Bool,
+  p_target : IDXGIOutput,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_target.as_com_ptr())
-  @Win32Runtime.check_hresult(self.set_fullscreen_state(if fullscreen { 1 } else { 0 }, p_target.raw_ptr()))
+  @Win32Runtime.check_hresult(
+    self.set_fullscreen_state(
+      if fullscreen {
+        1
+      } else {
+        0
+      },
+      p_target.raw_ptr(),
+    ),
+  )
 }
 
 ///|
 /// vtable[11]: `IDXGISwapChain3::GetFullscreenState`
-pub fn IDXGISwapChain3::get_fullscreen_state(self : IDXGISwapChain3, p_fullscreen : UInt64, pp_target : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_fullscreen_state(
+  self : IDXGISwapChain3,
+  p_fullscreen : UInt64,
+  pp_target : UInt64,
+) -> Int32 {
   self.0.call2(11, p_fullscreen, pp_target)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetFullscreenState`.
-pub fn IDXGISwapChain3::get_fullscreen_state_checked(self : IDXGISwapChain3, p_fullscreen? : UInt64 = 0UL) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_fullscreen_state_checked(
+  self : IDXGISwapChain3,
+  p_fullscreen~ : UInt64 = 0UL,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_fullscreen_state(p_fullscreen, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[12]: `IDXGISwapChain3::GetDesc`
-pub fn IDXGISwapChain3::get_desc(self : IDXGISwapChain3, p_desc : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_desc(
+  self : IDXGISwapChain3,
+  p_desc : UInt64,
+) -> Int32 {
   self.0.call1(12, p_desc)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetDesc`.
-pub fn IDXGISwapChain3::get_desc_checked(self : IDXGISwapChain3) -> DXGI_SWAP_CHAIN_DESC raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_desc_checked(
+  self : IDXGISwapChain3,
+) -> DXGI_SWAP_CHAIN_DESC raise @Win32Runtime.Win32Failure {
   let w_out_0 = FixedArray::make(72, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_desc(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.check_hresult(
+    self.get_desc(@Win32Runtime.fixed_bytes_ptr(w_out_0)),
+  )
   DXGI_SWAP_CHAIN_DESC::from_fixed(w_out_0)
 }
 
 ///|
 /// vtable[13]: `IDXGISwapChain3::ResizeBuffers`
-pub fn IDXGISwapChain3::resize_buffers(self : IDXGISwapChain3, buffer_count : UInt32, width : UInt32, height : UInt32, new_format : Int32, swap_chain_flags : UInt32) -> Int32 {
-  self.0.call5(13, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), new_format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64())
+pub fn IDXGISwapChain3::resize_buffers(
+  self : IDXGISwapChain3,
+  buffer_count : UInt32,
+  width : UInt32,
+  height : UInt32,
+  new_format : Int32,
+  swap_chain_flags : UInt32,
+) -> Int32 {
+  self.0.call5(
+    13,
+    buffer_count.to_uint64(),
+    width.to_uint64(),
+    height.to_uint64(),
+    new_format.to_int64().reinterpret_as_uint64(),
+    swap_chain_flags.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::ResizeBuffers`.
-pub fn IDXGISwapChain3::resize_buffers_checked(self : IDXGISwapChain3, buffer_count : UInt32, width : UInt32, height : UInt32, new_format : Int32, swap_chain_flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.resize_buffers(buffer_count, width, height, new_format, swap_chain_flags))
+pub fn IDXGISwapChain3::resize_buffers_checked(
+  self : IDXGISwapChain3,
+  buffer_count : UInt32,
+  width : UInt32,
+  height : UInt32,
+  new_format : Int32,
+  swap_chain_flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.resize_buffers(
+      buffer_count, width, height, new_format, swap_chain_flags,
+    ),
+  )
 }
 
 ///|
 /// vtable[14]: `IDXGISwapChain3::ResizeTarget`
-pub fn IDXGISwapChain3::resize_target(self : IDXGISwapChain3, p_new_target_parameters : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::resize_target(
+  self : IDXGISwapChain3,
+  p_new_target_parameters : UInt64,
+) -> Int32 {
   self.0.call1(14, p_new_target_parameters)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::ResizeTarget`.
-pub fn IDXGISwapChain3::resize_target_checked(self : IDXGISwapChain3, p_new_target_parameters : DXGI_MODE_DESC) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::resize_target_checked(
+  self : IDXGISwapChain3,
+  p_new_target_parameters : DXGI_MODE_DESC,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = p_new_target_parameters.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.resize_target(@Win32Runtime.bytes_ptr(w_in_0)))
+  @Win32Runtime.check_hresult(
+    self.resize_target(@Win32Runtime.bytes_ptr(w_in_0)),
+  )
 }
 
 ///|
 /// vtable[15]: `IDXGISwapChain3::GetContainingOutput`
-pub fn IDXGISwapChain3::get_containing_output(self : IDXGISwapChain3, pp_output : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_containing_output(
+  self : IDXGISwapChain3,
+  pp_output : UInt64,
+) -> Int32 {
   self.0.call1(15, pp_output)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetContainingOutput`.
-pub fn IDXGISwapChain3::get_containing_output_checked(self : IDXGISwapChain3) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_containing_output_checked(
+  self : IDXGISwapChain3,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_containing_output(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[16]: `IDXGISwapChain3::GetFrameStatistics`
-pub fn IDXGISwapChain3::get_frame_statistics(self : IDXGISwapChain3, p_stats : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_frame_statistics(
+  self : IDXGISwapChain3,
+  p_stats : UInt64,
+) -> Int32 {
   self.0.call1(16, p_stats)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetFrameStatistics`.
-pub fn IDXGISwapChain3::get_frame_statistics_checked(self : IDXGISwapChain3, p_stats : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_frame_statistics_checked(
+  self : IDXGISwapChain3,
+  p_stats : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_frame_statistics(p_stats))
 }
 
 ///|
 /// vtable[17]: `IDXGISwapChain3::GetLastPresentCount`
-pub fn IDXGISwapChain3::get_last_present_count(self : IDXGISwapChain3, p_last_present_count : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_last_present_count(
+  self : IDXGISwapChain3,
+  p_last_present_count : UInt64,
+) -> Int32 {
   self.0.call1(17, p_last_present_count)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetLastPresentCount`.
-pub fn IDXGISwapChain3::get_last_present_count_checked(self : IDXGISwapChain3) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_last_present_count_checked(
+  self : IDXGISwapChain3,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_last_present_count(w_out_0))
@@ -5326,40 +7314,58 @@ pub fn IDXGISwapChain3::get_last_present_count_checked(self : IDXGISwapChain3) -
 
 ///|
 /// vtable[18]: `IDXGISwapChain3::GetDesc1`
-pub fn IDXGISwapChain3::get_desc1(self : IDXGISwapChain3, p_desc : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_desc1(
+  self : IDXGISwapChain3,
+  p_desc : UInt64,
+) -> Int32 {
   self.0.call1(18, p_desc)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetDesc1`.
-pub fn IDXGISwapChain3::get_desc1_checked(self : IDXGISwapChain3) -> DXGI_SWAP_CHAIN_DESC1 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_desc1_checked(
+  self : IDXGISwapChain3,
+) -> DXGI_SWAP_CHAIN_DESC1 raise @Win32Runtime.Win32Failure {
   let w_out_0 = FixedArray::make(48, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_desc1(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.check_hresult(
+    self.get_desc1(@Win32Runtime.fixed_bytes_ptr(w_out_0)),
+  )
   DXGI_SWAP_CHAIN_DESC1::from_fixed(w_out_0)
 }
 
 ///|
 /// vtable[19]: `IDXGISwapChain3::GetFullscreenDesc`
-pub fn IDXGISwapChain3::get_fullscreen_desc(self : IDXGISwapChain3, p_desc : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_fullscreen_desc(
+  self : IDXGISwapChain3,
+  p_desc : UInt64,
+) -> Int32 {
   self.0.call1(19, p_desc)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetFullscreenDesc`.
-pub fn IDXGISwapChain3::get_fullscreen_desc_checked(self : IDXGISwapChain3, p_desc : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_fullscreen_desc_checked(
+  self : IDXGISwapChain3,
+  p_desc : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_fullscreen_desc(p_desc))
 }
 
 ///|
 /// vtable[20]: `IDXGISwapChain3::GetHwnd`
-pub fn IDXGISwapChain3::get_hwnd(self : IDXGISwapChain3, p_hwnd : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_hwnd(
+  self : IDXGISwapChain3,
+  p_hwnd : UInt64,
+) -> Int32 {
   self.0.call1(20, p_hwnd)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetHwnd`.
-pub fn IDXGISwapChain3::get_hwnd_checked(self : IDXGISwapChain3) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_hwnd_checked(
+  self : IDXGISwapChain3,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_hwnd(w_out_0))
@@ -5368,97 +7374,159 @@ pub fn IDXGISwapChain3::get_hwnd_checked(self : IDXGISwapChain3) -> UInt64 raise
 
 ///|
 /// vtable[21]: `IDXGISwapChain3::GetCoreWindow`
-pub fn IDXGISwapChain3::get_core_window(self : IDXGISwapChain3, refiid : UInt64, pp_unk : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_core_window(
+  self : IDXGISwapChain3,
+  refiid : UInt64,
+  pp_unk : UInt64,
+) -> Int32 {
   self.0.call2(21, refiid, pp_unk)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetCoreWindow`.
-pub fn IDXGISwapChain3::get_core_window_checked(self : IDXGISwapChain3, refiid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_core_window_checked(
+  self : IDXGISwapChain3,
+  refiid : UInt64,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_core_window(refiid, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[22]: `IDXGISwapChain3::Present1`
-pub fn IDXGISwapChain3::present1(self : IDXGISwapChain3, sync_interval : UInt32, present_flags : UInt32, p_present_parameters : UInt64) -> Int32 {
-  self.0.call3(22, sync_interval.to_uint64(), present_flags.to_uint64(), p_present_parameters)
+pub fn IDXGISwapChain3::present1(
+  self : IDXGISwapChain3,
+  sync_interval : UInt32,
+  present_flags : UInt32,
+  p_present_parameters : UInt64,
+) -> Int32 {
+  self.0.call3(
+    22,
+    sync_interval.to_uint64(),
+    present_flags.to_uint64(),
+    p_present_parameters,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::Present1`.
-pub fn IDXGISwapChain3::present1_checked(self : IDXGISwapChain3, sync_interval : UInt32, present_flags : UInt32, p_present_parameters : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.present1(sync_interval, present_flags, p_present_parameters))
+pub fn IDXGISwapChain3::present1_checked(
+  self : IDXGISwapChain3,
+  sync_interval : UInt32,
+  present_flags : UInt32,
+  p_present_parameters : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.present1(sync_interval, present_flags, p_present_parameters),
+  )
 }
 
 ///|
 /// vtable[23]: `IDXGISwapChain3::IsTemporaryMonoSupported`
-pub fn IDXGISwapChain3::is_temporary_mono_supported(self : IDXGISwapChain3) -> Int32 {
+pub fn IDXGISwapChain3::is_temporary_mono_supported(
+  self : IDXGISwapChain3,
+) -> Int32 {
   self.0.call0(23)
 }
 
 ///|
 /// vtable[24]: `IDXGISwapChain3::GetRestrictToOutput`
-pub fn IDXGISwapChain3::get_restrict_to_output(self : IDXGISwapChain3, pp_restrict_to_output : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_restrict_to_output(
+  self : IDXGISwapChain3,
+  pp_restrict_to_output : UInt64,
+) -> Int32 {
   self.0.call1(24, pp_restrict_to_output)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetRestrictToOutput`.
-pub fn IDXGISwapChain3::get_restrict_to_output_checked(self : IDXGISwapChain3) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_restrict_to_output_checked(
+  self : IDXGISwapChain3,
+) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_restrict_to_output(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDXGIOutput::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IDXGIOutput::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[25]: `IDXGISwapChain3::SetBackgroundColor`
-pub fn IDXGISwapChain3::set_background_color(self : IDXGISwapChain3, p_color : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::set_background_color(
+  self : IDXGISwapChain3,
+  p_color : UInt64,
+) -> Int32 {
   self.0.call1(25, p_color)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::SetBackgroundColor`.
-pub fn IDXGISwapChain3::set_background_color_checked(self : IDXGISwapChain3, p_color : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::set_background_color_checked(
+  self : IDXGISwapChain3,
+  p_color : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_background_color(p_color))
 }
 
 ///|
 /// vtable[26]: `IDXGISwapChain3::GetBackgroundColor`
-pub fn IDXGISwapChain3::get_background_color(self : IDXGISwapChain3, p_color : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_background_color(
+  self : IDXGISwapChain3,
+  p_color : UInt64,
+) -> Int32 {
   self.0.call1(26, p_color)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetBackgroundColor`.
-pub fn IDXGISwapChain3::get_background_color_checked(self : IDXGISwapChain3, p_color : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_background_color_checked(
+  self : IDXGISwapChain3,
+  p_color : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_background_color(p_color))
 }
 
 ///|
 /// vtable[27]: `IDXGISwapChain3::SetRotation`
-pub fn IDXGISwapChain3::set_rotation(self : IDXGISwapChain3, rotation : Int32) -> Int32 {
+pub fn IDXGISwapChain3::set_rotation(
+  self : IDXGISwapChain3,
+  rotation : Int32,
+) -> Int32 {
   self.0.call1(27, rotation.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::SetRotation`.
-pub fn IDXGISwapChain3::set_rotation_checked(self : IDXGISwapChain3, rotation : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::set_rotation_checked(
+  self : IDXGISwapChain3,
+  rotation : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_rotation(rotation))
 }
 
 ///|
 /// vtable[28]: `IDXGISwapChain3::GetRotation`
-pub fn IDXGISwapChain3::get_rotation(self : IDXGISwapChain3, p_rotation : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_rotation(
+  self : IDXGISwapChain3,
+  p_rotation : UInt64,
+) -> Int32 {
   self.0.call1(28, p_rotation)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetRotation`.
-pub fn IDXGISwapChain3::get_rotation_checked(self : IDXGISwapChain3) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_rotation_checked(
+  self : IDXGISwapChain3,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_rotation(w_out_0))
@@ -5467,54 +7535,82 @@ pub fn IDXGISwapChain3::get_rotation_checked(self : IDXGISwapChain3) -> Int32 ra
 
 ///|
 /// vtable[29]: `IDXGISwapChain3::SetSourceSize`
-pub fn IDXGISwapChain3::set_source_size(self : IDXGISwapChain3, width : UInt32, height : UInt32) -> Int32 {
+pub fn IDXGISwapChain3::set_source_size(
+  self : IDXGISwapChain3,
+  width : UInt32,
+  height : UInt32,
+) -> Int32 {
   self.0.call2(29, width.to_uint64(), height.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::SetSourceSize`.
-pub fn IDXGISwapChain3::set_source_size_checked(self : IDXGISwapChain3, width : UInt32, height : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::set_source_size_checked(
+  self : IDXGISwapChain3,
+  width : UInt32,
+  height : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_source_size(width, height))
 }
 
 ///|
 /// vtable[30]: `IDXGISwapChain3::GetSourceSize`
-pub fn IDXGISwapChain3::get_source_size(self : IDXGISwapChain3, p_width : UInt64, p_height : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_source_size(
+  self : IDXGISwapChain3,
+  p_width : UInt64,
+  p_height : UInt64,
+) -> Int32 {
   self.0.call2(30, p_width, p_height)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetSourceSize`.
-pub fn IDXGISwapChain3::get_source_size_checked(self : IDXGISwapChain3) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_source_size_checked(
+  self : IDXGISwapChain3,
+) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_1)
   @Win32Runtime.check_hresult(self.get_source_size(w_out_0, w_out_1))
-  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
+  (
+    @Win32Runtime.com_out_slot_read_u32(w_out_0),
+    @Win32Runtime.com_out_slot_read_u32(w_out_1),
+  )
 }
 
 ///|
 /// vtable[31]: `IDXGISwapChain3::SetMaximumFrameLatency`
-pub fn IDXGISwapChain3::set_maximum_frame_latency(self : IDXGISwapChain3, max_latency : UInt32) -> Int32 {
+pub fn IDXGISwapChain3::set_maximum_frame_latency(
+  self : IDXGISwapChain3,
+  max_latency : UInt32,
+) -> Int32 {
   self.0.call1(31, max_latency.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::SetMaximumFrameLatency`.
-pub fn IDXGISwapChain3::set_maximum_frame_latency_checked(self : IDXGISwapChain3, max_latency : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::set_maximum_frame_latency_checked(
+  self : IDXGISwapChain3,
+  max_latency : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_maximum_frame_latency(max_latency))
 }
 
 ///|
 /// vtable[32]: `IDXGISwapChain3::GetMaximumFrameLatency`
-pub fn IDXGISwapChain3::get_maximum_frame_latency(self : IDXGISwapChain3, p_max_latency : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_maximum_frame_latency(
+  self : IDXGISwapChain3,
+  p_max_latency : UInt64,
+) -> Int32 {
   self.0.call1(32, p_max_latency)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetMaximumFrameLatency`.
-pub fn IDXGISwapChain3::get_maximum_frame_latency_checked(self : IDXGISwapChain3) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_maximum_frame_latency_checked(
+  self : IDXGISwapChain3,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_maximum_frame_latency(w_out_0))
@@ -5523,31 +7619,45 @@ pub fn IDXGISwapChain3::get_maximum_frame_latency_checked(self : IDXGISwapChain3
 
 ///|
 /// vtable[33]: `IDXGISwapChain3::GetFrameLatencyWaitableObject`
-pub fn IDXGISwapChain3::get_frame_latency_waitable_object(self : IDXGISwapChain3) -> UInt64 {
+pub fn IDXGISwapChain3::get_frame_latency_waitable_object(
+  self : IDXGISwapChain3,
+) -> UInt64 {
   self.0.callf_i64(33, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0).reinterpret_as_uint64()
 }
 
 ///|
 /// vtable[34]: `IDXGISwapChain3::SetMatrixTransform`
-pub fn IDXGISwapChain3::set_matrix_transform(self : IDXGISwapChain3, p_matrix : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::set_matrix_transform(
+  self : IDXGISwapChain3,
+  p_matrix : UInt64,
+) -> Int32 {
   self.0.call1(34, p_matrix)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::SetMatrixTransform`.
-pub fn IDXGISwapChain3::set_matrix_transform_checked(self : IDXGISwapChain3, p_matrix : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::set_matrix_transform_checked(
+  self : IDXGISwapChain3,
+  p_matrix : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_matrix_transform(p_matrix))
 }
 
 ///|
 /// vtable[35]: `IDXGISwapChain3::GetMatrixTransform`
-pub fn IDXGISwapChain3::get_matrix_transform(self : IDXGISwapChain3, p_matrix : UInt64) -> Int32 {
+pub fn IDXGISwapChain3::get_matrix_transform(
+  self : IDXGISwapChain3,
+  p_matrix : UInt64,
+) -> Int32 {
   self.0.call1(35, p_matrix)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::GetMatrixTransform`.
-pub fn IDXGISwapChain3::get_matrix_transform_checked(self : IDXGISwapChain3, p_matrix : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::get_matrix_transform_checked(
+  self : IDXGISwapChain3,
+  p_matrix : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_matrix_transform(p_matrix))
 }
 
@@ -5555,7 +7665,9 @@ pub fn IDXGISwapChain3::get_matrix_transform_checked(self : IDXGISwapChain3, p_m
 /// vtable[36]: `IDXGISwapChain3::GetCurrentBackBufferIndex`
 /// Gets the index of the swap chain's current back buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-getcurrentbackbufferindex>
-pub fn IDXGISwapChain3::get_current_back_buffer_index(self : IDXGISwapChain3) -> UInt32 {
+pub fn IDXGISwapChain3::get_current_back_buffer_index(
+  self : IDXGISwapChain3,
+) -> UInt32 {
   self.0.call0(36).reinterpret_as_uint()
 }
 
@@ -5563,16 +7675,29 @@ pub fn IDXGISwapChain3::get_current_back_buffer_index(self : IDXGISwapChain3) ->
 /// vtable[37]: `IDXGISwapChain3::CheckColorSpaceSupport`
 /// Checks the swap chain's support for color space.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-checkcolorspacesupport>
-pub fn IDXGISwapChain3::check_color_space_support(self : IDXGISwapChain3, color_space : Int32, p_color_space_support : UInt64) -> Int32 {
-  self.0.call2(37, color_space.to_int64().reinterpret_as_uint64(), p_color_space_support)
+pub fn IDXGISwapChain3::check_color_space_support(
+  self : IDXGISwapChain3,
+  color_space : Int32,
+  p_color_space_support : UInt64,
+) -> Int32 {
+  self.0.call2(
+    37,
+    color_space.to_int64().reinterpret_as_uint64(),
+    p_color_space_support,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::CheckColorSpaceSupport`.
-pub fn IDXGISwapChain3::check_color_space_support_checked(self : IDXGISwapChain3, color_space : Int32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::check_color_space_support_checked(
+  self : IDXGISwapChain3,
+  color_space : Int32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.check_color_space_support(color_space, w_out_0))
+  @Win32Runtime.check_hresult(
+    self.check_color_space_support(color_space, w_out_0),
+  )
   @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
@@ -5580,13 +7705,19 @@ pub fn IDXGISwapChain3::check_color_space_support_checked(self : IDXGISwapChain3
 /// vtable[38]: `IDXGISwapChain3::SetColorSpace1`
 /// Sets the color space used by the swap chain. (IDXGISwapChain3.SetColorSpace1)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-setcolorspace1>
-pub fn IDXGISwapChain3::set_color_space1(self : IDXGISwapChain3, color_space : Int32) -> Int32 {
+pub fn IDXGISwapChain3::set_color_space1(
+  self : IDXGISwapChain3,
+  color_space : Int32,
+) -> Int32 {
   self.0.call1(38, color_space.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::SetColorSpace1`.
-pub fn IDXGISwapChain3::set_color_space1_checked(self : IDXGISwapChain3, color_space : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDXGISwapChain3::set_color_space1_checked(
+  self : IDXGISwapChain3,
+  color_space : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_color_space1(color_space))
 }
 
@@ -5594,16 +7725,47 @@ pub fn IDXGISwapChain3::set_color_space1_checked(self : IDXGISwapChain3, color_s
 /// vtable[39]: `IDXGISwapChain3::ResizeBuffers1`
 /// Changes the swap chain's back buffer size, format, and number of buffers, where the swap chain was created using a D3D12 command queue as an input device. This should be called when the application window is resized.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-resizebuffers1>
-pub fn IDXGISwapChain3::resize_buffers1(self : IDXGISwapChain3, buffer_count : UInt32, width : UInt32, height : UInt32, format : Int32, swap_chain_flags : UInt32, p_creation_node_mask : UInt64, pp_present_queue : UInt64) -> Int32 {
-  self.0.call7(39, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64(), p_creation_node_mask, pp_present_queue)
+pub fn IDXGISwapChain3::resize_buffers1(
+  self : IDXGISwapChain3,
+  buffer_count : UInt32,
+  width : UInt32,
+  height : UInt32,
+  format : Int32,
+  swap_chain_flags : UInt32,
+  p_creation_node_mask : UInt64,
+  pp_present_queue : UInt64,
+) -> Int32 {
+  self.0.call7(
+    39,
+    buffer_count.to_uint64(),
+    width.to_uint64(),
+    height.to_uint64(),
+    format.to_int64().reinterpret_as_uint64(),
+    swap_chain_flags.to_uint64(),
+    p_creation_node_mask,
+    pp_present_queue,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDXGISwapChain3::ResizeBuffers1`.
-pub fn IDXGISwapChain3::resize_buffers1_checked(self : IDXGISwapChain3, buffer_count : UInt32, width : UInt32, height : UInt32, format : Int32, swap_chain_flags : UInt32, p_creation_node_mask : UInt64, pp_present_queue : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.resize_buffers1(buffer_count, width, height, format, swap_chain_flags, p_creation_node_mask, pp_present_queue))
+pub fn IDXGISwapChain3::resize_buffers1_checked(
+  self : IDXGISwapChain3,
+  buffer_count : UInt32,
+  width : UInt32,
+  height : UInt32,
+  format : Int32,
+  swap_chain_flags : UInt32,
+  p_creation_node_mask : UInt64,
+  pp_present_queue : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.resize_buffers1(
+      buffer_count, width, height, format, swap_chain_flags, p_creation_node_mask,
+      pp_present_queue,
+    ),
+  )
 }
 
 ///|
 pub extend IDXGISwapChain3 with @Win32Runtime.AsComPtr::{tap}
-

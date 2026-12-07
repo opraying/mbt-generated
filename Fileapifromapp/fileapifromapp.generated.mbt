@@ -9,85 +9,107 @@ pub const WIN32_PACKAGE : String = "Fileapifromapp"
 /// `sizeof(CREATEFILE2_EXTENDED_PARAMETERS)` (x64 bytes).
 /// Contains optional extended parameters for CreateFile2.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/ns-fileapi-createfile2_extended_parameters>
-pub const SIZEOF_CREATEFILE2_EXTENDED_PARAMETERS : Int = 32
+pub const SIZEOF_CREATEFILE2_EXTENDED_PARAMETERS : Int32 = 32
+
 ///|
 /// `sizeof(MEM_EXTENDED_PARAMETER)` (x64 bytes).
 /// Represents an extended parameter for a function that manages virtual memory.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-mem_extended_parameter>
-pub const SIZEOF_MEM_EXTENDED_PARAMETER : Int = 16
+pub const SIZEOF_MEM_EXTENDED_PARAMETER : Int32 = 16
+
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
 /// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
-pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 ///|
 /// `offsetof(CREATEFILE2_EXTENDED_PARAMETERS, dwSize)` (x64 bytes).
-pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwSize : Int = 0
+pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(CREATEFILE2_EXTENDED_PARAMETERS, dwFileAttributes)` (x64 bytes).
-pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwFileAttributes : Int = 4
+pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwFileAttributes : Int32 = 4
+
 ///|
 /// `offsetof(CREATEFILE2_EXTENDED_PARAMETERS, dwFileFlags)` (x64 bytes).
-pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwFileFlags : Int = 8
+pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwFileFlags : Int32 = 8
+
 ///|
 /// `offsetof(CREATEFILE2_EXTENDED_PARAMETERS, dwSecurityQosFlags)` (x64 bytes).
-pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwSecurityQosFlags : Int = 12
+pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwSecurityQosFlags : Int32 = 12
+
 ///|
 /// `offsetof(CREATEFILE2_EXTENDED_PARAMETERS, lpSecurityAttributes)` (x64 bytes).
-pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_lpSecurityAttributes : Int = 16
+pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_lpSecurityAttributes : Int32 = 16
+
 ///|
 /// `offsetof(CREATEFILE2_EXTENDED_PARAMETERS, hTemplateFile)` (x64 bytes).
-pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_hTemplateFile : Int = 24
+pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_hTemplateFile : Int32 = 24
+
 ///|
 /// `offsetof(MEM_EXTENDED_PARAMETER, Anonymous1)` (x64 bytes).
-pub const OFF_MEM_EXTENDED_PARAMETER_Anonymous1 : Int = 0
+pub const OFF_MEM_EXTENDED_PARAMETER_Anonymous1 : Int32 = 0
+
 ///|
 /// `offsetof(MEM_EXTENDED_PARAMETER, Anonymous2)` (x64 bytes).
-pub const OFF_MEM_EXTENDED_PARAMETER_Anonymous2 : Int = 8
+pub const OFF_MEM_EXTENDED_PARAMETER_Anonymous2 : Int32 = 8
+
 ///|
 /// `offsetof(MEM_EXTENDED_PARAMETER, Handle)` (x64 bytes).
-pub const OFF_MEM_EXTENDED_PARAMETER_Handle : Int = 8
+pub const OFF_MEM_EXTENDED_PARAMETER_Handle : Int32 = 8
+
 ///|
 /// `offsetof(MEM_EXTENDED_PARAMETER, Pointer)` (x64 bytes).
-pub const OFF_MEM_EXTENDED_PARAMETER_Pointer : Int = 8
+pub const OFF_MEM_EXTENDED_PARAMETER_Pointer : Int32 = 8
+
 ///|
 /// `offsetof(MEM_EXTENDED_PARAMETER, Size)` (x64 bytes).
-pub const OFF_MEM_EXTENDED_PARAMETER_Size : Int = 8
+pub const OFF_MEM_EXTENDED_PARAMETER_Size : Int32 = 8
+
 ///|
 /// `offsetof(MEM_EXTENDED_PARAMETER, ULong)` (x64 bytes).
-pub const OFF_MEM_EXTENDED_PARAMETER_ULong : Int = 8
+pub const OFF_MEM_EXTENDED_PARAMETER_ULong : Int32 = 8
+
 ///|
 /// `offsetof(MEM_EXTENDED_PARAMETER, ULong64)` (x64 bytes).
-pub const OFF_MEM_EXTENDED_PARAMETER_ULong64 : Int = 8
+pub const OFF_MEM_EXTENDED_PARAMETER_ULong64 : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 
 ///|
 /// `offsetof(MEM_EXTENDED_PARAMETER, Type)` backing field (x64 bytes).
-pub const OFF_MEM_EXTENDED_PARAMETER_Type : Int = 0
+pub const OFF_MEM_EXTENDED_PARAMETER_Type : Int32 = 0
+
 ///|
 /// Bit offset of `MEM_EXTENDED_PARAMETER.Type`.
-pub const BITOFF_MEM_EXTENDED_PARAMETER_Type : Int = 0
+pub const BITOFF_MEM_EXTENDED_PARAMETER_Type : Int32 = 0
+
 ///|
 /// Bit length of `MEM_EXTENDED_PARAMETER.Type`.
-pub const BITLEN_MEM_EXTENDED_PARAMETER_Type : Int = 8
+pub const BITLEN_MEM_EXTENDED_PARAMETER_Type : Int32 = 8
+
 ///|
 /// `offsetof(MEM_EXTENDED_PARAMETER, Reserved)` backing field (x64 bytes).
-pub const OFF_MEM_EXTENDED_PARAMETER_Reserved : Int = 0
+pub const OFF_MEM_EXTENDED_PARAMETER_Reserved : Int32 = 0
+
 ///|
 /// Bit offset of `MEM_EXTENDED_PARAMETER.Reserved`.
-pub const BITOFF_MEM_EXTENDED_PARAMETER_Reserved : Int = 8
+pub const BITOFF_MEM_EXTENDED_PARAMETER_Reserved : Int32 = 8
+
 ///|
 /// Bit length of `MEM_EXTENDED_PARAMETER.Reserved`.
-pub const BITLEN_MEM_EXTENDED_PARAMETER_Reserved : Int = 56
+pub const BITLEN_MEM_EXTENDED_PARAMETER_Reserved : Int32 = 56
 
 ///|
 /// Win32 API `CopyFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -96,7 +118,11 @@ pub const BITLEN_MEM_EXTENDED_PARAMETER_Reserved : Int = 56
 /// - `lp_new_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-copyfilefromappw>
 #cfg(platform="windows")
-pub extern "C" fn copy_file_from_app_w(lp_existing_file_name : UInt64, lp_new_file_name : UInt64, b_fail_if_exists : Int32) -> Int32 = "CopyFileFromAppW"
+pub extern "C" fn copy_file_from_app_w(
+  lp_existing_file_name : UInt64,
+  lp_new_file_name : UInt64,
+  b_fail_if_exists : Int32,
+) -> Int32 = "CopyFileFromAppW"
 
 ///|
 /// Win32 API `CreateDirectoryFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -105,7 +131,10 @@ pub extern "C" fn copy_file_from_app_w(lp_existing_file_name : UInt64, lp_new_fi
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createdirectoryfromappw>
 #cfg(platform="windows")
-pub extern "C" fn create_directory_from_app_w(lp_path_name : UInt64, lp_security_attributes : UInt64) -> Int32 = "CreateDirectoryFromAppW"
+pub extern "C" fn create_directory_from_app_w(
+  lp_path_name : UInt64,
+  lp_security_attributes : UInt64,
+) -> Int32 = "CreateDirectoryFromAppW"
 
 ///|
 /// Win32 API `CreateFile2FromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -114,7 +143,13 @@ pub extern "C" fn create_directory_from_app_w(lp_path_name : UInt64, lp_security
 /// - `p_create_ex_params`: `*CREATEFILE2_EXTENDED_PARAMETERS` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfile2fromappw>
 #cfg(platform="windows")
-pub extern "C" fn create_file2_from_app_w(lp_file_name : UInt64, dw_desired_access : UInt32, dw_share_mode : UInt32, dw_creation_disposition : UInt32, p_create_ex_params : UInt64) -> UInt64 = "CreateFile2FromAppW"
+pub extern "C" fn create_file2_from_app_w(
+  lp_file_name : UInt64,
+  dw_desired_access : UInt32,
+  dw_share_mode : UInt32,
+  dw_creation_disposition : UInt32,
+  p_create_ex_params : UInt64,
+) -> UInt64 = "CreateFile2FromAppW"
 
 ///|
 /// Win32 API `CreateFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -124,7 +159,15 @@ pub extern "C" fn create_file2_from_app_w(lp_file_name : UInt64, dw_desired_acce
 /// - `h_template_file`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfilefromappw>
 #cfg(platform="windows")
-pub extern "C" fn create_file_from_app_w(lp_file_name : UInt64, dw_desired_access : UInt32, dw_share_mode : UInt32, lp_security_attributes : UInt64, dw_creation_disposition : UInt32, dw_flags_and_attributes : UInt32, h_template_file : UInt64) -> UInt64 = "CreateFileFromAppW"
+pub extern "C" fn create_file_from_app_w(
+  lp_file_name : UInt64,
+  dw_desired_access : UInt32,
+  dw_share_mode : UInt32,
+  lp_security_attributes : UInt64,
+  dw_creation_disposition : UInt32,
+  dw_flags_and_attributes : UInt32,
+  h_template_file : UInt64,
+) -> UInt64 = "CreateFileFromAppW"
 
 ///|
 /// Win32 API `CreateFileMappingFromApp` (`KERNEL32.dll`).
@@ -133,7 +176,13 @@ pub extern "C" fn create_file_from_app_w(lp_file_name : UInt64, dw_desired_acces
 /// - `name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp>
 #cfg(platform="windows")
-pub extern "C" fn create_file_mapping_from_app_sys(h_file : UInt64, security_attributes : UInt64, page_protection : UInt32, maximum_size : UInt64, name : UInt64) -> UInt64 = "CreateFileMappingFromApp"
+pub extern "C" fn create_file_mapping_from_app_sys(
+  h_file : UInt64,
+  security_attributes : UInt64,
+  page_protection : UInt32,
+  maximum_size : UInt64,
+  name : UInt64,
+) -> UInt64 = "CreateFileMappingFromApp"
 
 ///|
 /// Win32 API `DeleteFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -151,7 +200,14 @@ pub extern "C" fn delete_file_from_app_w(lp_file_name : UInt64) -> Int32 = "Dele
 /// - `lp_search_filter`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-findfirstfileexfromappw>
 #cfg(platform="windows")
-pub extern "C" fn find_first_file_ex_from_app_w(lp_file_name : UInt64, f_info_level_id : Int32, lp_find_file_data : UInt64, f_search_op : Int32, lp_search_filter : UInt64, dw_additional_flags : UInt32) -> UInt64 = "FindFirstFileExFromAppW"
+pub extern "C" fn find_first_file_ex_from_app_w(
+  lp_file_name : UInt64,
+  f_info_level_id : Int32,
+  lp_find_file_data : UInt64,
+  f_search_op : Int32,
+  lp_search_filter : UInt64,
+  dw_additional_flags : UInt32,
+) -> UInt64 = "FindFirstFileExFromAppW"
 
 ///|
 /// Win32 API `GetFileAttributesExFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -160,7 +216,11 @@ pub extern "C" fn find_first_file_ex_from_app_w(lp_file_name : UInt64, f_info_le
 /// - `lp_file_information`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-getfileattributesexfromappw>
 #cfg(platform="windows")
-pub extern "C" fn get_file_attributes_ex_from_app_w(lp_file_name : UInt64, f_info_level_id : Int32, lp_file_information : UInt64) -> Int32 = "GetFileAttributesExFromAppW"
+pub extern "C" fn get_file_attributes_ex_from_app_w(
+  lp_file_name : UInt64,
+  f_info_level_id : Int32,
+  lp_file_information : UInt64,
+) -> Int32 = "GetFileAttributesExFromAppW"
 
 ///|
 /// Win32 API `MapViewOfFile3FromApp` (`api-ms-win-core-memory-l1-1-6.dll`).
@@ -170,14 +230,29 @@ pub extern "C" fn get_file_attributes_ex_from_app_w(lp_file_name : UInt64, f_inf
 /// - `extended_parameters`: `*MEM_EXTENDED_PARAMETER` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile3fromapp>
 #cfg(platform="windows")
-pub extern "C" fn map_view_of_file3_from_app(file_mapping : UInt64, process : UInt64, base_address : UInt64, offset : UInt64, view_size : UInt64, allocation_type : UInt32, page_protection : UInt32, extended_parameters : UInt64, parameter_count : UInt32) -> UInt64 = "MapViewOfFile3FromApp"
+pub extern "C" fn map_view_of_file3_from_app(
+  file_mapping : UInt64,
+  process : UInt64,
+  base_address : UInt64,
+  offset : UInt64,
+  view_size : UInt64,
+  allocation_type : UInt32,
+  page_protection : UInt32,
+  extended_parameters : UInt64,
+  parameter_count : UInt32,
+) -> UInt64 = "MapViewOfFile3FromApp"
 
 ///|
 /// Win32 API `MapViewOfFileFromApp` (`KERNEL32.dll`).
 /// Maps a view of a file mapping into the address space of a calling Windows Store app. (MapViewOfFileFromApp)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffilefromapp>
 #cfg(platform="windows")
-pub extern "C" fn map_view_of_file_from_app(h_file_mapping_object : UInt64, desired_access : UInt32, file_offset : UInt64, number_of_bytes_to_map : UInt64) -> UInt64 = "MapViewOfFileFromApp"
+pub extern "C" fn map_view_of_file_from_app(
+  h_file_mapping_object : UInt64,
+  desired_access : UInt32,
+  file_offset : UInt64,
+  number_of_bytes_to_map : UInt64,
+) -> UInt64 = "MapViewOfFileFromApp"
 
 ///|
 /// Win32 API `MoveFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -186,7 +261,10 @@ pub extern "C" fn map_view_of_file_from_app(h_file_mapping_object : UInt64, desi
 /// - `lp_new_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-movefilefromappw>
 #cfg(platform="windows")
-pub extern "C" fn move_file_from_app_w(lp_existing_file_name : UInt64, lp_new_file_name : UInt64) -> Int32 = "MoveFileFromAppW"
+pub extern "C" fn move_file_from_app_w(
+  lp_existing_file_name : UInt64,
+  lp_new_file_name : UInt64,
+) -> Int32 = "MoveFileFromAppW"
 
 ///|
 /// Win32 API `OpenFileMappingFromApp` (`api-ms-win-core-memory-l1-1-3.dll`).
@@ -194,7 +272,11 @@ pub extern "C" fn move_file_from_app_w(lp_existing_file_name : UInt64, lp_new_fi
 /// - `name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-openfilemappingfromapp>
 #cfg(platform="windows")
-pub extern "C" fn open_file_mapping_from_app(desired_access : UInt32, inherit_handle : Int32, name : UInt64) -> UInt64 = "OpenFileMappingFromApp"
+pub extern "C" fn open_file_mapping_from_app(
+  desired_access : UInt32,
+  inherit_handle : Int32,
+  name : UInt64,
+) -> UInt64 = "OpenFileMappingFromApp"
 
 ///|
 /// Win32 API `RemoveDirectoryFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -214,7 +296,14 @@ pub extern "C" fn remove_directory_from_app_w(lp_path_name : UInt64) -> Int32 = 
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-replacefilefromappw>
 #cfg(platform="windows")
-pub extern "C" fn replace_file_from_app_w(lp_replaced_file_name : UInt64, lp_replacement_file_name : UInt64, lp_backup_file_name : UInt64, dw_replace_flags : UInt32, lp_exclude : UInt64, lp_reserved : UInt64) -> Int32 = "ReplaceFileFromAppW"
+pub extern "C" fn replace_file_from_app_w(
+  lp_replaced_file_name : UInt64,
+  lp_replacement_file_name : UInt64,
+  lp_backup_file_name : UInt64,
+  dw_replace_flags : UInt32,
+  lp_exclude : UInt64,
+  lp_reserved : UInt64,
+) -> Int32 = "ReplaceFileFromAppW"
 
 ///|
 /// Win32 API `SetFileAttributesFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -222,7 +311,10 @@ pub extern "C" fn replace_file_from_app_w(lp_replaced_file_name : UInt64, lp_rep
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-setfileattributesfromappw>
 #cfg(platform="windows")
-pub extern "C" fn set_file_attributes_from_app_w(lp_file_name : UInt64, dw_file_attributes : UInt32) -> Int32 = "SetFileAttributesFromAppW"
+pub extern "C" fn set_file_attributes_from_app_w(
+  lp_file_name : UInt64,
+  dw_file_attributes : UInt32,
+) -> Int32 = "SetFileAttributesFromAppW"
 
 ///|
 /// Win32 API `VirtualAlloc2FromApp` (`api-ms-win-core-memory-l1-1-6.dll`).
@@ -232,7 +324,15 @@ pub extern "C" fn set_file_attributes_from_app_w(lp_file_name : UInt64, dw_file_
 /// - `extended_parameters`: `*MEM_EXTENDED_PARAMETER` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc2fromapp>
 #cfg(platform="windows")
-pub extern "C" fn virtual_alloc2_from_app(process : UInt64, base_address : UInt64, size : UInt64, allocation_type : UInt32, page_protection : UInt32, extended_parameters : UInt64, parameter_count : UInt32) -> UInt64 = "VirtualAlloc2FromApp"
+pub extern "C" fn virtual_alloc2_from_app(
+  process : UInt64,
+  base_address : UInt64,
+  size : UInt64,
+  allocation_type : UInt32,
+  page_protection : UInt32,
+  extended_parameters : UInt64,
+  parameter_count : UInt32,
+) -> UInt64 = "VirtualAlloc2FromApp"
 
 ///|
 /// Win32 API `VirtualAllocFromApp` (`api-ms-win-core-memory-l1-1-3.dll`).
@@ -240,7 +340,12 @@ pub extern "C" fn virtual_alloc2_from_app(process : UInt64, base_address : UInt6
 /// - `base_address`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocfromapp>
 #cfg(platform="windows")
-pub extern "C" fn virtual_alloc_from_app(base_address : UInt64, size : UInt64, allocation_type : UInt32, protection : UInt32) -> UInt64 = "VirtualAllocFromApp"
+pub extern "C" fn virtual_alloc_from_app(
+  base_address : UInt64,
+  size : UInt64,
+  allocation_type : UInt32,
+  protection : UInt32,
+) -> UInt64 = "VirtualAllocFromApp"
 
 ///|
 /// Win32 API `VirtualProtectFromApp` (`api-ms-win-core-memory-l1-1-3.dll`).
@@ -250,7 +355,12 @@ pub extern "C" fn virtual_alloc_from_app(base_address : UInt64, size : UInt64, a
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectfromapp>
 #cfg(platform="windows")
 #borrow(old_protection)
-pub extern "C" fn virtual_protect_from_app_sys(address : UInt64, size : UInt64, new_protection : UInt32, old_protection : Bytes) -> Int32 = "VirtualProtectFromApp"
+pub extern "C" fn virtual_protect_from_app_sys(
+  address : UInt64,
+  size : UInt64,
+  new_protection : UInt32,
+  old_protection : Bytes,
+) -> Int32 = "VirtualProtectFromApp"
 
 ///|
 /// `CopyFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `copy_file_from_app_w`.
@@ -258,17 +368,34 @@ pub extern "C" fn virtual_protect_from_app_sys(address : UInt64, size : UInt64, 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-copyfilefromappw>
 #cfg(platform="windows")
-pub fn copy_file_from_app(existing_file_name : String, new_file_name : String, fail_if_exists : Bool) -> Bool {
+pub fn copy_file_from_app(
+  existing_file_name : String,
+  new_file_name : String,
+  fail_if_exists : Bool,
+) -> Bool {
   let existing_file_name_w = @Win32Runtime.to_wide_cstr(existing_file_name)
   defer @Win32Runtime.keep_alive(existing_file_name_w)
   let new_file_name_w = @Win32Runtime.to_wide_cstr(new_file_name)
   defer @Win32Runtime.keep_alive(new_file_name_w)
-  copy_file_from_app_w(@Win32Runtime.wide_cstr_ptr(existing_file_name_w), @Win32Runtime.wide_cstr_ptr(new_file_name_w), if fail_if_exists { 1 } else { 0 }) != 0
+  copy_file_from_app_w(
+    @Win32Runtime.wide_cstr_ptr(existing_file_name_w),
+    @Win32Runtime.wide_cstr_ptr(new_file_name_w),
+    if fail_if_exists {
+      1
+    } else {
+      0
+    },
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn copy_file_from_app(existing_file_name : String, new_file_name : String, fail_if_exists : Bool) -> Bool {
+pub fn copy_file_from_app(
+  existing_file_name : String,
+  new_file_name : String,
+  fail_if_exists : Bool,
+) -> Bool {
   ignore(existing_file_name)
   ignore(new_file_name)
   ignore(fail_if_exists)
@@ -281,15 +408,25 @@ pub fn copy_file_from_app(existing_file_name : String, new_file_name : String, f
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createdirectoryfromappw>
 #cfg(platform="windows")
-pub fn create_directory_from_app(path_name : String, security_attributes? : UInt64 = 0UL) -> Bool {
+pub fn create_directory_from_app(
+  path_name : String,
+  security_attributes~ : UInt64 = 0UL,
+) -> Bool {
   let path_name_w = @Win32Runtime.to_wide_cstr(path_name)
   defer @Win32Runtime.keep_alive(path_name_w)
-  create_directory_from_app_w(@Win32Runtime.wide_cstr_ptr(path_name_w), security_attributes) != 0
+  create_directory_from_app_w(
+    @Win32Runtime.wide_cstr_ptr(path_name_w),
+    security_attributes,
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_directory_from_app(path_name : String, security_attributes? : UInt64 = 0UL) -> Bool {
+pub fn create_directory_from_app(
+  path_name : String,
+  security_attributes~ : UInt64 = 0UL,
+) -> Bool {
   ignore(path_name)
   ignore(security_attributes)
   false
@@ -301,15 +438,33 @@ pub fn create_directory_from_app(path_name : String, security_attributes? : UInt
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfile2fromappw>
 #cfg(platform="windows")
-pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, create_ex_params? : UInt64 = 0UL) -> UInt64 {
+pub fn create_file2_from_app(
+  file_name : String,
+  desired_access : UInt32,
+  share_mode : UInt32,
+  creation_disposition : UInt32,
+  create_ex_params~ : UInt64 = 0UL,
+) -> UInt64 {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  create_file2_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, creation_disposition, create_ex_params)
+  create_file2_from_app_w(
+    @Win32Runtime.wide_cstr_ptr(file_name_w),
+    desired_access,
+    share_mode,
+    creation_disposition,
+    create_ex_params,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, create_ex_params? : UInt64 = 0UL) -> UInt64 {
+pub fn create_file2_from_app(
+  file_name : String,
+  desired_access : UInt32,
+  share_mode : UInt32,
+  creation_disposition : UInt32,
+  create_ex_params~ : UInt64 = 0UL,
+) -> UInt64 {
   ignore(file_name)
   ignore(desired_access)
   ignore(share_mode)
@@ -324,16 +479,40 @@ pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfilefromappw>
 #cfg(platform="windows")
-pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : @Win32Runtime.OwnedHandle) -> UInt64 {
+pub fn create_file_from_app(
+  file_name : String,
+  desired_access : UInt32,
+  share_mode : UInt32,
+  creation_disposition : UInt32,
+  flags_and_attributes : UInt32,
+  security_attributes~ : UInt64 = 0UL,
+  template_file? : @Win32Runtime.OwnedHandle,
+) -> UInt64 {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
   defer @Win32Runtime.keep_alive_handle_opt(template_file)
-  create_file_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, security_attributes, creation_disposition, flags_and_attributes, @Win32Runtime.owned_handle_raw_opt(template_file))
+  create_file_from_app_w(
+    @Win32Runtime.wide_cstr_ptr(file_name_w),
+    desired_access,
+    share_mode,
+    security_attributes,
+    creation_disposition,
+    flags_and_attributes,
+    @Win32Runtime.owned_handle_raw_opt(template_file),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : @Win32Runtime.OwnedHandle) -> UInt64 {
+pub fn create_file_from_app(
+  file_name : String,
+  desired_access : UInt32,
+  share_mode : UInt32,
+  creation_disposition : UInt32,
+  flags_and_attributes : UInt32,
+  security_attributes~ : UInt64 = 0UL,
+  template_file? : @Win32Runtime.OwnedHandle,
+) -> UInt64 {
   ignore(file_name)
   ignore(desired_access)
   ignore(share_mode)
@@ -351,16 +530,36 @@ pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_m
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp>
 #cfg(platform="windows")
-pub fn create_file_mapping_from_app(file : @Win32Runtime.OwnedHandle, page_protection : UInt32, maximum_size : UInt64, security_attributes? : UInt64 = 0UL, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_file_mapping_from_app(
+  file : @Win32Runtime.OwnedHandle,
+  page_protection : UInt32,
+  maximum_size : UInt64,
+  security_attributes~ : UInt64 = 0UL,
+  name? : String,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(file)
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
-  @Win32Runtime.OwnedHandle::from_raw_checked(create_file_mapping_from_app_sys(file.raw(), security_attributes, page_protection, maximum_size, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
+  @Win32Runtime.OwnedHandle::from_raw_checked(
+    create_file_mapping_from_app_sys(
+      file.raw(),
+      security_attributes,
+      page_protection,
+      maximum_size,
+      @Win32Runtime.wide_cstr_ptr_opt(name_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_file_mapping_from_app(file : @Win32Runtime.OwnedHandle, page_protection : UInt32, maximum_size : UInt64, security_attributes? : UInt64 = 0UL, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_file_mapping_from_app(
+  file : @Win32Runtime.OwnedHandle,
+  page_protection : UInt32,
+  maximum_size : UInt64,
+  security_attributes~ : UInt64 = 0UL,
+  name? : String,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(file)
   ignore(security_attributes)
   ignore(page_protection)
@@ -394,15 +593,28 @@ pub fn delete_file_from_app(file_name : String) -> Bool {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-getfileattributesexfromappw>
 #cfg(platform="windows")
-pub fn get_file_attributes_ex_from_app(file_name : String, info_level_id : Int32, file_information : UInt64) -> Bool {
+pub fn get_file_attributes_ex_from_app(
+  file_name : String,
+  info_level_id : Int32,
+  file_information : UInt64,
+) -> Bool {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  get_file_attributes_ex_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), info_level_id, file_information) != 0
+  get_file_attributes_ex_from_app_w(
+    @Win32Runtime.wide_cstr_ptr(file_name_w),
+    info_level_id,
+    file_information,
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_attributes_ex_from_app(file_name : String, info_level_id : Int32, file_information : UInt64) -> Bool {
+pub fn get_file_attributes_ex_from_app(
+  file_name : String,
+  info_level_id : Int32,
+  file_information : UInt64,
+) -> Bool {
   ignore(file_name)
   ignore(info_level_id)
   ignore(file_information)
@@ -415,17 +627,27 @@ pub fn get_file_attributes_ex_from_app(file_name : String, info_level_id : Int32
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-movefilefromappw>
 #cfg(platform="windows")
-pub fn move_file_from_app(existing_file_name : String, new_file_name : String) -> Bool {
+pub fn move_file_from_app(
+  existing_file_name : String,
+  new_file_name : String,
+) -> Bool {
   let existing_file_name_w = @Win32Runtime.to_wide_cstr(existing_file_name)
   defer @Win32Runtime.keep_alive(existing_file_name_w)
   let new_file_name_w = @Win32Runtime.to_wide_cstr(new_file_name)
   defer @Win32Runtime.keep_alive(new_file_name_w)
-  move_file_from_app_w(@Win32Runtime.wide_cstr_ptr(existing_file_name_w), @Win32Runtime.wide_cstr_ptr(new_file_name_w)) != 0
+  move_file_from_app_w(
+    @Win32Runtime.wide_cstr_ptr(existing_file_name_w),
+    @Win32Runtime.wide_cstr_ptr(new_file_name_w),
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn move_file_from_app(existing_file_name : String, new_file_name : String) -> Bool {
+pub fn move_file_from_app(
+  existing_file_name : String,
+  new_file_name : String,
+) -> Bool {
   ignore(existing_file_name)
   ignore(new_file_name)
   false
@@ -456,19 +678,39 @@ pub fn remove_directory_from_app(path_name : String) -> Bool {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-replacefilefromappw>
 #cfg(platform="windows")
-pub fn replace_file_from_app(replaced_file_name : String, replacement_file_name : String, backup_file_name? : String, replace_flags? : UInt32 = 0U) -> Bool {
+pub fn replace_file_from_app(
+  replaced_file_name : String,
+  replacement_file_name : String,
+  backup_file_name? : String,
+  replace_flags~ : UInt32 = 0U,
+) -> Bool {
   let replaced_file_name_w = @Win32Runtime.to_wide_cstr(replaced_file_name)
   defer @Win32Runtime.keep_alive(replaced_file_name_w)
-  let replacement_file_name_w = @Win32Runtime.to_wide_cstr(replacement_file_name)
+  let replacement_file_name_w = @Win32Runtime.to_wide_cstr(
+    replacement_file_name,
+  )
   defer @Win32Runtime.keep_alive(replacement_file_name_w)
   let backup_file_name_w = backup_file_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(backup_file_name_w)
-  replace_file_from_app_w(@Win32Runtime.wide_cstr_ptr(replaced_file_name_w), @Win32Runtime.wide_cstr_ptr(replacement_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(backup_file_name_w), replace_flags, 0UL, 0UL) != 0
+  replace_file_from_app_w(
+    @Win32Runtime.wide_cstr_ptr(replaced_file_name_w),
+    @Win32Runtime.wide_cstr_ptr(replacement_file_name_w),
+    @Win32Runtime.wide_cstr_ptr_opt(backup_file_name_w),
+    replace_flags,
+    0UL,
+    0UL,
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn replace_file_from_app(replaced_file_name : String, replacement_file_name : String, backup_file_name? : String, replace_flags? : UInt32 = 0U) -> Bool {
+pub fn replace_file_from_app(
+  replaced_file_name : String,
+  replacement_file_name : String,
+  backup_file_name? : String,
+  replace_flags~ : UInt32 = 0U,
+) -> Bool {
   ignore(replaced_file_name)
   ignore(replacement_file_name)
   ignore(backup_file_name)
@@ -482,15 +724,25 @@ pub fn replace_file_from_app(replaced_file_name : String, replacement_file_name 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-setfileattributesfromappw>
 #cfg(platform="windows")
-pub fn set_file_attributes_from_app(file_name : String, file_attributes : UInt32) -> Bool {
+pub fn set_file_attributes_from_app(
+  file_name : String,
+  file_attributes : UInt32,
+) -> Bool {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  set_file_attributes_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), file_attributes) != 0
+  set_file_attributes_from_app_w(
+    @Win32Runtime.wide_cstr_ptr(file_name_w),
+    file_attributes,
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_file_attributes_from_app(file_name : String, file_attributes : UInt32) -> Bool {
+pub fn set_file_attributes_from_app(
+  file_name : String,
+  file_attributes : UInt32,
+) -> Bool {
   ignore(file_name)
   ignore(file_attributes)
   false
@@ -499,7 +751,12 @@ pub fn set_file_attributes_from_app(file_name : String, file_attributes : UInt32
 ///|
 #cfg(platform="windows")
 #borrow(old_protection)
-extern "C" fn virtual_protect_from_app_out_ffi(address : UInt64, size : UInt64, new_protection : UInt32, old_protection : FixedArray[Byte]) -> Int32 = "VirtualProtectFromApp"
+extern "C" fn virtual_protect_from_app_out_ffi(
+  address : UInt64,
+  size : UInt64,
+  new_protection : UInt32,
+  old_protection : FixedArray[Byte],
+) -> Int32 = "VirtualProtectFromApp"
 
 ///|
 /// `VirtualProtectFromApp` (`api-ms-win-core-memory-l1-1-3.dll`), idiomatic form of the raw `virtual_protect_from_app_sys`.
@@ -509,18 +766,29 @@ extern "C" fn virtual_protect_from_app_out_ffi(address : UInt64, size : UInt64, 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectfromapp>
 #cfg(platform="windows")
-pub fn virtual_protect_from_app(address : UInt64, size : UInt64, new_protection : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn virtual_protect_from_app(
+  address : UInt64,
+  size : UInt64,
+  new_protection : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let old_protection_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(virtual_protect_from_app_out_ffi(address, size, new_protection, old_protection_out))
+  @Win32Runtime.check_win32_bool(
+    virtual_protect_from_app_out_ffi(
+      address, size, new_protection, old_protection_out,
+    ),
+  )
   @Win32Runtime.read_u32_le_fixed(old_protection_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn virtual_protect_from_app(address : UInt64, size : UInt64, new_protection : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn virtual_protect_from_app(
+  address : UInt64,
+  size : UInt64,
+  new_protection : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(address)
   ignore(size)
   ignore(new_protection)
   @Win32Runtime.raise_not_implemented()
 }
-

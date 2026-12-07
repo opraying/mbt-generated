@@ -9,17 +9,19 @@ pub const WIN32_PACKAGE : String = "Ktmw32"
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
 /// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
-pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 
 ///|
 /// Win32 API `CommitComplete` (`ktmw32.dll`).
@@ -28,7 +30,10 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitcomplete>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
-pub extern "C" fn commit_complete_sys(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "CommitComplete"
+pub extern "C" fn commit_complete_sys(
+  enlistment_handle : UInt64,
+  tm_virtual_clock : Bytes,
+) -> Int32 = "CommitComplete"
 
 ///|
 /// Win32 API `CommitEnlistment` (`ktmw32.dll`).
@@ -37,7 +42,10 @@ pub extern "C" fn commit_complete_sys(enlistment_handle : UInt64, tm_virtual_clo
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitenlistment>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
-pub extern "C" fn commit_enlistment_sys(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "CommitEnlistment"
+pub extern "C" fn commit_enlistment_sys(
+  enlistment_handle : UInt64,
+  tm_virtual_clock : Bytes,
+) -> Int32 = "CommitEnlistment"
 
 ///|
 /// Win32 API `CommitTransaction` (`ktmw32.dll`).
@@ -51,7 +59,9 @@ pub extern "C" fn commit_transaction_sys(transaction_handle : UInt64) -> Int32 =
 /// Requests that the specified transaction be committed. (CommitTransactionAsync)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-committransactionasync>
 #cfg(platform="windows")
-pub extern "C" fn commit_transaction_async_sys(transaction_handle : UInt64) -> Int32 = "CommitTransactionAsync"
+pub extern "C" fn commit_transaction_async_sys(
+  transaction_handle : UInt64,
+) -> Int32 = "CommitTransactionAsync"
 
 ///|
 /// Win32 API `CreateTransaction` (`ktmw32.dll`).
@@ -61,7 +71,15 @@ pub extern "C" fn commit_transaction_async_sys(transaction_handle : UInt64) -> I
 /// - `description`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransaction>
 #cfg(platform="windows")
-pub extern "C" fn create_transaction_sys(lp_transaction_attributes : UInt64, uow : UInt64, create_options : UInt32, isolation_level : UInt32, isolation_flags : UInt32, timeout : UInt32, description : UInt64) -> UInt64 = "CreateTransaction"
+pub extern "C" fn create_transaction_sys(
+  lp_transaction_attributes : UInt64,
+  uow : UInt64,
+  create_options : UInt32,
+  isolation_level : UInt32,
+  isolation_flags : UInt32,
+  timeout : UInt32,
+  description : UInt64,
+) -> UInt64 = "CreateTransaction"
 
 ///|
 /// Win32 API `CreateTransactionManager` (`ktmw32.dll`).
@@ -70,7 +88,12 @@ pub extern "C" fn create_transaction_sys(lp_transaction_attributes : UInt64, uow
 /// - `log_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransactionmanager>
 #cfg(platform="windows")
-pub extern "C" fn create_transaction_manager_sys(lp_transaction_attributes : UInt64, log_file_name : UInt64, create_options : UInt32, commit_strength : UInt32) -> UInt64 = "CreateTransactionManager"
+pub extern "C" fn create_transaction_manager_sys(
+  lp_transaction_attributes : UInt64,
+  log_file_name : UInt64,
+  create_options : UInt32,
+  commit_strength : UInt32,
+) -> UInt64 = "CreateTransactionManager"
 
 ///|
 /// Win32 API `GetTransactionId` (`ktmw32.dll`).
@@ -79,7 +102,10 @@ pub extern "C" fn create_transaction_manager_sys(lp_transaction_attributes : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionid>
 #cfg(platform="windows")
 #borrow(transaction_id)
-pub extern "C" fn get_transaction_id_sys(transaction_handle : UInt64, transaction_id : Bytes) -> Int32 = "GetTransactionId"
+pub extern "C" fn get_transaction_id_sys(
+  transaction_handle : UInt64,
+  transaction_id : Bytes,
+) -> Int32 = "GetTransactionId"
 
 ///|
 /// Win32 API `GetTransactionManagerId` (`ktmw32.dll`).
@@ -88,7 +114,10 @@ pub extern "C" fn get_transaction_id_sys(transaction_handle : UInt64, transactio
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionmanagerid>
 #cfg(platform="windows")
 #borrow(transaction_manager_id)
-pub extern "C" fn get_transaction_manager_id_sys(transaction_manager_handle : UInt64, transaction_manager_id : Bytes) -> Int32 = "GetTransactionManagerId"
+pub extern "C" fn get_transaction_manager_id_sys(
+  transaction_manager_handle : UInt64,
+  transaction_manager_id : Bytes,
+) -> Int32 = "GetTransactionManagerId"
 
 ///|
 /// Win32 API `OpenTransaction` (`ktmw32.dll`).
@@ -97,7 +126,10 @@ pub extern "C" fn get_transaction_manager_id_sys(transaction_manager_handle : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransaction>
 #cfg(platform="windows")
 #borrow(transaction_id)
-pub extern "C" fn open_transaction_sys(dw_desired_access : UInt32, transaction_id : Bytes) -> UInt64 = "OpenTransaction"
+pub extern "C" fn open_transaction_sys(
+  dw_desired_access : UInt32,
+  transaction_id : Bytes,
+) -> UInt64 = "OpenTransaction"
 
 ///|
 /// Win32 API `OpenTransactionManager` (`ktmw32.dll`).
@@ -105,7 +137,11 @@ pub extern "C" fn open_transaction_sys(dw_desired_access : UInt32, transaction_i
 /// - `log_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransactionmanager>
 #cfg(platform="windows")
-pub extern "C" fn open_transaction_manager_sys(log_file_name : UInt64, desired_access : UInt32, open_options : UInt32) -> UInt64 = "OpenTransactionManager"
+pub extern "C" fn open_transaction_manager_sys(
+  log_file_name : UInt64,
+  desired_access : UInt32,
+  open_options : UInt32,
+) -> UInt64 = "OpenTransactionManager"
 
 ///|
 /// Win32 API `PrepareComplete` (`ktmw32.dll`).
@@ -114,7 +150,10 @@ pub extern "C" fn open_transaction_manager_sys(log_file_name : UInt64, desired_a
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-preparecomplete>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
-pub extern "C" fn prepare_complete_sys(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "PrepareComplete"
+pub extern "C" fn prepare_complete_sys(
+  enlistment_handle : UInt64,
+  tm_virtual_clock : Bytes,
+) -> Int32 = "PrepareComplete"
 
 ///|
 /// Win32 API `PrepareEnlistment` (`ktmw32.dll`).
@@ -123,7 +162,10 @@ pub extern "C" fn prepare_complete_sys(enlistment_handle : UInt64, tm_virtual_cl
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-prepareenlistment>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
-pub extern "C" fn prepare_enlistment_sys(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "PrepareEnlistment"
+pub extern "C" fn prepare_enlistment_sys(
+  enlistment_handle : UInt64,
+  tm_virtual_clock : Bytes,
+) -> Int32 = "PrepareEnlistment"
 
 ///|
 /// Win32 API `RecoverEnlistment` (`ktmw32.dll`).
@@ -131,21 +173,28 @@ pub extern "C" fn prepare_enlistment_sys(enlistment_handle : UInt64, tm_virtual_
 /// - `enlistment_key`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverenlistment>
 #cfg(platform="windows")
-pub extern "C" fn recover_enlistment_sys(enlistment_handle : UInt64, enlistment_key : UInt64) -> Int32 = "RecoverEnlistment"
+pub extern "C" fn recover_enlistment_sys(
+  enlistment_handle : UInt64,
+  enlistment_key : UInt64,
+) -> Int32 = "RecoverEnlistment"
 
 ///|
 /// Win32 API `RecoverResourceManager` (`ktmw32.dll`).
 /// Recovers a resource manager's state from its log file.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverresourcemanager>
 #cfg(platform="windows")
-pub extern "C" fn recover_resource_manager_sys(resource_manager_handle : UInt64) -> Int32 = "RecoverResourceManager"
+pub extern "C" fn recover_resource_manager_sys(
+  resource_manager_handle : UInt64,
+) -> Int32 = "RecoverResourceManager"
 
 ///|
 /// Win32 API `RecoverTransactionManager` (`ktmw32.dll`).
 /// Recovers a transaction manager's state from its log file.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recovertransactionmanager>
 #cfg(platform="windows")
-pub extern "C" fn recover_transaction_manager_sys(transaction_manager_handle : UInt64) -> Int32 = "RecoverTransactionManager"
+pub extern "C" fn recover_transaction_manager_sys(
+  transaction_manager_handle : UInt64,
+) -> Int32 = "RecoverTransactionManager"
 
 ///|
 /// Win32 API `RollbackComplete` (`ktmw32.dll`).
@@ -154,7 +203,10 @@ pub extern "C" fn recover_transaction_manager_sys(transaction_manager_handle : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackcomplete>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
-pub extern "C" fn rollback_complete_sys(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "RollbackComplete"
+pub extern "C" fn rollback_complete_sys(
+  enlistment_handle : UInt64,
+  tm_virtual_clock : Bytes,
+) -> Int32 = "RollbackComplete"
 
 ///|
 /// Win32 API `RollbackEnlistment` (`ktmw32.dll`).
@@ -163,21 +215,28 @@ pub extern "C" fn rollback_complete_sys(enlistment_handle : UInt64, tm_virtual_c
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackenlistment>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
-pub extern "C" fn rollback_enlistment_sys(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "RollbackEnlistment"
+pub extern "C" fn rollback_enlistment_sys(
+  enlistment_handle : UInt64,
+  tm_virtual_clock : Bytes,
+) -> Int32 = "RollbackEnlistment"
 
 ///|
 /// Win32 API `RollbackTransaction` (`ktmw32.dll`).
 /// Requests that the specified transaction be rolled back.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransaction>
 #cfg(platform="windows")
-pub extern "C" fn rollback_transaction_sys(transaction_handle : UInt64) -> Int32 = "RollbackTransaction"
+pub extern "C" fn rollback_transaction_sys(
+  transaction_handle : UInt64,
+) -> Int32 = "RollbackTransaction"
 
 ///|
 /// Win32 API `RollbackTransactionAsync` (`ktmw32.dll`).
 /// Requests that the specified transaction be rolled back. This function returns asynchronously.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransactionasync>
 #cfg(platform="windows")
-pub extern "C" fn rollback_transaction_async_sys(transaction_handle : UInt64) -> Int32 = "RollbackTransactionAsync"
+pub extern "C" fn rollback_transaction_async_sys(
+  transaction_handle : UInt64,
+) -> Int32 = "RollbackTransactionAsync"
 
 ///|
 /// Win32 API `SetTransactionInformation` (`ktmw32.dll`).
@@ -185,7 +244,13 @@ pub extern "C" fn rollback_transaction_async_sys(transaction_handle : UInt64) ->
 /// - `description`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-settransactioninformation>
 #cfg(platform="windows")
-pub extern "C" fn set_transaction_information_sys(transaction_handle : UInt64, isolation_level : UInt32, isolation_flags : UInt32, timeout : UInt32, description : UInt64) -> Int32 = "SetTransactionInformation"
+pub extern "C" fn set_transaction_information_sys(
+  transaction_handle : UInt64,
+  isolation_level : UInt32,
+  isolation_flags : UInt32,
+  timeout : UInt32,
+  description : UInt64,
+) -> Int32 = "SetTransactionInformation"
 
 ///|
 /// `CommitComplete` (`ktmw32.dll`), idiomatic form of the raw `commit_complete_sys`.
@@ -194,14 +259,22 @@ pub extern "C" fn set_transaction_information_sys(transaction_handle : UInt64, i
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitcomplete>
 #cfg(platform="windows")
-pub fn commit_complete(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn commit_complete(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(enlistment_handle)
-  @Win32Runtime.check_win32_bool(commit_complete_sys(enlistment_handle.raw(), tm_virtual_clock))
+  @Win32Runtime.check_win32_bool(
+    commit_complete_sys(enlistment_handle.raw(), tm_virtual_clock),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn commit_complete(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn commit_complete(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enlistment_handle)
   ignore(tm_virtual_clock)
   @Win32Runtime.raise_not_implemented()
@@ -214,14 +287,22 @@ pub fn commit_complete(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitenlistment>
 #cfg(platform="windows")
-pub fn commit_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn commit_enlistment(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(enlistment_handle)
-  @Win32Runtime.check_win32_bool(commit_enlistment_sys(enlistment_handle.raw(), tm_virtual_clock))
+  @Win32Runtime.check_win32_bool(
+    commit_enlistment_sys(enlistment_handle.raw(), tm_virtual_clock),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn commit_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn commit_enlistment(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enlistment_handle)
   ignore(tm_virtual_clock)
   @Win32Runtime.raise_not_implemented()
@@ -234,14 +315,20 @@ pub fn commit_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtu
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-committransaction>
 #cfg(platform="windows")
-pub fn commit_transaction(transaction_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn commit_transaction(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(transaction_handle)
-  @Win32Runtime.check_win32_bool(commit_transaction_sys(transaction_handle.raw()))
+  @Win32Runtime.check_win32_bool(
+    commit_transaction_sys(transaction_handle.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn commit_transaction(transaction_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn commit_transaction(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(transaction_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -253,14 +340,20 @@ pub fn commit_transaction(transaction_handle : @Win32Runtime.OwnedHandle) -> Uni
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-committransactionasync>
 #cfg(platform="windows")
-pub fn commit_transaction_async(transaction_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn commit_transaction_async(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(transaction_handle)
-  @Win32Runtime.check_win32_bool(commit_transaction_async_sys(transaction_handle.raw()))
+  @Win32Runtime.check_win32_bool(
+    commit_transaction_async_sys(transaction_handle.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn commit_transaction_async(transaction_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn commit_transaction_async(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(transaction_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -272,15 +365,41 @@ pub fn commit_transaction_async(transaction_handle : @Win32Runtime.OwnedHandle) 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransaction>
 #cfg(platform="windows")
-pub fn create_transaction(create_options : UInt32, isolation_level : UInt32, timeout : UInt32, transaction_attributes? : UInt64 = 0UL, uow? : UInt64 = 0UL, isolation_flags? : UInt32 = 0U, description? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_transaction(
+  create_options : UInt32,
+  isolation_level : UInt32,
+  timeout : UInt32,
+  transaction_attributes~ : UInt64 = 0UL,
+  uow~ : UInt64 = 0UL,
+  isolation_flags~ : UInt32 = 0U,
+  description? : String,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   let description_w = description.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(description_w)
-  @Win32Runtime.OwnedHandle::from_raw_checked(create_transaction_sys(transaction_attributes, uow, create_options, isolation_level, isolation_flags, timeout, @Win32Runtime.wide_cstr_ptr_opt(description_w)))
+  @Win32Runtime.OwnedHandle::from_raw_checked(
+    create_transaction_sys(
+      transaction_attributes,
+      uow,
+      create_options,
+      isolation_level,
+      isolation_flags,
+      timeout,
+      @Win32Runtime.wide_cstr_ptr_opt(description_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_transaction(create_options : UInt32, isolation_level : UInt32, timeout : UInt32, transaction_attributes? : UInt64 = 0UL, uow? : UInt64 = 0UL, isolation_flags? : UInt32 = 0U, description? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_transaction(
+  create_options : UInt32,
+  isolation_level : UInt32,
+  timeout : UInt32,
+  transaction_attributes~ : UInt64 = 0UL,
+  uow~ : UInt64 = 0UL,
+  isolation_flags~ : UInt32 = 0U,
+  description? : String,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(transaction_attributes)
   ignore(uow)
   ignore(create_options)
@@ -298,15 +417,32 @@ pub fn create_transaction(create_options : UInt32, isolation_level : UInt32, tim
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransactionmanager>
 #cfg(platform="windows")
-pub fn create_transaction_manager(transaction_attributes : UInt64, log_file_name : String, create_options : UInt32, commit_strength : UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_transaction_manager(
+  transaction_attributes : UInt64,
+  log_file_name : String,
+  create_options : UInt32,
+  commit_strength : UInt32,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   let log_file_name_w = @Win32Runtime.to_wide_cstr(log_file_name)
   defer @Win32Runtime.keep_alive(log_file_name_w)
-  @Win32Runtime.OwnedHandle::from_raw_checked(create_transaction_manager_sys(transaction_attributes, @Win32Runtime.wide_cstr_ptr(log_file_name_w), create_options, commit_strength))
+  @Win32Runtime.OwnedHandle::from_raw_checked(
+    create_transaction_manager_sys(
+      transaction_attributes,
+      @Win32Runtime.wide_cstr_ptr(log_file_name_w),
+      create_options,
+      commit_strength,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_transaction_manager(transaction_attributes : UInt64, log_file_name : String, create_options : UInt32, commit_strength : UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_transaction_manager(
+  transaction_attributes : UInt64,
+  log_file_name : String,
+  create_options : UInt32,
+  commit_strength : UInt32,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(transaction_attributes)
   ignore(log_file_name)
   ignore(create_options)
@@ -321,14 +457,22 @@ pub fn create_transaction_manager(transaction_attributes : UInt64, log_file_name
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionid>
 #cfg(platform="windows")
-pub fn get_transaction_id(transaction_handle : @Win32Runtime.OwnedHandle, transaction_id : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_transaction_id(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+  transaction_id : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(transaction_handle)
-  @Win32Runtime.check_win32_bool(get_transaction_id_sys(transaction_handle.raw(), transaction_id))
+  @Win32Runtime.check_win32_bool(
+    get_transaction_id_sys(transaction_handle.raw(), transaction_id),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_transaction_id(transaction_handle : @Win32Runtime.OwnedHandle, transaction_id : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_transaction_id(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+  transaction_id : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(transaction_handle)
   ignore(transaction_id)
   @Win32Runtime.raise_not_implemented()
@@ -341,14 +485,25 @@ pub fn get_transaction_id(transaction_handle : @Win32Runtime.OwnedHandle, transa
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionmanagerid>
 #cfg(platform="windows")
-pub fn get_transaction_manager_id(transaction_manager_handle : @Win32Runtime.OwnedHandle, transaction_manager_id : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_transaction_manager_id(
+  transaction_manager_handle : @Win32Runtime.OwnedHandle,
+  transaction_manager_id : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(transaction_manager_handle)
-  @Win32Runtime.check_win32_bool(get_transaction_manager_id_sys(transaction_manager_handle.raw(), transaction_manager_id))
+  @Win32Runtime.check_win32_bool(
+    get_transaction_manager_id_sys(
+      transaction_manager_handle.raw(),
+      transaction_manager_id,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_transaction_manager_id(transaction_manager_handle : @Win32Runtime.OwnedHandle, transaction_manager_id : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_transaction_manager_id(
+  transaction_manager_handle : @Win32Runtime.OwnedHandle,
+  transaction_manager_id : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(transaction_manager_handle)
   ignore(transaction_manager_id)
   @Win32Runtime.raise_not_implemented()
@@ -361,13 +516,21 @@ pub fn get_transaction_manager_id(transaction_manager_handle : @Win32Runtime.Own
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransaction>
 #cfg(platform="windows")
-pub fn open_transaction(desired_access : UInt32, transaction_id : Bytes) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.OwnedHandle::from_raw_checked(open_transaction_sys(desired_access, transaction_id))
+pub fn open_transaction(
+  desired_access : UInt32,
+  transaction_id : Bytes,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.OwnedHandle::from_raw_checked(
+    open_transaction_sys(desired_access, transaction_id),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_transaction(desired_access : UInt32, transaction_id : Bytes) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn open_transaction(
+  desired_access : UInt32,
+  transaction_id : Bytes,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(desired_access)
   ignore(transaction_id)
   @Win32Runtime.raise_not_implemented()
@@ -380,15 +543,29 @@ pub fn open_transaction(desired_access : UInt32, transaction_id : Bytes) -> @Win
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransactionmanager>
 #cfg(platform="windows")
-pub fn open_transaction_manager(log_file_name : String, desired_access : UInt32, open_options : UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn open_transaction_manager(
+  log_file_name : String,
+  desired_access : UInt32,
+  open_options : UInt32,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   let log_file_name_w = @Win32Runtime.to_wide_cstr(log_file_name)
   defer @Win32Runtime.keep_alive(log_file_name_w)
-  @Win32Runtime.OwnedHandle::from_raw_checked(open_transaction_manager_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w), desired_access, open_options))
+  @Win32Runtime.OwnedHandle::from_raw_checked(
+    open_transaction_manager_sys(
+      @Win32Runtime.wide_cstr_ptr(log_file_name_w),
+      desired_access,
+      open_options,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_transaction_manager(log_file_name : String, desired_access : UInt32, open_options : UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn open_transaction_manager(
+  log_file_name : String,
+  desired_access : UInt32,
+  open_options : UInt32,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(log_file_name)
   ignore(desired_access)
   ignore(open_options)
@@ -402,14 +579,22 @@ pub fn open_transaction_manager(log_file_name : String, desired_access : UInt32,
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-preparecomplete>
 #cfg(platform="windows")
-pub fn prepare_complete(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn prepare_complete(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(enlistment_handle)
-  @Win32Runtime.check_win32_bool(prepare_complete_sys(enlistment_handle.raw(), tm_virtual_clock))
+  @Win32Runtime.check_win32_bool(
+    prepare_complete_sys(enlistment_handle.raw(), tm_virtual_clock),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn prepare_complete(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn prepare_complete(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enlistment_handle)
   ignore(tm_virtual_clock)
   @Win32Runtime.raise_not_implemented()
@@ -422,14 +607,22 @@ pub fn prepare_complete(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtua
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-prepareenlistment>
 #cfg(platform="windows")
-pub fn prepare_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn prepare_enlistment(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(enlistment_handle)
-  @Win32Runtime.check_win32_bool(prepare_enlistment_sys(enlistment_handle.raw(), tm_virtual_clock))
+  @Win32Runtime.check_win32_bool(
+    prepare_enlistment_sys(enlistment_handle.raw(), tm_virtual_clock),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn prepare_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn prepare_enlistment(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enlistment_handle)
   ignore(tm_virtual_clock)
   @Win32Runtime.raise_not_implemented()
@@ -442,14 +635,22 @@ pub fn prepare_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virt
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverenlistment>
 #cfg(platform="windows")
-pub fn recover_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, enlistment_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn recover_enlistment(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  enlistment_key : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(enlistment_handle)
-  @Win32Runtime.check_win32_bool(recover_enlistment_sys(enlistment_handle.raw(), enlistment_key))
+  @Win32Runtime.check_win32_bool(
+    recover_enlistment_sys(enlistment_handle.raw(), enlistment_key),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn recover_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, enlistment_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn recover_enlistment(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  enlistment_key : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enlistment_handle)
   ignore(enlistment_key)
   @Win32Runtime.raise_not_implemented()
@@ -462,14 +663,20 @@ pub fn recover_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, enlistm
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverresourcemanager>
 #cfg(platform="windows")
-pub fn recover_resource_manager(resource_manager_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn recover_resource_manager(
+  resource_manager_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(resource_manager_handle)
-  @Win32Runtime.check_win32_bool(recover_resource_manager_sys(resource_manager_handle.raw()))
+  @Win32Runtime.check_win32_bool(
+    recover_resource_manager_sys(resource_manager_handle.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn recover_resource_manager(resource_manager_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn recover_resource_manager(
+  resource_manager_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(resource_manager_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -481,14 +688,20 @@ pub fn recover_resource_manager(resource_manager_handle : @Win32Runtime.OwnedHan
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recovertransactionmanager>
 #cfg(platform="windows")
-pub fn recover_transaction_manager(transaction_manager_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn recover_transaction_manager(
+  transaction_manager_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(transaction_manager_handle)
-  @Win32Runtime.check_win32_bool(recover_transaction_manager_sys(transaction_manager_handle.raw()))
+  @Win32Runtime.check_win32_bool(
+    recover_transaction_manager_sys(transaction_manager_handle.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn recover_transaction_manager(transaction_manager_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn recover_transaction_manager(
+  transaction_manager_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(transaction_manager_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -500,14 +713,22 @@ pub fn recover_transaction_manager(transaction_manager_handle : @Win32Runtime.Ow
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackcomplete>
 #cfg(platform="windows")
-pub fn rollback_complete(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rollback_complete(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(enlistment_handle)
-  @Win32Runtime.check_win32_bool(rollback_complete_sys(enlistment_handle.raw(), tm_virtual_clock))
+  @Win32Runtime.check_win32_bool(
+    rollback_complete_sys(enlistment_handle.raw(), tm_virtual_clock),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rollback_complete(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rollback_complete(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enlistment_handle)
   ignore(tm_virtual_clock)
   @Win32Runtime.raise_not_implemented()
@@ -520,14 +741,22 @@ pub fn rollback_complete(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtu
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackenlistment>
 #cfg(platform="windows")
-pub fn rollback_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rollback_enlistment(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(enlistment_handle)
-  @Win32Runtime.check_win32_bool(rollback_enlistment_sys(enlistment_handle.raw(), tm_virtual_clock))
+  @Win32Runtime.check_win32_bool(
+    rollback_enlistment_sys(enlistment_handle.raw(), tm_virtual_clock),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rollback_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, tm_virtual_clock : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rollback_enlistment(
+  enlistment_handle : @Win32Runtime.OwnedHandle,
+  tm_virtual_clock : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enlistment_handle)
   ignore(tm_virtual_clock)
   @Win32Runtime.raise_not_implemented()
@@ -540,14 +769,20 @@ pub fn rollback_enlistment(enlistment_handle : @Win32Runtime.OwnedHandle, tm_vir
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransaction>
 #cfg(platform="windows")
-pub fn rollback_transaction(transaction_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rollback_transaction(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(transaction_handle)
-  @Win32Runtime.check_win32_bool(rollback_transaction_sys(transaction_handle.raw()))
+  @Win32Runtime.check_win32_bool(
+    rollback_transaction_sys(transaction_handle.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rollback_transaction(transaction_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rollback_transaction(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(transaction_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -559,14 +794,20 @@ pub fn rollback_transaction(transaction_handle : @Win32Runtime.OwnedHandle) -> U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransactionasync>
 #cfg(platform="windows")
-pub fn rollback_transaction_async(transaction_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rollback_transaction_async(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(transaction_handle)
-  @Win32Runtime.check_win32_bool(rollback_transaction_async_sys(transaction_handle.raw()))
+  @Win32Runtime.check_win32_bool(
+    rollback_transaction_async_sys(transaction_handle.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rollback_transaction_async(transaction_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rollback_transaction_async(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(transaction_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -578,16 +819,36 @@ pub fn rollback_transaction_async(transaction_handle : @Win32Runtime.OwnedHandle
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-settransactioninformation>
 #cfg(platform="windows")
-pub fn set_transaction_information(transaction_handle : @Win32Runtime.OwnedHandle, isolation_level : UInt32, timeout : UInt32, isolation_flags? : UInt32 = 0U, description? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_transaction_information(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+  isolation_level : UInt32,
+  timeout : UInt32,
+  isolation_flags~ : UInt32 = 0U,
+  description? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(transaction_handle)
   let description_w = description.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(description_w)
-  @Win32Runtime.check_win32_bool(set_transaction_information_sys(transaction_handle.raw(), isolation_level, isolation_flags, timeout, @Win32Runtime.wide_cstr_ptr_opt(description_w)))
+  @Win32Runtime.check_win32_bool(
+    set_transaction_information_sys(
+      transaction_handle.raw(),
+      isolation_level,
+      isolation_flags,
+      timeout,
+      @Win32Runtime.wide_cstr_ptr_opt(description_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_transaction_information(transaction_handle : @Win32Runtime.OwnedHandle, isolation_level : UInt32, timeout : UInt32, isolation_flags? : UInt32 = 0U, description? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_transaction_information(
+  transaction_handle : @Win32Runtime.OwnedHandle,
+  isolation_level : UInt32,
+  timeout : UInt32,
+  isolation_flags~ : UInt32 = 0U,
+  description? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(transaction_handle)
   ignore(isolation_level)
   ignore(isolation_flags)
@@ -595,4 +856,3 @@ pub fn set_transaction_information(transaction_handle : @Win32Runtime.OwnedHandl
   ignore(description)
   @Win32Runtime.raise_not_implemented()
 }
-

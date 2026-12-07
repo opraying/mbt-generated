@@ -14,7 +14,11 @@ pub const WIN32_PACKAGE : String = "Lmat"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmat/nf-lmat-netschedulejobadd>
 #cfg(platform="windows")
 #borrow(job_id)
-pub extern "C" fn net_schedule_job_add(servername : UInt64, buffer : UInt64, job_id : Bytes) -> UInt32 = "NetScheduleJobAdd"
+pub extern "C" fn net_schedule_job_add(
+  servername : UInt64,
+  buffer : UInt64,
+  job_id : Bytes,
+) -> UInt32 = "NetScheduleJobAdd"
 
 ///|
 /// Win32 API `NetScheduleJobDel` (`NETAPI32.dll`).
@@ -22,7 +26,11 @@ pub extern "C" fn net_schedule_job_add(servername : UInt64, buffer : UInt64, job
 /// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmat/nf-lmat-netschedulejobdel>
 #cfg(platform="windows")
-pub extern "C" fn net_schedule_job_del(servername : UInt64, min_job_id : UInt32, max_job_id : UInt32) -> UInt32 = "NetScheduleJobDel"
+pub extern "C" fn net_schedule_job_del(
+  servername : UInt64,
+  min_job_id : UInt32,
+  max_job_id : UInt32,
+) -> UInt32 = "NetScheduleJobDel"
 
 ///|
 /// Win32 API `NetScheduleJobEnum` (`NETAPI32.dll`).
@@ -35,7 +43,14 @@ pub extern "C" fn net_schedule_job_del(servername : UInt64, min_job_id : UInt32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmat/nf-lmat-netschedulejobenum>
 #cfg(platform="windows")
 #borrow(pointer_to_buffer, entries_read, total_entries, resume_handle)
-pub extern "C" fn net_schedule_job_enum(servername : UInt64, pointer_to_buffer : Bytes, preffered_maximum_length : UInt32, entries_read : Bytes, total_entries : Bytes, resume_handle : Bytes) -> UInt32 = "NetScheduleJobEnum"
+pub extern "C" fn net_schedule_job_enum(
+  servername : UInt64,
+  pointer_to_buffer : Bytes,
+  preffered_maximum_length : UInt32,
+  entries_read : Bytes,
+  total_entries : Bytes,
+  resume_handle : Bytes,
+) -> UInt32 = "NetScheduleJobEnum"
 
 ///|
 /// Win32 API `NetScheduleJobGetInfo` (`NETAPI32.dll`).
@@ -45,5 +60,8 @@ pub extern "C" fn net_schedule_job_enum(servername : UInt64, pointer_to_buffer :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmat/nf-lmat-netschedulejobgetinfo>
 #cfg(platform="windows")
 #borrow(pointer_to_buffer)
-pub extern "C" fn net_schedule_job_get_info(servername : UInt64, job_id : UInt32, pointer_to_buffer : Bytes) -> UInt32 = "NetScheduleJobGetInfo"
-
+pub extern "C" fn net_schedule_job_get_info(
+  servername : UInt64,
+  job_id : UInt32,
+  pointer_to_buffer : Bytes,
+) -> UInt32 = "NetScheduleJobGetInfo"

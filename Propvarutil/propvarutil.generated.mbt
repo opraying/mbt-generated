@@ -9,472 +9,621 @@ pub const WIN32_PACKAGE : String = "Propvarutil"
 /// `sizeof(FILETIME)` (x64 bytes).
 /// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
-pub const SIZEOF_FILETIME : Int = 8
+pub const SIZEOF_FILETIME : Int32 = 8
+
 ///|
 /// `sizeof(ITEMIDLIST)` (x64 bytes).
 /// Contains a list of item identifiers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-itemidlist>
-pub const SIZEOF_ITEMIDLIST : Int = 3
+pub const SIZEOF_ITEMIDLIST : Int32 = 3
+
 ///|
 /// `sizeof(PROPVARIANT)` (x64 bytes).
 /// The PROPVARIANT structure is used in the ReadMultiple and WriteMultiple methods of IPropertyStorage to define the type tag and the value of a property in a property set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propidlbase/ns-propidlbase-propvariant>
-pub const SIZEOF_PROPVARIANT : Int = 24
+pub const SIZEOF_PROPVARIANT : Int32 = 24
+
 ///|
 /// `sizeof(SERIALIZEDPROPERTYVALUE)` (x64 bytes).
 /// A range of memory of arbitrary type that represents a serialized PROPVARIANT structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propidl/ns-propidl-serializedpropertyvalue>
-pub const SIZEOF_SERIALIZEDPROPERTYVALUE : Int = 8
+pub const SIZEOF_SERIALIZEDPROPERTYVALUE : Int32 = 8
+
 ///|
 /// `sizeof(STRRET)` (x64 bytes).
 /// Contains strings returned from the IShellFolder interface methods.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-strret>
-pub const SIZEOF_STRRET : Int = 272
+pub const SIZEOF_STRRET : Int32 = 272
+
 ///|
 /// `sizeof(VARIANT)` (x64 bytes).
 /// VARIANTARG describes arguments passed within DISPPARAMS, and VARIANT to specify variant data that cannot be passed by reference.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-variant>
-pub const SIZEOF_VARIANT : Int = 24
+pub const SIZEOF_VARIANT : Int32 = 24
 
 ///|
 /// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwLowDateTime : Int = 0
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
 ///|
 /// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwHighDateTime : Int = 4
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
 ///|
 /// `offsetof(ITEMIDLIST, mkid)` (x64 bytes).
-pub const OFF_ITEMIDLIST_mkid : Int = 0
+pub const OFF_ITEMIDLIST_mkid : Int32 = 0
+
 ///|
 /// `offsetof(PROPVARIANT, Anonymous)` (x64 bytes).
-pub const OFF_PROPVARIANT_Anonymous : Int = 0
+pub const OFF_PROPVARIANT_Anonymous : Int32 = 0
+
 ///|
 /// `offsetof(PROPVARIANT, decVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_decVal : Int = 0
+pub const OFF_PROPVARIANT_decVal : Int32 = 0
+
 ///|
 /// `offsetof(PROPVARIANT, vt)` (x64 bytes).
-pub const OFF_PROPVARIANT_vt : Int = 0
+pub const OFF_PROPVARIANT_vt : Int32 = 0
+
 ///|
 /// `offsetof(PROPVARIANT, wReserved1)` (x64 bytes).
-pub const OFF_PROPVARIANT_wReserved1 : Int = 2
+pub const OFF_PROPVARIANT_wReserved1 : Int32 = 2
+
 ///|
 /// `offsetof(PROPVARIANT, wReserved2)` (x64 bytes).
-pub const OFF_PROPVARIANT_wReserved2 : Int = 4
+pub const OFF_PROPVARIANT_wReserved2 : Int32 = 4
+
 ///|
 /// `offsetof(PROPVARIANT, wReserved3)` (x64 bytes).
-pub const OFF_PROPVARIANT_wReserved3 : Int = 6
+pub const OFF_PROPVARIANT_wReserved3 : Int32 = 6
+
 ///|
 /// `offsetof(PROPVARIANT, __OBSOLETE__VARIANT_BOOL)` (x64 bytes).
-pub const OFF_PROPVARIANT___OBSOLETE__VARIANT_BOOL : Int = 8
+pub const OFF_PROPVARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, bVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_bVal : Int = 8
+pub const OFF_PROPVARIANT_bVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, blob)` (x64 bytes).
-pub const OFF_PROPVARIANT_blob : Int = 8
+pub const OFF_PROPVARIANT_blob : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, boolVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_boolVal : Int = 8
+pub const OFF_PROPVARIANT_boolVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, bstrVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_bstrVal : Int = 8
+pub const OFF_PROPVARIANT_bstrVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, bstrblobVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_bstrblobVal : Int = 8
+pub const OFF_PROPVARIANT_bstrblobVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_cVal : Int = 8
+pub const OFF_PROPVARIANT_cVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cabool)` (x64 bytes).
-pub const OFF_PROPVARIANT_cabool : Int = 8
+pub const OFF_PROPVARIANT_cabool : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cabstr)` (x64 bytes).
-pub const OFF_PROPVARIANT_cabstr : Int = 8
+pub const OFF_PROPVARIANT_cabstr : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cabstrblob)` (x64 bytes).
-pub const OFF_PROPVARIANT_cabstrblob : Int = 8
+pub const OFF_PROPVARIANT_cabstrblob : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cac)` (x64 bytes).
-pub const OFF_PROPVARIANT_cac : Int = 8
+pub const OFF_PROPVARIANT_cac : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, caclipdata)` (x64 bytes).
-pub const OFF_PROPVARIANT_caclipdata : Int = 8
+pub const OFF_PROPVARIANT_caclipdata : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cacy)` (x64 bytes).
-pub const OFF_PROPVARIANT_cacy : Int = 8
+pub const OFF_PROPVARIANT_cacy : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cadate)` (x64 bytes).
-pub const OFF_PROPVARIANT_cadate : Int = 8
+pub const OFF_PROPVARIANT_cadate : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cadbl)` (x64 bytes).
-pub const OFF_PROPVARIANT_cadbl : Int = 8
+pub const OFF_PROPVARIANT_cadbl : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cafiletime)` (x64 bytes).
-pub const OFF_PROPVARIANT_cafiletime : Int = 8
+pub const OFF_PROPVARIANT_cafiletime : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, caflt)` (x64 bytes).
-pub const OFF_PROPVARIANT_caflt : Int = 8
+pub const OFF_PROPVARIANT_caflt : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cah)` (x64 bytes).
-pub const OFF_PROPVARIANT_cah : Int = 8
+pub const OFF_PROPVARIANT_cah : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cai)` (x64 bytes).
-pub const OFF_PROPVARIANT_cai : Int = 8
+pub const OFF_PROPVARIANT_cai : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cal)` (x64 bytes).
-pub const OFF_PROPVARIANT_cal : Int = 8
+pub const OFF_PROPVARIANT_cal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, calpstr)` (x64 bytes).
-pub const OFF_PROPVARIANT_calpstr : Int = 8
+pub const OFF_PROPVARIANT_calpstr : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, calpwstr)` (x64 bytes).
-pub const OFF_PROPVARIANT_calpwstr : Int = 8
+pub const OFF_PROPVARIANT_calpwstr : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, capropvar)` (x64 bytes).
-pub const OFF_PROPVARIANT_capropvar : Int = 8
+pub const OFF_PROPVARIANT_capropvar : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cascode)` (x64 bytes).
-pub const OFF_PROPVARIANT_cascode : Int = 8
+pub const OFF_PROPVARIANT_cascode : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, caub)` (x64 bytes).
-pub const OFF_PROPVARIANT_caub : Int = 8
+pub const OFF_PROPVARIANT_caub : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cauh)` (x64 bytes).
-pub const OFF_PROPVARIANT_cauh : Int = 8
+pub const OFF_PROPVARIANT_cauh : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, caui)` (x64 bytes).
-pub const OFF_PROPVARIANT_caui : Int = 8
+pub const OFF_PROPVARIANT_caui : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, caul)` (x64 bytes).
-pub const OFF_PROPVARIANT_caul : Int = 8
+pub const OFF_PROPVARIANT_caul : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cauuid)` (x64 bytes).
-pub const OFF_PROPVARIANT_cauuid : Int = 8
+pub const OFF_PROPVARIANT_cauuid : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, cyVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_cyVal : Int = 8
+pub const OFF_PROPVARIANT_cyVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, date)` (x64 bytes).
-pub const OFF_PROPVARIANT_date : Int = 8
+pub const OFF_PROPVARIANT_date : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, dblVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_dblVal : Int = 8
+pub const OFF_PROPVARIANT_dblVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, filetime)` (x64 bytes).
-pub const OFF_PROPVARIANT_filetime : Int = 8
+pub const OFF_PROPVARIANT_filetime : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, fltVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_fltVal : Int = 8
+pub const OFF_PROPVARIANT_fltVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, hVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_hVal : Int = 8
+pub const OFF_PROPVARIANT_hVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, iVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_iVal : Int = 8
+pub const OFF_PROPVARIANT_iVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, intVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_intVal : Int = 8
+pub const OFF_PROPVARIANT_intVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, lVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_lVal : Int = 8
+pub const OFF_PROPVARIANT_lVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pStorage)` (x64 bytes).
-pub const OFF_PROPVARIANT_pStorage : Int = 8
+pub const OFF_PROPVARIANT_pStorage : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pStream)` (x64 bytes).
-pub const OFF_PROPVARIANT_pStream : Int = 8
+pub const OFF_PROPVARIANT_pStream : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pVersionedStream)` (x64 bytes).
-pub const OFF_PROPVARIANT_pVersionedStream : Int = 8
+pub const OFF_PROPVARIANT_pVersionedStream : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, parray)` (x64 bytes).
-pub const OFF_PROPVARIANT_parray : Int = 8
+pub const OFF_PROPVARIANT_parray : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pbVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pbVal : Int = 8
+pub const OFF_PROPVARIANT_pbVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pboolVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pboolVal : Int = 8
+pub const OFF_PROPVARIANT_pboolVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pbstrVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pbstrVal : Int = 8
+pub const OFF_PROPVARIANT_pbstrVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pcVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pcVal : Int = 8
+pub const OFF_PROPVARIANT_pcVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pclipdata)` (x64 bytes).
-pub const OFF_PROPVARIANT_pclipdata : Int = 8
+pub const OFF_PROPVARIANT_pclipdata : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pcyVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pcyVal : Int = 8
+pub const OFF_PROPVARIANT_pcyVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pdate)` (x64 bytes).
-pub const OFF_PROPVARIANT_pdate : Int = 8
+pub const OFF_PROPVARIANT_pdate : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pdblVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pdblVal : Int = 8
+pub const OFF_PROPVARIANT_pdblVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pdecVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pdecVal : Int = 8
+pub const OFF_PROPVARIANT_pdecVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pdispVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pdispVal : Int = 8
+pub const OFF_PROPVARIANT_pdispVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pfltVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pfltVal : Int = 8
+pub const OFF_PROPVARIANT_pfltVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, piVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_piVal : Int = 8
+pub const OFF_PROPVARIANT_piVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pintVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pintVal : Int = 8
+pub const OFF_PROPVARIANT_pintVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, plVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_plVal : Int = 8
+pub const OFF_PROPVARIANT_plVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pparray)` (x64 bytes).
-pub const OFF_PROPVARIANT_pparray : Int = 8
+pub const OFF_PROPVARIANT_pparray : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, ppdispVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_ppdispVal : Int = 8
+pub const OFF_PROPVARIANT_ppdispVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, ppunkVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_ppunkVal : Int = 8
+pub const OFF_PROPVARIANT_ppunkVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pscode)` (x64 bytes).
-pub const OFF_PROPVARIANT_pscode : Int = 8
+pub const OFF_PROPVARIANT_pscode : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pszVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pszVal : Int = 8
+pub const OFF_PROPVARIANT_pszVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, puiVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_puiVal : Int = 8
+pub const OFF_PROPVARIANT_puiVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, puintVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_puintVal : Int = 8
+pub const OFF_PROPVARIANT_puintVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pulVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pulVal : Int = 8
+pub const OFF_PROPVARIANT_pulVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, punkVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_punkVal : Int = 8
+pub const OFF_PROPVARIANT_punkVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, puuid)` (x64 bytes).
-pub const OFF_PROPVARIANT_puuid : Int = 8
+pub const OFF_PROPVARIANT_puuid : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pvarVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pvarVal : Int = 8
+pub const OFF_PROPVARIANT_pvarVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, pwszVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_pwszVal : Int = 8
+pub const OFF_PROPVARIANT_pwszVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, scode)` (x64 bytes).
-pub const OFF_PROPVARIANT_scode : Int = 8
+pub const OFF_PROPVARIANT_scode : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, uhVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_uhVal : Int = 8
+pub const OFF_PROPVARIANT_uhVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, uiVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_uiVal : Int = 8
+pub const OFF_PROPVARIANT_uiVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, uintVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_uintVal : Int = 8
+pub const OFF_PROPVARIANT_uintVal : Int32 = 8
+
 ///|
 /// `offsetof(PROPVARIANT, ulVal)` (x64 bytes).
-pub const OFF_PROPVARIANT_ulVal : Int = 8
+pub const OFF_PROPVARIANT_ulVal : Int32 = 8
+
 ///|
 /// `offsetof(SERIALIZEDPROPERTYVALUE, dwType)` (x64 bytes).
-pub const OFF_SERIALIZEDPROPERTYVALUE_dwType : Int = 0
+pub const OFF_SERIALIZEDPROPERTYVALUE_dwType : Int32 = 0
+
 ///|
 /// `offsetof(SERIALIZEDPROPERTYVALUE, rgb)` (x64 bytes).
-pub const OFF_SERIALIZEDPROPERTYVALUE_rgb : Int = 4
+pub const OFF_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 4
+
 ///|
 /// `offsetof(STRRET, uType)` (x64 bytes).
-pub const OFF_STRRET_uType : Int = 0
+pub const OFF_STRRET_uType : Int32 = 0
+
 ///|
 /// `offsetof(STRRET, Anonymous)` (x64 bytes).
-pub const OFF_STRRET_Anonymous : Int = 8
+pub const OFF_STRRET_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(STRRET, cStr)` (x64 bytes).
-pub const OFF_STRRET_cStr : Int = 8
+pub const OFF_STRRET_cStr : Int32 = 8
+
 ///|
 /// `offsetof(STRRET, pOleStr)` (x64 bytes).
-pub const OFF_STRRET_pOleStr : Int = 8
+pub const OFF_STRRET_pOleStr : Int32 = 8
+
 ///|
 /// `offsetof(STRRET, uOffset)` (x64 bytes).
-pub const OFF_STRRET_uOffset : Int = 8
+pub const OFF_STRRET_uOffset : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, Anonymous)` (x64 bytes).
-pub const OFF_VARIANT_Anonymous : Int = 0
+pub const OFF_VARIANT_Anonymous : Int32 = 0
+
 ///|
 /// `offsetof(VARIANT, decVal)` (x64 bytes).
-pub const OFF_VARIANT_decVal : Int = 0
+pub const OFF_VARIANT_decVal : Int32 = 0
+
 ///|
 /// `offsetof(VARIANT, vt)` (x64 bytes).
-pub const OFF_VARIANT_vt : Int = 0
+pub const OFF_VARIANT_vt : Int32 = 0
+
 ///|
 /// `offsetof(VARIANT, wReserved1)` (x64 bytes).
-pub const OFF_VARIANT_wReserved1 : Int = 2
+pub const OFF_VARIANT_wReserved1 : Int32 = 2
+
 ///|
 /// `offsetof(VARIANT, wReserved2)` (x64 bytes).
-pub const OFF_VARIANT_wReserved2 : Int = 4
+pub const OFF_VARIANT_wReserved2 : Int32 = 4
+
 ///|
 /// `offsetof(VARIANT, wReserved3)` (x64 bytes).
-pub const OFF_VARIANT_wReserved3 : Int = 6
+pub const OFF_VARIANT_wReserved3 : Int32 = 6
+
 ///|
 /// `offsetof(VARIANT, __OBSOLETE__VARIANT_BOOL)` (x64 bytes).
-pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int = 8
+pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, __OBSOLETE__VARIANT_PBOOL)` (x64 bytes).
-pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int = 8
+pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, bVal)` (x64 bytes).
-pub const OFF_VARIANT_bVal : Int = 8
+pub const OFF_VARIANT_bVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, boolVal)` (x64 bytes).
-pub const OFF_VARIANT_boolVal : Int = 8
+pub const OFF_VARIANT_boolVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, bstrVal)` (x64 bytes).
-pub const OFF_VARIANT_bstrVal : Int = 8
+pub const OFF_VARIANT_bstrVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, byref)` (x64 bytes).
-pub const OFF_VARIANT_byref : Int = 8
+pub const OFF_VARIANT_byref : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, cVal)` (x64 bytes).
-pub const OFF_VARIANT_cVal : Int = 8
+pub const OFF_VARIANT_cVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, cyVal)` (x64 bytes).
-pub const OFF_VARIANT_cyVal : Int = 8
+pub const OFF_VARIANT_cyVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, date)` (x64 bytes).
-pub const OFF_VARIANT_date : Int = 8
+pub const OFF_VARIANT_date : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, dblVal)` (x64 bytes).
-pub const OFF_VARIANT_dblVal : Int = 8
+pub const OFF_VARIANT_dblVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, fltVal)` (x64 bytes).
-pub const OFF_VARIANT_fltVal : Int = 8
+pub const OFF_VARIANT_fltVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, iVal)` (x64 bytes).
-pub const OFF_VARIANT_iVal : Int = 8
+pub const OFF_VARIANT_iVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, intVal)` (x64 bytes).
-pub const OFF_VARIANT_intVal : Int = 8
+pub const OFF_VARIANT_intVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, lVal)` (x64 bytes).
-pub const OFF_VARIANT_lVal : Int = 8
+pub const OFF_VARIANT_lVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, llVal)` (x64 bytes).
-pub const OFF_VARIANT_llVal : Int = 8
+pub const OFF_VARIANT_llVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, parray)` (x64 bytes).
-pub const OFF_VARIANT_parray : Int = 8
+pub const OFF_VARIANT_parray : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pbVal)` (x64 bytes).
-pub const OFF_VARIANT_pbVal : Int = 8
+pub const OFF_VARIANT_pbVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pboolVal)` (x64 bytes).
-pub const OFF_VARIANT_pboolVal : Int = 8
+pub const OFF_VARIANT_pboolVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pbstrVal)` (x64 bytes).
-pub const OFF_VARIANT_pbstrVal : Int = 8
+pub const OFF_VARIANT_pbstrVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pcVal)` (x64 bytes).
-pub const OFF_VARIANT_pcVal : Int = 8
+pub const OFF_VARIANT_pcVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pcyVal)` (x64 bytes).
-pub const OFF_VARIANT_pcyVal : Int = 8
+pub const OFF_VARIANT_pcyVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdate)` (x64 bytes).
-pub const OFF_VARIANT_pdate : Int = 8
+pub const OFF_VARIANT_pdate : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdblVal)` (x64 bytes).
-pub const OFF_VARIANT_pdblVal : Int = 8
+pub const OFF_VARIANT_pdblVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdecVal)` (x64 bytes).
-pub const OFF_VARIANT_pdecVal : Int = 8
+pub const OFF_VARIANT_pdecVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdispVal)` (x64 bytes).
-pub const OFF_VARIANT_pdispVal : Int = 8
+pub const OFF_VARIANT_pdispVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pfltVal)` (x64 bytes).
-pub const OFF_VARIANT_pfltVal : Int = 8
+pub const OFF_VARIANT_pfltVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, piVal)` (x64 bytes).
-pub const OFF_VARIANT_piVal : Int = 8
+pub const OFF_VARIANT_piVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pintVal)` (x64 bytes).
-pub const OFF_VARIANT_pintVal : Int = 8
+pub const OFF_VARIANT_pintVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, plVal)` (x64 bytes).
-pub const OFF_VARIANT_plVal : Int = 8
+pub const OFF_VARIANT_plVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pllVal)` (x64 bytes).
-pub const OFF_VARIANT_pllVal : Int = 8
+pub const OFF_VARIANT_pllVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pparray)` (x64 bytes).
-pub const OFF_VARIANT_pparray : Int = 8
+pub const OFF_VARIANT_pparray : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ppdispVal)` (x64 bytes).
-pub const OFF_VARIANT_ppdispVal : Int = 8
+pub const OFF_VARIANT_ppdispVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ppunkVal)` (x64 bytes).
-pub const OFF_VARIANT_ppunkVal : Int = 8
+pub const OFF_VARIANT_ppunkVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pscode)` (x64 bytes).
-pub const OFF_VARIANT_pscode : Int = 8
+pub const OFF_VARIANT_pscode : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, puiVal)` (x64 bytes).
-pub const OFF_VARIANT_puiVal : Int = 8
+pub const OFF_VARIANT_puiVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, puintVal)` (x64 bytes).
-pub const OFF_VARIANT_puintVal : Int = 8
+pub const OFF_VARIANT_puintVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pulVal)` (x64 bytes).
-pub const OFF_VARIANT_pulVal : Int = 8
+pub const OFF_VARIANT_pulVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pullVal)` (x64 bytes).
-pub const OFF_VARIANT_pullVal : Int = 8
+pub const OFF_VARIANT_pullVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, punkVal)` (x64 bytes).
-pub const OFF_VARIANT_punkVal : Int = 8
+pub const OFF_VARIANT_punkVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pvRecord)` (x64 bytes).
-pub const OFF_VARIANT_pvRecord : Int = 8
+pub const OFF_VARIANT_pvRecord : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pvarVal)` (x64 bytes).
-pub const OFF_VARIANT_pvarVal : Int = 8
+pub const OFF_VARIANT_pvarVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, scode)` (x64 bytes).
-pub const OFF_VARIANT_scode : Int = 8
+pub const OFF_VARIANT_scode : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, uiVal)` (x64 bytes).
-pub const OFF_VARIANT_uiVal : Int = 8
+pub const OFF_VARIANT_uiVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, uintVal)` (x64 bytes).
-pub const OFF_VARIANT_uintVal : Int = 8
+pub const OFF_VARIANT_uintVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ulVal)` (x64 bytes).
-pub const OFF_VARIANT_ulVal : Int = 8
+pub const OFF_VARIANT_ulVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ullVal)` (x64 bytes).
-pub const OFF_VARIANT_ullVal : Int = 8
+pub const OFF_VARIANT_ullVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pRecInfo)` (x64 bytes).
-pub const OFF_VARIANT_pRecInfo : Int = 16
+pub const OFF_VARIANT_pRecInfo : Int32 = 16
 
 ///|
 /// Fixed inline array length of `SERIALIZEDPROPERTYVALUE.rgb`.
-pub const LEN_SERIALIZEDPROPERTYVALUE_rgb : Int = 1
+pub const LEN_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 1
+
 ///|
 /// Element byte size of `SERIALIZEDPROPERTYVALUE.rgb`.
-pub const ELEM_SIZE_SERIALIZEDPROPERTYVALUE_rgb : Int = 1
+pub const ELEM_SIZE_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 1
+
 ///|
 /// Fixed inline array length of `STRRET.cStr`.
-pub const LEN_STRRET_cStr : Int = 260
+pub const LEN_STRRET_cStr : Int32 = 260
+
 ///|
 /// Element byte size of `STRRET.cStr`.
-pub const ELEM_SIZE_STRRET_cStr : Int = 1
+pub const ELEM_SIZE_STRRET_cStr : Int32 = 1
 
 ///|
 /// Win32 API `ClearPropVariantArray` (`PROPSYS.dll`).
@@ -483,7 +632,10 @@ pub const ELEM_SIZE_STRRET_cStr : Int = 1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-clearpropvariantarray>
 #cfg(platform="windows")
 #borrow(rg_prop_var)
-pub extern "C" fn clear_prop_variant_array(rg_prop_var : Bytes, c_vars : UInt32) -> Unit = "ClearPropVariantArray"
+pub extern "C" fn clear_prop_variant_array(
+  rg_prop_var : Bytes,
+  c_vars : UInt32,
+) -> Unit = "ClearPropVariantArray"
 
 ///|
 /// Win32 API `ClearVariantArray` (`PROPSYS.dll`).
@@ -502,7 +654,11 @@ pub extern "C" fn clear_variant_array(pvars : Bytes, cvars : UInt32) -> Unit = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfrombooleanvector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_boolean_vector(prgf : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromBooleanVector"
+pub extern "C" fn init_prop_variant_from_boolean_vector(
+  prgf : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromBooleanVector"
 
 ///|
 /// Win32 API `InitPropVariantFromBuffer` (`PROPSYS.dll`).
@@ -512,7 +668,11 @@ pub extern "C" fn init_prop_variant_from_boolean_vector(prgf : UInt64, c_elems :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfrombuffer>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_buffer(pv : UInt64, cb : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromBuffer"
+pub extern "C" fn init_prop_variant_from_buffer(
+  pv : UInt64,
+  cb : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromBuffer"
 
 ///|
 /// Win32 API `InitPropVariantFromCLSID` (`PROPSYS.dll`).
@@ -522,7 +682,10 @@ pub extern "C" fn init_prop_variant_from_buffer(pv : UInt64, cb : UInt32, ppropv
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromclsid>
 #cfg(platform="windows")
 #borrow(clsid, ppropvar)
-pub extern "C" fn init_prop_variant_from_clsid(clsid : Bytes, ppropvar : Bytes) -> Int32 = "InitPropVariantFromCLSID"
+pub extern "C" fn init_prop_variant_from_clsid(
+  clsid : Bytes,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromCLSID"
 
 ///|
 /// Win32 API `InitPropVariantFromDoubleVector` (`PROPSYS.dll`).
@@ -532,7 +695,11 @@ pub extern "C" fn init_prop_variant_from_clsid(clsid : Bytes, ppropvar : Bytes) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromdoublevector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_double_vector(prgn : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromDoubleVector"
+pub extern "C" fn init_prop_variant_from_double_vector(
+  prgn : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromDoubleVector"
 
 ///|
 /// Win32 API `InitPropVariantFromFileTime` (`PROPSYS.dll`).
@@ -542,7 +709,10 @@ pub extern "C" fn init_prop_variant_from_double_vector(prgn : UInt64, c_elems : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromfiletime>
 #cfg(platform="windows")
 #borrow(pft_in, ppropvar)
-pub extern "C" fn init_prop_variant_from_file_time(pft_in : Bytes, ppropvar : Bytes) -> Int32 = "InitPropVariantFromFileTime"
+pub extern "C" fn init_prop_variant_from_file_time(
+  pft_in : Bytes,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromFileTime"
 
 ///|
 /// Win32 API `InitPropVariantFromFileTimeVector` (`PROPSYS.dll`).
@@ -552,7 +722,11 @@ pub extern "C" fn init_prop_variant_from_file_time(pft_in : Bytes, ppropvar : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromfiletimevector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_file_time_vector(prgft : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromFileTimeVector"
+pub extern "C" fn init_prop_variant_from_file_time_vector(
+  prgft : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromFileTimeVector"
 
 ///|
 /// Win32 API `InitPropVariantFromGUIDAsString` (`PROPSYS.dll`).
@@ -562,7 +736,10 @@ pub extern "C" fn init_prop_variant_from_file_time_vector(prgft : UInt64, c_elem
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromguidasstring>
 #cfg(platform="windows")
 #borrow(guid, ppropvar)
-pub extern "C" fn init_prop_variant_from_guid_as_string(guid : Bytes, ppropvar : Bytes) -> Int32 = "InitPropVariantFromGUIDAsString"
+pub extern "C" fn init_prop_variant_from_guid_as_string(
+  guid : Bytes,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromGUIDAsString"
 
 ///|
 /// Win32 API `InitPropVariantFromInt16Vector` (`PROPSYS.dll`).
@@ -572,7 +749,11 @@ pub extern "C" fn init_prop_variant_from_guid_as_string(guid : Bytes, ppropvar :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromint16vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_int16_vector(prgn : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromInt16Vector"
+pub extern "C" fn init_prop_variant_from_int16_vector(
+  prgn : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromInt16Vector"
 
 ///|
 /// Win32 API `InitPropVariantFromInt32Vector` (`PROPSYS.dll`).
@@ -582,7 +763,11 @@ pub extern "C" fn init_prop_variant_from_int16_vector(prgn : UInt64, c_elems : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromint32vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_int32_vector(prgn : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromInt32Vector"
+pub extern "C" fn init_prop_variant_from_int32_vector(
+  prgn : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromInt32Vector"
 
 ///|
 /// Win32 API `InitPropVariantFromInt64Vector` (`PROPSYS.dll`).
@@ -592,7 +777,11 @@ pub extern "C" fn init_prop_variant_from_int32_vector(prgn : UInt64, c_elems : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromint64vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_int64_vector(prgn : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromInt64Vector"
+pub extern "C" fn init_prop_variant_from_int64_vector(
+  prgn : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromInt64Vector"
 
 ///|
 /// Win32 API `InitPropVariantFromPropVariantVectorElem` (`PROPSYS.dll`).
@@ -602,7 +791,11 @@ pub extern "C" fn init_prop_variant_from_int64_vector(prgn : UInt64, c_elems : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfrompropvariantvectorelem>
 #cfg(platform="windows")
 #borrow(propvar_in, ppropvar)
-pub extern "C" fn init_prop_variant_from_prop_variant_vector_elem(propvar_in : Bytes, i_elem : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromPropVariantVectorElem"
+pub extern "C" fn init_prop_variant_from_prop_variant_vector_elem(
+  propvar_in : Bytes,
+  i_elem : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromPropVariantVectorElem"
 
 ///|
 /// Win32 API `InitPropVariantFromResource` (`PROPSYS.dll`).
@@ -611,7 +804,11 @@ pub extern "C" fn init_prop_variant_from_prop_variant_vector_elem(propvar_in : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromresource>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_resource(hinst : UInt64, id : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromResource"
+pub extern "C" fn init_prop_variant_from_resource(
+  hinst : UInt64,
+  id : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromResource"
 
 ///|
 /// Win32 API `InitPropVariantFromStrRet` (`PROPSYS.dll`).
@@ -622,7 +819,11 @@ pub extern "C" fn init_prop_variant_from_resource(hinst : UInt64, id : UInt32, p
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromstrret>
 #cfg(platform="windows")
 #borrow(pstrret, ppropvar)
-pub extern "C" fn init_prop_variant_from_str_ret(pstrret : Bytes, pidl : UInt64, ppropvar : Bytes) -> Int32 = "InitPropVariantFromStrRet"
+pub extern "C" fn init_prop_variant_from_str_ret(
+  pstrret : Bytes,
+  pidl : UInt64,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromStrRet"
 
 ///|
 /// Win32 API `InitPropVariantFromStringAsVector` (`PROPSYS.dll`).
@@ -632,7 +833,10 @@ pub extern "C" fn init_prop_variant_from_str_ret(pstrret : Bytes, pidl : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromstringasvector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_string_as_vector(psz : UInt64, ppropvar : Bytes) -> Int32 = "InitPropVariantFromStringAsVector"
+pub extern "C" fn init_prop_variant_from_string_as_vector(
+  psz : UInt64,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromStringAsVector"
 
 ///|
 /// Win32 API `InitPropVariantFromStringVector` (`PROPSYS.dll`).
@@ -642,7 +846,11 @@ pub extern "C" fn init_prop_variant_from_string_as_vector(psz : UInt64, ppropvar
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromstringvector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_string_vector(prgsz : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromStringVector"
+pub extern "C" fn init_prop_variant_from_string_vector(
+  prgsz : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromStringVector"
 
 ///|
 /// Win32 API `InitPropVariantFromUInt16Vector` (`PROPSYS.dll`).
@@ -652,7 +860,11 @@ pub extern "C" fn init_prop_variant_from_string_vector(prgsz : UInt64, c_elems :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromuint16vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_u_int16_vector(prgn : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromUInt16Vector"
+pub extern "C" fn init_prop_variant_from_u_int16_vector(
+  prgn : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromUInt16Vector"
 
 ///|
 /// Win32 API `InitPropVariantFromUInt32Vector` (`PROPSYS.dll`).
@@ -662,7 +874,11 @@ pub extern "C" fn init_prop_variant_from_u_int16_vector(prgn : UInt64, c_elems :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromuint32vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_u_int32_vector(prgn : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromUInt32Vector"
+pub extern "C" fn init_prop_variant_from_u_int32_vector(
+  prgn : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromUInt32Vector"
 
 ///|
 /// Win32 API `InitPropVariantFromUInt64Vector` (`PROPSYS.dll`).
@@ -672,7 +888,11 @@ pub extern "C" fn init_prop_variant_from_u_int32_vector(prgn : UInt64, c_elems :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromuint64vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
-pub extern "C" fn init_prop_variant_from_u_int64_vector(prgn : UInt64, c_elems : UInt32, ppropvar : Bytes) -> Int32 = "InitPropVariantFromUInt64Vector"
+pub extern "C" fn init_prop_variant_from_u_int64_vector(
+  prgn : UInt64,
+  c_elems : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "InitPropVariantFromUInt64Vector"
 
 ///|
 /// Win32 API `InitPropVariantVectorFromPropVariant` (`PROPSYS.dll`).
@@ -682,7 +902,10 @@ pub extern "C" fn init_prop_variant_from_u_int64_vector(prgn : UInt64, c_elems :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantvectorfrompropvariant>
 #cfg(platform="windows")
 #borrow(propvar_single, ppropvar_vector)
-pub extern "C" fn init_prop_variant_vector_from_prop_variant(propvar_single : Bytes, ppropvar_vector : Bytes) -> Int32 = "InitPropVariantVectorFromPropVariant"
+pub extern "C" fn init_prop_variant_vector_from_prop_variant(
+  propvar_single : Bytes,
+  ppropvar_vector : Bytes,
+) -> Int32 = "InitPropVariantVectorFromPropVariant"
 
 ///|
 /// Win32 API `InitVariantFromBooleanArray` (`PROPSYS.dll`).
@@ -692,7 +915,11 @@ pub extern "C" fn init_prop_variant_vector_from_prop_variant(propvar_single : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfrombooleanarray>
 #cfg(platform="windows")
 #borrow(prgf, pvar)
-pub extern "C" fn init_variant_from_boolean_array(prgf : Bytes, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromBooleanArray"
+pub extern "C" fn init_variant_from_boolean_array(
+  prgf : Bytes,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromBooleanArray"
 
 ///|
 /// Win32 API `InitVariantFromBuffer` (`PROPSYS.dll`).
@@ -702,7 +929,11 @@ pub extern "C" fn init_variant_from_boolean_array(prgf : Bytes, c_elems : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfrombuffer>
 #cfg(platform="windows")
 #borrow(pvar)
-pub extern "C" fn init_variant_from_buffer(pv : UInt64, cb : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromBuffer"
+pub extern "C" fn init_variant_from_buffer(
+  pv : UInt64,
+  cb : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromBuffer"
 
 ///|
 /// Win32 API `InitVariantFromDoubleArray` (`PROPSYS.dll`).
@@ -712,7 +943,11 @@ pub extern "C" fn init_variant_from_buffer(pv : UInt64, cb : UInt32, pvar : Byte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromdoublearray>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
-pub extern "C" fn init_variant_from_double_array(prgn : Bytes, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromDoubleArray"
+pub extern "C" fn init_variant_from_double_array(
+  prgn : Bytes,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromDoubleArray"
 
 ///|
 /// Win32 API `InitVariantFromFileTime` (`PROPSYS.dll`).
@@ -722,7 +957,10 @@ pub extern "C" fn init_variant_from_double_array(prgn : Bytes, c_elems : UInt32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromfiletime>
 #cfg(platform="windows")
 #borrow(pft, pvar)
-pub extern "C" fn init_variant_from_file_time(pft : Bytes, pvar : Bytes) -> Int32 = "InitVariantFromFileTime"
+pub extern "C" fn init_variant_from_file_time(
+  pft : Bytes,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromFileTime"
 
 ///|
 /// Win32 API `InitVariantFromFileTimeArray` (`PROPSYS.dll`).
@@ -732,7 +970,11 @@ pub extern "C" fn init_variant_from_file_time(pft : Bytes, pvar : Bytes) -> Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromfiletimearray>
 #cfg(platform="windows")
 #borrow(pvar)
-pub extern "C" fn init_variant_from_file_time_array(prgft : UInt64, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromFileTimeArray"
+pub extern "C" fn init_variant_from_file_time_array(
+  prgft : UInt64,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromFileTimeArray"
 
 ///|
 /// Win32 API `InitVariantFromGUIDAsString` (`PROPSYS.dll`).
@@ -742,7 +984,10 @@ pub extern "C" fn init_variant_from_file_time_array(prgft : UInt64, c_elems : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromguidasstring>
 #cfg(platform="windows")
 #borrow(guid, pvar)
-pub extern "C" fn init_variant_from_guid_as_string(guid : Bytes, pvar : Bytes) -> Int32 = "InitVariantFromGUIDAsString"
+pub extern "C" fn init_variant_from_guid_as_string(
+  guid : Bytes,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromGUIDAsString"
 
 ///|
 /// Win32 API `InitVariantFromInt16Array` (`PROPSYS.dll`).
@@ -752,7 +997,11 @@ pub extern "C" fn init_variant_from_guid_as_string(guid : Bytes, pvar : Bytes) -
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromint16array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
-pub extern "C" fn init_variant_from_int16_array(prgn : Bytes, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromInt16Array"
+pub extern "C" fn init_variant_from_int16_array(
+  prgn : Bytes,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromInt16Array"
 
 ///|
 /// Win32 API `InitVariantFromInt32Array` (`PROPSYS.dll`).
@@ -762,7 +1011,11 @@ pub extern "C" fn init_variant_from_int16_array(prgn : Bytes, c_elems : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromint32array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
-pub extern "C" fn init_variant_from_int32_array(prgn : Bytes, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromInt32Array"
+pub extern "C" fn init_variant_from_int32_array(
+  prgn : Bytes,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromInt32Array"
 
 ///|
 /// Win32 API `InitVariantFromInt64Array` (`PROPSYS.dll`).
@@ -772,7 +1025,11 @@ pub extern "C" fn init_variant_from_int32_array(prgn : Bytes, c_elems : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromint64array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
-pub extern "C" fn init_variant_from_int64_array(prgn : Bytes, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromInt64Array"
+pub extern "C" fn init_variant_from_int64_array(
+  prgn : Bytes,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromInt64Array"
 
 ///|
 /// Win32 API `InitVariantFromResource` (`PROPSYS.dll`).
@@ -781,7 +1038,11 @@ pub extern "C" fn init_variant_from_int64_array(prgn : Bytes, c_elems : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromresource>
 #cfg(platform="windows")
 #borrow(pvar)
-pub extern "C" fn init_variant_from_resource(hinst : UInt64, id : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromResource"
+pub extern "C" fn init_variant_from_resource(
+  hinst : UInt64,
+  id : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromResource"
 
 ///|
 /// Win32 API `InitVariantFromStrRet` (`PROPSYS.dll`).
@@ -792,7 +1053,11 @@ pub extern "C" fn init_variant_from_resource(hinst : UInt64, id : UInt32, pvar :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromstrret>
 #cfg(platform="windows")
 #borrow(pstrret, pidl, pvar)
-pub extern "C" fn init_variant_from_str_ret(pstrret : Bytes, pidl : Bytes, pvar : Bytes) -> Int32 = "InitVariantFromStrRet"
+pub extern "C" fn init_variant_from_str_ret(
+  pstrret : Bytes,
+  pidl : Bytes,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromStrRet"
 
 ///|
 /// Win32 API `InitVariantFromStringArray` (`PROPSYS.dll`).
@@ -802,7 +1067,11 @@ pub extern "C" fn init_variant_from_str_ret(pstrret : Bytes, pidl : Bytes, pvar 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromstringarray>
 #cfg(platform="windows")
 #borrow(prgsz, pvar)
-pub extern "C" fn init_variant_from_string_array(prgsz : Bytes, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromStringArray"
+pub extern "C" fn init_variant_from_string_array(
+  prgsz : Bytes,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromStringArray"
 
 ///|
 /// Win32 API `InitVariantFromUInt16Array` (`PROPSYS.dll`).
@@ -812,7 +1081,11 @@ pub extern "C" fn init_variant_from_string_array(prgsz : Bytes, c_elems : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromuint16array>
 #cfg(platform="windows")
 #borrow(pvar)
-pub extern "C" fn init_variant_from_u_int16_array(prgn : UInt64, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromUInt16Array"
+pub extern "C" fn init_variant_from_u_int16_array(
+  prgn : UInt64,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromUInt16Array"
 
 ///|
 /// Win32 API `InitVariantFromUInt32Array` (`PROPSYS.dll`).
@@ -822,7 +1095,11 @@ pub extern "C" fn init_variant_from_u_int16_array(prgn : UInt64, c_elems : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromuint32array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
-pub extern "C" fn init_variant_from_u_int32_array(prgn : Bytes, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromUInt32Array"
+pub extern "C" fn init_variant_from_u_int32_array(
+  prgn : Bytes,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromUInt32Array"
 
 ///|
 /// Win32 API `InitVariantFromUInt64Array` (`PROPSYS.dll`).
@@ -832,7 +1109,11 @@ pub extern "C" fn init_variant_from_u_int32_array(prgn : Bytes, c_elems : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromuint64array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
-pub extern "C" fn init_variant_from_u_int64_array(prgn : Bytes, c_elems : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromUInt64Array"
+pub extern "C" fn init_variant_from_u_int64_array(
+  prgn : Bytes,
+  c_elems : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromUInt64Array"
 
 ///|
 /// Win32 API `InitVariantFromVariantArrayElem` (`PROPSYS.dll`).
@@ -842,7 +1123,11 @@ pub extern "C" fn init_variant_from_u_int64_array(prgn : Bytes, c_elems : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromvariantarrayelem>
 #cfg(platform="windows")
 #borrow(var_in, pvar)
-pub extern "C" fn init_variant_from_variant_array_elem(var_in : Bytes, i_elem : UInt32, pvar : Bytes) -> Int32 = "InitVariantFromVariantArrayElem"
+pub extern "C" fn init_variant_from_variant_array_elem(
+  var_in : Bytes,
+  i_elem : UInt32,
+  pvar : Bytes,
+) -> Int32 = "InitVariantFromVariantArrayElem"
 
 ///|
 /// Win32 API `PropVariantChangeType` (`PROPSYS.dll`).
@@ -852,7 +1137,12 @@ pub extern "C" fn init_variant_from_variant_array_elem(var_in : Bytes, i_elem : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantchangetype>
 #cfg(platform="windows")
 #borrow(ppropvar_dest, propvar_src)
-pub extern "C" fn prop_variant_change_type(ppropvar_dest : Bytes, propvar_src : Bytes, flags : Int32, vt : UInt16) -> Int32 = "PropVariantChangeType"
+pub extern "C" fn prop_variant_change_type(
+  ppropvar_dest : Bytes,
+  propvar_src : Bytes,
+  flags : Int32,
+  vt : UInt16,
+) -> Int32 = "PropVariantChangeType"
 
 ///|
 /// Win32 API `PropVariantCompareEx` (`PROPSYS.dll`).
@@ -862,7 +1152,12 @@ pub extern "C" fn prop_variant_change_type(ppropvar_dest : Bytes, propvar_src : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantcompareex>
 #cfg(platform="windows")
 #borrow(propvar1, propvar2)
-pub extern "C" fn prop_variant_compare_ex(propvar1 : Bytes, propvar2 : Bytes, unit : Int32, flags : Int32) -> Int32 = "PropVariantCompareEx"
+pub extern "C" fn prop_variant_compare_ex(
+  propvar1 : Bytes,
+  propvar2 : Bytes,
+  unit : Int32,
+  flags : Int32,
+) -> Int32 = "PropVariantCompareEx"
 
 ///|
 /// Win32 API `PropVariantGetBooleanElem` (`PROPSYS.dll`).
@@ -872,7 +1167,11 @@ pub extern "C" fn prop_variant_compare_ex(propvar1 : Bytes, propvar2 : Bytes, un
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetbooleanelem>
 #cfg(platform="windows")
 #borrow(propvar, pf_val)
-pub extern "C" fn prop_variant_get_boolean_elem(propvar : Bytes, i_elem : UInt32, pf_val : Bytes) -> Int32 = "PropVariantGetBooleanElem"
+pub extern "C" fn prop_variant_get_boolean_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  pf_val : Bytes,
+) -> Int32 = "PropVariantGetBooleanElem"
 
 ///|
 /// Win32 API `PropVariantGetDoubleElem` (`PROPSYS.dll`).
@@ -882,7 +1181,11 @@ pub extern "C" fn prop_variant_get_boolean_elem(propvar : Bytes, i_elem : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetdoubleelem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
-pub extern "C" fn prop_variant_get_double_elem(propvar : Bytes, i_elem : UInt32, pn_val : Bytes) -> Int32 = "PropVariantGetDoubleElem"
+pub extern "C" fn prop_variant_get_double_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  pn_val : Bytes,
+) -> Int32 = "PropVariantGetDoubleElem"
 
 ///|
 /// Win32 API `PropVariantGetElementCount` (`PROPSYS.dll`).
@@ -901,7 +1204,11 @@ pub extern "C" fn prop_variant_get_element_count(propvar : Bytes) -> UInt32 = "P
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetfiletimeelem>
 #cfg(platform="windows")
 #borrow(propvar, pft_val)
-pub extern "C" fn prop_variant_get_file_time_elem(propvar : Bytes, i_elem : UInt32, pft_val : Bytes) -> Int32 = "PropVariantGetFileTimeElem"
+pub extern "C" fn prop_variant_get_file_time_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  pft_val : Bytes,
+) -> Int32 = "PropVariantGetFileTimeElem"
 
 ///|
 /// Win32 API `PropVariantGetInt16Elem` (`PROPSYS.dll`).
@@ -911,7 +1218,11 @@ pub extern "C" fn prop_variant_get_file_time_elem(propvar : Bytes, i_elem : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetint16elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
-pub extern "C" fn prop_variant_get_int16_elem(propvar : Bytes, i_elem : UInt32, pn_val : Bytes) -> Int32 = "PropVariantGetInt16Elem"
+pub extern "C" fn prop_variant_get_int16_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  pn_val : Bytes,
+) -> Int32 = "PropVariantGetInt16Elem"
 
 ///|
 /// Win32 API `PropVariantGetInt32Elem` (`PROPSYS.dll`).
@@ -921,7 +1232,11 @@ pub extern "C" fn prop_variant_get_int16_elem(propvar : Bytes, i_elem : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetint32elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
-pub extern "C" fn prop_variant_get_int32_elem(propvar : Bytes, i_elem : UInt32, pn_val : Bytes) -> Int32 = "PropVariantGetInt32Elem"
+pub extern "C" fn prop_variant_get_int32_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  pn_val : Bytes,
+) -> Int32 = "PropVariantGetInt32Elem"
 
 ///|
 /// Win32 API `PropVariantGetInt64Elem` (`PROPSYS.dll`).
@@ -931,7 +1246,11 @@ pub extern "C" fn prop_variant_get_int32_elem(propvar : Bytes, i_elem : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetint64elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
-pub extern "C" fn prop_variant_get_int64_elem(propvar : Bytes, i_elem : UInt32, pn_val : Bytes) -> Int32 = "PropVariantGetInt64Elem"
+pub extern "C" fn prop_variant_get_int64_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  pn_val : Bytes,
+) -> Int32 = "PropVariantGetInt64Elem"
 
 ///|
 /// Win32 API `PropVariantGetStringElem` (`PROPSYS.dll`).
@@ -941,7 +1260,11 @@ pub extern "C" fn prop_variant_get_int64_elem(propvar : Bytes, i_elem : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetstringelem>
 #cfg(platform="windows")
 #borrow(propvar, ppsz_val)
-pub extern "C" fn prop_variant_get_string_elem(propvar : Bytes, i_elem : UInt32, ppsz_val : Bytes) -> Int32 = "PropVariantGetStringElem"
+pub extern "C" fn prop_variant_get_string_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  ppsz_val : Bytes,
+) -> Int32 = "PropVariantGetStringElem"
 
 ///|
 /// Win32 API `PropVariantGetUInt16Elem` (`PROPSYS.dll`).
@@ -951,7 +1274,11 @@ pub extern "C" fn prop_variant_get_string_elem(propvar : Bytes, i_elem : UInt32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetuint16elem>
 #cfg(platform="windows")
 #borrow(propvar)
-pub extern "C" fn prop_variant_get_u_int16_elem(propvar : Bytes, i_elem : UInt32, pn_val : UInt64) -> Int32 = "PropVariantGetUInt16Elem"
+pub extern "C" fn prop_variant_get_u_int16_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  pn_val : UInt64,
+) -> Int32 = "PropVariantGetUInt16Elem"
 
 ///|
 /// Win32 API `PropVariantGetUInt32Elem` (`PROPSYS.dll`).
@@ -961,7 +1288,11 @@ pub extern "C" fn prop_variant_get_u_int16_elem(propvar : Bytes, i_elem : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetuint32elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
-pub extern "C" fn prop_variant_get_u_int32_elem(propvar : Bytes, i_elem : UInt32, pn_val : Bytes) -> Int32 = "PropVariantGetUInt32Elem"
+pub extern "C" fn prop_variant_get_u_int32_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  pn_val : Bytes,
+) -> Int32 = "PropVariantGetUInt32Elem"
 
 ///|
 /// Win32 API `PropVariantGetUInt64Elem` (`PROPSYS.dll`).
@@ -971,7 +1302,11 @@ pub extern "C" fn prop_variant_get_u_int32_elem(propvar : Bytes, i_elem : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetuint64elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
-pub extern "C" fn prop_variant_get_u_int64_elem(propvar : Bytes, i_elem : UInt32, pn_val : Bytes) -> Int32 = "PropVariantGetUInt64Elem"
+pub extern "C" fn prop_variant_get_u_int64_elem(
+  propvar : Bytes,
+  i_elem : UInt32,
+  pn_val : Bytes,
+) -> Int32 = "PropVariantGetUInt64Elem"
 
 ///|
 /// Win32 API `PropVariantToBSTR` (`PROPSYS.dll`).
@@ -981,7 +1316,10 @@ pub extern "C" fn prop_variant_get_u_int64_elem(propvar : Bytes, i_elem : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobstr>
 #cfg(platform="windows")
 #borrow(propvar, pbstr_out)
-pub extern "C" fn prop_variant_to_bstr(propvar : Bytes, pbstr_out : Bytes) -> Int32 = "PropVariantToBSTR"
+pub extern "C" fn prop_variant_to_bstr(
+  propvar : Bytes,
+  pbstr_out : Bytes,
+) -> Int32 = "PropVariantToBSTR"
 
 ///|
 /// Win32 API `PropVariantToBoolean` (`PROPSYS.dll`).
@@ -991,7 +1329,10 @@ pub extern "C" fn prop_variant_to_bstr(propvar : Bytes, pbstr_out : Bytes) -> In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoboolean>
 #cfg(platform="windows")
 #borrow(propvar_in, pf_ret)
-pub extern "C" fn prop_variant_to_boolean(propvar_in : Bytes, pf_ret : Bytes) -> Int32 = "PropVariantToBoolean"
+pub extern "C" fn prop_variant_to_boolean(
+  propvar_in : Bytes,
+  pf_ret : Bytes,
+) -> Int32 = "PropVariantToBoolean"
 
 ///|
 /// Win32 API `PropVariantToBooleanVector` (`PROPSYS.dll`).
@@ -1002,7 +1343,12 @@ pub extern "C" fn prop_variant_to_boolean(propvar_in : Bytes, pf_ret : Bytes) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobooleanvector>
 #cfg(platform="windows")
 #borrow(propvar, prgf, pc_elem)
-pub extern "C" fn prop_variant_to_boolean_vector(propvar : Bytes, prgf : Bytes, crgf : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToBooleanVector"
+pub extern "C" fn prop_variant_to_boolean_vector(
+  propvar : Bytes,
+  prgf : Bytes,
+  crgf : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToBooleanVector"
 
 ///|
 /// Win32 API `PropVariantToBooleanVectorAlloc` (`PROPSYS.dll`).
@@ -1013,7 +1359,11 @@ pub extern "C" fn prop_variant_to_boolean_vector(propvar : Bytes, prgf : Bytes, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobooleanvectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgf, pc_elem)
-pub extern "C" fn prop_variant_to_boolean_vector_alloc(propvar : Bytes, pprgf : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToBooleanVectorAlloc"
+pub extern "C" fn prop_variant_to_boolean_vector_alloc(
+  propvar : Bytes,
+  pprgf : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToBooleanVectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToBooleanWithDefault` (`PROPSYS.dll`).
@@ -1022,7 +1372,10 @@ pub extern "C" fn prop_variant_to_boolean_vector_alloc(propvar : Bytes, pprgf : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobooleanwithdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_boolean_with_default(propvar_in : Bytes, f_default : Int32) -> Int32 = "PropVariantToBooleanWithDefault"
+pub extern "C" fn prop_variant_to_boolean_with_default(
+  propvar_in : Bytes,
+  f_default : Int32,
+) -> Int32 = "PropVariantToBooleanWithDefault"
 
 ///|
 /// Win32 API `PropVariantToBuffer` (`PROPSYS.dll`).
@@ -1032,7 +1385,11 @@ pub extern "C" fn prop_variant_to_boolean_with_default(propvar_in : Bytes, f_def
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobuffer>
 #cfg(platform="windows")
 #borrow(propvar)
-pub extern "C" fn prop_variant_to_buffer(propvar : Bytes, pv : UInt64, cb : UInt32) -> Int32 = "PropVariantToBuffer"
+pub extern "C" fn prop_variant_to_buffer(
+  propvar : Bytes,
+  pv : UInt64,
+  cb : UInt32,
+) -> Int32 = "PropVariantToBuffer"
 
 ///|
 /// Win32 API `PropVariantToDouble` (`PROPSYS.dll`).
@@ -1042,7 +1399,10 @@ pub extern "C" fn prop_variant_to_buffer(propvar : Bytes, pv : UInt64, cb : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodouble>
 #cfg(platform="windows")
 #borrow(propvar_in, pdbl_ret)
-pub extern "C" fn prop_variant_to_double(propvar_in : Bytes, pdbl_ret : Bytes) -> Int32 = "PropVariantToDouble"
+pub extern "C" fn prop_variant_to_double(
+  propvar_in : Bytes,
+  pdbl_ret : Bytes,
+) -> Int32 = "PropVariantToDouble"
 
 ///|
 /// Win32 API `PropVariantToDoubleVector` (`PROPSYS.dll`).
@@ -1053,7 +1413,12 @@ pub extern "C" fn prop_variant_to_double(propvar_in : Bytes, pdbl_ret : Bytes) -
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodoublevector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
-pub extern "C" fn prop_variant_to_double_vector(propvar : Bytes, prgn : Bytes, crgn : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToDoubleVector"
+pub extern "C" fn prop_variant_to_double_vector(
+  propvar : Bytes,
+  prgn : Bytes,
+  crgn : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToDoubleVector"
 
 ///|
 /// Win32 API `PropVariantToDoubleVectorAlloc` (`PROPSYS.dll`).
@@ -1064,7 +1429,11 @@ pub extern "C" fn prop_variant_to_double_vector(propvar : Bytes, prgn : Bytes, c
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodoublevectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
-pub extern "C" fn prop_variant_to_double_vector_alloc(propvar : Bytes, pprgn : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToDoubleVectorAlloc"
+pub extern "C" fn prop_variant_to_double_vector_alloc(
+  propvar : Bytes,
+  pprgn : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToDoubleVectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToDoubleWithDefault` (`PROPSYS.dll`).
@@ -1073,7 +1442,10 @@ pub extern "C" fn prop_variant_to_double_vector_alloc(propvar : Bytes, pprgn : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodoublewithdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_double_with_default(propvar_in : Bytes, dbl_default : Double) -> Double = "PropVariantToDoubleWithDefault"
+pub extern "C" fn prop_variant_to_double_with_default(
+  propvar_in : Bytes,
+  dbl_default : Double,
+) -> Double = "PropVariantToDoubleWithDefault"
 
 ///|
 /// Win32 API `PropVariantToFileTime` (`PROPSYS.dll`).
@@ -1083,7 +1455,11 @@ pub extern "C" fn prop_variant_to_double_with_default(propvar_in : Bytes, dbl_de
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttofiletime>
 #cfg(platform="windows")
 #borrow(propvar, pft_out)
-pub extern "C" fn prop_variant_to_file_time(propvar : Bytes, pstf_out : Int32, pft_out : Bytes) -> Int32 = "PropVariantToFileTime"
+pub extern "C" fn prop_variant_to_file_time(
+  propvar : Bytes,
+  pstf_out : Int32,
+  pft_out : Bytes,
+) -> Int32 = "PropVariantToFileTime"
 
 ///|
 /// Win32 API `PropVariantToFileTimeVector` (`PROPSYS.dll`).
@@ -1094,7 +1470,12 @@ pub extern "C" fn prop_variant_to_file_time(propvar : Bytes, pstf_out : Int32, p
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttofiletimevector>
 #cfg(platform="windows")
 #borrow(propvar, prgft, pc_elem)
-pub extern "C" fn prop_variant_to_file_time_vector(propvar : Bytes, prgft : Bytes, crgft : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToFileTimeVector"
+pub extern "C" fn prop_variant_to_file_time_vector(
+  propvar : Bytes,
+  prgft : Bytes,
+  crgft : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToFileTimeVector"
 
 ///|
 /// Win32 API `PropVariantToFileTimeVectorAlloc` (`PROPSYS.dll`).
@@ -1105,7 +1486,11 @@ pub extern "C" fn prop_variant_to_file_time_vector(propvar : Bytes, prgft : Byte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttofiletimevectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgft, pc_elem)
-pub extern "C" fn prop_variant_to_file_time_vector_alloc(propvar : Bytes, pprgft : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToFileTimeVectorAlloc"
+pub extern "C" fn prop_variant_to_file_time_vector_alloc(
+  propvar : Bytes,
+  pprgft : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToFileTimeVectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToGUID` (`PROPSYS.dll`).
@@ -1125,7 +1510,10 @@ pub extern "C" fn prop_variant_to_guid(propvar : Bytes, pguid : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16>
 #cfg(platform="windows")
 #borrow(propvar_in, pi_ret)
-pub extern "C" fn prop_variant_to_int16(propvar_in : Bytes, pi_ret : Bytes) -> Int32 = "PropVariantToInt16"
+pub extern "C" fn prop_variant_to_int16(
+  propvar_in : Bytes,
+  pi_ret : Bytes,
+) -> Int32 = "PropVariantToInt16"
 
 ///|
 /// Win32 API `PropVariantToInt16Vector` (`PROPSYS.dll`).
@@ -1136,7 +1524,12 @@ pub extern "C" fn prop_variant_to_int16(propvar_in : Bytes, pi_ret : Bytes) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
-pub extern "C" fn prop_variant_to_int16_vector(propvar : Bytes, prgn : Bytes, crgn : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToInt16Vector"
+pub extern "C" fn prop_variant_to_int16_vector(
+  propvar : Bytes,
+  prgn : Bytes,
+  crgn : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToInt16Vector"
 
 ///|
 /// Win32 API `PropVariantToInt16VectorAlloc` (`PROPSYS.dll`).
@@ -1147,7 +1540,11 @@ pub extern "C" fn prop_variant_to_int16_vector(propvar : Bytes, prgn : Bytes, cr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
-pub extern "C" fn prop_variant_to_int16_vector_alloc(propvar : Bytes, pprgn : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToInt16VectorAlloc"
+pub extern "C" fn prop_variant_to_int16_vector_alloc(
+  propvar : Bytes,
+  pprgn : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToInt16VectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToInt16WithDefault` (`PROPSYS.dll`).
@@ -1156,7 +1553,10 @@ pub extern "C" fn prop_variant_to_int16_vector_alloc(propvar : Bytes, pprgn : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_int16_with_default(propvar_in : Bytes, i_default : Int16) -> Int16 = "PropVariantToInt16WithDefault"
+pub extern "C" fn prop_variant_to_int16_with_default(
+  propvar_in : Bytes,
+  i_default : Int16,
+) -> Int16 = "PropVariantToInt16WithDefault"
 
 ///|
 /// Win32 API `PropVariantToInt32` (`PROPSYS.dll`).
@@ -1166,7 +1566,10 @@ pub extern "C" fn prop_variant_to_int16_with_default(propvar_in : Bytes, i_defau
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32>
 #cfg(platform="windows")
 #borrow(propvar_in, pl_ret)
-pub extern "C" fn prop_variant_to_int32(propvar_in : Bytes, pl_ret : Bytes) -> Int32 = "PropVariantToInt32"
+pub extern "C" fn prop_variant_to_int32(
+  propvar_in : Bytes,
+  pl_ret : Bytes,
+) -> Int32 = "PropVariantToInt32"
 
 ///|
 /// Win32 API `PropVariantToInt32Vector` (`PROPSYS.dll`).
@@ -1177,7 +1580,12 @@ pub extern "C" fn prop_variant_to_int32(propvar_in : Bytes, pl_ret : Bytes) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
-pub extern "C" fn prop_variant_to_int32_vector(propvar : Bytes, prgn : Bytes, crgn : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToInt32Vector"
+pub extern "C" fn prop_variant_to_int32_vector(
+  propvar : Bytes,
+  prgn : Bytes,
+  crgn : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToInt32Vector"
 
 ///|
 /// Win32 API `PropVariantToInt32VectorAlloc` (`PROPSYS.dll`).
@@ -1188,7 +1596,11 @@ pub extern "C" fn prop_variant_to_int32_vector(propvar : Bytes, prgn : Bytes, cr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
-pub extern "C" fn prop_variant_to_int32_vector_alloc(propvar : Bytes, pprgn : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToInt32VectorAlloc"
+pub extern "C" fn prop_variant_to_int32_vector_alloc(
+  propvar : Bytes,
+  pprgn : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToInt32VectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToInt32WithDefault` (`PROPSYS.dll`).
@@ -1197,7 +1609,10 @@ pub extern "C" fn prop_variant_to_int32_vector_alloc(propvar : Bytes, pprgn : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_int32_with_default(propvar_in : Bytes, l_default : Int32) -> Int32 = "PropVariantToInt32WithDefault"
+pub extern "C" fn prop_variant_to_int32_with_default(
+  propvar_in : Bytes,
+  l_default : Int32,
+) -> Int32 = "PropVariantToInt32WithDefault"
 
 ///|
 /// Win32 API `PropVariantToInt64` (`PROPSYS.dll`).
@@ -1207,7 +1622,10 @@ pub extern "C" fn prop_variant_to_int32_with_default(propvar_in : Bytes, l_defau
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64>
 #cfg(platform="windows")
 #borrow(propvar_in, pll_ret)
-pub extern "C" fn prop_variant_to_int64(propvar_in : Bytes, pll_ret : Bytes) -> Int32 = "PropVariantToInt64"
+pub extern "C" fn prop_variant_to_int64(
+  propvar_in : Bytes,
+  pll_ret : Bytes,
+) -> Int32 = "PropVariantToInt64"
 
 ///|
 /// Win32 API `PropVariantToInt64Vector` (`PROPSYS.dll`).
@@ -1218,7 +1636,12 @@ pub extern "C" fn prop_variant_to_int64(propvar_in : Bytes, pll_ret : Bytes) -> 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
-pub extern "C" fn prop_variant_to_int64_vector(propvar : Bytes, prgn : Bytes, crgn : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToInt64Vector"
+pub extern "C" fn prop_variant_to_int64_vector(
+  propvar : Bytes,
+  prgn : Bytes,
+  crgn : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToInt64Vector"
 
 ///|
 /// Win32 API `PropVariantToInt64VectorAlloc` (`PROPSYS.dll`).
@@ -1229,7 +1652,11 @@ pub extern "C" fn prop_variant_to_int64_vector(propvar : Bytes, prgn : Bytes, cr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
-pub extern "C" fn prop_variant_to_int64_vector_alloc(propvar : Bytes, pprgn : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToInt64VectorAlloc"
+pub extern "C" fn prop_variant_to_int64_vector_alloc(
+  propvar : Bytes,
+  pprgn : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToInt64VectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToInt64WithDefault` (`PROPSYS.dll`).
@@ -1238,7 +1665,10 @@ pub extern "C" fn prop_variant_to_int64_vector_alloc(propvar : Bytes, pprgn : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_int64_with_default(propvar_in : Bytes, ll_default : Int64) -> Int64 = "PropVariantToInt64WithDefault"
+pub extern "C" fn prop_variant_to_int64_with_default(
+  propvar_in : Bytes,
+  ll_default : Int64,
+) -> Int64 = "PropVariantToInt64WithDefault"
 
 ///|
 /// Win32 API `PropVariantToStrRet` (`PROPSYS.dll`).
@@ -1248,7 +1678,10 @@ pub extern "C" fn prop_variant_to_int64_with_default(propvar_in : Bytes, ll_defa
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostrret>
 #cfg(platform="windows")
 #borrow(propvar, pstrret)
-pub extern "C" fn prop_variant_to_str_ret(propvar : Bytes, pstrret : Bytes) -> Int32 = "PropVariantToStrRet"
+pub extern "C" fn prop_variant_to_str_ret(
+  propvar : Bytes,
+  pstrret : Bytes,
+) -> Int32 = "PropVariantToStrRet"
 
 ///|
 /// Win32 API `PropVariantToString` (`PROPSYS.dll`).
@@ -1258,7 +1691,11 @@ pub extern "C" fn prop_variant_to_str_ret(propvar : Bytes, pstrret : Bytes) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostring>
 #cfg(platform="windows")
 #borrow(propvar)
-pub extern "C" fn prop_variant_to_string(propvar : Bytes, psz : UInt64, cch : UInt32) -> Int32 = "PropVariantToString"
+pub extern "C" fn prop_variant_to_string(
+  propvar : Bytes,
+  psz : UInt64,
+  cch : UInt32,
+) -> Int32 = "PropVariantToString"
 
 ///|
 /// Win32 API `PropVariantToStringAlloc` (`PROPSYS.dll`).
@@ -1268,7 +1705,10 @@ pub extern "C" fn prop_variant_to_string(propvar : Bytes, psz : UInt64, cch : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringalloc>
 #cfg(platform="windows")
 #borrow(propvar, ppsz_out)
-pub extern "C" fn prop_variant_to_string_alloc(propvar : Bytes, ppsz_out : Bytes) -> Int32 = "PropVariantToStringAlloc"
+pub extern "C" fn prop_variant_to_string_alloc(
+  propvar : Bytes,
+  ppsz_out : Bytes,
+) -> Int32 = "PropVariantToStringAlloc"
 
 ///|
 /// Win32 API `PropVariantToStringVector` (`PROPSYS.dll`).
@@ -1279,7 +1719,12 @@ pub extern "C" fn prop_variant_to_string_alloc(propvar : Bytes, ppsz_out : Bytes
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringvector>
 #cfg(platform="windows")
 #borrow(propvar, prgsz, pc_elem)
-pub extern "C" fn prop_variant_to_string_vector(propvar : Bytes, prgsz : Bytes, crgsz : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToStringVector"
+pub extern "C" fn prop_variant_to_string_vector(
+  propvar : Bytes,
+  prgsz : Bytes,
+  crgsz : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToStringVector"
 
 ///|
 /// Win32 API `PropVariantToStringVectorAlloc` (`PROPSYS.dll`).
@@ -1290,7 +1735,11 @@ pub extern "C" fn prop_variant_to_string_vector(propvar : Bytes, prgsz : Bytes, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringvectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgsz, pc_elem)
-pub extern "C" fn prop_variant_to_string_vector_alloc(propvar : Bytes, pprgsz : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToStringVectorAlloc"
+pub extern "C" fn prop_variant_to_string_vector_alloc(
+  propvar : Bytes,
+  pprgsz : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToStringVectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToStringWithDefault` (`PROPSYS.dll`).
@@ -1300,7 +1749,10 @@ pub extern "C" fn prop_variant_to_string_vector_alloc(propvar : Bytes, pprgsz : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringwithdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_string_with_default(propvar_in : Bytes, psz_default : UInt64) -> UInt64 = "PropVariantToStringWithDefault"
+pub extern "C" fn prop_variant_to_string_with_default(
+  propvar_in : Bytes,
+  psz_default : UInt64,
+) -> UInt64 = "PropVariantToStringWithDefault"
 
 ///|
 /// Win32 API `PropVariantToUInt16` (`PROPSYS.dll`).
@@ -1310,7 +1762,10 @@ pub extern "C" fn prop_variant_to_string_with_default(propvar_in : Bytes, psz_de
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_u_int16(propvar_in : Bytes, pui_ret : UInt64) -> Int32 = "PropVariantToUInt16"
+pub extern "C" fn prop_variant_to_u_int16(
+  propvar_in : Bytes,
+  pui_ret : UInt64,
+) -> Int32 = "PropVariantToUInt16"
 
 ///|
 /// Win32 API `PropVariantToUInt16Vector` (`PROPSYS.dll`).
@@ -1321,7 +1776,12 @@ pub extern "C" fn prop_variant_to_u_int16(propvar_in : Bytes, pui_ret : UInt64) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16vector>
 #cfg(platform="windows")
 #borrow(propvar, pc_elem)
-pub extern "C" fn prop_variant_to_u_int16_vector(propvar : Bytes, prgn : UInt64, crgn : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToUInt16Vector"
+pub extern "C" fn prop_variant_to_u_int16_vector(
+  propvar : Bytes,
+  prgn : UInt64,
+  crgn : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToUInt16Vector"
 
 ///|
 /// Win32 API `PropVariantToUInt16VectorAlloc` (`PROPSYS.dll`).
@@ -1332,7 +1792,11 @@ pub extern "C" fn prop_variant_to_u_int16_vector(propvar : Bytes, prgn : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
-pub extern "C" fn prop_variant_to_u_int16_vector_alloc(propvar : Bytes, pprgn : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToUInt16VectorAlloc"
+pub extern "C" fn prop_variant_to_u_int16_vector_alloc(
+  propvar : Bytes,
+  pprgn : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToUInt16VectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToUInt16WithDefault` (`PROPSYS.dll`).
@@ -1341,7 +1805,10 @@ pub extern "C" fn prop_variant_to_u_int16_vector_alloc(propvar : Bytes, pprgn : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_u_int16_with_default(propvar_in : Bytes, ui_default : UInt16) -> UInt16 = "PropVariantToUInt16WithDefault"
+pub extern "C" fn prop_variant_to_u_int16_with_default(
+  propvar_in : Bytes,
+  ui_default : UInt16,
+) -> UInt16 = "PropVariantToUInt16WithDefault"
 
 ///|
 /// Win32 API `PropVariantToUInt32` (`PROPSYS.dll`).
@@ -1351,7 +1818,10 @@ pub extern "C" fn prop_variant_to_u_int16_with_default(propvar_in : Bytes, ui_de
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32>
 #cfg(platform="windows")
 #borrow(propvar_in, pul_ret)
-pub extern "C" fn prop_variant_to_u_int32(propvar_in : Bytes, pul_ret : Bytes) -> Int32 = "PropVariantToUInt32"
+pub extern "C" fn prop_variant_to_u_int32(
+  propvar_in : Bytes,
+  pul_ret : Bytes,
+) -> Int32 = "PropVariantToUInt32"
 
 ///|
 /// Win32 API `PropVariantToUInt32Vector` (`PROPSYS.dll`).
@@ -1362,7 +1832,12 @@ pub extern "C" fn prop_variant_to_u_int32(propvar_in : Bytes, pul_ret : Bytes) -
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
-pub extern "C" fn prop_variant_to_u_int32_vector(propvar : Bytes, prgn : Bytes, crgn : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToUInt32Vector"
+pub extern "C" fn prop_variant_to_u_int32_vector(
+  propvar : Bytes,
+  prgn : Bytes,
+  crgn : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToUInt32Vector"
 
 ///|
 /// Win32 API `PropVariantToUInt32VectorAlloc` (`PROPSYS.dll`).
@@ -1373,7 +1848,11 @@ pub extern "C" fn prop_variant_to_u_int32_vector(propvar : Bytes, prgn : Bytes, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
-pub extern "C" fn prop_variant_to_u_int32_vector_alloc(propvar : Bytes, pprgn : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToUInt32VectorAlloc"
+pub extern "C" fn prop_variant_to_u_int32_vector_alloc(
+  propvar : Bytes,
+  pprgn : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToUInt32VectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToUInt32WithDefault` (`PROPSYS.dll`).
@@ -1382,7 +1861,10 @@ pub extern "C" fn prop_variant_to_u_int32_vector_alloc(propvar : Bytes, pprgn : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_u_int32_with_default(propvar_in : Bytes, ul_default : UInt32) -> UInt32 = "PropVariantToUInt32WithDefault"
+pub extern "C" fn prop_variant_to_u_int32_with_default(
+  propvar_in : Bytes,
+  ul_default : UInt32,
+) -> UInt32 = "PropVariantToUInt32WithDefault"
 
 ///|
 /// Win32 API `PropVariantToUInt64` (`PROPSYS.dll`).
@@ -1392,7 +1874,10 @@ pub extern "C" fn prop_variant_to_u_int32_with_default(propvar_in : Bytes, ul_de
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64>
 #cfg(platform="windows")
 #borrow(propvar_in, pull_ret)
-pub extern "C" fn prop_variant_to_u_int64(propvar_in : Bytes, pull_ret : Bytes) -> Int32 = "PropVariantToUInt64"
+pub extern "C" fn prop_variant_to_u_int64(
+  propvar_in : Bytes,
+  pull_ret : Bytes,
+) -> Int32 = "PropVariantToUInt64"
 
 ///|
 /// Win32 API `PropVariantToUInt64Vector` (`PROPSYS.dll`).
@@ -1403,7 +1888,12 @@ pub extern "C" fn prop_variant_to_u_int64(propvar_in : Bytes, pull_ret : Bytes) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
-pub extern "C" fn prop_variant_to_u_int64_vector(propvar : Bytes, prgn : Bytes, crgn : UInt32, pc_elem : Bytes) -> Int32 = "PropVariantToUInt64Vector"
+pub extern "C" fn prop_variant_to_u_int64_vector(
+  propvar : Bytes,
+  prgn : Bytes,
+  crgn : UInt32,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToUInt64Vector"
 
 ///|
 /// Win32 API `PropVariantToUInt64VectorAlloc` (`PROPSYS.dll`).
@@ -1414,7 +1904,11 @@ pub extern "C" fn prop_variant_to_u_int64_vector(propvar : Bytes, prgn : Bytes, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
-pub extern "C" fn prop_variant_to_u_int64_vector_alloc(propvar : Bytes, pprgn : Bytes, pc_elem : Bytes) -> Int32 = "PropVariantToUInt64VectorAlloc"
+pub extern "C" fn prop_variant_to_u_int64_vector_alloc(
+  propvar : Bytes,
+  pprgn : Bytes,
+  pc_elem : Bytes,
+) -> Int32 = "PropVariantToUInt64VectorAlloc"
 
 ///|
 /// Win32 API `PropVariantToUInt64WithDefault` (`PROPSYS.dll`).
@@ -1423,7 +1917,10 @@ pub extern "C" fn prop_variant_to_u_int64_vector_alloc(propvar : Bytes, pprgn : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
-pub extern "C" fn prop_variant_to_u_int64_with_default(propvar_in : Bytes, ull_default : UInt64) -> UInt64 = "PropVariantToUInt64WithDefault"
+pub extern "C" fn prop_variant_to_u_int64_with_default(
+  propvar_in : Bytes,
+  ull_default : UInt64,
+) -> UInt64 = "PropVariantToUInt64WithDefault"
 
 ///|
 /// Win32 API `PropVariantToVariant` (`PROPSYS.dll`).
@@ -1433,7 +1930,10 @@ pub extern "C" fn prop_variant_to_u_int64_with_default(propvar_in : Bytes, ull_d
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttovariant>
 #cfg(platform="windows")
 #borrow(p_prop_var, p_var)
-pub extern "C" fn prop_variant_to_variant(p_prop_var : Bytes, p_var : Bytes) -> Int32 = "PropVariantToVariant"
+pub extern "C" fn prop_variant_to_variant(
+  p_prop_var : Bytes,
+  p_var : Bytes,
+) -> Int32 = "PropVariantToVariant"
 
 ///|
 /// Win32 API `StgDeserializePropVariant` (`PROPSYS.dll`).
@@ -1443,7 +1943,11 @@ pub extern "C" fn prop_variant_to_variant(p_prop_var : Bytes, p_var : Bytes) -> 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-stgdeserializepropvariant>
 #cfg(platform="windows")
 #borrow(pprop, ppropvar)
-pub extern "C" fn stg_deserialize_prop_variant(pprop : Bytes, cb_max : UInt32, ppropvar : Bytes) -> Int32 = "StgDeserializePropVariant"
+pub extern "C" fn stg_deserialize_prop_variant(
+  pprop : Bytes,
+  cb_max : UInt32,
+  ppropvar : Bytes,
+) -> Int32 = "StgDeserializePropVariant"
 
 ///|
 /// Win32 API `StgSerializePropVariant` (`PROPSYS.dll`).
@@ -1454,7 +1958,11 @@ pub extern "C" fn stg_deserialize_prop_variant(pprop : Bytes, cb_max : UInt32, p
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-stgserializepropvariant>
 #cfg(platform="windows")
 #borrow(ppropvar, pp_prop, pcb)
-pub extern "C" fn stg_serialize_prop_variant(ppropvar : Bytes, pp_prop : Bytes, pcb : Bytes) -> Int32 = "StgSerializePropVariant"
+pub extern "C" fn stg_serialize_prop_variant(
+  ppropvar : Bytes,
+  pp_prop : Bytes,
+  pcb : Bytes,
+) -> Int32 = "StgSerializePropVariant"
 
 ///|
 /// Win32 API `VariantCompare` (`PROPSYS.dll`).
@@ -1492,7 +2000,10 @@ pub extern "C" fn variant_to_boolean(var_in : Bytes, pf_ret : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttobooleanwithdefault>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_boolean_with_default(var_in : Bytes, f_default : Int32) -> Int32 = "VariantToBooleanWithDefault"
+pub extern "C" fn variant_to_boolean_with_default(
+  var_in : Bytes,
+  f_default : Int32,
+) -> Int32 = "VariantToBooleanWithDefault"
 
 ///|
 /// Win32 API `VariantToBuffer` (`PROPSYS.dll`).
@@ -1502,7 +2013,11 @@ pub extern "C" fn variant_to_boolean_with_default(var_in : Bytes, f_default : In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttobuffer>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_buffer(var_in : Bytes, pv : UInt64, cb : UInt32) -> Int32 = "VariantToBuffer"
+pub extern "C" fn variant_to_buffer(
+  var_in : Bytes,
+  pv : UInt64,
+  cb : UInt32,
+) -> Int32 = "VariantToBuffer"
 
 ///|
 /// Win32 API `VariantToDosDateTime` (`PROPSYS.dll`).
@@ -1513,7 +2028,11 @@ pub extern "C" fn variant_to_buffer(var_in : Bytes, pv : UInt64, cb : UInt32) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttodosdatetime>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_dos_date_time(var_in : Bytes, pw_date : UInt64, pw_time : UInt64) -> Int32 = "VariantToDosDateTime"
+pub extern "C" fn variant_to_dos_date_time(
+  var_in : Bytes,
+  pw_date : UInt64,
+  pw_time : UInt64,
+) -> Int32 = "VariantToDosDateTime"
 
 ///|
 /// Win32 API `VariantToDouble` (`PROPSYS.dll`).
@@ -1532,7 +2051,10 @@ pub extern "C" fn variant_to_double(var_in : Bytes, pdbl_ret : Bytes) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttodoublewithdefault>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_double_with_default(var_in : Bytes, dbl_default : Double) -> Double = "VariantToDoubleWithDefault"
+pub extern "C" fn variant_to_double_with_default(
+  var_in : Bytes,
+  dbl_default : Double,
+) -> Double = "VariantToDoubleWithDefault"
 
 ///|
 /// Win32 API `VariantToFileTime` (`PROPSYS.dll`).
@@ -1542,7 +2064,11 @@ pub extern "C" fn variant_to_double_with_default(var_in : Bytes, dbl_default : D
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttofiletime>
 #cfg(platform="windows")
 #borrow(var_in, pft_out)
-pub extern "C" fn variant_to_file_time(var_in : Bytes, stf_out : Int32, pft_out : Bytes) -> Int32 = "VariantToFileTime"
+pub extern "C" fn variant_to_file_time(
+  var_in : Bytes,
+  stf_out : Int32,
+  pft_out : Bytes,
+) -> Int32 = "VariantToFileTime"
 
 ///|
 /// Win32 API `VariantToGUID` (`PROPSYS.dll`).
@@ -1571,7 +2097,10 @@ pub extern "C" fn variant_to_int16(var_in : Bytes, pi_ret : Bytes) -> Int32 = "V
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoint16withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_int16_with_default(var_in : Bytes, i_default : Int16) -> Int16 = "VariantToInt16WithDefault"
+pub extern "C" fn variant_to_int16_with_default(
+  var_in : Bytes,
+  i_default : Int16,
+) -> Int16 = "VariantToInt16WithDefault"
 
 ///|
 /// Win32 API `VariantToInt32` (`PROPSYS.dll`).
@@ -1590,7 +2119,10 @@ pub extern "C" fn variant_to_int32(var_in : Bytes, pl_ret : Bytes) -> Int32 = "V
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoint32withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_int32_with_default(var_in : Bytes, l_default : Int32) -> Int32 = "VariantToInt32WithDefault"
+pub extern "C" fn variant_to_int32_with_default(
+  var_in : Bytes,
+  l_default : Int32,
+) -> Int32 = "VariantToInt32WithDefault"
 
 ///|
 /// Win32 API `VariantToInt64` (`PROPSYS.dll`).
@@ -1609,7 +2141,10 @@ pub extern "C" fn variant_to_int64(var_in : Bytes, pll_ret : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoint64withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_int64_with_default(var_in : Bytes, ll_default : Int64) -> Int64 = "VariantToInt64WithDefault"
+pub extern "C" fn variant_to_int64_with_default(
+  var_in : Bytes,
+  ll_default : Int64,
+) -> Int64 = "VariantToInt64WithDefault"
 
 ///|
 /// Win32 API `VariantToPropVariant` (`PROPSYS.dll`).
@@ -1619,7 +2154,10 @@ pub extern "C" fn variant_to_int64_with_default(var_in : Bytes, ll_default : Int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttopropvariant>
 #cfg(platform="windows")
 #borrow(p_var, p_prop_var)
-pub extern "C" fn variant_to_prop_variant(p_var : Bytes, p_prop_var : Bytes) -> Int32 = "VariantToPropVariant"
+pub extern "C" fn variant_to_prop_variant(
+  p_var : Bytes,
+  p_prop_var : Bytes,
+) -> Int32 = "VariantToPropVariant"
 
 ///|
 /// Win32 API `VariantToStrRet` (`PROPSYS.dll`).
@@ -1639,7 +2177,11 @@ pub extern "C" fn variant_to_str_ret(var_in : Bytes, pstrret : Bytes) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttostring>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_string(var_in : Bytes, psz_buf : UInt64, cch_buf : UInt32) -> Int32 = "VariantToString"
+pub extern "C" fn variant_to_string(
+  var_in : Bytes,
+  psz_buf : UInt64,
+  cch_buf : UInt32,
+) -> Int32 = "VariantToString"
 
 ///|
 /// Win32 API `VariantToStringAlloc` (`PROPSYS.dll`).
@@ -1649,7 +2191,10 @@ pub extern "C" fn variant_to_string(var_in : Bytes, psz_buf : UInt64, cch_buf : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttostringalloc>
 #cfg(platform="windows")
 #borrow(var_in, ppsz_buf)
-pub extern "C" fn variant_to_string_alloc(var_in : Bytes, ppsz_buf : Bytes) -> Int32 = "VariantToStringAlloc"
+pub extern "C" fn variant_to_string_alloc(
+  var_in : Bytes,
+  ppsz_buf : Bytes,
+) -> Int32 = "VariantToStringAlloc"
 
 ///|
 /// Win32 API `VariantToStringWithDefault` (`PROPSYS.dll`).
@@ -1659,7 +2204,10 @@ pub extern "C" fn variant_to_string_alloc(var_in : Bytes, ppsz_buf : Bytes) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttostringwithdefault>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_string_with_default(var_in : Bytes, psz_default : UInt64) -> UInt64 = "VariantToStringWithDefault"
+pub extern "C" fn variant_to_string_with_default(
+  var_in : Bytes,
+  psz_default : UInt64,
+) -> UInt64 = "VariantToStringWithDefault"
 
 ///|
 /// Win32 API `VariantToUInt16` (`PROPSYS.dll`).
@@ -1678,7 +2226,10 @@ pub extern "C" fn variant_to_u_int16(var_in : Bytes, pui_ret : UInt64) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttouint16withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_u_int16_with_default(var_in : Bytes, ui_default : UInt16) -> UInt16 = "VariantToUInt16WithDefault"
+pub extern "C" fn variant_to_u_int16_with_default(
+  var_in : Bytes,
+  ui_default : UInt16,
+) -> UInt16 = "VariantToUInt16WithDefault"
 
 ///|
 /// Win32 API `VariantToUInt32` (`PROPSYS.dll`).
@@ -1697,7 +2248,10 @@ pub extern "C" fn variant_to_u_int32(var_in : Bytes, pul_ret : Bytes) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttouint32withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_u_int32_with_default(var_in : Bytes, ul_default : UInt32) -> UInt32 = "VariantToUInt32WithDefault"
+pub extern "C" fn variant_to_u_int32_with_default(
+  var_in : Bytes,
+  ul_default : UInt32,
+) -> UInt32 = "VariantToUInt32WithDefault"
 
 ///|
 /// Win32 API `VariantToUInt64` (`PROPSYS.dll`).
@@ -1716,5 +2270,7 @@ pub extern "C" fn variant_to_u_int64(var_in : Bytes, pull_ret : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttouint64withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
-pub extern "C" fn variant_to_u_int64_with_default(var_in : Bytes, ull_default : UInt64) -> UInt64 = "VariantToUInt64WithDefault"
-
+pub extern "C" fn variant_to_u_int64_with_default(
+  var_in : Bytes,
+  ull_default : UInt64,
+) -> UInt64 = "VariantToUInt64WithDefault"

@@ -9,68 +9,85 @@ pub const WIN32_PACKAGE : String = "Newdev"
 /// `sizeof(SP_DEVINFO_DATA)` (x64 bytes).
 /// An SP_DEVINFO_DATA structure defines a device instance that is a member of a device information set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-sp_devinfo_data>
-pub const SIZEOF_SP_DEVINFO_DATA : Int = 32
+pub const SIZEOF_SP_DEVINFO_DATA : Int32 = 32
+
 ///|
 /// `sizeof(SP_DRVINFO_DATA_V2_W)` (x64 bytes).
 /// An SP_DRVINFO_DATA structure contains information about a driver. This structure is a member of a driver information list that can be associated with a particular device instance or globally with a device information set. (sp_drvinfo_data_v2_w)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-sp_drvinfo_data_v2_w>
-pub const SIZEOF_SP_DRVINFO_DATA_V2_W : Int = 1568
+pub const SIZEOF_SP_DRVINFO_DATA_V2_W : Int32 = 1568
 
 ///|
 /// `offsetof(SP_DEVINFO_DATA, cbSize)` (x64 bytes).
-pub const OFF_SP_DEVINFO_DATA_cbSize : Int = 0
+pub const OFF_SP_DEVINFO_DATA_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(SP_DEVINFO_DATA, ClassGuid)` (x64 bytes).
-pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int = 4
+pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int32 = 4
+
 ///|
 /// `offsetof(SP_DEVINFO_DATA, DevInst)` (x64 bytes).
-pub const OFF_SP_DEVINFO_DATA_DevInst : Int = 20
+pub const OFF_SP_DEVINFO_DATA_DevInst : Int32 = 20
+
 ///|
 /// `offsetof(SP_DEVINFO_DATA, Reserved)` (x64 bytes).
-pub const OFF_SP_DEVINFO_DATA_Reserved : Int = 24
+pub const OFF_SP_DEVINFO_DATA_Reserved : Int32 = 24
+
 ///|
 /// `offsetof(SP_DRVINFO_DATA_V2_W, cbSize)` (x64 bytes).
-pub const OFF_SP_DRVINFO_DATA_V2_W_cbSize : Int = 0
+pub const OFF_SP_DRVINFO_DATA_V2_W_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(SP_DRVINFO_DATA_V2_W, DriverType)` (x64 bytes).
-pub const OFF_SP_DRVINFO_DATA_V2_W_DriverType : Int = 4
+pub const OFF_SP_DRVINFO_DATA_V2_W_DriverType : Int32 = 4
+
 ///|
 /// `offsetof(SP_DRVINFO_DATA_V2_W, Reserved)` (x64 bytes).
-pub const OFF_SP_DRVINFO_DATA_V2_W_Reserved : Int = 8
+pub const OFF_SP_DRVINFO_DATA_V2_W_Reserved : Int32 = 8
+
 ///|
 /// `offsetof(SP_DRVINFO_DATA_V2_W, Description)` (x64 bytes).
-pub const OFF_SP_DRVINFO_DATA_V2_W_Description : Int = 16
+pub const OFF_SP_DRVINFO_DATA_V2_W_Description : Int32 = 16
+
 ///|
 /// `offsetof(SP_DRVINFO_DATA_V2_W, MfgName)` (x64 bytes).
-pub const OFF_SP_DRVINFO_DATA_V2_W_MfgName : Int = 528
+pub const OFF_SP_DRVINFO_DATA_V2_W_MfgName : Int32 = 528
+
 ///|
 /// `offsetof(SP_DRVINFO_DATA_V2_W, ProviderName)` (x64 bytes).
-pub const OFF_SP_DRVINFO_DATA_V2_W_ProviderName : Int = 1040
+pub const OFF_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 1040
+
 ///|
 /// `offsetof(SP_DRVINFO_DATA_V2_W, DriverDate)` (x64 bytes).
-pub const OFF_SP_DRVINFO_DATA_V2_W_DriverDate : Int = 1552
+pub const OFF_SP_DRVINFO_DATA_V2_W_DriverDate : Int32 = 1552
+
 ///|
 /// `offsetof(SP_DRVINFO_DATA_V2_W, DriverVersion)` (x64 bytes).
-pub const OFF_SP_DRVINFO_DATA_V2_W_DriverVersion : Int = 1560
+pub const OFF_SP_DRVINFO_DATA_V2_W_DriverVersion : Int32 = 1560
 
 ///|
 /// Fixed inline array length of `SP_DRVINFO_DATA_V2_W.Description`.
-pub const LEN_SP_DRVINFO_DATA_V2_W_Description : Int = 256
+pub const LEN_SP_DRVINFO_DATA_V2_W_Description : Int32 = 256
+
 ///|
 /// Element byte size of `SP_DRVINFO_DATA_V2_W.Description`.
-pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_Description : Int = 2
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_Description : Int32 = 2
+
 ///|
 /// Fixed inline array length of `SP_DRVINFO_DATA_V2_W.MfgName`.
-pub const LEN_SP_DRVINFO_DATA_V2_W_MfgName : Int = 256
+pub const LEN_SP_DRVINFO_DATA_V2_W_MfgName : Int32 = 256
+
 ///|
 /// Element byte size of `SP_DRVINFO_DATA_V2_W.MfgName`.
-pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_MfgName : Int = 2
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_MfgName : Int32 = 2
+
 ///|
 /// Fixed inline array length of `SP_DRVINFO_DATA_V2_W.ProviderName`.
-pub const LEN_SP_DRVINFO_DATA_V2_W_ProviderName : Int = 256
+pub const LEN_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 256
+
 ///|
 /// Element byte size of `SP_DRVINFO_DATA_V2_W.ProviderName`.
-pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_ProviderName : Int = 2
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 2
 
 ///|
 /// Win32 API `DiInstallDevice` (`newdev.dll`).
@@ -82,7 +99,14 @@ pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_ProviderName : Int = 2
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
-pub extern "C" fn di_install_device_sys(hwnd_parent : UInt64, device_info_set : UInt64, device_info_data : Bytes, driver_info_data : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiInstallDevice"
+pub extern "C" fn di_install_device_sys(
+  hwnd_parent : UInt64,
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  driver_info_data : UInt64,
+  flags : UInt32,
+  need_reboot : UInt64,
+) -> Int32 = "DiInstallDevice"
 
 ///|
 /// Win32 API `DiInstallDriverW` (`newdev.dll`).
@@ -92,7 +116,12 @@ pub extern "C" fn di_install_device_sys(hwnd_parent : UInt64, device_info_set : 
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldriverw>
 #cfg(platform="windows")
-pub extern "C" fn di_install_driver_w(hwnd_parent : UInt64, inf_path : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiInstallDriverW"
+pub extern "C" fn di_install_driver_w(
+  hwnd_parent : UInt64,
+  inf_path : UInt64,
+  flags : UInt32,
+  need_reboot : UInt64,
+) -> Int32 = "DiInstallDriverW"
 
 ///|
 /// Win32 API `DiRollbackDriver` (`newdev.dll`).
@@ -103,7 +132,13 @@ pub extern "C" fn di_install_driver_w(hwnd_parent : UInt64, inf_path : UInt64, f
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dirollbackdriver>
 #cfg(platform="windows")
 #borrow(device_info_data)
-pub extern "C" fn di_rollback_driver_sys(device_info_set : UInt64, device_info_data : Bytes, hwnd_parent : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiRollbackDriver"
+pub extern "C" fn di_rollback_driver_sys(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  hwnd_parent : UInt64,
+  flags : UInt32,
+  need_reboot : UInt64,
+) -> Int32 = "DiRollbackDriver"
 
 ///|
 /// Win32 API `DiShowUpdateDevice` (`newdev.dll`).
@@ -114,7 +149,13 @@ pub extern "C" fn di_rollback_driver_sys(device_info_set : UInt64, device_info_d
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dishowupdatedevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
-pub extern "C" fn di_show_update_device_sys(hwnd_parent : UInt64, device_info_set : UInt64, device_info_data : Bytes, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiShowUpdateDevice"
+pub extern "C" fn di_show_update_device_sys(
+  hwnd_parent : UInt64,
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  flags : UInt32,
+  need_reboot : UInt64,
+) -> Int32 = "DiShowUpdateDevice"
 
 ///|
 /// Win32 API `DiUninstallDevice` (`newdev.dll`).
@@ -124,7 +165,13 @@ pub extern "C" fn di_show_update_device_sys(hwnd_parent : UInt64, device_info_se
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
-pub extern "C" fn di_uninstall_device_sys(hwnd_parent : UInt64, device_info_set : UInt64, device_info_data : Bytes, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiUninstallDevice"
+pub extern "C" fn di_uninstall_device_sys(
+  hwnd_parent : UInt64,
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  flags : UInt32,
+  need_reboot : UInt64,
+) -> Int32 = "DiUninstallDevice"
 
 ///|
 /// Win32 API `DiUninstallDriverW` (`newdev.dll`).
@@ -134,7 +181,12 @@ pub extern "C" fn di_uninstall_device_sys(hwnd_parent : UInt64, device_info_set 
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldriverw>
 #cfg(platform="windows")
-pub extern "C" fn di_uninstall_driver_w(hwnd_parent : UInt64, inf_path : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiUninstallDriverW"
+pub extern "C" fn di_uninstall_driver_w(
+  hwnd_parent : UInt64,
+  inf_path : UInt64,
+  flags : UInt32,
+  need_reboot : UInt64,
+) -> Int32 = "DiUninstallDriverW"
 
 ///|
 /// Win32 API `UpdateDriverForPlugAndPlayDevicesW` (`newdev.dll`).
@@ -145,7 +197,13 @@ pub extern "C" fn di_uninstall_driver_w(hwnd_parent : UInt64, inf_path : UInt64,
 /// - `b_reboot_required`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-updatedriverforplugandplaydevicesw>
 #cfg(platform="windows")
-pub extern "C" fn update_driver_for_plug_and_play_devices_w(hwnd_parent : UInt64, hardware_id : UInt64, full_inf_path : UInt64, install_flags : UInt32, b_reboot_required : UInt64) -> Int32 = "UpdateDriverForPlugAndPlayDevicesW"
+pub extern "C" fn update_driver_for_plug_and_play_devices_w(
+  hwnd_parent : UInt64,
+  hardware_id : UInt64,
+  full_inf_path : UInt64,
+  install_flags : UInt32,
+  b_reboot_required : UInt64,
+) -> Int32 = "UpdateDriverForPlugAndPlayDevicesW"
 
 ///|
 /// `DiInstallDevice` (`newdev.dll`), idiomatic form of the raw `di_install_device_sys`.
@@ -155,16 +213,37 @@ pub extern "C" fn update_driver_for_plug_and_play_devices_w(hwnd_parent : UInt64
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldevice>
 #cfg(platform="windows")
-pub fn di_install_device(device_info_set : UInt64, device_info_data : Bytes, hwnd_parent? : UInt64 = 0UL, driver_info_data? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_install_device(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  hwnd_parent~ : UInt64 = 0UL,
+  driver_info_data~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let need_reboot_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(need_reboot_out)
-  @Win32Runtime.check_win32_bool(di_install_device_sys(hwnd_parent, device_info_set, device_info_data, driver_info_data, flags, @Win32Runtime.fixed_bytes_ptr(need_reboot_out)))
+  @Win32Runtime.check_win32_bool(
+    di_install_device_sys(
+      hwnd_parent,
+      device_info_set,
+      device_info_data,
+      driver_info_data,
+      flags,
+      @Win32Runtime.fixed_bytes_ptr(need_reboot_out),
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(need_reboot_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn di_install_device(device_info_set : UInt64, device_info_data : Bytes, hwnd_parent? : UInt64 = 0UL, driver_info_data? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_install_device(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  hwnd_parent~ : UInt64 = 0UL,
+  driver_info_data~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(hwnd_parent)
   ignore(device_info_set)
   ignore(device_info_data)
@@ -181,18 +260,33 @@ pub fn di_install_device(device_info_set : UInt64, device_info_data : Bytes, hwn
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldriverw>
 #cfg(platform="windows")
-pub fn di_install_driver(inf_path : String, hwnd_parent? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_install_driver(
+  inf_path : String,
+  hwnd_parent~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let inf_path_w = @Win32Runtime.to_wide_cstr(inf_path)
   defer @Win32Runtime.keep_alive(inf_path_w)
   let need_reboot_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(need_reboot_out)
-  @Win32Runtime.check_win32_bool(di_install_driver_w(hwnd_parent, @Win32Runtime.wide_cstr_ptr(inf_path_w), flags, @Win32Runtime.fixed_bytes_ptr(need_reboot_out)))
+  @Win32Runtime.check_win32_bool(
+    di_install_driver_w(
+      hwnd_parent,
+      @Win32Runtime.wide_cstr_ptr(inf_path_w),
+      flags,
+      @Win32Runtime.fixed_bytes_ptr(need_reboot_out),
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(need_reboot_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn di_install_driver(inf_path : String, hwnd_parent? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_install_driver(
+  inf_path : String,
+  hwnd_parent~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(hwnd_parent)
   ignore(inf_path)
   ignore(flags)
@@ -207,16 +301,34 @@ pub fn di_install_driver(inf_path : String, hwnd_parent? : UInt64 = 0UL, flags? 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dirollbackdriver>
 #cfg(platform="windows")
-pub fn di_rollback_driver(device_info_set : UInt64, device_info_data : Bytes, hwnd_parent? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_rollback_driver(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  hwnd_parent~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let need_reboot_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(need_reboot_out)
-  @Win32Runtime.check_win32_bool(di_rollback_driver_sys(device_info_set, device_info_data, hwnd_parent, flags, @Win32Runtime.fixed_bytes_ptr(need_reboot_out)))
+  @Win32Runtime.check_win32_bool(
+    di_rollback_driver_sys(
+      device_info_set,
+      device_info_data,
+      hwnd_parent,
+      flags,
+      @Win32Runtime.fixed_bytes_ptr(need_reboot_out),
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(need_reboot_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn di_rollback_driver(device_info_set : UInt64, device_info_data : Bytes, hwnd_parent? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_rollback_driver(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  hwnd_parent~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(device_info_set)
   ignore(device_info_data)
   ignore(hwnd_parent)
@@ -232,16 +344,34 @@ pub fn di_rollback_driver(device_info_set : UInt64, device_info_data : Bytes, hw
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dishowupdatedevice>
 #cfg(platform="windows")
-pub fn di_show_update_device(device_info_set : UInt64, device_info_data : Bytes, hwnd_parent? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_show_update_device(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  hwnd_parent~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let need_reboot_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(need_reboot_out)
-  @Win32Runtime.check_win32_bool(di_show_update_device_sys(hwnd_parent, device_info_set, device_info_data, flags, @Win32Runtime.fixed_bytes_ptr(need_reboot_out)))
+  @Win32Runtime.check_win32_bool(
+    di_show_update_device_sys(
+      hwnd_parent,
+      device_info_set,
+      device_info_data,
+      flags,
+      @Win32Runtime.fixed_bytes_ptr(need_reboot_out),
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(need_reboot_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn di_show_update_device(device_info_set : UInt64, device_info_data : Bytes, hwnd_parent? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_show_update_device(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  hwnd_parent~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(hwnd_parent)
   ignore(device_info_set)
   ignore(device_info_data)
@@ -257,16 +387,34 @@ pub fn di_show_update_device(device_info_set : UInt64, device_info_data : Bytes,
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldevice>
 #cfg(platform="windows")
-pub fn di_uninstall_device(hwnd_parent : UInt64, device_info_set : UInt64, device_info_data : Bytes, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_uninstall_device(
+  hwnd_parent : UInt64,
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let need_reboot_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(need_reboot_out)
-  @Win32Runtime.check_win32_bool(di_uninstall_device_sys(hwnd_parent, device_info_set, device_info_data, flags, @Win32Runtime.fixed_bytes_ptr(need_reboot_out)))
+  @Win32Runtime.check_win32_bool(
+    di_uninstall_device_sys(
+      hwnd_parent,
+      device_info_set,
+      device_info_data,
+      flags,
+      @Win32Runtime.fixed_bytes_ptr(need_reboot_out),
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(need_reboot_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn di_uninstall_device(hwnd_parent : UInt64, device_info_set : UInt64, device_info_data : Bytes, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_uninstall_device(
+  hwnd_parent : UInt64,
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(hwnd_parent)
   ignore(device_info_set)
   ignore(device_info_data)
@@ -282,18 +430,33 @@ pub fn di_uninstall_device(hwnd_parent : UInt64, device_info_set : UInt64, devic
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldriverw>
 #cfg(platform="windows")
-pub fn di_uninstall_driver(inf_path : String, hwnd_parent? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_uninstall_driver(
+  inf_path : String,
+  hwnd_parent~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let inf_path_w = @Win32Runtime.to_wide_cstr(inf_path)
   defer @Win32Runtime.keep_alive(inf_path_w)
   let need_reboot_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(need_reboot_out)
-  @Win32Runtime.check_win32_bool(di_uninstall_driver_w(hwnd_parent, @Win32Runtime.wide_cstr_ptr(inf_path_w), flags, @Win32Runtime.fixed_bytes_ptr(need_reboot_out)))
+  @Win32Runtime.check_win32_bool(
+    di_uninstall_driver_w(
+      hwnd_parent,
+      @Win32Runtime.wide_cstr_ptr(inf_path_w),
+      flags,
+      @Win32Runtime.fixed_bytes_ptr(need_reboot_out),
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(need_reboot_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn di_uninstall_driver(inf_path : String, hwnd_parent? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn di_uninstall_driver(
+  inf_path : String,
+  hwnd_parent~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(hwnd_parent)
   ignore(inf_path)
   ignore(flags)
@@ -308,24 +471,41 @@ pub fn di_uninstall_driver(inf_path : String, hwnd_parent? : UInt64 = 0UL, flags
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-updatedriverforplugandplaydevicesw>
 #cfg(platform="windows")
-pub fn update_driver_for_plug_and_play_devices(hardware_id : String, full_inf_path : String, hwnd_parent? : UInt64 = 0UL, install_flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn update_driver_for_plug_and_play_devices(
+  hardware_id : String,
+  full_inf_path : String,
+  hwnd_parent~ : UInt64 = 0UL,
+  install_flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let hardware_id_w = @Win32Runtime.to_wide_cstr(hardware_id)
   defer @Win32Runtime.keep_alive(hardware_id_w)
   let full_inf_path_w = @Win32Runtime.to_wide_cstr(full_inf_path)
   defer @Win32Runtime.keep_alive(full_inf_path_w)
   let reboot_required_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(reboot_required_out)
-  @Win32Runtime.check_win32_bool(update_driver_for_plug_and_play_devices_w(hwnd_parent, @Win32Runtime.wide_cstr_ptr(hardware_id_w), @Win32Runtime.wide_cstr_ptr(full_inf_path_w), install_flags, @Win32Runtime.fixed_bytes_ptr(reboot_required_out)))
+  @Win32Runtime.check_win32_bool(
+    update_driver_for_plug_and_play_devices_w(
+      hwnd_parent,
+      @Win32Runtime.wide_cstr_ptr(hardware_id_w),
+      @Win32Runtime.wide_cstr_ptr(full_inf_path_w),
+      install_flags,
+      @Win32Runtime.fixed_bytes_ptr(reboot_required_out),
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(reboot_required_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn update_driver_for_plug_and_play_devices(hardware_id : String, full_inf_path : String, hwnd_parent? : UInt64 = 0UL, install_flags? : UInt32 = 0U) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn update_driver_for_plug_and_play_devices(
+  hardware_id : String,
+  full_inf_path : String,
+  hwnd_parent~ : UInt64 = 0UL,
+  install_flags~ : UInt32 = 0U,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(hwnd_parent)
   ignore(hardware_id)
   ignore(full_inf_path)
   ignore(install_flags)
   @Win32Runtime.raise_not_implemented()
 }
-

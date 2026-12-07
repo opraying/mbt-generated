@@ -9,14 +9,15 @@ pub const WIN32_PACKAGE : String = "Dmoreg"
 /// `sizeof(DMO_PARTIAL_MEDIATYPE)` (x64 bytes).
 /// The DMO_PARTIAL_MEDIATYPE structure partially describes a media type used by a Microsoft DirectX Media Object (DMO). The DMO registration functions use this structure to specify supported media types.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dmoreg/ns-dmoreg-dmo_partial_mediatype>
-pub const SIZEOF_DMO_PARTIAL_MEDIATYPE : Int = 32
+pub const SIZEOF_DMO_PARTIAL_MEDIATYPE : Int32 = 32
 
 ///|
 /// `offsetof(DMO_PARTIAL_MEDIATYPE, type)` (x64 bytes).
-pub const OFF_DMO_PARTIAL_MEDIATYPE_type : Int = 0
+pub const OFF_DMO_PARTIAL_MEDIATYPE_type : Int32 = 0
+
 ///|
 /// `offsetof(DMO_PARTIAL_MEDIATYPE, subtype)` (x64 bytes).
-pub const OFF_DMO_PARTIAL_MEDIATYPE_subtype : Int = 16
+pub const OFF_DMO_PARTIAL_MEDIATYPE_subtype : Int32 = 16
 
 ///|
 /// Win32 API `DMOGetName` (`msdmo.dll`).
@@ -39,7 +40,16 @@ pub extern "C" fn dmo_get_name(clsid_dmo : Bytes, sz_name : UInt64) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmoreg/nf-dmoreg-dmoregister>
 #cfg(platform="windows")
 #borrow(clsid_dmo, guid_category, p_in_types, p_out_types)
-pub extern "C" fn dmo_register(sz_name : UInt64, clsid_dmo : Bytes, guid_category : Bytes, dw_flags : UInt32, c_in_types : UInt32, p_in_types : Bytes, c_out_types : UInt32, p_out_types : Bytes) -> Int32 = "DMORegister"
+pub extern "C" fn dmo_register(
+  sz_name : UInt64,
+  clsid_dmo : Bytes,
+  guid_category : Bytes,
+  dw_flags : UInt32,
+  c_in_types : UInt32,
+  p_in_types : Bytes,
+  c_out_types : UInt32,
+  p_out_types : Bytes,
+) -> Int32 = "DMORegister"
 
 ///|
 /// Win32 API `DMOUnregister` (`msdmo.dll`).
@@ -49,5 +59,7 @@ pub extern "C" fn dmo_register(sz_name : UInt64, clsid_dmo : Bytes, guid_categor
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmoreg/nf-dmoreg-dmounregister>
 #cfg(platform="windows")
 #borrow(clsid_dmo, guid_category)
-pub extern "C" fn dmo_unregister(clsid_dmo : Bytes, guid_category : Bytes) -> Int32 = "DMOUnregister"
-
+pub extern "C" fn dmo_unregister(
+  clsid_dmo : Bytes,
+  guid_category : Bytes,
+) -> Int32 = "DMOUnregister"

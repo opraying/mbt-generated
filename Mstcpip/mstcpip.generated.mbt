@@ -9,65 +9,81 @@ pub const WIN32_PACKAGE : String = "Mstcpip"
 /// `sizeof(IN6_ADDR)` (x64 bytes).
 /// The IN6_ADDR structure specifies an IPv6 transport address.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/in6addr/ns-in6addr-in6_addr>
-pub const SIZEOF_IN6_ADDR : Int = 16
+pub const SIZEOF_IN6_ADDR : Int32 = 16
+
 ///|
 /// `sizeof(IN_ADDR)` (x64 bytes).
 /// The in_addr structure represents an IPv4 address.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/inaddr/ns-inaddr-in_addr>
-pub const SIZEOF_IN_ADDR : Int = 4
+pub const SIZEOF_IN_ADDR : Int32 = 4
 
 ///|
 /// `offsetof(IN6_ADDR, Byte)` (x64 bytes).
-pub const OFF_IN6_ADDR_Byte : Int = 0
+pub const OFF_IN6_ADDR_Byte : Int32 = 0
+
 ///|
 /// `offsetof(IN6_ADDR, Word)` (x64 bytes).
-pub const OFF_IN6_ADDR_Word : Int = 0
+pub const OFF_IN6_ADDR_Word : Int32 = 0
+
 ///|
 /// `offsetof(IN6_ADDR, u)` (x64 bytes).
-pub const OFF_IN6_ADDR_u : Int = 0
+pub const OFF_IN6_ADDR_u : Int32 = 0
+
 ///|
 /// `offsetof(IN_ADDR, S_addr)` (x64 bytes).
-pub const OFF_IN_ADDR_S_addr : Int = 0
+pub const OFF_IN_ADDR_S_addr : Int32 = 0
+
 ///|
 /// `offsetof(IN_ADDR, S_un)` (x64 bytes).
-pub const OFF_IN_ADDR_S_un : Int = 0
+pub const OFF_IN_ADDR_S_un : Int32 = 0
+
 ///|
 /// `offsetof(IN_ADDR, S_un_b)` (x64 bytes).
-pub const OFF_IN_ADDR_S_un_b : Int = 0
+pub const OFF_IN_ADDR_S_un_b : Int32 = 0
+
 ///|
 /// `offsetof(IN_ADDR, S_un_w)` (x64 bytes).
-pub const OFF_IN_ADDR_S_un_w : Int = 0
+pub const OFF_IN_ADDR_S_un_w : Int32 = 0
+
 ///|
 /// `offsetof(IN_ADDR, s_b1)` (x64 bytes).
-pub const OFF_IN_ADDR_s_b1 : Int = 0
+pub const OFF_IN_ADDR_s_b1 : Int32 = 0
+
 ///|
 /// `offsetof(IN_ADDR, s_w1)` (x64 bytes).
-pub const OFF_IN_ADDR_s_w1 : Int = 0
+pub const OFF_IN_ADDR_s_w1 : Int32 = 0
+
 ///|
 /// `offsetof(IN_ADDR, s_b2)` (x64 bytes).
-pub const OFF_IN_ADDR_s_b2 : Int = 1
+pub const OFF_IN_ADDR_s_b2 : Int32 = 1
+
 ///|
 /// `offsetof(IN_ADDR, s_b3)` (x64 bytes).
-pub const OFF_IN_ADDR_s_b3 : Int = 2
+pub const OFF_IN_ADDR_s_b3 : Int32 = 2
+
 ///|
 /// `offsetof(IN_ADDR, s_w2)` (x64 bytes).
-pub const OFF_IN_ADDR_s_w2 : Int = 2
+pub const OFF_IN_ADDR_s_w2 : Int32 = 2
+
 ///|
 /// `offsetof(IN_ADDR, s_b4)` (x64 bytes).
-pub const OFF_IN_ADDR_s_b4 : Int = 3
+pub const OFF_IN_ADDR_s_b4 : Int32 = 3
 
 ///|
 /// Fixed inline array length of `IN6_ADDR.Byte`.
-pub const LEN_IN6_ADDR_Byte : Int = 16
+pub const LEN_IN6_ADDR_Byte : Int32 = 16
+
 ///|
 /// Element byte size of `IN6_ADDR.Byte`.
-pub const ELEM_SIZE_IN6_ADDR_Byte : Int = 1
+pub const ELEM_SIZE_IN6_ADDR_Byte : Int32 = 1
+
 ///|
 /// Fixed inline array length of `IN6_ADDR.Word`.
-pub const LEN_IN6_ADDR_Word : Int = 8
+pub const LEN_IN6_ADDR_Word : Int32 = 8
+
 ///|
 /// Element byte size of `IN6_ADDR.Word`.
-pub const ELEM_SIZE_IN6_ADDR_Word : Int = 2
+pub const ELEM_SIZE_IN6_ADDR_Word : Int32 = 2
 
 ///|
 /// Win32 API `RtlIpv4AddressToStringA` (`ntdll.dll`).
@@ -77,7 +93,10 @@ pub const ELEM_SIZE_IN6_ADDR_Word : Int = 2
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringa>
 #cfg(platform="windows")
 #borrow(addr)
-pub extern "C" fn rtl_ipv4_address_to_string_a(addr : Bytes, s : UInt64) -> UInt64 = "RtlIpv4AddressToStringA"
+pub extern "C" fn rtl_ipv4_address_to_string_a(
+  addr : Bytes,
+  s : UInt64,
+) -> UInt64 = "RtlIpv4AddressToStringA"
 
 ///|
 /// Win32 API `RtlIpv4AddressToStringExA` (`ntdll.dll`).
@@ -88,7 +107,12 @@ pub extern "C" fn rtl_ipv4_address_to_string_a(addr : Bytes, s : UInt64) -> UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringexa>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
-pub extern "C" fn rtl_ipv4_address_to_string_ex_a(address : Bytes, port : UInt16, address_string : UInt64, address_string_length : Bytes) -> Int32 = "RtlIpv4AddressToStringExA"
+pub extern "C" fn rtl_ipv4_address_to_string_ex_a(
+  address : Bytes,
+  port : UInt16,
+  address_string : UInt64,
+  address_string_length : Bytes,
+) -> Int32 = "RtlIpv4AddressToStringExA"
 
 ///|
 /// Win32 API `RtlIpv4AddressToStringExW` (`ntdll.dll`).
@@ -99,7 +123,12 @@ pub extern "C" fn rtl_ipv4_address_to_string_ex_a(address : Bytes, port : UInt16
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringexw>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
-pub extern "C" fn rtl_ipv4_address_to_string_ex_w(address : Bytes, port : UInt16, address_string : UInt64, address_string_length : Bytes) -> Int32 = "RtlIpv4AddressToStringExW"
+pub extern "C" fn rtl_ipv4_address_to_string_ex_w(
+  address : Bytes,
+  port : UInt16,
+  address_string : UInt64,
+  address_string_length : Bytes,
+) -> Int32 = "RtlIpv4AddressToStringExW"
 
 ///|
 /// Win32 API `RtlIpv4AddressToStringW` (`ntdll.dll`).
@@ -109,7 +138,10 @@ pub extern "C" fn rtl_ipv4_address_to_string_ex_w(address : Bytes, port : UInt16
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringw>
 #cfg(platform="windows")
 #borrow(addr)
-pub extern "C" fn rtl_ipv4_address_to_string_w(addr : Bytes, s : UInt64) -> UInt64 = "RtlIpv4AddressToStringW"
+pub extern "C" fn rtl_ipv4_address_to_string_w(
+  addr : Bytes,
+  s : UInt64,
+) -> UInt64 = "RtlIpv4AddressToStringW"
 
 ///|
 /// Win32 API `RtlIpv4StringToAddressA` (`ntdll.dll`).
@@ -120,7 +152,12 @@ pub extern "C" fn rtl_ipv4_address_to_string_w(addr : Bytes, s : UInt64) -> UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressa>
 #cfg(platform="windows")
 #borrow(terminator, addr)
-pub extern "C" fn rtl_ipv4_string_to_address_a(s : UInt64, strict : Byte, terminator : Bytes, addr : Bytes) -> Int32 = "RtlIpv4StringToAddressA"
+pub extern "C" fn rtl_ipv4_string_to_address_a(
+  s : UInt64,
+  strict : Byte,
+  terminator : Bytes,
+  addr : Bytes,
+) -> Int32 = "RtlIpv4StringToAddressA"
 
 ///|
 /// Win32 API `RtlIpv4StringToAddressExA` (`ntdll.dll`).
@@ -131,7 +168,12 @@ pub extern "C" fn rtl_ipv4_string_to_address_a(s : UInt64, strict : Byte, termin
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressexa>
 #cfg(platform="windows")
 #borrow(address)
-pub extern "C" fn rtl_ipv4_string_to_address_ex_a(address_string : UInt64, strict : Byte, address : Bytes, port : UInt64) -> Int32 = "RtlIpv4StringToAddressExA"
+pub extern "C" fn rtl_ipv4_string_to_address_ex_a(
+  address_string : UInt64,
+  strict : Byte,
+  address : Bytes,
+  port : UInt64,
+) -> Int32 = "RtlIpv4StringToAddressExA"
 
 ///|
 /// Win32 API `RtlIpv4StringToAddressExW` (`ntdll.dll`).
@@ -142,7 +184,12 @@ pub extern "C" fn rtl_ipv4_string_to_address_ex_a(address_string : UInt64, stric
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressexw>
 #cfg(platform="windows")
 #borrow(address)
-pub extern "C" fn rtl_ipv4_string_to_address_ex_w(address_string : UInt64, strict : Byte, address : Bytes, port : UInt64) -> Int32 = "RtlIpv4StringToAddressExW"
+pub extern "C" fn rtl_ipv4_string_to_address_ex_w(
+  address_string : UInt64,
+  strict : Byte,
+  address : Bytes,
+  port : UInt64,
+) -> Int32 = "RtlIpv4StringToAddressExW"
 
 ///|
 /// Win32 API `RtlIpv4StringToAddressW` (`ntdll.dll`).
@@ -153,7 +200,12 @@ pub extern "C" fn rtl_ipv4_string_to_address_ex_w(address_string : UInt64, stric
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressw>
 #cfg(platform="windows")
 #borrow(terminator, addr)
-pub extern "C" fn rtl_ipv4_string_to_address_w(s : UInt64, strict : Byte, terminator : Bytes, addr : Bytes) -> Int32 = "RtlIpv4StringToAddressW"
+pub extern "C" fn rtl_ipv4_string_to_address_w(
+  s : UInt64,
+  strict : Byte,
+  terminator : Bytes,
+  addr : Bytes,
+) -> Int32 = "RtlIpv4StringToAddressW"
 
 ///|
 /// Win32 API `RtlIpv6AddressToStringA` (`ntdll.dll`).
@@ -163,7 +215,10 @@ pub extern "C" fn rtl_ipv4_string_to_address_w(s : UInt64, strict : Byte, termin
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringa>
 #cfg(platform="windows")
 #borrow(addr)
-pub extern "C" fn rtl_ipv6_address_to_string_a(addr : Bytes, s : UInt64) -> UInt64 = "RtlIpv6AddressToStringA"
+pub extern "C" fn rtl_ipv6_address_to_string_a(
+  addr : Bytes,
+  s : UInt64,
+) -> UInt64 = "RtlIpv6AddressToStringA"
 
 ///|
 /// Win32 API `RtlIpv6AddressToStringExA` (`ntdll.dll`).
@@ -174,7 +229,13 @@ pub extern "C" fn rtl_ipv6_address_to_string_a(addr : Bytes, s : UInt64) -> UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringexa>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
-pub extern "C" fn rtl_ipv6_address_to_string_ex_a(address : Bytes, scope_id : UInt32, port : UInt16, address_string : UInt64, address_string_length : Bytes) -> Int32 = "RtlIpv6AddressToStringExA"
+pub extern "C" fn rtl_ipv6_address_to_string_ex_a(
+  address : Bytes,
+  scope_id : UInt32,
+  port : UInt16,
+  address_string : UInt64,
+  address_string_length : Bytes,
+) -> Int32 = "RtlIpv6AddressToStringExA"
 
 ///|
 /// Win32 API `RtlIpv6AddressToStringExW` (`ntdll.dll`).
@@ -185,7 +246,13 @@ pub extern "C" fn rtl_ipv6_address_to_string_ex_a(address : Bytes, scope_id : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringexw>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
-pub extern "C" fn rtl_ipv6_address_to_string_ex_w(address : Bytes, scope_id : UInt32, port : UInt16, address_string : UInt64, address_string_length : Bytes) -> Int32 = "RtlIpv6AddressToStringExW"
+pub extern "C" fn rtl_ipv6_address_to_string_ex_w(
+  address : Bytes,
+  scope_id : UInt32,
+  port : UInt16,
+  address_string : UInt64,
+  address_string_length : Bytes,
+) -> Int32 = "RtlIpv6AddressToStringExW"
 
 ///|
 /// Win32 API `RtlIpv6AddressToStringW` (`ntdll.dll`).
@@ -195,7 +262,10 @@ pub extern "C" fn rtl_ipv6_address_to_string_ex_w(address : Bytes, scope_id : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringw>
 #cfg(platform="windows")
 #borrow(addr)
-pub extern "C" fn rtl_ipv6_address_to_string_w(addr : Bytes, s : UInt64) -> UInt64 = "RtlIpv6AddressToStringW"
+pub extern "C" fn rtl_ipv6_address_to_string_w(
+  addr : Bytes,
+  s : UInt64,
+) -> UInt64 = "RtlIpv6AddressToStringW"
 
 ///|
 /// Win32 API `RtlIpv6StringToAddressA` (`ntdll.dll`).
@@ -206,7 +276,11 @@ pub extern "C" fn rtl_ipv6_address_to_string_w(addr : Bytes, s : UInt64) -> UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressa>
 #cfg(platform="windows")
 #borrow(terminator, addr)
-pub extern "C" fn rtl_ipv6_string_to_address_a(s : UInt64, terminator : Bytes, addr : Bytes) -> Int32 = "RtlIpv6StringToAddressA"
+pub extern "C" fn rtl_ipv6_string_to_address_a(
+  s : UInt64,
+  terminator : Bytes,
+  addr : Bytes,
+) -> Int32 = "RtlIpv6StringToAddressA"
 
 ///|
 /// Win32 API `RtlIpv6StringToAddressExA` (`ntdll.dll`).
@@ -218,7 +292,12 @@ pub extern "C" fn rtl_ipv6_string_to_address_a(s : UInt64, terminator : Bytes, a
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressexa>
 #cfg(platform="windows")
 #borrow(address, scope_id)
-pub extern "C" fn rtl_ipv6_string_to_address_ex_a(address_string : UInt64, address : Bytes, scope_id : Bytes, port : UInt64) -> Int32 = "RtlIpv6StringToAddressExA"
+pub extern "C" fn rtl_ipv6_string_to_address_ex_a(
+  address_string : UInt64,
+  address : Bytes,
+  scope_id : Bytes,
+  port : UInt64,
+) -> Int32 = "RtlIpv6StringToAddressExA"
 
 ///|
 /// Win32 API `RtlIpv6StringToAddressExW` (`ntdll.dll`).
@@ -230,7 +309,12 @@ pub extern "C" fn rtl_ipv6_string_to_address_ex_a(address_string : UInt64, addre
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressexw>
 #cfg(platform="windows")
 #borrow(address, scope_id)
-pub extern "C" fn rtl_ipv6_string_to_address_ex_w(address_string : UInt64, address : Bytes, scope_id : Bytes, port : UInt64) -> Int32 = "RtlIpv6StringToAddressExW"
+pub extern "C" fn rtl_ipv6_string_to_address_ex_w(
+  address_string : UInt64,
+  address : Bytes,
+  scope_id : Bytes,
+  port : UInt64,
+) -> Int32 = "RtlIpv6StringToAddressExW"
 
 ///|
 /// Win32 API `RtlIpv6StringToAddressW` (`ntdll.dll`).
@@ -241,7 +325,11 @@ pub extern "C" fn rtl_ipv6_string_to_address_ex_w(address_string : UInt64, addre
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressw>
 #cfg(platform="windows")
 #borrow(terminator, addr)
-pub extern "C" fn rtl_ipv6_string_to_address_w(s : UInt64, terminator : Bytes, addr : Bytes) -> Int32 = "RtlIpv6StringToAddressW"
+pub extern "C" fn rtl_ipv6_string_to_address_w(
+  s : UInt64,
+  terminator : Bytes,
+  addr : Bytes,
+) -> Int32 = "RtlIpv6StringToAddressW"
 
 ///|
 /// `RtlIpv4StringToAddressExW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv4_string_to_address_ex_w`.
@@ -250,18 +338,31 @@ pub extern "C" fn rtl_ipv6_string_to_address_w(s : UInt64, terminator : Bytes, a
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressexw>
 #cfg(platform="windows")
-pub fn rtl_ipv4_string_to_address_ex(address_string : String, strict : Byte, address : Bytes) -> (Int32, UInt16) {
+pub fn rtl_ipv4_string_to_address_ex(
+  address_string : String,
+  strict : Byte,
+  address : Bytes,
+) -> (Int32, UInt16) {
   let address_string_w = @Win32Runtime.to_wide_cstr(address_string)
   defer @Win32Runtime.keep_alive(address_string_w)
   let port_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(port_out)
-  let r = rtl_ipv4_string_to_address_ex_w(@Win32Runtime.wide_cstr_ptr(address_string_w), strict, address, @Win32Runtime.fixed_bytes_ptr(port_out))
+  let r = rtl_ipv4_string_to_address_ex_w(
+    @Win32Runtime.wide_cstr_ptr(address_string_w),
+    strict,
+    address,
+    @Win32Runtime.fixed_bytes_ptr(port_out),
+  )
   (r, @Win32Runtime.read_u16_le_fixed(port_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rtl_ipv4_string_to_address_ex(address_string : String, strict : Byte, address : Bytes) -> (Int32, UInt16) {
+pub fn rtl_ipv4_string_to_address_ex(
+  address_string : String,
+  strict : Byte,
+  address : Bytes,
+) -> (Int32, UInt16) {
   ignore(address_string)
   ignore(strict)
   ignore(address)
@@ -271,7 +372,12 @@ pub fn rtl_ipv4_string_to_address_ex(address_string : String, strict : Byte, add
 ///|
 #cfg(platform="windows")
 #borrow(terminator, addr)
-extern "C" fn rtl_ipv4_string_to_address_out_ffi(s : UInt64, strict : Byte, terminator : FixedArray[Byte], addr : Bytes) -> Int32 = "RtlIpv4StringToAddressW"
+extern "C" fn rtl_ipv4_string_to_address_out_ffi(
+  s : UInt64,
+  strict : Byte,
+  terminator : FixedArray[Byte],
+  addr : Bytes,
+) -> Int32 = "RtlIpv4StringToAddressW"
 
 ///|
 /// `RtlIpv4StringToAddressW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv4_string_to_address_w`.
@@ -280,17 +386,30 @@ extern "C" fn rtl_ipv4_string_to_address_out_ffi(s : UInt64, strict : Byte, term
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressw>
 #cfg(platform="windows")
-pub fn rtl_ipv4_string_to_address(s : String, strict : Byte, addr : Bytes) -> (Int32, UInt64) {
+pub fn rtl_ipv4_string_to_address(
+  s : String,
+  strict : Byte,
+  addr : Bytes,
+) -> (Int32, UInt64) {
   let s_w = @Win32Runtime.to_wide_cstr(s)
   defer @Win32Runtime.keep_alive(s_w)
   let terminator_out = FixedArray::make(8, b'\x00')
-  let r = rtl_ipv4_string_to_address_out_ffi(@Win32Runtime.wide_cstr_ptr(s_w), strict, terminator_out, addr)
+  let r = rtl_ipv4_string_to_address_out_ffi(
+    @Win32Runtime.wide_cstr_ptr(s_w),
+    strict,
+    terminator_out,
+    addr,
+  )
   (r, @Win32Runtime.read_u64_le_fixed(terminator_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rtl_ipv4_string_to_address(s : String, strict : Byte, addr : Bytes) -> (Int32, UInt64) {
+pub fn rtl_ipv4_string_to_address(
+  s : String,
+  strict : Byte,
+  addr : Bytes,
+) -> (Int32, UInt64) {
   ignore(s)
   ignore(strict)
   ignore(addr)
@@ -300,7 +419,12 @@ pub fn rtl_ipv4_string_to_address(s : String, strict : Byte, addr : Bytes) -> (I
 ///|
 #cfg(platform="windows")
 #borrow(address, scope_id)
-extern "C" fn rtl_ipv6_string_to_address_ex_out_ffi(address_string : UInt64, address : Bytes, scope_id : FixedArray[Byte], port : UInt64) -> Int32 = "RtlIpv6StringToAddressExW"
+extern "C" fn rtl_ipv6_string_to_address_ex_out_ffi(
+  address_string : UInt64,
+  address : Bytes,
+  scope_id : FixedArray[Byte],
+  port : UInt64,
+) -> Int32 = "RtlIpv6StringToAddressExW"
 
 ///|
 /// `RtlIpv6StringToAddressExW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv6_string_to_address_ex_w`.
@@ -309,19 +433,34 @@ extern "C" fn rtl_ipv6_string_to_address_ex_out_ffi(address_string : UInt64, add
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressexw>
 #cfg(platform="windows")
-pub fn rtl_ipv6_string_to_address_ex(address_string : String, address : Bytes) -> (Int32, UInt32, UInt16) {
+pub fn rtl_ipv6_string_to_address_ex(
+  address_string : String,
+  address : Bytes,
+) -> (Int32, UInt32, UInt16) {
   let address_string_w = @Win32Runtime.to_wide_cstr(address_string)
   defer @Win32Runtime.keep_alive(address_string_w)
   let scope_id_out = FixedArray::make(8, b'\x00')
   let port_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(port_out)
-  let r = rtl_ipv6_string_to_address_ex_out_ffi(@Win32Runtime.wide_cstr_ptr(address_string_w), address, scope_id_out, @Win32Runtime.fixed_bytes_ptr(port_out))
-  (r, @Win32Runtime.read_u32_le_fixed(scope_id_out, 0), @Win32Runtime.read_u16_le_fixed(port_out, 0))
+  let r = rtl_ipv6_string_to_address_ex_out_ffi(
+    @Win32Runtime.wide_cstr_ptr(address_string_w),
+    address,
+    scope_id_out,
+    @Win32Runtime.fixed_bytes_ptr(port_out),
+  )
+  (
+    r,
+    @Win32Runtime.read_u32_le_fixed(scope_id_out, 0),
+    @Win32Runtime.read_u16_le_fixed(port_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rtl_ipv6_string_to_address_ex(address_string : String, address : Bytes) -> (Int32, UInt32, UInt16) {
+pub fn rtl_ipv6_string_to_address_ex(
+  address_string : String,
+  address : Bytes,
+) -> (Int32, UInt32, UInt16) {
   ignore(address_string)
   ignore(address)
   (0, 0U, 0)
@@ -330,7 +469,11 @@ pub fn rtl_ipv6_string_to_address_ex(address_string : String, address : Bytes) -
 ///|
 #cfg(platform="windows")
 #borrow(terminator, addr)
-extern "C" fn rtl_ipv6_string_to_address_out_ffi(s : UInt64, terminator : FixedArray[Byte], addr : Bytes) -> Int32 = "RtlIpv6StringToAddressW"
+extern "C" fn rtl_ipv6_string_to_address_out_ffi(
+  s : UInt64,
+  terminator : FixedArray[Byte],
+  addr : Bytes,
+) -> Int32 = "RtlIpv6StringToAddressW"
 
 ///|
 /// `RtlIpv6StringToAddressW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv6_string_to_address_w`.
@@ -343,7 +486,11 @@ pub fn rtl_ipv6_string_to_address(s : String, addr : Bytes) -> (Int32, UInt64) {
   let s_w = @Win32Runtime.to_wide_cstr(s)
   defer @Win32Runtime.keep_alive(s_w)
   let terminator_out = FixedArray::make(8, b'\x00')
-  let r = rtl_ipv6_string_to_address_out_ffi(@Win32Runtime.wide_cstr_ptr(s_w), terminator_out, addr)
+  let r = rtl_ipv6_string_to_address_out_ffi(
+    @Win32Runtime.wide_cstr_ptr(s_w),
+    terminator_out,
+    addr,
+  )
   (r, @Win32Runtime.read_u64_le_fixed(terminator_out, 0))
 }
 
@@ -354,4 +501,3 @@ pub fn rtl_ipv6_string_to_address(s : String, addr : Bytes) -> (Int32, UInt64) {
   ignore(addr)
   (0, 0UL)
 }
-

@@ -7,63 +7,79 @@ pub const WIN32_PACKAGE : String = "Httpfilt"
 
 ///|
 /// `sizeof(HTTP_FILTER_CONTEXT)` (x64 bytes).
-pub const SIZEOF_HTTP_FILTER_CONTEXT : Int = 72
+pub const SIZEOF_HTTP_FILTER_CONTEXT : Int32 = 72
+
 ///|
 /// `sizeof(HTTP_FILTER_VERSION)` (x64 bytes).
-pub const SIZEOF_HTTP_FILTER_VERSION : Int = 272
+pub const SIZEOF_HTTP_FILTER_VERSION : Int32 = 272
 
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, cbSize)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_cbSize : Int = 0
+pub const OFF_HTTP_FILTER_CONTEXT_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, Revision)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_Revision : Int = 4
+pub const OFF_HTTP_FILTER_CONTEXT_Revision : Int32 = 4
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, ServerContext)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_ServerContext : Int = 8
+pub const OFF_HTTP_FILTER_CONTEXT_ServerContext : Int32 = 8
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, ulReserved)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_ulReserved : Int = 16
+pub const OFF_HTTP_FILTER_CONTEXT_ulReserved : Int32 = 16
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, fIsSecurePort)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_fIsSecurePort : Int = 20
+pub const OFF_HTTP_FILTER_CONTEXT_fIsSecurePort : Int32 = 20
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, pFilterContext)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_pFilterContext : Int = 24
+pub const OFF_HTTP_FILTER_CONTEXT_pFilterContext : Int32 = 24
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, GetServerVariable)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_GetServerVariable : Int = 32
+pub const OFF_HTTP_FILTER_CONTEXT_GetServerVariable : Int32 = 32
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, AddResponseHeaders)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_AddResponseHeaders : Int = 40
+pub const OFF_HTTP_FILTER_CONTEXT_AddResponseHeaders : Int32 = 40
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, WriteClient)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_WriteClient : Int = 48
+pub const OFF_HTTP_FILTER_CONTEXT_WriteClient : Int32 = 48
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, AllocMem)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_AllocMem : Int = 56
+pub const OFF_HTTP_FILTER_CONTEXT_AllocMem : Int32 = 56
+
 ///|
 /// `offsetof(HTTP_FILTER_CONTEXT, ServerSupportFunction)` (x64 bytes).
-pub const OFF_HTTP_FILTER_CONTEXT_ServerSupportFunction : Int = 64
+pub const OFF_HTTP_FILTER_CONTEXT_ServerSupportFunction : Int32 = 64
+
 ///|
 /// `offsetof(HTTP_FILTER_VERSION, dwServerFilterVersion)` (x64 bytes).
-pub const OFF_HTTP_FILTER_VERSION_dwServerFilterVersion : Int = 0
+pub const OFF_HTTP_FILTER_VERSION_dwServerFilterVersion : Int32 = 0
+
 ///|
 /// `offsetof(HTTP_FILTER_VERSION, dwFilterVersion)` (x64 bytes).
-pub const OFF_HTTP_FILTER_VERSION_dwFilterVersion : Int = 4
+pub const OFF_HTTP_FILTER_VERSION_dwFilterVersion : Int32 = 4
+
 ///|
 /// `offsetof(HTTP_FILTER_VERSION, lpszFilterDesc)` (x64 bytes).
-pub const OFF_HTTP_FILTER_VERSION_lpszFilterDesc : Int = 8
+pub const OFF_HTTP_FILTER_VERSION_lpszFilterDesc : Int32 = 8
+
 ///|
 /// `offsetof(HTTP_FILTER_VERSION, dwFlags)` (x64 bytes).
-pub const OFF_HTTP_FILTER_VERSION_dwFlags : Int = 268
+pub const OFF_HTTP_FILTER_VERSION_dwFlags : Int32 = 268
 
 ///|
 /// Fixed inline array length of `HTTP_FILTER_VERSION.lpszFilterDesc`.
-pub const LEN_HTTP_FILTER_VERSION_lpszFilterDesc : Int = 257
+pub const LEN_HTTP_FILTER_VERSION_lpszFilterDesc : Int32 = 257
+
 ///|
 /// Element byte size of `HTTP_FILTER_VERSION.lpszFilterDesc`.
-pub const ELEM_SIZE_HTTP_FILTER_VERSION_lpszFilterDesc : Int = 1
+pub const ELEM_SIZE_HTTP_FILTER_VERSION_lpszFilterDesc : Int32 = 1
 
 ///|
 /// Win32 API `GetFilterVersion` (`RpcProxy.dll`).
@@ -78,5 +94,8 @@ pub extern "C" fn get_filter_version(p_ver : Bytes) -> Int32 = "GetFilterVersion
 /// - `pv_notification`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(pfc)
-pub extern "C" fn http_filter_proc(pfc : Bytes, notification_type : UInt32, pv_notification : UInt64) -> UInt32 = "HttpFilterProc"
-
+pub extern "C" fn http_filter_proc(
+  pfc : Bytes,
+  notification_type : UInt32,
+  pv_notification : UInt64,
+) -> UInt32 = "HttpFilterProc"

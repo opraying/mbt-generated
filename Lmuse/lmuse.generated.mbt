@@ -13,7 +13,12 @@ pub const WIN32_PACKAGE : String = "Lmuse"
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netuseadd>
 #cfg(platform="windows")
-pub extern "C" fn net_use_add(servername : UInt64, level_flags : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetUseAdd"
+pub extern "C" fn net_use_add(
+  servername : UInt64,
+  level_flags : UInt32,
+  buf : UInt64,
+  parm_err : UInt64,
+) -> UInt32 = "NetUseAdd"
 
 ///|
 /// Win32 API `NetUseDel` (`NETAPI32.dll`).
@@ -22,7 +27,11 @@ pub extern "C" fn net_use_add(servername : UInt64, level_flags : UInt32, buf : U
 /// - `use_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netusedel>
 #cfg(platform="windows")
-pub extern "C" fn net_use_del(unc_server_name : UInt64, use_name : UInt64, force_level_flags : UInt32) -> UInt32 = "NetUseDel"
+pub extern "C" fn net_use_del(
+  unc_server_name : UInt64,
+  use_name : UInt64,
+  force_level_flags : UInt32,
+) -> UInt32 = "NetUseDel"
 
 ///|
 /// Win32 API `NetUseEnum` (`NETAPI32.dll`).
@@ -35,7 +44,15 @@ pub extern "C" fn net_use_del(unc_server_name : UInt64, use_name : UInt64, force
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netuseenum>
 #cfg(platform="windows")
 #borrow(total_entries)
-pub extern "C" fn net_use_enum(unc_server_name : UInt64, level_flags : UInt32, buf_ptr : UInt64, prefered_maximum_size : UInt32, entries_read : UInt64, total_entries : Bytes, resume_handle : UInt64) -> UInt32 = "NetUseEnum"
+pub extern "C" fn net_use_enum(
+  unc_server_name : UInt64,
+  level_flags : UInt32,
+  buf_ptr : UInt64,
+  prefered_maximum_size : UInt32,
+  entries_read : UInt64,
+  total_entries : Bytes,
+  resume_handle : UInt64,
+) -> UInt32 = "NetUseEnum"
 
 ///|
 /// Win32 API `NetUseGetInfo` (`NETAPI32.dll`).
@@ -45,5 +62,9 @@ pub extern "C" fn net_use_enum(unc_server_name : UInt64, level_flags : UInt32, b
 /// - `bufptr`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netusegetinfo>
 #cfg(platform="windows")
-pub extern "C" fn net_use_get_info(unc_server_name : UInt64, use_name : UInt64, level_flags : UInt32, bufptr : UInt64) -> UInt32 = "NetUseGetInfo"
-
+pub extern "C" fn net_use_get_info(
+  unc_server_name : UInt64,
+  use_name : UInt64,
+  level_flags : UInt32,
+  bufptr : UInt64,
+) -> UInt32 = "NetUseGetInfo"

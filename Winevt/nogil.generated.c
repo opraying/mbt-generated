@@ -2,6 +2,8 @@
 // [nogil] GIL-releasing trampolines for opraying/win32/Winevt (see Win32Tools/TRANSLATOR.md).
 #include <moonbit.h>
 #include <stdint.h>
+#include <stddef.h>
+#include <string.h>
 
 #ifdef _WIN32
 // Win32Runtime/runtime.c
@@ -13,10 +15,23 @@ __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 // EvtNext (dll: wevtapi.dll)
 __declspec(dllimport) int32_t __stdcall EvtNext(uint64_t, uint32_t, uint8_t *, uint32_t, uint32_t, uint8_t *);
 int32_t win32_nogil_Winevt_EvtNext(uint64_t a0, uint32_t a1, uint8_t * a2, uint32_t a3, uint32_t a4, uint8_t * a5) {
+  if (a5 == NULL || (size_t)Moonbit_array_length(a5) < 4u) {
+    SetLastError(122u);
+    return (int32_t)0;
+  }
+  if (a2 != NULL) {
+    moonbit_incref(a2);
+  }
+  uint8_t tmp_5[4];
+  memcpy(tmp_5, a5, 4u);
   int32_t tok = win32_gil_release();
-  int32_t r = EvtNext(a0, a1, a2, a3, a4, a5);
+  int32_t r = EvtNext(a0, a1, a2, a3, a4, tmp_5);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
+  if (a2 != NULL) {
+    moonbit_decref(a2);
+  }
+  memcpy(a5, tmp_5, 4u);
   SetLastError(err);
   return r;
 }

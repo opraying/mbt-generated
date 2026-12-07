@@ -8,162 +8,215 @@ pub const WIN32_PACKAGE : String = "Winevt"
 ///|
 /// Win32 constant `EvtQueryChannelPath`.
 pub const EvtQueryChannelPath : UInt32 = 1U
+
 ///|
 /// Win32 constant `EvtQueryFilePath`.
 pub const EvtQueryFilePath : UInt32 = 2U
+
 ///|
 /// Win32 constant `EvtQueryForwardDirection`.
 pub const EvtQueryForwardDirection : UInt32 = 256U
+
 ///|
 /// Win32 constant `EvtQueryReverseDirection`.
 pub const EvtQueryReverseDirection : UInt32 = 512U
+
 ///|
 /// Win32 constant `EvtQueryTolerateQueryErrors`.
 pub const EvtQueryTolerateQueryErrors : UInt32 = 4096U
+
 ///|
 /// Win32 constant `EvtRenderBookmark`.
 pub const EvtRenderBookmark : UInt32 = 2U
+
 ///|
 /// Win32 constant `EvtRenderContextSystem`.
 pub const EvtRenderContextSystem : UInt32 = 1U
+
 ///|
 /// Win32 constant `EvtRenderContextUser`.
 pub const EvtRenderContextUser : UInt32 = 2U
+
 ///|
 /// Win32 constant `EvtRenderContextValues`.
 pub const EvtRenderContextValues : UInt32 = 0U
+
 ///|
 /// Win32 constant `EvtRenderEventValues`.
 pub const EvtRenderEventValues : UInt32 = 0U
+
 ///|
 /// Win32 constant `EvtRenderEventXml`.
 pub const EvtRenderEventXml : UInt32 = 1U
+
 ///|
 /// Win32 constant `EvtSystemActivityID`.
 pub const EvtSystemActivityID : Int32 = 10
+
 ///|
 /// Win32 constant `EvtSystemChannel`.
 pub const EvtSystemChannel : Int32 = 14
+
 ///|
 /// Win32 constant `EvtSystemComputer`.
 pub const EvtSystemComputer : Int32 = 15
+
 ///|
 /// Win32 constant `EvtSystemEventID`.
 pub const EvtSystemEventID : Int32 = 2
+
 ///|
 /// Win32 constant `EvtSystemEventRecordId`.
 pub const EvtSystemEventRecordId : Int32 = 9
+
 ///|
 /// Win32 constant `EvtSystemKeywords`.
 pub const EvtSystemKeywords : Int32 = 7
+
 ///|
 /// Win32 constant `EvtSystemLevel`.
 pub const EvtSystemLevel : Int32 = 4
+
 ///|
 /// Win32 constant `EvtSystemOpcode`.
 pub const EvtSystemOpcode : Int32 = 6
+
 ///|
 /// Win32 constant `EvtSystemProcessID`.
 pub const EvtSystemProcessID : Int32 = 12
+
 ///|
 /// Win32 constant `EvtSystemPropertyIdEND`.
 pub const EvtSystemPropertyIdEND : Int32 = 18
+
 ///|
 /// Win32 constant `EvtSystemProviderGuid`.
 pub const EvtSystemProviderGuid : Int32 = 1
+
 ///|
 /// Win32 constant `EvtSystemProviderName`.
 pub const EvtSystemProviderName : Int32 = 0
+
 ///|
 /// Win32 constant `EvtSystemQualifiers`.
 pub const EvtSystemQualifiers : Int32 = 3
+
 ///|
 /// Win32 constant `EvtSystemRelatedActivityID`.
 pub const EvtSystemRelatedActivityID : Int32 = 11
+
 ///|
 /// Win32 constant `EvtSystemTask`.
 pub const EvtSystemTask : Int32 = 5
+
 ///|
 /// Win32 constant `EvtSystemThreadID`.
 pub const EvtSystemThreadID : Int32 = 13
+
 ///|
 /// Win32 constant `EvtSystemTimeCreated`.
 pub const EvtSystemTimeCreated : Int32 = 8
+
 ///|
 /// Win32 constant `EvtSystemUserID`.
 pub const EvtSystemUserID : Int32 = 16
+
 ///|
 /// Win32 constant `EvtSystemVersion`.
 pub const EvtSystemVersion : Int32 = 17
+
 ///|
 /// Win32 constant `EvtVarTypeAnsiString`.
 pub const EvtVarTypeAnsiString : Int32 = 2
+
 ///|
 /// Win32 constant `EvtVarTypeBinary`.
 pub const EvtVarTypeBinary : Int32 = 14
+
 ///|
 /// Win32 constant `EvtVarTypeBoolean`.
 pub const EvtVarTypeBoolean : Int32 = 13
+
 ///|
 /// Win32 constant `EvtVarTypeByte`.
 pub const EvtVarTypeByte : Int32 = 4
+
 ///|
 /// Win32 constant `EvtVarTypeDouble`.
 pub const EvtVarTypeDouble : Int32 = 12
+
 ///|
 /// Win32 constant `EvtVarTypeEvtHandle`.
 pub const EvtVarTypeEvtHandle : Int32 = 32
+
 ///|
 /// Win32 constant `EvtVarTypeEvtXml`.
 pub const EvtVarTypeEvtXml : Int32 = 35
+
 ///|
 /// Win32 constant `EvtVarTypeFileTime`.
 pub const EvtVarTypeFileTime : Int32 = 17
+
 ///|
 /// Win32 constant `EvtVarTypeGuid`.
 pub const EvtVarTypeGuid : Int32 = 15
+
 ///|
 /// Win32 constant `EvtVarTypeHexInt32`.
 pub const EvtVarTypeHexInt32 : Int32 = 20
+
 ///|
 /// Win32 constant `EvtVarTypeHexInt64`.
 pub const EvtVarTypeHexInt64 : Int32 = 21
+
 ///|
 /// Win32 constant `EvtVarTypeInt16`.
 pub const EvtVarTypeInt16 : Int32 = 5
+
 ///|
 /// Win32 constant `EvtVarTypeInt32`.
 pub const EvtVarTypeInt32 : Int32 = 7
+
 ///|
 /// Win32 constant `EvtVarTypeInt64`.
 pub const EvtVarTypeInt64 : Int32 = 9
+
 ///|
 /// Win32 constant `EvtVarTypeNull`.
 pub const EvtVarTypeNull : Int32 = 0
+
 ///|
 /// Win32 constant `EvtVarTypeSByte`.
 pub const EvtVarTypeSByte : Int32 = 3
+
 ///|
 /// Win32 constant `EvtVarTypeSid`.
 pub const EvtVarTypeSid : Int32 = 19
+
 ///|
 /// Win32 constant `EvtVarTypeSingle`.
 pub const EvtVarTypeSingle : Int32 = 11
+
 ///|
 /// Win32 constant `EvtVarTypeSizeT`.
 pub const EvtVarTypeSizeT : Int32 = 16
+
 ///|
 /// Win32 constant `EvtVarTypeString`.
 pub const EvtVarTypeString : Int32 = 1
+
 ///|
 /// Win32 constant `EvtVarTypeSysTime`.
 pub const EvtVarTypeSysTime : Int32 = 18
+
 ///|
 /// Win32 constant `EvtVarTypeUInt16`.
 pub const EvtVarTypeUInt16 : Int32 = 6
+
 ///|
 /// Win32 constant `EvtVarTypeUInt32`.
 pub const EvtVarTypeUInt32 : Int32 = 8
+
 ///|
 /// Win32 constant `EvtVarTypeUInt64`.
 pub const EvtVarTypeUInt64 : Int32 = 10
@@ -196,7 +249,11 @@ pub extern "C" fn evt_create_bookmark(bookmark_xml : UInt64) -> UInt64 = "EvtCre
 /// - `value_paths`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtcreaterendercontext>
 #cfg(platform="windows")
-pub extern "C" fn evt_create_render_context(value_paths_count : UInt32, value_paths : UInt64, flags : UInt32) -> UInt64 = "EvtCreateRenderContext"
+pub extern "C" fn evt_create_render_context(
+  value_paths_count : UInt32,
+  value_paths : UInt64,
+  flags : UInt32,
+) -> UInt64 = "EvtCreateRenderContext"
 
 ///|
 /// Win32 API `EvtGetExtendedStatus` (`wevtapi.dll`).
@@ -206,7 +263,11 @@ pub extern "C" fn evt_create_render_context(value_paths_count : UInt32, value_pa
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgetextendedstatus>
 #cfg(platform="windows")
 #borrow(buffer_used)
-pub extern "C" fn evt_get_extended_status(buffer_size : UInt32, buffer : UInt64, buffer_used : Bytes) -> UInt32 = "EvtGetExtendedStatus"
+pub extern "C" fn evt_get_extended_status(
+  buffer_size : UInt32,
+  buffer : UInt64,
+  buffer_used : Bytes,
+) -> UInt32 = "EvtGetExtendedStatus"
 
 ///|
 /// Win32 API `EvtNext` (`wevtapi.dll`).
@@ -217,7 +278,14 @@ pub extern "C" fn evt_get_extended_status(buffer_size : UInt32, buffer : UInt64,
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(events, returned)
-pub extern "C" fn evt_next_sys(result_set : UInt64, events_size : UInt32, events : Bytes, timeout : UInt32, flags : UInt32, returned : Bytes) -> Int32 = "win32_nogil_Winevt_EvtNext"
+pub extern "C" fn evt_next_sys(
+  result_set : UInt64,
+  events_size : UInt32,
+  events : Bytes,
+  timeout : UInt32,
+  flags : UInt32,
+  returned : Bytes,
+) -> Int32 = "win32_nogil_Winevt_EvtNext"
 
 ///|
 /// Win32 API `EvtNextChannelPath` (`wevtapi.dll`).
@@ -227,14 +295,22 @@ pub extern "C" fn evt_next_sys(result_set : UInt64, events_size : UInt32, events
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnextchannelpath>
 #cfg(platform="windows")
 #borrow(channel_path_buffer_used)
-pub extern "C" fn evt_next_channel_path_sys(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer : UInt64, channel_path_buffer_used : Bytes) -> Int32 = "EvtNextChannelPath"
+pub extern "C" fn evt_next_channel_path_sys(
+  channel_enum : UInt64,
+  channel_path_buffer_size : UInt32,
+  channel_path_buffer : UInt64,
+  channel_path_buffer_used : Bytes,
+) -> Int32 = "EvtNextChannelPath"
 
 ///|
 /// Win32 API `EvtOpenChannelEnum` (`wevtapi.dll`).
 /// Gets a handle that you use to enumerate the list of channels that are registered on the computer.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopenchannelenum>
 #cfg(platform="windows")
-pub extern "C" fn evt_open_channel_enum(session : UInt64, flags : UInt32) -> UInt64 = "EvtOpenChannelEnum"
+pub extern "C" fn evt_open_channel_enum(
+  session : UInt64,
+  flags : UInt32,
+) -> UInt64 = "EvtOpenChannelEnum"
 
 ///|
 /// Win32 API `EvtOpenLog` (`wevtapi.dll`).
@@ -242,7 +318,11 @@ pub extern "C" fn evt_open_channel_enum(session : UInt64, flags : UInt32) -> UIn
 /// - `path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopenlog>
 #cfg(platform="windows")
-pub extern "C" fn evt_open_log(session : UInt64, path : UInt64, flags : UInt32) -> UInt64 = "EvtOpenLog"
+pub extern "C" fn evt_open_log(
+  session : UInt64,
+  path : UInt64,
+  flags : UInt32,
+) -> UInt64 = "EvtOpenLog"
 
 ///|
 /// Win32 API `EvtOpenSession` (`wevtapi.dll`).
@@ -250,7 +330,12 @@ pub extern "C" fn evt_open_log(session : UInt64, path : UInt64, flags : UInt32) 
 /// - `login`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopensession>
 #cfg(platform="windows")
-pub extern "C" fn evt_open_session(login_class : Int32, login : UInt64, timeout : UInt32, flags : UInt32) -> UInt64 = "EvtOpenSession"
+pub extern "C" fn evt_open_session(
+  login_class : Int32,
+  login : UInt64,
+  timeout : UInt32,
+  flags : UInt32,
+) -> UInt64 = "EvtOpenSession"
 
 ///|
 /// Win32 API `EvtQuery` (`wevtapi.dll`).
@@ -260,7 +345,12 @@ pub extern "C" fn evt_open_session(login_class : Int32, login : UInt64, timeout 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtquery>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn evt_query(session : UInt64, path : UInt64, query : UInt64, flags : UInt32) -> UInt64 = "win32_nogil_Winevt_EvtQuery"
+pub extern "C" fn evt_query(
+  session : UInt64,
+  path : UInt64,
+  query : UInt64,
+  flags : UInt32,
+) -> UInt64 = "win32_nogil_Winevt_EvtQuery"
 
 ///|
 /// Win32 API `EvtRender` (`wevtapi.dll`).
@@ -271,21 +361,38 @@ pub extern "C" fn evt_query(session : UInt64, path : UInt64, query : UInt64, fla
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtrender>
 #cfg(platform="windows")
 #borrow(buffer_used, property_count)
-pub extern "C" fn evt_render_sys(context : UInt64, fragment : UInt64, flags : UInt32, buffer_size : UInt32, buffer : UInt64, buffer_used : Bytes, property_count : Bytes) -> Int32 = "EvtRender"
+pub extern "C" fn evt_render_sys(
+  context : UInt64,
+  fragment : UInt64,
+  flags : UInt32,
+  buffer_size : UInt32,
+  buffer : UInt64,
+  buffer_used : Bytes,
+  property_count : Bytes,
+) -> Int32 = "EvtRender"
 
 ///|
 /// Win32 API `EvtSeek` (`wevtapi.dll`).
 /// Seeks to a specific event in a query result set.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtseek>
 #cfg(platform="windows")
-pub extern "C" fn evt_seek_sys(result_set : UInt64, position : Int64, bookmark : UInt64, timeout : UInt32, flags : UInt32) -> Int32 = "EvtSeek"
+pub extern "C" fn evt_seek_sys(
+  result_set : UInt64,
+  position : Int64,
+  bookmark : UInt64,
+  timeout : UInt32,
+  flags : UInt32,
+) -> Int32 = "EvtSeek"
 
 ///|
 /// Win32 API `EvtUpdateBookmark` (`wevtapi.dll`).
 /// Updates the bookmark with information that identifies the specified event.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtupdatebookmark>
 #cfg(platform="windows")
-pub extern "C" fn evt_update_bookmark_sys(bookmark : UInt64, event : UInt64) -> Int32 = "EvtUpdateBookmark"
+pub extern "C" fn evt_update_bookmark_sys(
+  bookmark : UInt64,
+  event : UInt64,
+) -> Int32 = "EvtUpdateBookmark"
 
 ///|
 /// `EvtCancel` (`wevtapi.dll`), idiomatic form of the raw `evt_cancel_sys`.
@@ -330,13 +437,29 @@ pub fn evt_close(object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnext>
 #cfg(platform="windows")
-pub fn evt_next(result_set : UInt64, events_size : UInt32, events : Bytes, timeout : UInt32, returned : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(evt_next_sys(result_set, events_size, events, timeout, flags, returned))
+pub fn evt_next(
+  result_set : UInt64,
+  events_size : UInt32,
+  events : Bytes,
+  timeout : UInt32,
+  returned : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    evt_next_sys(result_set, events_size, events, timeout, flags, returned),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn evt_next(result_set : UInt64, events_size : UInt32, events : Bytes, timeout : UInt32, returned : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn evt_next(
+  result_set : UInt64,
+  events_size : UInt32,
+  events : Bytes,
+  timeout : UInt32,
+  returned : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(result_set)
   ignore(events_size)
   ignore(events)
@@ -349,7 +472,12 @@ pub fn evt_next(result_set : UInt64, events_size : UInt32, events : Bytes, timeo
 ///|
 #cfg(platform="windows")
 #borrow(channel_path_buffer_used)
-extern "C" fn evt_next_channel_path_out_ffi(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer : UInt64, channel_path_buffer_used : FixedArray[Byte]) -> Int32 = "EvtNextChannelPath"
+extern "C" fn evt_next_channel_path_out_ffi(
+  channel_enum : UInt64,
+  channel_path_buffer_size : UInt32,
+  channel_path_buffer : UInt64,
+  channel_path_buffer_used : FixedArray[Byte],
+) -> Int32 = "EvtNextChannelPath"
 
 ///|
 /// `EvtNextChannelPath` (`wevtapi.dll`), idiomatic form of the raw `evt_next_channel_path_sys`.
@@ -359,16 +487,31 @@ extern "C" fn evt_next_channel_path_out_ffi(channel_enum : UInt64, channel_path_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnextchannelpath>
 #cfg(platform="windows")
-pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn evt_next_channel_path(
+  channel_enum : UInt64,
+  channel_path_buffer_size : UInt32,
+  channel_path_buffer? : FixedArray[Byte],
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(channel_path_buffer)
   let channel_path_buffer_used_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(evt_next_channel_path_out_ffi(channel_enum, channel_path_buffer_size, @Win32Runtime.fixed_bytes_ptr_opt(channel_path_buffer), channel_path_buffer_used_out))
+  @Win32Runtime.check_win32_bool(
+    evt_next_channel_path_out_ffi(
+      channel_enum,
+      channel_path_buffer_size,
+      @Win32Runtime.fixed_bytes_ptr_opt(channel_path_buffer),
+      channel_path_buffer_used_out,
+    ),
+  )
   @Win32Runtime.read_u32_le_fixed(channel_path_buffer_used_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn evt_next_channel_path(
+  channel_enum : UInt64,
+  channel_path_buffer_size : UInt32,
+  channel_path_buffer? : FixedArray[Byte],
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(channel_enum)
   ignore(channel_path_buffer_size)
   ignore(channel_path_buffer)
@@ -378,7 +521,15 @@ pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : U
 ///|
 #cfg(platform="windows")
 #borrow(buffer_used, property_count)
-extern "C" fn evt_render_out_ffi(context : UInt64, fragment : UInt64, flags : UInt32, buffer_size : UInt32, buffer : UInt64, buffer_used : FixedArray[Byte], property_count : FixedArray[Byte]) -> Int32 = "EvtRender"
+extern "C" fn evt_render_out_ffi(
+  context : UInt64,
+  fragment : UInt64,
+  flags : UInt32,
+  buffer_size : UInt32,
+  buffer : UInt64,
+  buffer_used : FixedArray[Byte],
+  property_count : FixedArray[Byte],
+) -> Int32 = "EvtRender"
 
 ///|
 /// `EvtRender` (`wevtapi.dll`), idiomatic form of the raw `evt_render_sys`.
@@ -388,17 +539,42 @@ extern "C" fn evt_render_out_ffi(context : UInt64, fragment : UInt64, flags : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtrender>
 #cfg(platform="windows")
-pub fn evt_render(context : UInt64, fragment : UInt64, buffer_size : UInt32, flags? : UInt32 = 0U, buffer? : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn evt_render(
+  context : UInt64,
+  fragment : UInt64,
+  buffer_size : UInt32,
+  flags~ : UInt32 = 0U,
+  buffer? : FixedArray[Byte],
+) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(buffer)
   let buffer_used_out = FixedArray::make(8, b'\x00')
   let property_count_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(evt_render_out_ffi(context, fragment, flags, buffer_size, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_used_out, property_count_out))
-  (@Win32Runtime.read_u32_le_fixed(buffer_used_out, 0), @Win32Runtime.read_u32_le_fixed(property_count_out, 0))
+  @Win32Runtime.check_win32_bool(
+    evt_render_out_ffi(
+      context,
+      fragment,
+      flags,
+      buffer_size,
+      @Win32Runtime.fixed_bytes_ptr_opt(buffer),
+      buffer_used_out,
+      property_count_out,
+    ),
+  )
+  (
+    @Win32Runtime.read_u32_le_fixed(buffer_used_out, 0),
+    @Win32Runtime.read_u32_le_fixed(property_count_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn evt_render(context : UInt64, fragment : UInt64, buffer_size : UInt32, flags? : UInt32 = 0U, buffer? : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn evt_render(
+  context : UInt64,
+  fragment : UInt64,
+  buffer_size : UInt32,
+  flags~ : UInt32 = 0U,
+  buffer? : FixedArray[Byte],
+) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(context)
   ignore(fragment)
   ignore(flags)
@@ -414,13 +590,25 @@ pub fn evt_render(context : UInt64, fragment : UInt64, buffer_size : UInt32, fla
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtseek>
 #cfg(platform="windows")
-pub fn evt_seek(result_set : UInt64, position : Int64, bookmark : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(evt_seek_sys(result_set, position, bookmark, 0U, flags))
+pub fn evt_seek(
+  result_set : UInt64,
+  position : Int64,
+  bookmark : UInt64,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    evt_seek_sys(result_set, position, bookmark, 0U, flags),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn evt_seek(result_set : UInt64, position : Int64, bookmark : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn evt_seek(
+  result_set : UInt64,
+  position : Int64,
+  bookmark : UInt64,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(result_set)
   ignore(position)
   ignore(bookmark)
@@ -435,15 +623,20 @@ pub fn evt_seek(result_set : UInt64, position : Int64, bookmark : UInt64, flags?
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtupdatebookmark>
 #cfg(platform="windows")
-pub fn evt_update_bookmark(bookmark : UInt64, event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn evt_update_bookmark(
+  bookmark : UInt64,
+  event : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(evt_update_bookmark_sys(bookmark, event))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn evt_update_bookmark(bookmark : UInt64, event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn evt_update_bookmark(
+  bookmark : UInt64,
+  event : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(bookmark)
   ignore(event)
   @Win32Runtime.raise_not_implemented()
 }
-

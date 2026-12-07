@@ -12,7 +12,11 @@ pub const WIN32_PACKAGE : String = "Rtworkq"
 /// - `key`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqaddperiodiccallback>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_add_periodic_callback(callback : UInt64, context : UInt64, key : UInt64) -> Int32 = "RtwqAddPeriodicCallback"
+pub extern "C" fn rtwq_add_periodic_callback(
+  callback : UInt64,
+  context : UInt64,
+  key : UInt64,
+) -> Int32 = "RtwqAddPeriodicCallback"
 
 ///|
 /// Win32 API `RtwqAllocateSerialWorkQueue` (`RTWorkQ.dll`).
@@ -21,7 +25,10 @@ pub extern "C" fn rtwq_add_periodic_callback(callback : UInt64, context : UInt64
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqallocateserialworkqueue>
 #cfg(platform="windows")
 #borrow(work_queue_id_out)
-pub extern "C" fn rtwq_allocate_serial_work_queue(work_queue_id_in : UInt32, work_queue_id_out : Bytes) -> Int32 = "RtwqAllocateSerialWorkQueue"
+pub extern "C" fn rtwq_allocate_serial_work_queue(
+  work_queue_id_in : UInt32,
+  work_queue_id_out : Bytes,
+) -> Int32 = "RtwqAllocateSerialWorkQueue"
 
 ///|
 /// Win32 API `RtwqAllocateWorkQueue` (`RTWorkQ.dll`).
@@ -30,7 +37,10 @@ pub extern "C" fn rtwq_allocate_serial_work_queue(work_queue_id_in : UInt32, wor
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqallocateworkqueue>
 #cfg(platform="windows")
 #borrow(work_queue_id)
-pub extern "C" fn rtwq_allocate_work_queue(work_queue_type : Int32, work_queue_id : Bytes) -> Int32 = "RtwqAllocateWorkQueue"
+pub extern "C" fn rtwq_allocate_work_queue(
+  work_queue_type : Int32,
+  work_queue_id : Bytes,
+) -> Int32 = "RtwqAllocateWorkQueue"
 
 ///|
 /// Win32 API `RtwqBeginRegisterWorkQueueWithMMCSS` (`RTWorkQ.dll`).
@@ -38,14 +48,25 @@ pub extern "C" fn rtwq_allocate_work_queue(work_queue_type : Int32, work_queue_i
 /// - `usage_class`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqbeginregisterworkqueuewithmmcss>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_begin_register_work_queue_with_mmcss(work_queue_id : UInt32, usage_class : UInt64, dw_task_id : UInt32, l_priority : Int32, done_callback : UInt64, done_state : UInt64) -> Int32 = "RtwqBeginRegisterWorkQueueWithMMCSS"
+pub extern "C" fn rtwq_begin_register_work_queue_with_mmcss(
+  work_queue_id : UInt32,
+  usage_class : UInt64,
+  dw_task_id : UInt32,
+  l_priority : Int32,
+  done_callback : UInt64,
+  done_state : UInt64,
+) -> Int32 = "RtwqBeginRegisterWorkQueueWithMMCSS"
 
 ///|
 /// Win32 API `RtwqBeginUnregisterWorkQueueWithMMCSS` (`RTWorkQ.dll`).
 /// Unregisters a work queue from a Multimedia Class Scheduler Service (MMCSS) task. (RtwqBeginUnregisterWorkQueueWithMMCSS)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqbeginunregisterworkqueuewithmmcss>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_begin_unregister_work_queue_with_mmcss(work_queue_id : UInt32, done_callback : UInt64, done_state : UInt64) -> Int32 = "RtwqBeginUnregisterWorkQueueWithMMCSS"
+pub extern "C" fn rtwq_begin_unregister_work_queue_with_mmcss(
+  work_queue_id : UInt32,
+  done_callback : UInt64,
+  done_state : UInt64,
+) -> Int32 = "RtwqBeginUnregisterWorkQueueWithMMCSS"
 
 ///|
 /// Win32 API `RtwqCancelDeadline` (`RTWorkQ.dll`).
@@ -68,7 +89,12 @@ pub extern "C" fn rtwq_cancel_work_item(key : UInt64) -> Int32 = "RtwqCancelWork
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqcreateasyncresult>
 #cfg(platform="windows")
 #borrow(async_result)
-pub extern "C" fn rtwq_create_async_result(app_object : UInt64, callback : UInt64, app_state : UInt64, async_result : Bytes) -> Int32 = "RtwqCreateAsyncResult"
+pub extern "C" fn rtwq_create_async_result(
+  app_object : UInt64,
+  callback : UInt64,
+  app_state : UInt64,
+  async_result : Bytes,
+) -> Int32 = "RtwqCreateAsyncResult"
 
 ///|
 /// Win32 API `RtwqEndRegisterWorkQueueWithMMCSS` (`RTWorkQ.dll`).
@@ -77,7 +103,10 @@ pub extern "C" fn rtwq_create_async_result(app_object : UInt64, callback : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqendregisterworkqueuewithmmcss>
 #cfg(platform="windows")
 #borrow(task_id)
-pub extern "C" fn rtwq_end_register_work_queue_with_mmcss(result : UInt64, task_id : Bytes) -> Int32 = "RtwqEndRegisterWorkQueueWithMMCSS"
+pub extern "C" fn rtwq_end_register_work_queue_with_mmcss(
+  result : UInt64,
+  task_id : Bytes,
+) -> Int32 = "RtwqEndRegisterWorkQueueWithMMCSS"
 
 ///|
 /// Win32 API `RtwqGetWorkQueueMMCSSClass` (`RTWorkQ.dll`).
@@ -87,7 +116,11 @@ pub extern "C" fn rtwq_end_register_work_queue_with_mmcss(result : UInt64, task_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqgetworkqueuemmcssclass>
 #cfg(platform="windows")
 #borrow(usage_class_length)
-pub extern "C" fn rtwq_get_work_queue_mmcss_class(work_queue_id : UInt32, usage_class : UInt64, usage_class_length : Bytes) -> Int32 = "RtwqGetWorkQueueMMCSSClass"
+pub extern "C" fn rtwq_get_work_queue_mmcss_class(
+  work_queue_id : UInt32,
+  usage_class : UInt64,
+  usage_class_length : Bytes,
+) -> Int32 = "RtwqGetWorkQueueMMCSSClass"
 
 ///|
 /// Win32 API `RtwqGetWorkQueueMMCSSPriority` (`RTWorkQ.dll`).
@@ -96,7 +129,10 @@ pub extern "C" fn rtwq_get_work_queue_mmcss_class(work_queue_id : UInt32, usage_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqgetworkqueuemmcsspriority>
 #cfg(platform="windows")
 #borrow(priority)
-pub extern "C" fn rtwq_get_work_queue_mmcss_priority(work_queue_id : UInt32, priority : Bytes) -> Int32 = "RtwqGetWorkQueueMMCSSPriority"
+pub extern "C" fn rtwq_get_work_queue_mmcss_priority(
+  work_queue_id : UInt32,
+  priority : Bytes,
+) -> Int32 = "RtwqGetWorkQueueMMCSSPriority"
 
 ///|
 /// Win32 API `RtwqGetWorkQueueMMCSSTaskId` (`RTWorkQ.dll`).
@@ -105,7 +141,10 @@ pub extern "C" fn rtwq_get_work_queue_mmcss_priority(work_queue_id : UInt32, pri
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqgetworkqueuemmcsstaskid>
 #cfg(platform="windows")
 #borrow(task_id)
-pub extern "C" fn rtwq_get_work_queue_mmcss_task_id(work_queue_id : UInt32, task_id : Bytes) -> Int32 = "RtwqGetWorkQueueMMCSSTaskId"
+pub extern "C" fn rtwq_get_work_queue_mmcss_task_id(
+  work_queue_id : UInt32,
+  task_id : Bytes,
+) -> Int32 = "RtwqGetWorkQueueMMCSSTaskId"
 
 ///|
 /// Win32 API `RtwqInvokeCallback` (`RTWorkQ.dll`).
@@ -121,7 +160,11 @@ pub extern "C" fn rtwq_invoke_callback(result : UInt64) -> Int32 = "RtwqInvokeCa
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqjoinworkqueue>
 #cfg(platform="windows")
 #borrow(out)
-pub extern "C" fn rtwq_join_work_queue(work_queue_id : UInt32, h_file : UInt64, out : Bytes) -> Int32 = "RtwqJoinWorkQueue"
+pub extern "C" fn rtwq_join_work_queue(
+  work_queue_id : UInt32,
+  h_file : UInt64,
+  out : Bytes,
+) -> Int32 = "RtwqJoinWorkQueue"
 
 ///|
 /// Win32 API `RtwqLockPlatform` (`RTWorkQ.dll`).
@@ -139,7 +182,12 @@ pub extern "C" fn rtwq_lock_platform() -> Int32 = "RtwqLockPlatform"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqlocksharedworkqueue>
 #cfg(platform="windows")
 #borrow(task_id, id)
-pub extern "C" fn rtwq_lock_shared_work_queue(usage_class : UInt64, base_priority : Int32, task_id : Bytes, id : Bytes) -> Int32 = "RtwqLockSharedWorkQueue"
+pub extern "C" fn rtwq_lock_shared_work_queue(
+  usage_class : UInt64,
+  base_priority : Int32,
+  task_id : Bytes,
+  id : Bytes,
+) -> Int32 = "RtwqLockSharedWorkQueue"
 
 ///|
 /// Win32 API `RtwqLockWorkQueue` (`RTWorkQ.dll`).
@@ -154,21 +202,32 @@ pub extern "C" fn rtwq_lock_work_queue(work_queue_id : UInt32) -> Int32 = "RtwqL
 /// - `key`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqputwaitingworkitem>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_put_waiting_work_item(h_event : UInt64, l_priority : Int32, result : UInt64, key : UInt64) -> Int32 = "RtwqPutWaitingWorkItem"
+pub extern "C" fn rtwq_put_waiting_work_item(
+  h_event : UInt64,
+  l_priority : Int32,
+  result : UInt64,
+  key : UInt64,
+) -> Int32 = "RtwqPutWaitingWorkItem"
 
 ///|
 /// Win32 API `RtwqPutWorkItem` (`RTWorkQ.dll`).
 /// Puts an asynchronous operation on a work queue. (RtwqPutWorkItem)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqputworkitem>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_put_work_item(dw_queue : UInt32, l_priority : Int32, result : UInt64) -> Int32 = "RtwqPutWorkItem"
+pub extern "C" fn rtwq_put_work_item(
+  dw_queue : UInt32,
+  l_priority : Int32,
+  result : UInt64,
+) -> Int32 = "RtwqPutWorkItem"
 
 ///|
 /// Win32 API `RtwqRegisterPlatformEvents` (`RTWorkQ.dll`).
 /// Enables an app to listen to the RtwqStartup and RtwqShutdown functions.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqregisterplatformevents>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_register_platform_events(platform_events : UInt64) -> Int32 = "RtwqRegisterPlatformEvents"
+pub extern "C" fn rtwq_register_platform_events(
+  platform_events : UInt64,
+) -> Int32 = "RtwqRegisterPlatformEvents"
 
 ///|
 /// Win32 API `RtwqRegisterPlatformWithMMCSS` (`RTWorkQ.dll`).
@@ -178,7 +237,11 @@ pub extern "C" fn rtwq_register_platform_events(platform_events : UInt64) -> Int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqregisterplatformwithmmcss>
 #cfg(platform="windows")
 #borrow(task_id)
-pub extern "C" fn rtwq_register_platform_with_mmcss(usage_class : UInt64, task_id : Bytes, l_priority : Int32) -> Int32 = "RtwqRegisterPlatformWithMMCSS"
+pub extern "C" fn rtwq_register_platform_with_mmcss(
+  usage_class : UInt64,
+  task_id : Bytes,
+  l_priority : Int32,
+) -> Int32 = "RtwqRegisterPlatformWithMMCSS"
 
 ///|
 /// Win32 API `RtwqRemovePeriodicCallback` (`RTWorkQ.dll`).
@@ -193,7 +256,11 @@ pub extern "C" fn rtwq_remove_periodic_callback(dw_key : UInt32) -> Int32 = "Rtw
 /// - `key`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqscheduleworkitem>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_schedule_work_item(result : UInt64, timeout : Int64, key : UInt64) -> Int32 = "RtwqScheduleWorkItem"
+pub extern "C" fn rtwq_schedule_work_item(
+  result : UInt64,
+  timeout : Int64,
+  key : UInt64,
+) -> Int32 = "RtwqScheduleWorkItem"
 
 ///|
 /// Win32 API `RtwqSetDeadline` (`RTWorkQ.dll`).
@@ -202,7 +269,11 @@ pub extern "C" fn rtwq_schedule_work_item(result : UInt64, timeout : Int64, key 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqsetdeadline>
 #cfg(platform="windows")
 #borrow(p_request)
-pub extern "C" fn rtwq_set_deadline(work_queue_id : UInt32, deadline_in_hns : Int64, p_request : Bytes) -> Int32 = "RtwqSetDeadline"
+pub extern "C" fn rtwq_set_deadline(
+  work_queue_id : UInt32,
+  deadline_in_hns : Int64,
+  p_request : Bytes,
+) -> Int32 = "RtwqSetDeadline"
 
 ///|
 /// Win32 API `RtwqSetDeadline2` (`RTWorkQ.dll`).
@@ -211,14 +282,22 @@ pub extern "C" fn rtwq_set_deadline(work_queue_id : UInt32, deadline_in_hns : In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqsetdeadline2>
 #cfg(platform="windows")
 #borrow(p_request)
-pub extern "C" fn rtwq_set_deadline2(work_queue_id : UInt32, deadline_in_hns : Int64, pre_deadline_in_hns : Int64, p_request : Bytes) -> Int32 = "RtwqSetDeadline2"
+pub extern "C" fn rtwq_set_deadline2(
+  work_queue_id : UInt32,
+  deadline_in_hns : Int64,
+  pre_deadline_in_hns : Int64,
+  p_request : Bytes,
+) -> Int32 = "RtwqSetDeadline2"
 
 ///|
 /// Win32 API `RtwqSetLongRunning` (`RTWorkQ.dll`).
 /// Indicates that the app will be submitting a hint that long running work will occur on this work queue.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqsetlongrunning>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_set_long_running(work_queue_id : UInt32, enable : Int32) -> Int32 = "RtwqSetLongRunning"
+pub extern "C" fn rtwq_set_long_running(
+  work_queue_id : UInt32,
+  enable : Int32,
+) -> Int32 = "RtwqSetLongRunning"
 
 ///|
 /// Win32 API `RtwqShutdown` (`RTWorkQ.dll`).
@@ -239,7 +318,10 @@ pub extern "C" fn rtwq_startup() -> Int32 = "RtwqStartup"
 /// Disassociates a work queue from an input/output (I/O) handle.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqunjoinworkqueue>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_unjoin_work_queue(work_queue_id : UInt32, h_file : UInt64) -> Int32 = "RtwqUnjoinWorkQueue"
+pub extern "C" fn rtwq_unjoin_work_queue(
+  work_queue_id : UInt32,
+  h_file : UInt64,
+) -> Int32 = "RtwqUnjoinWorkQueue"
 
 ///|
 /// Win32 API `RtwqUnlockPlatform` (`RTWorkQ.dll`).
@@ -260,7 +342,9 @@ pub extern "C" fn rtwq_unlock_work_queue(work_queue_id : UInt32) -> Int32 = "Rtw
 /// Unregisters a listener event from the callback platform.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqunregisterplatformevents>
 #cfg(platform="windows")
-pub extern "C" fn rtwq_unregister_platform_events(platform_events : UInt64) -> Int32 = "RtwqUnregisterPlatformEvents"
+pub extern "C" fn rtwq_unregister_platform_events(
+  platform_events : UInt64,
+) -> Int32 = "RtwqUnregisterPlatformEvents"
 
 ///|
 /// Win32 API `RtwqUnregisterPlatformFromMMCSS` (`RTWorkQ.dll`).
@@ -268,4 +352,3 @@ pub extern "C" fn rtwq_unregister_platform_events(platform_events : UInt64) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqunregisterplatformfrommmcss>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_unregister_platform_from_mmcss() -> Int32 = "RtwqUnregisterPlatformFromMMCSS"
-

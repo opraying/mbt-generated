@@ -9,79 +9,99 @@ pub const WIN32_PACKAGE : String = "Ws2tcpip"
 /// `sizeof(ADDRINFOA)` (x64 bytes).
 /// Used by the getaddrinfo function to hold host address information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ws2def/ns-ws2def-addrinfoa>
-pub const SIZEOF_ADDRINFOA : Int = 48
+pub const SIZEOF_ADDRINFOA : Int32 = 48
+
 ///|
 /// `sizeof(ADDRINFOW)` (x64 bytes).
 /// Used by the GetAddrInfoW function to hold host address information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ws2def/ns-ws2def-addrinfow>
-pub const SIZEOF_ADDRINFOW : Int = 48
+pub const SIZEOF_ADDRINFOW : Int32 = 48
+
 ///|
 /// `sizeof(SOCKADDR)` (x64 bytes).
 /// The sockaddr structure varies depending on the protocol selected. (sockaddr)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-sockaddr>
-pub const SIZEOF_SOCKADDR : Int = 16
+pub const SIZEOF_SOCKADDR : Int32 = 16
 
 ///|
 /// `offsetof(ADDRINFOA, ai_flags)` (x64 bytes).
-pub const OFF_ADDRINFOA_ai_flags : Int = 0
+pub const OFF_ADDRINFOA_ai_flags : Int32 = 0
+
 ///|
 /// `offsetof(ADDRINFOA, ai_family)` (x64 bytes).
-pub const OFF_ADDRINFOA_ai_family : Int = 4
+pub const OFF_ADDRINFOA_ai_family : Int32 = 4
+
 ///|
 /// `offsetof(ADDRINFOA, ai_socktype)` (x64 bytes).
-pub const OFF_ADDRINFOA_ai_socktype : Int = 8
+pub const OFF_ADDRINFOA_ai_socktype : Int32 = 8
+
 ///|
 /// `offsetof(ADDRINFOA, ai_protocol)` (x64 bytes).
-pub const OFF_ADDRINFOA_ai_protocol : Int = 12
+pub const OFF_ADDRINFOA_ai_protocol : Int32 = 12
+
 ///|
 /// `offsetof(ADDRINFOA, ai_addrlen)` (x64 bytes).
-pub const OFF_ADDRINFOA_ai_addrlen : Int = 16
+pub const OFF_ADDRINFOA_ai_addrlen : Int32 = 16
+
 ///|
 /// `offsetof(ADDRINFOA, ai_canonname)` (x64 bytes).
-pub const OFF_ADDRINFOA_ai_canonname : Int = 24
+pub const OFF_ADDRINFOA_ai_canonname : Int32 = 24
+
 ///|
 /// `offsetof(ADDRINFOA, ai_addr)` (x64 bytes).
-pub const OFF_ADDRINFOA_ai_addr : Int = 32
+pub const OFF_ADDRINFOA_ai_addr : Int32 = 32
+
 ///|
 /// `offsetof(ADDRINFOA, ai_next)` (x64 bytes).
-pub const OFF_ADDRINFOA_ai_next : Int = 40
+pub const OFF_ADDRINFOA_ai_next : Int32 = 40
+
 ///|
 /// `offsetof(ADDRINFOW, ai_flags)` (x64 bytes).
-pub const OFF_ADDRINFOW_ai_flags : Int = 0
+pub const OFF_ADDRINFOW_ai_flags : Int32 = 0
+
 ///|
 /// `offsetof(ADDRINFOW, ai_family)` (x64 bytes).
-pub const OFF_ADDRINFOW_ai_family : Int = 4
+pub const OFF_ADDRINFOW_ai_family : Int32 = 4
+
 ///|
 /// `offsetof(ADDRINFOW, ai_socktype)` (x64 bytes).
-pub const OFF_ADDRINFOW_ai_socktype : Int = 8
+pub const OFF_ADDRINFOW_ai_socktype : Int32 = 8
+
 ///|
 /// `offsetof(ADDRINFOW, ai_protocol)` (x64 bytes).
-pub const OFF_ADDRINFOW_ai_protocol : Int = 12
+pub const OFF_ADDRINFOW_ai_protocol : Int32 = 12
+
 ///|
 /// `offsetof(ADDRINFOW, ai_addrlen)` (x64 bytes).
-pub const OFF_ADDRINFOW_ai_addrlen : Int = 16
+pub const OFF_ADDRINFOW_ai_addrlen : Int32 = 16
+
 ///|
 /// `offsetof(ADDRINFOW, ai_canonname)` (x64 bytes).
-pub const OFF_ADDRINFOW_ai_canonname : Int = 24
+pub const OFF_ADDRINFOW_ai_canonname : Int32 = 24
+
 ///|
 /// `offsetof(ADDRINFOW, ai_addr)` (x64 bytes).
-pub const OFF_ADDRINFOW_ai_addr : Int = 32
+pub const OFF_ADDRINFOW_ai_addr : Int32 = 32
+
 ///|
 /// `offsetof(ADDRINFOW, ai_next)` (x64 bytes).
-pub const OFF_ADDRINFOW_ai_next : Int = 40
+pub const OFF_ADDRINFOW_ai_next : Int32 = 40
+
 ///|
 /// `offsetof(SOCKADDR, sa_family)` (x64 bytes).
-pub const OFF_SOCKADDR_sa_family : Int = 0
+pub const OFF_SOCKADDR_sa_family : Int32 = 0
+
 ///|
 /// `offsetof(SOCKADDR, sa_data)` (x64 bytes).
-pub const OFF_SOCKADDR_sa_data : Int = 2
+pub const OFF_SOCKADDR_sa_data : Int32 = 2
 
 ///|
 /// Fixed inline array length of `SOCKADDR.sa_data`.
-pub const LEN_SOCKADDR_sa_data : Int = 14
+pub const LEN_SOCKADDR_sa_data : Int32 = 14
+
 ///|
 /// Element byte size of `SOCKADDR.sa_data`.
-pub const ELEM_SIZE_SOCKADDR_sa_data : Int = 1
+pub const ELEM_SIZE_SOCKADDR_sa_data : Int32 = 1
 
 ///|
 /// Win32 API `FreeAddrInfoW` (`WS2_32.dll`).
@@ -101,7 +121,12 @@ pub extern "C" fn free_addr_info_w(p_addr_info : UInt64) -> Unit = "FreeAddrInfo
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfow>
 #cfg(platform="windows")
 #borrow(pp_result)
-pub extern "C" fn get_addr_info_w(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : Bytes) -> Int32 = "GetAddrInfoW"
+pub extern "C" fn get_addr_info_w(
+  p_node_name : UInt64,
+  p_service_name : UInt64,
+  p_hints : UInt64,
+  pp_result : Bytes,
+) -> Int32 = "GetAddrInfoW"
 
 ///|
 /// Win32 API `GetNameInfoW` (`WS2_32.dll`).
@@ -112,7 +137,15 @@ pub extern "C" fn get_addr_info_w(p_node_name : UInt64, p_service_name : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getnameinfow>
 #cfg(platform="windows")
 #borrow(p_sockaddr)
-pub extern "C" fn get_name_info_w(p_sockaddr : Bytes, sockaddr_length : Int32, p_node_buffer : UInt64, node_buffer_size : UInt32, p_service_buffer : UInt64, service_buffer_size : UInt32, flags : Int32) -> Int32 = "GetNameInfoW"
+pub extern "C" fn get_name_info_w(
+  p_sockaddr : Bytes,
+  sockaddr_length : Int32,
+  p_node_buffer : UInt64,
+  node_buffer_size : UInt32,
+  p_service_buffer : UInt64,
+  service_buffer_size : UInt32,
+  flags : Int32,
+) -> Int32 = "GetNameInfoW"
 
 ///|
 /// Win32 API `InetNtopW` (`WS2_32.dll`).
@@ -121,7 +154,12 @@ pub extern "C" fn get_name_info_w(p_sockaddr : Bytes, sockaddr_length : Int32, p
 /// - `p_string_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inetntopw>
 #cfg(platform="windows")
-pub extern "C" fn inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> UInt64 = "InetNtopW"
+pub extern "C" fn inet_ntop_w(
+  family : Int32,
+  p_addr : UInt64,
+  p_string_buf : UInt64,
+  string_buf_size : UInt64,
+) -> UInt64 = "InetNtopW"
 
 ///|
 /// Win32 API `InetPtonW` (`WS2_32.dll`).
@@ -130,7 +168,11 @@ pub extern "C" fn inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UI
 /// - `p_addr_buf`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inetptonw>
 #cfg(platform="windows")
-pub extern "C" fn inet_pton_w_sys(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "InetPtonW"
+pub extern "C" fn inet_pton_w_sys(
+  family : Int32,
+  psz_addr_string : UInt64,
+  p_addr_buf : UInt64,
+) -> Int32 = "InetPtonW"
 
 ///|
 /// Win32 API `freeaddrinfo` (`WS2_32.dll`).
@@ -150,7 +192,12 @@ pub extern "C" fn freeaddrinfo(p_addr_info : UInt64) -> Unit = "freeaddrinfo"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfo>
 #cfg(platform="windows")
 #borrow(pp_result)
-pub extern "C" fn getaddrinfo_sys(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : Bytes) -> Int32 = "getaddrinfo"
+pub extern "C" fn getaddrinfo_sys(
+  p_node_name : UInt64,
+  p_service_name : UInt64,
+  p_hints : UInt64,
+  pp_result : Bytes,
+) -> Int32 = "getaddrinfo"
 
 ///|
 /// Win32 API `inet_ntop` (`WS2_32.dll`).
@@ -159,7 +206,12 @@ pub extern "C" fn getaddrinfo_sys(p_node_name : UInt64, p_service_name : UInt64,
 /// - `p_string_buf`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inet_ntop>
 #cfg(platform="windows")
-pub extern "C" fn inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> UInt64 = "inet_ntop"
+pub extern "C" fn inet_ntop(
+  family : Int32,
+  p_addr : UInt64,
+  p_string_buf : UInt64,
+  string_buf_size : UInt64,
+) -> UInt64 = "inet_ntop"
 
 ///|
 /// Win32 API `inet_pton` (`WS2_32.dll`).
@@ -168,12 +220,21 @@ pub extern "C" fn inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt
 /// - `p_addr_buf`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inet_pton>
 #cfg(platform="windows")
-pub extern "C" fn inet_pton_sys(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "inet_pton"
+pub extern "C" fn inet_pton_sys(
+  family : Int32,
+  psz_addr_string : UInt64,
+  p_addr_buf : UInt64,
+) -> Int32 = "inet_pton"
 
 ///|
 #cfg(platform="windows")
 #borrow(pp_result)
-extern "C" fn get_addr_info_out_ffi(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : FixedArray[Byte]) -> Int32 = "GetAddrInfoW"
+extern "C" fn get_addr_info_out_ffi(
+  p_node_name : UInt64,
+  p_service_name : UInt64,
+  p_hints : UInt64,
+  pp_result : FixedArray[Byte],
+) -> Int32 = "GetAddrInfoW"
 
 ///|
 /// `GetAddrInfoW` (`WS2_32.dll`), idiomatic form of the raw `get_addr_info_w`.
@@ -182,19 +243,32 @@ extern "C" fn get_addr_info_out_ffi(p_node_name : UInt64, p_service_name : UInt6
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfow>
 #cfg(platform="windows")
-pub fn get_addr_info(node_name? : String, service_name? : String, hints? : UInt64 = 0UL) -> (Int32, UInt64) {
+pub fn get_addr_info(
+  node_name? : String,
+  service_name? : String,
+  hints~ : UInt64 = 0UL,
+) -> (Int32, UInt64) {
   let node_name_w = node_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(node_name_w)
   let service_name_w = service_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(service_name_w)
   let pp_result_out = FixedArray::make(8, b'\x00')
-  let r = get_addr_info_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(node_name_w), @Win32Runtime.wide_cstr_ptr_opt(service_name_w), hints, pp_result_out)
+  let r = get_addr_info_out_ffi(
+    @Win32Runtime.wide_cstr_ptr_opt(node_name_w),
+    @Win32Runtime.wide_cstr_ptr_opt(service_name_w),
+    hints,
+    pp_result_out,
+  )
   (r, @Win32Runtime.read_u64_le_fixed(pp_result_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_addr_info(node_name? : String, service_name? : String, hints? : UInt64 = 0UL) -> (Int32, UInt64) {
+pub fn get_addr_info(
+  node_name? : String,
+  service_name? : String,
+  hints~ : UInt64 = 0UL,
+) -> (Int32, UInt64) {
   ignore(node_name)
   ignore(service_name)
   ignore(hints)
@@ -207,7 +281,11 @@ pub fn get_addr_info(node_name? : String, service_name? : String, hints? : UInt6
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inetptonw>
 #cfg(platform="windows")
-pub fn inet_pton_w(family : Int32, addr_string : String, addr_buf : UInt64) -> Int32 {
+pub fn inet_pton_w(
+  family : Int32,
+  addr_string : String,
+  addr_buf : UInt64,
+) -> Int32 {
   let addr_string_w = @Win32Runtime.to_wide_cstr(addr_string)
   defer @Win32Runtime.keep_alive(addr_string_w)
   inet_pton_w_sys(family, @Win32Runtime.wide_cstr_ptr(addr_string_w), addr_buf)
@@ -215,7 +293,11 @@ pub fn inet_pton_w(family : Int32, addr_string : String, addr_buf : UInt64) -> I
 
 ///|
 #cfg(not(platform="windows"))
-pub fn inet_pton_w(family : Int32, addr_string : String, addr_buf : UInt64) -> Int32 {
+pub fn inet_pton_w(
+  family : Int32,
+  addr_string : String,
+  addr_buf : UInt64,
+) -> Int32 {
   ignore(family)
   ignore(addr_string)
   ignore(addr_buf)
@@ -225,7 +307,12 @@ pub fn inet_pton_w(family : Int32, addr_string : String, addr_buf : UInt64) -> I
 ///|
 #cfg(platform="windows")
 #borrow(pp_result)
-extern "C" fn getaddrinfo_out_ffi(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : FixedArray[Byte]) -> Int32 = "getaddrinfo"
+extern "C" fn getaddrinfo_out_ffi(
+  p_node_name : UInt64,
+  p_service_name : UInt64,
+  p_hints : UInt64,
+  pp_result : FixedArray[Byte],
+) -> Int32 = "getaddrinfo"
 
 ///|
 /// `getaddrinfo` (`WS2_32.dll`), idiomatic form of the raw `getaddrinfo_sys`.
@@ -234,19 +321,32 @@ extern "C" fn getaddrinfo_out_ffi(p_node_name : UInt64, p_service_name : UInt64,
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfo>
 #cfg(platform="windows")
-pub fn getaddrinfo(node_name? : String, service_name? : String, hints? : UInt64 = 0UL) -> (Int32, UInt64) {
+pub fn getaddrinfo(
+  node_name? : String,
+  service_name? : String,
+  hints~ : UInt64 = 0UL,
+) -> (Int32, UInt64) {
   let node_name_a = node_name.map(@Win32Runtime.to_cstr)
   defer @Win32Runtime.keep_alive_opt(node_name_a)
   let service_name_a = service_name.map(@Win32Runtime.to_cstr)
   defer @Win32Runtime.keep_alive_opt(service_name_a)
   let pp_result_out = FixedArray::make(8, b'\x00')
-  let r = getaddrinfo_out_ffi(@Win32Runtime.cstr_ptr_opt(node_name_a), @Win32Runtime.cstr_ptr_opt(service_name_a), hints, pp_result_out)
+  let r = getaddrinfo_out_ffi(
+    @Win32Runtime.cstr_ptr_opt(node_name_a),
+    @Win32Runtime.cstr_ptr_opt(service_name_a),
+    hints,
+    pp_result_out,
+  )
   (r, @Win32Runtime.read_u64_le_fixed(pp_result_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn getaddrinfo(node_name? : String, service_name? : String, hints? : UInt64 = 0UL) -> (Int32, UInt64) {
+pub fn getaddrinfo(
+  node_name? : String,
+  service_name? : String,
+  hints~ : UInt64 = 0UL,
+) -> (Int32, UInt64) {
   ignore(node_name)
   ignore(service_name)
   ignore(hints)
@@ -259,7 +359,11 @@ pub fn getaddrinfo(node_name? : String, service_name? : String, hints? : UInt64 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inet_pton>
 #cfg(platform="windows")
-pub fn inet_pton(family : Int32, addr_string : String, addr_buf : UInt64) -> Int32 {
+pub fn inet_pton(
+  family : Int32,
+  addr_string : String,
+  addr_buf : UInt64,
+) -> Int32 {
   let addr_string_a = @Win32Runtime.to_cstr(addr_string)
   defer @Win32Runtime.keep_alive(addr_string_a)
   inet_pton_sys(family, @Win32Runtime.cstr_ptr(addr_string_a), addr_buf)
@@ -267,10 +371,13 @@ pub fn inet_pton(family : Int32, addr_string : String, addr_buf : UInt64) -> Int
 
 ///|
 #cfg(not(platform="windows"))
-pub fn inet_pton(family : Int32, addr_string : String, addr_buf : UInt64) -> Int32 {
+pub fn inet_pton(
+  family : Int32,
+  addr_string : String,
+  addr_buf : UInt64,
+) -> Int32 {
   ignore(family)
   ignore(addr_string)
   ignore(addr_buf)
   0
 }
-

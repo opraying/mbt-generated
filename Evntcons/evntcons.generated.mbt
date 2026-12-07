@@ -12,7 +12,13 @@ pub const WIN32_PACKAGE : String = "Evntcons"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccesscontrol>
 #cfg(platform="windows")
 #borrow(guid)
-pub extern "C" fn event_access_control(guid : Bytes, operation : UInt32, sid : UInt64, rights : UInt32, allow_or_deny : Byte) -> UInt32 = "EventAccessControl"
+pub extern "C" fn event_access_control(
+  guid : Bytes,
+  operation : UInt32,
+  sid : UInt64,
+  rights : UInt32,
+  allow_or_deny : Byte,
+) -> UInt32 = "EventAccessControl"
 
 ///|
 /// Win32 API `EventAccessQuery` (`ADVAPI32.dll`).
@@ -23,7 +29,11 @@ pub extern "C" fn event_access_control(guid : Bytes, operation : UInt32, sid : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccessquery>
 #cfg(platform="windows")
 #borrow(guid, buffer_size)
-pub extern "C" fn event_access_query(guid : Bytes, buffer : UInt64, buffer_size : Bytes) -> UInt32 = "EventAccessQuery"
+pub extern "C" fn event_access_query(
+  guid : Bytes,
+  buffer : UInt64,
+  buffer_size : Bytes,
+) -> UInt32 = "EventAccessQuery"
 
 ///|
 /// Win32 API `EventAccessRemove` (`ADVAPI32.dll`).
@@ -33,4 +43,3 @@ pub extern "C" fn event_access_query(guid : Bytes, buffer : UInt64, buffer_size 
 #cfg(platform="windows")
 #borrow(guid)
 pub extern "C" fn event_access_remove(guid : Bytes) -> UInt32 = "EventAccessRemove"
-

@@ -7,371 +7,487 @@ pub const WIN32_PACKAGE : String = "Windns"
 
 ///|
 /// `sizeof(DNS_CONNECTION_NAME_LIST)` (x64 bytes).
-pub const SIZEOF_DNS_CONNECTION_NAME_LIST : Int = 16
+pub const SIZEOF_DNS_CONNECTION_NAME_LIST : Int32 = 16
+
 ///|
 /// `sizeof(DNS_CUSTOM_SERVER)` (x64 bytes).
 /// Represents a DNS custom server. A **DNS_CUSTOM_SERVER** object is passed to DnsQueryEx via the DNS_QUERY_REQUEST3 structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_custom_server>
-pub const SIZEOF_DNS_CUSTOM_SERVER : Int = 56
+pub const SIZEOF_DNS_CUSTOM_SERVER : Int32 = 56
+
 ///|
 /// `sizeof(DNS_MESSAGE_BUFFER)` (x64 bytes).
 /// The DNS_MESSAGE_BUFFER structure stores message information for DNS queries.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_message_buffer>
-pub const SIZEOF_DNS_MESSAGE_BUFFER : Int = 13
+pub const SIZEOF_DNS_MESSAGE_BUFFER : Int32 = 13
+
 ///|
 /// `sizeof(DNS_QUERY_CANCEL)` (x64 bytes).
 /// A DNS_QUERY_CANCEL structure can be used to cancel an asynchronous DNS query.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_query_cancel>
-pub const SIZEOF_DNS_QUERY_CANCEL : Int = 32
+pub const SIZEOF_DNS_QUERY_CANCEL : Int32 = 32
+
 ///|
 /// `sizeof(DNS_RECORDA)` (x64 bytes).
 /// Stores a DNS resource record (RR). (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_recorda>
-pub const SIZEOF_DNS_RECORDA : Int = 88
+pub const SIZEOF_DNS_RECORDA : Int32 = 88
 
 ///|
 /// `offsetof(DNS_CONNECTION_NAME_LIST, cNames)` (x64 bytes).
-pub const OFF_DNS_CONNECTION_NAME_LIST_cNames : Int = 0
+pub const OFF_DNS_CONNECTION_NAME_LIST_cNames : Int32 = 0
+
 ///|
 /// `offsetof(DNS_CONNECTION_NAME_LIST, pNames)` (x64 bytes).
-pub const OFF_DNS_CONNECTION_NAME_LIST_pNames : Int = 8
+pub const OFF_DNS_CONNECTION_NAME_LIST_pNames : Int32 = 8
+
 ///|
 /// `offsetof(DNS_CUSTOM_SERVER, dwServerType)` (x64 bytes).
-pub const OFF_DNS_CUSTOM_SERVER_dwServerType : Int = 0
+pub const OFF_DNS_CUSTOM_SERVER_dwServerType : Int32 = 0
+
 ///|
 /// `offsetof(DNS_CUSTOM_SERVER, ullFlags)` (x64 bytes).
-pub const OFF_DNS_CUSTOM_SERVER_ullFlags : Int = 8
+pub const OFF_DNS_CUSTOM_SERVER_ullFlags : Int32 = 8
+
 ///|
 /// `offsetof(DNS_CUSTOM_SERVER, Anonymous1)` (x64 bytes).
-pub const OFF_DNS_CUSTOM_SERVER_Anonymous1 : Int = 16
+pub const OFF_DNS_CUSTOM_SERVER_Anonymous1 : Int32 = 16
+
 ///|
 /// `offsetof(DNS_CUSTOM_SERVER, pwszHostname)` (x64 bytes).
-pub const OFF_DNS_CUSTOM_SERVER_pwszHostname : Int = 16
+pub const OFF_DNS_CUSTOM_SERVER_pwszHostname : Int32 = 16
+
 ///|
 /// `offsetof(DNS_CUSTOM_SERVER, pwszTemplate)` (x64 bytes).
-pub const OFF_DNS_CUSTOM_SERVER_pwszTemplate : Int = 16
+pub const OFF_DNS_CUSTOM_SERVER_pwszTemplate : Int32 = 16
+
 ///|
 /// `offsetof(DNS_CUSTOM_SERVER, Anonymous2)` (x64 bytes).
-pub const OFF_DNS_CUSTOM_SERVER_Anonymous2 : Int = 24
+pub const OFF_DNS_CUSTOM_SERVER_Anonymous2 : Int32 = 24
+
 ///|
 /// `offsetof(DNS_CUSTOM_SERVER, MaxSa)` (x64 bytes).
-pub const OFF_DNS_CUSTOM_SERVER_MaxSa : Int = 24
+pub const OFF_DNS_CUSTOM_SERVER_MaxSa : Int32 = 24
+
 ///|
 /// `offsetof(DNS_MESSAGE_BUFFER, MessageHead)` (x64 bytes).
-pub const OFF_DNS_MESSAGE_BUFFER_MessageHead : Int = 0
+pub const OFF_DNS_MESSAGE_BUFFER_MessageHead : Int32 = 0
+
 ///|
 /// `offsetof(DNS_MESSAGE_BUFFER, MessageBody)` (x64 bytes).
-pub const OFF_DNS_MESSAGE_BUFFER_MessageBody : Int = 12
+pub const OFF_DNS_MESSAGE_BUFFER_MessageBody : Int32 = 12
+
 ///|
 /// `offsetof(DNS_QUERY_CANCEL, Reserved)` (x64 bytes).
-pub const OFF_DNS_QUERY_CANCEL_Reserved : Int = 0
+pub const OFF_DNS_QUERY_CANCEL_Reserved : Int32 = 0
+
 ///|
 /// `offsetof(DNS_RECORDA, pNext)` (x64 bytes).
-pub const OFF_DNS_RECORDA_pNext : Int = 0
+pub const OFF_DNS_RECORDA_pNext : Int32 = 0
+
 ///|
 /// `offsetof(DNS_RECORDA, pName)` (x64 bytes).
-pub const OFF_DNS_RECORDA_pName : Int = 8
+pub const OFF_DNS_RECORDA_pName : Int32 = 8
+
 ///|
 /// `offsetof(DNS_RECORDA, wType)` (x64 bytes).
-pub const OFF_DNS_RECORDA_wType : Int = 16
+pub const OFF_DNS_RECORDA_wType : Int32 = 16
+
 ///|
 /// `offsetof(DNS_RECORDA, wDataLength)` (x64 bytes).
-pub const OFF_DNS_RECORDA_wDataLength : Int = 18
+pub const OFF_DNS_RECORDA_wDataLength : Int32 = 18
+
 ///|
 /// `offsetof(DNS_RECORDA, DW)` (x64 bytes).
-pub const OFF_DNS_RECORDA_DW : Int = 20
+pub const OFF_DNS_RECORDA_DW : Int32 = 20
+
 ///|
 /// `offsetof(DNS_RECORDA, Flags)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Flags : Int = 20
+pub const OFF_DNS_RECORDA_Flags : Int32 = 20
+
 ///|
 /// `offsetof(DNS_RECORDA, S)` (x64 bytes).
-pub const OFF_DNS_RECORDA_S : Int = 20
+pub const OFF_DNS_RECORDA_S : Int32 = 20
+
 ///|
 /// `offsetof(DNS_RECORDA, dwTtl)` (x64 bytes).
-pub const OFF_DNS_RECORDA_dwTtl : Int = 24
+pub const OFF_DNS_RECORDA_dwTtl : Int32 = 24
+
 ///|
 /// `offsetof(DNS_RECORDA, dwReserved)` (x64 bytes).
-pub const OFF_DNS_RECORDA_dwReserved : Int = 28
+pub const OFF_DNS_RECORDA_dwReserved : Int32 = 28
+
 ///|
 /// `offsetof(DNS_RECORDA, A)` (x64 bytes).
-pub const OFF_DNS_RECORDA_A : Int = 32
+pub const OFF_DNS_RECORDA_A : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, AAAA)` (x64 bytes).
-pub const OFF_DNS_RECORDA_AAAA : Int = 32
+pub const OFF_DNS_RECORDA_AAAA : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, AFSDB)` (x64 bytes).
-pub const OFF_DNS_RECORDA_AFSDB : Int = 32
+pub const OFF_DNS_RECORDA_AFSDB : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, ATMA)` (x64 bytes).
-pub const OFF_DNS_RECORDA_ATMA : Int = 32
+pub const OFF_DNS_RECORDA_ATMA : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Afsdb)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Afsdb : Int = 32
+pub const OFF_DNS_RECORDA_Afsdb : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Atma)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Atma : Int = 32
+pub const OFF_DNS_RECORDA_Atma : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, CNAME)` (x64 bytes).
-pub const OFF_DNS_RECORDA_CNAME : Int = 32
+pub const OFF_DNS_RECORDA_CNAME : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Cname)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Cname : Int = 32
+pub const OFF_DNS_RECORDA_Cname : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, DHCID)` (x64 bytes).
-pub const OFF_DNS_RECORDA_DHCID : Int = 32
+pub const OFF_DNS_RECORDA_DHCID : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, DNAME)` (x64 bytes).
-pub const OFF_DNS_RECORDA_DNAME : Int = 32
+pub const OFF_DNS_RECORDA_DNAME : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, DNSKEY)` (x64 bytes).
-pub const OFF_DNS_RECORDA_DNSKEY : Int = 32
+pub const OFF_DNS_RECORDA_DNSKEY : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, DS)` (x64 bytes).
-pub const OFF_DNS_RECORDA_DS : Int = 32
+pub const OFF_DNS_RECORDA_DS : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Data)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Data : Int = 32
+pub const OFF_DNS_RECORDA_Data : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Dname)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Dname : Int = 32
+pub const OFF_DNS_RECORDA_Dname : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Dnskey)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Dnskey : Int = 32
+pub const OFF_DNS_RECORDA_Dnskey : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Ds)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Ds : Int = 32
+pub const OFF_DNS_RECORDA_Ds : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, HINFO)` (x64 bytes).
-pub const OFF_DNS_RECORDA_HINFO : Int = 32
+pub const OFF_DNS_RECORDA_HINFO : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Hinfo)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Hinfo : Int = 32
+pub const OFF_DNS_RECORDA_Hinfo : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, ISDN)` (x64 bytes).
-pub const OFF_DNS_RECORDA_ISDN : Int = 32
+pub const OFF_DNS_RECORDA_ISDN : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Isdn)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Isdn : Int = 32
+pub const OFF_DNS_RECORDA_Isdn : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, KEY)` (x64 bytes).
-pub const OFF_DNS_RECORDA_KEY : Int = 32
+pub const OFF_DNS_RECORDA_KEY : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Key)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Key : Int = 32
+pub const OFF_DNS_RECORDA_Key : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, MB)` (x64 bytes).
-pub const OFF_DNS_RECORDA_MB : Int = 32
+pub const OFF_DNS_RECORDA_MB : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, MD)` (x64 bytes).
-pub const OFF_DNS_RECORDA_MD : Int = 32
+pub const OFF_DNS_RECORDA_MD : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, MF)` (x64 bytes).
-pub const OFF_DNS_RECORDA_MF : Int = 32
+pub const OFF_DNS_RECORDA_MF : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, MG)` (x64 bytes).
-pub const OFF_DNS_RECORDA_MG : Int = 32
+pub const OFF_DNS_RECORDA_MG : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, MINFO)` (x64 bytes).
-pub const OFF_DNS_RECORDA_MINFO : Int = 32
+pub const OFF_DNS_RECORDA_MINFO : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, MR)` (x64 bytes).
-pub const OFF_DNS_RECORDA_MR : Int = 32
+pub const OFF_DNS_RECORDA_MR : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, MX)` (x64 bytes).
-pub const OFF_DNS_RECORDA_MX : Int = 32
+pub const OFF_DNS_RECORDA_MX : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Mb)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Mb : Int = 32
+pub const OFF_DNS_RECORDA_Mb : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Md)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Md : Int = 32
+pub const OFF_DNS_RECORDA_Md : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Mf)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Mf : Int = 32
+pub const OFF_DNS_RECORDA_Mf : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Mg)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Mg : Int = 32
+pub const OFF_DNS_RECORDA_Mg : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Minfo)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Minfo : Int = 32
+pub const OFF_DNS_RECORDA_Minfo : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Mr)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Mr : Int = 32
+pub const OFF_DNS_RECORDA_Mr : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Mx)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Mx : Int = 32
+pub const OFF_DNS_RECORDA_Mx : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, NAPTR)` (x64 bytes).
-pub const OFF_DNS_RECORDA_NAPTR : Int = 32
+pub const OFF_DNS_RECORDA_NAPTR : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, NBSTAT)` (x64 bytes).
-pub const OFF_DNS_RECORDA_NBSTAT : Int = 32
+pub const OFF_DNS_RECORDA_NBSTAT : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, NS)` (x64 bytes).
-pub const OFF_DNS_RECORDA_NS : Int = 32
+pub const OFF_DNS_RECORDA_NS : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, NSEC)` (x64 bytes).
-pub const OFF_DNS_RECORDA_NSEC : Int = 32
+pub const OFF_DNS_RECORDA_NSEC : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, NSEC3)` (x64 bytes).
-pub const OFF_DNS_RECORDA_NSEC3 : Int = 32
+pub const OFF_DNS_RECORDA_NSEC3 : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, NSEC3PARAM)` (x64 bytes).
-pub const OFF_DNS_RECORDA_NSEC3PARAM : Int = 32
+pub const OFF_DNS_RECORDA_NSEC3PARAM : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, NXT)` (x64 bytes).
-pub const OFF_DNS_RECORDA_NXT : Int = 32
+pub const OFF_DNS_RECORDA_NXT : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Naptr)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Naptr : Int = 32
+pub const OFF_DNS_RECORDA_Naptr : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Nbstat)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Nbstat : Int = 32
+pub const OFF_DNS_RECORDA_Nbstat : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Ns)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Ns : Int = 32
+pub const OFF_DNS_RECORDA_Ns : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Nsec)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Nsec : Int = 32
+pub const OFF_DNS_RECORDA_Nsec : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Nsec3)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Nsec3 : Int = 32
+pub const OFF_DNS_RECORDA_Nsec3 : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Nsec3Param)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Nsec3Param : Int = 32
+pub const OFF_DNS_RECORDA_Nsec3Param : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Null)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Null : Int = 32
+pub const OFF_DNS_RECORDA_Null : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Nxt)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Nxt : Int = 32
+pub const OFF_DNS_RECORDA_Nxt : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, OPT)` (x64 bytes).
-pub const OFF_DNS_RECORDA_OPT : Int = 32
+pub const OFF_DNS_RECORDA_OPT : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Opt)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Opt : Int = 32
+pub const OFF_DNS_RECORDA_Opt : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, PTR)` (x64 bytes).
-pub const OFF_DNS_RECORDA_PTR : Int = 32
+pub const OFF_DNS_RECORDA_PTR : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Ptr)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Ptr : Int = 32
+pub const OFF_DNS_RECORDA_Ptr : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, RP)` (x64 bytes).
-pub const OFF_DNS_RECORDA_RP : Int = 32
+pub const OFF_DNS_RECORDA_RP : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, RRSIG)` (x64 bytes).
-pub const OFF_DNS_RECORDA_RRSIG : Int = 32
+pub const OFF_DNS_RECORDA_RRSIG : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, RT)` (x64 bytes).
-pub const OFF_DNS_RECORDA_RT : Int = 32
+pub const OFF_DNS_RECORDA_RT : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Rp)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Rp : Int = 32
+pub const OFF_DNS_RECORDA_Rp : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Rrsig)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Rrsig : Int = 32
+pub const OFF_DNS_RECORDA_Rrsig : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Rt)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Rt : Int = 32
+pub const OFF_DNS_RECORDA_Rt : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, SIG)` (x64 bytes).
-pub const OFF_DNS_RECORDA_SIG : Int = 32
+pub const OFF_DNS_RECORDA_SIG : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, SOA)` (x64 bytes).
-pub const OFF_DNS_RECORDA_SOA : Int = 32
+pub const OFF_DNS_RECORDA_SOA : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, SRV)` (x64 bytes).
-pub const OFF_DNS_RECORDA_SRV : Int = 32
+pub const OFF_DNS_RECORDA_SRV : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, SVCB)` (x64 bytes).
-pub const OFF_DNS_RECORDA_SVCB : Int = 32
+pub const OFF_DNS_RECORDA_SVCB : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Sig)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Sig : Int = 32
+pub const OFF_DNS_RECORDA_Sig : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Soa)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Soa : Int = 32
+pub const OFF_DNS_RECORDA_Soa : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Srv)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Srv : Int = 32
+pub const OFF_DNS_RECORDA_Srv : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Svcb)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Svcb : Int = 32
+pub const OFF_DNS_RECORDA_Svcb : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, TKEY)` (x64 bytes).
-pub const OFF_DNS_RECORDA_TKEY : Int = 32
+pub const OFF_DNS_RECORDA_TKEY : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, TLSA)` (x64 bytes).
-pub const OFF_DNS_RECORDA_TLSA : Int = 32
+pub const OFF_DNS_RECORDA_TLSA : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, TSIG)` (x64 bytes).
-pub const OFF_DNS_RECORDA_TSIG : Int = 32
+pub const OFF_DNS_RECORDA_TSIG : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, TXT)` (x64 bytes).
-pub const OFF_DNS_RECORDA_TXT : Int = 32
+pub const OFF_DNS_RECORDA_TXT : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Tkey)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Tkey : Int = 32
+pub const OFF_DNS_RECORDA_Tkey : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Tlsa)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Tlsa : Int = 32
+pub const OFF_DNS_RECORDA_Tlsa : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Tsig)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Tsig : Int = 32
+pub const OFF_DNS_RECORDA_Tsig : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Txt)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Txt : Int = 32
+pub const OFF_DNS_RECORDA_Txt : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, UNKNOWN)` (x64 bytes).
-pub const OFF_DNS_RECORDA_UNKNOWN : Int = 32
+pub const OFF_DNS_RECORDA_UNKNOWN : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Unknown)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Unknown : Int = 32
+pub const OFF_DNS_RECORDA_Unknown : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, WINS)` (x64 bytes).
-pub const OFF_DNS_RECORDA_WINS : Int = 32
+pub const OFF_DNS_RECORDA_WINS : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, WINSR)` (x64 bytes).
-pub const OFF_DNS_RECORDA_WINSR : Int = 32
+pub const OFF_DNS_RECORDA_WINSR : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, WKS)` (x64 bytes).
-pub const OFF_DNS_RECORDA_WKS : Int = 32
+pub const OFF_DNS_RECORDA_WKS : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Wins)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Wins : Int = 32
+pub const OFF_DNS_RECORDA_Wins : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, WinsR)` (x64 bytes).
-pub const OFF_DNS_RECORDA_WinsR : Int = 32
+pub const OFF_DNS_RECORDA_WinsR : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, Wks)` (x64 bytes).
-pub const OFF_DNS_RECORDA_Wks : Int = 32
+pub const OFF_DNS_RECORDA_Wks : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, X25)` (x64 bytes).
-pub const OFF_DNS_RECORDA_X25 : Int = 32
+pub const OFF_DNS_RECORDA_X25 : Int32 = 32
+
 ///|
 /// `offsetof(DNS_RECORDA, pDataPtr)` (x64 bytes).
-pub const OFF_DNS_RECORDA_pDataPtr : Int = 32
+pub const OFF_DNS_RECORDA_pDataPtr : Int32 = 32
 
 ///|
 /// Fixed inline array length of `DNS_CUSTOM_SERVER.MaxSa`.
-pub const LEN_DNS_CUSTOM_SERVER_MaxSa : Int = 32
+pub const LEN_DNS_CUSTOM_SERVER_MaxSa : Int32 = 32
+
 ///|
 /// Element byte size of `DNS_CUSTOM_SERVER.MaxSa`.
-pub const ELEM_SIZE_DNS_CUSTOM_SERVER_MaxSa : Int = 1
+pub const ELEM_SIZE_DNS_CUSTOM_SERVER_MaxSa : Int32 = 1
+
 ///|
 /// Fixed inline array length of `DNS_MESSAGE_BUFFER.MessageBody`.
-pub const LEN_DNS_MESSAGE_BUFFER_MessageBody : Int = 1
+pub const LEN_DNS_MESSAGE_BUFFER_MessageBody : Int32 = 1
+
 ///|
 /// Element byte size of `DNS_MESSAGE_BUFFER.MessageBody`.
-pub const ELEM_SIZE_DNS_MESSAGE_BUFFER_MessageBody : Int = 1
+pub const ELEM_SIZE_DNS_MESSAGE_BUFFER_MessageBody : Int32 = 1
+
 ///|
 /// Fixed inline array length of `DNS_QUERY_CANCEL.Reserved`.
-pub const LEN_DNS_QUERY_CANCEL_Reserved : Int = 32
+pub const LEN_DNS_QUERY_CANCEL_Reserved : Int32 = 32
+
 ///|
 /// Element byte size of `DNS_QUERY_CANCEL.Reserved`.
-pub const ELEM_SIZE_DNS_QUERY_CANCEL_Reserved : Int = 1
+pub const ELEM_SIZE_DNS_QUERY_CANCEL_Reserved : Int32 = 1
 
 ///|
 /// Win32 API `DnsAcquireContextHandle_A` (`DNSAPI.dll`).
@@ -381,7 +497,11 @@ pub const ELEM_SIZE_DNS_QUERY_CANCEL_Reserved : Int = 1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_a>
 #cfg(platform="windows")
 #borrow(p_context)
-pub extern "C" fn dns_acquire_context_handle_a(credential_flags : UInt32, credentials : UInt64, p_context : Bytes) -> Int32 = "DnsAcquireContextHandle_A"
+pub extern "C" fn dns_acquire_context_handle_a(
+  credential_flags : UInt32,
+  credentials : UInt64,
+  p_context : Bytes,
+) -> Int32 = "DnsAcquireContextHandle_A"
 
 ///|
 /// Win32 API `DnsAcquireContextHandle_W` (`DNSAPI.dll`).
@@ -391,7 +511,11 @@ pub extern "C" fn dns_acquire_context_handle_a(credential_flags : UInt32, creden
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_w>
 #cfg(platform="windows")
 #borrow(p_context)
-pub extern "C" fn dns_acquire_context_handle_w(credential_flags : UInt32, credentials : UInt64, p_context : Bytes) -> Int32 = "DnsAcquireContextHandle_W"
+pub extern "C" fn dns_acquire_context_handle_w(
+  credential_flags : UInt32,
+  credentials : UInt64,
+  p_context : Bytes,
+) -> Int32 = "DnsAcquireContextHandle_W"
 
 ///|
 /// Win32 API `DnsCancelQuery` (`DNSAPI.dll`).
@@ -417,7 +541,11 @@ pub extern "C" fn dns_connection_free_name_list(p_name_list : Bytes) -> Unit = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsextractrecordsfrommessage_w>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pp_record)
-pub extern "C" fn dns_extract_records_from_message_w(p_dns_buffer : Bytes, w_message_length : UInt16, pp_record : Bytes) -> Int32 = "DnsExtractRecordsFromMessage_W"
+pub extern "C" fn dns_extract_records_from_message_w(
+  p_dns_buffer : Bytes,
+  w_message_length : UInt16,
+  pp_record : Bytes,
+) -> Int32 = "DnsExtractRecordsFromMessage_W"
 
 ///|
 /// Win32 API `DnsFree` (`DNSAPI.dll`).
@@ -435,7 +563,10 @@ pub extern "C" fn dns_free(p_data : UInt64, free_type : Int32) -> Unit = "DnsFre
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfreecustomservers>
 #cfg(platform="windows")
 #borrow(pc_servers, pp_servers)
-pub extern "C" fn dns_free_custom_servers(pc_servers : Bytes, pp_servers : Bytes) -> Unit = "DnsFreeCustomServers"
+pub extern "C" fn dns_free_custom_servers(
+  pc_servers : Bytes,
+  pp_servers : Bytes,
+) -> Unit = "DnsFreeCustomServers"
 
 ///|
 /// Win32 API `DnsFreeProxyName` (`DNSAPI.dll`).
@@ -451,7 +582,11 @@ pub extern "C" fn dns_free_proxy_name(proxy_name : UInt64) -> Unit = "DnsFreePro
 /// - `pf_flat`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(p_record, pf_flat)
-pub extern "C" fn dns_is_flat_record(p_record : Bytes, ull_flags : UInt64, pf_flat : Bytes) -> Int32 = "DnsIsFlatRecord"
+pub extern "C" fn dns_is_flat_record(
+  p_record : Bytes,
+  ull_flags : UInt64,
+  pf_flat : Bytes,
+) -> Int32 = "DnsIsFlatRecord"
 
 ///|
 /// Win32 API `DnsNameCompare_A` (`DNSAPI.dll`).
@@ -460,7 +595,10 @@ pub extern "C" fn dns_is_flat_record(p_record : Bytes, ull_flags : UInt64, pf_fl
 /// - `p_name2`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsnamecompare_a>
 #cfg(platform="windows")
-pub extern "C" fn dns_name_compare_a(p_name1 : UInt64, p_name2 : UInt64) -> Int32 = "DnsNameCompare_A"
+pub extern "C" fn dns_name_compare_a(
+  p_name1 : UInt64,
+  p_name2 : UInt64,
+) -> Int32 = "DnsNameCompare_A"
 
 ///|
 /// Win32 API `DnsNameCompare_W` (`DNSAPI.dll`).
@@ -469,7 +607,10 @@ pub extern "C" fn dns_name_compare_a(p_name1 : UInt64, p_name2 : UInt64) -> Int3
 /// - `p_name2`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsnamecompare_w>
 #cfg(platform="windows")
-pub extern "C" fn dns_name_compare_w(p_name1 : UInt64, p_name2 : UInt64) -> Int32 = "DnsNameCompare_W"
+pub extern "C" fn dns_name_compare_w(
+  p_name1 : UInt64,
+  p_name2 : UInt64,
+) -> Int32 = "DnsNameCompare_W"
 
 ///|
 /// Win32 API `DnsQueryConfig` (`DNSAPI.dll`).
@@ -481,7 +622,14 @@ pub extern "C" fn dns_name_compare_w(p_name1 : UInt64, p_name2 : UInt64) -> Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryconfig>
 #cfg(platform="windows")
 #borrow(p_buf_len)
-pub extern "C" fn dns_query_config_sys(config : Int32, flag : UInt32, pws_adapter_name : UInt64, p_reserved : UInt64, p_buffer : UInt64, p_buf_len : Bytes) -> Int32 = "DnsQueryConfig"
+pub extern "C" fn dns_query_config_sys(
+  config : Int32,
+  flag : UInt32,
+  pws_adapter_name : UInt64,
+  p_reserved : UInt64,
+  p_buffer : UInt64,
+  p_buf_len : Bytes,
+) -> Int32 = "DnsQueryConfig"
 
 ///|
 /// Win32 API `DnsRecordCompare` (`DNSAPI.dll`).
@@ -491,7 +639,10 @@ pub extern "C" fn dns_query_config_sys(config : Int32, flag : UInt32, pws_adapte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordcompare>
 #cfg(platform="windows")
 #borrow(p_record1, p_record2)
-pub extern "C" fn dns_record_compare(p_record1 : Bytes, p_record2 : Bytes) -> Int32 = "DnsRecordCompare"
+pub extern "C" fn dns_record_compare(
+  p_record1 : Bytes,
+  p_record2 : Bytes,
+) -> Int32 = "DnsRecordCompare"
 
 ///|
 /// Win32 API `DnsRecordCopyEx` (`DNSAPI.dll`).
@@ -500,7 +651,11 @@ pub extern "C" fn dns_record_compare(p_record1 : Bytes, p_record2 : Bytes) -> In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordcopyex>
 #cfg(platform="windows")
 #borrow(p_record)
-pub extern "C" fn dns_record_copy_ex(p_record : Bytes, char_set_in : Int32, char_set_out : Int32) -> UInt64 = "DnsRecordCopyEx"
+pub extern "C" fn dns_record_copy_ex(
+  p_record : Bytes,
+  char_set_in : Int32,
+  char_set_out : Int32,
+) -> UInt64 = "DnsRecordCopyEx"
 
 ///|
 /// Win32 API `DnsRecordSetDetach` (`DNSAPI.dll`).
@@ -524,7 +679,10 @@ pub extern "C" fn dns_release_context_handle(h_context : UInt64) -> Unit = "DnsR
 /// - `psz_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_a>
 #cfg(platform="windows")
-pub extern "C" fn dns_validate_name_a(psz_name : UInt64, format : Int32) -> Int32 = "DnsValidateName_A"
+pub extern "C" fn dns_validate_name_a(
+  psz_name : UInt64,
+  format : Int32,
+) -> Int32 = "DnsValidateName_A"
 
 ///|
 /// Win32 API `DnsValidateName_W` (`DNSAPI.dll`).
@@ -532,7 +690,10 @@ pub extern "C" fn dns_validate_name_a(psz_name : UInt64, format : Int32) -> Int3
 /// - `psz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_w>
 #cfg(platform="windows")
-pub extern "C" fn dns_validate_name_w_sys(psz_name : UInt64, format : Int32) -> Int32 = "DnsValidateName_W"
+pub extern "C" fn dns_validate_name_w_sys(
+  psz_name : UInt64,
+  format : Int32,
+) -> Int32 = "DnsValidateName_W"
 
 ///|
 /// Win32 API `DnsWriteQuestionToBuffer_UTF8` (`DNSAPI.dll`).
@@ -543,7 +704,14 @@ pub extern "C" fn dns_validate_name_w_sys(psz_name : UInt64, format : Int32) -> 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_utf8>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pdw_buffer_size)
-pub extern "C" fn dns_write_question_to_buffer_utf8_sys(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Int32 = "DnsWriteQuestionToBuffer_UTF8"
+pub extern "C" fn dns_write_question_to_buffer_utf8_sys(
+  p_dns_buffer : Bytes,
+  pdw_buffer_size : Bytes,
+  psz_name : UInt64,
+  w_type : UInt16,
+  xid : UInt16,
+  f_recursion_desired : Int32,
+) -> Int32 = "DnsWriteQuestionToBuffer_UTF8"
 
 ///|
 /// Win32 API `DnsWriteQuestionToBuffer_W` (`DNSAPI.dll`).
@@ -554,7 +722,14 @@ pub extern "C" fn dns_write_question_to_buffer_utf8_sys(p_dns_buffer : Bytes, pd
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_w>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pdw_buffer_size)
-pub extern "C" fn dns_write_question_to_buffer_w_sys(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Int32 = "DnsWriteQuestionToBuffer_W"
+pub extern "C" fn dns_write_question_to_buffer_w_sys(
+  p_dns_buffer : Bytes,
+  pdw_buffer_size : Bytes,
+  psz_name : UInt64,
+  w_type : UInt16,
+  xid : UInt16,
+  f_recursion_desired : Int32,
+) -> Int32 = "DnsWriteQuestionToBuffer_W"
 
 ///|
 /// `DnsQueryConfig` (`DNSAPI.dll`), idiomatic form of the raw `dns_query_config_sys`.
@@ -562,16 +737,37 @@ pub extern "C" fn dns_write_question_to_buffer_w_sys(p_dns_buffer : Bytes, pdw_b
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryconfig>
 #cfg(platform="windows")
-pub fn dns_query_config(config : Int32, flag : UInt32, buf_len : Bytes, pws_adapter_name? : String, reserved? : UInt64 = 0UL, buffer? : FixedArray[Byte]) -> Int32 {
+pub fn dns_query_config(
+  config : Int32,
+  flag : UInt32,
+  buf_len : Bytes,
+  pws_adapter_name? : String,
+  reserved~ : UInt64 = 0UL,
+  buffer? : FixedArray[Byte],
+) -> Int32 {
   let pws_adapter_name_w = pws_adapter_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(pws_adapter_name_w)
   defer @Win32Runtime.keep_alive_fixed_opt(buffer)
-  dns_query_config_sys(config, flag, @Win32Runtime.wide_cstr_ptr_opt(pws_adapter_name_w), reserved, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buf_len)
+  dns_query_config_sys(
+    config,
+    flag,
+    @Win32Runtime.wide_cstr_ptr_opt(pws_adapter_name_w),
+    reserved,
+    @Win32Runtime.fixed_bytes_ptr_opt(buffer),
+    buf_len,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn dns_query_config(config : Int32, flag : UInt32, buf_len : Bytes, pws_adapter_name? : String, reserved? : UInt64 = 0UL, buffer? : FixedArray[Byte]) -> Int32 {
+pub fn dns_query_config(
+  config : Int32,
+  flag : UInt32,
+  buf_len : Bytes,
+  pws_adapter_name? : String,
+  reserved~ : UInt64 = 0UL,
+  buffer? : FixedArray[Byte],
+) -> Int32 {
   ignore(config)
   ignore(flag)
   ignore(pws_adapter_name)
@@ -607,15 +803,41 @@ pub fn dns_validate_name_w(name : String, format : Int32) -> Int32 {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_utf8>
 #cfg(platform="windows")
-pub fn dns_write_question_to_buffer_utf8(dns_buffer : Bytes, buffer_size : Bytes, name : String, w_type : UInt16, xid : UInt16, recursion_desired : Bool) -> Bool {
+pub fn dns_write_question_to_buffer_utf8(
+  dns_buffer : Bytes,
+  buffer_size : Bytes,
+  name : String,
+  w_type : UInt16,
+  xid : UInt16,
+  recursion_desired : Bool,
+) -> Bool {
   let name_a = @Win32Runtime.to_cstr(name)
   defer @Win32Runtime.keep_alive(name_a)
-  dns_write_question_to_buffer_utf8_sys(dns_buffer, buffer_size, @Win32Runtime.cstr_ptr(name_a), w_type, xid, if recursion_desired { 1 } else { 0 }) != 0
+  dns_write_question_to_buffer_utf8_sys(
+    dns_buffer,
+    buffer_size,
+    @Win32Runtime.cstr_ptr(name_a),
+    w_type,
+    xid,
+    if recursion_desired {
+      1
+    } else {
+      0
+    },
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn dns_write_question_to_buffer_utf8(dns_buffer : Bytes, buffer_size : Bytes, name : String, w_type : UInt16, xid : UInt16, recursion_desired : Bool) -> Bool {
+pub fn dns_write_question_to_buffer_utf8(
+  dns_buffer : Bytes,
+  buffer_size : Bytes,
+  name : String,
+  w_type : UInt16,
+  xid : UInt16,
+  recursion_desired : Bool,
+) -> Bool {
   ignore(dns_buffer)
   ignore(buffer_size)
   ignore(name)
@@ -631,15 +853,41 @@ pub fn dns_write_question_to_buffer_utf8(dns_buffer : Bytes, buffer_size : Bytes
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_w>
 #cfg(platform="windows")
-pub fn dns_write_question_to_buffer_w(dns_buffer : Bytes, buffer_size : Bytes, name : String, w_type : UInt16, xid : UInt16, recursion_desired : Bool) -> Bool {
+pub fn dns_write_question_to_buffer_w(
+  dns_buffer : Bytes,
+  buffer_size : Bytes,
+  name : String,
+  w_type : UInt16,
+  xid : UInt16,
+  recursion_desired : Bool,
+) -> Bool {
   let name_w = @Win32Runtime.to_wide_cstr(name)
   defer @Win32Runtime.keep_alive(name_w)
-  dns_write_question_to_buffer_w_sys(dns_buffer, buffer_size, @Win32Runtime.wide_cstr_ptr(name_w), w_type, xid, if recursion_desired { 1 } else { 0 }) != 0
+  dns_write_question_to_buffer_w_sys(
+    dns_buffer,
+    buffer_size,
+    @Win32Runtime.wide_cstr_ptr(name_w),
+    w_type,
+    xid,
+    if recursion_desired {
+      1
+    } else {
+      0
+    },
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn dns_write_question_to_buffer_w(dns_buffer : Bytes, buffer_size : Bytes, name : String, w_type : UInt16, xid : UInt16, recursion_desired : Bool) -> Bool {
+pub fn dns_write_question_to_buffer_w(
+  dns_buffer : Bytes,
+  buffer_size : Bytes,
+  name : String,
+  w_type : UInt16,
+  xid : UInt16,
+  recursion_desired : Bool,
+) -> Bool {
   ignore(dns_buffer)
   ignore(buffer_size)
   ignore(name)
@@ -648,4 +896,3 @@ pub fn dns_write_question_to_buffer_w(dns_buffer : Bytes, buffer_size : Bytes, n
   ignore(recursion_desired)
   false
 }
-

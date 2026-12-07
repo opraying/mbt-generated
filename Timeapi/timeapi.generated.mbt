@@ -9,77 +9,97 @@ pub const WIN32_PACKAGE : String = "Timeapi"
 /// `sizeof(LARGE_INTEGER)` (x64 bytes).
 /// The LARGE_INTEGER structure represents a 64-bit signed integer value. (LARGE_INTEGER union (winnt.h))
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-large_integer~r1>
-pub const SIZEOF_LARGE_INTEGER : Int = 8
+pub const SIZEOF_LARGE_INTEGER : Int32 = 8
+
 ///|
 /// `sizeof(MMTIME)` (x64 bytes).
-pub const SIZEOF_MMTIME : Int = 12
+pub const SIZEOF_MMTIME : Int32 = 12
+
 ///|
 /// `sizeof(TIMECAPS)` (x64 bytes).
 /// The TIMECAPS structure contains information about the resolution of the timer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/ns-timeapi-timecaps>
-pub const SIZEOF_TIMECAPS : Int = 8
+pub const SIZEOF_TIMECAPS : Int32 = 8
 
 ///|
 /// `offsetof(MMTIME, wType)` (x64 bytes).
-pub const OFF_MMTIME_wType : Int = 0
+pub const OFF_MMTIME_wType : Int32 = 0
+
 ///|
 /// `offsetof(MMTIME, cb)` (x64 bytes).
-pub const OFF_MMTIME_cb : Int = 4
+pub const OFF_MMTIME_cb : Int32 = 4
+
 ///|
 /// `offsetof(MMTIME, hour)` (x64 bytes).
-pub const OFF_MMTIME_hour : Int = 4
+pub const OFF_MMTIME_hour : Int32 = 4
+
 ///|
 /// `offsetof(MMTIME, midi)` (x64 bytes).
-pub const OFF_MMTIME_midi : Int = 4
+pub const OFF_MMTIME_midi : Int32 = 4
+
 ///|
 /// `offsetof(MMTIME, ms)` (x64 bytes).
-pub const OFF_MMTIME_ms : Int = 4
+pub const OFF_MMTIME_ms : Int32 = 4
+
 ///|
 /// `offsetof(MMTIME, sample)` (x64 bytes).
-pub const OFF_MMTIME_sample : Int = 4
+pub const OFF_MMTIME_sample : Int32 = 4
+
 ///|
 /// `offsetof(MMTIME, smpte)` (x64 bytes).
-pub const OFF_MMTIME_smpte : Int = 4
+pub const OFF_MMTIME_smpte : Int32 = 4
+
 ///|
 /// `offsetof(MMTIME, songptrpos)` (x64 bytes).
-pub const OFF_MMTIME_songptrpos : Int = 4
+pub const OFF_MMTIME_songptrpos : Int32 = 4
+
 ///|
 /// `offsetof(MMTIME, ticks)` (x64 bytes).
-pub const OFF_MMTIME_ticks : Int = 4
+pub const OFF_MMTIME_ticks : Int32 = 4
+
 ///|
 /// `offsetof(MMTIME, u)` (x64 bytes).
-pub const OFF_MMTIME_u : Int = 4
+pub const OFF_MMTIME_u : Int32 = 4
+
 ///|
 /// `offsetof(MMTIME, min)` (x64 bytes).
-pub const OFF_MMTIME_min : Int = 5
+pub const OFF_MMTIME_min : Int32 = 5
+
 ///|
 /// `offsetof(MMTIME, sec)` (x64 bytes).
-pub const OFF_MMTIME_sec : Int = 6
+pub const OFF_MMTIME_sec : Int32 = 6
+
 ///|
 /// `offsetof(MMTIME, frame)` (x64 bytes).
-pub const OFF_MMTIME_frame : Int = 7
+pub const OFF_MMTIME_frame : Int32 = 7
+
 ///|
 /// `offsetof(MMTIME, fps)` (x64 bytes).
-pub const OFF_MMTIME_fps : Int = 8
+pub const OFF_MMTIME_fps : Int32 = 8
+
 ///|
 /// `offsetof(MMTIME, dummy)` (x64 bytes).
-pub const OFF_MMTIME_dummy : Int = 9
+pub const OFF_MMTIME_dummy : Int32 = 9
+
 ///|
 /// `offsetof(MMTIME, pad)` (x64 bytes).
-pub const OFF_MMTIME_pad : Int = 10
+pub const OFF_MMTIME_pad : Int32 = 10
+
 ///|
 /// `offsetof(TIMECAPS, wPeriodMin)` (x64 bytes).
-pub const OFF_TIMECAPS_wPeriodMin : Int = 0
+pub const OFF_TIMECAPS_wPeriodMin : Int32 = 0
+
 ///|
 /// `offsetof(TIMECAPS, wPeriodMax)` (x64 bytes).
-pub const OFF_TIMECAPS_wPeriodMax : Int = 4
+pub const OFF_TIMECAPS_wPeriodMax : Int32 = 4
 
 ///|
 /// Fixed inline array length of `MMTIME.pad`.
-pub const LEN_MMTIME_pad : Int = 2
+pub const LEN_MMTIME_pad : Int32 = 2
+
 ///|
 /// Element byte size of `MMTIME.pad`.
-pub const ELEM_SIZE_MMTIME_pad : Int = 1
+pub const ELEM_SIZE_MMTIME_pad : Int32 = 1
 
 ///|
 /// Win32 API `GetTickCount` (`KERNEL32.dll`).
@@ -102,7 +122,9 @@ pub extern "C" fn get_tick_count64() -> UInt64 = "GetTickCount64"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_count)
-pub extern "C" fn query_performance_counter_sys(lp_performance_count : Bytes) -> Int32 = "QueryPerformanceCounter"
+pub extern "C" fn query_performance_counter_sys(
+  lp_performance_count : Bytes,
+) -> Int32 = "QueryPerformanceCounter"
 
 ///|
 /// Win32 API `QueryPerformanceFrequency` (`KERNEL32.dll`).
@@ -111,7 +133,9 @@ pub extern "C" fn query_performance_counter_sys(lp_performance_count : Bytes) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
 #cfg(platform="windows")
 #borrow(lp_frequency)
-pub extern "C" fn query_performance_frequency_sys(lp_frequency : Bytes) -> Int32 = "QueryPerformanceFrequency"
+pub extern "C" fn query_performance_frequency_sys(
+  lp_frequency : Bytes,
+) -> Int32 = "QueryPerformanceFrequency"
 
 ///|
 /// Win32 API `timeBeginPeriod` (`WINMM.dll`).
@@ -161,12 +185,20 @@ pub extern "C" fn time_kill_event(u_timer_id : UInt32) -> UInt32 = "timeKillEven
 /// Win32 API `timeSetEvent` (`WINMM.dll`).
 /// - `fptc`: callback `LPTIMECALLBACK` (code address)
 #cfg(platform="windows")
-pub extern "C" fn time_set_event(u_delay : UInt32, u_resolution : UInt32, fptc : UInt64, dw_user : UInt64, fu_event : UInt32) -> UInt32 = "timeSetEvent"
+pub extern "C" fn time_set_event(
+  u_delay : UInt32,
+  u_resolution : UInt32,
+  fptc : UInt64,
+  dw_user : UInt64,
+  fu_event : UInt32,
+) -> UInt32 = "timeSetEvent"
 
 ///|
 #cfg(platform="windows")
 #borrow(lp_performance_count)
-extern "C" fn query_performance_counter_out_ffi(lp_performance_count : FixedArray[Byte]) -> Int32 = "QueryPerformanceCounter"
+extern "C" fn query_performance_counter_out_ffi(
+  lp_performance_count : FixedArray[Byte],
+) -> Int32 = "QueryPerformanceCounter"
 
 ///|
 /// `QueryPerformanceCounter` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_counter_sys`.
@@ -178,7 +210,9 @@ extern "C" fn query_performance_counter_out_ffi(lp_performance_count : FixedArra
 #cfg(platform="windows")
 pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
   let performance_count_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_performance_counter_out_ffi(performance_count_out))
+  @Win32Runtime.check_win32_bool(
+    query_performance_counter_out_ffi(performance_count_out),
+  )
   @Win32Runtime.read_u64_le_fixed(performance_count_out, 0).reinterpret_as_int64()
 }
 
@@ -191,7 +225,9 @@ pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
 ///|
 #cfg(platform="windows")
 #borrow(lp_frequency)
-extern "C" fn query_performance_frequency_out_ffi(lp_frequency : FixedArray[Byte]) -> Int32 = "QueryPerformanceFrequency"
+extern "C" fn query_performance_frequency_out_ffi(
+  lp_frequency : FixedArray[Byte],
+) -> Int32 = "QueryPerformanceFrequency"
 
 ///|
 /// `QueryPerformanceFrequency` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_frequency_sys`.
@@ -203,7 +239,9 @@ extern "C" fn query_performance_frequency_out_ffi(lp_frequency : FixedArray[Byte
 #cfg(platform="windows")
 pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure {
   let frequency_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_performance_frequency_out_ffi(frequency_out))
+  @Win32Runtime.check_win32_bool(
+    query_performance_frequency_out_ffi(frequency_out),
+  )
   @Win32Runtime.read_u64_le_fixed(frequency_out, 0).reinterpret_as_int64()
 }
 
@@ -212,4 +250,3 @@ pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure {
 pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_not_implemented()
 }
-

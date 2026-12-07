@@ -9,51 +9,63 @@ pub const WIN32_PACKAGE : String = "Sspi"
 /// `sizeof(SecBufferDesc)` (x64 bytes).
 /// The SecBufferDesc structure describes an array of SecBuffer structures to pass from a transport application to a security package.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sspi/ns-sspi-secbufferdesc>
-pub const SIZEOF_SecBufferDesc : Int = 16
+pub const SIZEOF_SecBufferDesc : Int32 = 16
+
 ///|
 /// `sizeof(SecHandle)` (x64 bytes).
 /// Represents a security handle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sspi/ns-sspi-sechandle>
-pub const SIZEOF_SecHandle : Int = 16
+pub const SIZEOF_SecHandle : Int32 = 16
+
 ///|
 /// `sizeof(SecPkgInfoW)` (x64 bytes).
 /// The SecPkgInfo structure provides general information about a security package, such as its name and capabilities. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sspi/ns-sspi-secpkginfow>
-pub const SIZEOF_SecPkgInfoW : Int = 32
+pub const SIZEOF_SecPkgInfoW : Int32 = 32
 
 ///|
 /// `offsetof(SecBufferDesc, ulVersion)` (x64 bytes).
-pub const OFF_SecBufferDesc_ulVersion : Int = 0
+pub const OFF_SecBufferDesc_ulVersion : Int32 = 0
+
 ///|
 /// `offsetof(SecBufferDesc, cBuffers)` (x64 bytes).
-pub const OFF_SecBufferDesc_cBuffers : Int = 4
+pub const OFF_SecBufferDesc_cBuffers : Int32 = 4
+
 ///|
 /// `offsetof(SecBufferDesc, pBuffers)` (x64 bytes).
-pub const OFF_SecBufferDesc_pBuffers : Int = 8
+pub const OFF_SecBufferDesc_pBuffers : Int32 = 8
+
 ///|
 /// `offsetof(SecHandle, dwLower)` (x64 bytes).
-pub const OFF_SecHandle_dwLower : Int = 0
+pub const OFF_SecHandle_dwLower : Int32 = 0
+
 ///|
 /// `offsetof(SecHandle, dwUpper)` (x64 bytes).
-pub const OFF_SecHandle_dwUpper : Int = 8
+pub const OFF_SecHandle_dwUpper : Int32 = 8
+
 ///|
 /// `offsetof(SecPkgInfoW, fCapabilities)` (x64 bytes).
-pub const OFF_SecPkgInfoW_fCapabilities : Int = 0
+pub const OFF_SecPkgInfoW_fCapabilities : Int32 = 0
+
 ///|
 /// `offsetof(SecPkgInfoW, wVersion)` (x64 bytes).
-pub const OFF_SecPkgInfoW_wVersion : Int = 4
+pub const OFF_SecPkgInfoW_wVersion : Int32 = 4
+
 ///|
 /// `offsetof(SecPkgInfoW, wRPCID)` (x64 bytes).
-pub const OFF_SecPkgInfoW_wRPCID : Int = 6
+pub const OFF_SecPkgInfoW_wRPCID : Int32 = 6
+
 ///|
 /// `offsetof(SecPkgInfoW, cbMaxToken)` (x64 bytes).
-pub const OFF_SecPkgInfoW_cbMaxToken : Int = 8
+pub const OFF_SecPkgInfoW_cbMaxToken : Int32 = 8
+
 ///|
 /// `offsetof(SecPkgInfoW, Name)` (x64 bytes).
-pub const OFF_SecPkgInfoW_Name : Int = 16
+pub const OFF_SecPkgInfoW_Name : Int32 = 16
+
 ///|
 /// `offsetof(SecPkgInfoW, Comment)` (x64 bytes).
-pub const OFF_SecPkgInfoW_Comment : Int = 24
+pub const OFF_SecPkgInfoW_Comment : Int32 = 24
 
 ///|
 /// Win32 API `AcceptSecurityContext` (`SECUR32.dll`).
@@ -68,7 +80,17 @@ pub const OFF_SecPkgInfoW_Comment : Int = 24
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-acceptsecuritycontext>
 #cfg(platform="windows")
 #borrow(pf_context_attr)
-pub extern "C" fn accept_security_context(ph_credential : UInt64, ph_context : UInt64, p_input : UInt64, f_context_req : UInt32, target_data_rep : UInt32, ph_new_context : UInt64, p_output : UInt64, pf_context_attr : Bytes, pts_expiry : UInt64) -> Int32 = "AcceptSecurityContext"
+pub extern "C" fn accept_security_context(
+  ph_credential : UInt64,
+  ph_context : UInt64,
+  p_input : UInt64,
+  f_context_req : UInt32,
+  target_data_rep : UInt32,
+  ph_new_context : UInt64,
+  p_output : UInt64,
+  pf_context_attr : Bytes,
+  pts_expiry : UInt64,
+) -> Int32 = "AcceptSecurityContext"
 
 ///|
 /// Win32 API `AcquireCredentialsHandleW` (`SECUR32.dll`).
@@ -84,7 +106,17 @@ pub extern "C" fn accept_security_context(ph_credential : UInt64, ph_context : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-acquirecredentialshandlew>
 #cfg(platform="windows")
 #borrow(ph_credential)
-pub extern "C" fn acquire_credentials_handle_w(psz_principal : UInt64, psz_package : UInt64, f_credential_use : UInt32, pv_logon_id : UInt64, p_auth_data : UInt64, p_get_key_fn : UInt64, pv_get_key_argument : UInt64, ph_credential : Bytes, pts_expiry : UInt64) -> Int32 = "AcquireCredentialsHandleW"
+pub extern "C" fn acquire_credentials_handle_w(
+  psz_principal : UInt64,
+  psz_package : UInt64,
+  f_credential_use : UInt32,
+  pv_logon_id : UInt64,
+  p_auth_data : UInt64,
+  p_get_key_fn : UInt64,
+  pv_get_key_argument : UInt64,
+  ph_credential : Bytes,
+  pts_expiry : UInt64,
+) -> Int32 = "AcquireCredentialsHandleW"
 
 ///|
 /// Win32 API `CompleteAuthToken` (`SECUR32.dll`).
@@ -94,7 +126,10 @@ pub extern "C" fn acquire_credentials_handle_w(psz_principal : UInt64, psz_packa
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-completeauthtoken>
 #cfg(platform="windows")
 #borrow(ph_context, p_token)
-pub extern "C" fn complete_auth_token(ph_context : Bytes, p_token : Bytes) -> Int32 = "CompleteAuthToken"
+pub extern "C" fn complete_auth_token(
+  ph_context : Bytes,
+  p_token : Bytes,
+) -> Int32 = "CompleteAuthToken"
 
 ///|
 /// Win32 API `DecryptMessage` (`SECUR32.dll`).
@@ -105,7 +140,12 @@ pub extern "C" fn complete_auth_token(ph_context : Bytes, p_token : Bytes) -> In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-decryptmessage>
 #cfg(platform="windows")
 #borrow(ph_context, p_message)
-pub extern "C" fn decrypt_message(ph_context : Bytes, p_message : Bytes, message_seq_no : UInt32, pf_qop : UInt64) -> Int32 = "DecryptMessage"
+pub extern "C" fn decrypt_message(
+  ph_context : Bytes,
+  p_message : Bytes,
+  message_seq_no : UInt32,
+  pf_qop : UInt64,
+) -> Int32 = "DecryptMessage"
 
 ///|
 /// Win32 API `DeleteSecurityContext` (`SECUR32.dll`).
@@ -124,7 +164,12 @@ pub extern "C" fn delete_security_context(ph_context : Bytes) -> Int32 = "Delete
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-encryptmessage>
 #cfg(platform="windows")
 #borrow(ph_context, p_message)
-pub extern "C" fn encrypt_message(ph_context : Bytes, f_qop : UInt32, p_message : Bytes, message_seq_no : UInt32) -> Int32 = "EncryptMessage"
+pub extern "C" fn encrypt_message(
+  ph_context : Bytes,
+  f_qop : UInt32,
+  p_message : Bytes,
+  message_seq_no : UInt32,
+) -> Int32 = "EncryptMessage"
 
 ///|
 /// Win32 API `EnumerateSecurityPackagesW` (`SECUR32.dll`).
@@ -134,7 +179,10 @@ pub extern "C" fn encrypt_message(ph_context : Bytes, f_qop : UInt32, p_message 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-enumeratesecuritypackagesw>
 #cfg(platform="windows")
 #borrow(pc_packages, pp_package_info)
-pub extern "C" fn enumerate_security_packages_w(pc_packages : Bytes, pp_package_info : Bytes) -> Int32 = "EnumerateSecurityPackagesW"
+pub extern "C" fn enumerate_security_packages_w(
+  pc_packages : Bytes,
+  pp_package_info : Bytes,
+) -> Int32 = "EnumerateSecurityPackagesW"
 
 ///|
 /// Win32 API `FreeContextBuffer` (`SECUR32.dll`).
@@ -176,7 +224,20 @@ pub extern "C" fn impersonate_security_context(ph_context : Bytes) -> Int32 = "I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-initializesecuritycontextw>
 #cfg(platform="windows")
 #borrow(pf_context_attr)
-pub extern "C" fn initialize_security_context_w(ph_credential : UInt64, ph_context : UInt64, psz_target_name : UInt64, f_context_req : UInt32, reserved1 : UInt32, target_data_rep : UInt32, p_input : UInt64, reserved2 : UInt32, ph_new_context : UInt64, p_output : UInt64, pf_context_attr : Bytes, pts_expiry : UInt64) -> Int32 = "InitializeSecurityContextW"
+pub extern "C" fn initialize_security_context_w(
+  ph_credential : UInt64,
+  ph_context : UInt64,
+  psz_target_name : UInt64,
+  f_context_req : UInt32,
+  reserved1 : UInt32,
+  target_data_rep : UInt32,
+  p_input : UInt64,
+  reserved2 : UInt32,
+  ph_new_context : UInt64,
+  p_output : UInt64,
+  pf_context_attr : Bytes,
+  pts_expiry : UInt64,
+) -> Int32 = "InitializeSecurityContextW"
 
 ///|
 /// Win32 API `MakeSignature` (`SECUR32.dll`).
@@ -186,7 +247,12 @@ pub extern "C" fn initialize_security_context_w(ph_credential : UInt64, ph_conte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-makesignature>
 #cfg(platform="windows")
 #borrow(ph_context, p_message)
-pub extern "C" fn make_signature(ph_context : Bytes, f_qop : UInt32, p_message : Bytes, message_seq_no : UInt32) -> Int32 = "MakeSignature"
+pub extern "C" fn make_signature(
+  ph_context : Bytes,
+  f_qop : UInt32,
+  p_message : Bytes,
+  message_seq_no : UInt32,
+) -> Int32 = "MakeSignature"
 
 ///|
 /// Win32 API `QueryContextAttributesW` (`SECUR32.dll`).
@@ -196,7 +262,11 @@ pub extern "C" fn make_signature(ph_context : Bytes, f_qop : UInt32, p_message :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-querycontextattributesw>
 #cfg(platform="windows")
 #borrow(ph_context)
-pub extern "C" fn query_context_attributes_w(ph_context : Bytes, ul_attribute : UInt32, p_buffer : UInt64) -> Int32 = "QueryContextAttributesW"
+pub extern "C" fn query_context_attributes_w(
+  ph_context : Bytes,
+  ul_attribute : UInt32,
+  p_buffer : UInt64,
+) -> Int32 = "QueryContextAttributesW"
 
 ///|
 /// Win32 API `QueryCredentialsAttributesW` (`SECUR32.dll`).
@@ -206,7 +276,11 @@ pub extern "C" fn query_context_attributes_w(ph_context : Bytes, ul_attribute : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-querycredentialsattributesw>
 #cfg(platform="windows")
 #borrow(ph_credential)
-pub extern "C" fn query_credentials_attributes_w(ph_credential : Bytes, ul_attribute : UInt32, p_buffer : UInt64) -> Int32 = "QueryCredentialsAttributesW"
+pub extern "C" fn query_credentials_attributes_w(
+  ph_credential : Bytes,
+  ul_attribute : UInt32,
+  p_buffer : UInt64,
+) -> Int32 = "QueryCredentialsAttributesW"
 
 ///|
 /// Win32 API `QuerySecurityPackageInfoW` (`SECUR32.dll`).
@@ -216,7 +290,10 @@ pub extern "C" fn query_credentials_attributes_w(ph_credential : Bytes, ul_attri
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-querysecuritypackageinfow>
 #cfg(platform="windows")
 #borrow(pp_package_info)
-pub extern "C" fn query_security_package_info_w(psz_package_name : UInt64, pp_package_info : Bytes) -> Int32 = "QuerySecurityPackageInfoW"
+pub extern "C" fn query_security_package_info_w(
+  psz_package_name : UInt64,
+  pp_package_info : Bytes,
+) -> Int32 = "QuerySecurityPackageInfoW"
 
 ///|
 /// Win32 API `RevertSecurityContext` (`SECUR32.dll`).
@@ -236,5 +313,9 @@ pub extern "C" fn revert_security_context(ph_context : Bytes) -> Int32 = "Revert
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-verifysignature>
 #cfg(platform="windows")
 #borrow(ph_context, p_message, pf_qop)
-pub extern "C" fn verify_signature(ph_context : Bytes, p_message : Bytes, message_seq_no : UInt32, pf_qop : Bytes) -> Int32 = "VerifySignature"
-
+pub extern "C" fn verify_signature(
+  ph_context : Bytes,
+  p_message : Bytes,
+  message_seq_no : UInt32,
+  pf_qop : Bytes,
+) -> Int32 = "VerifySignature"

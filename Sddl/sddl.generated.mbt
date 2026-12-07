@@ -13,7 +13,13 @@ pub const WIN32_PACKAGE : String = "Sddl"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsecuritydescriptortostringsecuritydescriptora>
 #cfg(platform="windows")
 #borrow(string_security_descriptor)
-pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_a(security_descriptor : UInt64, requested_string_sd_revision : UInt32, security_information : UInt32, string_security_descriptor : Bytes, string_security_descriptor_len : UInt64) -> Int32 = "ConvertSecurityDescriptorToStringSecurityDescriptorA"
+pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_a(
+  security_descriptor : UInt64,
+  requested_string_sd_revision : UInt32,
+  security_information : UInt32,
+  string_security_descriptor : Bytes,
+  string_security_descriptor_len : UInt64,
+) -> Int32 = "ConvertSecurityDescriptorToStringSecurityDescriptorA"
 
 ///|
 /// Win32 API `ConvertSecurityDescriptorToStringSecurityDescriptorW` (`ADVAPI32.dll`).
@@ -23,7 +29,13 @@ pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_a(se
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsecuritydescriptortostringsecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(string_security_descriptor)
-pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_w(security_descriptor : UInt64, requested_string_sd_revision : UInt32, security_information : UInt32, string_security_descriptor : Bytes, string_security_descriptor_len : UInt64) -> Int32 = "ConvertSecurityDescriptorToStringSecurityDescriptorW"
+pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_w(
+  security_descriptor : UInt64,
+  requested_string_sd_revision : UInt32,
+  security_information : UInt32,
+  string_security_descriptor : Bytes,
+  string_security_descriptor_len : UInt64,
+) -> Int32 = "ConvertSecurityDescriptorToStringSecurityDescriptorW"
 
 ///|
 /// Win32 API `ConvertSidToStringSidA` (`ADVAPI32.dll`).
@@ -32,7 +44,10 @@ pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_w(se
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsidtostringsida>
 #cfg(platform="windows")
 #borrow(string_sid)
-pub extern "C" fn convert_sid_to_string_sid_a(sid : UInt64, string_sid : Bytes) -> Int32 = "ConvertSidToStringSidA"
+pub extern "C" fn convert_sid_to_string_sid_a(
+  sid : UInt64,
+  string_sid : Bytes,
+) -> Int32 = "ConvertSidToStringSidA"
 
 ///|
 /// Win32 API `ConvertSidToStringSidW` (`ADVAPI32.dll`).
@@ -41,7 +56,10 @@ pub extern "C" fn convert_sid_to_string_sid_a(sid : UInt64, string_sid : Bytes) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsidtostringsidw>
 #cfg(platform="windows")
 #borrow(string_sid)
-pub extern "C" fn convert_sid_to_string_sid_w(sid : UInt64, string_sid : Bytes) -> Int32 = "ConvertSidToStringSidW"
+pub extern "C" fn convert_sid_to_string_sid_w(
+  sid : UInt64,
+  string_sid : Bytes,
+) -> Int32 = "ConvertSidToStringSidW"
 
 ///|
 /// Win32 API `ConvertStringSecurityDescriptorToSecurityDescriptorA` (`ADVAPI32.dll`).
@@ -52,7 +70,12 @@ pub extern "C" fn convert_sid_to_string_sid_w(sid : UInt64, string_sid : Bytes) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptora>
 #cfg(platform="windows")
 #borrow(security_descriptor)
-pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_a(string_security_descriptor : UInt64, string_sd_revision : UInt32, security_descriptor : Bytes, security_descriptor_size : UInt64) -> Int32 = "ConvertStringSecurityDescriptorToSecurityDescriptorA"
+pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_a(
+  string_security_descriptor : UInt64,
+  string_sd_revision : UInt32,
+  security_descriptor : Bytes,
+  security_descriptor_size : UInt64,
+) -> Int32 = "ConvertStringSecurityDescriptorToSecurityDescriptorA"
 
 ///|
 /// Win32 API `ConvertStringSecurityDescriptorToSecurityDescriptorW` (`ADVAPI32.dll`).
@@ -63,7 +86,12 @@ pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_a(st
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(security_descriptor)
-pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_w(string_security_descriptor : UInt64, string_sd_revision : UInt32, security_descriptor : Bytes, security_descriptor_size : UInt64) -> Int32 = "ConvertStringSecurityDescriptorToSecurityDescriptorW"
+pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_w(
+  string_security_descriptor : UInt64,
+  string_sd_revision : UInt32,
+  security_descriptor : Bytes,
+  security_descriptor_size : UInt64,
+) -> Int32 = "ConvertStringSecurityDescriptorToSecurityDescriptorW"
 
 ///|
 /// Win32 API `ConvertStringSidToSidA` (`ADVAPI32.dll`).
@@ -73,7 +101,10 @@ pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_w(st
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsidtosida>
 #cfg(platform="windows")
 #borrow(sid)
-pub extern "C" fn convert_string_sid_to_sid_a(string_sid : UInt64, sid : Bytes) -> Int32 = "ConvertStringSidToSidA"
+pub extern "C" fn convert_string_sid_to_sid_a(
+  string_sid : UInt64,
+  sid : Bytes,
+) -> Int32 = "ConvertStringSidToSidA"
 
 ///|
 /// Win32 API `ConvertStringSidToSidW` (`ADVAPI32.dll`).
@@ -83,12 +114,21 @@ pub extern "C" fn convert_string_sid_to_sid_a(string_sid : UInt64, sid : Bytes) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsidtosidw>
 #cfg(platform="windows")
 #borrow(sid)
-pub extern "C" fn convert_string_sid_to_sid_w(string_sid : UInt64, sid : Bytes) -> Int32 = "ConvertStringSidToSidW"
+pub extern "C" fn convert_string_sid_to_sid_w(
+  string_sid : UInt64,
+  sid : Bytes,
+) -> Int32 = "ConvertStringSidToSidW"
 
 ///|
 #cfg(platform="windows")
 #borrow(string_security_descriptor)
-extern "C" fn convert_security_descriptor_to_string_security_descriptor_out_ffi(security_descriptor : UInt64, requested_string_sd_revision : UInt32, security_information : UInt32, string_security_descriptor : FixedArray[Byte], string_security_descriptor_len : UInt64) -> Int32 = "ConvertSecurityDescriptorToStringSecurityDescriptorW"
+extern "C" fn convert_security_descriptor_to_string_security_descriptor_out_ffi(
+  security_descriptor : UInt64,
+  requested_string_sd_revision : UInt32,
+  security_information : UInt32,
+  string_security_descriptor : FixedArray[Byte],
+  string_security_descriptor_len : UInt64,
+) -> Int32 = "ConvertSecurityDescriptorToStringSecurityDescriptorW"
 
 ///|
 /// `ConvertSecurityDescriptorToStringSecurityDescriptorW` (`ADVAPI32.dll`), idiomatic form of the raw `convert_security_descriptor_to_string_security_descriptor_w`.
@@ -98,17 +138,36 @@ extern "C" fn convert_security_descriptor_to_string_security_descriptor_out_ffi(
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsecuritydescriptortostringsecuritydescriptorw>
 #cfg(platform="windows")
-pub fn convert_security_descriptor_to_string_security_descriptor(security_descriptor : UInt64, requested_string_sd_revision : UInt32, security_information : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn convert_security_descriptor_to_string_security_descriptor(
+  security_descriptor : UInt64,
+  requested_string_sd_revision : UInt32,
+  security_information : UInt32,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   let string_security_descriptor_out = FixedArray::make(8, b'\x00')
   let string_security_descriptor_len_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(string_security_descriptor_len_out)
-  @Win32Runtime.check_win32_bool(convert_security_descriptor_to_string_security_descriptor_out_ffi(security_descriptor, requested_string_sd_revision, security_information, string_security_descriptor_out, @Win32Runtime.fixed_bytes_ptr(string_security_descriptor_len_out)))
-  (@Win32Runtime.read_u64_le_fixed(string_security_descriptor_out, 0), @Win32Runtime.read_u32_le_fixed(string_security_descriptor_len_out, 0))
+  @Win32Runtime.check_win32_bool(
+    convert_security_descriptor_to_string_security_descriptor_out_ffi(
+      security_descriptor,
+      requested_string_sd_revision,
+      security_information,
+      string_security_descriptor_out,
+      @Win32Runtime.fixed_bytes_ptr(string_security_descriptor_len_out),
+    ),
+  )
+  (
+    @Win32Runtime.read_u64_le_fixed(string_security_descriptor_out, 0),
+    @Win32Runtime.read_u32_le_fixed(string_security_descriptor_len_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_security_descriptor_to_string_security_descriptor(security_descriptor : UInt64, requested_string_sd_revision : UInt32, security_information : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn convert_security_descriptor_to_string_security_descriptor(
+  security_descriptor : UInt64,
+  requested_string_sd_revision : UInt32,
+  security_information : UInt32,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(security_descriptor)
   ignore(requested_string_sd_revision)
   ignore(security_information)
@@ -118,7 +177,10 @@ pub fn convert_security_descriptor_to_string_security_descriptor(security_descri
 ///|
 #cfg(platform="windows")
 #borrow(string_sid)
-extern "C" fn convert_sid_to_string_sid_out_ffi(sid : UInt64, string_sid : FixedArray[Byte]) -> Int32 = "ConvertSidToStringSidW"
+extern "C" fn convert_sid_to_string_sid_out_ffi(
+  sid : UInt64,
+  string_sid : FixedArray[Byte],
+) -> Int32 = "ConvertSidToStringSidW"
 
 ///|
 /// `ConvertSidToStringSidW` (`ADVAPI32.dll`), idiomatic form of the raw `convert_sid_to_string_sid_w`.
@@ -128,15 +190,21 @@ extern "C" fn convert_sid_to_string_sid_out_ffi(sid : UInt64, string_sid : Fixed
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsidtostringsidw>
 #cfg(platform="windows")
-pub fn convert_sid_to_string_sid(sid : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn convert_sid_to_string_sid(
+  sid : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let string_sid_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(convert_sid_to_string_sid_out_ffi(sid, string_sid_out))
+  @Win32Runtime.check_win32_bool(
+    convert_sid_to_string_sid_out_ffi(sid, string_sid_out),
+  )
   @Win32Runtime.read_u64_le_fixed(string_sid_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_sid_to_string_sid(sid : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn convert_sid_to_string_sid(
+  sid : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(sid)
   @Win32Runtime.raise_not_implemented()
 }
@@ -144,7 +212,12 @@ pub fn convert_sid_to_string_sid(sid : UInt64) -> UInt64 raise @Win32Runtime.Win
 ///|
 #cfg(platform="windows")
 #borrow(security_descriptor)
-extern "C" fn convert_string_security_descriptor_to_security_descriptor_out_ffi(string_security_descriptor : UInt64, string_sd_revision : UInt32, security_descriptor : FixedArray[Byte], security_descriptor_size : UInt64) -> Int32 = "ConvertStringSecurityDescriptorToSecurityDescriptorW"
+extern "C" fn convert_string_security_descriptor_to_security_descriptor_out_ffi(
+  string_security_descriptor : UInt64,
+  string_sd_revision : UInt32,
+  security_descriptor : FixedArray[Byte],
+  security_descriptor_size : UInt64,
+) -> Int32 = "ConvertStringSecurityDescriptorToSecurityDescriptorW"
 
 ///|
 /// `ConvertStringSecurityDescriptorToSecurityDescriptorW` (`ADVAPI32.dll`), idiomatic form of the raw `convert_string_security_descriptor_to_security_descriptor_w`.
@@ -154,19 +227,37 @@ extern "C" fn convert_string_security_descriptor_to_security_descriptor_out_ffi(
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptorw>
 #cfg(platform="windows")
-pub fn convert_string_security_descriptor_to_security_descriptor(string_security_descriptor : String, string_sd_revision : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
-  let string_security_descriptor_w = @Win32Runtime.to_wide_cstr(string_security_descriptor)
+pub fn convert_string_security_descriptor_to_security_descriptor(
+  string_security_descriptor : String,
+  string_sd_revision : UInt32,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+  let string_security_descriptor_w = @Win32Runtime.to_wide_cstr(
+    string_security_descriptor,
+  )
   defer @Win32Runtime.keep_alive(string_security_descriptor_w)
   let security_descriptor_out = FixedArray::make(8, b'\x00')
   let security_descriptor_size_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(security_descriptor_size_out)
-  @Win32Runtime.check_win32_bool(convert_string_security_descriptor_to_security_descriptor_out_ffi(@Win32Runtime.wide_cstr_ptr(string_security_descriptor_w), string_sd_revision, security_descriptor_out, @Win32Runtime.fixed_bytes_ptr(security_descriptor_size_out)))
-  (@Win32Runtime.read_u64_le_fixed(security_descriptor_out, 0), @Win32Runtime.read_u32_le_fixed(security_descriptor_size_out, 0))
+  @Win32Runtime.check_win32_bool(
+    convert_string_security_descriptor_to_security_descriptor_out_ffi(
+      @Win32Runtime.wide_cstr_ptr(string_security_descriptor_w),
+      string_sd_revision,
+      security_descriptor_out,
+      @Win32Runtime.fixed_bytes_ptr(security_descriptor_size_out),
+    ),
+  )
+  (
+    @Win32Runtime.read_u64_le_fixed(security_descriptor_out, 0),
+    @Win32Runtime.read_u32_le_fixed(security_descriptor_size_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_string_security_descriptor_to_security_descriptor(string_security_descriptor : String, string_sd_revision : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn convert_string_security_descriptor_to_security_descriptor(
+  string_security_descriptor : String,
+  string_sd_revision : UInt32,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(string_security_descriptor)
   ignore(string_sd_revision)
   @Win32Runtime.raise_not_implemented()
@@ -175,7 +266,10 @@ pub fn convert_string_security_descriptor_to_security_descriptor(string_security
 ///|
 #cfg(platform="windows")
 #borrow(sid)
-extern "C" fn convert_string_sid_to_sid_out_ffi(string_sid : UInt64, sid : FixedArray[Byte]) -> Int32 = "ConvertStringSidToSidW"
+extern "C" fn convert_string_sid_to_sid_out_ffi(
+  string_sid : UInt64,
+  sid : FixedArray[Byte],
+) -> Int32 = "ConvertStringSidToSidW"
 
 ///|
 /// `ConvertStringSidToSidW` (`ADVAPI32.dll`), idiomatic form of the raw `convert_string_sid_to_sid_w`.
@@ -185,18 +279,26 @@ extern "C" fn convert_string_sid_to_sid_out_ffi(string_sid : UInt64, sid : Fixed
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsidtosidw>
 #cfg(platform="windows")
-pub fn convert_string_sid_to_sid(string_sid : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn convert_string_sid_to_sid(
+  string_sid : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let string_sid_w = @Win32Runtime.to_wide_cstr(string_sid)
   defer @Win32Runtime.keep_alive(string_sid_w)
   let sid_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(convert_string_sid_to_sid_out_ffi(@Win32Runtime.wide_cstr_ptr(string_sid_w), sid_out))
+  @Win32Runtime.check_win32_bool(
+    convert_string_sid_to_sid_out_ffi(
+      @Win32Runtime.wide_cstr_ptr(string_sid_w),
+      sid_out,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(sid_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_string_sid_to_sid(string_sid : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn convert_string_sid_to_sid(
+  string_sid : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(string_sid)
   @Win32Runtime.raise_not_implemented()
 }
-

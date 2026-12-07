@@ -9,14 +9,15 @@ pub const WIN32_PACKAGE : String = "Errorrep"
 /// `sizeof(EXCEPTION_POINTERS)` (x64 bytes).
 /// Contains an exception record with a machine-independent description of an exception and a context record with a machine-dependent description of the processor context at the time of the exception.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-exception_pointers>
-pub const SIZEOF_EXCEPTION_POINTERS : Int = 16
+pub const SIZEOF_EXCEPTION_POINTERS : Int32 = 16
 
 ///|
 /// `offsetof(EXCEPTION_POINTERS, ExceptionRecord)` (x64 bytes).
-pub const OFF_EXCEPTION_POINTERS_ExceptionRecord : Int = 0
+pub const OFF_EXCEPTION_POINTERS_ExceptionRecord : Int32 = 0
+
 ///|
 /// `offsetof(EXCEPTION_POINTERS, ContextRecord)` (x64 bytes).
-pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int = 8
+pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int32 = 8
 
 ///|
 /// Win32 API `AddERExcludedApplicationA` (`faultrep.dll`).
@@ -24,7 +25,9 @@ pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int = 8
 /// - `sz_application`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-adderexcludedapplicationa>
 #cfg(platform="windows")
-pub extern "C" fn add_er_excluded_application_a(sz_application : UInt64) -> Int32 = "AddERExcludedApplicationA"
+pub extern "C" fn add_er_excluded_application_a(
+  sz_application : UInt64,
+) -> Int32 = "AddERExcludedApplicationA"
 
 ///|
 /// Win32 API `AddERExcludedApplicationW` (`faultrep.dll`).
@@ -32,7 +35,9 @@ pub extern "C" fn add_er_excluded_application_a(sz_application : UInt64) -> Int3
 /// - `wsz_application`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-adderexcludedapplicationw>
 #cfg(platform="windows")
-pub extern "C" fn add_er_excluded_application_w(wsz_application : UInt64) -> Int32 = "AddERExcludedApplicationW"
+pub extern "C" fn add_er_excluded_application_w(
+  wsz_application : UInt64,
+) -> Int32 = "AddERExcludedApplicationW"
 
 ///|
 /// Win32 API `ReportFault` (`faultrep.dll`).
@@ -49,7 +54,10 @@ pub extern "C" fn report_fault(pep : Bytes, dw_opt : UInt32) -> Int32 = "ReportF
 /// - `pwz_hung_application_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-werreporthang>
 #cfg(platform="windows")
-pub extern "C" fn wer_report_hang_sys(hwnd_hung_app : UInt64, pwz_hung_application_name : UInt64) -> Int32 = "WerReportHang"
+pub extern "C" fn wer_report_hang_sys(
+  hwnd_hung_app : UInt64,
+  pwz_hung_application_name : UInt64,
+) -> Int32 = "WerReportHang"
 
 ///|
 /// `AddERExcludedApplicationW` (`faultrep.dll`), idiomatic form of the raw `add_er_excluded_application_w`.
@@ -58,15 +66,23 @@ pub extern "C" fn wer_report_hang_sys(hwnd_hung_app : UInt64, pwz_hung_applicati
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-adderexcludedapplicationw>
 #cfg(platform="windows")
-pub fn add_er_excluded_application(wsz_application : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn add_er_excluded_application(
+  wsz_application : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let wsz_application_w = @Win32Runtime.to_wide_cstr(wsz_application)
   defer @Win32Runtime.keep_alive(wsz_application_w)
-  @Win32Runtime.check_win32_bool(add_er_excluded_application_w(@Win32Runtime.wide_cstr_ptr(wsz_application_w)))
+  @Win32Runtime.check_win32_bool(
+    add_er_excluded_application_w(
+      @Win32Runtime.wide_cstr_ptr(wsz_application_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn add_er_excluded_application(wsz_application : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn add_er_excluded_application(
+  wsz_application : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(wsz_application)
   @Win32Runtime.raise_not_implemented()
 }
@@ -78,17 +94,29 @@ pub fn add_er_excluded_application(wsz_application : String) -> Unit raise @Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-werreporthang>
 #cfg(platform="windows")
-pub fn wer_report_hang(hwnd_hung_app : UInt64, hung_application_name? : String) -> Unit raise @Win32Runtime.Win32Failure {
-  let hung_application_name_w = hung_application_name.map(@Win32Runtime.to_wide_cstr)
+pub fn wer_report_hang(
+  hwnd_hung_app : UInt64,
+  hung_application_name? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let hung_application_name_w = hung_application_name.map(
+    @Win32Runtime.to_wide_cstr,
+  )
   defer @Win32Runtime.keep_alive_opt(hung_application_name_w)
-  @Win32Runtime.check_hresult(wer_report_hang_sys(hwnd_hung_app, @Win32Runtime.wide_cstr_ptr_opt(hung_application_name_w)))
+  @Win32Runtime.check_hresult(
+    wer_report_hang_sys(
+      hwnd_hung_app,
+      @Win32Runtime.wide_cstr_ptr_opt(hung_application_name_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wer_report_hang(hwnd_hung_app : UInt64, hung_application_name? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn wer_report_hang(
+  hwnd_hung_app : UInt64,
+  hung_application_name? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(hwnd_hung_app)
   ignore(hung_application_name)
   @Win32Runtime.raise_not_implemented()
 }
-

@@ -7,29 +7,35 @@ pub const WIN32_PACKAGE : String = "Gdiplusinit"
 
 ///|
 /// `sizeof(GdiplusStartupInput)` (x64 bytes).
-pub const SIZEOF_GdiplusStartupInput : Int = 24
+pub const SIZEOF_GdiplusStartupInput : Int32 = 24
+
 ///|
 /// `sizeof(GdiplusStartupOutput)` (x64 bytes).
-pub const SIZEOF_GdiplusStartupOutput : Int = 16
+pub const SIZEOF_GdiplusStartupOutput : Int32 = 16
 
 ///|
 /// `offsetof(GdiplusStartupInput, GdiplusVersion)` (x64 bytes).
-pub const OFF_GdiplusStartupInput_GdiplusVersion : Int = 0
+pub const OFF_GdiplusStartupInput_GdiplusVersion : Int32 = 0
+
 ///|
 /// `offsetof(GdiplusStartupInput, DebugEventCallback)` (x64 bytes).
-pub const OFF_GdiplusStartupInput_DebugEventCallback : Int = 8
+pub const OFF_GdiplusStartupInput_DebugEventCallback : Int32 = 8
+
 ///|
 /// `offsetof(GdiplusStartupInput, SuppressBackgroundThread)` (x64 bytes).
-pub const OFF_GdiplusStartupInput_SuppressBackgroundThread : Int = 16
+pub const OFF_GdiplusStartupInput_SuppressBackgroundThread : Int32 = 16
+
 ///|
 /// `offsetof(GdiplusStartupInput, SuppressExternalCodecs)` (x64 bytes).
-pub const OFF_GdiplusStartupInput_SuppressExternalCodecs : Int = 20
+pub const OFF_GdiplusStartupInput_SuppressExternalCodecs : Int32 = 20
+
 ///|
 /// `offsetof(GdiplusStartupOutput, NotificationHook)` (x64 bytes).
-pub const OFF_GdiplusStartupOutput_NotificationHook : Int = 0
+pub const OFF_GdiplusStartupOutput_NotificationHook : Int32 = 0
+
 ///|
 /// `offsetof(GdiplusStartupOutput, NotificationUnhook)` (x64 bytes).
-pub const OFF_GdiplusStartupOutput_NotificationUnhook : Int = 8
+pub const OFF_GdiplusStartupOutput_NotificationUnhook : Int32 = 8
 
 ///|
 /// Win32 API `GdiplusShutdown` (`gdiplus.dll`).
@@ -43,5 +49,8 @@ pub extern "C" fn gdiplus_shutdown(token : UInt64) -> Unit = "GdiplusShutdown"
 /// - `output`: `*GdiplusStartupOutput` (buffer)
 #cfg(platform="windows")
 #borrow(token, input, output)
-pub extern "C" fn gdiplus_startup(token : Bytes, input : Bytes, output : Bytes) -> Int32 = "GdiplusStartup"
-
+pub extern "C" fn gdiplus_startup(
+  token : Bytes,
+  input : Bytes,
+  output : Bytes,
+) -> Int32 = "GdiplusStartup"

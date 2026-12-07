@@ -7,9 +7,26 @@
 pub const WINRT_NAMESPACE : String = "Windows.Networking"
 
 ///|
-fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
-  let b = fn(s : Int) { (d4 >> s).to_byte() }
-  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
+fn winrt_guid(
+  d1 : UInt32,
+  d2 : UInt16,
+  d3 : UInt16,
+  d4 : UInt64,
+) -> @Win32Runtime.Guid {
+  let b = fn(s : Int32) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(
+    d1,
+    d2,
+    d3,
+    b(56),
+    b(48),
+    b(40),
+    b(32),
+    b(24),
+    b(16),
+    b(8),
+    b(0),
+  )
 }
 
 ///|
@@ -48,22 +65,22 @@ fn winrt_take_string(raw : UInt64) -> String {
 ///|
 /// `Windows.Networking.HostNameType::DomainName` = `0`.
 /// A domain name.
-pub const HOST_NAME_TYPE_DOMAIN_NAME : Int = 0
+pub const HOST_NAME_TYPE_DOMAIN_NAME : Int32 = 0
 
 ///|
 /// `Windows.Networking.HostNameType::Ipv4` = `1`.
 /// An IPv4 address.
-pub const HOST_NAME_TYPE_IPV4 : Int = 1
+pub const HOST_NAME_TYPE_IPV4 : Int32 = 1
 
 ///|
 /// `Windows.Networking.HostNameType::Ipv6` = `2`.
 /// An IPv6 address.
-pub const HOST_NAME_TYPE_IPV6 : Int = 2
+pub const HOST_NAME_TYPE_IPV6 : Int32 = 2
 
 ///|
 /// `Windows.Networking.HostNameType::Bluetooth` = `3`.
 /// A Bluetooth address. This represents the hardware or media access control (MAC) address for a Bluetooth device.
-pub const HOST_NAME_TYPE_BLUETOOTH : Int = 3
+pub const HOST_NAME_TYPE_BLUETOOTH : Int32 = 3
 
 ///|
 /// `Windows.Networking.HostNameType` (WinRT enum, Int32). `Unrecognized(v)` carries values
@@ -77,7 +94,7 @@ pub(all) enum HostNameType {
   Ipv4
   Ipv6
   Bluetooth
-  Unrecognized(Int)
+  Unrecognized(Int32)
 }
 
 ///|
@@ -91,7 +108,7 @@ pub extend HostNameType with @debug.Debug::{to_repr}
 
 ///|
 /// The ABI value.
-pub fn HostNameType::to_int(self : HostNameType) -> Int {
+pub fn HostNameType::to_int(self : HostNameType) -> Int32 {
   match self {
     DomainName => 0
     Ipv4 => 1
@@ -103,7 +120,7 @@ pub fn HostNameType::to_int(self : HostNameType) -> Int {
 
 ///|
 /// From the ABI value (unknown values → `Unrecognized(v)`).
-pub fn HostNameType::from_int(v : Int) -> HostNameType {
+pub fn HostNameType::from_int(v : Int32) -> HostNameType {
   match v {
     0 => DomainName
     1 => Ipv4
@@ -126,7 +143,7 @@ pub fn HostNameType::name(self : HostNameType) -> String {
 }
 
 ///|
-pub impl Show for HostNameType with output(self, logger) {
+pub impl Show for HostNameType with fn output(self, logger) {
   logger.write_string(self.name())
 }
 
@@ -164,7 +181,9 @@ pub fn IHostName::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHostName {
 ///|
 /// `QueryInterface` `obj` for `IHostName` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IHostName::query(obj : @Win32Runtime.ComPtr) -> IHostName raise @Win32Runtime.Win32Failure {
+pub fn IHostName::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IHostName raise @Win32Runtime.Win32Failure {
   IHostName(obj.query_interface(IHostName::iid()))
 }
 
@@ -181,17 +200,17 @@ pub fn IHostName::as_com_ptr(self : IHostName) -> @Win32Runtime.ComPtr {
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IHostName with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IHostName with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IHostName with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IHostName with fn com_iid(_) {
   IHostName::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IHostName with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IHostName with fn com_from_ptr(p) {
   IHostName::from_com(p)
 }
 
@@ -200,17 +219,17 @@ pub impl @Win32Runtime.ComInterface for IHostName with com_from_ptr(p) {
 pub extend IHostName with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IHostName with iid() {
+pub impl @Win32Runtime.IsComInterface for IHostName with fn iid() {
   IHostName::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IHostName with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IHostName with fn from_com_ptr(p) {
   IHostName::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IHostName with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IHostName with fn as_com_ptr(self) {
   self.0
 }
 
@@ -218,21 +237,25 @@ pub impl @Win32Runtime.IsComInterface for IHostName with as_com_ptr(self) {
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHostName`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IHostName::cast(x : T) -> IHostName? {
-  try Some(IHostName::query(x.as_com_ptr())) catch {
+  Some(IHostName::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IHostName::query_as(self : IHostName) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IHostName::query_as(
+  self : IHostName,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IHostName::cast_as(self : IHostName) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IHostName::cast_as(
+  self : IHostName,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -247,7 +270,9 @@ pub fn IHostName::release(self : IHostName) -> Unit {
 /// `IHostName::get_IPInformation` [propget] (vtable slot 6).
 /// Gets the IPInformation object for a local IP address assigned to a HostName object.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.ipinformation>
-pub fn IHostName::ip_information(self : IHostName) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
+pub fn IHostName::ip_information(
+  self : IHostName,
+) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -258,7 +283,9 @@ pub fn IHostName::ip_information(self : IHostName) -> @Win32Runtime.ComPtr? rais
 /// `IHostName::get_RawName` [propget] (vtable slot 7).
 /// Gets the original string used to construct the HostName object.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.rawname>
-pub fn IHostName::raw_name(self : IHostName) -> String raise @Win32Runtime.Win32Failure {
+pub fn IHostName::raw_name(
+  self : IHostName,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -269,7 +296,9 @@ pub fn IHostName::raw_name(self : IHostName) -> String raise @Win32Runtime.Win32
 /// `IHostName::get_DisplayName` [propget] (vtable slot 8).
 /// Gets the display name for the HostName object.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.displayname>
-pub fn IHostName::display_name(self : IHostName) -> String raise @Win32Runtime.Win32Failure {
+pub fn IHostName::display_name(
+  self : IHostName,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -280,7 +309,9 @@ pub fn IHostName::display_name(self : IHostName) -> String raise @Win32Runtime.W
 /// `IHostName::get_CanonicalName` [propget] (vtable slot 9).
 /// Gets the canonical name for the HostName object.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.canonicalname>
-pub fn IHostName::canonical_name(self : IHostName) -> String raise @Win32Runtime.Win32Failure {
+pub fn IHostName::canonical_name(
+  self : IHostName,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -291,7 +322,9 @@ pub fn IHostName::canonical_name(self : IHostName) -> String raise @Win32Runtime
 /// `IHostName::get_Type` [propget] (vtable slot 10).
 /// Gets the HostNameType of the HostName object.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.type>
-pub fn IHostName::type_(self : IHostName) -> HostNameType raise @Win32Runtime.Win32Failure {
+pub fn IHostName::type_(
+  self : IHostName,
+) -> HostNameType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -302,10 +335,17 @@ pub fn IHostName::type_(self : IHostName) -> HostNameType raise @Win32Runtime.Wi
 /// `IHostName::IsEqual` (vtable slot 11).
 /// Determines whether the specified HostName object has an equivalent value to the current HostName object.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.isequal>
-pub fn IHostName::is_equal(self : IHostName, host_name : IHostName) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn IHostName::is_equal(
+  self : IHostName,
+  host_name : IHostName,
+) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(host_name.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(11, host_name.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    11,
+    host_name.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -331,88 +371,111 @@ pub fn IHostNameFactory::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IHostNameFactory` (no QueryInterface).
-pub fn IHostNameFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IHostNameFactory {
+pub fn IHostNameFactory::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IHostNameFactory {
   IHostNameFactory(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IHostNameFactory` (`IsComInterface` alias).
-pub fn IHostNameFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHostNameFactory {
+pub fn IHostNameFactory::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IHostNameFactory {
   IHostNameFactory(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IHostNameFactory` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IHostNameFactory::query(obj : @Win32Runtime.ComPtr) -> IHostNameFactory raise @Win32Runtime.Win32Failure {
+pub fn IHostNameFactory::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IHostNameFactory raise @Win32Runtime.Win32Failure {
   IHostNameFactory(obj.query_interface(IHostNameFactory::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IHostNameFactory::as_com(self : IHostNameFactory) -> @Win32Runtime.ComPtr {
+pub fn IHostNameFactory::as_com(
+  self : IHostNameFactory,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IHostNameFactory::as_com_ptr(self : IHostNameFactory) -> @Win32Runtime.ComPtr {
+pub fn IHostNameFactory::as_com_ptr(
+  self : IHostNameFactory,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IHostNameFactory with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IHostNameFactory with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IHostNameFactory with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IHostNameFactory with fn com_iid(_) {
   IHostNameFactory::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IHostNameFactory with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IHostNameFactory with fn com_from_ptr(p) {
   IHostNameFactory::from_com(p)
 }
 
 ///|
 #deprecated("use IHostNameFactory::iid / IHostNameFactory::from_com")
-pub extend IHostNameFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IHostNameFactory with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IHostNameFactory with iid() {
+pub impl @Win32Runtime.IsComInterface for IHostNameFactory with fn iid() {
   IHostNameFactory::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IHostNameFactory with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IHostNameFactory with fn from_com_ptr(
+  p,
+) {
   IHostNameFactory::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IHostNameFactory with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IHostNameFactory with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHostNameFactory`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IHostNameFactory::cast(x : T) -> IHostNameFactory? {
-  try Some(IHostNameFactory::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IHostNameFactory::cast(
+  x : T,
+) -> IHostNameFactory? {
+  Some(IHostNameFactory::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IHostNameFactory::query_as(self : IHostNameFactory) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IHostNameFactory::query_as(
+  self : IHostNameFactory,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IHostNameFactory::cast_as(self : IHostNameFactory) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IHostNameFactory::cast_as(
+  self : IHostNameFactory,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -426,11 +489,18 @@ pub fn IHostNameFactory::release(self : IHostNameFactory) -> Unit {
 ///|
 /// `IHostNameFactory::CreateHostName` (vtable slot 6).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamefactory.createhostname>
-pub fn IHostNameFactory::create_host_name(self : IHostNameFactory, host_name : String) -> IHostName raise @Win32Runtime.Win32Failure {
+pub fn IHostNameFactory::create_host_name(
+  self : IHostNameFactory,
+  host_name : String,
+) -> IHostName raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(host_name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   IHostName::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -456,88 +526,111 @@ pub fn IHostNameStatics::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IHostNameStatics` (no QueryInterface).
-pub fn IHostNameStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IHostNameStatics {
+pub fn IHostNameStatics::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IHostNameStatics {
   IHostNameStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IHostNameStatics` (`IsComInterface` alias).
-pub fn IHostNameStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHostNameStatics {
+pub fn IHostNameStatics::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IHostNameStatics {
   IHostNameStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IHostNameStatics` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IHostNameStatics::query(obj : @Win32Runtime.ComPtr) -> IHostNameStatics raise @Win32Runtime.Win32Failure {
+pub fn IHostNameStatics::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IHostNameStatics raise @Win32Runtime.Win32Failure {
   IHostNameStatics(obj.query_interface(IHostNameStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IHostNameStatics::as_com(self : IHostNameStatics) -> @Win32Runtime.ComPtr {
+pub fn IHostNameStatics::as_com(
+  self : IHostNameStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IHostNameStatics::as_com_ptr(self : IHostNameStatics) -> @Win32Runtime.ComPtr {
+pub fn IHostNameStatics::as_com_ptr(
+  self : IHostNameStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IHostNameStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IHostNameStatics with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IHostNameStatics with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IHostNameStatics with fn com_iid(_) {
   IHostNameStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IHostNameStatics with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IHostNameStatics with fn com_from_ptr(p) {
   IHostNameStatics::from_com(p)
 }
 
 ///|
 #deprecated("use IHostNameStatics::iid / IHostNameStatics::from_com")
-pub extend IHostNameStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IHostNameStatics with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IHostNameStatics with iid() {
+pub impl @Win32Runtime.IsComInterface for IHostNameStatics with fn iid() {
   IHostNameStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IHostNameStatics with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IHostNameStatics with fn from_com_ptr(
+  p,
+) {
   IHostNameStatics::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IHostNameStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IHostNameStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHostNameStatics`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IHostNameStatics::cast(x : T) -> IHostNameStatics? {
-  try Some(IHostNameStatics::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IHostNameStatics::cast(
+  x : T,
+) -> IHostNameStatics? {
+  Some(IHostNameStatics::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IHostNameStatics::query_as(self : IHostNameStatics) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IHostNameStatics::query_as(
+  self : IHostNameStatics,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IHostNameStatics::cast_as(self : IHostNameStatics) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IHostNameStatics::cast_as(
+  self : IHostNameStatics,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -552,13 +645,22 @@ pub fn IHostNameStatics::release(self : IHostNameStatics) -> Unit {
 /// `IHostNameStatics::Compare` (vtable slot 6).
 /// Compares two strings to determine if they represent the same hostname.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamestatics.compare>
-pub fn IHostNameStatics::compare(self : IHostNameStatics, value1 : String, value2 : String) -> Int raise @Win32Runtime.Win32Failure {
+pub fn IHostNameStatics::compare(
+  self : IHostNameStatics,
+  value1 : String,
+  value2 : String,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value1)
   defer w_h0.delete()
   let w_h1 = @Win32Runtime.HString::from_string(value2)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(6, w_h0.raw_ptr(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    6,
+    w_h0.raw_ptr(),
+    w_h1.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -590,11 +692,15 @@ pub fn host_name_default_iid() -> @Win32Runtime.Guid {
 ///|
 /// `HostName` activation factory (`IHostNameFactory`, via RoGetActivationFactory).
 pub fn host_name_factory() -> IHostNameFactory raise @Win32Runtime.Win32Failure {
-  IHostNameFactory::from_com(@Roapi.ro_get_activation_factory(HOST_NAME_CLASS, IHostNameFactory::iid()))
+  IHostNameFactory::from_com(
+    @Roapi.ro_get_activation_factory(HOST_NAME_CLASS, IHostNameFactory::iid()),
+  )
 }
 
 ///|
 /// `HostName` statics (`IHostNameStatics`, via RoGetActivationFactory).
 pub fn host_name_statics() -> IHostNameStatics raise @Win32Runtime.Win32Failure {
-  IHostNameStatics::from_com(@Roapi.ro_get_activation_factory(HOST_NAME_CLASS, IHostNameStatics::iid()))
+  IHostNameStatics::from_com(
+    @Roapi.ro_get_activation_factory(HOST_NAME_CLASS, IHostNameStatics::iid()),
+  )
 }

@@ -9,43 +9,53 @@ pub const WIN32_PACKAGE : String = "Namedpipeapi"
 /// `sizeof(OVERLAPPED)` (x64 bytes).
 /// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
-pub const SIZEOF_OVERLAPPED : Int = 32
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
 /// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
-pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 ///|
 /// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
-pub const OFF_OVERLAPPED_Internal : Int = 0
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
 ///|
 /// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
-pub const OFF_OVERLAPPED_InternalHigh : Int = 8
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
 ///|
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
-pub const OFF_OVERLAPPED_Anonymous : Int = 16
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
 ///|
 /// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
-pub const OFF_OVERLAPPED_Offset : Int = 16
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
 ///|
 /// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
-pub const OFF_OVERLAPPED_Pointer : Int = 16
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
+
 ///|
 /// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
-pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
 ///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
-pub const OFF_OVERLAPPED_hEvent : Int = 24
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 
 ///|
 /// Win32 API `CallNamedPipeW` (`KERNEL32.dll`).
@@ -57,7 +67,15 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-callnamedpipew>
 #cfg(platform="windows")
 #borrow(lp_bytes_read)
-pub extern "C" fn call_named_pipe_w(lp_named_pipe_name : UInt64, lp_in_buffer : UInt64, n_in_buffer_size : UInt32, lp_out_buffer : UInt64, n_out_buffer_size : UInt32, lp_bytes_read : Bytes, n_time_out : UInt32) -> Int32 = "CallNamedPipeW"
+pub extern "C" fn call_named_pipe_w(
+  lp_named_pipe_name : UInt64,
+  lp_in_buffer : UInt64,
+  n_in_buffer_size : UInt32,
+  lp_out_buffer : UInt64,
+  n_out_buffer_size : UInt32,
+  lp_bytes_read : Bytes,
+  n_time_out : UInt32,
+) -> Int32 = "CallNamedPipeW"
 
 ///|
 /// Win32 API `ConnectNamedPipe` (`KERNEL32.dll`).
@@ -66,7 +84,10 @@ pub extern "C" fn call_named_pipe_w(lp_named_pipe_name : UInt64, lp_in_buffer : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-connectnamedpipe>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn connect_named_pipe(h_named_pipe : UInt64, lp_overlapped : UInt64) -> Int32 = "win32_nogil_Namedpipeapi_ConnectNamedPipe"
+pub extern "C" fn connect_named_pipe(
+  h_named_pipe : UInt64,
+  lp_overlapped : UInt64,
+) -> Int32 = "win32_nogil_Namedpipeapi_ConnectNamedPipe"
 
 ///|
 /// Win32 API `CreateNamedPipeW` (`KERNEL32.dll`).
@@ -75,7 +96,16 @@ pub extern "C" fn connect_named_pipe(h_named_pipe : UInt64, lp_overlapped : UInt
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createnamedpipew>
 #cfg(platform="windows")
-pub extern "C" fn create_named_pipe_w(lp_name : UInt64, dw_open_mode : UInt32, dw_pipe_mode : UInt32, n_max_instances : UInt32, n_out_buffer_size : UInt32, n_in_buffer_size : UInt32, n_default_time_out : UInt32, lp_security_attributes : UInt64) -> UInt64 = "CreateNamedPipeW"
+pub extern "C" fn create_named_pipe_w(
+  lp_name : UInt64,
+  dw_open_mode : UInt32,
+  dw_pipe_mode : UInt32,
+  n_max_instances : UInt32,
+  n_out_buffer_size : UInt32,
+  n_in_buffer_size : UInt32,
+  n_default_time_out : UInt32,
+  lp_security_attributes : UInt64,
+) -> UInt64 = "CreateNamedPipeW"
 
 ///|
 /// Win32 API `CreatePipe` (`KERNEL32.dll`).
@@ -86,7 +116,12 @@ pub extern "C" fn create_named_pipe_w(lp_name : UInt64, dw_open_mode : UInt32, d
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe>
 #cfg(platform="windows")
 #borrow(h_read_pipe, h_write_pipe)
-pub extern "C" fn create_pipe_sys(h_read_pipe : Bytes, h_write_pipe : Bytes, lp_pipe_attributes : UInt64, n_size : UInt32) -> Int32 = "CreatePipe"
+pub extern "C" fn create_pipe_sys(
+  h_read_pipe : Bytes,
+  h_write_pipe : Bytes,
+  lp_pipe_attributes : UInt64,
+  n_size : UInt32,
+) -> Int32 = "CreatePipe"
 
 ///|
 /// Win32 API `DisconnectNamedPipe` (`KERNEL32.dll`).
@@ -101,7 +136,11 @@ pub extern "C" fn disconnect_named_pipe_sys(h_named_pipe : UInt64) -> Int32 = "D
 /// - `client_computer_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeclientcomputernamew>
 #cfg(platform="windows")
-pub extern "C" fn get_named_pipe_client_computer_name_w(pipe : UInt64, client_computer_name : UInt64, client_computer_name_length : UInt32) -> Int32 = "GetNamedPipeClientComputerNameW"
+pub extern "C" fn get_named_pipe_client_computer_name_w(
+  pipe : UInt64,
+  client_computer_name : UInt64,
+  client_computer_name_length : UInt32,
+) -> Int32 = "GetNamedPipeClientComputerNameW"
 
 ///|
 /// Win32 API `GetNamedPipeClientProcessId` (`KERNEL32.dll`).
@@ -110,7 +149,10 @@ pub extern "C" fn get_named_pipe_client_computer_name_w(pipe : UInt64, client_co
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientprocessid>
 #cfg(platform="windows")
 #borrow(client_process_id)
-pub extern "C" fn get_named_pipe_client_process_id(pipe : UInt64, client_process_id : Bytes) -> Int32 = "GetNamedPipeClientProcessId"
+pub extern "C" fn get_named_pipe_client_process_id(
+  pipe : UInt64,
+  client_process_id : Bytes,
+) -> Int32 = "GetNamedPipeClientProcessId"
 
 ///|
 /// Win32 API `GetNamedPipeClientSessionId` (`KERNEL32.dll`).
@@ -119,7 +161,10 @@ pub extern "C" fn get_named_pipe_client_process_id(pipe : UInt64, client_process
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientsessionid>
 #cfg(platform="windows")
 #borrow(client_session_id)
-pub extern "C" fn get_named_pipe_client_session_id(pipe : UInt64, client_session_id : Bytes) -> Int32 = "GetNamedPipeClientSessionId"
+pub extern "C" fn get_named_pipe_client_session_id(
+  pipe : UInt64,
+  client_session_id : Bytes,
+) -> Int32 = "GetNamedPipeClientSessionId"
 
 ///|
 /// Win32 API `GetNamedPipeHandleStateW` (`KERNEL32.dll`).
@@ -131,7 +176,15 @@ pub extern "C" fn get_named_pipe_client_session_id(pipe : UInt64, client_session
 /// - `lp_user_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipehandlestatew>
 #cfg(platform="windows")
-pub extern "C" fn get_named_pipe_handle_state_w(h_named_pipe : UInt64, lp_state : UInt64, lp_cur_instances : UInt64, lp_max_collection_count : UInt64, lp_collect_data_timeout : UInt64, lp_user_name : UInt64, n_max_user_name_size : UInt32) -> Int32 = "GetNamedPipeHandleStateW"
+pub extern "C" fn get_named_pipe_handle_state_w(
+  h_named_pipe : UInt64,
+  lp_state : UInt64,
+  lp_cur_instances : UInt64,
+  lp_max_collection_count : UInt64,
+  lp_collect_data_timeout : UInt64,
+  lp_user_name : UInt64,
+  n_max_user_name_size : UInt32,
+) -> Int32 = "GetNamedPipeHandleStateW"
 
 ///|
 /// Win32 API `GetNamedPipeInfo` (`KERNEL32.dll`).
@@ -142,7 +195,13 @@ pub extern "C" fn get_named_pipe_handle_state_w(h_named_pipe : UInt64, lp_state 
 /// - `lp_max_instances`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeinfo>
 #cfg(platform="windows")
-pub extern "C" fn get_named_pipe_info(h_named_pipe : UInt64, lp_flags : UInt64, lp_out_buffer_size : UInt64, lp_in_buffer_size : UInt64, lp_max_instances : UInt64) -> Int32 = "GetNamedPipeInfo"
+pub extern "C" fn get_named_pipe_info(
+  h_named_pipe : UInt64,
+  lp_flags : UInt64,
+  lp_out_buffer_size : UInt64,
+  lp_in_buffer_size : UInt64,
+  lp_max_instances : UInt64,
+) -> Int32 = "GetNamedPipeInfo"
 
 ///|
 /// Win32 API `GetNamedPipeServerProcessId` (`KERNEL32.dll`).
@@ -151,7 +210,10 @@ pub extern "C" fn get_named_pipe_info(h_named_pipe : UInt64, lp_flags : UInt64, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserverprocessid>
 #cfg(platform="windows")
 #borrow(server_process_id)
-pub extern "C" fn get_named_pipe_server_process_id(pipe : UInt64, server_process_id : Bytes) -> Int32 = "GetNamedPipeServerProcessId"
+pub extern "C" fn get_named_pipe_server_process_id(
+  pipe : UInt64,
+  server_process_id : Bytes,
+) -> Int32 = "GetNamedPipeServerProcessId"
 
 ///|
 /// Win32 API `GetNamedPipeServerSessionId` (`KERNEL32.dll`).
@@ -160,7 +222,10 @@ pub extern "C" fn get_named_pipe_server_process_id(pipe : UInt64, server_process
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserversessionid>
 #cfg(platform="windows")
 #borrow(server_session_id)
-pub extern "C" fn get_named_pipe_server_session_id(pipe : UInt64, server_session_id : Bytes) -> Int32 = "GetNamedPipeServerSessionId"
+pub extern "C" fn get_named_pipe_server_session_id(
+  pipe : UInt64,
+  server_session_id : Bytes,
+) -> Int32 = "GetNamedPipeServerSessionId"
 
 ///|
 /// Win32 API `ImpersonateNamedPipeClient` (`ADVAPI32.dll`).
@@ -178,7 +243,14 @@ pub extern "C" fn impersonate_named_pipe_client(h_named_pipe : UInt64) -> Int32 
 /// - `lp_bytes_left_this_message`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-peeknamedpipe>
 #cfg(platform="windows")
-pub extern "C" fn peek_named_pipe(h_named_pipe : UInt64, lp_buffer : UInt64, n_buffer_size : UInt32, lp_bytes_read : UInt64, lp_total_bytes_avail : UInt64, lp_bytes_left_this_message : UInt64) -> Int32 = "PeekNamedPipe"
+pub extern "C" fn peek_named_pipe(
+  h_named_pipe : UInt64,
+  lp_buffer : UInt64,
+  n_buffer_size : UInt32,
+  lp_bytes_read : UInt64,
+  lp_total_bytes_avail : UInt64,
+  lp_bytes_left_this_message : UInt64,
+) -> Int32 = "PeekNamedPipe"
 
 ///|
 /// Win32 API `SetNamedPipeHandleState` (`KERNEL32.dll`).
@@ -188,7 +260,12 @@ pub extern "C" fn peek_named_pipe(h_named_pipe : UInt64, lp_buffer : UInt64, n_b
 /// - `lp_collect_data_timeout`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-setnamedpipehandlestate>
 #cfg(platform="windows")
-pub extern "C" fn set_named_pipe_handle_state(h_named_pipe : UInt64, lp_mode : UInt64, lp_max_collection_count : UInt64, lp_collect_data_timeout : UInt64) -> Int32 = "SetNamedPipeHandleState"
+pub extern "C" fn set_named_pipe_handle_state(
+  h_named_pipe : UInt64,
+  lp_mode : UInt64,
+  lp_max_collection_count : UInt64,
+  lp_collect_data_timeout : UInt64,
+) -> Int32 = "SetNamedPipeHandleState"
 
 ///|
 /// Win32 API `TransactNamedPipe` (`KERNEL32.dll`).
@@ -200,7 +277,15 @@ pub extern "C" fn set_named_pipe_handle_state(h_named_pipe : UInt64, lp_mode : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-transactnamedpipe>
 #cfg(platform="windows")
 #borrow(lp_bytes_read)
-pub extern "C" fn transact_named_pipe(h_named_pipe : UInt64, lp_in_buffer : UInt64, n_in_buffer_size : UInt32, lp_out_buffer : UInt64, n_out_buffer_size : UInt32, lp_bytes_read : Bytes, lp_overlapped : UInt64) -> Int32 = "TransactNamedPipe"
+pub extern "C" fn transact_named_pipe(
+  h_named_pipe : UInt64,
+  lp_in_buffer : UInt64,
+  n_in_buffer_size : UInt32,
+  lp_out_buffer : UInt64,
+  n_out_buffer_size : UInt32,
+  lp_bytes_read : Bytes,
+  lp_overlapped : UInt64,
+) -> Int32 = "TransactNamedPipe"
 
 ///|
 /// Win32 API `WaitNamedPipeW` (`KERNEL32.dll`).
@@ -208,7 +293,10 @@ pub extern "C" fn transact_named_pipe(h_named_pipe : UInt64, lp_in_buffer : UInt
 /// - `lp_named_pipe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-waitnamedpipew>
 #cfg(platform="windows")
-pub extern "C" fn wait_named_pipe_w(lp_named_pipe_name : UInt64, n_time_out : UInt32) -> Int32 = "WaitNamedPipeW"
+pub extern "C" fn wait_named_pipe_w(
+  lp_named_pipe_name : UInt64,
+  n_time_out : UInt32,
+) -> Int32 = "WaitNamedPipeW"
 
 ///|
 /// `CreateNamedPipeW` (`KERNEL32.dll`), idiomatic form of the raw `create_named_pipe_w`.
@@ -216,15 +304,42 @@ pub extern "C" fn wait_named_pipe_w(lp_named_pipe_name : UInt64, n_time_out : UI
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createnamedpipew>
 #cfg(platform="windows")
-pub fn create_named_pipe(name : String, open_mode : UInt32, pipe_mode : UInt32, max_instances : UInt32, out_buffer_size : UInt32, in_buffer_size : UInt32, default_time_out : UInt32, security_attributes? : UInt64 = 0UL) -> UInt64 {
+pub fn create_named_pipe(
+  name : String,
+  open_mode : UInt32,
+  pipe_mode : UInt32,
+  max_instances : UInt32,
+  out_buffer_size : UInt32,
+  in_buffer_size : UInt32,
+  default_time_out : UInt32,
+  security_attributes~ : UInt64 = 0UL,
+) -> UInt64 {
   let name_w = @Win32Runtime.to_wide_cstr(name)
   defer @Win32Runtime.keep_alive(name_w)
-  create_named_pipe_w(@Win32Runtime.wide_cstr_ptr(name_w), open_mode, pipe_mode, max_instances, out_buffer_size, in_buffer_size, default_time_out, security_attributes)
+  create_named_pipe_w(
+    @Win32Runtime.wide_cstr_ptr(name_w),
+    open_mode,
+    pipe_mode,
+    max_instances,
+    out_buffer_size,
+    in_buffer_size,
+    default_time_out,
+    security_attributes,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_named_pipe(name : String, open_mode : UInt32, pipe_mode : UInt32, max_instances : UInt32, out_buffer_size : UInt32, in_buffer_size : UInt32, default_time_out : UInt32, security_attributes? : UInt64 = 0UL) -> UInt64 {
+pub fn create_named_pipe(
+  name : String,
+  open_mode : UInt32,
+  pipe_mode : UInt32,
+  max_instances : UInt32,
+  out_buffer_size : UInt32,
+  in_buffer_size : UInt32,
+  default_time_out : UInt32,
+  security_attributes~ : UInt64 = 0UL,
+) -> UInt64 {
   ignore(name)
   ignore(open_mode)
   ignore(pipe_mode)
@@ -239,7 +354,12 @@ pub fn create_named_pipe(name : String, open_mode : UInt32, pipe_mode : UInt32, 
 ///|
 #cfg(platform="windows")
 #borrow(h_read_pipe, h_write_pipe)
-extern "C" fn create_pipe_out_ffi(h_read_pipe : FixedArray[Byte], h_write_pipe : FixedArray[Byte], lp_pipe_attributes : UInt64, n_size : UInt32) -> Int32 = "CreatePipe"
+extern "C" fn create_pipe_out_ffi(
+  h_read_pipe : FixedArray[Byte],
+  h_write_pipe : FixedArray[Byte],
+  lp_pipe_attributes : UInt64,
+  n_size : UInt32,
+) -> Int32 = "CreatePipe"
 
 ///|
 /// `CreatePipe` (`KERNEL32.dll`), idiomatic form of the raw `create_pipe_sys`.
@@ -249,16 +369,27 @@ extern "C" fn create_pipe_out_ffi(h_read_pipe : FixedArray[Byte], h_write_pipe :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe>
 #cfg(platform="windows")
-pub fn create_pipe(size : UInt32, pipe_attributes? : UInt64 = 0UL) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn create_pipe(
+  size : UInt32,
+  pipe_attributes~ : UInt64 = 0UL,
+) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
   let read_pipe_out = FixedArray::make(8, b'\x00')
   let write_pipe_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(create_pipe_out_ffi(read_pipe_out, write_pipe_out, pipe_attributes, size))
-  (@Win32Runtime.read_u64_le_fixed(read_pipe_out, 0), @Win32Runtime.read_u64_le_fixed(write_pipe_out, 0))
+  @Win32Runtime.check_win32_bool(
+    create_pipe_out_ffi(read_pipe_out, write_pipe_out, pipe_attributes, size),
+  )
+  (
+    @Win32Runtime.read_u64_le_fixed(read_pipe_out, 0),
+    @Win32Runtime.read_u64_le_fixed(write_pipe_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_pipe(size : UInt32, pipe_attributes? : UInt64 = 0UL) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn create_pipe(
+  size : UInt32,
+  pipe_attributes~ : UInt64 = 0UL,
+) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
   ignore(pipe_attributes)
   ignore(size)
   @Win32Runtime.raise_not_implemented()
@@ -271,14 +402,18 @@ pub fn create_pipe(size : UInt32, pipe_attributes? : UInt64 = 0UL) -> (UInt64, U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-disconnectnamedpipe>
 #cfg(platform="windows")
-pub fn disconnect_named_pipe(named_pipe : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn disconnect_named_pipe(
+  named_pipe : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(named_pipe)
   @Win32Runtime.check_win32_bool(disconnect_named_pipe_sys(named_pipe.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn disconnect_named_pipe(named_pipe : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn disconnect_named_pipe(
+  named_pipe : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(named_pipe)
   @Win32Runtime.raise_not_implemented()
 }
@@ -292,7 +427,8 @@ pub fn disconnect_named_pipe(named_pipe : @Win32Runtime.OwnedHandle) -> Unit rai
 pub fn wait_named_pipe(named_pipe_name : String, time_out : UInt32) -> Bool {
   let named_pipe_name_w = @Win32Runtime.to_wide_cstr(named_pipe_name)
   defer @Win32Runtime.keep_alive(named_pipe_name_w)
-  wait_named_pipe_w(@Win32Runtime.wide_cstr_ptr(named_pipe_name_w), time_out) != 0
+  wait_named_pipe_w(@Win32Runtime.wide_cstr_ptr(named_pipe_name_w), time_out) !=
+  0
 }
 
 ///|
@@ -302,4 +438,3 @@ pub fn wait_named_pipe(named_pipe_name : String, time_out : UInt32) -> Bool {
   ignore(time_out)
   false
 }
-

@@ -14,7 +14,11 @@ pub const WIN32_PACKAGE : String = "Winstring"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowscomparestringordinal>
 #cfg(platform="windows")
 #borrow(result)
-pub extern "C" fn windows_compare_string_ordinal(string1 : UInt64, string2 : UInt64, result : Bytes) -> Int32 = "WindowsCompareStringOrdinal"
+pub extern "C" fn windows_compare_string_ordinal(
+  string1 : UInt64,
+  string2 : UInt64,
+  result : Bytes,
+) -> Int32 = "WindowsCompareStringOrdinal"
 
 ///|
 /// Win32 API `WindowsConcatString` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -25,7 +29,11 @@ pub extern "C" fn windows_compare_string_ordinal(string1 : UInt64, string2 : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsconcatstring>
 #cfg(platform="windows")
 #borrow(new_string)
-pub extern "C" fn windows_concat_string(string1 : UInt64, string2 : UInt64, new_string : Bytes) -> Int32 = "WindowsConcatString"
+pub extern "C" fn windows_concat_string(
+  string1 : UInt64,
+  string2 : UInt64,
+  new_string : Bytes,
+) -> Int32 = "WindowsConcatString"
 
 ///|
 /// Win32 API `WindowsCreateString` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -35,7 +43,11 @@ pub extern "C" fn windows_concat_string(string1 : UInt64, string2 : UInt64, new_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowscreatestring>
 #cfg(platform="windows")
 #borrow(string)
-pub extern "C" fn windows_create_string(source_string : UInt64, length : UInt32, string : Bytes) -> Int32 = "WindowsCreateString"
+pub extern "C" fn windows_create_string(
+  source_string : UInt64,
+  length : UInt32,
+  string : Bytes,
+) -> Int32 = "WindowsCreateString"
 
 ///|
 /// Win32 API `WindowsDeleteString` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -61,7 +73,10 @@ pub extern "C" fn windows_delete_string_buffer(buffer_handle : UInt64) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsduplicatestring>
 #cfg(platform="windows")
 #borrow(new_string)
-pub extern "C" fn windows_duplicate_string(string : UInt64, new_string : Bytes) -> Int32 = "WindowsDuplicateString"
+pub extern "C" fn windows_duplicate_string(
+  string : UInt64,
+  new_string : Bytes,
+) -> Int32 = "WindowsDuplicateString"
 
 ///|
 /// Win32 API `WindowsGetStringLen` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -78,7 +93,10 @@ pub extern "C" fn windows_get_string_len(string : UInt64) -> UInt32 = "WindowsGe
 /// - `length`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsgetstringrawbuffer>
 #cfg(platform="windows")
-pub extern "C" fn windows_get_string_raw_buffer(string : UInt64, length : UInt64) -> UInt64 = "WindowsGetStringRawBuffer"
+pub extern "C" fn windows_get_string_raw_buffer(
+  string : UInt64,
+  length : UInt64,
+) -> UInt64 = "WindowsGetStringRawBuffer"
 
 ///|
 /// Win32 API `WindowsIsStringEmpty` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -98,7 +116,12 @@ pub extern "C" fn windows_is_string_empty(string : UInt64) -> Int32 = "WindowsIs
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsreplacestring>
 #cfg(platform="windows")
 #borrow(new_string)
-pub extern "C" fn windows_replace_string(string : UInt64, string_replaced : UInt64, string_replace_with : UInt64, new_string : Bytes) -> Int32 = "WindowsReplaceString"
+pub extern "C" fn windows_replace_string(
+  string : UInt64,
+  string_replaced : UInt64,
+  string_replace_with : UInt64,
+  new_string : Bytes,
+) -> Int32 = "WindowsReplaceString"
 
 ///|
 /// Win32 API `WindowsStringHasEmbeddedNull` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -108,7 +131,10 @@ pub extern "C" fn windows_replace_string(string : UInt64, string_replaced : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsstringhasembeddednull>
 #cfg(platform="windows")
 #borrow(has_embed_null)
-pub extern "C" fn windows_string_has_embedded_null(string : UInt64, has_embed_null : Bytes) -> Int32 = "WindowsStringHasEmbeddedNull"
+pub extern "C" fn windows_string_has_embedded_null(
+  string : UInt64,
+  has_embed_null : Bytes,
+) -> Int32 = "WindowsStringHasEmbeddedNull"
 
 ///|
 /// Win32 API `WindowsSubstring` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -118,7 +144,11 @@ pub extern "C" fn windows_string_has_embedded_null(string : UInt64, has_embed_nu
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowssubstring>
 #cfg(platform="windows")
 #borrow(new_string)
-pub extern "C" fn windows_substring(string : UInt64, start_index : UInt32, new_string : Bytes) -> Int32 = "WindowsSubstring"
+pub extern "C" fn windows_substring(
+  string : UInt64,
+  start_index : UInt32,
+  new_string : Bytes,
+) -> Int32 = "WindowsSubstring"
 
 ///|
 /// Win32 API `WindowsSubstringWithSpecifiedLength` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -128,7 +158,12 @@ pub extern "C" fn windows_substring(string : UInt64, start_index : UInt32, new_s
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowssubstringwithspecifiedlength>
 #cfg(platform="windows")
 #borrow(new_string)
-pub extern "C" fn windows_substring_with_specified_length(string : UInt64, start_index : UInt32, length : UInt32, new_string : Bytes) -> Int32 = "WindowsSubstringWithSpecifiedLength"
+pub extern "C" fn windows_substring_with_specified_length(
+  string : UInt64,
+  start_index : UInt32,
+  length : UInt32,
+  new_string : Bytes,
+) -> Int32 = "WindowsSubstringWithSpecifiedLength"
 
 ///|
 /// Win32 API `WindowsTrimStringEnd` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -139,7 +174,11 @@ pub extern "C" fn windows_substring_with_specified_length(string : UInt64, start
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowstrimstringend>
 #cfg(platform="windows")
 #borrow(new_string)
-pub extern "C" fn windows_trim_string_end(string : UInt64, trim_string : UInt64, new_string : Bytes) -> Int32 = "WindowsTrimStringEnd"
+pub extern "C" fn windows_trim_string_end(
+  string : UInt64,
+  trim_string : UInt64,
+  new_string : Bytes,
+) -> Int32 = "WindowsTrimStringEnd"
 
 ///|
 /// Win32 API `WindowsTrimStringStart` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
@@ -150,5 +189,8 @@ pub extern "C" fn windows_trim_string_end(string : UInt64, trim_string : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowstrimstringstart>
 #cfg(platform="windows")
 #borrow(new_string)
-pub extern "C" fn windows_trim_string_start(string : UInt64, trim_string : UInt64, new_string : Bytes) -> Int32 = "WindowsTrimStringStart"
-
+pub extern "C" fn windows_trim_string_start(
+  string : UInt64,
+  trim_string : UInt64,
+  new_string : Bytes,
+) -> Int32 = "WindowsTrimStringStart"

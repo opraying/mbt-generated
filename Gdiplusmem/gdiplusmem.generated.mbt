@@ -15,4 +15,3 @@ pub extern "C" fn gdip_alloc(size : UInt64) -> UInt64 = "GdipAlloc"
 /// - `ptr`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn gdip_free(ptr : UInt64) -> Unit = "GdipFree"
-

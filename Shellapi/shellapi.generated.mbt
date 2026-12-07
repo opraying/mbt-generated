@@ -9,142 +9,184 @@ pub const WIN32_PACKAGE : String = "Shellapi"
 /// `sizeof(NOTIFYICONDATAW)` (x64 bytes).
 /// Contains information that the system needs to display notifications in the notification area. Used by Shell_NotifyIcon. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/ns-shellapi-notifyicondataw>
-pub const SIZEOF_NOTIFYICONDATAW : Int = 976
+pub const SIZEOF_NOTIFYICONDATAW : Int32 = 976
 
 ///|
 /// `offsetof(NOTIFYICONDATAW, cbSize)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_cbSize : Int = 0
+pub const OFF_NOTIFYICONDATAW_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, hWnd)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_hWnd : Int = 8
+pub const OFF_NOTIFYICONDATAW_hWnd : Int32 = 8
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, uID)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_uID : Int = 16
+pub const OFF_NOTIFYICONDATAW_uID : Int32 = 16
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, uFlags)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_uFlags : Int = 20
+pub const OFF_NOTIFYICONDATAW_uFlags : Int32 = 20
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, uCallbackMessage)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_uCallbackMessage : Int = 24
+pub const OFF_NOTIFYICONDATAW_uCallbackMessage : Int32 = 24
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, hIcon)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_hIcon : Int = 32
+pub const OFF_NOTIFYICONDATAW_hIcon : Int32 = 32
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, szTip)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_szTip : Int = 40
+pub const OFF_NOTIFYICONDATAW_szTip : Int32 = 40
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, dwState)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_dwState : Int = 296
+pub const OFF_NOTIFYICONDATAW_dwState : Int32 = 296
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, dwStateMask)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_dwStateMask : Int = 300
+pub const OFF_NOTIFYICONDATAW_dwStateMask : Int32 = 300
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, szInfo)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_szInfo : Int = 304
+pub const OFF_NOTIFYICONDATAW_szInfo : Int32 = 304
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, Anonymous)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_Anonymous : Int = 816
+pub const OFF_NOTIFYICONDATAW_Anonymous : Int32 = 816
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, uTimeout)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_uTimeout : Int = 816
+pub const OFF_NOTIFYICONDATAW_uTimeout : Int32 = 816
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, uVersion)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_uVersion : Int = 816
+pub const OFF_NOTIFYICONDATAW_uVersion : Int32 = 816
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, szInfoTitle)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_szInfoTitle : Int = 820
+pub const OFF_NOTIFYICONDATAW_szInfoTitle : Int32 = 820
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, dwInfoFlags)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_dwInfoFlags : Int = 948
+pub const OFF_NOTIFYICONDATAW_dwInfoFlags : Int32 = 948
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, guidItem)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_guidItem : Int = 952
+pub const OFF_NOTIFYICONDATAW_guidItem : Int32 = 952
+
 ///|
 /// `offsetof(NOTIFYICONDATAW, hBalloonIcon)` (x64 bytes).
-pub const OFF_NOTIFYICONDATAW_hBalloonIcon : Int = 968
+pub const OFF_NOTIFYICONDATAW_hBalloonIcon : Int32 = 968
 
 ///|
 /// Fixed inline array length of `NOTIFYICONDATAW.szInfo`.
-pub const LEN_NOTIFYICONDATAW_szInfo : Int = 256
+pub const LEN_NOTIFYICONDATAW_szInfo : Int32 = 256
+
 ///|
 /// Element byte size of `NOTIFYICONDATAW.szInfo`.
-pub const ELEM_SIZE_NOTIFYICONDATAW_szInfo : Int = 2
+pub const ELEM_SIZE_NOTIFYICONDATAW_szInfo : Int32 = 2
+
 ///|
 /// Fixed inline array length of `NOTIFYICONDATAW.szInfoTitle`.
-pub const LEN_NOTIFYICONDATAW_szInfoTitle : Int = 64
+pub const LEN_NOTIFYICONDATAW_szInfoTitle : Int32 = 64
+
 ///|
 /// Element byte size of `NOTIFYICONDATAW.szInfoTitle`.
-pub const ELEM_SIZE_NOTIFYICONDATAW_szInfoTitle : Int = 2
+pub const ELEM_SIZE_NOTIFYICONDATAW_szInfoTitle : Int32 = 2
+
 ///|
 /// Fixed inline array length of `NOTIFYICONDATAW.szTip`.
-pub const LEN_NOTIFYICONDATAW_szTip : Int = 128
+pub const LEN_NOTIFYICONDATAW_szTip : Int32 = 128
+
 ///|
 /// Element byte size of `NOTIFYICONDATAW.szTip`.
-pub const ELEM_SIZE_NOTIFYICONDATAW_szTip : Int = 2
+pub const ELEM_SIZE_NOTIFYICONDATAW_szTip : Int32 = 2
 
 ///|
 /// Win32 constant `NIF_GUID`.
 pub const NIF_GUID : UInt32 = 32U
+
 ///|
 /// Win32 constant `NIF_ICON`.
 pub const NIF_ICON : UInt32 = 2U
+
 ///|
 /// Win32 constant `NIF_INFO`.
 pub const NIF_INFO : UInt32 = 16U
+
 ///|
 /// Win32 constant `NIF_MESSAGE`.
 pub const NIF_MESSAGE : UInt32 = 1U
+
 ///|
 /// Win32 constant `NIF_REALTIME`.
 pub const NIF_REALTIME : UInt32 = 64U
+
 ///|
 /// Win32 constant `NIF_SHOWTIP`.
 pub const NIF_SHOWTIP : UInt32 = 128U
+
 ///|
 /// Win32 constant `NIF_STATE`.
 pub const NIF_STATE : UInt32 = 8U
+
 ///|
 /// Win32 constant `NIF_TIP`.
 pub const NIF_TIP : UInt32 = 4U
+
 ///|
 /// Win32 constant `NIIF_ERROR`.
 pub const NIIF_ERROR : UInt32 = 3U
+
 ///|
 /// Win32 constant `NIIF_ICON_MASK`.
 pub const NIIF_ICON_MASK : UInt32 = 15U
+
 ///|
 /// Win32 constant `NIIF_INFO`.
 pub const NIIF_INFO : UInt32 = 1U
+
 ///|
 /// Win32 constant `NIIF_LARGE_ICON`.
 pub const NIIF_LARGE_ICON : UInt32 = 32U
+
 ///|
 /// Win32 constant `NIIF_NONE`.
 pub const NIIF_NONE : UInt32 = 0U
+
 ///|
 /// Win32 constant `NIIF_NOSOUND`.
 pub const NIIF_NOSOUND : UInt32 = 16U
+
 ///|
 /// Win32 constant `NIIF_RESPECT_QUIET_TIME`.
 pub const NIIF_RESPECT_QUIET_TIME : UInt32 = 128U
+
 ///|
 /// Win32 constant `NIIF_USER`.
 pub const NIIF_USER : UInt32 = 4U
+
 ///|
 /// Win32 constant `NIIF_WARNING`.
 pub const NIIF_WARNING : UInt32 = 2U
+
 ///|
 /// Win32 constant `NIM_ADD`.
 pub const NIM_ADD : UInt32 = 0U
+
 ///|
 /// Win32 constant `NIM_DELETE`.
 pub const NIM_DELETE : UInt32 = 2U
+
 ///|
 /// Win32 constant `NIM_MODIFY`.
 pub const NIM_MODIFY : UInt32 = 1U
+
 ///|
 /// Win32 constant `NIM_SETFOCUS`.
 pub const NIM_SETFOCUS : UInt32 = 3U
+
 ///|
 /// Win32 constant `NIM_SETVERSION`.
 pub const NIM_SETVERSION : UInt32 = 4U
@@ -157,7 +199,10 @@ pub const NIM_SETVERSION : UInt32 = 4U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw>
 #cfg(platform="windows")
 #borrow(p_num_args)
-pub extern "C" fn command_line_to_argv_w(lp_cmd_line : UInt64, p_num_args : Bytes) -> UInt64 = "CommandLineToArgvW"
+pub extern "C" fn command_line_to_argv_w(
+  lp_cmd_line : UInt64,
+  p_num_args : Bytes,
+) -> UInt64 = "CommandLineToArgvW"
 
 ///|
 /// Win32 API `DragAcceptFiles` (`SHELL32.dll`).
@@ -179,7 +224,12 @@ pub extern "C" fn drag_finish(h_drop : UInt64) -> Unit = "DragFinish"
 /// - `lpsz_file`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragqueryfilea>
 #cfg(platform="windows")
-pub extern "C" fn drag_query_file_a(h_drop : UInt64, i_file : UInt32, lpsz_file : UInt64, cch : UInt32) -> UInt32 = "DragQueryFileA"
+pub extern "C" fn drag_query_file_a(
+  h_drop : UInt64,
+  i_file : UInt32,
+  lpsz_file : UInt64,
+  cch : UInt32,
+) -> UInt32 = "DragQueryFileA"
 
 ///|
 /// Win32 API `DragQueryFileW` (`SHELL32.dll`).
@@ -187,7 +237,12 @@ pub extern "C" fn drag_query_file_a(h_drop : UInt64, i_file : UInt32, lpsz_file 
 /// - `lpsz_file`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragqueryfilew>
 #cfg(platform="windows")
-pub extern "C" fn drag_query_file_w(h_drop : UInt64, i_file : UInt32, lpsz_file : UInt64, cch : UInt32) -> UInt32 = "DragQueryFileW"
+pub extern "C" fn drag_query_file_w(
+  h_drop : UInt64,
+  i_file : UInt32,
+  lpsz_file : UInt64,
+  cch : UInt32,
+) -> UInt32 = "DragQueryFileW"
 
 ///|
 /// Win32 API `ExtractIconExW` (`SHELL32.dll`).
@@ -197,7 +252,13 @@ pub extern "C" fn drag_query_file_w(h_drop : UInt64, i_file : UInt32, lpsz_file 
 /// - `phicon_small`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-extracticonexw>
 #cfg(platform="windows")
-pub extern "C" fn extract_icon_ex_w(lpsz_file : UInt64, n_icon_index : Int32, phicon_large : UInt64, phicon_small : UInt64, n_icons : UInt32) -> UInt32 = "ExtractIconExW"
+pub extern "C" fn extract_icon_ex_w(
+  lpsz_file : UInt64,
+  n_icon_index : Int32,
+  phicon_large : UInt64,
+  phicon_small : UInt64,
+  n_icons : UInt32,
+) -> UInt32 = "ExtractIconExW"
 
 ///|
 /// Win32 API `ExtractIconW` (`SHELL32.dll`).
@@ -206,7 +267,11 @@ pub extern "C" fn extract_icon_ex_w(lpsz_file : UInt64, n_icon_index : Int32, ph
 /// - `psz_exe_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-extracticonw>
 #cfg(platform="windows")
-pub extern "C" fn extract_icon_w(h_inst : UInt64, psz_exe_file_name : UInt64, n_icon_index : UInt32) -> UInt64 = "ExtractIconW"
+pub extern "C" fn extract_icon_w(
+  h_inst : UInt64,
+  psz_exe_file_name : UInt64,
+  n_icon_index : UInt32,
+) -> UInt64 = "ExtractIconW"
 
 ///|
 /// Win32 API `FindExecutableA` (`SHELL32.dll`).
@@ -216,7 +281,11 @@ pub extern "C" fn extract_icon_w(h_inst : UInt64, psz_exe_file_name : UInt64, n_
 /// - `lp_result`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablea>
 #cfg(platform="windows")
-pub extern "C" fn find_executable_a(lp_file : UInt64, lp_directory : UInt64, lp_result : UInt64) -> UInt64 = "FindExecutableA"
+pub extern "C" fn find_executable_a(
+  lp_file : UInt64,
+  lp_directory : UInt64,
+  lp_result : UInt64,
+) -> UInt64 = "FindExecutableA"
 
 ///|
 /// Win32 API `FindExecutableW` (`SHELL32.dll`).
@@ -226,7 +295,11 @@ pub extern "C" fn find_executable_a(lp_file : UInt64, lp_directory : UInt64, lp_
 /// - `lp_result`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablew>
 #cfg(platform="windows")
-pub extern "C" fn find_executable_w(lp_file : UInt64, lp_directory : UInt64, lp_result : UInt64) -> UInt64 = "FindExecutableW"
+pub extern "C" fn find_executable_w(
+  lp_file : UInt64,
+  lp_directory : UInt64,
+  lp_result : UInt64,
+) -> UInt64 = "FindExecutableW"
 
 ///|
 /// Win32 API `SHEmptyRecycleBinW` (`SHELL32.dll`).
@@ -235,7 +308,11 @@ pub extern "C" fn find_executable_w(lp_file : UInt64, lp_directory : UInt64, lp_
 /// - `psz_root_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw>
 #cfg(platform="windows")
-pub extern "C" fn sh_empty_recycle_bin_w(hwnd : UInt64, psz_root_path : UInt64, dw_flags : UInt32) -> Int32 = "SHEmptyRecycleBinW"
+pub extern "C" fn sh_empty_recycle_bin_w(
+  hwnd : UInt64,
+  psz_root_path : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "SHEmptyRecycleBinW"
 
 ///|
 /// Win32 API `ShellAboutW` (`SHELL32.dll`).
@@ -246,7 +323,12 @@ pub extern "C" fn sh_empty_recycle_bin_w(hwnd : UInt64, psz_root_path : UInt64, 
 /// - `h_icon`: pointer typedef `HICON` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellaboutw>
 #cfg(platform="windows")
-pub extern "C" fn shell_about_w(h_wnd : UInt64, sz_app : UInt64, sz_other_stuff : UInt64, h_icon : UInt64) -> Int32 = "ShellAboutW"
+pub extern "C" fn shell_about_w(
+  h_wnd : UInt64,
+  sz_app : UInt64,
+  sz_other_stuff : UInt64,
+  h_icon : UInt64,
+) -> Int32 = "ShellAboutW"
 
 ///|
 /// Win32 API `ShellExecuteA` (`SHELL32.dll`).
@@ -258,7 +340,14 @@ pub extern "C" fn shell_about_w(h_wnd : UInt64, sz_app : UInt64, sz_other_stuff 
 /// - `lp_directory`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutea>
 #cfg(platform="windows")
-pub extern "C" fn shell_execute_a(hwnd : UInt64, lp_operation : UInt64, lp_file : UInt64, lp_parameters : UInt64, lp_directory : UInt64, n_show_cmd : Int32) -> UInt64 = "ShellExecuteA"
+pub extern "C" fn shell_execute_a(
+  hwnd : UInt64,
+  lp_operation : UInt64,
+  lp_file : UInt64,
+  lp_parameters : UInt64,
+  lp_directory : UInt64,
+  n_show_cmd : Int32,
+) -> UInt64 = "ShellExecuteA"
 
 ///|
 /// Win32 API `ShellExecuteW` (`SHELL32.dll`).
@@ -270,7 +359,14 @@ pub extern "C" fn shell_execute_a(hwnd : UInt64, lp_operation : UInt64, lp_file 
 /// - `lp_directory`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutew>
 #cfg(platform="windows")
-pub extern "C" fn shell_execute_w(hwnd : UInt64, lp_operation : UInt64, lp_file : UInt64, lp_parameters : UInt64, lp_directory : UInt64, n_show_cmd : Int32) -> UInt64 = "ShellExecuteW"
+pub extern "C" fn shell_execute_w(
+  hwnd : UInt64,
+  lp_operation : UInt64,
+  lp_file : UInt64,
+  lp_parameters : UInt64,
+  lp_directory : UInt64,
+  n_show_cmd : Int32,
+) -> UInt64 = "ShellExecuteW"
 
 ///|
 /// Win32 API `Shell_NotifyIconW` (`SHELL32.dll`).
@@ -279,12 +375,18 @@ pub extern "C" fn shell_execute_w(hwnd : UInt64, lp_operation : UInt64, lp_file 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shell_notifyiconw>
 #cfg(platform="windows")
 #borrow(lp_data)
-pub extern "C" fn shell_notify_icon_w(dw_message : UInt32, lp_data : Bytes) -> Int32 = "Shell_NotifyIconW"
+pub extern "C" fn shell_notify_icon_w(
+  dw_message : UInt32,
+  lp_data : Bytes,
+) -> Int32 = "Shell_NotifyIconW"
 
 ///|
 #cfg(platform="windows")
 #borrow(p_num_args)
-extern "C" fn command_line_to_argv_out_ffi(lp_cmd_line : UInt64, p_num_args : FixedArray[Byte]) -> UInt64 = "CommandLineToArgvW"
+extern "C" fn command_line_to_argv_out_ffi(
+  lp_cmd_line : UInt64,
+  p_num_args : FixedArray[Byte],
+) -> UInt64 = "CommandLineToArgvW"
 
 ///|
 /// `CommandLineToArgvW` (`SHELL32.dll`), idiomatic form of the raw `command_line_to_argv_w`.
@@ -294,17 +396,26 @@ extern "C" fn command_line_to_argv_out_ffi(lp_cmd_line : UInt64, p_num_args : Fi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw>
 #cfg(platform="windows")
-pub fn command_line_to_argv(cmd_line : String) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure {
+pub fn command_line_to_argv(
+  cmd_line : String,
+) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure {
   let cmd_line_w = @Win32Runtime.to_wide_cstr(cmd_line)
   defer @Win32Runtime.keep_alive(cmd_line_w)
   let num_args_out = FixedArray::make(8, b'\x00')
-  let r = @Win32Runtime.check_win32_handle(command_line_to_argv_out_ffi(@Win32Runtime.wide_cstr_ptr(cmd_line_w), num_args_out))
+  let r = @Win32Runtime.check_win32_handle(
+    command_line_to_argv_out_ffi(
+      @Win32Runtime.wide_cstr_ptr(cmd_line_w),
+      num_args_out,
+    ),
+  )
   (r, @Win32Runtime.read_i32_le_fixed(num_args_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn command_line_to_argv(cmd_line : String) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure {
+pub fn command_line_to_argv(
+  cmd_line : String,
+) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure {
   ignore(cmd_line)
   @Win32Runtime.raise_not_implemented()
 }
@@ -335,18 +446,30 @@ pub fn extract_icon(exe_file_name : String, icon_index : UInt32) -> UInt64 {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablew>
 #cfg(platform="windows")
-pub fn find_executable(file : String, result : FixedArray[Byte], directory? : String) -> UInt64 {
+pub fn find_executable(
+  file : String,
+  result : FixedArray[Byte],
+  directory? : String,
+) -> UInt64 {
   let file_w = @Win32Runtime.to_wide_cstr(file)
   defer @Win32Runtime.keep_alive(file_w)
   let directory_w = directory.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(directory_w)
   defer @Win32Runtime.keep_alive_fixed(result)
-  find_executable_w(@Win32Runtime.wide_cstr_ptr(file_w), @Win32Runtime.wide_cstr_ptr_opt(directory_w), @Win32Runtime.fixed_bytes_ptr(result))
+  find_executable_w(
+    @Win32Runtime.wide_cstr_ptr(file_w),
+    @Win32Runtime.wide_cstr_ptr_opt(directory_w),
+    @Win32Runtime.fixed_bytes_ptr(result),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn find_executable(file : String, result : FixedArray[Byte], directory? : String) -> UInt64 {
+pub fn find_executable(
+  file : String,
+  result : FixedArray[Byte],
+  directory? : String,
+) -> UInt64 {
   ignore(file)
   ignore(directory)
   ignore(result)
@@ -360,15 +483,29 @@ pub fn find_executable(file : String, result : FixedArray[Byte], directory? : St
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw>
 #cfg(platform="windows")
-pub fn sh_empty_recycle_bin(hwnd? : UInt64 = 0UL, root_path? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn sh_empty_recycle_bin(
+  hwnd~ : UInt64 = 0UL,
+  root_path? : String,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let root_path_w = root_path.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(root_path_w)
-  @Win32Runtime.check_hresult(sh_empty_recycle_bin_w(hwnd, @Win32Runtime.wide_cstr_ptr_opt(root_path_w), flags))
+  @Win32Runtime.check_hresult(
+    sh_empty_recycle_bin_w(
+      hwnd,
+      @Win32Runtime.wide_cstr_ptr_opt(root_path_w),
+      flags,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_empty_recycle_bin(hwnd? : UInt64 = 0UL, root_path? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn sh_empty_recycle_bin(
+  hwnd~ : UInt64 = 0UL,
+  root_path? : String,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(hwnd)
   ignore(root_path)
   ignore(flags)
@@ -381,17 +518,32 @@ pub fn sh_empty_recycle_bin(hwnd? : UInt64 = 0UL, root_path? : String, flags? : 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellaboutw>
 #cfg(platform="windows")
-pub fn shell_about(app : String, hwnd? : UInt64 = 0UL, other_stuff? : String, icon? : UInt64 = 0UL) -> Int32 {
+pub fn shell_about(
+  app : String,
+  hwnd~ : UInt64 = 0UL,
+  other_stuff? : String,
+  icon~ : UInt64 = 0UL,
+) -> Int32 {
   let app_w = @Win32Runtime.to_wide_cstr(app)
   defer @Win32Runtime.keep_alive(app_w)
   let other_stuff_w = other_stuff.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(other_stuff_w)
-  shell_about_w(hwnd, @Win32Runtime.wide_cstr_ptr(app_w), @Win32Runtime.wide_cstr_ptr_opt(other_stuff_w), icon)
+  shell_about_w(
+    hwnd,
+    @Win32Runtime.wide_cstr_ptr(app_w),
+    @Win32Runtime.wide_cstr_ptr_opt(other_stuff_w),
+    icon,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn shell_about(app : String, hwnd? : UInt64 = 0UL, other_stuff? : String, icon? : UInt64 = 0UL) -> Int32 {
+pub fn shell_about(
+  app : String,
+  hwnd~ : UInt64 = 0UL,
+  other_stuff? : String,
+  icon~ : UInt64 = 0UL,
+) -> Int32 {
   ignore(hwnd)
   ignore(app)
   ignore(other_stuff)
@@ -405,7 +557,14 @@ pub fn shell_about(app : String, hwnd? : UInt64 = 0UL, other_stuff? : String, ic
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutew>
 #cfg(platform="windows")
-pub fn shell_execute(file : String, show_cmd : Int32, hwnd? : UInt64 = 0UL, operation? : String, parameters? : String, directory? : String) -> UInt64 {
+pub fn shell_execute(
+  file : String,
+  show_cmd : Int32,
+  hwnd~ : UInt64 = 0UL,
+  operation? : String,
+  parameters? : String,
+  directory? : String,
+) -> UInt64 {
   let operation_w = operation.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(operation_w)
   let file_w = @Win32Runtime.to_wide_cstr(file)
@@ -414,12 +573,26 @@ pub fn shell_execute(file : String, show_cmd : Int32, hwnd? : UInt64 = 0UL, oper
   defer @Win32Runtime.keep_alive_opt(parameters_w)
   let directory_w = directory.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(directory_w)
-  shell_execute_w(hwnd, @Win32Runtime.wide_cstr_ptr_opt(operation_w), @Win32Runtime.wide_cstr_ptr(file_w), @Win32Runtime.wide_cstr_ptr_opt(parameters_w), @Win32Runtime.wide_cstr_ptr_opt(directory_w), show_cmd)
+  shell_execute_w(
+    hwnd,
+    @Win32Runtime.wide_cstr_ptr_opt(operation_w),
+    @Win32Runtime.wide_cstr_ptr(file_w),
+    @Win32Runtime.wide_cstr_ptr_opt(parameters_w),
+    @Win32Runtime.wide_cstr_ptr_opt(directory_w),
+    show_cmd,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn shell_execute(file : String, show_cmd : Int32, hwnd? : UInt64 = 0UL, operation? : String, parameters? : String, directory? : String) -> UInt64 {
+pub fn shell_execute(
+  file : String,
+  show_cmd : Int32,
+  hwnd~ : UInt64 = 0UL,
+  operation? : String,
+  parameters? : String,
+  directory? : String,
+) -> UInt64 {
   ignore(hwnd)
   ignore(operation)
   ignore(file)
@@ -428,4 +601,3 @@ pub fn shell_execute(file : String, show_cmd : Int32, hwnd? : UInt64 = 0UL, oper
   ignore(show_cmd)
   0UL
 }
-

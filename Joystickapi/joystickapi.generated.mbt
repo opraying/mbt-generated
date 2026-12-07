@@ -9,255 +9,333 @@ pub const WIN32_PACKAGE : String = "Joystickapi"
 /// `sizeof(JOYCAPSA)` (x64 bytes).
 /// The JOYCAPS structure contains information about the joystick capabilities. (JOYCAPSA)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/ns-joystickapi-joycapsa>
-pub const SIZEOF_JOYCAPSA : Int = 404
+pub const SIZEOF_JOYCAPSA : Int32 = 404
+
 ///|
 /// `sizeof(JOYCAPSW)` (x64 bytes).
 /// The JOYCAPSW (Unicode) (joystickapi.h) structure contains information about the joystick capabilities.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/ns-joystickapi-joycapsw>
-pub const SIZEOF_JOYCAPSW : Int = 728
+pub const SIZEOF_JOYCAPSW : Int32 = 728
+
 ///|
 /// `sizeof(JOYINFO)` (x64 bytes).
 /// The JOYINFO structure contains information about the joystick position and button state.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/ns-joystickapi-joyinfo>
-pub const SIZEOF_JOYINFO : Int = 16
+pub const SIZEOF_JOYINFO : Int32 = 16
+
 ///|
 /// `sizeof(JOYINFOEX)` (x64 bytes).
 /// The JOYINFOEX structure contains extended information about the joystick position, point-of-view position, and button state.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/ns-joystickapi-joyinfoex>
-pub const SIZEOF_JOYINFOEX : Int = 52
+pub const SIZEOF_JOYINFOEX : Int32 = 52
 
 ///|
 /// `offsetof(JOYCAPSA, wMid)` (x64 bytes).
-pub const OFF_JOYCAPSA_wMid : Int = 0
+pub const OFF_JOYCAPSA_wMid : Int32 = 0
+
 ///|
 /// `offsetof(JOYCAPSA, wPid)` (x64 bytes).
-pub const OFF_JOYCAPSA_wPid : Int = 2
+pub const OFF_JOYCAPSA_wPid : Int32 = 2
+
 ///|
 /// `offsetof(JOYCAPSA, szPname)` (x64 bytes).
-pub const OFF_JOYCAPSA_szPname : Int = 4
+pub const OFF_JOYCAPSA_szPname : Int32 = 4
+
 ///|
 /// `offsetof(JOYCAPSA, wXmin)` (x64 bytes).
-pub const OFF_JOYCAPSA_wXmin : Int = 36
+pub const OFF_JOYCAPSA_wXmin : Int32 = 36
+
 ///|
 /// `offsetof(JOYCAPSA, wXmax)` (x64 bytes).
-pub const OFF_JOYCAPSA_wXmax : Int = 40
+pub const OFF_JOYCAPSA_wXmax : Int32 = 40
+
 ///|
 /// `offsetof(JOYCAPSA, wYmin)` (x64 bytes).
-pub const OFF_JOYCAPSA_wYmin : Int = 44
+pub const OFF_JOYCAPSA_wYmin : Int32 = 44
+
 ///|
 /// `offsetof(JOYCAPSA, wYmax)` (x64 bytes).
-pub const OFF_JOYCAPSA_wYmax : Int = 48
+pub const OFF_JOYCAPSA_wYmax : Int32 = 48
+
 ///|
 /// `offsetof(JOYCAPSA, wZmin)` (x64 bytes).
-pub const OFF_JOYCAPSA_wZmin : Int = 52
+pub const OFF_JOYCAPSA_wZmin : Int32 = 52
+
 ///|
 /// `offsetof(JOYCAPSA, wZmax)` (x64 bytes).
-pub const OFF_JOYCAPSA_wZmax : Int = 56
+pub const OFF_JOYCAPSA_wZmax : Int32 = 56
+
 ///|
 /// `offsetof(JOYCAPSA, wNumButtons)` (x64 bytes).
-pub const OFF_JOYCAPSA_wNumButtons : Int = 60
+pub const OFF_JOYCAPSA_wNumButtons : Int32 = 60
+
 ///|
 /// `offsetof(JOYCAPSA, wPeriodMin)` (x64 bytes).
-pub const OFF_JOYCAPSA_wPeriodMin : Int = 64
+pub const OFF_JOYCAPSA_wPeriodMin : Int32 = 64
+
 ///|
 /// `offsetof(JOYCAPSA, wPeriodMax)` (x64 bytes).
-pub const OFF_JOYCAPSA_wPeriodMax : Int = 68
+pub const OFF_JOYCAPSA_wPeriodMax : Int32 = 68
+
 ///|
 /// `offsetof(JOYCAPSA, wRmin)` (x64 bytes).
-pub const OFF_JOYCAPSA_wRmin : Int = 72
+pub const OFF_JOYCAPSA_wRmin : Int32 = 72
+
 ///|
 /// `offsetof(JOYCAPSA, wRmax)` (x64 bytes).
-pub const OFF_JOYCAPSA_wRmax : Int = 76
+pub const OFF_JOYCAPSA_wRmax : Int32 = 76
+
 ///|
 /// `offsetof(JOYCAPSA, wUmin)` (x64 bytes).
-pub const OFF_JOYCAPSA_wUmin : Int = 80
+pub const OFF_JOYCAPSA_wUmin : Int32 = 80
+
 ///|
 /// `offsetof(JOYCAPSA, wUmax)` (x64 bytes).
-pub const OFF_JOYCAPSA_wUmax : Int = 84
+pub const OFF_JOYCAPSA_wUmax : Int32 = 84
+
 ///|
 /// `offsetof(JOYCAPSA, wVmin)` (x64 bytes).
-pub const OFF_JOYCAPSA_wVmin : Int = 88
+pub const OFF_JOYCAPSA_wVmin : Int32 = 88
+
 ///|
 /// `offsetof(JOYCAPSA, wVmax)` (x64 bytes).
-pub const OFF_JOYCAPSA_wVmax : Int = 92
+pub const OFF_JOYCAPSA_wVmax : Int32 = 92
+
 ///|
 /// `offsetof(JOYCAPSA, wCaps)` (x64 bytes).
-pub const OFF_JOYCAPSA_wCaps : Int = 96
+pub const OFF_JOYCAPSA_wCaps : Int32 = 96
+
 ///|
 /// `offsetof(JOYCAPSA, wMaxAxes)` (x64 bytes).
-pub const OFF_JOYCAPSA_wMaxAxes : Int = 100
+pub const OFF_JOYCAPSA_wMaxAxes : Int32 = 100
+
 ///|
 /// `offsetof(JOYCAPSA, wNumAxes)` (x64 bytes).
-pub const OFF_JOYCAPSA_wNumAxes : Int = 104
+pub const OFF_JOYCAPSA_wNumAxes : Int32 = 104
+
 ///|
 /// `offsetof(JOYCAPSA, wMaxButtons)` (x64 bytes).
-pub const OFF_JOYCAPSA_wMaxButtons : Int = 108
+pub const OFF_JOYCAPSA_wMaxButtons : Int32 = 108
+
 ///|
 /// `offsetof(JOYCAPSA, szRegKey)` (x64 bytes).
-pub const OFF_JOYCAPSA_szRegKey : Int = 112
+pub const OFF_JOYCAPSA_szRegKey : Int32 = 112
+
 ///|
 /// `offsetof(JOYCAPSA, szOEMVxD)` (x64 bytes).
-pub const OFF_JOYCAPSA_szOEMVxD : Int = 144
+pub const OFF_JOYCAPSA_szOEMVxD : Int32 = 144
+
 ///|
 /// `offsetof(JOYCAPSW, wMid)` (x64 bytes).
-pub const OFF_JOYCAPSW_wMid : Int = 0
+pub const OFF_JOYCAPSW_wMid : Int32 = 0
+
 ///|
 /// `offsetof(JOYCAPSW, wPid)` (x64 bytes).
-pub const OFF_JOYCAPSW_wPid : Int = 2
+pub const OFF_JOYCAPSW_wPid : Int32 = 2
+
 ///|
 /// `offsetof(JOYCAPSW, szPname)` (x64 bytes).
-pub const OFF_JOYCAPSW_szPname : Int = 4
+pub const OFF_JOYCAPSW_szPname : Int32 = 4
+
 ///|
 /// `offsetof(JOYCAPSW, wXmin)` (x64 bytes).
-pub const OFF_JOYCAPSW_wXmin : Int = 68
+pub const OFF_JOYCAPSW_wXmin : Int32 = 68
+
 ///|
 /// `offsetof(JOYCAPSW, wXmax)` (x64 bytes).
-pub const OFF_JOYCAPSW_wXmax : Int = 72
+pub const OFF_JOYCAPSW_wXmax : Int32 = 72
+
 ///|
 /// `offsetof(JOYCAPSW, wYmin)` (x64 bytes).
-pub const OFF_JOYCAPSW_wYmin : Int = 76
+pub const OFF_JOYCAPSW_wYmin : Int32 = 76
+
 ///|
 /// `offsetof(JOYCAPSW, wYmax)` (x64 bytes).
-pub const OFF_JOYCAPSW_wYmax : Int = 80
+pub const OFF_JOYCAPSW_wYmax : Int32 = 80
+
 ///|
 /// `offsetof(JOYCAPSW, wZmin)` (x64 bytes).
-pub const OFF_JOYCAPSW_wZmin : Int = 84
+pub const OFF_JOYCAPSW_wZmin : Int32 = 84
+
 ///|
 /// `offsetof(JOYCAPSW, wZmax)` (x64 bytes).
-pub const OFF_JOYCAPSW_wZmax : Int = 88
+pub const OFF_JOYCAPSW_wZmax : Int32 = 88
+
 ///|
 /// `offsetof(JOYCAPSW, wNumButtons)` (x64 bytes).
-pub const OFF_JOYCAPSW_wNumButtons : Int = 92
+pub const OFF_JOYCAPSW_wNumButtons : Int32 = 92
+
 ///|
 /// `offsetof(JOYCAPSW, wPeriodMin)` (x64 bytes).
-pub const OFF_JOYCAPSW_wPeriodMin : Int = 96
+pub const OFF_JOYCAPSW_wPeriodMin : Int32 = 96
+
 ///|
 /// `offsetof(JOYCAPSW, wPeriodMax)` (x64 bytes).
-pub const OFF_JOYCAPSW_wPeriodMax : Int = 100
+pub const OFF_JOYCAPSW_wPeriodMax : Int32 = 100
+
 ///|
 /// `offsetof(JOYCAPSW, wRmin)` (x64 bytes).
-pub const OFF_JOYCAPSW_wRmin : Int = 104
+pub const OFF_JOYCAPSW_wRmin : Int32 = 104
+
 ///|
 /// `offsetof(JOYCAPSW, wRmax)` (x64 bytes).
-pub const OFF_JOYCAPSW_wRmax : Int = 108
+pub const OFF_JOYCAPSW_wRmax : Int32 = 108
+
 ///|
 /// `offsetof(JOYCAPSW, wUmin)` (x64 bytes).
-pub const OFF_JOYCAPSW_wUmin : Int = 112
+pub const OFF_JOYCAPSW_wUmin : Int32 = 112
+
 ///|
 /// `offsetof(JOYCAPSW, wUmax)` (x64 bytes).
-pub const OFF_JOYCAPSW_wUmax : Int = 116
+pub const OFF_JOYCAPSW_wUmax : Int32 = 116
+
 ///|
 /// `offsetof(JOYCAPSW, wVmin)` (x64 bytes).
-pub const OFF_JOYCAPSW_wVmin : Int = 120
+pub const OFF_JOYCAPSW_wVmin : Int32 = 120
+
 ///|
 /// `offsetof(JOYCAPSW, wVmax)` (x64 bytes).
-pub const OFF_JOYCAPSW_wVmax : Int = 124
+pub const OFF_JOYCAPSW_wVmax : Int32 = 124
+
 ///|
 /// `offsetof(JOYCAPSW, wCaps)` (x64 bytes).
-pub const OFF_JOYCAPSW_wCaps : Int = 128
+pub const OFF_JOYCAPSW_wCaps : Int32 = 128
+
 ///|
 /// `offsetof(JOYCAPSW, wMaxAxes)` (x64 bytes).
-pub const OFF_JOYCAPSW_wMaxAxes : Int = 132
+pub const OFF_JOYCAPSW_wMaxAxes : Int32 = 132
+
 ///|
 /// `offsetof(JOYCAPSW, wNumAxes)` (x64 bytes).
-pub const OFF_JOYCAPSW_wNumAxes : Int = 136
+pub const OFF_JOYCAPSW_wNumAxes : Int32 = 136
+
 ///|
 /// `offsetof(JOYCAPSW, wMaxButtons)` (x64 bytes).
-pub const OFF_JOYCAPSW_wMaxButtons : Int = 140
+pub const OFF_JOYCAPSW_wMaxButtons : Int32 = 140
+
 ///|
 /// `offsetof(JOYCAPSW, szRegKey)` (x64 bytes).
-pub const OFF_JOYCAPSW_szRegKey : Int = 144
+pub const OFF_JOYCAPSW_szRegKey : Int32 = 144
+
 ///|
 /// `offsetof(JOYCAPSW, szOEMVxD)` (x64 bytes).
-pub const OFF_JOYCAPSW_szOEMVxD : Int = 208
+pub const OFF_JOYCAPSW_szOEMVxD : Int32 = 208
+
 ///|
 /// `offsetof(JOYINFO, wXpos)` (x64 bytes).
-pub const OFF_JOYINFO_wXpos : Int = 0
+pub const OFF_JOYINFO_wXpos : Int32 = 0
+
 ///|
 /// `offsetof(JOYINFO, wYpos)` (x64 bytes).
-pub const OFF_JOYINFO_wYpos : Int = 4
+pub const OFF_JOYINFO_wYpos : Int32 = 4
+
 ///|
 /// `offsetof(JOYINFO, wZpos)` (x64 bytes).
-pub const OFF_JOYINFO_wZpos : Int = 8
+pub const OFF_JOYINFO_wZpos : Int32 = 8
+
 ///|
 /// `offsetof(JOYINFO, wButtons)` (x64 bytes).
-pub const OFF_JOYINFO_wButtons : Int = 12
+pub const OFF_JOYINFO_wButtons : Int32 = 12
+
 ///|
 /// `offsetof(JOYINFOEX, dwSize)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwSize : Int = 0
+pub const OFF_JOYINFOEX_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(JOYINFOEX, dwFlags)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwFlags : Int = 4
+pub const OFF_JOYINFOEX_dwFlags : Int32 = 4
+
 ///|
 /// `offsetof(JOYINFOEX, dwXpos)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwXpos : Int = 8
+pub const OFF_JOYINFOEX_dwXpos : Int32 = 8
+
 ///|
 /// `offsetof(JOYINFOEX, dwYpos)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwYpos : Int = 12
+pub const OFF_JOYINFOEX_dwYpos : Int32 = 12
+
 ///|
 /// `offsetof(JOYINFOEX, dwZpos)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwZpos : Int = 16
+pub const OFF_JOYINFOEX_dwZpos : Int32 = 16
+
 ///|
 /// `offsetof(JOYINFOEX, dwRpos)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwRpos : Int = 20
+pub const OFF_JOYINFOEX_dwRpos : Int32 = 20
+
 ///|
 /// `offsetof(JOYINFOEX, dwUpos)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwUpos : Int = 24
+pub const OFF_JOYINFOEX_dwUpos : Int32 = 24
+
 ///|
 /// `offsetof(JOYINFOEX, dwVpos)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwVpos : Int = 28
+pub const OFF_JOYINFOEX_dwVpos : Int32 = 28
+
 ///|
 /// `offsetof(JOYINFOEX, dwButtons)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwButtons : Int = 32
+pub const OFF_JOYINFOEX_dwButtons : Int32 = 32
+
 ///|
 /// `offsetof(JOYINFOEX, dwButtonNumber)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwButtonNumber : Int = 36
+pub const OFF_JOYINFOEX_dwButtonNumber : Int32 = 36
+
 ///|
 /// `offsetof(JOYINFOEX, dwPOV)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwPOV : Int = 40
+pub const OFF_JOYINFOEX_dwPOV : Int32 = 40
+
 ///|
 /// `offsetof(JOYINFOEX, dwReserved1)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwReserved1 : Int = 44
+pub const OFF_JOYINFOEX_dwReserved1 : Int32 = 44
+
 ///|
 /// `offsetof(JOYINFOEX, dwReserved2)` (x64 bytes).
-pub const OFF_JOYINFOEX_dwReserved2 : Int = 48
+pub const OFF_JOYINFOEX_dwReserved2 : Int32 = 48
 
 ///|
 /// Fixed inline array length of `JOYCAPSA.szOEMVxD`.
-pub const LEN_JOYCAPSA_szOEMVxD : Int = 260
+pub const LEN_JOYCAPSA_szOEMVxD : Int32 = 260
+
 ///|
 /// Element byte size of `JOYCAPSA.szOEMVxD`.
-pub const ELEM_SIZE_JOYCAPSA_szOEMVxD : Int = 1
+pub const ELEM_SIZE_JOYCAPSA_szOEMVxD : Int32 = 1
+
 ///|
 /// Fixed inline array length of `JOYCAPSA.szPname`.
-pub const LEN_JOYCAPSA_szPname : Int = 32
+pub const LEN_JOYCAPSA_szPname : Int32 = 32
+
 ///|
 /// Element byte size of `JOYCAPSA.szPname`.
-pub const ELEM_SIZE_JOYCAPSA_szPname : Int = 1
+pub const ELEM_SIZE_JOYCAPSA_szPname : Int32 = 1
+
 ///|
 /// Fixed inline array length of `JOYCAPSA.szRegKey`.
-pub const LEN_JOYCAPSA_szRegKey : Int = 32
+pub const LEN_JOYCAPSA_szRegKey : Int32 = 32
+
 ///|
 /// Element byte size of `JOYCAPSA.szRegKey`.
-pub const ELEM_SIZE_JOYCAPSA_szRegKey : Int = 1
+pub const ELEM_SIZE_JOYCAPSA_szRegKey : Int32 = 1
+
 ///|
 /// Fixed inline array length of `JOYCAPSW.szOEMVxD`.
-pub const LEN_JOYCAPSW_szOEMVxD : Int = 260
+pub const LEN_JOYCAPSW_szOEMVxD : Int32 = 260
+
 ///|
 /// Element byte size of `JOYCAPSW.szOEMVxD`.
-pub const ELEM_SIZE_JOYCAPSW_szOEMVxD : Int = 2
+pub const ELEM_SIZE_JOYCAPSW_szOEMVxD : Int32 = 2
+
 ///|
 /// Fixed inline array length of `JOYCAPSW.szPname`.
-pub const LEN_JOYCAPSW_szPname : Int = 32
+pub const LEN_JOYCAPSW_szPname : Int32 = 32
+
 ///|
 /// Element byte size of `JOYCAPSW.szPname`.
-pub const ELEM_SIZE_JOYCAPSW_szPname : Int = 2
+pub const ELEM_SIZE_JOYCAPSW_szPname : Int32 = 2
+
 ///|
 /// Fixed inline array length of `JOYCAPSW.szRegKey`.
-pub const LEN_JOYCAPSW_szRegKey : Int = 32
+pub const LEN_JOYCAPSW_szRegKey : Int32 = 32
+
 ///|
 /// Element byte size of `JOYCAPSW.szRegKey`.
-pub const ELEM_SIZE_JOYCAPSW_szRegKey : Int = 2
+pub const ELEM_SIZE_JOYCAPSW_szRegKey : Int32 = 2
 
 ///|
 /// Win32 API `joyGetDevCapsA` (`WINMM.dll`).
@@ -266,7 +344,11 @@ pub const ELEM_SIZE_JOYCAPSW_szRegKey : Int = 2
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joygetdevcapsa>
 #cfg(platform="windows")
 #borrow(pjc)
-pub extern "C" fn joy_get_dev_caps_a(u_joy_id : UInt64, pjc : Bytes, cbjc : UInt32) -> UInt32 = "joyGetDevCapsA"
+pub extern "C" fn joy_get_dev_caps_a(
+  u_joy_id : UInt64,
+  pjc : Bytes,
+  cbjc : UInt32,
+) -> UInt32 = "joyGetDevCapsA"
 
 ///|
 /// Win32 API `joyGetDevCapsW` (`WINMM.dll`).
@@ -275,7 +357,11 @@ pub extern "C" fn joy_get_dev_caps_a(u_joy_id : UInt64, pjc : Bytes, cbjc : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joygetdevcapsw>
 #cfg(platform="windows")
 #borrow(pjc)
-pub extern "C" fn joy_get_dev_caps_w(u_joy_id : UInt64, pjc : Bytes, cbjc : UInt32) -> UInt32 = "joyGetDevCapsW"
+pub extern "C" fn joy_get_dev_caps_w(
+  u_joy_id : UInt64,
+  pjc : Bytes,
+  cbjc : UInt32,
+) -> UInt32 = "joyGetDevCapsW"
 
 ///|
 /// Win32 API `joyGetNumDevs` (`WINMM.dll`).
@@ -309,7 +395,10 @@ pub extern "C" fn joy_get_pos_ex(u_joy_id : UInt32, pji : Bytes) -> UInt32 = "jo
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joygetthreshold>
 #cfg(platform="windows")
 #borrow(pu_threshold)
-pub extern "C" fn joy_get_threshold(u_joy_id : UInt32, pu_threshold : Bytes) -> UInt32 = "joyGetThreshold"
+pub extern "C" fn joy_get_threshold(
+  u_joy_id : UInt32,
+  pu_threshold : Bytes,
+) -> UInt32 = "joyGetThreshold"
 
 ///|
 /// Win32 API `joyReleaseCapture` (`WINMM.dll`).
@@ -323,12 +412,19 @@ pub extern "C" fn joy_release_capture(u_joy_id : UInt32) -> UInt32 = "joyRelease
 /// The joySetCapture function captures a joystick by causing its messages to be sent to the specified window.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joysetcapture>
 #cfg(platform="windows")
-pub extern "C" fn joy_set_capture(hwnd : UInt64, u_joy_id : UInt32, u_period : UInt32, f_changed : Int32) -> UInt32 = "joySetCapture"
+pub extern "C" fn joy_set_capture(
+  hwnd : UInt64,
+  u_joy_id : UInt32,
+  u_period : UInt32,
+  f_changed : Int32,
+) -> UInt32 = "joySetCapture"
 
 ///|
 /// Win32 API `joySetThreshold` (`WINMM.dll`).
 /// The joySetThreshold function sets the movement threshold of a joystick.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joysetthreshold>
 #cfg(platform="windows")
-pub extern "C" fn joy_set_threshold(u_joy_id : UInt32, u_threshold : UInt32) -> UInt32 = "joySetThreshold"
-
+pub extern "C" fn joy_set_threshold(
+  u_joy_id : UInt32,
+  u_threshold : UInt32,
+) -> UInt32 = "joySetThreshold"

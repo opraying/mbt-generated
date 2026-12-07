@@ -13,7 +13,11 @@ pub const WIN32_PACKAGE : String = "Secext"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getcomputerobjectnamew>
 #cfg(platform="windows")
 #borrow(n_size)
-pub extern "C" fn get_computer_object_name_w(name_format : Int32, lp_name_buffer : UInt64, n_size : Bytes) -> Byte = "GetComputerObjectNameW"
+pub extern "C" fn get_computer_object_name_w(
+  name_format : Int32,
+  lp_name_buffer : UInt64,
+  n_size : Bytes,
+) -> Byte = "GetComputerObjectNameW"
 
 ///|
 /// Win32 API `GetUserNameExW` (`SECUR32.dll`).
@@ -23,7 +27,11 @@ pub extern "C" fn get_computer_object_name_w(name_format : Int32, lp_name_buffer
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getusernameexw>
 #cfg(platform="windows")
 #borrow(n_size)
-pub extern "C" fn get_user_name_ex_w(name_format : Int32, lp_name_buffer : UInt64, n_size : Bytes) -> Byte = "GetUserNameExW"
+pub extern "C" fn get_user_name_ex_w(
+  name_format : Int32,
+  lp_name_buffer : UInt64,
+  n_size : Bytes,
+) -> Byte = "GetUserNameExW"
 
 ///|
 /// Win32 API `TranslateNameW` (`SECUR32.dll`).
@@ -34,7 +42,13 @@ pub extern "C" fn get_user_name_ex_w(name_format : Int32, lp_name_buffer : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-translatenamew>
 #cfg(platform="windows")
 #borrow(n_size)
-pub extern "C" fn translate_name_w(lp_account_name : UInt64, account_name_format : Int32, desired_name_format : Int32, lp_translated_name : UInt64, n_size : Bytes) -> Byte = "TranslateNameW"
+pub extern "C" fn translate_name_w(
+  lp_account_name : UInt64,
+  account_name_format : Int32,
+  desired_name_format : Int32,
+  lp_translated_name : UInt64,
+  n_size : Bytes,
+) -> Byte = "TranslateNameW"
 
 ///|
 /// `GetComputerObjectNameW` (`SECUR32.dll`), idiomatic form of the raw `get_computer_object_name_w`.
@@ -43,14 +57,28 @@ pub extern "C" fn translate_name_w(lp_account_name : UInt64, account_name_format
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getcomputerobjectnamew>
 #cfg(platform="windows")
-pub fn get_computer_object_name(name_format : Int32, size : Bytes, name_buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_computer_object_name(
+  name_format : Int32,
+  size : Bytes,
+  name_buffer? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(name_buffer)
-  @Win32Runtime.check_win32_bool(get_computer_object_name_w(name_format, @Win32Runtime.fixed_bytes_ptr_opt(name_buffer), size).to_int())
+  @Win32Runtime.check_win32_bool(
+    get_computer_object_name_w(
+      name_format,
+      @Win32Runtime.fixed_bytes_ptr_opt(name_buffer),
+      size,
+    ).to_int(),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_computer_object_name(name_format : Int32, size : Bytes, name_buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_computer_object_name(
+  name_format : Int32,
+  size : Bytes,
+  name_buffer? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(name_format)
   ignore(name_buffer)
   ignore(size)
@@ -64,14 +92,28 @@ pub fn get_computer_object_name(name_format : Int32, size : Bytes, name_buffer? 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getusernameexw>
 #cfg(platform="windows")
-pub fn get_user_name_ex(name_format : Int32, size : Bytes, name_buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_user_name_ex(
+  name_format : Int32,
+  size : Bytes,
+  name_buffer? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(name_buffer)
-  @Win32Runtime.check_win32_bool(get_user_name_ex_w(name_format, @Win32Runtime.fixed_bytes_ptr_opt(name_buffer), size).to_int())
+  @Win32Runtime.check_win32_bool(
+    get_user_name_ex_w(
+      name_format,
+      @Win32Runtime.fixed_bytes_ptr_opt(name_buffer),
+      size,
+    ).to_int(),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_user_name_ex(name_format : Int32, size : Bytes, name_buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_user_name_ex(
+  name_format : Int32,
+  size : Bytes,
+  name_buffer? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(name_format)
   ignore(name_buffer)
   ignore(size)
@@ -85,16 +127,36 @@ pub fn get_user_name_ex(name_format : Int32, size : Bytes, name_buffer? : FixedA
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-translatenamew>
 #cfg(platform="windows")
-pub fn translate_name(account_name : String, account_name_format : Int32, desired_name_format : Int32, size : Bytes, translated_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn translate_name(
+  account_name : String,
+  account_name_format : Int32,
+  desired_name_format : Int32,
+  size : Bytes,
+  translated_name? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   let account_name_w = @Win32Runtime.to_wide_cstr(account_name)
   defer @Win32Runtime.keep_alive(account_name_w)
   defer @Win32Runtime.keep_alive_fixed_opt(translated_name)
-  @Win32Runtime.check_win32_bool(translate_name_w(@Win32Runtime.wide_cstr_ptr(account_name_w), account_name_format, desired_name_format, @Win32Runtime.fixed_bytes_ptr_opt(translated_name), size).to_int())
+  @Win32Runtime.check_win32_bool(
+    translate_name_w(
+      @Win32Runtime.wide_cstr_ptr(account_name_w),
+      account_name_format,
+      desired_name_format,
+      @Win32Runtime.fixed_bytes_ptr_opt(translated_name),
+      size,
+    ).to_int(),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn translate_name(account_name : String, account_name_format : Int32, desired_name_format : Int32, size : Bytes, translated_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn translate_name(
+  account_name : String,
+  account_name_format : Int32,
+  desired_name_format : Int32,
+  size : Bytes,
+  translated_name? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(account_name)
   ignore(account_name_format)
   ignore(desired_name_format)
@@ -102,4 +164,3 @@ pub fn translate_name(account_name : String, account_name_format : Int32, desire
   ignore(size)
   @Win32Runtime.raise_not_implemented()
 }
-

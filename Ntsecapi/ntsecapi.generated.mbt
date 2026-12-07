@@ -9,34 +9,41 @@ pub const WIN32_PACKAGE : String = "Ntsecapi"
 /// `sizeof(ACL)` (x64 bytes).
 /// Header of an access control list (ACL).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-acl>
-pub const SIZEOF_ACL : Int = 8
+pub const SIZEOF_ACL : Int32 = 8
+
 ///|
 /// `sizeof(LUID)` (x64 bytes).
 /// The LUID structure is an opaque structure that specifies an identifier that is guaranteed to be unique on the local machine. For more information, see the reference page for LUID in the Microsoft Windows SDK documentation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-luid>
-pub const SIZEOF_LUID : Int = 8
+pub const SIZEOF_LUID : Int32 = 8
 
 ///|
 /// `offsetof(ACL, AclRevision)` (x64 bytes).
-pub const OFF_ACL_AclRevision : Int = 0
+pub const OFF_ACL_AclRevision : Int32 = 0
+
 ///|
 /// `offsetof(ACL, Sbz1)` (x64 bytes).
-pub const OFF_ACL_Sbz1 : Int = 1
+pub const OFF_ACL_Sbz1 : Int32 = 1
+
 ///|
 /// `offsetof(ACL, AclSize)` (x64 bytes).
-pub const OFF_ACL_AclSize : Int = 2
+pub const OFF_ACL_AclSize : Int32 = 2
+
 ///|
 /// `offsetof(ACL, AceCount)` (x64 bytes).
-pub const OFF_ACL_AceCount : Int = 4
+pub const OFF_ACL_AceCount : Int32 = 4
+
 ///|
 /// `offsetof(ACL, Sbz2)` (x64 bytes).
-pub const OFF_ACL_Sbz2 : Int = 6
+pub const OFF_ACL_Sbz2 : Int32 = 6
+
 ///|
 /// `offsetof(LUID, LowPart)` (x64 bytes).
-pub const OFF_LUID_LowPart : Int = 0
+pub const OFF_LUID_LowPart : Int32 = 0
+
 ///|
 /// `offsetof(LUID, HighPart)` (x64 bytes).
-pub const OFF_LUID_HighPart : Int = 4
+pub const OFF_LUID_HighPart : Int32 = 4
 
 ///|
 /// Win32 API `AuditFree` (`ADVAPI32.dll`).
@@ -53,7 +60,10 @@ pub extern "C" fn audit_free(buffer : UInt64) -> Unit = "AuditFree"
 /// - `acl`: `*ACL` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditsetglobalsacla>
 #cfg(platform="windows")
-pub extern "C" fn audit_set_global_sacl_a(object_type_name : UInt64, acl : UInt64) -> Byte = "AuditSetGlobalSaclA"
+pub extern "C" fn audit_set_global_sacl_a(
+  object_type_name : UInt64,
+  acl : UInt64,
+) -> Byte = "AuditSetGlobalSaclA"
 
 ///|
 /// Win32 API `AuditSetGlobalSaclW` (`ADVAPI32.dll`).
@@ -62,7 +72,10 @@ pub extern "C" fn audit_set_global_sacl_a(object_type_name : UInt64, acl : UInt6
 /// - `acl`: `*ACL` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditsetglobalsaclw>
 #cfg(platform="windows")
-pub extern "C" fn audit_set_global_sacl_w(object_type_name : UInt64, acl : UInt64) -> Byte = "AuditSetGlobalSaclW"
+pub extern "C" fn audit_set_global_sacl_w(
+  object_type_name : UInt64,
+  acl : UInt64,
+) -> Byte = "AuditSetGlobalSaclW"
 
 ///|
 /// Win32 API `LsaConnectUntrusted` (`SECUR32.dll`).
@@ -78,7 +91,9 @@ pub extern "C" fn lsa_connect_untrusted_sys(lsa_handle : Bytes) -> Int32 = "LsaC
 /// Deletes the caller's logon application context and closes the connection to the LSA server.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaderegisterlogonprocess>
 #cfg(platform="windows")
-pub extern "C" fn lsa_deregister_logon_process_sys(lsa_handle : UInt64) -> Int32 = "LsaDeregisterLogonProcess"
+pub extern "C" fn lsa_deregister_logon_process_sys(
+  lsa_handle : UInt64,
+) -> Int32 = "LsaDeregisterLogonProcess"
 
 ///|
 /// Win32 API `LsaEnumerateLogonSessions` (`SECUR32.dll`).
@@ -88,7 +103,10 @@ pub extern "C" fn lsa_deregister_logon_process_sys(lsa_handle : UInt64) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumeratelogonsessions>
 #cfg(platform="windows")
 #borrow(logon_session_count, logon_session_list)
-pub extern "C" fn lsa_enumerate_logon_sessions_sys(logon_session_count : Bytes, logon_session_list : Bytes) -> Int32 = "LsaEnumerateLogonSessions"
+pub extern "C" fn lsa_enumerate_logon_sessions_sys(
+  logon_session_count : Bytes,
+  logon_session_list : Bytes,
+) -> Int32 = "LsaEnumerateLogonSessions"
 
 ///|
 /// Win32 API `LsaFreeMemory` (`ADVAPI32.dll`).
@@ -120,15 +138,26 @@ pub extern "C" fn lsa_nt_status_to_win_error(status : Int32) -> UInt32 = "LsaNtS
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditsetglobalsaclw>
 #cfg(platform="windows")
-pub fn audit_set_global_sacl(object_type_name : String, acl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn audit_set_global_sacl(
+  object_type_name : String,
+  acl~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let object_type_name_w = @Win32Runtime.to_wide_cstr(object_type_name)
   defer @Win32Runtime.keep_alive(object_type_name_w)
-  @Win32Runtime.check_win32_bool(audit_set_global_sacl_w(@Win32Runtime.wide_cstr_ptr(object_type_name_w), acl).to_int())
+  @Win32Runtime.check_win32_bool(
+    audit_set_global_sacl_w(
+      @Win32Runtime.wide_cstr_ptr(object_type_name_w),
+      acl,
+    ).to_int(),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn audit_set_global_sacl(object_type_name : String, acl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn audit_set_global_sacl(
+  object_type_name : String,
+  acl~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(object_type_name)
   ignore(acl)
   @Win32Runtime.raise_not_implemented()
@@ -137,7 +166,9 @@ pub fn audit_set_global_sacl(object_type_name : String, acl? : UInt64 = 0UL) -> 
 ///|
 #cfg(platform="windows")
 #borrow(lsa_handle)
-extern "C" fn lsa_connect_untrusted_out_ffi(lsa_handle : FixedArray[Byte]) -> Int32 = "LsaConnectUntrusted"
+extern "C" fn lsa_connect_untrusted_out_ffi(
+  lsa_handle : FixedArray[Byte],
+) -> Int32 = "LsaConnectUntrusted"
 
 ///|
 /// `LsaConnectUntrusted` (`SECUR32.dll`), idiomatic form of the raw `lsa_connect_untrusted_sys`.
@@ -166,14 +197,20 @@ pub fn lsa_connect_untrusted() -> UInt64 raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaderegisterlogonprocess>
 #cfg(platform="windows")
-pub fn lsa_deregister_logon_process(lsa_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn lsa_deregister_logon_process(
+  lsa_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(lsa_handle)
-  @Win32Runtime.check_ntstatus(lsa_deregister_logon_process_sys(lsa_handle.raw()))
+  @Win32Runtime.check_ntstatus(
+    lsa_deregister_logon_process_sys(lsa_handle.raw()),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn lsa_deregister_logon_process(lsa_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn lsa_deregister_logon_process(
+  lsa_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(lsa_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -181,7 +218,10 @@ pub fn lsa_deregister_logon_process(lsa_handle : @Win32Runtime.OwnedHandle) -> U
 ///|
 #cfg(platform="windows")
 #borrow(logon_session_count, logon_session_list)
-extern "C" fn lsa_enumerate_logon_sessions_out_ffi(logon_session_count : FixedArray[Byte], logon_session_list : FixedArray[Byte]) -> Int32 = "LsaEnumerateLogonSessions"
+extern "C" fn lsa_enumerate_logon_sessions_out_ffi(
+  logon_session_count : FixedArray[Byte],
+  logon_session_list : FixedArray[Byte],
+) -> Int32 = "LsaEnumerateLogonSessions"
 
 ///|
 /// `LsaEnumerateLogonSessions` (`SECUR32.dll`), idiomatic form of the raw `lsa_enumerate_logon_sessions_sys`.
@@ -194,8 +234,15 @@ extern "C" fn lsa_enumerate_logon_sessions_out_ffi(logon_session_count : FixedAr
 pub fn lsa_enumerate_logon_sessions() -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   let logon_session_count_out = FixedArray::make(8, b'\x00')
   let logon_session_list_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_ntstatus(lsa_enumerate_logon_sessions_out_ffi(logon_session_count_out, logon_session_list_out))
-  (@Win32Runtime.read_u32_le_fixed(logon_session_count_out, 0), @Win32Runtime.read_u64_le_fixed(logon_session_list_out, 0))
+  @Win32Runtime.check_ntstatus(
+    lsa_enumerate_logon_sessions_out_ffi(
+      logon_session_count_out, logon_session_list_out,
+    ),
+  )
+  (
+    @Win32Runtime.read_u32_le_fixed(logon_session_count_out, 0),
+    @Win32Runtime.read_u64_le_fixed(logon_session_list_out, 0),
+  )
 }
 
 ///|
@@ -211,13 +258,17 @@ pub fn lsa_enumerate_logon_sessions() -> (UInt32, UInt64) raise @Win32Runtime.Wi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreememory>
 #cfg(platform="windows")
-pub fn lsa_free_memory(buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn lsa_free_memory(
+  buffer~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_ntstatus(lsa_free_memory_sys(buffer))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn lsa_free_memory(buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn lsa_free_memory(
+  buffer~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(buffer)
   @Win32Runtime.raise_not_implemented()
 }
@@ -229,14 +280,17 @@ pub fn lsa_free_memory(buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreereturnbuffer>
 #cfg(platform="windows")
-pub fn lsa_free_return_buffer(buffer : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn lsa_free_return_buffer(
+  buffer : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_ntstatus(lsa_free_return_buffer_sys(buffer))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn lsa_free_return_buffer(buffer : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn lsa_free_return_buffer(
+  buffer : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(buffer)
   @Win32Runtime.raise_not_implemented()
 }
-

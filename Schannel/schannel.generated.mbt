@@ -9,82 +9,103 @@ pub const WIN32_PACKAGE : String = "Schannel"
 /// `sizeof(CERT_CONTEXT)` (x64 bytes).
 /// Contains both the encoded and decoded representations of a certificate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_context>
-pub const SIZEOF_CERT_CONTEXT : Int = 40
+pub const SIZEOF_CERT_CONTEXT : Int32 = 40
+
 ///|
 /// `sizeof(CRYPT_INTEGER_BLOB)` (x64 bytes).
 /// The CryptoAPI CRYPT_INTEGER_BLOB (dpapi.h) structure is used for an arbitrary array of bytes. It is declared in Wincrypt.h and provides flexibility for objects that can contain various data types. (CRYPT_INTEGER_BLOB)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/ns-dpapi-crypt_integer_blob>
-pub const SIZEOF_CRYPT_INTEGER_BLOB : Int = 16
+pub const SIZEOF_CRYPT_INTEGER_BLOB : Int32 = 16
+
 ///|
 /// `sizeof(SCH_EXTENSION_DATA)` (x64 bytes).
-pub const SIZEOF_SCH_EXTENSION_DATA : Int = 24
+pub const SIZEOF_SCH_EXTENSION_DATA : Int32 = 24
+
 ///|
 /// `sizeof(X509Certificate)` (x64 bytes).
 /// Represents an X.509 certificate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/schannel/ns-schannel-x509certificate>
-pub const SIZEOF_X509Certificate : Int = 64
+pub const SIZEOF_X509Certificate : Int32 = 64
 
 ///|
 /// `offsetof(CERT_CONTEXT, dwCertEncodingType)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int = 0
+pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int32 = 0
+
 ///|
 /// `offsetof(CERT_CONTEXT, pbCertEncoded)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_pbCertEncoded : Int = 8
+pub const OFF_CERT_CONTEXT_pbCertEncoded : Int32 = 8
+
 ///|
 /// `offsetof(CERT_CONTEXT, cbCertEncoded)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_cbCertEncoded : Int = 16
+pub const OFF_CERT_CONTEXT_cbCertEncoded : Int32 = 16
+
 ///|
 /// `offsetof(CERT_CONTEXT, pCertInfo)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_pCertInfo : Int = 24
+pub const OFF_CERT_CONTEXT_pCertInfo : Int32 = 24
+
 ///|
 /// `offsetof(CERT_CONTEXT, hCertStore)` (x64 bytes).
-pub const OFF_CERT_CONTEXT_hCertStore : Int = 32
+pub const OFF_CERT_CONTEXT_hCertStore : Int32 = 32
+
 ///|
 /// `offsetof(CRYPT_INTEGER_BLOB, cbData)` (x64 bytes).
-pub const OFF_CRYPT_INTEGER_BLOB_cbData : Int = 0
+pub const OFF_CRYPT_INTEGER_BLOB_cbData : Int32 = 0
+
 ///|
 /// `offsetof(CRYPT_INTEGER_BLOB, pbData)` (x64 bytes).
-pub const OFF_CRYPT_INTEGER_BLOB_pbData : Int = 8
+pub const OFF_CRYPT_INTEGER_BLOB_pbData : Int32 = 8
+
 ///|
 /// `offsetof(SCH_EXTENSION_DATA, ExtensionType)` (x64 bytes).
-pub const OFF_SCH_EXTENSION_DATA_ExtensionType : Int = 0
+pub const OFF_SCH_EXTENSION_DATA_ExtensionType : Int32 = 0
+
 ///|
 /// `offsetof(SCH_EXTENSION_DATA, pExtData)` (x64 bytes).
-pub const OFF_SCH_EXTENSION_DATA_pExtData : Int = 8
+pub const OFF_SCH_EXTENSION_DATA_pExtData : Int32 = 8
+
 ///|
 /// `offsetof(SCH_EXTENSION_DATA, cbExtData)` (x64 bytes).
-pub const OFF_SCH_EXTENSION_DATA_cbExtData : Int = 16
+pub const OFF_SCH_EXTENSION_DATA_cbExtData : Int32 = 16
+
 ///|
 /// `offsetof(X509Certificate, Version)` (x64 bytes).
-pub const OFF_X509Certificate_Version : Int = 0
+pub const OFF_X509Certificate_Version : Int32 = 0
+
 ///|
 /// `offsetof(X509Certificate, SerialNumber)` (x64 bytes).
-pub const OFF_X509Certificate_SerialNumber : Int = 4
+pub const OFF_X509Certificate_SerialNumber : Int32 = 4
+
 ///|
 /// `offsetof(X509Certificate, SignatureAlgorithm)` (x64 bytes).
-pub const OFF_X509Certificate_SignatureAlgorithm : Int = 20
+pub const OFF_X509Certificate_SignatureAlgorithm : Int32 = 20
+
 ///|
 /// `offsetof(X509Certificate, ValidFrom)` (x64 bytes).
-pub const OFF_X509Certificate_ValidFrom : Int = 24
+pub const OFF_X509Certificate_ValidFrom : Int32 = 24
+
 ///|
 /// `offsetof(X509Certificate, ValidUntil)` (x64 bytes).
-pub const OFF_X509Certificate_ValidUntil : Int = 32
+pub const OFF_X509Certificate_ValidUntil : Int32 = 32
+
 ///|
 /// `offsetof(X509Certificate, pszIssuer)` (x64 bytes).
-pub const OFF_X509Certificate_pszIssuer : Int = 40
+pub const OFF_X509Certificate_pszIssuer : Int32 = 40
+
 ///|
 /// `offsetof(X509Certificate, pszSubject)` (x64 bytes).
-pub const OFF_X509Certificate_pszSubject : Int = 48
+pub const OFF_X509Certificate_pszSubject : Int32 = 48
+
 ///|
 /// `offsetof(X509Certificate, pPublicKey)` (x64 bytes).
-pub const OFF_X509Certificate_pPublicKey : Int = 56
+pub const OFF_X509Certificate_pPublicKey : Int32 = 56
 
 ///|
 /// Fixed inline array length of `X509Certificate.SerialNumber`.
-pub const LEN_X509Certificate_SerialNumber : Int = 4
+pub const LEN_X509Certificate_SerialNumber : Int32 = 4
+
 ///|
 /// Element byte size of `X509Certificate.SerialNumber`.
-pub const ELEM_SIZE_X509Certificate_SerialNumber : Int = 4
+pub const ELEM_SIZE_X509Certificate_SerialNumber : Int32 = 4
 
 ///|
 /// Win32 API `SslCrackCertificate` (`SCHANNEL.dll`).
@@ -94,7 +115,12 @@ pub const ELEM_SIZE_X509Certificate_SerialNumber : Int = 4
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslcrackcertificate>
 #cfg(platform="windows")
 #borrow(pp_certificate)
-pub extern "C" fn ssl_crack_certificate(pb_certificate : UInt64, cb_certificate : UInt32, dw_flags : UInt32, pp_certificate : Bytes) -> Int32 = "SslCrackCertificate"
+pub extern "C" fn ssl_crack_certificate(
+  pb_certificate : UInt64,
+  cb_certificate : UInt32,
+  dw_flags : UInt32,
+  pp_certificate : Bytes,
+) -> Int32 = "SslCrackCertificate"
 
 ///|
 /// Win32 API `SslDeserializeCertificateStore` (`SCHANNEL.dll`).
@@ -102,21 +128,31 @@ pub extern "C" fn ssl_crack_certificate(pb_certificate : UInt64, cb_certificate 
 /// - `pp_cert_context`: ptr (buffer)
 /// Since: Windows 10 1903 (build 18362; `[since]`) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 #cfg(platform="windows")
-pub fn ssl_deserialize_certificate_store(serialized_certificate_store : Bytes, pp_cert_context : Bytes) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn ssl_deserialize_certificate_store(
+  serialized_certificate_store : Bytes,
+  pp_cert_context : Bytes,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   if lazy_ssl_deserialize_certificate_store_ready() == 0 {
-    raise @Win32Runtime.requires_windows("SslDeserializeCertificateStore", 18362)
+    raise @Win32Runtime.requires_windows(
+      "SslDeserializeCertificateStore", 18362,
+    )
   }
-  lazy_ssl_deserialize_certificate_store(serialized_certificate_store, pp_cert_context)
+  lazy_ssl_deserialize_certificate_store(
+    serialized_certificate_store, pp_cert_context,
+  )
 }
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_ssl_deserialize_certificate_store_ready() -> Int = "win32_lazy_Schannel_SslDeserializeCertificateStore_ready"
+extern "C" fn lazy_ssl_deserialize_certificate_store_ready() -> Int32 = "win32_lazy_Schannel_SslDeserializeCertificateStore_ready"
 
 ///|
 #cfg(platform="windows")
 #borrow(serialized_certificate_store, pp_cert_context)
-extern "C" fn lazy_ssl_deserialize_certificate_store(serialized_certificate_store : Bytes, pp_cert_context : Bytes) -> Int32 = "win32_lazy_Schannel_SslDeserializeCertificateStore"
+extern "C" fn lazy_ssl_deserialize_certificate_store(
+  serialized_certificate_store : Bytes,
+  pp_cert_context : Bytes,
+) -> Int32 = "win32_lazy_Schannel_SslDeserializeCertificateStore"
 
 ///|
 /// Whether `SslDeserializeCertificateStore` is available on the running Windows.
@@ -131,7 +167,10 @@ pub fn ssl_deserialize_certificate_store_available() -> Bool {
 /// - `psz_target_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslemptycachea>
 #cfg(platform="windows")
-pub extern "C" fn ssl_empty_cache_a(psz_target_name : UInt64, dw_flags : UInt32) -> Int32 = "SslEmptyCacheA"
+pub extern "C" fn ssl_empty_cache_a(
+  psz_target_name : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "SslEmptyCacheA"
 
 ///|
 /// Win32 API `SslEmptyCacheW` (`SCHANNEL.dll`).
@@ -139,7 +178,10 @@ pub extern "C" fn ssl_empty_cache_a(psz_target_name : UInt64, dw_flags : UInt32)
 /// - `psz_target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslemptycachew>
 #cfg(platform="windows")
-pub extern "C" fn ssl_empty_cache_w(psz_target_name : UInt64, dw_flags : UInt32) -> Int32 = "SslEmptyCacheW"
+pub extern "C" fn ssl_empty_cache_w(
+  psz_target_name : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "SslEmptyCacheW"
 
 ///|
 /// Win32 API `SslFreeCertificate` (`SCHANNEL.dll`).
@@ -154,7 +196,10 @@ pub extern "C" fn ssl_free_certificate(p_certificate : Bytes) -> Unit = "SslFree
 /// Win32 API `SslGenerateRandomBits` (`SCHANNEL.dll`).
 /// - `p_random_data`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn ssl_generate_random_bits(p_random_data : UInt64, c_random_data : Int32) -> Unit = "SslGenerateRandomBits"
+pub extern "C" fn ssl_generate_random_bits(
+  p_random_data : UInt64,
+  c_random_data : Int32,
+) -> Unit = "SslGenerateRandomBits"
 
 ///|
 /// Win32 API `SslGetExtensions` (`SCHANNEL.dll`).
@@ -163,21 +208,38 @@ pub extern "C" fn ssl_generate_random_bits(p_random_data : UInt64, c_random_data
 /// - `bytes_to_read`: ptr (buffer)
 /// Since: Windows 10 1903 (build 18362; `[since]`) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 #cfg(platform="windows")
-pub fn ssl_get_extensions(client_hello : UInt64, client_hello_byte_size : UInt32, generic_extensions : Bytes, generic_extensions_count : Byte, bytes_to_read : Bytes, flags : Int32) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn ssl_get_extensions(
+  client_hello : UInt64,
+  client_hello_byte_size : UInt32,
+  generic_extensions : Bytes,
+  generic_extensions_count : Byte,
+  bytes_to_read : Bytes,
+  flags : Int32,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   if lazy_ssl_get_extensions_ready() == 0 {
     raise @Win32Runtime.requires_windows("SslGetExtensions", 18362)
   }
-  lazy_ssl_get_extensions(client_hello, client_hello_byte_size, generic_extensions, generic_extensions_count, bytes_to_read, flags)
+  lazy_ssl_get_extensions(
+    client_hello, client_hello_byte_size, generic_extensions, generic_extensions_count,
+    bytes_to_read, flags,
+  )
 }
 
 ///|
 #cfg(platform="windows")
-extern "C" fn lazy_ssl_get_extensions_ready() -> Int = "win32_lazy_Schannel_SslGetExtensions_ready"
+extern "C" fn lazy_ssl_get_extensions_ready() -> Int32 = "win32_lazy_Schannel_SslGetExtensions_ready"
 
 ///|
 #cfg(platform="windows")
 #borrow(generic_extensions, bytes_to_read)
-extern "C" fn lazy_ssl_get_extensions(client_hello : UInt64, client_hello_byte_size : UInt32, generic_extensions : Bytes, generic_extensions_count : Byte, bytes_to_read : Bytes, flags : Int32) -> Int32 = "win32_lazy_Schannel_SslGetExtensions"
+extern "C" fn lazy_ssl_get_extensions(
+  client_hello : UInt64,
+  client_hello_byte_size : UInt32,
+  generic_extensions : Bytes,
+  generic_extensions_count : Byte,
+  bytes_to_read : Bytes,
+  flags : Int32,
+) -> Int32 = "win32_lazy_Schannel_SslGetExtensions"
 
 ///|
 /// Whether `SslGetExtensions` is available on the running Windows.
@@ -200,5 +262,10 @@ pub extern "C" fn ssl_get_maximum_key_size(reserved : UInt32) -> UInt32 = "SslGe
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslgetserveridentity>
 #cfg(platform="windows")
 #borrow(server_identity, server_identity_size)
-pub extern "C" fn ssl_get_server_identity(client_hello : UInt64, client_hello_size : UInt32, server_identity : Bytes, server_identity_size : Bytes, flags : UInt32) -> Int32 = "SslGetServerIdentity"
-
+pub extern "C" fn ssl_get_server_identity(
+  client_hello : UInt64,
+  client_hello_size : UInt32,
+  server_identity : Bytes,
+  server_identity_size : Bytes,
+  flags : UInt32,
+) -> Int32 = "SslGetServerIdentity"

@@ -9,132 +9,169 @@ pub const WIN32_PACKAGE : String = "Timezoneapi"
 /// `sizeof(DYNAMIC_TIME_ZONE_INFORMATION)` (x64 bytes).
 /// Specifies settings for a time zone and dynamic daylight saving time.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/ns-timezoneapi-dynamic_time_zone_information>
-pub const SIZEOF_DYNAMIC_TIME_ZONE_INFORMATION : Int = 432
+pub const SIZEOF_DYNAMIC_TIME_ZONE_INFORMATION : Int32 = 432
+
 ///|
 /// `sizeof(FILETIME)` (x64 bytes).
 /// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
-pub const SIZEOF_FILETIME : Int = 8
+pub const SIZEOF_FILETIME : Int32 = 8
+
 ///|
 /// `sizeof(SYSTEMTIME)` (x64 bytes).
 /// Specifies a date and time, using individual members for the month, day, year, weekday, hour, minute, second, and millisecond. The time is either in coordinated universal time (UTC) or local time, depending on the function that is being called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
-pub const SIZEOF_SYSTEMTIME : Int = 16
+pub const SIZEOF_SYSTEMTIME : Int32 = 16
+
 ///|
 /// `sizeof(TIME_ZONE_INFORMATION)` (x64 bytes).
 /// Specifies settings for a time zone.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/ns-timezoneapi-time_zone_information>
-pub const SIZEOF_TIME_ZONE_INFORMATION : Int = 172
+pub const SIZEOF_TIME_ZONE_INFORMATION : Int32 = 172
 
 ///|
 /// `offsetof(DYNAMIC_TIME_ZONE_INFORMATION, Bias)` (x64 bytes).
-pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_Bias : Int = 0
+pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_Bias : Int32 = 0
+
 ///|
 /// `offsetof(DYNAMIC_TIME_ZONE_INFORMATION, StandardName)` (x64 bytes).
-pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int = 4
+pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int32 = 4
+
 ///|
 /// `offsetof(DYNAMIC_TIME_ZONE_INFORMATION, StandardDate)` (x64 bytes).
-pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_StandardDate : Int = 68
+pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_StandardDate : Int32 = 68
+
 ///|
 /// `offsetof(DYNAMIC_TIME_ZONE_INFORMATION, StandardBias)` (x64 bytes).
-pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_StandardBias : Int = 84
+pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_StandardBias : Int32 = 84
+
 ///|
 /// `offsetof(DYNAMIC_TIME_ZONE_INFORMATION, DaylightName)` (x64 bytes).
-pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int = 88
+pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int32 = 88
+
 ///|
 /// `offsetof(DYNAMIC_TIME_ZONE_INFORMATION, DaylightDate)` (x64 bytes).
-pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_DaylightDate : Int = 152
+pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_DaylightDate : Int32 = 152
+
 ///|
 /// `offsetof(DYNAMIC_TIME_ZONE_INFORMATION, DaylightBias)` (x64 bytes).
-pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_DaylightBias : Int = 168
+pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_DaylightBias : Int32 = 168
+
 ///|
 /// `offsetof(DYNAMIC_TIME_ZONE_INFORMATION, TimeZoneKeyName)` (x64 bytes).
-pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int = 172
+pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int32 = 172
+
 ///|
 /// `offsetof(DYNAMIC_TIME_ZONE_INFORMATION, DynamicDaylightTimeDisabled)` (x64 bytes).
-pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_DynamicDaylightTimeDisabled : Int = 428
+pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_DynamicDaylightTimeDisabled : Int32 = 428
+
 ///|
 /// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwLowDateTime : Int = 0
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
 ///|
 /// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
-pub const OFF_FILETIME_dwHighDateTime : Int = 4
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
 ///|
 /// `offsetof(SYSTEMTIME, wYear)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wYear : Int = 0
+pub const OFF_SYSTEMTIME_wYear : Int32 = 0
+
 ///|
 /// `offsetof(SYSTEMTIME, wMonth)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMonth : Int = 2
+pub const OFF_SYSTEMTIME_wMonth : Int32 = 2
+
 ///|
 /// `offsetof(SYSTEMTIME, wDayOfWeek)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wDayOfWeek : Int = 4
+pub const OFF_SYSTEMTIME_wDayOfWeek : Int32 = 4
+
 ///|
 /// `offsetof(SYSTEMTIME, wDay)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wDay : Int = 6
+pub const OFF_SYSTEMTIME_wDay : Int32 = 6
+
 ///|
 /// `offsetof(SYSTEMTIME, wHour)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wHour : Int = 8
+pub const OFF_SYSTEMTIME_wHour : Int32 = 8
+
 ///|
 /// `offsetof(SYSTEMTIME, wMinute)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMinute : Int = 10
+pub const OFF_SYSTEMTIME_wMinute : Int32 = 10
+
 ///|
 /// `offsetof(SYSTEMTIME, wSecond)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wSecond : Int = 12
+pub const OFF_SYSTEMTIME_wSecond : Int32 = 12
+
 ///|
 /// `offsetof(SYSTEMTIME, wMilliseconds)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
+pub const OFF_SYSTEMTIME_wMilliseconds : Int32 = 14
+
 ///|
 /// `offsetof(TIME_ZONE_INFORMATION, Bias)` (x64 bytes).
-pub const OFF_TIME_ZONE_INFORMATION_Bias : Int = 0
+pub const OFF_TIME_ZONE_INFORMATION_Bias : Int32 = 0
+
 ///|
 /// `offsetof(TIME_ZONE_INFORMATION, StandardName)` (x64 bytes).
-pub const OFF_TIME_ZONE_INFORMATION_StandardName : Int = 4
+pub const OFF_TIME_ZONE_INFORMATION_StandardName : Int32 = 4
+
 ///|
 /// `offsetof(TIME_ZONE_INFORMATION, StandardDate)` (x64 bytes).
-pub const OFF_TIME_ZONE_INFORMATION_StandardDate : Int = 68
+pub const OFF_TIME_ZONE_INFORMATION_StandardDate : Int32 = 68
+
 ///|
 /// `offsetof(TIME_ZONE_INFORMATION, StandardBias)` (x64 bytes).
-pub const OFF_TIME_ZONE_INFORMATION_StandardBias : Int = 84
+pub const OFF_TIME_ZONE_INFORMATION_StandardBias : Int32 = 84
+
 ///|
 /// `offsetof(TIME_ZONE_INFORMATION, DaylightName)` (x64 bytes).
-pub const OFF_TIME_ZONE_INFORMATION_DaylightName : Int = 88
+pub const OFF_TIME_ZONE_INFORMATION_DaylightName : Int32 = 88
+
 ///|
 /// `offsetof(TIME_ZONE_INFORMATION, DaylightDate)` (x64 bytes).
-pub const OFF_TIME_ZONE_INFORMATION_DaylightDate : Int = 152
+pub const OFF_TIME_ZONE_INFORMATION_DaylightDate : Int32 = 152
+
 ///|
 /// `offsetof(TIME_ZONE_INFORMATION, DaylightBias)` (x64 bytes).
-pub const OFF_TIME_ZONE_INFORMATION_DaylightBias : Int = 168
+pub const OFF_TIME_ZONE_INFORMATION_DaylightBias : Int32 = 168
 
 ///|
 /// Fixed inline array length of `DYNAMIC_TIME_ZONE_INFORMATION.DaylightName`.
-pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int = 32
+pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int32 = 32
+
 ///|
 /// Element byte size of `DYNAMIC_TIME_ZONE_INFORMATION.DaylightName`.
-pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int = 2
+pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int32 = 2
+
 ///|
 /// Fixed inline array length of `DYNAMIC_TIME_ZONE_INFORMATION.StandardName`.
-pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int = 32
+pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int32 = 32
+
 ///|
 /// Element byte size of `DYNAMIC_TIME_ZONE_INFORMATION.StandardName`.
-pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int = 2
+pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int32 = 2
+
 ///|
 /// Fixed inline array length of `DYNAMIC_TIME_ZONE_INFORMATION.TimeZoneKeyName`.
-pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int = 128
+pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int32 = 128
+
 ///|
 /// Element byte size of `DYNAMIC_TIME_ZONE_INFORMATION.TimeZoneKeyName`.
-pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int = 2
+pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int32 = 2
+
 ///|
 /// Fixed inline array length of `TIME_ZONE_INFORMATION.DaylightName`.
-pub const LEN_TIME_ZONE_INFORMATION_DaylightName : Int = 32
+pub const LEN_TIME_ZONE_INFORMATION_DaylightName : Int32 = 32
+
 ///|
 /// Element byte size of `TIME_ZONE_INFORMATION.DaylightName`.
-pub const ELEM_SIZE_TIME_ZONE_INFORMATION_DaylightName : Int = 2
+pub const ELEM_SIZE_TIME_ZONE_INFORMATION_DaylightName : Int32 = 2
+
 ///|
 /// Fixed inline array length of `TIME_ZONE_INFORMATION.StandardName`.
-pub const LEN_TIME_ZONE_INFORMATION_StandardName : Int = 32
+pub const LEN_TIME_ZONE_INFORMATION_StandardName : Int32 = 32
+
 ///|
 /// Element byte size of `TIME_ZONE_INFORMATION.StandardName`.
-pub const ELEM_SIZE_TIME_ZONE_INFORMATION_StandardName : Int = 2
+pub const ELEM_SIZE_TIME_ZONE_INFORMATION_StandardName : Int32 = 2
 
 ///|
 /// Win32 API `EnumDynamicTimeZoneInformation` (`ADVAPI32.dll`).
@@ -143,7 +180,10 @@ pub const ELEM_SIZE_TIME_ZONE_INFORMATION_StandardName : Int = 2
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-enumdynamictimezoneinformation>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information)
-pub extern "C" fn enum_dynamic_time_zone_information(dw_index : UInt32, lp_time_zone_information : Bytes) -> UInt32 = "EnumDynamicTimeZoneInformation"
+pub extern "C" fn enum_dynamic_time_zone_information(
+  dw_index : UInt32,
+  lp_time_zone_information : Bytes,
+) -> UInt32 = "EnumDynamicTimeZoneInformation"
 
 ///|
 /// Win32 API `FileTimeToSystemTime` (`KERNEL32.dll`).
@@ -153,7 +193,10 @@ pub extern "C" fn enum_dynamic_time_zone_information(dw_index : UInt32, lp_time_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime>
 #cfg(platform="windows")
 #borrow(lp_file_time, lp_system_time)
-pub extern "C" fn file_time_to_system_time_sys(lp_file_time : Bytes, lp_system_time : Bytes) -> Int32 = "FileTimeToSystemTime"
+pub extern "C" fn file_time_to_system_time_sys(
+  lp_file_time : Bytes,
+  lp_system_time : Bytes,
+) -> Int32 = "FileTimeToSystemTime"
 
 ///|
 /// Win32 API `GetDynamicTimeZoneInformation` (`KERNEL32.dll`).
@@ -162,7 +205,9 @@ pub extern "C" fn file_time_to_system_time_sys(lp_file_time : Bytes, lp_system_t
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-getdynamictimezoneinformation>
 #cfg(platform="windows")
 #borrow(p_time_zone_information)
-pub extern "C" fn get_dynamic_time_zone_information(p_time_zone_information : Bytes) -> UInt32 = "GetDynamicTimeZoneInformation"
+pub extern "C" fn get_dynamic_time_zone_information(
+  p_time_zone_information : Bytes,
+) -> UInt32 = "GetDynamicTimeZoneInformation"
 
 ///|
 /// Win32 API `GetDynamicTimeZoneInformationEffectiveYears` (`ADVAPI32.dll`).
@@ -173,7 +218,11 @@ pub extern "C" fn get_dynamic_time_zone_information(p_time_zone_information : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-getdynamictimezoneinformationeffectiveyears>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information, first_year, last_year)
-pub extern "C" fn get_dynamic_time_zone_information_effective_years(lp_time_zone_information : Bytes, first_year : Bytes, last_year : Bytes) -> UInt32 = "GetDynamicTimeZoneInformationEffectiveYears"
+pub extern "C" fn get_dynamic_time_zone_information_effective_years(
+  lp_time_zone_information : Bytes,
+  first_year : Bytes,
+  last_year : Bytes,
+) -> UInt32 = "GetDynamicTimeZoneInformationEffectiveYears"
 
 ///|
 /// Win32 API `GetTimeZoneInformation` (`KERNEL32.dll`).
@@ -182,7 +231,9 @@ pub extern "C" fn get_dynamic_time_zone_information_effective_years(lp_time_zone
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-gettimezoneinformation>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information)
-pub extern "C" fn get_time_zone_information(lp_time_zone_information : Bytes) -> UInt32 = "GetTimeZoneInformation"
+pub extern "C" fn get_time_zone_information(
+  lp_time_zone_information : Bytes,
+) -> UInt32 = "GetTimeZoneInformation"
 
 ///|
 /// Win32 API `GetTimeZoneInformationForYear` (`KERNEL32.dll`).
@@ -192,7 +243,11 @@ pub extern "C" fn get_time_zone_information(lp_time_zone_information : Bytes) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-gettimezoneinformationforyear>
 #cfg(platform="windows")
 #borrow(ptzi)
-pub extern "C" fn get_time_zone_information_for_year(w_year : UInt16, pdtzi : UInt64, ptzi : Bytes) -> Int32 = "GetTimeZoneInformationForYear"
+pub extern "C" fn get_time_zone_information_for_year(
+  w_year : UInt16,
+  pdtzi : UInt64,
+  ptzi : Bytes,
+) -> Int32 = "GetTimeZoneInformationForYear"
 
 ///|
 /// Win32 API `LocalFileTimeToLocalSystemTime` (`KERNEL32.dll`).
@@ -201,7 +256,11 @@ pub extern "C" fn get_time_zone_information_for_year(w_year : UInt16, pdtzi : UI
 /// - `local_system_time`: `*SYSTEMTIME` (buffer)
 #cfg(platform="windows")
 #borrow(local_file_time, local_system_time)
-pub extern "C" fn local_file_time_to_local_system_time(time_zone_information : UInt64, local_file_time : Bytes, local_system_time : Bytes) -> Int32 = "LocalFileTimeToLocalSystemTime"
+pub extern "C" fn local_file_time_to_local_system_time(
+  time_zone_information : UInt64,
+  local_file_time : Bytes,
+  local_system_time : Bytes,
+) -> Int32 = "LocalFileTimeToLocalSystemTime"
 
 ///|
 /// Win32 API `LocalSystemTimeToLocalFileTime` (`KERNEL32.dll`).
@@ -210,7 +269,11 @@ pub extern "C" fn local_file_time_to_local_system_time(time_zone_information : U
 /// - `local_file_time`: `*FILETIME` (buffer)
 #cfg(platform="windows")
 #borrow(local_system_time, local_file_time)
-pub extern "C" fn local_system_time_to_local_file_time(time_zone_information : UInt64, local_system_time : Bytes, local_file_time : Bytes) -> Int32 = "LocalSystemTimeToLocalFileTime"
+pub extern "C" fn local_system_time_to_local_file_time(
+  time_zone_information : UInt64,
+  local_system_time : Bytes,
+  local_file_time : Bytes,
+) -> Int32 = "LocalSystemTimeToLocalFileTime"
 
 ///|
 /// Win32 API `SetDynamicTimeZoneInformation` (`KERNEL32.dll`).
@@ -219,7 +282,9 @@ pub extern "C" fn local_system_time_to_local_file_time(time_zone_information : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-setdynamictimezoneinformation>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information)
-pub extern "C" fn set_dynamic_time_zone_information(lp_time_zone_information : Bytes) -> Int32 = "SetDynamicTimeZoneInformation"
+pub extern "C" fn set_dynamic_time_zone_information(
+  lp_time_zone_information : Bytes,
+) -> Int32 = "SetDynamicTimeZoneInformation"
 
 ///|
 /// Win32 API `SetTimeZoneInformation` (`KERNEL32.dll`).
@@ -228,7 +293,9 @@ pub extern "C" fn set_dynamic_time_zone_information(lp_time_zone_information : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-settimezoneinformation>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information)
-pub extern "C" fn set_time_zone_information(lp_time_zone_information : Bytes) -> Int32 = "SetTimeZoneInformation"
+pub extern "C" fn set_time_zone_information(
+  lp_time_zone_information : Bytes,
+) -> Int32 = "SetTimeZoneInformation"
 
 ///|
 /// Win32 API `SystemTimeToFileTime` (`KERNEL32.dll`).
@@ -238,7 +305,10 @@ pub extern "C" fn set_time_zone_information(lp_time_zone_information : Bytes) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetofiletime>
 #cfg(platform="windows")
 #borrow(lp_system_time, lp_file_time)
-pub extern "C" fn system_time_to_file_time_sys(lp_system_time : Bytes, lp_file_time : Bytes) -> Int32 = "SystemTimeToFileTime"
+pub extern "C" fn system_time_to_file_time_sys(
+  lp_system_time : Bytes,
+  lp_file_time : Bytes,
+) -> Int32 = "SystemTimeToFileTime"
 
 ///|
 /// Win32 API `SystemTimeToTzSpecificLocalTime` (`KERNEL32.dll`).
@@ -249,7 +319,11 @@ pub extern "C" fn system_time_to_file_time_sys(lp_system_time : Bytes, lp_file_t
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetotzspecificlocaltime>
 #cfg(platform="windows")
 #borrow(lp_universal_time, lp_local_time)
-pub extern "C" fn system_time_to_tz_specific_local_time(lp_time_zone_information : UInt64, lp_universal_time : Bytes, lp_local_time : Bytes) -> Int32 = "SystemTimeToTzSpecificLocalTime"
+pub extern "C" fn system_time_to_tz_specific_local_time(
+  lp_time_zone_information : UInt64,
+  lp_universal_time : Bytes,
+  lp_local_time : Bytes,
+) -> Int32 = "SystemTimeToTzSpecificLocalTime"
 
 ///|
 /// Win32 API `SystemTimeToTzSpecificLocalTimeEx` (`KERNEL32.dll`).
@@ -260,7 +334,11 @@ pub extern "C" fn system_time_to_tz_specific_local_time(lp_time_zone_information
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetotzspecificlocaltimeex>
 #cfg(platform="windows")
 #borrow(lp_universal_time, lp_local_time)
-pub extern "C" fn system_time_to_tz_specific_local_time_ex(lp_time_zone_information : UInt64, lp_universal_time : Bytes, lp_local_time : Bytes) -> Int32 = "SystemTimeToTzSpecificLocalTimeEx"
+pub extern "C" fn system_time_to_tz_specific_local_time_ex(
+  lp_time_zone_information : UInt64,
+  lp_universal_time : Bytes,
+  lp_local_time : Bytes,
+) -> Int32 = "SystemTimeToTzSpecificLocalTimeEx"
 
 ///|
 /// Win32 API `TzSpecificLocalTimeToSystemTime` (`KERNEL32.dll`).
@@ -271,7 +349,11 @@ pub extern "C" fn system_time_to_tz_specific_local_time_ex(lp_time_zone_informat
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-tzspecificlocaltimetosystemtime>
 #cfg(platform="windows")
 #borrow(lp_local_time, lp_universal_time)
-pub extern "C" fn tz_specific_local_time_to_system_time(lp_time_zone_information : UInt64, lp_local_time : Bytes, lp_universal_time : Bytes) -> Int32 = "TzSpecificLocalTimeToSystemTime"
+pub extern "C" fn tz_specific_local_time_to_system_time(
+  lp_time_zone_information : UInt64,
+  lp_local_time : Bytes,
+  lp_universal_time : Bytes,
+) -> Int32 = "TzSpecificLocalTimeToSystemTime"
 
 ///|
 /// `FileTimeToSystemTime` (`KERNEL32.dll`), idiomatic form of the raw `file_time_to_system_time_sys`.
@@ -280,13 +362,21 @@ pub extern "C" fn tz_specific_local_time_to_system_time(lp_time_zone_information
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime>
 #cfg(platform="windows")
-pub fn file_time_to_system_time(file_time : Bytes, system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(file_time_to_system_time_sys(file_time, system_time))
+pub fn file_time_to_system_time(
+  file_time : Bytes,
+  system_time : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    file_time_to_system_time_sys(file_time, system_time),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn file_time_to_system_time(file_time : Bytes, system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn file_time_to_system_time(
+  file_time : Bytes,
+  system_time : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(file_time)
   ignore(system_time)
   @Win32Runtime.raise_not_implemented()
@@ -299,15 +389,22 @@ pub fn file_time_to_system_time(file_time : Bytes, system_time : Bytes) -> Unit 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetofiletime>
 #cfg(platform="windows")
-pub fn system_time_to_file_time(system_time : Bytes, file_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(system_time_to_file_time_sys(system_time, file_time))
+pub fn system_time_to_file_time(
+  system_time : Bytes,
+  file_time : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    system_time_to_file_time_sys(system_time, file_time),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn system_time_to_file_time(system_time : Bytes, file_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn system_time_to_file_time(
+  system_time : Bytes,
+  file_time : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(system_time)
   ignore(file_time)
   @Win32Runtime.raise_not_implemented()
 }
-

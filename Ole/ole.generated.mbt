@@ -9,105 +9,135 @@ pub const WIN32_PACKAGE : String = "Ole"
 /// `sizeof(FORMATETC)` (x64 bytes).
 /// Represents a generalized clipboard format.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-formatetc>
-pub const SIZEOF_FORMATETC : Int = 32
+pub const SIZEOF_FORMATETC : Int32 = 32
+
 ///|
 /// `sizeof(POINTL)` (x64 bytes).
 /// The POINTL structure defines the x- and y-coordinates of a point.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-pointl>
-pub const SIZEOF_POINTL : Int = 8
+pub const SIZEOF_POINTL : Int32 = 8
+
 ///|
 /// `sizeof(STATSTG)` (x64 bytes).
 /// Contains statistical data about an open storage, stream, or byte-array object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-statstg>
-pub const SIZEOF_STATSTG : Int = 80
+pub const SIZEOF_STATSTG : Int32 = 80
+
 ///|
 /// `sizeof(STGMEDIUM)` (x64 bytes).
-pub const SIZEOF_STGMEDIUM : Int = 24
+pub const SIZEOF_STGMEDIUM : Int32 = 24
 
 ///|
 /// `offsetof(FORMATETC, cfFormat)` (x64 bytes).
-pub const OFF_FORMATETC_cfFormat : Int = 0
+pub const OFF_FORMATETC_cfFormat : Int32 = 0
+
 ///|
 /// `offsetof(FORMATETC, ptd)` (x64 bytes).
-pub const OFF_FORMATETC_ptd : Int = 8
+pub const OFF_FORMATETC_ptd : Int32 = 8
+
 ///|
 /// `offsetof(FORMATETC, dwAspect)` (x64 bytes).
-pub const OFF_FORMATETC_dwAspect : Int = 16
+pub const OFF_FORMATETC_dwAspect : Int32 = 16
+
 ///|
 /// `offsetof(FORMATETC, lindex)` (x64 bytes).
-pub const OFF_FORMATETC_lindex : Int = 20
+pub const OFF_FORMATETC_lindex : Int32 = 20
+
 ///|
 /// `offsetof(FORMATETC, tymed)` (x64 bytes).
-pub const OFF_FORMATETC_tymed : Int = 24
+pub const OFF_FORMATETC_tymed : Int32 = 24
+
 ///|
 /// `offsetof(POINTL, x)` (x64 bytes).
-pub const OFF_POINTL_x : Int = 0
+pub const OFF_POINTL_x : Int32 = 0
+
 ///|
 /// `offsetof(POINTL, y)` (x64 bytes).
-pub const OFF_POINTL_y : Int = 4
+pub const OFF_POINTL_y : Int32 = 4
+
 ///|
 /// `offsetof(STATSTG, pwcsName)` (x64 bytes).
-pub const OFF_STATSTG_pwcsName : Int = 0
+pub const OFF_STATSTG_pwcsName : Int32 = 0
+
 ///|
 /// `offsetof(STATSTG, type)` (x64 bytes).
-pub const OFF_STATSTG_type : Int = 8
+pub const OFF_STATSTG_type : Int32 = 8
+
 ///|
 /// `offsetof(STATSTG, cbSize)` (x64 bytes).
-pub const OFF_STATSTG_cbSize : Int = 16
+pub const OFF_STATSTG_cbSize : Int32 = 16
+
 ///|
 /// `offsetof(STATSTG, mtime)` (x64 bytes).
-pub const OFF_STATSTG_mtime : Int = 24
+pub const OFF_STATSTG_mtime : Int32 = 24
+
 ///|
 /// `offsetof(STATSTG, ctime)` (x64 bytes).
-pub const OFF_STATSTG_ctime : Int = 32
+pub const OFF_STATSTG_ctime : Int32 = 32
+
 ///|
 /// `offsetof(STATSTG, atime)` (x64 bytes).
-pub const OFF_STATSTG_atime : Int = 40
+pub const OFF_STATSTG_atime : Int32 = 40
+
 ///|
 /// `offsetof(STATSTG, grfMode)` (x64 bytes).
-pub const OFF_STATSTG_grfMode : Int = 48
+pub const OFF_STATSTG_grfMode : Int32 = 48
+
 ///|
 /// `offsetof(STATSTG, grfLocksSupported)` (x64 bytes).
-pub const OFF_STATSTG_grfLocksSupported : Int = 52
+pub const OFF_STATSTG_grfLocksSupported : Int32 = 52
+
 ///|
 /// `offsetof(STATSTG, clsid)` (x64 bytes).
-pub const OFF_STATSTG_clsid : Int = 56
+pub const OFF_STATSTG_clsid : Int32 = 56
+
 ///|
 /// `offsetof(STATSTG, grfStateBits)` (x64 bytes).
-pub const OFF_STATSTG_grfStateBits : Int = 72
+pub const OFF_STATSTG_grfStateBits : Int32 = 72
+
 ///|
 /// `offsetof(STATSTG, reserved)` (x64 bytes).
-pub const OFF_STATSTG_reserved : Int = 76
+pub const OFF_STATSTG_reserved : Int32 = 76
+
 ///|
 /// `offsetof(STGMEDIUM, tymed)` (x64 bytes).
-pub const OFF_STGMEDIUM_tymed : Int = 0
+pub const OFF_STGMEDIUM_tymed : Int32 = 0
+
 ///|
 /// `offsetof(STGMEDIUM, hBitmap)` (x64 bytes).
-pub const OFF_STGMEDIUM_hBitmap : Int = 8
+pub const OFF_STGMEDIUM_hBitmap : Int32 = 8
+
 ///|
 /// `offsetof(STGMEDIUM, hEnhMetaFile)` (x64 bytes).
-pub const OFF_STGMEDIUM_hEnhMetaFile : Int = 8
+pub const OFF_STGMEDIUM_hEnhMetaFile : Int32 = 8
+
 ///|
 /// `offsetof(STGMEDIUM, hGlobal)` (x64 bytes).
-pub const OFF_STGMEDIUM_hGlobal : Int = 8
+pub const OFF_STGMEDIUM_hGlobal : Int32 = 8
+
 ///|
 /// `offsetof(STGMEDIUM, hMetaFilePict)` (x64 bytes).
-pub const OFF_STGMEDIUM_hMetaFilePict : Int = 8
+pub const OFF_STGMEDIUM_hMetaFilePict : Int32 = 8
+
 ///|
 /// `offsetof(STGMEDIUM, lpszFileName)` (x64 bytes).
-pub const OFF_STGMEDIUM_lpszFileName : Int = 8
+pub const OFF_STGMEDIUM_lpszFileName : Int32 = 8
+
 ///|
 /// `offsetof(STGMEDIUM, pstg)` (x64 bytes).
-pub const OFF_STGMEDIUM_pstg : Int = 8
+pub const OFF_STGMEDIUM_pstg : Int32 = 8
+
 ///|
 /// `offsetof(STGMEDIUM, pstm)` (x64 bytes).
-pub const OFF_STGMEDIUM_pstm : Int = 8
+pub const OFF_STGMEDIUM_pstm : Int32 = 8
+
 ///|
 /// `offsetof(STGMEDIUM, u)` (x64 bytes).
-pub const OFF_STGMEDIUM_u : Int = 8
+pub const OFF_STGMEDIUM_u : Int32 = 8
+
 ///|
 /// `offsetof(STGMEDIUM, pUnkForRelease)` (x64 bytes).
-pub const OFF_STGMEDIUM_pUnkForRelease : Int = 16
+pub const OFF_STGMEDIUM_pUnkForRelease : Int32 = 16
 
 ///|
 /// Typed Win32 struct `FORMATETC` (32 bytes, x64 layout).
@@ -120,23 +150,20 @@ pub(all) struct FORMATETC {
 }
 
 ///|
-pub fn FORMATETC::size() -> Int {
+pub fn FORMATETC::size() -> Int32 {
   32
 }
 
 ///|
 pub fn FORMATETC::zero() -> FORMATETC {
-  {
-    cf_format: (0 : UInt16),
-    ptd: 0UL,
-    dw_aspect: 0U,
-    lindex: 0,
-    tymed: 0U,
-  }
+  { cf_format: (0 : UInt16), ptd: 0UL, dw_aspect: 0U, lindex: 0, tymed: 0U, }
 }
 
 ///|
-pub fn FORMATETC::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> FORMATETC {
+pub fn FORMATETC::from_fixed(
+  b : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> FORMATETC {
   {
     cf_format: @Win32Runtime.read_u16_le_fixed(b, off),
     ptd: @Win32Runtime.read_u64_le_fixed(b, off + 8),
@@ -147,13 +174,23 @@ pub fn FORMATETC::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> FORMATETC 
 }
 
 ///|
-pub fn FORMATETC::from_buf(b : Bytes, off? : Int = 0) -> FORMATETC {
-  let tmp = FixedArray::makei(32, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn FORMATETC::from_buf(b : Bytes, off~ : Int32 = 0) -> FORMATETC {
+  let tmp = FixedArray::makei(32, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   FORMATETC::from_fixed(tmp)
 }
 
 ///|
-pub fn FORMATETC::to_buf(self : FORMATETC, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn FORMATETC::to_buf(
+  self : FORMATETC,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_u16_le(buf, off, self.cf_format)
   @Win32Runtime.write_u64_le(buf, off + 8, self.ptd)
   @Win32Runtime.write_u32_le(buf, off + 16, self.dw_aspect)
@@ -176,20 +213,17 @@ pub(all) struct POINTL {
 }
 
 ///|
-pub fn POINTL::size() -> Int {
+pub fn POINTL::size() -> Int32 {
   8
 }
 
 ///|
 pub fn POINTL::zero() -> POINTL {
-  {
-    x: 0,
-    y: 0,
-  }
+  { x: 0, y: 0, }
 }
 
 ///|
-pub fn POINTL::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> POINTL {
+pub fn POINTL::from_fixed(b : FixedArray[Byte], off~ : Int32 = 0) -> POINTL {
   {
     x: @Win32Runtime.read_i32_le_fixed(b, off),
     y: @Win32Runtime.read_i32_le_fixed(b, off + 4),
@@ -197,13 +231,23 @@ pub fn POINTL::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> POINTL {
 }
 
 ///|
-pub fn POINTL::from_buf(b : Bytes, off? : Int = 0) -> POINTL {
-  let tmp = FixedArray::makei(8, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+pub fn POINTL::from_buf(b : Bytes, off~ : Int32 = 0) -> POINTL {
+  let tmp = FixedArray::makei(8, i => {
+    if off + i < b.length() {
+      b[off + i]
+    } else {
+      b'\x00'
+    }
+  })
   POINTL::from_fixed(tmp)
 }
 
 ///|
-pub fn POINTL::to_buf(self : POINTL, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+pub fn POINTL::to_buf(
+  self : POINTL,
+  buf : FixedArray[Byte],
+  off~ : Int32 = 0,
+) -> Unit {
   @Win32Runtime.write_i32_le(buf, off, self.x)
   @Win32Runtime.write_i32_le(buf, off + 4, self.y)
 }
@@ -218,69 +262,91 @@ pub fn POINTL::to_bytes(self : POINTL) -> Bytes {
 ///|
 /// Win32 constant `DATADIR_GET`.
 pub const DATADIR_GET : Int32 = 1
+
 ///|
 /// Win32 constant `DATADIR_SET`.
 pub const DATADIR_SET : Int32 = 2
+
 ///|
 /// Win32 constant `DROPEFFECT_COPY`.
 pub const DROPEFFECT_COPY : UInt32 = 1U
+
 ///|
 /// Win32 constant `DROPEFFECT_LINK`.
 pub const DROPEFFECT_LINK : UInt32 = 4U
+
 ///|
 /// Win32 constant `DROPEFFECT_MOVE`.
 pub const DROPEFFECT_MOVE : UInt32 = 2U
+
 ///|
 /// Win32 constant `DROPEFFECT_NONE`.
 pub const DROPEFFECT_NONE : UInt32 = 0U
+
 ///|
 /// Win32 constant `DROPEFFECT_SCROLL`.
 pub const DROPEFFECT_SCROLL : UInt32 = 2147483648U
+
 ///|
 /// Win32 constant `STATFLAG_DEFAULT`.
 pub const STATFLAG_DEFAULT : Int32 = 0
+
 ///|
 /// Win32 constant `STATFLAG_NONAME`.
 pub const STATFLAG_NONAME : Int32 = 1
+
 ///|
 /// Win32 constant `STATFLAG_NOOPEN`.
 pub const STATFLAG_NOOPEN : Int32 = 2
+
 ///|
 /// Win32 constant `STGC_CONSOLIDATE`.
 pub const STGC_CONSOLIDATE : Int32 = 8
+
 ///|
 /// Win32 constant `STGC_DANGEROUSLYCOMMITMERELYTODISKCACHE`.
 pub const STGC_DANGEROUSLYCOMMITMERELYTODISKCACHE : Int32 = 4
+
 ///|
 /// Win32 constant `STGC_DEFAULT`.
 pub const STGC_DEFAULT : Int32 = 0
+
 ///|
 /// Win32 constant `STGC_ONLYIFCURRENT`.
 pub const STGC_ONLYIFCURRENT : Int32 = 2
+
 ///|
 /// Win32 constant `STGC_OVERWRITE`.
 pub const STGC_OVERWRITE : Int32 = 1
+
 ///|
 /// Win32 constant `TYMED_ENHMF`.
 pub const TYMED_ENHMF : Int32 = 64
+
 ///|
 /// Win32 constant `TYMED_FILE`.
 pub const TYMED_FILE : Int32 = 2
+
 ///|
 /// Win32 constant `TYMED_GDI`.
 pub const TYMED_GDI : Int32 = 16
+
 ///|
 /// Win32 constant `TYMED_HGLOBAL`.
 pub const TYMED_HGLOBAL : Int32 = 1
+
 ///|
 /// Win32 constant `TYMED_ISTORAGE`.
 pub const TYMED_ISTORAGE : Int32 = 8
+
 ///|
 /// Win32 constant `TYMED_ISTREAM`.
 pub const TYMED_ISTREAM : Int32 = 4
+
 ///|
 /// Win32 constant `TYMED_MFPICT`.
 pub const TYMED_MFPICT : Int32 = 32
+
 ///|
 /// Win32 constant `TYMED_NULL`.
 pub const TYMED_NULL : Int32 = 0
@@ -293,7 +359,11 @@ pub const TYMED_NULL : Int32 = 0
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-createstreamonhglobal>
 #cfg(platform="windows")
 #borrow(ppstm)
-pub extern "C" fn create_stream_on_h_global(h_global : UInt64, f_delete_on_release : Int32, ppstm : Bytes) -> Int32 = "CreateStreamOnHGlobal"
+pub extern "C" fn create_stream_on_h_global(
+  h_global : UInt64,
+  f_delete_on_release : Int32,
+  ppstm : Bytes,
+) -> Int32 = "CreateStreamOnHGlobal"
 
 ///|
 /// Win32 API `DoDragDrop` (`OLE32.dll`).
@@ -303,7 +373,12 @@ pub extern "C" fn create_stream_on_h_global(h_global : UInt64, f_delete_on_relea
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(pdw_effect)
-pub extern "C" fn do_drag_drop_sys(p_data_obj : UInt64, p_drop_source : UInt64, dw_ok_effects : UInt32, pdw_effect : Bytes) -> Int32 = "win32_nogil_Ole_DoDragDrop"
+pub extern "C" fn do_drag_drop_sys(
+  p_data_obj : UInt64,
+  p_drop_source : UInt64,
+  dw_ok_effects : UInt32,
+  pdw_effect : Bytes,
+) -> Int32 = "win32_nogil_Ole_DoDragDrop"
 
 ///|
 /// Win32 API `GetHGlobalFromStream` (`OLE32.dll`).
@@ -312,7 +387,10 @@ pub extern "C" fn do_drag_drop_sys(p_data_obj : UInt64, p_drop_source : UInt64, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-gethglobalfromstream>
 #cfg(platform="windows")
 #borrow(phglobal)
-pub extern "C" fn get_h_global_from_stream(pstm : UInt64, phglobal : Bytes) -> Int32 = "GetHGlobalFromStream"
+pub extern "C" fn get_h_global_from_stream(
+  pstm : UInt64,
+  phglobal : Bytes,
+) -> Int32 = "GetHGlobalFromStream"
 
 ///|
 /// Win32 API `OleInitialize` (`OLE32.dll`).
@@ -334,7 +412,10 @@ pub extern "C" fn ole_uninitialize_sys() -> Unit = "OleUninitialize"
 /// Registers the specified window as one that can be the target of an OLE drag-and-drop operation and specifies the IDropTarget instance to use for drop operations.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-registerdragdrop>
 #cfg(platform="windows")
-pub extern "C" fn register_drag_drop_sys(hwnd : UInt64, p_drop_target : UInt64) -> Int32 = "RegisterDragDrop"
+pub extern "C" fn register_drag_drop_sys(
+  hwnd : UInt64,
+  p_drop_target : UInt64,
+) -> Int32 = "RegisterDragDrop"
 
 ///|
 /// Win32 API `ReleaseStgMedium` (`OLE32.dll`).
@@ -356,17 +437,8 @@ pub extern "C" fn revoke_drag_drop_sys(hwnd : UInt64) -> Int32 = "RevokeDragDrop
 /// `IID_IDataObject` = `{0000010e-0000-0000-c000-000000000046}`.
 pub fn iid_i_data_object() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x0000010EU,
-    0x0000,
-    0x0000,
-    b'\xC0',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x46',
+    0x0000010EU, 0x0000, 0x0000, b'\xC0', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00',
+    b'\x00', b'\x46',
   )
 }
 
@@ -417,17 +489,19 @@ pub fn IDataObject::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDataObject`.
-pub fn IDataObject::query(obj : @Win32Runtime.ComPtr) -> IDataObject raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDataObject raise @Win32Runtime.Win32Failure {
   IDataObject(obj.query_interface(IDataObject::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDataObject with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDataObject with fn com_iid(_) {
   IDataObject::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDataObject with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDataObject with fn com_from_ptr(p) {
   IDataObject::from_com_ptr(p)
 }
 
@@ -436,54 +510,67 @@ pub impl @Win32Runtime.ComInterface for IDataObject with com_from_ptr(p) {
 pub extend IDataObject with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDataObject with iid() {
+pub impl @Win32Runtime.IsComInterface for IDataObject with fn iid() {
   IDataObject::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDataObject with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDataObject with fn from_com_ptr(p) {
   IDataObject::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDataObject with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDataObject with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDataObject with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDataObject with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDataObject::query_interface(self : IDataObject, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::query_interface(
+  self : IDataObject,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDataObject::cast(self : IDataObject) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDataObject::cast(
+  self : IDataObject,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDataObject::query_as(self : IDataObject) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDataObject::query_as(
+  self : IDataObject,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDataObject::cast_as(self : IDataObject) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDataObject::cast_as(
+  self : IDataObject,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IDataObject::QueryInterface`
-pub fn IDataObject::query_interface_v0(self : IDataObject, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDataObject::query_interface_v0(
+  self : IDataObject,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -499,66 +586,106 @@ pub fn IDataObject::add_ref(self : IDataObject) -> UInt32 {
 /// vtable[3]: `IDataObject::GetData`
 /// Called by a data consumer to obtain data from a source data object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-getdata>
-pub fn IDataObject::get_data(self : IDataObject, pformatetc_in : UInt64, pmedium : UInt64) -> Int32 {
+pub fn IDataObject::get_data(
+  self : IDataObject,
+  pformatetc_in : UInt64,
+  pmedium : UInt64,
+) -> Int32 {
   self.0.call2(3, pformatetc_in, pmedium)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::GetData`.
-pub fn IDataObject::get_data_checked(self : IDataObject, pformatetc_in : FORMATETC, pmedium : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::get_data_checked(
+  self : IDataObject,
+  pformatetc_in : FORMATETC,
+  pmedium : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = pformatetc_in.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.get_data(@Win32Runtime.bytes_ptr(w_in_0), pmedium))
+  @Win32Runtime.check_hresult(
+    self.get_data(@Win32Runtime.bytes_ptr(w_in_0), pmedium),
+  )
 }
 
 ///|
 /// vtable[4]: `IDataObject::GetDataHere`
 /// Called by a data consumer to obtain data from a source data object. This method differs from the GetData method in that the caller must allocate and free the specified storage medium.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-getdatahere>
-pub fn IDataObject::get_data_here(self : IDataObject, pformatetc : UInt64, pmedium : UInt64) -> Int32 {
+pub fn IDataObject::get_data_here(
+  self : IDataObject,
+  pformatetc : UInt64,
+  pmedium : UInt64,
+) -> Int32 {
   self.0.call2(4, pformatetc, pmedium)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::GetDataHere`.
-pub fn IDataObject::get_data_here_checked(self : IDataObject, pformatetc : FORMATETC, pmedium : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::get_data_here_checked(
+  self : IDataObject,
+  pformatetc : FORMATETC,
+  pmedium : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = pformatetc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.get_data_here(@Win32Runtime.bytes_ptr(w_in_0), pmedium))
+  @Win32Runtime.check_hresult(
+    self.get_data_here(@Win32Runtime.bytes_ptr(w_in_0), pmedium),
+  )
 }
 
 ///|
 /// vtable[5]: `IDataObject::QueryGetData`
 /// Determines whether the data object is capable of rendering the data as specified. Objects attempting a paste or drop operation can call this method before calling IDataObject::GetData to get an indication of whether the operation may be successful.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-querygetdata>
-pub fn IDataObject::query_get_data(self : IDataObject, pformatetc : UInt64) -> Int32 {
+pub fn IDataObject::query_get_data(
+  self : IDataObject,
+  pformatetc : UInt64,
+) -> Int32 {
   self.0.call1(5, pformatetc)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::QueryGetData`.
-pub fn IDataObject::query_get_data_checked(self : IDataObject, pformatetc : FORMATETC) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::query_get_data_checked(
+  self : IDataObject,
+  pformatetc : FORMATETC,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = pformatetc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.query_get_data(@Win32Runtime.bytes_ptr(w_in_0)))
+  @Win32Runtime.check_hresult(
+    self.query_get_data(@Win32Runtime.bytes_ptr(w_in_0)),
+  )
 }
 
 ///|
 /// vtable[6]: `IDataObject::GetCanonicalFormatEtc`
 /// Provides a potentially different but logically equivalent FORMATETC structure. You use this method to determine whether two different FORMATETC structures would return the same data, removing the need for duplicate rendering.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-getcanonicalformatetc>
-pub fn IDataObject::get_canonical_format_etc(self : IDataObject, pformatect_in : UInt64, pformatetc_out : UInt64) -> Int32 {
+pub fn IDataObject::get_canonical_format_etc(
+  self : IDataObject,
+  pformatect_in : UInt64,
+  pformatetc_out : UInt64,
+) -> Int32 {
   self.0.call2(6, pformatect_in, pformatetc_out)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::GetCanonicalFormatEtc`.
-pub fn IDataObject::get_canonical_format_etc_checked(self : IDataObject, pformatect_in : FORMATETC) -> FORMATETC raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::get_canonical_format_etc_checked(
+  self : IDataObject,
+  pformatect_in : FORMATETC,
+) -> FORMATETC raise @Win32Runtime.Win32Failure {
   let w_in_0 = pformatect_in.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
   let w_out_0 = FixedArray::make(32, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_canonical_format_etc(@Win32Runtime.bytes_ptr(w_in_0), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.check_hresult(
+    self.get_canonical_format_etc(
+      @Win32Runtime.bytes_ptr(w_in_0),
+      @Win32Runtime.fixed_bytes_ptr(w_out_0),
+    ),
+  )
   FORMATETC::from_fixed(w_out_0)
 }
 
@@ -566,51 +693,100 @@ pub fn IDataObject::get_canonical_format_etc_checked(self : IDataObject, pformat
 /// vtable[7]: `IDataObject::SetData`
 /// Called by an object containing a data source to transfer data to the object that implements this method.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-setdata>
-pub fn IDataObject::set_data(self : IDataObject, pformatetc : UInt64, pmedium : UInt64, f_release : Int32) -> Int32 {
-  self.0.call3(7, pformatetc, pmedium, f_release.to_int64().reinterpret_as_uint64())
+pub fn IDataObject::set_data(
+  self : IDataObject,
+  pformatetc : UInt64,
+  pmedium : UInt64,
+  f_release : Int32,
+) -> Int32 {
+  self.0.call3(
+    7,
+    pformatetc,
+    pmedium,
+    f_release.to_int64().reinterpret_as_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::SetData`.
-pub fn IDataObject::set_data_checked(self : IDataObject, pformatetc : FORMATETC, pmedium : UInt64, f_release : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::set_data_checked(
+  self : IDataObject,
+  pformatetc : FORMATETC,
+  pmedium : UInt64,
+  f_release : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_in_0 = pformatetc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  @Win32Runtime.check_hresult(self.set_data(@Win32Runtime.bytes_ptr(w_in_0), pmedium, if f_release { 1 } else { 0 }))
+  @Win32Runtime.check_hresult(
+    self.set_data(
+      @Win32Runtime.bytes_ptr(w_in_0),
+      pmedium,
+      if f_release {
+        1
+      } else {
+        0
+      },
+    ),
+  )
 }
 
 ///|
 /// vtable[8]: `IDataObject::EnumFormatEtc`
 /// Creates an object to enumerate the formats supported by a data object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-enumformatetc>
-pub fn IDataObject::enum_format_etc(self : IDataObject, dw_direction : UInt32, ppenum_format_etc : UInt64) -> Int32 {
+pub fn IDataObject::enum_format_etc(
+  self : IDataObject,
+  dw_direction : UInt32,
+  ppenum_format_etc : UInt64,
+) -> Int32 {
   self.0.call2(8, dw_direction.to_uint64(), ppenum_format_etc)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::EnumFormatEtc`.
-pub fn IDataObject::enum_format_etc_checked(self : IDataObject, dw_direction : UInt32) -> IEnumFORMATETC raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::enum_format_etc_checked(
+  self : IDataObject,
+  dw_direction : UInt32,
+) -> IEnumFORMATETC raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.enum_format_etc(dw_direction, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IEnumFORMATETC::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IEnumFORMATETC::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
 /// vtable[9]: `IDataObject::DAdvise`
 /// Called by an object supporting an advise sink to create a connection between a data object and the advise sink. This enables the advise sink to be notified of changes in the data of the object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-dadvise>
-pub fn IDataObject::d_advise(self : IDataObject, pformatetc : UInt64, advf : UInt32, p_adv_sink : UInt64, pdw_connection : UInt64) -> Int32 {
+pub fn IDataObject::d_advise(
+  self : IDataObject,
+  pformatetc : UInt64,
+  advf : UInt32,
+  p_adv_sink : UInt64,
+  pdw_connection : UInt64,
+) -> Int32 {
   self.0.call4(9, pformatetc, advf.to_uint64(), p_adv_sink, pdw_connection)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::DAdvise`.
-pub fn IDataObject::d_advise_checked(self : IDataObject, pformatetc : FORMATETC, advf : UInt32, p_adv_sink : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::d_advise_checked(
+  self : IDataObject,
+  pformatetc : FORMATETC,
+  advf : UInt32,
+  p_adv_sink : UInt64,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_in_0 = pformatetc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.d_advise(@Win32Runtime.bytes_ptr(w_in_0), advf, p_adv_sink, w_out_0))
+  @Win32Runtime.check_hresult(
+    self.d_advise(@Win32Runtime.bytes_ptr(w_in_0), advf, p_adv_sink, w_out_0),
+  )
   @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
@@ -618,13 +794,19 @@ pub fn IDataObject::d_advise_checked(self : IDataObject, pformatetc : FORMATETC,
 /// vtable[10]: `IDataObject::DUnadvise`
 /// Destroys a notification connection that had been previously set up.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-dunadvise>
-pub fn IDataObject::d_unadvise(self : IDataObject, dw_connection : UInt32) -> Int32 {
+pub fn IDataObject::d_unadvise(
+  self : IDataObject,
+  dw_connection : UInt32,
+) -> Int32 {
   self.0.call1(10, dw_connection.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::DUnadvise`.
-pub fn IDataObject::d_unadvise_checked(self : IDataObject, dw_connection : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::d_unadvise_checked(
+  self : IDataObject,
+  dw_connection : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.d_unadvise(dw_connection))
 }
 
@@ -632,17 +814,26 @@ pub fn IDataObject::d_unadvise_checked(self : IDataObject, dw_connection : UInt3
 /// vtable[11]: `IDataObject::EnumDAdvise`
 /// Creates an object that can be used to enumerate the current advisory connections.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-enumdadvise>
-pub fn IDataObject::enum_d_advise(self : IDataObject, ppenum_advise : UInt64) -> Int32 {
+pub fn IDataObject::enum_d_advise(
+  self : IDataObject,
+  ppenum_advise : UInt64,
+) -> Int32 {
   self.0.call1(11, ppenum_advise)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::EnumDAdvise`.
-pub fn IDataObject::enum_d_advise_checked(self : IDataObject) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::enum_d_advise_checked(
+  self : IDataObject,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.enum_d_advise(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => p
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -652,17 +843,8 @@ pub extend IDataObject with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDropSource` = `{00000121-0000-0000-c000-000000000046}`.
 pub fn iid_i_drop_source() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x00000121U,
-    0x0000,
-    0x0000,
-    b'\xC0',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x46',
+    0x00000121U, 0x0000, 0x0000, b'\xC0', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00',
+    b'\x00', b'\x46',
   )
 }
 
@@ -713,17 +895,19 @@ pub fn IDropSource::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDropSource`.
-pub fn IDropSource::query(obj : @Win32Runtime.ComPtr) -> IDropSource raise @Win32Runtime.Win32Failure {
+pub fn IDropSource::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDropSource raise @Win32Runtime.Win32Failure {
   IDropSource(obj.query_interface(IDropSource::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDropSource with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDropSource with fn com_iid(_) {
   IDropSource::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDropSource with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDropSource with fn com_from_ptr(p) {
   IDropSource::from_com_ptr(p)
 }
 
@@ -732,54 +916,67 @@ pub impl @Win32Runtime.ComInterface for IDropSource with com_from_ptr(p) {
 pub extend IDropSource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDropSource with iid() {
+pub impl @Win32Runtime.IsComInterface for IDropSource with fn iid() {
   IDropSource::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDropSource with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDropSource with fn from_com_ptr(p) {
   IDropSource::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDropSource with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDropSource with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDropSource with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDropSource with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDropSource::query_interface(self : IDropSource, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDropSource::query_interface(
+  self : IDropSource,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDropSource::cast(self : IDropSource) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDropSource::cast(
+  self : IDropSource,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDropSource::query_as(self : IDropSource) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDropSource::query_as(
+  self : IDropSource,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDropSource::cast_as(self : IDropSource) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDropSource::cast_as(
+  self : IDropSource,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IDropSource::QueryInterface`
-pub fn IDropSource::query_interface_v0(self : IDropSource, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDropSource::query_interface_v0(
+  self : IDropSource,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -795,27 +992,54 @@ pub fn IDropSource::add_ref(self : IDropSource) -> UInt32 {
 /// vtable[3]: `IDropSource::QueryContinueDrag`
 /// Determines whether a drag-and-drop operation should be continued, canceled, or completed. You do not call this method directly. The OLE DoDragDrop function calls this method during a drag-and-drop operation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oleidl/nf-oleidl-idropsource-querycontinuedrag>
-pub fn IDropSource::query_continue_drag(self : IDropSource, f_escape_pressed : Int32, grf_key_state : UInt32) -> Int32 {
-  self.0.call2(3, f_escape_pressed.to_int64().reinterpret_as_uint64(), grf_key_state.to_uint64())
+pub fn IDropSource::query_continue_drag(
+  self : IDropSource,
+  f_escape_pressed : Int32,
+  grf_key_state : UInt32,
+) -> Int32 {
+  self.0.call2(
+    3,
+    f_escape_pressed.to_int64().reinterpret_as_uint64(),
+    grf_key_state.to_uint64(),
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDropSource::QueryContinueDrag`.
-pub fn IDropSource::query_continue_drag_checked(self : IDropSource, f_escape_pressed : Bool, grf_key_state : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.query_continue_drag(if f_escape_pressed { 1 } else { 0 }, grf_key_state))
+pub fn IDropSource::query_continue_drag_checked(
+  self : IDropSource,
+  f_escape_pressed : Bool,
+  grf_key_state : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.query_continue_drag(
+      if f_escape_pressed {
+        1
+      } else {
+        0
+      },
+      grf_key_state,
+    ),
+  )
 }
 
 ///|
 /// vtable[4]: `IDropSource::GiveFeedback`
 /// Enables a source application to give visual feedback to the end user during a drag-and-drop operation by providing the DoDragDrop function with an enumeration value specifying the visual effect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oleidl/nf-oleidl-idropsource-givefeedback>
-pub fn IDropSource::give_feedback(self : IDropSource, dw_effect : UInt32) -> Int32 {
+pub fn IDropSource::give_feedback(
+  self : IDropSource,
+  dw_effect : UInt32,
+) -> Int32 {
   self.0.call1(4, dw_effect.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDropSource::GiveFeedback`.
-pub fn IDropSource::give_feedback_checked(self : IDropSource, dw_effect : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDropSource::give_feedback_checked(
+  self : IDropSource,
+  dw_effect : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.give_feedback(dw_effect))
 }
 
@@ -826,17 +1050,8 @@ pub extend IDropSource with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IDropTarget` = `{00000122-0000-0000-c000-000000000046}`.
 pub fn iid_i_drop_target() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x00000122U,
-    0x0000,
-    0x0000,
-    b'\xC0',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x46',
+    0x00000122U, 0x0000, 0x0000, b'\xC0', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00',
+    b'\x00', b'\x46',
   )
 }
 
@@ -887,17 +1102,19 @@ pub fn IDropTarget::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IDropTarget`.
-pub fn IDropTarget::query(obj : @Win32Runtime.ComPtr) -> IDropTarget raise @Win32Runtime.Win32Failure {
+pub fn IDropTarget::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IDropTarget raise @Win32Runtime.Win32Failure {
   IDropTarget(obj.query_interface(IDropTarget::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDropTarget with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IDropTarget with fn com_iid(_) {
   IDropTarget::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IDropTarget with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IDropTarget with fn com_from_ptr(p) {
   IDropTarget::from_com_ptr(p)
 }
 
@@ -906,54 +1123,67 @@ pub impl @Win32Runtime.ComInterface for IDropTarget with com_from_ptr(p) {
 pub extend IDropTarget with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDropTarget with iid() {
+pub impl @Win32Runtime.IsComInterface for IDropTarget with fn iid() {
   IDropTarget::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDropTarget with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IDropTarget with fn from_com_ptr(p) {
   IDropTarget::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IDropTarget with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IDropTarget with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IDropTarget with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IDropTarget with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IDropTarget::query_interface(self : IDropTarget, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDropTarget::query_interface(
+  self : IDropTarget,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IDropTarget::cast(self : IDropTarget) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IDropTarget::cast(
+  self : IDropTarget,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::query_as(self : IDropTarget) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::query_as(
+  self : IDropTarget,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::cast_as(self : IDropTarget) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::cast_as(
+  self : IDropTarget,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IDropTarget::QueryInterface`
-pub fn IDropTarget::query_interface_v0(self : IDropTarget, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IDropTarget::query_interface_v0(
+  self : IDropTarget,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -970,15 +1200,40 @@ pub fn IDropTarget::add_ref(self : IDropTarget) -> UInt32 {
 /// Indicates whether a drop can be accepted, and, if so, the effect of the drop.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragenter>
 /// `pt`: `POINTL` by value (8 bytes, passed in an integer register).
-pub fn IDropTarget::drag_enter(self : IDropTarget, p_data_obj : UInt64, grf_key_state : UInt32, pt : Bytes, pdw_effect : UInt64) -> Int32 {
-  self.0.call4(3, p_data_obj, grf_key_state.to_uint64(), @Win32Runtime.struct_arg(pt, 8), pdw_effect)
+pub fn IDropTarget::drag_enter(
+  self : IDropTarget,
+  p_data_obj : UInt64,
+  grf_key_state : UInt32,
+  pt : Bytes,
+  pdw_effect : UInt64,
+) -> Int32 {
+  self.0.call4(
+    3,
+    p_data_obj,
+    grf_key_state.to_uint64(),
+    @Win32Runtime.struct_arg(pt, 8),
+    pdw_effect,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDropTarget::DragEnter`.
-pub fn IDropTarget::drag_enter_checked(self : IDropTarget, p_data_obj : IDataObject, grf_key_state : UInt32, pt : POINTL, pdw_effect : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDropTarget::drag_enter_checked(
+  self : IDropTarget,
+  p_data_obj : IDataObject,
+  grf_key_state : UInt32,
+  pt : POINTL,
+  pdw_effect : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_data_obj.as_com_ptr())
-  @Win32Runtime.check_hresult(self.drag_enter(p_data_obj.raw_ptr(), grf_key_state, pt.to_bytes(), pdw_effect))
+  @Win32Runtime.check_hresult(
+    self.drag_enter(
+      p_data_obj.raw_ptr(),
+      grf_key_state,
+      pt.to_bytes(),
+      pdw_effect,
+    ),
+  )
 }
 
 ///|
@@ -986,14 +1241,31 @@ pub fn IDropTarget::drag_enter_checked(self : IDropTarget, p_data_obj : IDataObj
 /// Provides target feedback to the user and communicates the drop's effect to the DoDragDrop function so it can communicate the effect of the drop back to the source.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragover>
 /// `pt`: `POINTL` by value (8 bytes, passed in an integer register).
-pub fn IDropTarget::drag_over(self : IDropTarget, grf_key_state : UInt32, pt : Bytes, pdw_effect : UInt64) -> Int32 {
-  self.0.call3(4, grf_key_state.to_uint64(), @Win32Runtime.struct_arg(pt, 8), pdw_effect)
+pub fn IDropTarget::drag_over(
+  self : IDropTarget,
+  grf_key_state : UInt32,
+  pt : Bytes,
+  pdw_effect : UInt64,
+) -> Int32 {
+  self.0.call3(
+    4,
+    grf_key_state.to_uint64(),
+    @Win32Runtime.struct_arg(pt, 8),
+    pdw_effect,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDropTarget::DragOver`.
-pub fn IDropTarget::drag_over_checked(self : IDropTarget, grf_key_state : UInt32, pt : POINTL, pdw_effect : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.drag_over(grf_key_state, pt.to_bytes(), pdw_effect))
+pub fn IDropTarget::drag_over_checked(
+  self : IDropTarget,
+  grf_key_state : UInt32,
+  pt : POINTL,
+  pdw_effect : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.drag_over(grf_key_state, pt.to_bytes(), pdw_effect),
+  )
 }
 
 ///|
@@ -1006,7 +1278,9 @@ pub fn IDropTarget::drag_leave(self : IDropTarget) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IDropTarget::DragLeave`.
-pub fn IDropTarget::drag_leave_checked(self : IDropTarget) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDropTarget::drag_leave_checked(
+  self : IDropTarget,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.drag_leave())
 }
 
@@ -1015,15 +1289,35 @@ pub fn IDropTarget::drag_leave_checked(self : IDropTarget) -> Unit raise @Win32R
 /// Incorporates the source data into the target window, removes target feedback, and releases the data object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oleidl/nf-oleidl-idroptarget-drop>
 /// `pt`: `POINTL` by value (8 bytes, passed in an integer register).
-pub fn IDropTarget::drop(self : IDropTarget, p_data_obj : UInt64, grf_key_state : UInt32, pt : Bytes, pdw_effect : UInt64) -> Int32 {
-  self.0.call4(6, p_data_obj, grf_key_state.to_uint64(), @Win32Runtime.struct_arg(pt, 8), pdw_effect)
+pub fn IDropTarget::drop(
+  self : IDropTarget,
+  p_data_obj : UInt64,
+  grf_key_state : UInt32,
+  pt : Bytes,
+  pdw_effect : UInt64,
+) -> Int32 {
+  self.0.call4(
+    6,
+    p_data_obj,
+    grf_key_state.to_uint64(),
+    @Win32Runtime.struct_arg(pt, 8),
+    pdw_effect,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IDropTarget::Drop`.
-pub fn IDropTarget::drop_checked(self : IDropTarget, p_data_obj : IDataObject, grf_key_state : UInt32, pt : POINTL, pdw_effect : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IDropTarget::drop_checked(
+  self : IDropTarget,
+  p_data_obj : IDataObject,
+  grf_key_state : UInt32,
+  pt : POINTL,
+  pdw_effect : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_data_obj.as_com_ptr())
-  @Win32Runtime.check_hresult(self.drop(p_data_obj.raw_ptr(), grf_key_state, pt.to_bytes(), pdw_effect))
+  @Win32Runtime.check_hresult(
+    self.drop(p_data_obj.raw_ptr(), grf_key_state, pt.to_bytes(), pdw_effect),
+  )
 }
 
 ///|
@@ -1033,17 +1327,8 @@ pub extend IDropTarget with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IEnumFORMATETC` = `{00000103-0000-0000-c000-000000000046}`.
 pub fn iid_i_enum_formatetc() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x00000103U,
-    0x0000,
-    0x0000,
-    b'\xC0',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x46',
+    0x00000103U, 0x0000, 0x0000, b'\xC0', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00',
+    b'\x00', b'\x46',
   )
 }
 
@@ -1055,7 +1340,9 @@ pub struct IEnumFORMATETC(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IEnumFORMATETC` (no QueryInterface).
-pub fn IEnumFORMATETC::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IEnumFORMATETC {
+pub fn IEnumFORMATETC::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IEnumFORMATETC {
   IEnumFORMATETC(ptr)
 }
 
@@ -1070,7 +1357,9 @@ pub fn IEnumFORMATETC::from_raw(raw : UInt64) -> IEnumFORMATETC? {
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IEnumFORMATETC::as_com_ptr(self : IEnumFORMATETC) -> @Win32Runtime.ComPtr {
+pub fn IEnumFORMATETC::as_com_ptr(
+  self : IEnumFORMATETC,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -1094,73 +1383,93 @@ pub fn IEnumFORMATETC::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IEnumFORMATETC`.
-pub fn IEnumFORMATETC::query(obj : @Win32Runtime.ComPtr) -> IEnumFORMATETC raise @Win32Runtime.Win32Failure {
+pub fn IEnumFORMATETC::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IEnumFORMATETC raise @Win32Runtime.Win32Failure {
   IEnumFORMATETC(obj.query_interface(IEnumFORMATETC::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IEnumFORMATETC with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IEnumFORMATETC with fn com_iid(_) {
   IEnumFORMATETC::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IEnumFORMATETC with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IEnumFORMATETC with fn com_from_ptr(p) {
   IEnumFORMATETC::from_com_ptr(p)
 }
 
 ///|
 #deprecated("use IEnumFORMATETC::iid / IEnumFORMATETC::from_com_ptr")
-pub extend IEnumFORMATETC with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IEnumFORMATETC with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC with iid() {
+pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC with fn iid() {
   IEnumFORMATETC::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC with fn from_com_ptr(p) {
   IEnumFORMATETC::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IEnumFORMATETC with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IEnumFORMATETC with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IEnumFORMATETC::query_interface(self : IEnumFORMATETC, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IEnumFORMATETC::query_interface(
+  self : IEnumFORMATETC,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IEnumFORMATETC::cast(self : IEnumFORMATETC) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IEnumFORMATETC::cast(
+  self : IEnumFORMATETC,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IEnumFORMATETC::query_as(self : IEnumFORMATETC) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IEnumFORMATETC::query_as(
+  self : IEnumFORMATETC,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IEnumFORMATETC::cast_as(self : IEnumFORMATETC) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IEnumFORMATETC::cast_as(
+  self : IEnumFORMATETC,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IEnumFORMATETC::QueryInterface`
-pub fn IEnumFORMATETC::query_interface_v0(self : IEnumFORMATETC, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IEnumFORMATETC::query_interface_v0(
+  self : IEnumFORMATETC,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -1176,13 +1485,23 @@ pub fn IEnumFORMATETC::add_ref(self : IEnumFORMATETC) -> UInt32 {
 /// vtable[3]: `IEnumFORMATETC::Next`
 /// Retrieves the specified number of items in the enumeration sequence. (IEnumFORMATETC.Next)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumformatetc-next>
-pub fn IEnumFORMATETC::next(self : IEnumFORMATETC, celt : UInt32, rgelt : UInt64, pcelt_fetched : UInt64) -> Int32 {
+pub fn IEnumFORMATETC::next(
+  self : IEnumFORMATETC,
+  celt : UInt32,
+  rgelt : UInt64,
+  pcelt_fetched : UInt64,
+) -> Int32 {
   self.0.call3(3, celt.to_uint64(), rgelt, pcelt_fetched)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IEnumFORMATETC::Next`.
-pub fn IEnumFORMATETC::next_checked(self : IEnumFORMATETC, celt : UInt32, rgelt : UInt64, pcelt_fetched? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IEnumFORMATETC::next_checked(
+  self : IEnumFORMATETC,
+  celt : UInt32,
+  rgelt : UInt64,
+  pcelt_fetched~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.next(celt, rgelt, pcelt_fetched))
 }
 
@@ -1196,7 +1515,10 @@ pub fn IEnumFORMATETC::skip(self : IEnumFORMATETC, celt : UInt32) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IEnumFORMATETC::Skip`.
-pub fn IEnumFORMATETC::skip_checked(self : IEnumFORMATETC, celt : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IEnumFORMATETC::skip_checked(
+  self : IEnumFORMATETC,
+  celt : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.skip(celt))
 }
 
@@ -1210,7 +1532,9 @@ pub fn IEnumFORMATETC::reset(self : IEnumFORMATETC) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IEnumFORMATETC::Reset`.
-pub fn IEnumFORMATETC::reset_checked(self : IEnumFORMATETC) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IEnumFORMATETC::reset_checked(
+  self : IEnumFORMATETC,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.reset())
 }
 
@@ -1224,11 +1548,17 @@ pub fn IEnumFORMATETC::clone(self : IEnumFORMATETC, ppenum : UInt64) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IEnumFORMATETC::Clone`.
-pub fn IEnumFORMATETC::clone_checked(self : IEnumFORMATETC) -> IEnumFORMATETC raise @Win32Runtime.Win32Failure {
+pub fn IEnumFORMATETC::clone_checked(
+  self : IEnumFORMATETC,
+) -> IEnumFORMATETC raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.clone(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IEnumFORMATETC::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IEnumFORMATETC::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -1238,17 +1568,8 @@ pub extend IEnumFORMATETC with @Win32Runtime.AsComPtr::{tap}
 /// `IID_ISequentialStream` = `{0c733a30-2a1c-11ce-ade5-00aa0044773d}`.
 pub fn iid_i_sequential_stream() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x0C733A30U,
-    0x2A1C,
-    0x11CE,
-    b'\xAD',
-    b'\xE5',
-    b'\x00',
-    b'\xAA',
-    b'\x00',
-    b'\x44',
-    b'\x77',
-    b'\x3D',
+    0x0C733A30U, 0x2A1C, 0x11CE, b'\xAD', b'\xE5', b'\x00', b'\xAA', b'\x00', b'\x44',
+    b'\x77', b'\x3D',
   )
 }
 
@@ -1260,7 +1581,9 @@ pub struct ISequentialStream(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `ISequentialStream` (no QueryInterface).
-pub fn ISequentialStream::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ISequentialStream {
+pub fn ISequentialStream::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> ISequentialStream {
   ISequentialStream(ptr)
 }
 
@@ -1275,7 +1598,9 @@ pub fn ISequentialStream::from_raw(raw : UInt64) -> ISequentialStream? {
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn ISequentialStream::as_com_ptr(self : ISequentialStream) -> @Win32Runtime.ComPtr {
+pub fn ISequentialStream::as_com_ptr(
+  self : ISequentialStream,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -1299,73 +1624,97 @@ pub fn ISequentialStream::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `ISequentialStream`.
-pub fn ISequentialStream::query(obj : @Win32Runtime.ComPtr) -> ISequentialStream raise @Win32Runtime.Win32Failure {
+pub fn ISequentialStream::query(
+  obj : @Win32Runtime.ComPtr,
+) -> ISequentialStream raise @Win32Runtime.Win32Failure {
   ISequentialStream(obj.query_interface(ISequentialStream::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ISequentialStream with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ISequentialStream with fn com_iid(_) {
   ISequentialStream::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ISequentialStream with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for ISequentialStream with fn com_from_ptr(
+  p,
+) {
   ISequentialStream::from_com_ptr(p)
 }
 
 ///|
 #deprecated("use ISequentialStream::iid / ISequentialStream::from_com_ptr")
-pub extend ISequentialStream with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend ISequentialStream with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for ISequentialStream with iid() {
+pub impl @Win32Runtime.IsComInterface for ISequentialStream with fn iid() {
   ISequentialStream::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for ISequentialStream with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for ISequentialStream with fn from_com_ptr(
+  p,
+) {
   ISequentialStream::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for ISequentialStream with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for ISequentialStream with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ISequentialStream with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ISequentialStream with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn ISequentialStream::query_interface(self : ISequentialStream, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn ISequentialStream::query_interface(
+  self : ISequentialStream,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] ISequentialStream::cast(self : ISequentialStream) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] ISequentialStream::cast(
+  self : ISequentialStream,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] ISequentialStream::query_as(self : ISequentialStream) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] ISequentialStream::query_as(
+  self : ISequentialStream,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] ISequentialStream::cast_as(self : ISequentialStream) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] ISequentialStream::cast_as(
+  self : ISequentialStream,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `ISequentialStream::QueryInterface`
-pub fn ISequentialStream::query_interface_v0(self : ISequentialStream, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn ISequentialStream::query_interface_v0(
+  self : ISequentialStream,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -1381,13 +1730,23 @@ pub fn ISequentialStream::add_ref(self : ISequentialStream) -> UInt32 {
 /// vtable[3]: `ISequentialStream::Read`
 /// Reads a specified number of bytes from the stream object into memory, starting at the current seek pointer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-isequentialstream-read>
-pub fn ISequentialStream::read(self : ISequentialStream, pv : UInt64, cb : UInt32, pcb_read : UInt64) -> Int32 {
+pub fn ISequentialStream::read(
+  self : ISequentialStream,
+  pv : UInt64,
+  cb : UInt32,
+  pcb_read : UInt64,
+) -> Int32 {
   self.0.call3(3, pv, cb.to_uint64(), pcb_read)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `ISequentialStream::Read`.
-pub fn ISequentialStream::read_checked(self : ISequentialStream, pv : UInt64, cb : UInt32, pcb_read? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn ISequentialStream::read_checked(
+  self : ISequentialStream,
+  pv : UInt64,
+  cb : UInt32,
+  pcb_read~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.read(pv, cb, pcb_read))
 }
 
@@ -1395,13 +1754,23 @@ pub fn ISequentialStream::read_checked(self : ISequentialStream, pv : UInt64, cb
 /// vtable[4]: `ISequentialStream::Write`
 /// Writes a specified number of bytes into the stream object starting at the current seek pointer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-isequentialstream-write>
-pub fn ISequentialStream::write(self : ISequentialStream, pv : UInt64, cb : UInt32, pcb_written : UInt64) -> Int32 {
+pub fn ISequentialStream::write(
+  self : ISequentialStream,
+  pv : UInt64,
+  cb : UInt32,
+  pcb_written : UInt64,
+) -> Int32 {
   self.0.call3(4, pv, cb.to_uint64(), pcb_written)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `ISequentialStream::Write`.
-pub fn ISequentialStream::write_checked(self : ISequentialStream, pv : UInt64, cb : UInt32, pcb_written? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn ISequentialStream::write_checked(
+  self : ISequentialStream,
+  pv : UInt64,
+  cb : UInt32,
+  pcb_written~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.write(pv, cb, pcb_written))
 }
 
@@ -1412,17 +1781,8 @@ pub extend ISequentialStream with @Win32Runtime.AsComPtr::{tap}
 /// `IID_IStream` = `{0000000c-0000-0000-c000-000000000046}`.
 pub fn iid_i_stream() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x0000000CU,
-    0x0000,
-    0x0000,
-    b'\xC0',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x46',
+    0x0000000CU, 0x0000, 0x0000, b'\xC0', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00',
+    b'\x00', b'\x46',
   )
 }
 
@@ -1473,17 +1833,19 @@ pub fn IStream::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IStream`.
-pub fn IStream::query(obj : @Win32Runtime.ComPtr) -> IStream raise @Win32Runtime.Win32Failure {
+pub fn IStream::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IStream raise @Win32Runtime.Win32Failure {
   IStream(obj.query_interface(IStream::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStream with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IStream with fn com_iid(_) {
   IStream::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStream with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IStream with fn com_from_ptr(p) {
   IStream::from_com_ptr(p)
 }
 
@@ -1492,47 +1854,54 @@ pub impl @Win32Runtime.ComInterface for IStream with com_from_ptr(p) {
 pub extend IStream with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStream with iid() {
+pub impl @Win32Runtime.IsComInterface for IStream with fn iid() {
   IStream::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStream with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IStream with fn from_com_ptr(p) {
   IStream::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStream with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IStream with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IStream with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IStream with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IStream::query_interface(self : IStream, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IStream::query_interface(
+  self : IStream,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IStream::cast(self : IStream) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IStream::cast(
+  self : IStream,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IStream::query_as(self : IStream) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IStream::query_as(
+  self : IStream,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IStream::cast_as(self : IStream) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1545,7 +1914,11 @@ pub fn IStream::to_i_sequential_stream(self : IStream) -> ISequentialStream {
 
 ///|
 /// vtable[0]: `IStream::QueryInterface`
-pub fn IStream::query_interface_v0(self : IStream, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IStream::query_interface_v0(
+  self : IStream,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -1559,25 +1932,45 @@ pub fn IStream::add_ref(self : IStream) -> UInt32 {
 
 ///|
 /// vtable[3]: `IStream::Read`
-pub fn IStream::read(self : IStream, pv : UInt64, cb : UInt32, pcb_read : UInt64) -> Int32 {
+pub fn IStream::read(
+  self : IStream,
+  pv : UInt64,
+  cb : UInt32,
+  pcb_read : UInt64,
+) -> Int32 {
   self.0.call3(3, pv, cb.to_uint64(), pcb_read)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::Read`.
-pub fn IStream::read_checked(self : IStream, pv : UInt64, cb : UInt32, pcb_read? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IStream::read_checked(
+  self : IStream,
+  pv : UInt64,
+  cb : UInt32,
+  pcb_read~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.read(pv, cb, pcb_read))
 }
 
 ///|
 /// vtable[4]: `IStream::Write`
-pub fn IStream::write(self : IStream, pv : UInt64, cb : UInt32, pcb_written : UInt64) -> Int32 {
+pub fn IStream::write(
+  self : IStream,
+  pv : UInt64,
+  cb : UInt32,
+  pcb_written : UInt64,
+) -> Int32 {
   self.0.call3(4, pv, cb.to_uint64(), pcb_written)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::Write`.
-pub fn IStream::write_checked(self : IStream, pv : UInt64, cb : UInt32, pcb_written? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IStream::write_checked(
+  self : IStream,
+  pv : UInt64,
+  cb : UInt32,
+  pcb_written~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.write(pv, cb, pcb_written))
 }
 
@@ -1585,14 +1978,31 @@ pub fn IStream::write_checked(self : IStream, pv : UInt64, cb : UInt32, pcb_writ
 /// vtable[5]: `IStream::Seek`
 /// Changes the seek pointer to a new location. The new location is relative to either the beginning of the stream, the end of the stream, or the current seek pointer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-seek>
-pub fn IStream::seek(self : IStream, dlib_move : Int64, dw_origin : UInt32, plib_new_position : UInt64) -> Int32 {
-  self.0.call3(5, dlib_move.reinterpret_as_uint64(), dw_origin.to_uint64(), plib_new_position)
+pub fn IStream::seek(
+  self : IStream,
+  dlib_move : Int64,
+  dw_origin : UInt32,
+  plib_new_position : UInt64,
+) -> Int32 {
+  self.0.call3(
+    5,
+    dlib_move.reinterpret_as_uint64(),
+    dw_origin.to_uint64(),
+    plib_new_position,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::Seek`.
-pub fn IStream::seek_checked(self : IStream, dlib_move : Int64, dw_origin : UInt32, plib_new_position? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.seek(dlib_move, dw_origin, plib_new_position))
+pub fn IStream::seek_checked(
+  self : IStream,
+  dlib_move : Int64,
+  dw_origin : UInt32,
+  plib_new_position~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.seek(dlib_move, dw_origin, plib_new_position),
+  )
 }
 
 ///|
@@ -1605,7 +2015,10 @@ pub fn IStream::set_size(self : IStream, lib_new_size : UInt64) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::SetSize`.
-pub fn IStream::set_size_checked(self : IStream, lib_new_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IStream::set_size_checked(
+  self : IStream,
+  lib_new_size : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_size(lib_new_size))
 }
 
@@ -1613,15 +2026,29 @@ pub fn IStream::set_size_checked(self : IStream, lib_new_size : UInt64) -> Unit 
 /// vtable[7]: `IStream::CopyTo`
 /// Copies a specified number of bytes from the current seek pointer in the stream to the current seek pointer in another stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-copyto>
-pub fn IStream::copy_to(self : IStream, pstm : UInt64, cb : UInt64, pcb_read : UInt64, pcb_written : UInt64) -> Int32 {
+pub fn IStream::copy_to(
+  self : IStream,
+  pstm : UInt64,
+  cb : UInt64,
+  pcb_read : UInt64,
+  pcb_written : UInt64,
+) -> Int32 {
   self.0.call4(7, pstm, cb, pcb_read, pcb_written)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::CopyTo`.
-pub fn IStream::copy_to_checked(self : IStream, pstm : IStream, cb : UInt64, pcb_read? : UInt64 = 0UL, pcb_written? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IStream::copy_to_checked(
+  self : IStream,
+  pstm : IStream,
+  cb : UInt64,
+  pcb_read~ : UInt64 = 0UL,
+  pcb_written~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(pstm.as_com_ptr())
-  @Win32Runtime.check_hresult(self.copy_to(pstm.raw_ptr(), cb, pcb_read, pcb_written))
+  @Win32Runtime.check_hresult(
+    self.copy_to(pstm.raw_ptr(), cb, pcb_read, pcb_written),
+  )
 }
 
 ///|
@@ -1634,7 +2061,10 @@ pub fn IStream::commit(self : IStream, grf_commit_flags : UInt32) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::Commit`.
-pub fn IStream::commit_checked(self : IStream, grf_commit_flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IStream::commit_checked(
+  self : IStream,
+  grf_commit_flags : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.commit(grf_commit_flags))
 }
 
@@ -1648,7 +2078,9 @@ pub fn IStream::revert(self : IStream) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::Revert`.
-pub fn IStream::revert_checked(self : IStream) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IStream::revert_checked(
+  self : IStream,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.revert())
 }
 
@@ -1656,13 +2088,23 @@ pub fn IStream::revert_checked(self : IStream) -> Unit raise @Win32Runtime.Win32
 /// vtable[10]: `IStream::LockRegion`
 /// The LockRegion method restricts access to a specified range of bytes in the stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-lockregion>
-pub fn IStream::lock_region(self : IStream, lib_offset : UInt64, cb : UInt64, dw_lock_type : UInt32) -> Int32 {
+pub fn IStream::lock_region(
+  self : IStream,
+  lib_offset : UInt64,
+  cb : UInt64,
+  dw_lock_type : UInt32,
+) -> Int32 {
   self.0.call3(10, lib_offset, cb, dw_lock_type.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::LockRegion`.
-pub fn IStream::lock_region_checked(self : IStream, lib_offset : UInt64, cb : UInt64, dw_lock_type : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IStream::lock_region_checked(
+  self : IStream,
+  lib_offset : UInt64,
+  cb : UInt64,
+  dw_lock_type : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.lock_region(lib_offset, cb, dw_lock_type))
 }
 
@@ -1670,13 +2112,23 @@ pub fn IStream::lock_region_checked(self : IStream, lib_offset : UInt64, cb : UI
 /// vtable[11]: `IStream::UnlockRegion`
 /// The UnlockRegion method removes the access restriction on a range of bytes previously restricted with IStream::LockRegion.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-unlockregion>
-pub fn IStream::unlock_region(self : IStream, lib_offset : UInt64, cb : UInt64, dw_lock_type : UInt32) -> Int32 {
+pub fn IStream::unlock_region(
+  self : IStream,
+  lib_offset : UInt64,
+  cb : UInt64,
+  dw_lock_type : UInt32,
+) -> Int32 {
   self.0.call3(11, lib_offset, cb, dw_lock_type.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::UnlockRegion`.
-pub fn IStream::unlock_region_checked(self : IStream, lib_offset : UInt64, cb : UInt64, dw_lock_type : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IStream::unlock_region_checked(
+  self : IStream,
+  lib_offset : UInt64,
+  cb : UInt64,
+  dw_lock_type : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.unlock_region(lib_offset, cb, dw_lock_type))
 }
 
@@ -1684,13 +2136,21 @@ pub fn IStream::unlock_region_checked(self : IStream, lib_offset : UInt64, cb : 
 /// vtable[12]: `IStream::Stat`
 /// The Stat method retrieves the STATSTG structure for this stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-stat>
-pub fn IStream::stat(self : IStream, pstatstg : UInt64, grf_stat_flag : UInt32) -> Int32 {
+pub fn IStream::stat(
+  self : IStream,
+  pstatstg : UInt64,
+  grf_stat_flag : UInt32,
+) -> Int32 {
   self.0.call2(12, pstatstg, grf_stat_flag.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::Stat`.
-pub fn IStream::stat_checked(self : IStream, pstatstg : UInt64, grf_stat_flag : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IStream::stat_checked(
+  self : IStream,
+  pstatstg : UInt64,
+  grf_stat_flag : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.stat(pstatstg, grf_stat_flag))
 }
 
@@ -1704,11 +2164,17 @@ pub fn IStream::clone(self : IStream, ppstm : UInt64) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IStream::Clone`.
-pub fn IStream::clone_checked(self : IStream) -> IStream raise @Win32Runtime.Win32Failure {
+pub fn IStream::clone_checked(
+  self : IStream,
+) -> IStream raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.clone(w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IStream::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  match
+    @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) {
+    Some(p) => IStream::from_com_ptr(p)
+    None => @Win32Runtime.raise_hresult(0x80004003)
+  }
 }
 
 ///|
@@ -1733,32 +2199,42 @@ pub(all) struct IDataObjectImpl {
 pub fn IDataObjectImpl::default() -> IDataObjectImpl {
   {
     get_data: (_, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    get_data_here: (_, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    query_get_data: (_) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    get_canonical_format_etc: (_, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    get_data_here: (_, _) => {
+      @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)
+    },
+    query_get_data: _ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    get_canonical_format_etc: (_, _) => {
+      @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)
+    },
     set_data: (_, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    enum_format_etc: (_, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    d_advise: (_, _, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    d_unadvise: (_) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    enum_d_advise: (_) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    enum_format_etc: (_, _) => {
+      @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)
+    },
+    d_advise: (_, _, _, _) => {
+      @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)
+    },
+    d_unadvise: _ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    enum_d_advise: _ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
   }
 }
 
 ///|
 /// Build a `@Win32Runtime.ComInterfaceSpec` for `IDataObject` (composable with `ComObject::new_multi`).
-pub fn IDataObject::vtable_spec(impl_ : IDataObjectImpl) -> @Win32Runtime.ComInterfaceSpec {
+pub fn IDataObject::vtable_spec(
+  impl_ : IDataObjectImpl,
+) -> @Win32Runtime.ComInterfaceSpec {
   {
     iids: [iid_i_data_object()],
     methods: [
-      (args) => (impl_.get_data)(args[0], args[1]),
-      (args) => (impl_.get_data_here)(args[0], args[1]),
-      (args) => (impl_.query_get_data)(args[0]),
-      (args) => (impl_.get_canonical_format_etc)(args[0], args[1]),
-      (args) => (impl_.set_data)(args[0], args[1], (args[2].to_uint() != 0U)),
-      (args) => (impl_.enum_format_etc)(args[0].to_uint(), args[1]),
-      (args) => (impl_.d_advise)(args[0], args[1].to_uint(), args[2], args[3]),
-      (args) => (impl_.d_unadvise)(args[0].to_uint()),
-      (args) => (impl_.enum_d_advise)(args[0]),
+      args => (impl_.get_data)(args[0], args[1]),
+      args => (impl_.get_data_here)(args[0], args[1]),
+      args => (impl_.query_get_data)(args[0]),
+      args => (impl_.get_canonical_format_etc)(args[0], args[1]),
+      args => (impl_.set_data)(args[0], args[1], args[2].to_uint() != 0U),
+      args => (impl_.enum_format_etc)(args[0].to_uint(), args[1]),
+      args => (impl_.d_advise)(args[0], args[1].to_uint(), args[2], args[3]),
+      args => (impl_.d_unadvise)(args[0].to_uint()),
+      args => (impl_.enum_d_advise)(args[0]),
     ],
     fp_masks: [0, 0, 0, 0, 0, 0, 0, 0, 0],
     inspectable: false,
@@ -1767,7 +2243,9 @@ pub fn IDataObject::vtable_spec(impl_ : IDataObjectImpl) -> @Win32Runtime.ComInt
 
 ///|
 /// Instantiate a free-threaded COM object implementing `IDataObject`.
-pub fn IDataObject::implement(impl_ : IDataObjectImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
+pub fn IDataObject::implement(
+  impl_ : IDataObjectImpl,
+) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
   @Win32Runtime.ComObject::new_multi([IDataObject::vtable_spec(impl_)])
 }
 
@@ -1782,19 +2260,25 @@ pub(all) struct IDropSourceImpl {
 /// Default `IDropSourceImpl` whose methods all return `E_NOTIMPL`.
 pub fn IDropSourceImpl::default() -> IDropSourceImpl {
   {
-    query_continue_drag: (_, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    give_feedback: (_) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    query_continue_drag: (_, _) => {
+      @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)
+    },
+    give_feedback: _ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
   }
 }
 
 ///|
 /// Build a `@Win32Runtime.ComInterfaceSpec` for `IDropSource` (composable with `ComObject::new_multi`).
-pub fn IDropSource::vtable_spec(impl_ : IDropSourceImpl) -> @Win32Runtime.ComInterfaceSpec {
+pub fn IDropSource::vtable_spec(
+  impl_ : IDropSourceImpl,
+) -> @Win32Runtime.ComInterfaceSpec {
   {
     iids: [iid_i_drop_source()],
     methods: [
-      (args) => (impl_.query_continue_drag)((args[0].to_uint() != 0U), args[1].to_uint()),
-      (args) => (impl_.give_feedback)(args[0].to_uint()),
+      args => {
+        (impl_.query_continue_drag)(args[0].to_uint() != 0U, args[1].to_uint())
+      },
+      args => (impl_.give_feedback)(args[0].to_uint()),
     ],
     fp_masks: [0, 0],
     inspectable: false,
@@ -1803,7 +2287,9 @@ pub fn IDropSource::vtable_spec(impl_ : IDropSourceImpl) -> @Win32Runtime.ComInt
 
 ///|
 /// Instantiate a free-threaded COM object implementing `IDropSource`.
-pub fn IDropSource::implement(impl_ : IDropSourceImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
+pub fn IDropSource::implement(
+  impl_ : IDropSourceImpl,
+) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
   @Win32Runtime.ComObject::new_multi([IDropSource::vtable_spec(impl_)])
 }
 
@@ -1820,7 +2306,9 @@ pub(all) struct IDropTargetImpl {
 /// Default `IDropTargetImpl` whose methods all return `E_NOTIMPL`.
 pub fn IDropTargetImpl::default() -> IDropTargetImpl {
   {
-    drag_enter: (_, _, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    drag_enter: (_, _, _, _) => {
+      @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)
+    },
     drag_over: (_, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
     drag_leave: () => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
     drop: (_, _, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
@@ -1829,14 +2317,36 @@ pub fn IDropTargetImpl::default() -> IDropTargetImpl {
 
 ///|
 /// Build a `@Win32Runtime.ComInterfaceSpec` for `IDropTarget` (composable with `ComObject::new_multi`).
-pub fn IDropTarget::vtable_spec(impl_ : IDropTargetImpl) -> @Win32Runtime.ComInterfaceSpec {
+pub fn IDropTarget::vtable_spec(
+  impl_ : IDropTargetImpl,
+) -> @Win32Runtime.ComInterfaceSpec {
   {
     iids: [iid_i_drop_target()],
     methods: [
-      (args) => (impl_.drag_enter)(args[0], args[1].to_uint(), POINTL::from_buf(@Win32Runtime.struct_from_bits(args[2], 8)), args[3]),
-      (args) => (impl_.drag_over)(args[0].to_uint(), POINTL::from_buf(@Win32Runtime.struct_from_bits(args[1], 8)), args[2]),
-      (_) => (impl_.drag_leave)(),
-      (args) => (impl_.drop)(args[0], args[1].to_uint(), POINTL::from_buf(@Win32Runtime.struct_from_bits(args[2], 8)), args[3]),
+      args => {
+        (impl_.drag_enter)(
+          args[0],
+          args[1].to_uint(),
+          POINTL::from_buf(@Win32Runtime.struct_from_bits(args[2], 8)),
+          args[3],
+        )
+      },
+      args => {
+        (impl_.drag_over)(
+          args[0].to_uint(),
+          POINTL::from_buf(@Win32Runtime.struct_from_bits(args[1], 8)),
+          args[2],
+        )
+      },
+      _ => (impl_.drag_leave)(),
+      args => {
+        (impl_.drop)(
+          args[0],
+          args[1].to_uint(),
+          POINTL::from_buf(@Win32Runtime.struct_from_bits(args[2], 8)),
+          args[3],
+        )
+      },
     ],
     fp_masks: [0, 0, 0, 0],
     inspectable: false,
@@ -1845,7 +2355,9 @@ pub fn IDropTarget::vtable_spec(impl_ : IDropTargetImpl) -> @Win32Runtime.ComInt
 
 ///|
 /// Instantiate a free-threaded COM object implementing `IDropTarget`.
-pub fn IDropTarget::implement(impl_ : IDropTargetImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
+pub fn IDropTarget::implement(
+  impl_ : IDropTargetImpl,
+) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
   @Win32Runtime.ComObject::new_multi([IDropTarget::vtable_spec(impl_)])
 }
 
@@ -1872,34 +2384,44 @@ pub fn IStreamImpl::default() -> IStreamImpl {
     read: (_, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
     write: (_, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
     seek: (_, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    set_size: (_) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    copy_to: (_, _, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    commit: (_) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    set_size: _ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    copy_to: (_, _, _, _) => {
+      @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)
+    },
+    commit: _ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
     revert: () => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    lock_region: (_, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    unlock_region: (_, _, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    lock_region: (_, _, _) => {
+      @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)
+    },
+    unlock_region: (_, _, _) => {
+      @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)
+    },
     stat: (_, _) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
-    clone: (_) => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    clone: _ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
   }
 }
 
 ///|
 /// Build a `@Win32Runtime.ComInterfaceSpec` for `IStream` (composable with `ComObject::new_multi`).
-pub fn IStream::vtable_spec(impl_ : IStreamImpl) -> @Win32Runtime.ComInterfaceSpec {
+pub fn IStream::vtable_spec(
+  impl_ : IStreamImpl,
+) -> @Win32Runtime.ComInterfaceSpec {
   {
     iids: [iid_i_stream(), iid_i_sequential_stream()],
     methods: [
-      (args) => (impl_.read)(args[0], args[1].to_uint(), args[2]),
-      (args) => (impl_.write)(args[0], args[1].to_uint(), args[2]),
-      (args) => (impl_.seek)(args[0].reinterpret_as_int64(), args[1].to_uint(), args[2]),
-      (args) => (impl_.set_size)(args[0]),
-      (args) => (impl_.copy_to)(args[0], args[1], args[2], args[3]),
-      (args) => (impl_.commit)(args[0].to_uint()),
-      (_) => (impl_.revert)(),
-      (args) => (impl_.lock_region)(args[0], args[1], args[2].to_uint()),
-      (args) => (impl_.unlock_region)(args[0], args[1], args[2].to_uint()),
-      (args) => (impl_.stat)(args[0], args[1].to_uint()),
-      (args) => (impl_.clone)(args[0]),
+      args => (impl_.read)(args[0], args[1].to_uint(), args[2]),
+      args => (impl_.write)(args[0], args[1].to_uint(), args[2]),
+      args => {
+        (impl_.seek)(args[0].reinterpret_as_int64(), args[1].to_uint(), args[2])
+      },
+      args => (impl_.set_size)(args[0]),
+      args => (impl_.copy_to)(args[0], args[1], args[2], args[3]),
+      args => (impl_.commit)(args[0].to_uint()),
+      _ => (impl_.revert)(),
+      args => (impl_.lock_region)(args[0], args[1], args[2].to_uint()),
+      args => (impl_.unlock_region)(args[0], args[1], args[2].to_uint()),
+      args => (impl_.stat)(args[0], args[1].to_uint()),
+      args => (impl_.clone)(args[0]),
     ],
     fp_masks: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     inspectable: false,
@@ -1908,7 +2430,8 @@ pub fn IStream::vtable_spec(impl_ : IStreamImpl) -> @Win32Runtime.ComInterfaceSp
 
 ///|
 /// Instantiate a free-threaded COM object implementing `IStream`.
-pub fn IStream::implement(impl_ : IStreamImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
+pub fn IStream::implement(
+  impl_ : IStreamImpl,
+) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
   @Win32Runtime.ComObject::new_multi([IStream::vtable_spec(impl_)])
 }
-

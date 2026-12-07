@@ -8,33 +8,49 @@ pub const WIN32_PACKAGE : String = "Cfgmgr32"
 ///|
 /// Win32 API `CMP_WaitNoPendingInstallEvents` (`CFGMGR32.dll`).
 #cfg(platform="windows")
-pub extern "C" fn cmp_wait_no_pending_install_events(dw_timeout : UInt32) -> UInt32 = "CMP_WaitNoPendingInstallEvents"
+pub extern "C" fn cmp_wait_no_pending_install_events(
+  dw_timeout : UInt32,
+) -> UInt32 = "CMP_WaitNoPendingInstallEvents"
 
 ///|
 /// Win32 API `CM_Disable_DevNode` (`CFGMGR32.dll`).
 /// The CM_Disable_DevNode function disables a device.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_disable_devnode>
 #cfg(platform="windows")
-pub extern "C" fn cm_disable_dev_node_sys(dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Disable_DevNode"
+pub extern "C" fn cm_disable_dev_node_sys(
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Disable_DevNode"
 
 ///|
 /// Win32 API `CM_Disable_DevNode_Ex` (`CFGMGR32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_disable_devnode_ex>
 #cfg(platform="windows")
-pub extern "C" fn cm_disable_dev_node_ex_sys(dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Disable_DevNode_Ex"
+pub extern "C" fn cm_disable_dev_node_ex_sys(
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Disable_DevNode_Ex"
 
 ///|
 /// Win32 API `CM_Enable_DevNode` (`CFGMGR32.dll`).
 /// The CM_Enable_DevNode function enables a device.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_enable_devnode>
 #cfg(platform="windows")
-pub extern "C" fn cm_enable_dev_node_sys(dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Enable_DevNode"
+pub extern "C" fn cm_enable_dev_node_sys(
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Enable_DevNode"
 
 ///|
 /// Win32 API `CM_Enable_DevNode_Ex` (`CFGMGR32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_enable_devnode_ex>
 #cfg(platform="windows")
-pub extern "C" fn cm_enable_dev_node_ex_sys(dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Enable_DevNode_Ex"
+pub extern "C" fn cm_enable_dev_node_ex_sys(
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Enable_DevNode_Ex"
 
 ///|
 /// Win32 API `CM_Get_Child` (`CFGMGR32.dll`).
@@ -43,7 +59,11 @@ pub extern "C" fn cm_enable_dev_node_ex_sys(dn_dev_inst : UInt32, ul_flags : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_child>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-pub extern "C" fn cm_get_child_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Child"
+pub extern "C" fn cm_get_child_sys(
+  pdn_dev_inst : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Child"
 
 ///|
 /// Win32 API `CM_Get_Child_Ex` (`CFGMGR32.dll`).
@@ -52,7 +72,12 @@ pub extern "C" fn cm_get_child_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, u
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_child_ex>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-pub extern "C" fn cm_get_child_ex_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Child_Ex"
+pub extern "C" fn cm_get_child_ex_sys(
+  pdn_dev_inst : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Get_Child_Ex"
 
 ///|
 /// Win32 API `CM_Get_Depth` (`CFGMGR32.dll`).
@@ -61,7 +86,11 @@ pub extern "C" fn cm_get_child_ex_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth>
 #cfg(platform="windows")
 #borrow(pul_depth)
-pub extern "C" fn cm_get_depth_sys(pul_depth : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Depth"
+pub extern "C" fn cm_get_depth_sys(
+  pul_depth : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Depth"
 
 ///|
 /// Win32 API `CM_Get_Depth_Ex` (`CFGMGR32.dll`).
@@ -70,7 +99,12 @@ pub extern "C" fn cm_get_depth_sys(pul_depth : Bytes, dn_dev_inst : UInt32, ul_f
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth_ex>
 #cfg(platform="windows")
 #borrow(pul_depth)
-pub extern "C" fn cm_get_depth_ex_sys(pul_depth : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Depth_Ex"
+pub extern "C" fn cm_get_depth_ex_sys(
+  pul_depth : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Get_Depth_Ex"
 
 ///|
 /// Win32 API `CM_Get_DevNode_Status` (`CFGMGR32.dll`).
@@ -80,7 +114,12 @@ pub extern "C" fn cm_get_depth_ex_sys(pul_depth : Bytes, dn_dev_inst : UInt32, u
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_devnode_status>
 #cfg(platform="windows")
 #borrow(pul_status, pul_problem_number)
-pub extern "C" fn cm_get_dev_node_status_sys(pul_status : Bytes, pul_problem_number : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_DevNode_Status"
+pub extern "C" fn cm_get_dev_node_status_sys(
+  pul_status : Bytes,
+  pul_problem_number : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_DevNode_Status"
 
 ///|
 /// Win32 API `CM_Get_Device_IDA` (`CFGMGR32.dll`).
@@ -88,7 +127,12 @@ pub extern "C" fn cm_get_dev_node_status_sys(pul_status : Bytes, pul_problem_num
 /// - `buffer`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_ida>
 #cfg(platform="windows")
-pub extern "C" fn cm_get_device_ida_sys(dn_dev_inst : UInt32, buffer : UInt64, buffer_len : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Device_IDA"
+pub extern "C" fn cm_get_device_ida_sys(
+  dn_dev_inst : UInt32,
+  buffer : UInt64,
+  buffer_len : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Device_IDA"
 
 ///|
 /// Win32 API `CM_Get_Device_IDW` (`CFGMGR32.dll`).
@@ -96,7 +140,12 @@ pub extern "C" fn cm_get_device_ida_sys(dn_dev_inst : UInt32, buffer : UInt64, b
 /// - `buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_idw>
 #cfg(platform="windows")
-pub extern "C" fn cm_get_device_idw_sys(dn_dev_inst : UInt32, buffer : UInt64, buffer_len : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Device_IDW"
+pub extern "C" fn cm_get_device_idw_sys(
+  dn_dev_inst : UInt32,
+  buffer : UInt64,
+  buffer_len : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Device_IDW"
 
 ///|
 /// Win32 API `CM_Get_Device_ID_Size` (`CFGMGR32.dll`).
@@ -105,7 +154,11 @@ pub extern "C" fn cm_get_device_idw_sys(dn_dev_inst : UInt32, buffer : UInt64, b
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_id_size>
 #cfg(platform="windows")
 #borrow(pul_len)
-pub extern "C" fn cm_get_device_id_size_sys(pul_len : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Device_ID_Size"
+pub extern "C" fn cm_get_device_id_size_sys(
+  pul_len : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Device_ID_Size"
 
 ///|
 /// Win32 API `CM_Get_Parent` (`CFGMGR32.dll`).
@@ -114,7 +167,11 @@ pub extern "C" fn cm_get_device_id_size_sys(pul_len : Bytes, dn_dev_inst : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_parent>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-pub extern "C" fn cm_get_parent_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Parent"
+pub extern "C" fn cm_get_parent_sys(
+  pdn_dev_inst : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Parent"
 
 ///|
 /// Win32 API `CM_Get_Parent_Ex` (`CFGMGR32.dll`).
@@ -123,7 +180,12 @@ pub extern "C" fn cm_get_parent_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_parent_ex>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-pub extern "C" fn cm_get_parent_ex_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Parent_Ex"
+pub extern "C" fn cm_get_parent_ex_sys(
+  pdn_dev_inst : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Get_Parent_Ex"
 
 ///|
 /// Win32 API `CM_Get_Sibling` (`CFGMGR32.dll`).
@@ -132,7 +194,11 @@ pub extern "C" fn cm_get_parent_ex_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_sibling>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-pub extern "C" fn cm_get_sibling_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Sibling"
+pub extern "C" fn cm_get_sibling_sys(
+  pdn_dev_inst : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Sibling"
 
 ///|
 /// Win32 API `CM_Get_Sibling_Ex` (`CFGMGR32.dll`).
@@ -141,7 +207,12 @@ pub extern "C" fn cm_get_sibling_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_sibling_ex>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-pub extern "C" fn cm_get_sibling_ex_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Sibling_Ex"
+pub extern "C" fn cm_get_sibling_ex_sys(
+  pdn_dev_inst : Bytes,
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Get_Sibling_Ex"
 
 ///|
 /// Win32 API `CM_Is_Dock_Station_Present` (`CFGMGR32.dll`).
@@ -159,7 +230,10 @@ pub extern "C" fn cm_is_dock_station_present_sys(pb_present : Bytes) -> UInt32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_is_dock_station_present_ex>
 #cfg(platform="windows")
 #borrow(pb_present)
-pub extern "C" fn cm_is_dock_station_present_ex_sys(pb_present : Bytes, h_machine : Int64) -> UInt32 = "CM_Is_Dock_Station_Present_Ex"
+pub extern "C" fn cm_is_dock_station_present_ex_sys(
+  pb_present : Bytes,
+  h_machine : Int64,
+) -> UInt32 = "CM_Is_Dock_Station_Present_Ex"
 
 ///|
 /// Win32 API `CM_Locate_DevNodeA` (`CFGMGR32.dll`).
@@ -169,7 +243,11 @@ pub extern "C" fn cm_is_dock_station_present_ex_sys(pb_present : Bytes, h_machin
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_locate_devnodea>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-pub extern "C" fn cm_locate_dev_node_a(pdn_dev_inst : Bytes, p_device_id : UInt64, ul_flags : UInt32) -> UInt32 = "CM_Locate_DevNodeA"
+pub extern "C" fn cm_locate_dev_node_a(
+  pdn_dev_inst : Bytes,
+  p_device_id : UInt64,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Locate_DevNodeA"
 
 ///|
 /// Win32 API `CM_Locate_DevNodeW` (`CFGMGR32.dll`).
@@ -179,14 +257,21 @@ pub extern "C" fn cm_locate_dev_node_a(pdn_dev_inst : Bytes, p_device_id : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_locate_devnodew>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-pub extern "C" fn cm_locate_dev_node_w(pdn_dev_inst : Bytes, p_device_id : UInt64, ul_flags : UInt32) -> UInt32 = "CM_Locate_DevNodeW"
+pub extern "C" fn cm_locate_dev_node_w(
+  pdn_dev_inst : Bytes,
+  p_device_id : UInt64,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Locate_DevNodeW"
 
 ///|
 /// Win32 API `CM_MapCrToWin32Err` (`CFGMGR32.dll`).
 /// Converts a specified CONFIGRET code to its equivalent system error code.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_mapcrtowin32err>
 #cfg(platform="windows")
-pub extern "C" fn cm_map_cr_to_win32_err(cm_return_code : UInt32, default_err : UInt32) -> UInt32 = "CM_MapCrToWin32Err"
+pub extern "C" fn cm_map_cr_to_win32_err(
+  cm_return_code : UInt32,
+  default_err : UInt32,
+) -> UInt32 = "CM_MapCrToWin32Err"
 
 ///|
 /// `CM_Disable_DevNode` (`CFGMGR32.dll`), idiomatic form of the raw `cm_disable_dev_node_sys`.
@@ -195,13 +280,19 @@ pub extern "C" fn cm_map_cr_to_win32_err(cm_return_code : UInt32, default_err : 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_disable_devnode>
 #cfg(platform="windows")
-pub fn cm_disable_dev_node(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_disable_dev_node(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_configret(cm_disable_dev_node_sys(dn_dev_inst, flags))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_disable_dev_node(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_disable_dev_node(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
@@ -213,13 +304,23 @@ pub fn cm_disable_dev_node(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> Unit r
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_disable_devnode_ex>
 #cfg(platform="windows")
-pub fn cm_disable_dev_node_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_configret(cm_disable_dev_node_ex_sys(dn_dev_inst, flags, machine))
+pub fn cm_disable_dev_node_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_configret(
+    cm_disable_dev_node_ex_sys(dn_dev_inst, flags, machine),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_disable_dev_node_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_disable_dev_node_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   ignore(machine)
@@ -233,13 +334,19 @@ pub fn cm_disable_dev_node_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_enable_devnode>
 #cfg(platform="windows")
-pub fn cm_enable_dev_node(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_enable_dev_node(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_configret(cm_enable_dev_node_sys(dn_dev_inst, flags))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_enable_dev_node(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_enable_dev_node(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
@@ -251,13 +358,23 @@ pub fn cm_enable_dev_node(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> Unit ra
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_enable_devnode_ex>
 #cfg(platform="windows")
-pub fn cm_enable_dev_node_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_configret(cm_enable_dev_node_ex_sys(dn_dev_inst, flags, machine))
+pub fn cm_enable_dev_node_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_configret(
+    cm_enable_dev_node_ex_sys(dn_dev_inst, flags, machine),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_enable_dev_node_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_enable_dev_node_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   ignore(machine)
@@ -267,7 +384,11 @@ pub fn cm_enable_dev_node_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UIn
 ///|
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-extern "C" fn cm_get_child_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Child"
+extern "C" fn cm_get_child_out_ffi(
+  pdn_dev_inst : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Child"
 
 ///|
 /// `CM_Get_Child` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_child_sys`.
@@ -277,15 +398,23 @@ extern "C" fn cm_get_child_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_inst 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_child>
 #cfg(platform="windows")
-pub fn cm_get_child(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_child(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pdn_dev_inst_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_child_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags))
+  @Win32Runtime.check_configret(
+    cm_get_child_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags),
+  )
   @Win32Runtime.read_u32_le_fixed(pdn_dev_inst_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_child(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_child(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
@@ -294,7 +423,12 @@ pub fn cm_get_child(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise 
 ///|
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-extern "C" fn cm_get_child_ex_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Child_Ex"
+extern "C" fn cm_get_child_ex_out_ffi(
+  pdn_dev_inst : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Get_Child_Ex"
 
 ///|
 /// `CM_Get_Child_Ex` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_child_ex_sys`.
@@ -304,15 +438,25 @@ extern "C" fn cm_get_child_ex_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_in
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_child_ex>
 #cfg(platform="windows")
-pub fn cm_get_child_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_child_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pdn_dev_inst_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_child_ex_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags, machine))
+  @Win32Runtime.check_configret(
+    cm_get_child_ex_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags, machine),
+  )
   @Win32Runtime.read_u32_le_fixed(pdn_dev_inst_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_child_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_child_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   ignore(machine)
@@ -322,7 +466,11 @@ pub fn cm_get_child_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 
 ///|
 #cfg(platform="windows")
 #borrow(pul_depth)
-extern "C" fn cm_get_depth_out_ffi(pul_depth : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Depth"
+extern "C" fn cm_get_depth_out_ffi(
+  pul_depth : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Depth"
 
 ///|
 /// `CM_Get_Depth` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_depth_sys`.
@@ -332,15 +480,23 @@ extern "C" fn cm_get_depth_out_ffi(pul_depth : FixedArray[Byte], dn_dev_inst : U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth>
 #cfg(platform="windows")
-pub fn cm_get_depth(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_depth(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pul_depth_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_depth_out_ffi(pul_depth_out, dn_dev_inst, flags))
+  @Win32Runtime.check_configret(
+    cm_get_depth_out_ffi(pul_depth_out, dn_dev_inst, flags),
+  )
   @Win32Runtime.read_u32_le_fixed(pul_depth_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_depth(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_depth(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
@@ -349,7 +505,12 @@ pub fn cm_get_depth(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise 
 ///|
 #cfg(platform="windows")
 #borrow(pul_depth)
-extern "C" fn cm_get_depth_ex_out_ffi(pul_depth : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Depth_Ex"
+extern "C" fn cm_get_depth_ex_out_ffi(
+  pul_depth : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Get_Depth_Ex"
 
 ///|
 /// `CM_Get_Depth_Ex` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_depth_ex_sys`.
@@ -359,15 +520,25 @@ extern "C" fn cm_get_depth_ex_out_ffi(pul_depth : FixedArray[Byte], dn_dev_inst 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth_ex>
 #cfg(platform="windows")
-pub fn cm_get_depth_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_depth_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pul_depth_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_depth_ex_out_ffi(pul_depth_out, dn_dev_inst, flags, machine))
+  @Win32Runtime.check_configret(
+    cm_get_depth_ex_out_ffi(pul_depth_out, dn_dev_inst, flags, machine),
+  )
   @Win32Runtime.read_u32_le_fixed(pul_depth_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_depth_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_depth_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   ignore(machine)
@@ -377,7 +548,12 @@ pub fn cm_get_depth_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 
 ///|
 #cfg(platform="windows")
 #borrow(pul_status, pul_problem_number)
-extern "C" fn cm_get_dev_node_status_out_ffi(pul_status : FixedArray[Byte], pul_problem_number : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_DevNode_Status"
+extern "C" fn cm_get_dev_node_status_out_ffi(
+  pul_status : FixedArray[Byte],
+  pul_problem_number : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_DevNode_Status"
 
 ///|
 /// `CM_Get_DevNode_Status` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_dev_node_status_sys`.
@@ -387,16 +563,29 @@ extern "C" fn cm_get_dev_node_status_out_ffi(pul_status : FixedArray[Byte], pul_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_devnode_status>
 #cfg(platform="windows")
-pub fn cm_get_dev_node_status(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn cm_get_dev_node_status(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   let pul_status_out = FixedArray::make(8, b'\x00')
   let pul_problem_number_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_dev_node_status_out_ffi(pul_status_out, pul_problem_number_out, dn_dev_inst, flags))
-  (@Win32Runtime.read_u32_le_fixed(pul_status_out, 0), @Win32Runtime.read_u32_le_fixed(pul_problem_number_out, 0))
+  @Win32Runtime.check_configret(
+    cm_get_dev_node_status_out_ffi(
+      pul_status_out, pul_problem_number_out, dn_dev_inst, flags,
+    ),
+  )
+  (
+    @Win32Runtime.read_u32_le_fixed(pul_status_out, 0),
+    @Win32Runtime.read_u32_le_fixed(pul_problem_number_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_dev_node_status(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn cm_get_dev_node_status(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
@@ -409,14 +598,31 @@ pub fn cm_get_dev_node_status(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> (UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_ida>
 #cfg(platform="windows")
-pub fn cm_get_device_ida(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_get_device_ida(
+  dn_dev_inst : UInt32,
+  buffer : FixedArray[Byte],
+  buffer_len : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(buffer)
-  @Win32Runtime.check_configret(cm_get_device_ida_sys(dn_dev_inst, @Win32Runtime.fixed_bytes_ptr(buffer), buffer_len, flags))
+  @Win32Runtime.check_configret(
+    cm_get_device_ida_sys(
+      dn_dev_inst,
+      @Win32Runtime.fixed_bytes_ptr(buffer),
+      buffer_len,
+      flags,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_device_ida(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_get_device_ida(
+  dn_dev_inst : UInt32,
+  buffer : FixedArray[Byte],
+  buffer_len : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(buffer)
   ignore(buffer_len)
@@ -431,14 +637,31 @@ pub fn cm_get_device_ida(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_idw>
 #cfg(platform="windows")
-pub fn cm_get_device_idw(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_get_device_idw(
+  dn_dev_inst : UInt32,
+  buffer : FixedArray[Byte],
+  buffer_len : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(buffer)
-  @Win32Runtime.check_configret(cm_get_device_idw_sys(dn_dev_inst, @Win32Runtime.fixed_bytes_ptr(buffer), buffer_len, flags))
+  @Win32Runtime.check_configret(
+    cm_get_device_idw_sys(
+      dn_dev_inst,
+      @Win32Runtime.fixed_bytes_ptr(buffer),
+      buffer_len,
+      flags,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_device_idw(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm_get_device_idw(
+  dn_dev_inst : UInt32,
+  buffer : FixedArray[Byte],
+  buffer_len : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(buffer)
   ignore(buffer_len)
@@ -449,7 +672,11 @@ pub fn cm_get_device_idw(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer
 ///|
 #cfg(platform="windows")
 #borrow(pul_len)
-extern "C" fn cm_get_device_id_size_out_ffi(pul_len : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Device_ID_Size"
+extern "C" fn cm_get_device_id_size_out_ffi(
+  pul_len : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Device_ID_Size"
 
 ///|
 /// `CM_Get_Device_ID_Size` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_device_id_size_sys`.
@@ -459,15 +686,23 @@ extern "C" fn cm_get_device_id_size_out_ffi(pul_len : FixedArray[Byte], dn_dev_i
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_id_size>
 #cfg(platform="windows")
-pub fn cm_get_device_id_size(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_device_id_size(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pul_len_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_device_id_size_out_ffi(pul_len_out, dn_dev_inst, flags))
+  @Win32Runtime.check_configret(
+    cm_get_device_id_size_out_ffi(pul_len_out, dn_dev_inst, flags),
+  )
   @Win32Runtime.read_u32_le_fixed(pul_len_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_device_id_size(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_device_id_size(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
@@ -476,7 +711,11 @@ pub fn cm_get_device_id_size(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt
 ///|
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-extern "C" fn cm_get_parent_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Parent"
+extern "C" fn cm_get_parent_out_ffi(
+  pdn_dev_inst : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Parent"
 
 ///|
 /// `CM_Get_Parent` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_parent_sys`.
@@ -486,15 +725,23 @@ extern "C" fn cm_get_parent_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_inst
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_parent>
 #cfg(platform="windows")
-pub fn cm_get_parent(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_parent(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pdn_dev_inst_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_parent_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags))
+  @Win32Runtime.check_configret(
+    cm_get_parent_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags),
+  )
   @Win32Runtime.read_u32_le_fixed(pdn_dev_inst_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_parent(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_parent(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
@@ -503,7 +750,12 @@ pub fn cm_get_parent(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise
 ///|
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-extern "C" fn cm_get_parent_ex_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Parent_Ex"
+extern "C" fn cm_get_parent_ex_out_ffi(
+  pdn_dev_inst : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Get_Parent_Ex"
 
 ///|
 /// `CM_Get_Parent_Ex` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_parent_ex_sys`.
@@ -513,15 +765,25 @@ extern "C" fn cm_get_parent_ex_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_i
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_parent_ex>
 #cfg(platform="windows")
-pub fn cm_get_parent_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_parent_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pdn_dev_inst_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_parent_ex_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags, machine))
+  @Win32Runtime.check_configret(
+    cm_get_parent_ex_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags, machine),
+  )
   @Win32Runtime.read_u32_le_fixed(pdn_dev_inst_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_parent_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_parent_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   ignore(machine)
@@ -531,7 +793,11 @@ pub fn cm_get_parent_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 =
 ///|
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-extern "C" fn cm_get_sibling_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Sibling"
+extern "C" fn cm_get_sibling_out_ffi(
+  pdn_dev_inst : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Get_Sibling"
 
 ///|
 /// `CM_Get_Sibling` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_sibling_sys`.
@@ -541,15 +807,23 @@ extern "C" fn cm_get_sibling_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_ins
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_sibling>
 #cfg(platform="windows")
-pub fn cm_get_sibling(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_sibling(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pdn_dev_inst_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_sibling_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags))
+  @Win32Runtime.check_configret(
+    cm_get_sibling_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags),
+  )
   @Win32Runtime.read_u32_le_fixed(pdn_dev_inst_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_sibling(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_sibling(
+  dn_dev_inst : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
@@ -558,7 +832,12 @@ pub fn cm_get_sibling(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> UInt32 rais
 ///|
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-extern "C" fn cm_get_sibling_ex_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Sibling_Ex"
+extern "C" fn cm_get_sibling_ex_out_ffi(
+  pdn_dev_inst : FixedArray[Byte],
+  dn_dev_inst : UInt32,
+  ul_flags : UInt32,
+  h_machine : Int64,
+) -> UInt32 = "CM_Get_Sibling_Ex"
 
 ///|
 /// `CM_Get_Sibling_Ex` (`CFGMGR32.dll`), idiomatic form of the raw `cm_get_sibling_ex_sys`.
@@ -568,15 +847,25 @@ extern "C" fn cm_get_sibling_ex_out_ffi(pdn_dev_inst : FixedArray[Byte], dn_dev_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_sibling_ex>
 #cfg(platform="windows")
-pub fn cm_get_sibling_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_sibling_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pdn_dev_inst_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_get_sibling_ex_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags, machine))
+  @Win32Runtime.check_configret(
+    cm_get_sibling_ex_out_ffi(pdn_dev_inst_out, dn_dev_inst, flags, machine),
+  )
   @Win32Runtime.read_u32_le_fixed(pdn_dev_inst_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_get_sibling_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_get_sibling_ex(
+  dn_dev_inst : UInt32,
+  machine : Int64,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(flags)
   ignore(machine)
@@ -586,7 +875,9 @@ pub fn cm_get_sibling_ex(dn_dev_inst : UInt32, machine : Int64, flags? : UInt32 
 ///|
 #cfg(platform="windows")
 #borrow(pb_present)
-extern "C" fn cm_is_dock_station_present_out_ffi(pb_present : FixedArray[Byte]) -> UInt32 = "CM_Is_Dock_Station_Present"
+extern "C" fn cm_is_dock_station_present_out_ffi(
+  pb_present : FixedArray[Byte],
+) -> UInt32 = "CM_Is_Dock_Station_Present"
 
 ///|
 /// `CM_Is_Dock_Station_Present` (`CFGMGR32.dll`), idiomatic form of the raw `cm_is_dock_station_present_sys`.
@@ -598,7 +889,9 @@ extern "C" fn cm_is_dock_station_present_out_ffi(pb_present : FixedArray[Byte]) 
 #cfg(platform="windows")
 pub fn cm_is_dock_station_present() -> Bool raise @Win32Runtime.Win32Failure {
   let pb_present_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_is_dock_station_present_out_ffi(pb_present_out))
+  @Win32Runtime.check_configret(
+    cm_is_dock_station_present_out_ffi(pb_present_out),
+  )
   @Win32Runtime.read_i32_le_fixed(pb_present_out, 0) != 0
 }
 
@@ -611,7 +904,10 @@ pub fn cm_is_dock_station_present() -> Bool raise @Win32Runtime.Win32Failure {
 ///|
 #cfg(platform="windows")
 #borrow(pb_present)
-extern "C" fn cm_is_dock_station_present_ex_out_ffi(pb_present : FixedArray[Byte], h_machine : Int64) -> UInt32 = "CM_Is_Dock_Station_Present_Ex"
+extern "C" fn cm_is_dock_station_present_ex_out_ffi(
+  pb_present : FixedArray[Byte],
+  h_machine : Int64,
+) -> UInt32 = "CM_Is_Dock_Station_Present_Ex"
 
 ///|
 /// `CM_Is_Dock_Station_Present_Ex` (`CFGMGR32.dll`), idiomatic form of the raw `cm_is_dock_station_present_ex_sys`.
@@ -621,15 +917,21 @@ extern "C" fn cm_is_dock_station_present_ex_out_ffi(pb_present : FixedArray[Byte
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_is_dock_station_present_ex>
 #cfg(platform="windows")
-pub fn cm_is_dock_station_present_ex(machine : Int64) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn cm_is_dock_station_present_ex(
+  machine : Int64,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let pb_present_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_configret(cm_is_dock_station_present_ex_out_ffi(pb_present_out, machine))
+  @Win32Runtime.check_configret(
+    cm_is_dock_station_present_ex_out_ffi(pb_present_out, machine),
+  )
   @Win32Runtime.read_i32_le_fixed(pb_present_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_is_dock_station_present_ex(machine : Int64) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn cm_is_dock_station_present_ex(
+  machine : Int64,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(machine)
   @Win32Runtime.raise_not_implemented()
 }
@@ -637,7 +939,11 @@ pub fn cm_is_dock_station_present_ex(machine : Int64) -> Bool raise @Win32Runtim
 ///|
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
-extern "C" fn cm_locate_dev_node_out_ffi(pdn_dev_inst : FixedArray[Byte], p_device_id : UInt64, ul_flags : UInt32) -> UInt32 = "CM_Locate_DevNodeW"
+extern "C" fn cm_locate_dev_node_out_ffi(
+  pdn_dev_inst : FixedArray[Byte],
+  p_device_id : UInt64,
+  ul_flags : UInt32,
+) -> UInt32 = "CM_Locate_DevNodeW"
 
 ///|
 /// `CM_Locate_DevNodeW` (`CFGMGR32.dll`), idiomatic form of the raw `cm_locate_dev_node_w`.
@@ -647,19 +953,30 @@ extern "C" fn cm_locate_dev_node_out_ffi(pdn_dev_inst : FixedArray[Byte], p_devi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_locate_devnodew>
 #cfg(platform="windows")
-pub fn cm_locate_dev_node(device_id? : String, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_locate_dev_node(
+  device_id? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let pdn_dev_inst_out = FixedArray::make(8, b'\x00')
   let device_id_w = device_id.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(device_id_w)
-  @Win32Runtime.check_configret(cm_locate_dev_node_out_ffi(pdn_dev_inst_out, @Win32Runtime.wide_cstr_ptr_opt(device_id_w), flags))
+  @Win32Runtime.check_configret(
+    cm_locate_dev_node_out_ffi(
+      pdn_dev_inst_out,
+      @Win32Runtime.wide_cstr_ptr_opt(device_id_w),
+      flags,
+    ),
+  )
   @Win32Runtime.read_u32_le_fixed(pdn_dev_inst_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm_locate_dev_node(device_id? : String, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cm_locate_dev_node(
+  device_id? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(device_id)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
 }
-

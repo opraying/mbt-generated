@@ -11,7 +11,10 @@ pub const WIN32_PACKAGE : String = "Werapi"
 /// - `pwz_exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-weraddexcludedapplication>
 #cfg(platform="windows")
-pub extern "C" fn wer_add_excluded_application(pwz_exe_name : UInt64, b_all_users : Int32) -> Int32 = "WerAddExcludedApplication"
+pub extern "C" fn wer_add_excluded_application(
+  pwz_exe_name : UInt64,
+  b_all_users : Int32,
+) -> Int32 = "WerAddExcludedApplication"
 
 ///|
 /// Win32 API `WerGetFlags` (`KERNEL32.dll`).
@@ -28,7 +31,11 @@ pub extern "C" fn wer_get_flags(h_process : UInt64, pdw_flags : Bytes) -> Int32 
 /// - `pwz_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregisterfile>
 #cfg(platform="windows")
-pub extern "C" fn wer_register_file(pwz_file : UInt64, reg_file_type : Int32, dw_flags : UInt32) -> Int32 = "WerRegisterFile"
+pub extern "C" fn wer_register_file(
+  pwz_file : UInt64,
+  reg_file_type : Int32,
+  dw_flags : UInt32,
+) -> Int32 = "WerRegisterFile"
 
 ///|
 /// Win32 API `WerRegisterMemoryBlock` (`KERNEL32.dll`).
@@ -36,7 +43,10 @@ pub extern "C" fn wer_register_file(pwz_file : UInt64, reg_file_type : Int32, dw
 /// - `pv_address`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregistermemoryblock>
 #cfg(platform="windows")
-pub extern "C" fn wer_register_memory_block(pv_address : UInt64, dw_size : UInt32) -> Int32 = "WerRegisterMemoryBlock"
+pub extern "C" fn wer_register_memory_block(
+  pv_address : UInt64,
+  dw_size : UInt32,
+) -> Int32 = "WerRegisterMemoryBlock"
 
 ///|
 /// Win32 API `WerRemoveExcludedApplication` (`wer.dll`).
@@ -44,7 +54,10 @@ pub extern "C" fn wer_register_memory_block(pv_address : UInt64, dw_size : UInt3
 /// - `pwz_exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werremoveexcludedapplication>
 #cfg(platform="windows")
-pub extern "C" fn wer_remove_excluded_application(pwz_exe_name : UInt64, b_all_users : Int32) -> Int32 = "WerRemoveExcludedApplication"
+pub extern "C" fn wer_remove_excluded_application(
+  pwz_exe_name : UInt64,
+  b_all_users : Int32,
+) -> Int32 = "WerRemoveExcludedApplication"
 
 ///|
 /// Win32 API `WerReportCloseHandle` (`wer.dll`).
@@ -75,7 +88,10 @@ pub extern "C" fn wer_store_close(h_report_store : UInt64) -> Unit = "WerStoreCl
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werstoreopen>
 #cfg(platform="windows")
 #borrow(ph_report_store)
-pub extern "C" fn wer_store_open(rep_store_type : Int32, ph_report_store : Bytes) -> Int32 = "WerStoreOpen"
+pub extern "C" fn wer_store_open(
+  rep_store_type : Int32,
+  ph_report_store : Bytes,
+) -> Int32 = "WerStoreOpen"
 
 ///|
 /// Win32 API `WerStorePurge` (`wer.dll`).
@@ -97,4 +113,3 @@ pub extern "C" fn wer_unregister_file(pwz_file_path : UInt64) -> Int32 = "WerUnr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregistermemoryblock>
 #cfg(platform="windows")
 pub extern "C" fn wer_unregister_memory_block(pv_address : UInt64) -> Int32 = "WerUnregisterMemoryBlock"
-

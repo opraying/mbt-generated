@@ -9,392 +9,511 @@ pub const WIN32_PACKAGE : String = "Oleauto"
 /// `sizeof(CUSTDATA)` (x64 bytes).
 /// Represents custom data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-custdata>
-pub const SIZEOF_CUSTDATA : Int = 16
+pub const SIZEOF_CUSTDATA : Int32 = 16
+
 ///|
 /// `sizeof(CY)` (x64 bytes).
 /// The CY structure is useful for calculations involving money, or for any fixed-point calculation where accuracy is particularly important.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypes/ns-wtypes-cy~r1>
-pub const SIZEOF_CY : Int = 8
+pub const SIZEOF_CY : Int32 = 8
+
 ///|
 /// `sizeof(DECIMAL)` (x64 bytes).
 /// The DECIMAL structure represents a decimal data type that provides a sign and scale for a number.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypes/ns-wtypes-decimal~r1>
-pub const SIZEOF_DECIMAL : Int = 16
+pub const SIZEOF_DECIMAL : Int32 = 16
+
 ///|
 /// `sizeof(DISPPARAMS)` (x64 bytes).
 /// Contains the arguments passed to a method or property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-dispparams>
-pub const SIZEOF_DISPPARAMS : Int = 24
+pub const SIZEOF_DISPPARAMS : Int32 = 24
+
 ///|
 /// `sizeof(EXCEPINFO)` (x64 bytes).
 /// Describes an exception that occurred during IDispatch::Invoke.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-excepinfo>
-pub const SIZEOF_EXCEPINFO : Int = 64
+pub const SIZEOF_EXCEPINFO : Int32 = 64
+
 ///|
 /// `sizeof(INTERFACEDATA)` (x64 bytes).
 /// Describes the object's properties and methods.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/ns-oleauto-interfacedata>
-pub const SIZEOF_INTERFACEDATA : Int = 16
+pub const SIZEOF_INTERFACEDATA : Int32 = 16
+
 ///|
 /// `sizeof(NUMPARSE)` (x64 bytes).
 /// Specifies numeric parsing information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/ns-oleauto-numparse>
-pub const SIZEOF_NUMPARSE : Int = 24
+pub const SIZEOF_NUMPARSE : Int32 = 24
+
 ///|
 /// `sizeof(SAFEARRAY)` (x64 bytes).
 /// Represents a safe array.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-safearray>
-pub const SIZEOF_SAFEARRAY : Int = 32
+pub const SIZEOF_SAFEARRAY : Int32 = 32
+
 ///|
 /// `sizeof(SAFEARRAYBOUND)` (x64 bytes).
 /// Represents the bounds of one dimension of the array.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-safearraybound>
-pub const SIZEOF_SAFEARRAYBOUND : Int = 8
+pub const SIZEOF_SAFEARRAYBOUND : Int32 = 8
+
 ///|
 /// `sizeof(SYSTEMTIME)` (x64 bytes).
 /// Specifies a date and time, using individual members for the month, day, year, weekday, hour, minute, second, and millisecond. The time is either in coordinated universal time (UTC) or local time, depending on the function that is being called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
-pub const SIZEOF_SYSTEMTIME : Int = 16
+pub const SIZEOF_SYSTEMTIME : Int32 = 16
+
 ///|
 /// `sizeof(UDATE)` (x64 bytes).
-pub const SIZEOF_UDATE : Int = 18
+pub const SIZEOF_UDATE : Int32 = 18
+
 ///|
 /// `sizeof(VARIANT)` (x64 bytes).
 /// VARIANTARG describes arguments passed within DISPPARAMS, and VARIANT to specify variant data that cannot be passed by reference.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-variant>
-pub const SIZEOF_VARIANT : Int = 24
+pub const SIZEOF_VARIANT : Int32 = 24
 
 ///|
 /// `offsetof(CUSTDATA, cCustData)` (x64 bytes).
-pub const OFF_CUSTDATA_cCustData : Int = 0
+pub const OFF_CUSTDATA_cCustData : Int32 = 0
+
 ///|
 /// `offsetof(CUSTDATA, prgCustData)` (x64 bytes).
-pub const OFF_CUSTDATA_prgCustData : Int = 8
+pub const OFF_CUSTDATA_prgCustData : Int32 = 8
+
 ///|
 /// `offsetof(CY, Anonymous)` (x64 bytes).
-pub const OFF_CY_Anonymous : Int = 0
+pub const OFF_CY_Anonymous : Int32 = 0
+
 ///|
 /// `offsetof(CY, Lo)` (x64 bytes).
-pub const OFF_CY_Lo : Int = 0
+pub const OFF_CY_Lo : Int32 = 0
+
 ///|
 /// `offsetof(CY, int64)` (x64 bytes).
-pub const OFF_CY_int64 : Int = 0
+pub const OFF_CY_int64 : Int32 = 0
+
 ///|
 /// `offsetof(CY, Hi)` (x64 bytes).
-pub const OFF_CY_Hi : Int = 4
+pub const OFF_CY_Hi : Int32 = 4
+
 ///|
 /// `offsetof(DECIMAL, wReserved)` (x64 bytes).
-pub const OFF_DECIMAL_wReserved : Int = 0
+pub const OFF_DECIMAL_wReserved : Int32 = 0
+
 ///|
 /// `offsetof(DECIMAL, Anonymous1)` (x64 bytes).
-pub const OFF_DECIMAL_Anonymous1 : Int = 2
+pub const OFF_DECIMAL_Anonymous1 : Int32 = 2
+
 ///|
 /// `offsetof(DECIMAL, scale)` (x64 bytes).
-pub const OFF_DECIMAL_scale : Int = 2
+pub const OFF_DECIMAL_scale : Int32 = 2
+
 ///|
 /// `offsetof(DECIMAL, signscale)` (x64 bytes).
-pub const OFF_DECIMAL_signscale : Int = 2
+pub const OFF_DECIMAL_signscale : Int32 = 2
+
 ///|
 /// `offsetof(DECIMAL, sign)` (x64 bytes).
-pub const OFF_DECIMAL_sign : Int = 3
+pub const OFF_DECIMAL_sign : Int32 = 3
+
 ///|
 /// `offsetof(DECIMAL, Hi32)` (x64 bytes).
-pub const OFF_DECIMAL_Hi32 : Int = 4
+pub const OFF_DECIMAL_Hi32 : Int32 = 4
+
 ///|
 /// `offsetof(DECIMAL, Anonymous2)` (x64 bytes).
-pub const OFF_DECIMAL_Anonymous2 : Int = 8
+pub const OFF_DECIMAL_Anonymous2 : Int32 = 8
+
 ///|
 /// `offsetof(DECIMAL, Lo32)` (x64 bytes).
-pub const OFF_DECIMAL_Lo32 : Int = 8
+pub const OFF_DECIMAL_Lo32 : Int32 = 8
+
 ///|
 /// `offsetof(DECIMAL, Lo64)` (x64 bytes).
-pub const OFF_DECIMAL_Lo64 : Int = 8
+pub const OFF_DECIMAL_Lo64 : Int32 = 8
+
 ///|
 /// `offsetof(DECIMAL, Mid32)` (x64 bytes).
-pub const OFF_DECIMAL_Mid32 : Int = 12
+pub const OFF_DECIMAL_Mid32 : Int32 = 12
+
 ///|
 /// `offsetof(DISPPARAMS, rgvarg)` (x64 bytes).
-pub const OFF_DISPPARAMS_rgvarg : Int = 0
+pub const OFF_DISPPARAMS_rgvarg : Int32 = 0
+
 ///|
 /// `offsetof(DISPPARAMS, rgdispidNamedArgs)` (x64 bytes).
-pub const OFF_DISPPARAMS_rgdispidNamedArgs : Int = 8
+pub const OFF_DISPPARAMS_rgdispidNamedArgs : Int32 = 8
+
 ///|
 /// `offsetof(DISPPARAMS, cArgs)` (x64 bytes).
-pub const OFF_DISPPARAMS_cArgs : Int = 16
+pub const OFF_DISPPARAMS_cArgs : Int32 = 16
+
 ///|
 /// `offsetof(DISPPARAMS, cNamedArgs)` (x64 bytes).
-pub const OFF_DISPPARAMS_cNamedArgs : Int = 20
+pub const OFF_DISPPARAMS_cNamedArgs : Int32 = 20
+
 ///|
 /// `offsetof(EXCEPINFO, wCode)` (x64 bytes).
-pub const OFF_EXCEPINFO_wCode : Int = 0
+pub const OFF_EXCEPINFO_wCode : Int32 = 0
+
 ///|
 /// `offsetof(EXCEPINFO, wReserved)` (x64 bytes).
-pub const OFF_EXCEPINFO_wReserved : Int = 2
+pub const OFF_EXCEPINFO_wReserved : Int32 = 2
+
 ///|
 /// `offsetof(EXCEPINFO, bstrSource)` (x64 bytes).
-pub const OFF_EXCEPINFO_bstrSource : Int = 8
+pub const OFF_EXCEPINFO_bstrSource : Int32 = 8
+
 ///|
 /// `offsetof(EXCEPINFO, bstrDescription)` (x64 bytes).
-pub const OFF_EXCEPINFO_bstrDescription : Int = 16
+pub const OFF_EXCEPINFO_bstrDescription : Int32 = 16
+
 ///|
 /// `offsetof(EXCEPINFO, bstrHelpFile)` (x64 bytes).
-pub const OFF_EXCEPINFO_bstrHelpFile : Int = 24
+pub const OFF_EXCEPINFO_bstrHelpFile : Int32 = 24
+
 ///|
 /// `offsetof(EXCEPINFO, dwHelpContext)` (x64 bytes).
-pub const OFF_EXCEPINFO_dwHelpContext : Int = 32
+pub const OFF_EXCEPINFO_dwHelpContext : Int32 = 32
+
 ///|
 /// `offsetof(EXCEPINFO, pvReserved)` (x64 bytes).
-pub const OFF_EXCEPINFO_pvReserved : Int = 40
+pub const OFF_EXCEPINFO_pvReserved : Int32 = 40
+
 ///|
 /// `offsetof(EXCEPINFO, pfnDeferredFillIn)` (x64 bytes).
-pub const OFF_EXCEPINFO_pfnDeferredFillIn : Int = 48
+pub const OFF_EXCEPINFO_pfnDeferredFillIn : Int32 = 48
+
 ///|
 /// `offsetof(EXCEPINFO, scode)` (x64 bytes).
-pub const OFF_EXCEPINFO_scode : Int = 56
+pub const OFF_EXCEPINFO_scode : Int32 = 56
+
 ///|
 /// `offsetof(INTERFACEDATA, pmethdata)` (x64 bytes).
-pub const OFF_INTERFACEDATA_pmethdata : Int = 0
+pub const OFF_INTERFACEDATA_pmethdata : Int32 = 0
+
 ///|
 /// `offsetof(INTERFACEDATA, cMembers)` (x64 bytes).
-pub const OFF_INTERFACEDATA_cMembers : Int = 8
+pub const OFF_INTERFACEDATA_cMembers : Int32 = 8
+
 ///|
 /// `offsetof(NUMPARSE, cDig)` (x64 bytes).
-pub const OFF_NUMPARSE_cDig : Int = 0
+pub const OFF_NUMPARSE_cDig : Int32 = 0
+
 ///|
 /// `offsetof(NUMPARSE, dwInFlags)` (x64 bytes).
-pub const OFF_NUMPARSE_dwInFlags : Int = 4
+pub const OFF_NUMPARSE_dwInFlags : Int32 = 4
+
 ///|
 /// `offsetof(NUMPARSE, dwOutFlags)` (x64 bytes).
-pub const OFF_NUMPARSE_dwOutFlags : Int = 8
+pub const OFF_NUMPARSE_dwOutFlags : Int32 = 8
+
 ///|
 /// `offsetof(NUMPARSE, cchUsed)` (x64 bytes).
-pub const OFF_NUMPARSE_cchUsed : Int = 12
+pub const OFF_NUMPARSE_cchUsed : Int32 = 12
+
 ///|
 /// `offsetof(NUMPARSE, nBaseShift)` (x64 bytes).
-pub const OFF_NUMPARSE_nBaseShift : Int = 16
+pub const OFF_NUMPARSE_nBaseShift : Int32 = 16
+
 ///|
 /// `offsetof(NUMPARSE, nPwr10)` (x64 bytes).
-pub const OFF_NUMPARSE_nPwr10 : Int = 20
+pub const OFF_NUMPARSE_nPwr10 : Int32 = 20
+
 ///|
 /// `offsetof(SAFEARRAY, cDims)` (x64 bytes).
-pub const OFF_SAFEARRAY_cDims : Int = 0
+pub const OFF_SAFEARRAY_cDims : Int32 = 0
+
 ///|
 /// `offsetof(SAFEARRAY, fFeatures)` (x64 bytes).
-pub const OFF_SAFEARRAY_fFeatures : Int = 2
+pub const OFF_SAFEARRAY_fFeatures : Int32 = 2
+
 ///|
 /// `offsetof(SAFEARRAY, cbElements)` (x64 bytes).
-pub const OFF_SAFEARRAY_cbElements : Int = 4
+pub const OFF_SAFEARRAY_cbElements : Int32 = 4
+
 ///|
 /// `offsetof(SAFEARRAY, cLocks)` (x64 bytes).
-pub const OFF_SAFEARRAY_cLocks : Int = 8
+pub const OFF_SAFEARRAY_cLocks : Int32 = 8
+
 ///|
 /// `offsetof(SAFEARRAY, pvData)` (x64 bytes).
-pub const OFF_SAFEARRAY_pvData : Int = 16
+pub const OFF_SAFEARRAY_pvData : Int32 = 16
+
 ///|
 /// `offsetof(SAFEARRAY, rgsabound)` (x64 bytes).
-pub const OFF_SAFEARRAY_rgsabound : Int = 24
+pub const OFF_SAFEARRAY_rgsabound : Int32 = 24
+
 ///|
 /// `offsetof(SAFEARRAYBOUND, cElements)` (x64 bytes).
-pub const OFF_SAFEARRAYBOUND_cElements : Int = 0
+pub const OFF_SAFEARRAYBOUND_cElements : Int32 = 0
+
 ///|
 /// `offsetof(SAFEARRAYBOUND, lLbound)` (x64 bytes).
-pub const OFF_SAFEARRAYBOUND_lLbound : Int = 4
+pub const OFF_SAFEARRAYBOUND_lLbound : Int32 = 4
+
 ///|
 /// `offsetof(SYSTEMTIME, wYear)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wYear : Int = 0
+pub const OFF_SYSTEMTIME_wYear : Int32 = 0
+
 ///|
 /// `offsetof(SYSTEMTIME, wMonth)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMonth : Int = 2
+pub const OFF_SYSTEMTIME_wMonth : Int32 = 2
+
 ///|
 /// `offsetof(SYSTEMTIME, wDayOfWeek)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wDayOfWeek : Int = 4
+pub const OFF_SYSTEMTIME_wDayOfWeek : Int32 = 4
+
 ///|
 /// `offsetof(SYSTEMTIME, wDay)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wDay : Int = 6
+pub const OFF_SYSTEMTIME_wDay : Int32 = 6
+
 ///|
 /// `offsetof(SYSTEMTIME, wHour)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wHour : Int = 8
+pub const OFF_SYSTEMTIME_wHour : Int32 = 8
+
 ///|
 /// `offsetof(SYSTEMTIME, wMinute)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMinute : Int = 10
+pub const OFF_SYSTEMTIME_wMinute : Int32 = 10
+
 ///|
 /// `offsetof(SYSTEMTIME, wSecond)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wSecond : Int = 12
+pub const OFF_SYSTEMTIME_wSecond : Int32 = 12
+
 ///|
 /// `offsetof(SYSTEMTIME, wMilliseconds)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
+pub const OFF_SYSTEMTIME_wMilliseconds : Int32 = 14
+
 ///|
 /// `offsetof(UDATE, st)` (x64 bytes).
-pub const OFF_UDATE_st : Int = 0
+pub const OFF_UDATE_st : Int32 = 0
+
 ///|
 /// `offsetof(UDATE, wDayOfYear)` (x64 bytes).
-pub const OFF_UDATE_wDayOfYear : Int = 16
+pub const OFF_UDATE_wDayOfYear : Int32 = 16
+
 ///|
 /// `offsetof(VARIANT, Anonymous)` (x64 bytes).
-pub const OFF_VARIANT_Anonymous : Int = 0
+pub const OFF_VARIANT_Anonymous : Int32 = 0
+
 ///|
 /// `offsetof(VARIANT, decVal)` (x64 bytes).
-pub const OFF_VARIANT_decVal : Int = 0
+pub const OFF_VARIANT_decVal : Int32 = 0
+
 ///|
 /// `offsetof(VARIANT, vt)` (x64 bytes).
-pub const OFF_VARIANT_vt : Int = 0
+pub const OFF_VARIANT_vt : Int32 = 0
+
 ///|
 /// `offsetof(VARIANT, wReserved1)` (x64 bytes).
-pub const OFF_VARIANT_wReserved1 : Int = 2
+pub const OFF_VARIANT_wReserved1 : Int32 = 2
+
 ///|
 /// `offsetof(VARIANT, wReserved2)` (x64 bytes).
-pub const OFF_VARIANT_wReserved2 : Int = 4
+pub const OFF_VARIANT_wReserved2 : Int32 = 4
+
 ///|
 /// `offsetof(VARIANT, wReserved3)` (x64 bytes).
-pub const OFF_VARIANT_wReserved3 : Int = 6
+pub const OFF_VARIANT_wReserved3 : Int32 = 6
+
 ///|
 /// `offsetof(VARIANT, __OBSOLETE__VARIANT_BOOL)` (x64 bytes).
-pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int = 8
+pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, __OBSOLETE__VARIANT_PBOOL)` (x64 bytes).
-pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int = 8
+pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, bVal)` (x64 bytes).
-pub const OFF_VARIANT_bVal : Int = 8
+pub const OFF_VARIANT_bVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, boolVal)` (x64 bytes).
-pub const OFF_VARIANT_boolVal : Int = 8
+pub const OFF_VARIANT_boolVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, bstrVal)` (x64 bytes).
-pub const OFF_VARIANT_bstrVal : Int = 8
+pub const OFF_VARIANT_bstrVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, byref)` (x64 bytes).
-pub const OFF_VARIANT_byref : Int = 8
+pub const OFF_VARIANT_byref : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, cVal)` (x64 bytes).
-pub const OFF_VARIANT_cVal : Int = 8
+pub const OFF_VARIANT_cVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, cyVal)` (x64 bytes).
-pub const OFF_VARIANT_cyVal : Int = 8
+pub const OFF_VARIANT_cyVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, date)` (x64 bytes).
-pub const OFF_VARIANT_date : Int = 8
+pub const OFF_VARIANT_date : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, dblVal)` (x64 bytes).
-pub const OFF_VARIANT_dblVal : Int = 8
+pub const OFF_VARIANT_dblVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, fltVal)` (x64 bytes).
-pub const OFF_VARIANT_fltVal : Int = 8
+pub const OFF_VARIANT_fltVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, iVal)` (x64 bytes).
-pub const OFF_VARIANT_iVal : Int = 8
+pub const OFF_VARIANT_iVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, intVal)` (x64 bytes).
-pub const OFF_VARIANT_intVal : Int = 8
+pub const OFF_VARIANT_intVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, lVal)` (x64 bytes).
-pub const OFF_VARIANT_lVal : Int = 8
+pub const OFF_VARIANT_lVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, llVal)` (x64 bytes).
-pub const OFF_VARIANT_llVal : Int = 8
+pub const OFF_VARIANT_llVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, parray)` (x64 bytes).
-pub const OFF_VARIANT_parray : Int = 8
+pub const OFF_VARIANT_parray : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pbVal)` (x64 bytes).
-pub const OFF_VARIANT_pbVal : Int = 8
+pub const OFF_VARIANT_pbVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pboolVal)` (x64 bytes).
-pub const OFF_VARIANT_pboolVal : Int = 8
+pub const OFF_VARIANT_pboolVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pbstrVal)` (x64 bytes).
-pub const OFF_VARIANT_pbstrVal : Int = 8
+pub const OFF_VARIANT_pbstrVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pcVal)` (x64 bytes).
-pub const OFF_VARIANT_pcVal : Int = 8
+pub const OFF_VARIANT_pcVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pcyVal)` (x64 bytes).
-pub const OFF_VARIANT_pcyVal : Int = 8
+pub const OFF_VARIANT_pcyVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdate)` (x64 bytes).
-pub const OFF_VARIANT_pdate : Int = 8
+pub const OFF_VARIANT_pdate : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdblVal)` (x64 bytes).
-pub const OFF_VARIANT_pdblVal : Int = 8
+pub const OFF_VARIANT_pdblVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdecVal)` (x64 bytes).
-pub const OFF_VARIANT_pdecVal : Int = 8
+pub const OFF_VARIANT_pdecVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdispVal)` (x64 bytes).
-pub const OFF_VARIANT_pdispVal : Int = 8
+pub const OFF_VARIANT_pdispVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pfltVal)` (x64 bytes).
-pub const OFF_VARIANT_pfltVal : Int = 8
+pub const OFF_VARIANT_pfltVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, piVal)` (x64 bytes).
-pub const OFF_VARIANT_piVal : Int = 8
+pub const OFF_VARIANT_piVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pintVal)` (x64 bytes).
-pub const OFF_VARIANT_pintVal : Int = 8
+pub const OFF_VARIANT_pintVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, plVal)` (x64 bytes).
-pub const OFF_VARIANT_plVal : Int = 8
+pub const OFF_VARIANT_plVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pllVal)` (x64 bytes).
-pub const OFF_VARIANT_pllVal : Int = 8
+pub const OFF_VARIANT_pllVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pparray)` (x64 bytes).
-pub const OFF_VARIANT_pparray : Int = 8
+pub const OFF_VARIANT_pparray : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ppdispVal)` (x64 bytes).
-pub const OFF_VARIANT_ppdispVal : Int = 8
+pub const OFF_VARIANT_ppdispVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ppunkVal)` (x64 bytes).
-pub const OFF_VARIANT_ppunkVal : Int = 8
+pub const OFF_VARIANT_ppunkVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pscode)` (x64 bytes).
-pub const OFF_VARIANT_pscode : Int = 8
+pub const OFF_VARIANT_pscode : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, puiVal)` (x64 bytes).
-pub const OFF_VARIANT_puiVal : Int = 8
+pub const OFF_VARIANT_puiVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, puintVal)` (x64 bytes).
-pub const OFF_VARIANT_puintVal : Int = 8
+pub const OFF_VARIANT_puintVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pulVal)` (x64 bytes).
-pub const OFF_VARIANT_pulVal : Int = 8
+pub const OFF_VARIANT_pulVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pullVal)` (x64 bytes).
-pub const OFF_VARIANT_pullVal : Int = 8
+pub const OFF_VARIANT_pullVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, punkVal)` (x64 bytes).
-pub const OFF_VARIANT_punkVal : Int = 8
+pub const OFF_VARIANT_punkVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pvRecord)` (x64 bytes).
-pub const OFF_VARIANT_pvRecord : Int = 8
+pub const OFF_VARIANT_pvRecord : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pvarVal)` (x64 bytes).
-pub const OFF_VARIANT_pvarVal : Int = 8
+pub const OFF_VARIANT_pvarVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, scode)` (x64 bytes).
-pub const OFF_VARIANT_scode : Int = 8
+pub const OFF_VARIANT_scode : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, uiVal)` (x64 bytes).
-pub const OFF_VARIANT_uiVal : Int = 8
+pub const OFF_VARIANT_uiVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, uintVal)` (x64 bytes).
-pub const OFF_VARIANT_uintVal : Int = 8
+pub const OFF_VARIANT_uintVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ulVal)` (x64 bytes).
-pub const OFF_VARIANT_ulVal : Int = 8
+pub const OFF_VARIANT_ulVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ullVal)` (x64 bytes).
-pub const OFF_VARIANT_ullVal : Int = 8
+pub const OFF_VARIANT_ullVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pRecInfo)` (x64 bytes).
-pub const OFF_VARIANT_pRecInfo : Int = 16
+pub const OFF_VARIANT_pRecInfo : Int32 = 16
 
 ///|
 /// Fixed inline array length of `SAFEARRAY.rgsabound`.
-pub const LEN_SAFEARRAY_rgsabound : Int = 1
+pub const LEN_SAFEARRAY_rgsabound : Int32 = 1
+
 ///|
 /// Element byte size of `SAFEARRAY.rgsabound`.
-pub const ELEM_SIZE_SAFEARRAY_rgsabound : Int = 8
+pub const ELEM_SIZE_SAFEARRAY_rgsabound : Int32 = 8
 
 ///|
 /// Win32 API `BstrFromVector` (`OLEAUT32.dll`).
@@ -423,7 +542,11 @@ pub extern "C" fn clear_cust_data(p_cust_data : Bytes) -> Unit = "ClearCustData"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-createdisptypeinfo>
 #cfg(platform="windows")
 #borrow(pidata, pptinfo)
-pub extern "C" fn create_disp_type_info(pidata : Bytes, lcid : UInt32, pptinfo : Bytes) -> Int32 = "CreateDispTypeInfo"
+pub extern "C" fn create_disp_type_info(
+  pidata : Bytes,
+  lcid : UInt32,
+  pptinfo : Bytes,
+) -> Int32 = "CreateDispTypeInfo"
 
 ///|
 /// Win32 API `CreateErrorInfo` (`OLEAUT32.dll`).
@@ -442,7 +565,12 @@ pub extern "C" fn create_error_info(pperrinfo : Bytes) -> Int32 = "CreateErrorIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-createstddispatch>
 #cfg(platform="windows")
 #borrow(ppunk_std_disp)
-pub extern "C" fn create_std_dispatch(punk_outer : UInt64, pv_this : UInt64, ptinfo : UInt64, ppunk_std_disp : Bytes) -> Int32 = "CreateStdDispatch"
+pub extern "C" fn create_std_dispatch(
+  punk_outer : UInt64,
+  pv_this : UInt64,
+  ptinfo : UInt64,
+  ppunk_std_disp : Bytes,
+) -> Int32 = "CreateStdDispatch"
 
 ///|
 /// Win32 API `CreateTypeLib` (`OLEAUT32.dll`).
@@ -452,7 +580,11 @@ pub extern "C" fn create_std_dispatch(punk_outer : UInt64, pv_this : UInt64, pti
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-createtypelib>
 #cfg(platform="windows")
 #borrow(ppctlib)
-pub extern "C" fn create_type_lib(syskind : Int32, sz_file : UInt64, ppctlib : Bytes) -> Int32 = "CreateTypeLib"
+pub extern "C" fn create_type_lib(
+  syskind : Int32,
+  sz_file : UInt64,
+  ppctlib : Bytes,
+) -> Int32 = "CreateTypeLib"
 
 ///|
 /// Win32 API `CreateTypeLib2` (`OLEAUT32.dll`).
@@ -462,7 +594,11 @@ pub extern "C" fn create_type_lib(syskind : Int32, sz_file : UInt64, ppctlib : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-createtypelib2>
 #cfg(platform="windows")
 #borrow(ppctlib)
-pub extern "C" fn create_type_lib2(syskind : Int32, sz_file : UInt64, ppctlib : Bytes) -> Int32 = "CreateTypeLib2"
+pub extern "C" fn create_type_lib2(
+  syskind : Int32,
+  sz_file : UInt64,
+  ppctlib : Bytes,
+) -> Int32 = "CreateTypeLib2"
 
 ///|
 /// Win32 API `DispCallFunc` (`OLEAUT32.dll`).
@@ -474,7 +610,16 @@ pub extern "C" fn create_type_lib2(syskind : Int32, sz_file : UInt64, ppctlib : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-dispcallfunc>
 #cfg(platform="windows")
 #borrow(prgpvarg, pvarg_result)
-pub extern "C" fn disp_call_func(pv_instance : UInt64, o_vft : UInt64, cc : Int32, vt_return : UInt16, c_actuals : UInt32, prgvt : UInt64, prgpvarg : Bytes, pvarg_result : Bytes) -> Int32 = "DispCallFunc"
+pub extern "C" fn disp_call_func(
+  pv_instance : UInt64,
+  o_vft : UInt64,
+  cc : Int32,
+  vt_return : UInt16,
+  c_actuals : UInt32,
+  prgvt : UInt64,
+  prgpvarg : Bytes,
+  pvarg_result : Bytes,
+) -> Int32 = "DispCallFunc"
 
 ///|
 /// Win32 API `DispGetIDsOfNames` (`OLEAUT32.dll`).
@@ -484,7 +629,12 @@ pub extern "C" fn disp_call_func(pv_instance : UInt64, o_vft : UInt64, cc : Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-dispgetidsofnames>
 #cfg(platform="windows")
 #borrow(rgsz_names, rgdispid)
-pub extern "C" fn disp_get_i_ds_of_names(ptinfo : UInt64, rgsz_names : Bytes, c_names : UInt32, rgdispid : Bytes) -> Int32 = "DispGetIDsOfNames"
+pub extern "C" fn disp_get_i_ds_of_names(
+  ptinfo : UInt64,
+  rgsz_names : Bytes,
+  c_names : UInt32,
+  rgdispid : Bytes,
+) -> Int32 = "DispGetIDsOfNames"
 
 ///|
 /// Win32 API `DispGetParam` (`OLEAUT32.dll`).
@@ -495,7 +645,13 @@ pub extern "C" fn disp_get_i_ds_of_names(ptinfo : UInt64, rgsz_names : Bytes, c_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-dispgetparam>
 #cfg(platform="windows")
 #borrow(pdispparams, pvar_result)
-pub extern "C" fn disp_get_param(pdispparams : Bytes, position : UInt32, vt_targ : UInt16, pvar_result : Bytes, pu_arg_err : UInt64) -> Int32 = "DispGetParam"
+pub extern "C" fn disp_get_param(
+  pdispparams : Bytes,
+  position : UInt32,
+  vt_targ : UInt16,
+  pvar_result : Bytes,
+  pu_arg_err : UInt64,
+) -> Int32 = "DispGetParam"
 
 ///|
 /// Win32 API `DispInvoke` (`OLEAUT32.dll`).
@@ -508,7 +664,16 @@ pub extern "C" fn disp_get_param(pdispparams : Bytes, position : UInt32, vt_targ
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-dispinvoke>
 #cfg(platform="windows")
 #borrow(pparams, pvar_result, pexcepinfo, pu_arg_err)
-pub extern "C" fn disp_invoke(this : UInt64, ptinfo : UInt64, dispid_member : Int32, w_flags : UInt16, pparams : Bytes, pvar_result : Bytes, pexcepinfo : Bytes, pu_arg_err : Bytes) -> Int32 = "DispInvoke"
+pub extern "C" fn disp_invoke(
+  this : UInt64,
+  ptinfo : UInt64,
+  dispid_member : Int32,
+  w_flags : UInt16,
+  pparams : Bytes,
+  pvar_result : Bytes,
+  pexcepinfo : Bytes,
+  pu_arg_err : Bytes,
+) -> Int32 = "DispInvoke"
 
 ///|
 /// Win32 API `DosDateTimeToVariantTime` (`OLEAUT32.dll`).
@@ -517,7 +682,11 @@ pub extern "C" fn disp_invoke(this : UInt64, ptinfo : UInt64, dispid_member : In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-dosdatetimetovarianttime>
 #cfg(platform="windows")
 #borrow(pvtime)
-pub extern "C" fn dos_date_time_to_variant_time(w_dos_date : UInt16, w_dos_time : UInt16, pvtime : Bytes) -> Int32 = "DosDateTimeToVariantTime"
+pub extern "C" fn dos_date_time_to_variant_time(
+  w_dos_date : UInt16,
+  w_dos_time : UInt16,
+  pvtime : Bytes,
+) -> Int32 = "DosDateTimeToVariantTime"
 
 ///|
 /// Win32 API `GetActiveObject` (`OLEAUT32.dll`).
@@ -528,7 +697,11 @@ pub extern "C" fn dos_date_time_to_variant_time(w_dos_date : UInt16, w_dos_time 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-getactiveobject>
 #cfg(platform="windows")
 #borrow(rclsid, ppunk)
-pub extern "C" fn get_active_object(rclsid : Bytes, pv_reserved : UInt64, ppunk : Bytes) -> Int32 = "GetActiveObject"
+pub extern "C" fn get_active_object(
+  rclsid : Bytes,
+  pv_reserved : UInt64,
+  ppunk : Bytes,
+) -> Int32 = "GetActiveObject"
 
 ///|
 /// Win32 API `GetAltMonthNames` (`OLEAUT32.dll`).
@@ -546,7 +719,10 @@ pub extern "C" fn get_alt_month_names(lcid : UInt32, prgp : Bytes) -> Int32 = "G
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-geterrorinfo>
 #cfg(platform="windows")
 #borrow(pperrinfo)
-pub extern "C" fn get_error_info(dw_reserved : UInt32, pperrinfo : Bytes) -> Int32 = "GetErrorInfo"
+pub extern "C" fn get_error_info(
+  dw_reserved : UInt32,
+  pperrinfo : Bytes,
+) -> Int32 = "GetErrorInfo"
 
 ///|
 /// Win32 API `GetRecordInfoFromGuids` (`OLEAUT32.dll`).
@@ -557,7 +733,14 @@ pub extern "C" fn get_error_info(dw_reserved : UInt32, pperrinfo : Bytes) -> Int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-getrecordinfofromguids>
 #cfg(platform="windows")
 #borrow(r_guid_type_lib, r_guid_type_info, pp_rec_info)
-pub extern "C" fn get_record_info_from_guids(r_guid_type_lib : Bytes, u_ver_major : UInt32, u_ver_minor : UInt32, lcid : UInt32, r_guid_type_info : Bytes, pp_rec_info : Bytes) -> Int32 = "GetRecordInfoFromGuids"
+pub extern "C" fn get_record_info_from_guids(
+  r_guid_type_lib : Bytes,
+  u_ver_major : UInt32,
+  u_ver_minor : UInt32,
+  lcid : UInt32,
+  r_guid_type_info : Bytes,
+  pp_rec_info : Bytes,
+) -> Int32 = "GetRecordInfoFromGuids"
 
 ///|
 /// Win32 API `GetRecordInfoFromTypeInfo` (`OLEAUT32.dll`).
@@ -566,7 +749,10 @@ pub extern "C" fn get_record_info_from_guids(r_guid_type_lib : Bytes, u_ver_majo
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-getrecordinfofromtypeinfo>
 #cfg(platform="windows")
 #borrow(pp_rec_info)
-pub extern "C" fn get_record_info_from_type_info(p_type_info : UInt64, pp_rec_info : Bytes) -> Int32 = "GetRecordInfoFromTypeInfo"
+pub extern "C" fn get_record_info_from_type_info(
+  p_type_info : UInt64,
+  pp_rec_info : Bytes,
+) -> Int32 = "GetRecordInfoFromTypeInfo"
 
 ///|
 /// Win32 API `LHashValOfNameSys` (`OLEAUT32.dll`).
@@ -574,7 +760,11 @@ pub extern "C" fn get_record_info_from_type_info(p_type_info : UInt64, pp_rec_in
 /// - `sz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-lhashvalofnamesys>
 #cfg(platform="windows")
-pub extern "C" fn l_hash_val_of_name_sys(syskind : Int32, lcid : UInt32, sz_name : UInt64) -> UInt32 = "LHashValOfNameSys"
+pub extern "C" fn l_hash_val_of_name_sys(
+  syskind : Int32,
+  lcid : UInt32,
+  sz_name : UInt64,
+) -> UInt32 = "LHashValOfNameSys"
 
 ///|
 /// Win32 API `LHashValOfNameSysA` (`OLEAUT32.dll`).
@@ -582,7 +772,11 @@ pub extern "C" fn l_hash_val_of_name_sys(syskind : Int32, lcid : UInt32, sz_name
 /// - `sz_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-lhashvalofnamesysa>
 #cfg(platform="windows")
-pub extern "C" fn l_hash_val_of_name_sys_a(syskind : Int32, lcid : UInt32, sz_name : UInt64) -> UInt32 = "LHashValOfNameSysA"
+pub extern "C" fn l_hash_val_of_name_sys_a(
+  syskind : Int32,
+  lcid : UInt32,
+  sz_name : UInt64,
+) -> UInt32 = "LHashValOfNameSysA"
 
 ///|
 /// Win32 API `LoadRegTypeLib` (`OLEAUT32.dll`).
@@ -592,7 +786,13 @@ pub extern "C" fn l_hash_val_of_name_sys_a(syskind : Int32, lcid : UInt32, sz_na
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-loadregtypelib>
 #cfg(platform="windows")
 #borrow(rguid, pptlib)
-pub extern "C" fn load_reg_type_lib(rguid : Bytes, w_ver_major : UInt16, w_ver_minor : UInt16, lcid : UInt32, pptlib : Bytes) -> Int32 = "LoadRegTypeLib"
+pub extern "C" fn load_reg_type_lib(
+  rguid : Bytes,
+  w_ver_major : UInt16,
+  w_ver_minor : UInt16,
+  lcid : UInt32,
+  pptlib : Bytes,
+) -> Int32 = "LoadRegTypeLib"
 
 ///|
 /// Win32 API `LoadTypeLib` (`OLEAUT32.dll`).
@@ -612,7 +812,11 @@ pub extern "C" fn load_type_lib(sz_file : UInt64, pptlib : Bytes) -> Int32 = "Lo
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-loadtypelibex>
 #cfg(platform="windows")
 #borrow(pptlib)
-pub extern "C" fn load_type_lib_ex(sz_file : UInt64, regkind : Int32, pptlib : Bytes) -> Int32 = "LoadTypeLibEx"
+pub extern "C" fn load_type_lib_ex(
+  sz_file : UInt64,
+  regkind : Int32,
+  pptlib : Bytes,
+) -> Int32 = "LoadTypeLibEx"
 
 ///|
 /// Win32 API `OaBuildVersion` (`OLEAUT32.dll`).
@@ -636,7 +840,13 @@ pub extern "C" fn oa_enable_per_user_t_lib_registration() -> Unit = "OaEnablePer
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-querypathofregtypelib>
 #cfg(platform="windows")
 #borrow(guid, lpbstr_path_name)
-pub extern "C" fn query_path_of_reg_type_lib(guid : Bytes, w_maj : UInt16, w_min : UInt16, lcid : UInt32, lpbstr_path_name : Bytes) -> Int32 = "QueryPathOfRegTypeLib"
+pub extern "C" fn query_path_of_reg_type_lib(
+  guid : Bytes,
+  w_maj : UInt16,
+  w_min : UInt16,
+  lcid : UInt32,
+  lpbstr_path_name : Bytes,
+) -> Int32 = "QueryPathOfRegTypeLib"
 
 ///|
 /// Win32 API `RegisterActiveObject` (`OLEAUT32.dll`).
@@ -646,7 +856,12 @@ pub extern "C" fn query_path_of_reg_type_lib(guid : Bytes, w_maj : UInt16, w_min
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-registeractiveobject>
 #cfg(platform="windows")
 #borrow(rclsid, pdw_register)
-pub extern "C" fn register_active_object(punk : UInt64, rclsid : Bytes, dw_flags : UInt32, pdw_register : Bytes) -> Int32 = "RegisterActiveObject"
+pub extern "C" fn register_active_object(
+  punk : UInt64,
+  rclsid : Bytes,
+  dw_flags : UInt32,
+  pdw_register : Bytes,
+) -> Int32 = "RegisterActiveObject"
 
 ///|
 /// Win32 API `RegisterTypeLib` (`OLEAUT32.dll`).
@@ -655,7 +870,11 @@ pub extern "C" fn register_active_object(punk : UInt64, rclsid : Bytes, dw_flags
 /// - `sz_help_dir`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-registertypelib>
 #cfg(platform="windows")
-pub extern "C" fn register_type_lib(ptlib : UInt64, sz_full_path : UInt64, sz_help_dir : UInt64) -> Int32 = "RegisterTypeLib"
+pub extern "C" fn register_type_lib(
+  ptlib : UInt64,
+  sz_full_path : UInt64,
+  sz_help_dir : UInt64,
+) -> Int32 = "RegisterTypeLib"
 
 ///|
 /// Win32 API `RegisterTypeLibForUser` (`OLEAUT32.dll`).
@@ -664,7 +883,11 @@ pub extern "C" fn register_type_lib(ptlib : UInt64, sz_full_path : UInt64, sz_he
 /// - `sz_help_dir`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-registertypelibforuser>
 #cfg(platform="windows")
-pub extern "C" fn register_type_lib_for_user(ptlib : UInt64, sz_full_path : UInt64, sz_help_dir : UInt64) -> Int32 = "RegisterTypeLibForUser"
+pub extern "C" fn register_type_lib_for_user(
+  ptlib : UInt64,
+  sz_full_path : UInt64,
+  sz_help_dir : UInt64,
+) -> Int32 = "RegisterTypeLibForUser"
 
 ///|
 /// Win32 API `RevokeActiveObject` (`OLEAUT32.dll`).
@@ -672,7 +895,10 @@ pub extern "C" fn register_type_lib_for_user(ptlib : UInt64, sz_full_path : UInt
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-revokeactiveobject>
 #cfg(platform="windows")
-pub extern "C" fn revoke_active_object(dw_register : UInt32, pv_reserved : UInt64) -> Int32 = "RevokeActiveObject"
+pub extern "C" fn revoke_active_object(
+  dw_register : UInt32,
+  pv_reserved : UInt64,
+) -> Int32 = "RevokeActiveObject"
 
 ///|
 /// Win32 API `SafeArrayAccessData` (`OLEAUT32.dll`).
@@ -682,7 +908,10 @@ pub extern "C" fn revoke_active_object(dw_register : UInt32, pv_reserved : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearrayaccessdata>
 #cfg(platform="windows")
 #borrow(psa, ppv_data)
-pub extern "C" fn safe_array_access_data(psa : Bytes, ppv_data : Bytes) -> Int32 = "SafeArrayAccessData"
+pub extern "C" fn safe_array_access_data(
+  psa : Bytes,
+  ppv_data : Bytes,
+) -> Int32 = "SafeArrayAccessData"
 
 ///|
 /// Win32 API `SafeArrayAddRef` (`OLEAUT32.dll`).
@@ -692,7 +921,10 @@ pub extern "C" fn safe_array_access_data(psa : Bytes, ppv_data : Bytes) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearrayaddref>
 #cfg(platform="windows")
 #borrow(psa, pp_data_to_release)
-pub extern "C" fn safe_array_add_ref(psa : Bytes, pp_data_to_release : Bytes) -> Int32 = "SafeArrayAddRef"
+pub extern "C" fn safe_array_add_ref(
+  psa : Bytes,
+  pp_data_to_release : Bytes,
+) -> Int32 = "SafeArrayAddRef"
 
 ///|
 /// Win32 API `SafeArrayAllocData` (`OLEAUT32.dll`).
@@ -710,7 +942,10 @@ pub extern "C" fn safe_array_alloc_data(psa : Bytes) -> Int32 = "SafeArrayAllocD
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearrayallocdescriptor>
 #cfg(platform="windows")
 #borrow(ppsa_out)
-pub extern "C" fn safe_array_alloc_descriptor(c_dims : UInt32, ppsa_out : Bytes) -> Int32 = "SafeArrayAllocDescriptor"
+pub extern "C" fn safe_array_alloc_descriptor(
+  c_dims : UInt32,
+  ppsa_out : Bytes,
+) -> Int32 = "SafeArrayAllocDescriptor"
 
 ///|
 /// Win32 API `SafeArrayAllocDescriptorEx` (`OLEAUT32.dll`).
@@ -719,7 +954,11 @@ pub extern "C" fn safe_array_alloc_descriptor(c_dims : UInt32, ppsa_out : Bytes)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearrayallocdescriptorex>
 #cfg(platform="windows")
 #borrow(ppsa_out)
-pub extern "C" fn safe_array_alloc_descriptor_ex(vt : UInt16, c_dims : UInt32, ppsa_out : Bytes) -> Int32 = "SafeArrayAllocDescriptorEx"
+pub extern "C" fn safe_array_alloc_descriptor_ex(
+  vt : UInt16,
+  c_dims : UInt32,
+  ppsa_out : Bytes,
+) -> Int32 = "SafeArrayAllocDescriptorEx"
 
 ///|
 /// Win32 API `SafeArrayCopy` (`OLEAUT32.dll`).
@@ -739,7 +978,10 @@ pub extern "C" fn safe_array_copy(psa : Bytes, ppsa_out : Bytes) -> Int32 = "Saf
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraycopydata>
 #cfg(platform="windows")
 #borrow(psa_source, psa_target)
-pub extern "C" fn safe_array_copy_data(psa_source : Bytes, psa_target : Bytes) -> Int32 = "SafeArrayCopyData"
+pub extern "C" fn safe_array_copy_data(
+  psa_source : Bytes,
+  psa_target : Bytes,
+) -> Int32 = "SafeArrayCopyData"
 
 ///|
 /// Win32 API `SafeArrayCreate` (`OLEAUT32.dll`).
@@ -748,7 +990,11 @@ pub extern "C" fn safe_array_copy_data(psa_source : Bytes, psa_target : Bytes) -
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraycreate>
 #cfg(platform="windows")
 #borrow(rgsabound)
-pub extern "C" fn safe_array_create(vt : UInt16, c_dims : UInt32, rgsabound : Bytes) -> UInt64 = "SafeArrayCreate"
+pub extern "C" fn safe_array_create(
+  vt : UInt16,
+  c_dims : UInt32,
+  rgsabound : Bytes,
+) -> UInt64 = "SafeArrayCreate"
 
 ///|
 /// Win32 API `SafeArrayCreateEx` (`OLEAUT32.dll`).
@@ -758,14 +1004,23 @@ pub extern "C" fn safe_array_create(vt : UInt16, c_dims : UInt32, rgsabound : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraycreateex>
 #cfg(platform="windows")
 #borrow(rgsabound)
-pub extern "C" fn safe_array_create_ex(vt : UInt16, c_dims : UInt32, rgsabound : Bytes, pv_extra : UInt64) -> UInt64 = "SafeArrayCreateEx"
+pub extern "C" fn safe_array_create_ex(
+  vt : UInt16,
+  c_dims : UInt32,
+  rgsabound : Bytes,
+  pv_extra : UInt64,
+) -> UInt64 = "SafeArrayCreateEx"
 
 ///|
 /// Win32 API `SafeArrayCreateVector` (`OLEAUT32.dll`).
 /// Creates a one-dimensional array. A safe array created with SafeArrayCreateVector is a fixed size, so the constant FADF_FIXEDSIZE is always set.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraycreatevector>
 #cfg(platform="windows")
-pub extern "C" fn safe_array_create_vector(vt : UInt16, l_lbound : Int32, c_elements : UInt32) -> UInt64 = "SafeArrayCreateVector"
+pub extern "C" fn safe_array_create_vector(
+  vt : UInt16,
+  l_lbound : Int32,
+  c_elements : UInt32,
+) -> UInt64 = "SafeArrayCreateVector"
 
 ///|
 /// Win32 API `SafeArrayCreateVectorEx` (`OLEAUT32.dll`).
@@ -773,7 +1028,12 @@ pub extern "C" fn safe_array_create_vector(vt : UInt16, l_lbound : Int32, c_elem
 /// - `pv_extra`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraycreatevectorex>
 #cfg(platform="windows")
-pub extern "C" fn safe_array_create_vector_ex(vt : UInt16, l_lbound : Int32, c_elements : UInt32, pv_extra : UInt64) -> UInt64 = "SafeArrayCreateVectorEx"
+pub extern "C" fn safe_array_create_vector_ex(
+  vt : UInt16,
+  l_lbound : Int32,
+  c_elements : UInt32,
+  pv_extra : UInt64,
+) -> UInt64 = "SafeArrayCreateVectorEx"
 
 ///|
 /// Win32 API `SafeArrayDestroy` (`OLEAUT32.dll`).
@@ -820,7 +1080,11 @@ pub extern "C" fn safe_array_get_dim(psa : Bytes) -> UInt32 = "SafeArrayGetDim"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraygetelement>
 #cfg(platform="windows")
 #borrow(psa, rg_indices)
-pub extern "C" fn safe_array_get_element(psa : Bytes, rg_indices : Bytes, pv : UInt64) -> Int32 = "SafeArrayGetElement"
+pub extern "C" fn safe_array_get_element(
+  psa : Bytes,
+  rg_indices : Bytes,
+  pv : UInt64,
+) -> Int32 = "SafeArrayGetElement"
 
 ///|
 /// Win32 API `SafeArrayGetElemsize` (`OLEAUT32.dll`).
@@ -849,7 +1113,11 @@ pub extern "C" fn safe_array_get_iid(psa : Bytes, pguid : Bytes) -> Int32 = "Saf
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraygetlbound>
 #cfg(platform="windows")
 #borrow(psa, pl_lbound)
-pub extern "C" fn safe_array_get_l_bound(psa : Bytes, n_dim : UInt32, pl_lbound : Bytes) -> Int32 = "SafeArrayGetLBound"
+pub extern "C" fn safe_array_get_l_bound(
+  psa : Bytes,
+  n_dim : UInt32,
+  pl_lbound : Bytes,
+) -> Int32 = "SafeArrayGetLBound"
 
 ///|
 /// Win32 API `SafeArrayGetRecordInfo` (`OLEAUT32.dll`).
@@ -859,7 +1127,10 @@ pub extern "C" fn safe_array_get_l_bound(psa : Bytes, n_dim : UInt32, pl_lbound 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraygetrecordinfo>
 #cfg(platform="windows")
 #borrow(psa, prinfo)
-pub extern "C" fn safe_array_get_record_info(psa : Bytes, prinfo : Bytes) -> Int32 = "SafeArrayGetRecordInfo"
+pub extern "C" fn safe_array_get_record_info(
+  psa : Bytes,
+  prinfo : Bytes,
+) -> Int32 = "SafeArrayGetRecordInfo"
 
 ///|
 /// Win32 API `SafeArrayGetUBound` (`OLEAUT32.dll`).
@@ -869,7 +1140,11 @@ pub extern "C" fn safe_array_get_record_info(psa : Bytes, prinfo : Bytes) -> Int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraygetubound>
 #cfg(platform="windows")
 #borrow(psa, pl_ubound)
-pub extern "C" fn safe_array_get_u_bound(psa : Bytes, n_dim : UInt32, pl_ubound : Bytes) -> Int32 = "SafeArrayGetUBound"
+pub extern "C" fn safe_array_get_u_bound(
+  psa : Bytes,
+  n_dim : UInt32,
+  pl_ubound : Bytes,
+) -> Int32 = "SafeArrayGetUBound"
 
 ///|
 /// Win32 API `SafeArrayGetVartype` (`OLEAUT32.dll`).
@@ -899,7 +1174,11 @@ pub extern "C" fn safe_array_lock(psa : Bytes) -> Int32 = "SafeArrayLock"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearrayptrofindex>
 #cfg(platform="windows")
 #borrow(psa, rg_indices, ppv_data)
-pub extern "C" fn safe_array_ptr_of_index(psa : Bytes, rg_indices : Bytes, ppv_data : Bytes) -> Int32 = "SafeArrayPtrOfIndex"
+pub extern "C" fn safe_array_ptr_of_index(
+  psa : Bytes,
+  rg_indices : Bytes,
+  ppv_data : Bytes,
+) -> Int32 = "SafeArrayPtrOfIndex"
 
 ///|
 /// Win32 API `SafeArrayPutElement` (`OLEAUT32.dll`).
@@ -910,7 +1189,11 @@ pub extern "C" fn safe_array_ptr_of_index(psa : Bytes, rg_indices : Bytes, ppv_d
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearrayputelement>
 #cfg(platform="windows")
 #borrow(psa, rg_indices)
-pub extern "C" fn safe_array_put_element(psa : Bytes, rg_indices : Bytes, pv : UInt64) -> Int32 = "SafeArrayPutElement"
+pub extern "C" fn safe_array_put_element(
+  psa : Bytes,
+  rg_indices : Bytes,
+  pv : UInt64,
+) -> Int32 = "SafeArrayPutElement"
 
 ///|
 /// Win32 API `SafeArrayRedim` (`OLEAUT32.dll`).
@@ -956,7 +1239,10 @@ pub extern "C" fn safe_array_set_iid(psa : Bytes, guid : Bytes) -> Int32 = "Safe
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearraysetrecordinfo>
 #cfg(platform="windows")
 #borrow(psa)
-pub extern "C" fn safe_array_set_record_info(psa : Bytes, prinfo : UInt64) -> Int32 = "SafeArraySetRecordInfo"
+pub extern "C" fn safe_array_set_record_info(
+  psa : Bytes,
+  prinfo : UInt64,
+) -> Int32 = "SafeArraySetRecordInfo"
 
 ///|
 /// Win32 API `SafeArrayUnaccessData` (`OLEAUT32.dll`).
@@ -981,7 +1267,10 @@ pub extern "C" fn safe_array_unlock(psa : Bytes) -> Int32 = "SafeArrayUnlock"
 /// Sets the error information object for the current logical thread of execution.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-seterrorinfo>
 #cfg(platform="windows")
-pub extern "C" fn set_error_info(dw_reserved : UInt32, perrinfo : UInt64) -> Int32 = "SetErrorInfo"
+pub extern "C" fn set_error_info(
+  dw_reserved : UInt32,
+  perrinfo : UInt64,
+) -> Int32 = "SetErrorInfo"
 
 ///|
 /// Win32 API `SysAddRefString` (`OLEAUT32.dll`).
@@ -1005,7 +1294,10 @@ pub extern "C" fn sys_alloc_string(psz : UInt64) -> UInt64 = "SysAllocString"
 /// - `psz`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-sysallocstringbytelen>
 #cfg(platform="windows")
-pub extern "C" fn sys_alloc_string_byte_len(psz : UInt64, len : UInt32) -> UInt64 = "SysAllocStringByteLen"
+pub extern "C" fn sys_alloc_string_byte_len(
+  psz : UInt64,
+  len : UInt32,
+) -> UInt64 = "SysAllocStringByteLen"
 
 ///|
 /// Win32 API `SysAllocStringLen` (`OLEAUT32.dll`).
@@ -1041,7 +1333,11 @@ pub extern "C" fn sys_re_alloc_string(pbstr : Bytes, psz : UInt64) -> Int32 = "S
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-sysreallocstringlen>
 #cfg(platform="windows")
 #borrow(pbstr)
-pub extern "C" fn sys_re_alloc_string_len(pbstr : Bytes, psz : UInt64, len : UInt32) -> Int32 = "SysReAllocStringLen"
+pub extern "C" fn sys_re_alloc_string_len(
+  pbstr : Bytes,
+  psz : UInt64,
+  len : UInt32,
+) -> Int32 = "SysReAllocStringLen"
 
 ///|
 /// Win32 API `SysReleaseString` (`OLEAUT32.dll`).
@@ -1075,7 +1371,10 @@ pub extern "C" fn sys_string_len(pbstr : UInt64) -> UInt32 = "SysStringLen"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-systemtimetovarianttime>
 #cfg(platform="windows")
 #borrow(lp_system_time, pvtime)
-pub extern "C" fn system_time_to_variant_time(lp_system_time : Bytes, pvtime : Bytes) -> Int32 = "SystemTimeToVariantTime"
+pub extern "C" fn system_time_to_variant_time(
+  lp_system_time : Bytes,
+  pvtime : Bytes,
+) -> Int32 = "SystemTimeToVariantTime"
 
 ///|
 /// Win32 API `UnRegisterTypeLib` (`OLEAUT32.dll`).
@@ -1084,7 +1383,13 @@ pub extern "C" fn system_time_to_variant_time(lp_system_time : Bytes, pvtime : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-unregistertypelib>
 #cfg(platform="windows")
 #borrow(lib_id)
-pub extern "C" fn un_register_type_lib(lib_id : Bytes, w_ver_major : UInt16, w_ver_minor : UInt16, lcid : UInt32, syskind : Int32) -> Int32 = "UnRegisterTypeLib"
+pub extern "C" fn un_register_type_lib(
+  lib_id : Bytes,
+  w_ver_major : UInt16,
+  w_ver_minor : UInt16,
+  lcid : UInt32,
+  syskind : Int32,
+) -> Int32 = "UnRegisterTypeLib"
 
 ///|
 /// Win32 API `UnRegisterTypeLibForUser` (`OLEAUT32.dll`).
@@ -1093,7 +1398,13 @@ pub extern "C" fn un_register_type_lib(lib_id : Bytes, w_ver_major : UInt16, w_v
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-unregistertypelibforuser>
 #cfg(platform="windows")
 #borrow(lib_id)
-pub extern "C" fn un_register_type_lib_for_user(lib_id : Bytes, w_major_ver_num : UInt16, w_minor_ver_num : UInt16, lcid : UInt32, syskind : Int32) -> Int32 = "UnRegisterTypeLibForUser"
+pub extern "C" fn un_register_type_lib_for_user(
+  lib_id : Bytes,
+  w_major_ver_num : UInt16,
+  w_minor_ver_num : UInt16,
+  lcid : UInt32,
+  syskind : Int32,
+) -> Int32 = "UnRegisterTypeLibForUser"
 
 ///|
 /// Win32 API `VarAbs` (`OLEAUT32.dll`).
@@ -1114,7 +1425,11 @@ pub extern "C" fn var_abs(pvar_in : Bytes, pvar_result : Bytes) -> Int32 = "VarA
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varadd>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_add(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarAdd"
+pub extern "C" fn var_add(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarAdd"
 
 ///|
 /// Win32 API `VarAnd` (`OLEAUT32.dll`).
@@ -1125,7 +1440,11 @@ pub extern "C" fn var_add(pvar_left : Bytes, pvar_right : Bytes, pvar_result : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varand>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_and(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarAnd"
+pub extern "C" fn var_and(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarAnd"
 
 ///|
 /// Win32 API `VarBoolFromCy` (`OLEAUT32.dll`).
@@ -1144,7 +1463,10 @@ pub extern "C" fn var_bool_from_cy(cy_in : UInt64, pbool_out : Bytes) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varboolfromdate>
 #cfg(platform="windows")
 #borrow(pbool_out)
-pub extern "C" fn var_bool_from_date(date_in : Double, pbool_out : Bytes) -> Int32 = "VarBoolFromDate"
+pub extern "C" fn var_bool_from_date(
+  date_in : Double,
+  pbool_out : Bytes,
+) -> Int32 = "VarBoolFromDate"
 
 ///|
 /// Win32 API `VarBoolFromDec` (`OLEAUT32.dll`).
@@ -1154,7 +1476,10 @@ pub extern "C" fn var_bool_from_date(date_in : Double, pbool_out : Bytes) -> Int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varboolfromdec>
 #cfg(platform="windows")
 #borrow(pdec_in, pbool_out)
-pub extern "C" fn var_bool_from_dec(pdec_in : Bytes, pbool_out : Bytes) -> Int32 = "VarBoolFromDec"
+pub extern "C" fn var_bool_from_dec(
+  pdec_in : Bytes,
+  pbool_out : Bytes,
+) -> Int32 = "VarBoolFromDec"
 
 ///|
 /// Win32 API `VarBoolFromDisp` (`OLEAUT32.dll`).
@@ -1163,7 +1488,11 @@ pub extern "C" fn var_bool_from_dec(pdec_in : Bytes, pbool_out : Bytes) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varboolfromdisp>
 #cfg(platform="windows")
 #borrow(pbool_out)
-pub extern "C" fn var_bool_from_disp(pdisp_in : UInt64, lcid : UInt32, pbool_out : Bytes) -> Int32 = "VarBoolFromDisp"
+pub extern "C" fn var_bool_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pbool_out : Bytes,
+) -> Int32 = "VarBoolFromDisp"
 
 ///|
 /// Win32 API `VarBoolFromI1` (`OLEAUT32.dll`).
@@ -1227,7 +1556,12 @@ pub extern "C" fn var_bool_from_r8(dbl_in : Double, pbool_out : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varboolfromstr>
 #cfg(platform="windows")
 #borrow(pbool_out)
-pub extern "C" fn var_bool_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pbool_out : Bytes) -> Int32 = "VarBoolFromStr"
+pub extern "C" fn var_bool_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbool_out : Bytes,
+) -> Int32 = "VarBoolFromStr"
 
 ///|
 /// Win32 API `VarBoolFromUI1` (`OLEAUT32.dll`).
@@ -1274,7 +1608,11 @@ pub extern "C" fn var_bool_from_ui8(i64in : UInt64, pbool_out : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrcat>
 #cfg(platform="windows")
 #borrow(pbstr_result)
-pub extern "C" fn var_bstr_cat(bstr_left : UInt64, bstr_right : UInt64, pbstr_result : Bytes) -> Int32 = "VarBstrCat"
+pub extern "C" fn var_bstr_cat(
+  bstr_left : UInt64,
+  bstr_right : UInt64,
+  pbstr_result : Bytes,
+) -> Int32 = "VarBstrCat"
 
 ///|
 /// Win32 API `VarBstrCmp` (`OLEAUT32.dll`).
@@ -1283,7 +1621,12 @@ pub extern "C" fn var_bstr_cat(bstr_left : UInt64, bstr_right : UInt64, pbstr_re
 /// - `bstr_right`: pointer typedef `BSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrcmp>
 #cfg(platform="windows")
-pub extern "C" fn var_bstr_cmp(bstr_left : UInt64, bstr_right : UInt64, lcid : UInt32, dw_flags : UInt32) -> Int32 = "VarBstrCmp"
+pub extern "C" fn var_bstr_cmp(
+  bstr_left : UInt64,
+  bstr_right : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+) -> Int32 = "VarBstrCmp"
 
 ///|
 /// Win32 API `VarBstrFromBool` (`OLEAUT32.dll`).
@@ -1292,7 +1635,12 @@ pub extern "C" fn var_bstr_cmp(bstr_left : UInt64, bstr_right : UInt64, lcid : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfrombool>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_bool(bool_in : Int16, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromBool"
+pub extern "C" fn var_bstr_from_bool(
+  bool_in : Int16,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromBool"
 
 ///|
 /// Win32 API `VarBstrFromCy` (`OLEAUT32.dll`).
@@ -1302,7 +1650,12 @@ pub extern "C" fn var_bstr_from_bool(bool_in : Int16, lcid : UInt32, dw_flags : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromcy>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_cy(cy_in : UInt64, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromCy"
+pub extern "C" fn var_bstr_from_cy(
+  cy_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromCy"
 
 ///|
 /// Win32 API `VarBstrFromDate` (`OLEAUT32.dll`).
@@ -1311,7 +1664,12 @@ pub extern "C" fn var_bstr_from_cy(cy_in : UInt64, lcid : UInt32, dw_flags : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromdate>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_date(date_in : Double, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromDate"
+pub extern "C" fn var_bstr_from_date(
+  date_in : Double,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromDate"
 
 ///|
 /// Win32 API `VarBstrFromDec` (`OLEAUT32.dll`).
@@ -1321,7 +1679,12 @@ pub extern "C" fn var_bstr_from_date(date_in : Double, lcid : UInt32, dw_flags :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromdec>
 #cfg(platform="windows")
 #borrow(pdec_in, pbstr_out)
-pub extern "C" fn var_bstr_from_dec(pdec_in : Bytes, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromDec"
+pub extern "C" fn var_bstr_from_dec(
+  pdec_in : Bytes,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromDec"
 
 ///|
 /// Win32 API `VarBstrFromDisp` (`OLEAUT32.dll`).
@@ -1330,7 +1693,12 @@ pub extern "C" fn var_bstr_from_dec(pdec_in : Bytes, lcid : UInt32, dw_flags : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromdisp>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_disp(pdisp_in : UInt64, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromDisp"
+pub extern "C" fn var_bstr_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromDisp"
 
 ///|
 /// Win32 API `VarBstrFromI1` (`OLEAUT32.dll`).
@@ -1339,7 +1707,12 @@ pub extern "C" fn var_bstr_from_disp(pdisp_in : UInt64, lcid : UInt32, dw_flags 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromi1>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_i1(c_in : Byte, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromI1"
+pub extern "C" fn var_bstr_from_i1(
+  c_in : Byte,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromI1"
 
 ///|
 /// Win32 API `VarBstrFromI2` (`OLEAUT32.dll`).
@@ -1348,7 +1721,12 @@ pub extern "C" fn var_bstr_from_i1(c_in : Byte, lcid : UInt32, dw_flags : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromi2>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_i2(i_val : Int16, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromI2"
+pub extern "C" fn var_bstr_from_i2(
+  i_val : Int16,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromI2"
 
 ///|
 /// Win32 API `VarBstrFromI4` (`OLEAUT32.dll`).
@@ -1357,7 +1735,12 @@ pub extern "C" fn var_bstr_from_i2(i_val : Int16, lcid : UInt32, dw_flags : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromi4>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_i4(l_in : Int32, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromI4"
+pub extern "C" fn var_bstr_from_i4(
+  l_in : Int32,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromI4"
 
 ///|
 /// Win32 API `VarBstrFromI8` (`OLEAUT32.dll`).
@@ -1366,7 +1749,12 @@ pub extern "C" fn var_bstr_from_i4(l_in : Int32, lcid : UInt32, dw_flags : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromi8>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_i8(i64in : Int64, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromI8"
+pub extern "C" fn var_bstr_from_i8(
+  i64in : Int64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromI8"
 
 ///|
 /// Win32 API `VarBstrFromR4` (`OLEAUT32.dll`).
@@ -1375,7 +1763,12 @@ pub extern "C" fn var_bstr_from_i8(i64in : Int64, lcid : UInt32, dw_flags : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromr4>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_r4(flt_in : Float, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromR4"
+pub extern "C" fn var_bstr_from_r4(
+  flt_in : Float,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromR4"
 
 ///|
 /// Win32 API `VarBstrFromR8` (`OLEAUT32.dll`).
@@ -1384,7 +1777,12 @@ pub extern "C" fn var_bstr_from_r4(flt_in : Float, lcid : UInt32, dw_flags : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromr8>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_r8(dbl_in : Double, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromR8"
+pub extern "C" fn var_bstr_from_r8(
+  dbl_in : Double,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromR8"
 
 ///|
 /// Win32 API `VarBstrFromUI1` (`OLEAUT32.dll`).
@@ -1393,7 +1791,12 @@ pub extern "C" fn var_bstr_from_r8(dbl_in : Double, lcid : UInt32, dw_flags : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromui1>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_ui1(b_val : Byte, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromUI1"
+pub extern "C" fn var_bstr_from_ui1(
+  b_val : Byte,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromUI1"
 
 ///|
 /// Win32 API `VarBstrFromUI2` (`OLEAUT32.dll`).
@@ -1402,7 +1805,12 @@ pub extern "C" fn var_bstr_from_ui1(b_val : Byte, lcid : UInt32, dw_flags : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromui2>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_ui2(ui_in : UInt16, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromUI2"
+pub extern "C" fn var_bstr_from_ui2(
+  ui_in : UInt16,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromUI2"
 
 ///|
 /// Win32 API `VarBstrFromUI4` (`OLEAUT32.dll`).
@@ -1411,7 +1819,12 @@ pub extern "C" fn var_bstr_from_ui2(ui_in : UInt16, lcid : UInt32, dw_flags : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromui4>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_ui4(ul_in : UInt32, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromUI4"
+pub extern "C" fn var_bstr_from_ui4(
+  ul_in : UInt32,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromUI4"
 
 ///|
 /// Win32 API `VarBstrFromUI8` (`OLEAUT32.dll`).
@@ -1420,7 +1833,12 @@ pub extern "C" fn var_bstr_from_ui4(ul_in : UInt32, lcid : UInt32, dw_flags : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varbstrfromui8>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_bstr_from_ui8(ui64in : UInt64, lcid : UInt32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarBstrFromUI8"
+pub extern "C" fn var_bstr_from_ui8(
+  ui64in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarBstrFromUI8"
 
 ///|
 /// Win32 API `VarCat` (`OLEAUT32.dll`).
@@ -1431,7 +1849,11 @@ pub extern "C" fn var_bstr_from_ui8(ui64in : UInt64, lcid : UInt32, dw_flags : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcat>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_cat(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarCat"
+pub extern "C" fn var_cat(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarCat"
 
 ///|
 /// Win32 API `VarCmp` (`OLEAUT32.dll`).
@@ -1441,7 +1863,12 @@ pub extern "C" fn var_cat(pvar_left : Bytes, pvar_right : Bytes, pvar_result : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcmp>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right)
-pub extern "C" fn var_cmp(pvar_left : Bytes, pvar_right : Bytes, lcid : UInt32, dw_flags : UInt32) -> UInt32 = "VarCmp"
+pub extern "C" fn var_cmp(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  lcid : UInt32,
+  dw_flags : UInt32,
+) -> UInt32 = "VarCmp"
 
 ///|
 /// Win32 API `VarCyAbs` (`OLEAUT32.dll`).
@@ -1462,7 +1889,11 @@ pub extern "C" fn var_cy_abs(cy_in : UInt64, pcy_result : Bytes) -> Int32 = "Var
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcyadd>
 #cfg(platform="windows")
 #borrow(pcy_result)
-pub extern "C" fn var_cy_add(cy_left : UInt64, cy_right : UInt64, pcy_result : Bytes) -> Int32 = "VarCyAdd"
+pub extern "C" fn var_cy_add(
+  cy_left : UInt64,
+  cy_right : UInt64,
+  pcy_result : Bytes,
+) -> Int32 = "VarCyAdd"
 
 ///|
 /// Win32 API `VarCyCmp` (`OLEAUT32.dll`).
@@ -1526,7 +1957,11 @@ pub extern "C" fn var_cy_from_dec(pdec_in : Bytes, pcy_out : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcyfromdisp>
 #cfg(platform="windows")
 #borrow(pcy_out)
-pub extern "C" fn var_cy_from_disp(pdisp_in : UInt64, lcid : UInt32, pcy_out : Bytes) -> Int32 = "VarCyFromDisp"
+pub extern "C" fn var_cy_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pcy_out : Bytes,
+) -> Int32 = "VarCyFromDisp"
 
 ///|
 /// Win32 API `VarCyFromI1` (`OLEAUT32.dll`).
@@ -1590,7 +2025,12 @@ pub extern "C" fn var_cy_from_r8(dbl_in : Double, pcy_out : Bytes) -> Int32 = "V
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcyfromstr>
 #cfg(platform="windows")
 #borrow(pcy_out)
-pub extern "C" fn var_cy_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pcy_out : Bytes) -> Int32 = "VarCyFromStr"
+pub extern "C" fn var_cy_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pcy_out : Bytes,
+) -> Int32 = "VarCyFromStr"
 
 ///|
 /// Win32 API `VarCyFromUI1` (`OLEAUT32.dll`).
@@ -1647,7 +2087,11 @@ pub extern "C" fn var_cy_int(cy_in : UInt64, pcy_result : Bytes) -> Int32 = "Var
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcymul>
 #cfg(platform="windows")
 #borrow(pcy_result)
-pub extern "C" fn var_cy_mul(cy_left : UInt64, cy_right : UInt64, pcy_result : Bytes) -> Int32 = "VarCyMul"
+pub extern "C" fn var_cy_mul(
+  cy_left : UInt64,
+  cy_right : UInt64,
+  pcy_result : Bytes,
+) -> Int32 = "VarCyMul"
 
 ///|
 /// Win32 API `VarCyMulI4` (`OLEAUT32.dll`).
@@ -1657,7 +2101,11 @@ pub extern "C" fn var_cy_mul(cy_left : UInt64, cy_right : UInt64, pcy_result : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcymuli4>
 #cfg(platform="windows")
 #borrow(pcy_result)
-pub extern "C" fn var_cy_mul_i4(cy_left : UInt64, l_right : Int32, pcy_result : Bytes) -> Int32 = "VarCyMulI4"
+pub extern "C" fn var_cy_mul_i4(
+  cy_left : UInt64,
+  l_right : Int32,
+  pcy_result : Bytes,
+) -> Int32 = "VarCyMulI4"
 
 ///|
 /// Win32 API `VarCyMulI8` (`OLEAUT32.dll`).
@@ -1667,7 +2115,11 @@ pub extern "C" fn var_cy_mul_i4(cy_left : UInt64, l_right : Int32, pcy_result : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcymuli8>
 #cfg(platform="windows")
 #borrow(pcy_result)
-pub extern "C" fn var_cy_mul_i8(cy_left : UInt64, l_right : Int64, pcy_result : Bytes) -> Int32 = "VarCyMulI8"
+pub extern "C" fn var_cy_mul_i8(
+  cy_left : UInt64,
+  l_right : Int64,
+  pcy_result : Bytes,
+) -> Int32 = "VarCyMulI8"
 
 ///|
 /// Win32 API `VarCyNeg` (`OLEAUT32.dll`).
@@ -1687,7 +2139,11 @@ pub extern "C" fn var_cy_neg(cy_in : UInt64, pcy_result : Bytes) -> Int32 = "Var
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcyround>
 #cfg(platform="windows")
 #borrow(pcy_result)
-pub extern "C" fn var_cy_round(cy_in : UInt64, c_decimals : Int32, pcy_result : Bytes) -> Int32 = "VarCyRound"
+pub extern "C" fn var_cy_round(
+  cy_in : UInt64,
+  c_decimals : Int32,
+  pcy_result : Bytes,
+) -> Int32 = "VarCyRound"
 
 ///|
 /// Win32 API `VarCySub` (`OLEAUT32.dll`).
@@ -1698,7 +2154,11 @@ pub extern "C" fn var_cy_round(cy_in : UInt64, c_decimals : Int32, pcy_result : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varcysub>
 #cfg(platform="windows")
 #borrow(pcy_result)
-pub extern "C" fn var_cy_sub(cy_left : UInt64, cy_right : UInt64, pcy_result : Bytes) -> Int32 = "VarCySub"
+pub extern "C" fn var_cy_sub(
+  cy_left : UInt64,
+  cy_right : UInt64,
+  pcy_result : Bytes,
+) -> Int32 = "VarCySub"
 
 ///|
 /// Win32 API `VarDateFromBool` (`OLEAUT32.dll`).
@@ -1707,7 +2167,10 @@ pub extern "C" fn var_cy_sub(cy_left : UInt64, cy_right : UInt64, pcy_result : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardatefrombool>
 #cfg(platform="windows")
 #borrow(pdate_out)
-pub extern "C" fn var_date_from_bool(bool_in : Int16, pdate_out : Bytes) -> Int32 = "VarDateFromBool"
+pub extern "C" fn var_date_from_bool(
+  bool_in : Int16,
+  pdate_out : Bytes,
+) -> Int32 = "VarDateFromBool"
 
 ///|
 /// Win32 API `VarDateFromCy` (`OLEAUT32.dll`).
@@ -1727,7 +2190,10 @@ pub extern "C" fn var_date_from_cy(cy_in : UInt64, pdate_out : Bytes) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardatefromdec>
 #cfg(platform="windows")
 #borrow(pdec_in, pdate_out)
-pub extern "C" fn var_date_from_dec(pdec_in : Bytes, pdate_out : Bytes) -> Int32 = "VarDateFromDec"
+pub extern "C" fn var_date_from_dec(
+  pdec_in : Bytes,
+  pdate_out : Bytes,
+) -> Int32 = "VarDateFromDec"
 
 ///|
 /// Win32 API `VarDateFromDisp` (`OLEAUT32.dll`).
@@ -1736,7 +2202,11 @@ pub extern "C" fn var_date_from_dec(pdec_in : Bytes, pdate_out : Bytes) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardatefromdisp>
 #cfg(platform="windows")
 #borrow(pdate_out)
-pub extern "C" fn var_date_from_disp(pdisp_in : UInt64, lcid : UInt32, pdate_out : Bytes) -> Int32 = "VarDateFromDisp"
+pub extern "C" fn var_date_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pdate_out : Bytes,
+) -> Int32 = "VarDateFromDisp"
 
 ///|
 /// Win32 API `VarDateFromI1` (`OLEAUT32.dll`).
@@ -1800,7 +2270,12 @@ pub extern "C" fn var_date_from_r8(dbl_in : Double, pdate_out : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardatefromstr>
 #cfg(platform="windows")
 #borrow(pdate_out)
-pub extern "C" fn var_date_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pdate_out : Bytes) -> Int32 = "VarDateFromStr"
+pub extern "C" fn var_date_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pdate_out : Bytes,
+) -> Int32 = "VarDateFromStr"
 
 ///|
 /// Win32 API `VarDateFromUI1` (`OLEAUT32.dll`).
@@ -1836,7 +2311,10 @@ pub extern "C" fn var_date_from_ui4(ul_in : UInt32, pdate_out : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardatefromui8>
 #cfg(platform="windows")
 #borrow(pdate_out)
-pub extern "C" fn var_date_from_ui8(ui64in : UInt64, pdate_out : Bytes) -> Int32 = "VarDateFromUI8"
+pub extern "C" fn var_date_from_ui8(
+  ui64in : UInt64,
+  pdate_out : Bytes,
+) -> Int32 = "VarDateFromUI8"
 
 ///|
 /// Win32 API `VarDateFromUdate` (`OLEAUT32.dll`).
@@ -1846,7 +2324,11 @@ pub extern "C" fn var_date_from_ui8(ui64in : UInt64, pdate_out : Bytes) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardatefromudate>
 #cfg(platform="windows")
 #borrow(pudate_in, pdate_out)
-pub extern "C" fn var_date_from_udate(pudate_in : Bytes, dw_flags : UInt32, pdate_out : Bytes) -> Int32 = "VarDateFromUdate"
+pub extern "C" fn var_date_from_udate(
+  pudate_in : Bytes,
+  dw_flags : UInt32,
+  pdate_out : Bytes,
+) -> Int32 = "VarDateFromUdate"
 
 ///|
 /// Win32 API `VarDateFromUdateEx` (`OLEAUT32.dll`).
@@ -1856,7 +2338,12 @@ pub extern "C" fn var_date_from_udate(pudate_in : Bytes, dw_flags : UInt32, pdat
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardatefromudateex>
 #cfg(platform="windows")
 #borrow(pudate_in, pdate_out)
-pub extern "C" fn var_date_from_udate_ex(pudate_in : Bytes, lcid : UInt32, dw_flags : UInt32, pdate_out : Bytes) -> Int32 = "VarDateFromUdateEx"
+pub extern "C" fn var_date_from_udate_ex(
+  pudate_in : Bytes,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pdate_out : Bytes,
+) -> Int32 = "VarDateFromUdateEx"
 
 ///|
 /// Win32 API `VarDecAbs` (`OLEAUT32.dll`).
@@ -1877,7 +2364,11 @@ pub extern "C" fn var_dec_abs(pdec_in : Bytes, pdec_result : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardecadd>
 #cfg(platform="windows")
 #borrow(pdec_left, pdec_right, pdec_result)
-pub extern "C" fn var_dec_add(pdec_left : Bytes, pdec_right : Bytes, pdec_result : Bytes) -> Int32 = "VarDecAdd"
+pub extern "C" fn var_dec_add(
+  pdec_left : Bytes,
+  pdec_right : Bytes,
+  pdec_result : Bytes,
+) -> Int32 = "VarDecAdd"
 
 ///|
 /// Win32 API `VarDecCmp` (`OLEAUT32.dll`).
@@ -1896,7 +2387,10 @@ pub extern "C" fn var_dec_cmp(pdec_left : Bytes, pdec_right : Bytes) -> UInt32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardeccmpr8>
 #cfg(platform="windows")
 #borrow(pdec_left)
-pub extern "C" fn var_dec_cmp_r8(pdec_left : Bytes, dbl_right : Double) -> UInt32 = "VarDecCmpR8"
+pub extern "C" fn var_dec_cmp_r8(
+  pdec_left : Bytes,
+  dbl_right : Double,
+) -> UInt32 = "VarDecCmpR8"
 
 ///|
 /// Win32 API `VarDecDiv` (`OLEAUT32.dll`).
@@ -1907,7 +2401,11 @@ pub extern "C" fn var_dec_cmp_r8(pdec_left : Bytes, dbl_right : Double) -> UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardecdiv>
 #cfg(platform="windows")
 #borrow(pdec_left, pdec_right, pdec_result)
-pub extern "C" fn var_dec_div(pdec_left : Bytes, pdec_right : Bytes, pdec_result : Bytes) -> Int32 = "VarDecDiv"
+pub extern "C" fn var_dec_div(
+  pdec_left : Bytes,
+  pdec_right : Bytes,
+  pdec_result : Bytes,
+) -> Int32 = "VarDecDiv"
 
 ///|
 /// Win32 API `VarDecFix` (`OLEAUT32.dll`).
@@ -1945,7 +2443,10 @@ pub extern "C" fn var_dec_from_cy(cy_in : UInt64, pdec_out : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardecfromdate>
 #cfg(platform="windows")
 #borrow(pdec_out)
-pub extern "C" fn var_dec_from_date(date_in : Double, pdec_out : Bytes) -> Int32 = "VarDecFromDate"
+pub extern "C" fn var_dec_from_date(
+  date_in : Double,
+  pdec_out : Bytes,
+) -> Int32 = "VarDecFromDate"
 
 ///|
 /// Win32 API `VarDecFromDisp` (`OLEAUT32.dll`).
@@ -1954,7 +2455,11 @@ pub extern "C" fn var_dec_from_date(date_in : Double, pdec_out : Bytes) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardecfromdisp>
 #cfg(platform="windows")
 #borrow(pdec_out)
-pub extern "C" fn var_dec_from_disp(pdisp_in : UInt64, lcid : UInt32, pdec_out : Bytes) -> Int32 = "VarDecFromDisp"
+pub extern "C" fn var_dec_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pdec_out : Bytes,
+) -> Int32 = "VarDecFromDisp"
 
 ///|
 /// Win32 API `VarDecFromI1` (`OLEAUT32.dll`).
@@ -2018,7 +2523,12 @@ pub extern "C" fn var_dec_from_r8(dbl_in : Double, pdec_out : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardecfromstr>
 #cfg(platform="windows")
 #borrow(pdec_out)
-pub extern "C" fn var_dec_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pdec_out : Bytes) -> Int32 = "VarDecFromStr"
+pub extern "C" fn var_dec_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pdec_out : Bytes,
+) -> Int32 = "VarDecFromStr"
 
 ///|
 /// Win32 API `VarDecFromUI1` (`OLEAUT32.dll`).
@@ -2075,7 +2585,11 @@ pub extern "C" fn var_dec_int(pdec_in : Bytes, pdec_result : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardecmul>
 #cfg(platform="windows")
 #borrow(pdec_left, pdec_right, pdec_result)
-pub extern "C" fn var_dec_mul(pdec_left : Bytes, pdec_right : Bytes, pdec_result : Bytes) -> Int32 = "VarDecMul"
+pub extern "C" fn var_dec_mul(
+  pdec_left : Bytes,
+  pdec_right : Bytes,
+  pdec_result : Bytes,
+) -> Int32 = "VarDecMul"
 
 ///|
 /// Win32 API `VarDecNeg` (`OLEAUT32.dll`).
@@ -2095,7 +2609,11 @@ pub extern "C" fn var_dec_neg(pdec_in : Bytes, pdec_result : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardecround>
 #cfg(platform="windows")
 #borrow(pdec_in, pdec_result)
-pub extern "C" fn var_dec_round(pdec_in : Bytes, c_decimals : Int32, pdec_result : Bytes) -> Int32 = "VarDecRound"
+pub extern "C" fn var_dec_round(
+  pdec_in : Bytes,
+  c_decimals : Int32,
+  pdec_result : Bytes,
+) -> Int32 = "VarDecRound"
 
 ///|
 /// Win32 API `VarDecSub` (`OLEAUT32.dll`).
@@ -2106,7 +2624,11 @@ pub extern "C" fn var_dec_round(pdec_in : Bytes, c_decimals : Int32, pdec_result
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardecsub>
 #cfg(platform="windows")
 #borrow(pdec_left, pdec_right, pdec_result)
-pub extern "C" fn var_dec_sub(pdec_left : Bytes, pdec_right : Bytes, pdec_result : Bytes) -> Int32 = "VarDecSub"
+pub extern "C" fn var_dec_sub(
+  pdec_left : Bytes,
+  pdec_right : Bytes,
+  pdec_result : Bytes,
+) -> Int32 = "VarDecSub"
 
 ///|
 /// Win32 API `VarDiv` (`OLEAUT32.dll`).
@@ -2117,7 +2639,11 @@ pub extern "C" fn var_dec_sub(pdec_left : Bytes, pdec_right : Bytes, pdec_result
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vardiv>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_div(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarDiv"
+pub extern "C" fn var_div(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarDiv"
 
 ///|
 /// Win32 API `VarEqv` (`OLEAUT32.dll`).
@@ -2128,7 +2654,11 @@ pub extern "C" fn var_div(pvar_left : Bytes, pvar_right : Bytes, pvar_result : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vareqv>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_eqv(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarEqv"
+pub extern "C" fn var_eqv(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarEqv"
 
 ///|
 /// Win32 API `VarFix` (`OLEAUT32.dll`).
@@ -2149,7 +2679,14 @@ pub extern "C" fn var_fix(pvar_in : Bytes, pvar_result : Bytes) -> Int32 = "VarF
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varformat>
 #cfg(platform="windows")
 #borrow(pvar_in, pbstr_out)
-pub extern "C" fn var_format(pvar_in : Bytes, pstr_format : UInt64, i_first_day : Int32, i_first_week : Int32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarFormat"
+pub extern "C" fn var_format(
+  pvar_in : Bytes,
+  pstr_format : UInt64,
+  i_first_day : Int32,
+  i_first_week : Int32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarFormat"
 
 ///|
 /// Win32 API `VarFormatCurrency` (`OLEAUT32.dll`).
@@ -2159,7 +2696,15 @@ pub extern "C" fn var_format(pvar_in : Bytes, pstr_format : UInt64, i_first_day 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varformatcurrency>
 #cfg(platform="windows")
 #borrow(pvar_in, pbstr_out)
-pub extern "C" fn var_format_currency(pvar_in : Bytes, i_num_dig : Int32, i_inc_lead : Int32, i_use_parens : Int32, i_group : Int32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarFormatCurrency"
+pub extern "C" fn var_format_currency(
+  pvar_in : Bytes,
+  i_num_dig : Int32,
+  i_inc_lead : Int32,
+  i_use_parens : Int32,
+  i_group : Int32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarFormatCurrency"
 
 ///|
 /// Win32 API `VarFormatDateTime` (`OLEAUT32.dll`).
@@ -2169,7 +2714,12 @@ pub extern "C" fn var_format_currency(pvar_in : Bytes, i_num_dig : Int32, i_inc_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varformatdatetime>
 #cfg(platform="windows")
 #borrow(pvar_in, pbstr_out)
-pub extern "C" fn var_format_date_time(pvar_in : Bytes, i_named_format : Int32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarFormatDateTime"
+pub extern "C" fn var_format_date_time(
+  pvar_in : Bytes,
+  i_named_format : Int32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarFormatDateTime"
 
 ///|
 /// Win32 API `VarFormatFromTokens` (`OLEAUT32.dll`).
@@ -2181,7 +2731,14 @@ pub extern "C" fn var_format_date_time(pvar_in : Bytes, i_named_format : Int32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varformatfromtokens>
 #cfg(platform="windows")
 #borrow(pvar_in, pbstr_out)
-pub extern "C" fn var_format_from_tokens(pvar_in : Bytes, pstr_format : UInt64, pb_tok_cur : UInt64, dw_flags : UInt32, pbstr_out : Bytes, lcid : UInt32) -> Int32 = "VarFormatFromTokens"
+pub extern "C" fn var_format_from_tokens(
+  pvar_in : Bytes,
+  pstr_format : UInt64,
+  pb_tok_cur : UInt64,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+  lcid : UInt32,
+) -> Int32 = "VarFormatFromTokens"
 
 ///|
 /// Win32 API `VarFormatNumber` (`OLEAUT32.dll`).
@@ -2191,7 +2748,15 @@ pub extern "C" fn var_format_from_tokens(pvar_in : Bytes, pstr_format : UInt64, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varformatnumber>
 #cfg(platform="windows")
 #borrow(pvar_in, pbstr_out)
-pub extern "C" fn var_format_number(pvar_in : Bytes, i_num_dig : Int32, i_inc_lead : Int32, i_use_parens : Int32, i_group : Int32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarFormatNumber"
+pub extern "C" fn var_format_number(
+  pvar_in : Bytes,
+  i_num_dig : Int32,
+  i_inc_lead : Int32,
+  i_use_parens : Int32,
+  i_group : Int32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarFormatNumber"
 
 ///|
 /// Win32 API `VarFormatPercent` (`OLEAUT32.dll`).
@@ -2201,7 +2766,15 @@ pub extern "C" fn var_format_number(pvar_in : Bytes, i_num_dig : Int32, i_inc_le
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varformatpercent>
 #cfg(platform="windows")
 #borrow(pvar_in, pbstr_out)
-pub extern "C" fn var_format_percent(pvar_in : Bytes, i_num_dig : Int32, i_inc_lead : Int32, i_use_parens : Int32, i_group : Int32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarFormatPercent"
+pub extern "C" fn var_format_percent(
+  pvar_in : Bytes,
+  i_num_dig : Int32,
+  i_inc_lead : Int32,
+  i_use_parens : Int32,
+  i_group : Int32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarFormatPercent"
 
 ///|
 /// Win32 API `VarI1FromBool` (`OLEAUT32.dll`).
@@ -2244,7 +2817,11 @@ pub extern "C" fn var_i1_from_dec(pdec_in : Bytes, pc_out : UInt64) -> Int32 = "
 /// - `pc_out`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vari1fromdisp>
 #cfg(platform="windows")
-pub extern "C" fn var_i1_from_disp(pdisp_in : UInt64, lcid : UInt32, pc_out : UInt64) -> Int32 = "VarI1FromDisp"
+pub extern "C" fn var_i1_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pc_out : UInt64,
+) -> Int32 = "VarI1FromDisp"
 
 ///|
 /// Win32 API `VarI1FromI2` (`OLEAUT32.dll`).
@@ -2293,7 +2870,12 @@ pub extern "C" fn var_i1_from_r8(dbl_in : Double, pc_out : UInt64) -> Int32 = "V
 /// - `pc_out`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vari1fromstr>
 #cfg(platform="windows")
-pub extern "C" fn var_i1_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pc_out : UInt64) -> Int32 = "VarI1FromStr"
+pub extern "C" fn var_i1_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pc_out : UInt64,
+) -> Int32 = "VarI1FromStr"
 
 ///|
 /// Win32 API `VarI1FromUI1` (`OLEAUT32.dll`).
@@ -2372,7 +2954,11 @@ pub extern "C" fn var_i2_from_dec(pdec_in : Bytes, ps_out : Bytes) -> Int32 = "V
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vari2fromdisp>
 #cfg(platform="windows")
 #borrow(ps_out)
-pub extern "C" fn var_i2_from_disp(pdisp_in : UInt64, lcid : UInt32, ps_out : Bytes) -> Int32 = "VarI2FromDisp"
+pub extern "C" fn var_i2_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  ps_out : Bytes,
+) -> Int32 = "VarI2FromDisp"
 
 ///|
 /// Win32 API `VarI2FromI1` (`OLEAUT32.dll`).
@@ -2427,7 +3013,12 @@ pub extern "C" fn var_i2_from_r8(dbl_in : Double, ps_out : Bytes) -> Int32 = "Va
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vari2fromstr>
 #cfg(platform="windows")
 #borrow(ps_out)
-pub extern "C" fn var_i2_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, ps_out : Bytes) -> Int32 = "VarI2FromStr"
+pub extern "C" fn var_i2_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  ps_out : Bytes,
+) -> Int32 = "VarI2FromStr"
 
 ///|
 /// Win32 API `VarI2FromUI1` (`OLEAUT32.dll`).
@@ -2510,7 +3101,11 @@ pub extern "C" fn var_i4_from_dec(pdec_in : Bytes, pl_out : Bytes) -> Int32 = "V
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vari4fromdisp>
 #cfg(platform="windows")
 #borrow(pl_out)
-pub extern "C" fn var_i4_from_disp(pdisp_in : UInt64, lcid : UInt32, pl_out : Bytes) -> Int32 = "VarI4FromDisp"
+pub extern "C" fn var_i4_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pl_out : Bytes,
+) -> Int32 = "VarI4FromDisp"
 
 ///|
 /// Win32 API `VarI4FromI1` (`OLEAUT32.dll`).
@@ -2565,7 +3160,12 @@ pub extern "C" fn var_i4_from_r8(dbl_in : Double, pl_out : Bytes) -> Int32 = "Va
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vari4fromstr>
 #cfg(platform="windows")
 #borrow(pl_out)
-pub extern "C" fn var_i4_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pl_out : Bytes) -> Int32 = "VarI4FromStr"
+pub extern "C" fn var_i4_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pl_out : Bytes,
+) -> Int32 = "VarI4FromStr"
 
 ///|
 /// Win32 API `VarI4FromUI1` (`OLEAUT32.dll`).
@@ -2648,7 +3248,11 @@ pub extern "C" fn var_i8_from_dec(pdec_in : Bytes, pi64out : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vari8fromdisp>
 #cfg(platform="windows")
 #borrow(pi64out)
-pub extern "C" fn var_i8_from_disp(pdisp_in : UInt64, lcid : UInt32, pi64out : Bytes) -> Int32 = "VarI8FromDisp"
+pub extern "C" fn var_i8_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pi64out : Bytes,
+) -> Int32 = "VarI8FromDisp"
 
 ///|
 /// Win32 API `VarI8FromI1` (`OLEAUT32.dll`).
@@ -2694,7 +3298,12 @@ pub extern "C" fn var_i8_from_r8(dbl_in : Double, pi64out : Bytes) -> Int32 = "V
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vari8fromstr>
 #cfg(platform="windows")
 #borrow(pi64out)
-pub extern "C" fn var_i8_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pi64out : Bytes) -> Int32 = "VarI8FromStr"
+pub extern "C" fn var_i8_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pi64out : Bytes,
+) -> Int32 = "VarI8FromStr"
 
 ///|
 /// Win32 API `VarI8FromUI1` (`OLEAUT32.dll`).
@@ -2741,7 +3350,11 @@ pub extern "C" fn var_i8_from_ui8(ui64in : UInt64, pi64out : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varidiv>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_idiv(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarIdiv"
+pub extern "C" fn var_idiv(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarIdiv"
 
 ///|
 /// Win32 API `VarImp` (`OLEAUT32.dll`).
@@ -2752,7 +3365,11 @@ pub extern "C" fn var_idiv(pvar_left : Bytes, pvar_right : Bytes, pvar_result : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varimp>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_imp(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarImp"
+pub extern "C" fn var_imp(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarImp"
 
 ///|
 /// Win32 API `VarInt` (`OLEAUT32.dll`).
@@ -2773,7 +3390,11 @@ pub extern "C" fn var_int(pvar_in : Bytes, pvar_result : Bytes) -> Int32 = "VarI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varmod>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_mod(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarMod"
+pub extern "C" fn var_mod(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarMod"
 
 ///|
 /// Win32 API `VarMonthName` (`OLEAUT32.dll`).
@@ -2782,7 +3403,12 @@ pub extern "C" fn var_mod(pvar_left : Bytes, pvar_right : Bytes, pvar_result : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varmonthname>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_month_name(i_month : Int32, f_abbrev : Int32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarMonthName"
+pub extern "C" fn var_month_name(
+  i_month : Int32,
+  f_abbrev : Int32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarMonthName"
 
 ///|
 /// Win32 API `VarMul` (`OLEAUT32.dll`).
@@ -2793,7 +3419,11 @@ pub extern "C" fn var_month_name(i_month : Int32, f_abbrev : Int32, dw_flags : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varmul>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_mul(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarMul"
+pub extern "C" fn var_mul(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarMul"
 
 ///|
 /// Win32 API `VarNeg` (`OLEAUT32.dll`).
@@ -2824,7 +3454,12 @@ pub extern "C" fn var_not(pvar_in : Bytes, pvar_result : Bytes) -> Int32 = "VarN
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varnumfromparsenum>
 #cfg(platform="windows")
 #borrow(pnumprs, pvar)
-pub extern "C" fn var_num_from_parse_num(pnumprs : Bytes, rgb_dig : UInt64, dw_vt_bits : UInt32, pvar : Bytes) -> Int32 = "VarNumFromParseNum"
+pub extern "C" fn var_num_from_parse_num(
+  pnumprs : Bytes,
+  rgb_dig : UInt64,
+  dw_vt_bits : UInt32,
+  pvar : Bytes,
+) -> Int32 = "VarNumFromParseNum"
 
 ///|
 /// Win32 API `VarOr` (`OLEAUT32.dll`).
@@ -2835,7 +3470,11 @@ pub extern "C" fn var_num_from_parse_num(pnumprs : Bytes, rgb_dig : UInt64, dw_v
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varor>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_or(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarOr"
+pub extern "C" fn var_or(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarOr"
 
 ///|
 /// Win32 API `VarParseNumFromStr` (`OLEAUT32.dll`).
@@ -2846,7 +3485,13 @@ pub extern "C" fn var_or(pvar_left : Bytes, pvar_right : Bytes, pvar_result : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varparsenumfromstr>
 #cfg(platform="windows")
 #borrow(pnumprs)
-pub extern "C" fn var_parse_num_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pnumprs : Bytes, rgb_dig : UInt64) -> Int32 = "VarParseNumFromStr"
+pub extern "C" fn var_parse_num_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pnumprs : Bytes,
+  rgb_dig : UInt64,
+) -> Int32 = "VarParseNumFromStr"
 
 ///|
 /// Win32 API `VarPow` (`OLEAUT32.dll`).
@@ -2857,7 +3502,11 @@ pub extern "C" fn var_parse_num_from_str(str_in : UInt64, lcid : UInt32, dw_flag
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varpow>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_pow(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarPow"
+pub extern "C" fn var_pow(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarPow"
 
 ///|
 /// Win32 API `VarR4CmpR8` (`OLEAUT32.dll`).
@@ -2911,7 +3560,11 @@ pub extern "C" fn var_r4_from_dec(pdec_in : Bytes, pflt_out : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varr4fromdisp>
 #cfg(platform="windows")
 #borrow(pflt_out)
-pub extern "C" fn var_r4_from_disp(pdisp_in : UInt64, lcid : UInt32, pflt_out : Bytes) -> Int32 = "VarR4FromDisp"
+pub extern "C" fn var_r4_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pflt_out : Bytes,
+) -> Int32 = "VarR4FromDisp"
 
 ///|
 /// Win32 API `VarR4FromI1` (`OLEAUT32.dll`).
@@ -2966,7 +3619,12 @@ pub extern "C" fn var_r4_from_r8(dbl_in : Double, pflt_out : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varr4fromstr>
 #cfg(platform="windows")
 #borrow(pflt_out)
-pub extern "C" fn var_r4_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pflt_out : Bytes) -> Int32 = "VarR4FromStr"
+pub extern "C" fn var_r4_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pflt_out : Bytes,
+) -> Int32 = "VarR4FromStr"
 
 ///|
 /// Win32 API `VarR4FromUI1` (`OLEAUT32.dll`).
@@ -3049,7 +3707,11 @@ pub extern "C" fn var_r8_from_dec(pdec_in : Bytes, pdbl_out : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varr8fromdisp>
 #cfg(platform="windows")
 #borrow(pdbl_out)
-pub extern "C" fn var_r8_from_disp(pdisp_in : UInt64, lcid : UInt32, pdbl_out : Bytes) -> Int32 = "VarR8FromDisp"
+pub extern "C" fn var_r8_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pdbl_out : Bytes,
+) -> Int32 = "VarR8FromDisp"
 
 ///|
 /// Win32 API `VarR8FromI1` (`OLEAUT32.dll`).
@@ -3104,7 +3766,12 @@ pub extern "C" fn var_r8_from_r4(flt_in : Float, pdbl_out : Bytes) -> Int32 = "V
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varr8fromstr>
 #cfg(platform="windows")
 #borrow(pdbl_out)
-pub extern "C" fn var_r8_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pdbl_out : Bytes) -> Int32 = "VarR8FromStr"
+pub extern "C" fn var_r8_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pdbl_out : Bytes,
+) -> Int32 = "VarR8FromStr"
 
 ///|
 /// Win32 API `VarR8FromUI1` (`OLEAUT32.dll`).
@@ -3149,7 +3816,11 @@ pub extern "C" fn var_r8_from_ui8(ui64in : UInt64, pdbl_out : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varr8pow>
 #cfg(platform="windows")
 #borrow(pdbl_result)
-pub extern "C" fn var_r8_pow(dbl_left : Double, dbl_right : Double, pdbl_result : Bytes) -> Int32 = "VarR8Pow"
+pub extern "C" fn var_r8_pow(
+  dbl_left : Double,
+  dbl_right : Double,
+  pdbl_result : Bytes,
+) -> Int32 = "VarR8Pow"
 
 ///|
 /// Win32 API `VarR8Round` (`OLEAUT32.dll`).
@@ -3158,7 +3829,11 @@ pub extern "C" fn var_r8_pow(dbl_left : Double, dbl_right : Double, pdbl_result 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varr8round>
 #cfg(platform="windows")
 #borrow(pdbl_result)
-pub extern "C" fn var_r8_round(dbl_in : Double, c_decimals : Int32, pdbl_result : Bytes) -> Int32 = "VarR8Round"
+pub extern "C" fn var_r8_round(
+  dbl_in : Double,
+  c_decimals : Int32,
+  pdbl_result : Bytes,
+) -> Int32 = "VarR8Round"
 
 ///|
 /// Win32 API `VarRound` (`OLEAUT32.dll`).
@@ -3168,7 +3843,11 @@ pub extern "C" fn var_r8_round(dbl_in : Double, c_decimals : Int32, pdbl_result 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varround>
 #cfg(platform="windows")
 #borrow(pvar_in, pvar_result)
-pub extern "C" fn var_round(pvar_in : Bytes, c_decimals : Int32, pvar_result : Bytes) -> Int32 = "VarRound"
+pub extern "C" fn var_round(
+  pvar_in : Bytes,
+  c_decimals : Int32,
+  pvar_result : Bytes,
+) -> Int32 = "VarRound"
 
 ///|
 /// Win32 API `VarSub` (`OLEAUT32.dll`).
@@ -3179,7 +3858,11 @@ pub extern "C" fn var_round(pvar_in : Bytes, c_decimals : Int32, pvar_result : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varsub>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_sub(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarSub"
+pub extern "C" fn var_sub(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarSub"
 
 ///|
 /// Win32 API `VarTokenizeFormatString` (`OLEAUT32.dll`).
@@ -3189,7 +3872,15 @@ pub extern "C" fn var_sub(pvar_left : Bytes, pvar_right : Bytes, pvar_result : B
 /// - `pcb_actual`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-vartokenizeformatstring>
 #cfg(platform="windows")
-pub extern "C" fn var_tokenize_format_string(pstr_format : UInt64, rgb_tok : UInt64, cb_tok : Int32, i_first_day : Int32, i_first_week : Int32, lcid : UInt32, pcb_actual : UInt64) -> Int32 = "VarTokenizeFormatString"
+pub extern "C" fn var_tokenize_format_string(
+  pstr_format : UInt64,
+  rgb_tok : UInt64,
+  cb_tok : Int32,
+  i_first_day : Int32,
+  i_first_week : Int32,
+  lcid : UInt32,
+  pcb_actual : UInt64,
+) -> Int32 = "VarTokenizeFormatString"
 
 ///|
 /// Win32 API `VarUI1FromBool` (`OLEAUT32.dll`).
@@ -3232,7 +3923,11 @@ pub extern "C" fn var_ui1_from_dec(pdec_in : Bytes, pb_out : UInt64) -> Int32 = 
 /// - `pb_out`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varui1fromdisp>
 #cfg(platform="windows")
-pub extern "C" fn var_ui1_from_disp(pdisp_in : UInt64, lcid : UInt32, pb_out : UInt64) -> Int32 = "VarUI1FromDisp"
+pub extern "C" fn var_ui1_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pb_out : UInt64,
+) -> Int32 = "VarUI1FromDisp"
 
 ///|
 /// Win32 API `VarUI1FromI1` (`OLEAUT32.dll`).
@@ -3289,7 +3984,12 @@ pub extern "C" fn var_ui1_from_r8(dbl_in : Double, pb_out : UInt64) -> Int32 = "
 /// - `pb_out`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varui1fromstr>
 #cfg(platform="windows")
-pub extern "C" fn var_ui1_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pb_out : UInt64) -> Int32 = "VarUI1FromStr"
+pub extern "C" fn var_ui1_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pb_out : UInt64,
+) -> Int32 = "VarUI1FromStr"
 
 ///|
 /// Win32 API `VarUI1FromUI2` (`OLEAUT32.dll`).
@@ -3338,7 +4038,10 @@ pub extern "C" fn var_ui2_from_cy(cy_in : UInt64, pui_out : UInt64) -> Int32 = "
 /// - `pui_out`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varui2fromdate>
 #cfg(platform="windows")
-pub extern "C" fn var_ui2_from_date(date_in : Double, pui_out : UInt64) -> Int32 = "VarUI2FromDate"
+pub extern "C" fn var_ui2_from_date(
+  date_in : Double,
+  pui_out : UInt64,
+) -> Int32 = "VarUI2FromDate"
 
 ///|
 /// Win32 API `VarUI2FromDec` (`OLEAUT32.dll`).
@@ -3356,7 +4059,11 @@ pub extern "C" fn var_ui2_from_dec(pdec_in : Bytes, pui_out : UInt64) -> Int32 =
 /// - `pui_out`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varui2fromdisp>
 #cfg(platform="windows")
-pub extern "C" fn var_ui2_from_disp(pdisp_in : UInt64, lcid : UInt32, pui_out : UInt64) -> Int32 = "VarUI2FromDisp"
+pub extern "C" fn var_ui2_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pui_out : UInt64,
+) -> Int32 = "VarUI2FromDisp"
 
 ///|
 /// Win32 API `VarUI2FromI1` (`OLEAUT32.dll`).
@@ -3413,7 +4120,12 @@ pub extern "C" fn var_ui2_from_r8(dbl_in : Double, pui_out : UInt64) -> Int32 = 
 /// - `pui_out`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varui2fromstr>
 #cfg(platform="windows")
-pub extern "C" fn var_ui2_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pui_out : UInt64) -> Int32 = "VarUI2FromStr"
+pub extern "C" fn var_ui2_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pui_out : UInt64,
+) -> Int32 = "VarUI2FromStr"
 
 ///|
 /// Win32 API `VarUI2FromUI1` (`OLEAUT32.dll`).
@@ -3484,7 +4196,11 @@ pub extern "C" fn var_ui4_from_dec(pdec_in : Bytes, pul_out : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varui4fromdisp>
 #cfg(platform="windows")
 #borrow(pul_out)
-pub extern "C" fn var_ui4_from_disp(pdisp_in : UInt64, lcid : UInt32, pul_out : Bytes) -> Int32 = "VarUI4FromDisp"
+pub extern "C" fn var_ui4_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pul_out : Bytes,
+) -> Int32 = "VarUI4FromDisp"
 
 ///|
 /// Win32 API `VarUI4FromI1` (`OLEAUT32.dll`).
@@ -3548,7 +4264,12 @@ pub extern "C" fn var_ui4_from_r8(dbl_in : Double, pul_out : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varui4fromstr>
 #cfg(platform="windows")
 #borrow(pul_out)
-pub extern "C" fn var_ui4_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pul_out : Bytes) -> Int32 = "VarUI4FromStr"
+pub extern "C" fn var_ui4_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pul_out : Bytes,
+) -> Int32 = "VarUI4FromStr"
 
 ///|
 /// Win32 API `VarUI4FromUI1` (`OLEAUT32.dll`).
@@ -3622,7 +4343,11 @@ pub extern "C" fn var_ui8_from_dec(pdec_in : Bytes, pi64out : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varui8fromdisp>
 #cfg(platform="windows")
 #borrow(pi64out)
-pub extern "C" fn var_ui8_from_disp(pdisp_in : UInt64, lcid : UInt32, pi64out : Bytes) -> Int32 = "VarUI8FromDisp"
+pub extern "C" fn var_ui8_from_disp(
+  pdisp_in : UInt64,
+  lcid : UInt32,
+  pi64out : Bytes,
+) -> Int32 = "VarUI8FromDisp"
 
 ///|
 /// Win32 API `VarUI8FromI1` (`OLEAUT32.dll`).
@@ -3677,7 +4402,12 @@ pub extern "C" fn var_ui8_from_r8(dbl_in : Double, pi64out : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varui8fromstr>
 #cfg(platform="windows")
 #borrow(pi64out)
-pub extern "C" fn var_ui8_from_str(str_in : UInt64, lcid : UInt32, dw_flags : UInt32, pi64out : Bytes) -> Int32 = "VarUI8FromStr"
+pub extern "C" fn var_ui8_from_str(
+  str_in : UInt64,
+  lcid : UInt32,
+  dw_flags : UInt32,
+  pi64out : Bytes,
+) -> Int32 = "VarUI8FromStr"
 
 ///|
 /// Win32 API `VarUI8FromUI1` (`OLEAUT32.dll`).
@@ -3713,7 +4443,11 @@ pub extern "C" fn var_ui8_from_ui4(ul_in : UInt32, pi64out : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varudatefromdate>
 #cfg(platform="windows")
 #borrow(pudate_out)
-pub extern "C" fn var_udate_from_date(date_in : Double, dw_flags : UInt32, pudate_out : Bytes) -> Int32 = "VarUdateFromDate"
+pub extern "C" fn var_udate_from_date(
+  date_in : Double,
+  dw_flags : UInt32,
+  pudate_out : Bytes,
+) -> Int32 = "VarUdateFromDate"
 
 ///|
 /// Win32 API `VarWeekdayName` (`OLEAUT32.dll`).
@@ -3722,7 +4456,13 @@ pub extern "C" fn var_udate_from_date(date_in : Double, dw_flags : UInt32, pudat
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varweekdayname>
 #cfg(platform="windows")
 #borrow(pbstr_out)
-pub extern "C" fn var_weekday_name(i_weekday : Int32, f_abbrev : Int32, i_first_day : Int32, dw_flags : UInt32, pbstr_out : Bytes) -> Int32 = "VarWeekdayName"
+pub extern "C" fn var_weekday_name(
+  i_weekday : Int32,
+  f_abbrev : Int32,
+  i_first_day : Int32,
+  dw_flags : UInt32,
+  pbstr_out : Bytes,
+) -> Int32 = "VarWeekdayName"
 
 ///|
 /// Win32 API `VarXor` (`OLEAUT32.dll`).
@@ -3733,7 +4473,11 @@ pub extern "C" fn var_weekday_name(i_weekday : Int32, f_abbrev : Int32, i_first_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varxor>
 #cfg(platform="windows")
 #borrow(pvar_left, pvar_right, pvar_result)
-pub extern "C" fn var_xor(pvar_left : Bytes, pvar_right : Bytes, pvar_result : Bytes) -> Int32 = "VarXor"
+pub extern "C" fn var_xor(
+  pvar_left : Bytes,
+  pvar_right : Bytes,
+  pvar_result : Bytes,
+) -> Int32 = "VarXor"
 
 ///|
 /// Win32 API `VariantChangeType` (`OLEAUT32.dll`).
@@ -3743,7 +4487,12 @@ pub extern "C" fn var_xor(pvar_left : Bytes, pvar_right : Bytes, pvar_result : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-variantchangetype>
 #cfg(platform="windows")
 #borrow(pvarg_dest, pvar_src)
-pub extern "C" fn variant_change_type(pvarg_dest : Bytes, pvar_src : Bytes, w_flags : UInt16, vt : UInt16) -> Int32 = "VariantChangeType"
+pub extern "C" fn variant_change_type(
+  pvarg_dest : Bytes,
+  pvar_src : Bytes,
+  w_flags : UInt16,
+  vt : UInt16,
+) -> Int32 = "VariantChangeType"
 
 ///|
 /// Win32 API `VariantChangeTypeEx` (`OLEAUT32.dll`).
@@ -3753,7 +4502,13 @@ pub extern "C" fn variant_change_type(pvarg_dest : Bytes, pvar_src : Bytes, w_fl
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-variantchangetypeex>
 #cfg(platform="windows")
 #borrow(pvarg_dest, pvar_src)
-pub extern "C" fn variant_change_type_ex(pvarg_dest : Bytes, pvar_src : Bytes, lcid : UInt32, w_flags : UInt16, vt : UInt16) -> Int32 = "VariantChangeTypeEx"
+pub extern "C" fn variant_change_type_ex(
+  pvarg_dest : Bytes,
+  pvar_src : Bytes,
+  lcid : UInt32,
+  w_flags : UInt16,
+  vt : UInt16,
+) -> Int32 = "VariantChangeTypeEx"
 
 ///|
 /// Win32 API `VariantClear` (`OLEAUT32.dll`).
@@ -3782,7 +4537,10 @@ pub extern "C" fn variant_copy(pvarg_dest : Bytes, pvarg_src : Bytes) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-variantcopyind>
 #cfg(platform="windows")
 #borrow(pvar_dest, pvarg_src)
-pub extern "C" fn variant_copy_ind(pvar_dest : Bytes, pvarg_src : Bytes) -> Int32 = "VariantCopyInd"
+pub extern "C" fn variant_copy_ind(
+  pvar_dest : Bytes,
+  pvarg_src : Bytes,
+) -> Int32 = "VariantCopyInd"
 
 ///|
 /// Win32 API `VariantInit` (`OLEAUT32.dll`).
@@ -3800,7 +4558,11 @@ pub extern "C" fn variant_init(pvarg : Bytes) -> Unit = "VariantInit"
 /// - `pw_dos_time`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varianttimetodosdatetime>
 #cfg(platform="windows")
-pub extern "C" fn variant_time_to_dos_date_time(vtime : Double, pw_dos_date : UInt64, pw_dos_time : UInt64) -> Int32 = "VariantTimeToDosDateTime"
+pub extern "C" fn variant_time_to_dos_date_time(
+  vtime : Double,
+  pw_dos_date : UInt64,
+  pw_dos_time : UInt64,
+) -> Int32 = "VariantTimeToDosDateTime"
 
 ///|
 /// Win32 API `VariantTimeToSystemTime` (`OLEAUT32.dll`).
@@ -3809,7 +4571,10 @@ pub extern "C" fn variant_time_to_dos_date_time(vtime : Double, pw_dos_date : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-varianttimetosystemtime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
-pub extern "C" fn variant_time_to_system_time(vtime : Double, lp_system_time : Bytes) -> Int32 = "VariantTimeToSystemTime"
+pub extern "C" fn variant_time_to_system_time(
+  vtime : Double,
+  lp_system_time : Bytes,
+) -> Int32 = "VariantTimeToSystemTime"
 
 ///|
 /// Win32 API `VectorFromBstr` (`OLEAUT32.dll`).
@@ -3820,4 +4585,3 @@ pub extern "C" fn variant_time_to_system_time(vtime : Double, lp_system_time : B
 #cfg(platform="windows")
 #borrow(ppsa)
 pub extern "C" fn vector_from_bstr(bstr : UInt64, ppsa : Bytes) -> Int32 = "VectorFromBstr"
-

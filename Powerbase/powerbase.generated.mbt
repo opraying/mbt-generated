@@ -9,188 +9,243 @@ pub const WIN32_PACKAGE : String = "Powerbase"
 /// `sizeof(ADMINISTRATOR_POWER_POLICY)` (x64 bytes).
 /// Represents the administrator override power policy settings.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-administrator_power_policy>
-pub const SIZEOF_ADMINISTRATOR_POWER_POLICY : Int = 24
+pub const SIZEOF_ADMINISTRATOR_POWER_POLICY : Int32 = 24
+
 ///|
 /// `sizeof(GLOBAL_POWER_POLICY)` (x64 bytes).
 /// Contains global power policy settings that apply to all power schemes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-global_power_policy>
-pub const SIZEOF_GLOBAL_POWER_POLICY : Int = 192
+pub const SIZEOF_GLOBAL_POWER_POLICY : Int32 = 192
+
 ///|
 /// `sizeof(POWER_POLICY)` (x64 bytes).
 /// Contains power policy settings that are unique to each power scheme.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-power_policy>
-pub const SIZEOF_POWER_POLICY : Int = 144
+pub const SIZEOF_POWER_POLICY : Int32 = 144
+
 ///|
 /// `sizeof(SYSTEM_POWER_CAPABILITIES)` (x64 bytes).
 /// Contains information about the power capabilities of the system.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_power_capabilities>
-pub const SIZEOF_SYSTEM_POWER_CAPABILITIES : Int = 76
+pub const SIZEOF_SYSTEM_POWER_CAPABILITIES : Int32 = 76
+
 ///|
 /// `sizeof(THERMAL_EVENT)` (x64 bytes).
 /// Contains a thermal event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-thermal_event>
-pub const SIZEOF_THERMAL_EVENT : Int = 32
+pub const SIZEOF_THERMAL_EVENT : Int32 = 32
 
 ///|
 /// `offsetof(ADMINISTRATOR_POWER_POLICY, MinSleep)` (x64 bytes).
-pub const OFF_ADMINISTRATOR_POWER_POLICY_MinSleep : Int = 0
+pub const OFF_ADMINISTRATOR_POWER_POLICY_MinSleep : Int32 = 0
+
 ///|
 /// `offsetof(ADMINISTRATOR_POWER_POLICY, MaxSleep)` (x64 bytes).
-pub const OFF_ADMINISTRATOR_POWER_POLICY_MaxSleep : Int = 4
+pub const OFF_ADMINISTRATOR_POWER_POLICY_MaxSleep : Int32 = 4
+
 ///|
 /// `offsetof(ADMINISTRATOR_POWER_POLICY, MinVideoTimeout)` (x64 bytes).
-pub const OFF_ADMINISTRATOR_POWER_POLICY_MinVideoTimeout : Int = 8
+pub const OFF_ADMINISTRATOR_POWER_POLICY_MinVideoTimeout : Int32 = 8
+
 ///|
 /// `offsetof(ADMINISTRATOR_POWER_POLICY, MaxVideoTimeout)` (x64 bytes).
-pub const OFF_ADMINISTRATOR_POWER_POLICY_MaxVideoTimeout : Int = 12
+pub const OFF_ADMINISTRATOR_POWER_POLICY_MaxVideoTimeout : Int32 = 12
+
 ///|
 /// `offsetof(ADMINISTRATOR_POWER_POLICY, MinSpindownTimeout)` (x64 bytes).
-pub const OFF_ADMINISTRATOR_POWER_POLICY_MinSpindownTimeout : Int = 16
+pub const OFF_ADMINISTRATOR_POWER_POLICY_MinSpindownTimeout : Int32 = 16
+
 ///|
 /// `offsetof(ADMINISTRATOR_POWER_POLICY, MaxSpindownTimeout)` (x64 bytes).
-pub const OFF_ADMINISTRATOR_POWER_POLICY_MaxSpindownTimeout : Int = 20
+pub const OFF_ADMINISTRATOR_POWER_POLICY_MaxSpindownTimeout : Int32 = 20
+
 ///|
 /// `offsetof(GLOBAL_POWER_POLICY, user)` (x64 bytes).
-pub const OFF_GLOBAL_POWER_POLICY_user : Int = 0
+pub const OFF_GLOBAL_POWER_POLICY_user : Int32 = 0
+
 ///|
 /// `offsetof(GLOBAL_POWER_POLICY, mach)` (x64 bytes).
-pub const OFF_GLOBAL_POWER_POLICY_mach : Int = 176
+pub const OFF_GLOBAL_POWER_POLICY_mach : Int32 = 176
+
 ///|
 /// `offsetof(POWER_POLICY, user)` (x64 bytes).
-pub const OFF_POWER_POLICY_user : Int = 0
+pub const OFF_POWER_POLICY_user : Int32 = 0
+
 ///|
 /// `offsetof(POWER_POLICY, mach)` (x64 bytes).
-pub const OFF_POWER_POLICY_mach : Int = 80
+pub const OFF_POWER_POLICY_mach : Int32 = 80
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, PowerButtonPresent)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_PowerButtonPresent : Int = 0
+pub const OFF_SYSTEM_POWER_CAPABILITIES_PowerButtonPresent : Int32 = 0
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, SleepButtonPresent)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_SleepButtonPresent : Int = 1
+pub const OFF_SYSTEM_POWER_CAPABILITIES_SleepButtonPresent : Int32 = 1
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, LidPresent)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_LidPresent : Int = 2
+pub const OFF_SYSTEM_POWER_CAPABILITIES_LidPresent : Int32 = 2
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, SystemS1)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS1 : Int = 3
+pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS1 : Int32 = 3
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, SystemS2)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS2 : Int = 4
+pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS2 : Int32 = 4
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, SystemS3)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS3 : Int = 5
+pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS3 : Int32 = 5
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, SystemS4)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS4 : Int = 6
+pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS4 : Int32 = 6
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, SystemS5)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS5 : Int = 7
+pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemS5 : Int32 = 7
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, HiberFilePresent)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_HiberFilePresent : Int = 8
+pub const OFF_SYSTEM_POWER_CAPABILITIES_HiberFilePresent : Int32 = 8
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, FullWake)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_FullWake : Int = 9
+pub const OFF_SYSTEM_POWER_CAPABILITIES_FullWake : Int32 = 9
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, VideoDimPresent)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_VideoDimPresent : Int = 10
+pub const OFF_SYSTEM_POWER_CAPABILITIES_VideoDimPresent : Int32 = 10
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, ApmPresent)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_ApmPresent : Int = 11
+pub const OFF_SYSTEM_POWER_CAPABILITIES_ApmPresent : Int32 = 11
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, UpsPresent)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_UpsPresent : Int = 12
+pub const OFF_SYSTEM_POWER_CAPABILITIES_UpsPresent : Int32 = 12
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, ThermalControl)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_ThermalControl : Int = 13
+pub const OFF_SYSTEM_POWER_CAPABILITIES_ThermalControl : Int32 = 13
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, ProcessorThrottle)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_ProcessorThrottle : Int = 14
+pub const OFF_SYSTEM_POWER_CAPABILITIES_ProcessorThrottle : Int32 = 14
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, ProcessorMinThrottle)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_ProcessorMinThrottle : Int = 15
+pub const OFF_SYSTEM_POWER_CAPABILITIES_ProcessorMinThrottle : Int32 = 15
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, ProcessorMaxThrottle)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_ProcessorMaxThrottle : Int = 16
+pub const OFF_SYSTEM_POWER_CAPABILITIES_ProcessorMaxThrottle : Int32 = 16
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, FastSystemS4)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_FastSystemS4 : Int = 17
+pub const OFF_SYSTEM_POWER_CAPABILITIES_FastSystemS4 : Int32 = 17
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, Hiberboot)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_Hiberboot : Int = 18
+pub const OFF_SYSTEM_POWER_CAPABILITIES_Hiberboot : Int32 = 18
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, WakeAlarmPresent)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_WakeAlarmPresent : Int = 19
+pub const OFF_SYSTEM_POWER_CAPABILITIES_WakeAlarmPresent : Int32 = 19
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, AoAc)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_AoAc : Int = 20
+pub const OFF_SYSTEM_POWER_CAPABILITIES_AoAc : Int32 = 20
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, DiskSpinDown)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_DiskSpinDown : Int = 21
+pub const OFF_SYSTEM_POWER_CAPABILITIES_DiskSpinDown : Int32 = 21
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, HiberFileType)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_HiberFileType : Int = 22
+pub const OFF_SYSTEM_POWER_CAPABILITIES_HiberFileType : Int32 = 22
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, AoAcConnectivitySupported)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_AoAcConnectivitySupported : Int = 23
+pub const OFF_SYSTEM_POWER_CAPABILITIES_AoAcConnectivitySupported : Int32 = 23
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, spare3)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_spare3 : Int = 24
+pub const OFF_SYSTEM_POWER_CAPABILITIES_spare3 : Int32 = 24
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, SystemBatteriesPresent)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemBatteriesPresent : Int = 30
+pub const OFF_SYSTEM_POWER_CAPABILITIES_SystemBatteriesPresent : Int32 = 30
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, BatteriesAreShortTerm)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_BatteriesAreShortTerm : Int = 31
+pub const OFF_SYSTEM_POWER_CAPABILITIES_BatteriesAreShortTerm : Int32 = 31
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, BatteryScale)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int = 32
+pub const OFF_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int32 = 32
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, AcOnLineWake)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_AcOnLineWake : Int = 56
+pub const OFF_SYSTEM_POWER_CAPABILITIES_AcOnLineWake : Int32 = 56
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, SoftLidWake)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_SoftLidWake : Int = 60
+pub const OFF_SYSTEM_POWER_CAPABILITIES_SoftLidWake : Int32 = 60
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, RtcWake)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_RtcWake : Int = 64
+pub const OFF_SYSTEM_POWER_CAPABILITIES_RtcWake : Int32 = 64
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, MinDeviceWakeState)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_MinDeviceWakeState : Int = 68
+pub const OFF_SYSTEM_POWER_CAPABILITIES_MinDeviceWakeState : Int32 = 68
+
 ///|
 /// `offsetof(SYSTEM_POWER_CAPABILITIES, DefaultLowLatencyWake)` (x64 bytes).
-pub const OFF_SYSTEM_POWER_CAPABILITIES_DefaultLowLatencyWake : Int = 72
+pub const OFF_SYSTEM_POWER_CAPABILITIES_DefaultLowLatencyWake : Int32 = 72
+
 ///|
 /// `offsetof(THERMAL_EVENT, Version)` (x64 bytes).
-pub const OFF_THERMAL_EVENT_Version : Int = 0
+pub const OFF_THERMAL_EVENT_Version : Int32 = 0
+
 ///|
 /// `offsetof(THERMAL_EVENT, Size)` (x64 bytes).
-pub const OFF_THERMAL_EVENT_Size : Int = 4
+pub const OFF_THERMAL_EVENT_Size : Int32 = 4
+
 ///|
 /// `offsetof(THERMAL_EVENT, Type)` (x64 bytes).
-pub const OFF_THERMAL_EVENT_Type : Int = 8
+pub const OFF_THERMAL_EVENT_Type : Int32 = 8
+
 ///|
 /// `offsetof(THERMAL_EVENT, Temperature)` (x64 bytes).
-pub const OFF_THERMAL_EVENT_Temperature : Int = 12
+pub const OFF_THERMAL_EVENT_Temperature : Int32 = 12
+
 ///|
 /// `offsetof(THERMAL_EVENT, TripPointTemperature)` (x64 bytes).
-pub const OFF_THERMAL_EVENT_TripPointTemperature : Int = 16
+pub const OFF_THERMAL_EVENT_TripPointTemperature : Int32 = 16
+
 ///|
 /// `offsetof(THERMAL_EVENT, Initiator)` (x64 bytes).
-pub const OFF_THERMAL_EVENT_Initiator : Int = 24
+pub const OFF_THERMAL_EVENT_Initiator : Int32 = 24
 
 ///|
 /// Fixed inline array length of `SYSTEM_POWER_CAPABILITIES.BatteryScale`.
-pub const LEN_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int = 3
+pub const LEN_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int32 = 3
+
 ///|
 /// Element byte size of `SYSTEM_POWER_CAPABILITIES.BatteryScale`.
-pub const ELEM_SIZE_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int = 8
+pub const ELEM_SIZE_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int32 = 8
+
 ///|
 /// Fixed inline array length of `SYSTEM_POWER_CAPABILITIES.spare3`.
-pub const LEN_SYSTEM_POWER_CAPABILITIES_spare3 : Int = 6
+pub const LEN_SYSTEM_POWER_CAPABILITIES_spare3 : Int32 = 6
+
 ///|
 /// Element byte size of `SYSTEM_POWER_CAPABILITIES.spare3`.
-pub const ELEM_SIZE_SYSTEM_POWER_CAPABILITIES_spare3 : Int = 1
+pub const ELEM_SIZE_SYSTEM_POWER_CAPABILITIES_spare3 : Int32 = 1
 
 ///|
 /// Win32 API `CallNtPowerInformation` (`POWRPROF.dll`).
@@ -199,7 +254,13 @@ pub const ELEM_SIZE_SYSTEM_POWER_CAPABILITIES_spare3 : Int = 1
 /// - `output_buffer`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-callntpowerinformation>
 #cfg(platform="windows")
-pub extern "C" fn call_nt_power_information(information_level : Int32, input_buffer : UInt64, input_buffer_length : UInt32, output_buffer : UInt64, output_buffer_length : UInt32) -> Int32 = "CallNtPowerInformation"
+pub extern "C" fn call_nt_power_information(
+  information_level : Int32,
+  input_buffer : UInt64,
+  input_buffer_length : UInt32,
+  output_buffer : UInt64,
+  output_buffer_length : UInt32,
+) -> Int32 = "CallNtPowerInformation"
 
 ///|
 /// Win32 API `DevicePowerEnumDevices` (`POWRPROF.dll`).
@@ -209,7 +270,13 @@ pub extern "C" fn call_nt_power_information(information_level : Int32, input_buf
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepowerenumdevices>
 #cfg(platform="windows")
 #borrow(p_buffer_size)
-pub extern "C" fn device_power_enum_devices(query_index : UInt32, query_interpretation_flags : UInt32, query_flags : UInt32, p_return_buffer : UInt64, p_buffer_size : Bytes) -> Byte = "DevicePowerEnumDevices"
+pub extern "C" fn device_power_enum_devices(
+  query_index : UInt32,
+  query_interpretation_flags : UInt32,
+  query_flags : UInt32,
+  p_return_buffer : UInt64,
+  p_buffer_size : Bytes,
+) -> Byte = "DevicePowerEnumDevices"
 
 ///|
 /// Win32 API `EnumPwrSchemes` (`POWRPROF.dll`).
@@ -227,7 +294,10 @@ pub extern "C" fn enum_pwr_schemes(lpfn : UInt64, l_param : Int64) -> Byte = "En
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getcurrentpowerpolicies>
 #cfg(platform="windows")
 #borrow(p_global_power_policy, p_power_policy)
-pub extern "C" fn get_current_power_policies(p_global_power_policy : Bytes, p_power_policy : Bytes) -> Byte = "GetCurrentPowerPolicies"
+pub extern "C" fn get_current_power_policies(
+  p_global_power_policy : Bytes,
+  p_power_policy : Bytes,
+) -> Byte = "GetCurrentPowerPolicies"
 
 ///|
 /// Win32 API `GetPwrCapabilities` (`POWRPROF.dll`).
@@ -270,21 +340,33 @@ pub extern "C" fn power_determine_platform_role_ex(version : UInt32) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerenumerate>
 #cfg(platform="windows")
 #borrow(buffer_size)
-pub extern "C" fn power_enumerate(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, access_flags : Int32, index : UInt32, buffer : UInt64, buffer_size : Bytes) -> UInt32 = "PowerEnumerate"
+pub extern "C" fn power_enumerate(
+  root_power_key : UInt64,
+  scheme_guid : UInt64,
+  sub_group_of_power_settings_guid : UInt64,
+  access_flags : Int32,
+  index : UInt32,
+  buffer : UInt64,
+  buffer_size : Bytes,
+) -> UInt32 = "PowerEnumerate"
 
 ///|
 /// Win32 API `PowerGetUserConfiguredACPowerMode` (`POWRPROF.dll`).
 /// - `power_mode_guid`: `*Guid` (buffer)
 #cfg(platform="windows")
 #borrow(power_mode_guid)
-pub extern "C" fn power_get_user_configured_ac_power_mode(power_mode_guid : Bytes) -> UInt32 = "PowerGetUserConfiguredACPowerMode"
+pub extern "C" fn power_get_user_configured_ac_power_mode(
+  power_mode_guid : Bytes,
+) -> UInt32 = "PowerGetUserConfiguredACPowerMode"
 
 ///|
 /// Win32 API `PowerGetUserConfiguredDCPowerMode` (`POWRPROF.dll`).
 /// - `power_mode_guid`: `*Guid` (buffer)
 #cfg(platform="windows")
 #borrow(power_mode_guid)
-pub extern "C" fn power_get_user_configured_dc_power_mode(power_mode_guid : Bytes) -> UInt32 = "PowerGetUserConfiguredDCPowerMode"
+pub extern "C" fn power_get_user_configured_dc_power_mode(
+  power_mode_guid : Bytes,
+) -> UInt32 = "PowerGetUserConfiguredDCPowerMode"
 
 ///|
 /// Win32 API `PowerRegisterForEffectivePowerModeNotifications` (`POWRPROF.dll`).
@@ -295,7 +377,12 @@ pub extern "C" fn power_get_user_configured_dc_power_mode(power_mode_guid : Byte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerregisterforeffectivepowermodenotifications>
 #cfg(platform="windows")
 #borrow(registration_handle)
-pub extern "C" fn power_register_for_effective_power_mode_notifications(version : UInt32, callback : UInt64, context : UInt64, registration_handle : Bytes) -> Int32 = "PowerRegisterForEffectivePowerModeNotifications"
+pub extern "C" fn power_register_for_effective_power_mode_notifications(
+  version : UInt32,
+  callback : UInt64,
+  context : UInt64,
+  registration_handle : Bytes,
+) -> Int32 = "PowerRegisterForEffectivePowerModeNotifications"
 
 ///|
 /// Win32 API `PowerRegisterSuspendResumeNotification` (`POWRPROF.dll`).
@@ -304,7 +391,11 @@ pub extern "C" fn power_register_for_effective_power_mode_notifications(version 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-powerregistersuspendresumenotification>
 #cfg(platform="windows")
 #borrow(registration_handle)
-pub extern "C" fn power_register_suspend_resume_notification(flags : UInt32, recipient : UInt64, registration_handle : Bytes) -> UInt32 = "PowerRegisterSuspendResumeNotification"
+pub extern "C" fn power_register_suspend_resume_notification(
+  flags : UInt32,
+  recipient : UInt64,
+  registration_handle : Bytes,
+) -> UInt32 = "PowerRegisterSuspendResumeNotification"
 
 ///|
 /// Win32 API `PowerReplaceDefaultPowerSchemes` (`POWRPROF.dll`).
@@ -334,14 +425,18 @@ pub extern "C" fn power_restore_default_power_schemes() -> UInt32 = "PowerRestor
 /// - `power_mode_guid`: `*Guid` (buffer)
 #cfg(platform="windows")
 #borrow(power_mode_guid)
-pub extern "C" fn power_set_user_configured_ac_power_mode(power_mode_guid : Bytes) -> UInt32 = "PowerSetUserConfiguredACPowerMode"
+pub extern "C" fn power_set_user_configured_ac_power_mode(
+  power_mode_guid : Bytes,
+) -> UInt32 = "PowerSetUserConfiguredACPowerMode"
 
 ///|
 /// Win32 API `PowerSetUserConfiguredDCPowerMode` (`POWRPROF.dll`).
 /// - `power_mode_guid`: `*Guid` (buffer)
 #cfg(platform="windows")
 #borrow(power_mode_guid)
-pub extern "C" fn power_set_user_configured_dc_power_mode(power_mode_guid : Bytes) -> UInt32 = "PowerSetUserConfiguredDCPowerMode"
+pub extern "C" fn power_set_user_configured_dc_power_mode(
+  power_mode_guid : Bytes,
+) -> UInt32 = "PowerSetUserConfiguredDCPowerMode"
 
 ///|
 /// Win32 API `PowerSettingRegisterNotification` (`POWRPROF.dll`).
@@ -351,14 +446,21 @@ pub extern "C" fn power_set_user_configured_dc_power_mode(power_mode_guid : Byte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersettingregisternotification>
 #cfg(platform="windows")
 #borrow(setting_guid, registration_handle)
-pub extern "C" fn power_setting_register_notification(setting_guid : Bytes, flags : UInt32, recipient : UInt64, registration_handle : Bytes) -> UInt32 = "PowerSettingRegisterNotification"
+pub extern "C" fn power_setting_register_notification(
+  setting_guid : Bytes,
+  flags : UInt32,
+  recipient : UInt64,
+  registration_handle : Bytes,
+) -> UInt32 = "PowerSettingRegisterNotification"
 
 ///|
 /// Win32 API `PowerSettingUnregisterNotification` (`POWRPROF.dll`).
 /// Cancels a registration to receive notification when a power setting changes.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersettingunregisternotification>
 #cfg(platform="windows")
-pub extern "C" fn power_setting_unregister_notification(registration_handle : UInt64) -> UInt32 = "PowerSettingUnregisterNotification"
+pub extern "C" fn power_setting_unregister_notification(
+  registration_handle : UInt64,
+) -> UInt32 = "PowerSettingUnregisterNotification"
 
 ///|
 /// Win32 API `PowerUnregisterFromEffectivePowerModeNotifications` (`POWRPROF.dll`).
@@ -366,12 +468,15 @@ pub extern "C" fn power_setting_unregister_notification(registration_handle : UI
 /// - `registration_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerunregisterfromeffectivepowermodenotifications>
 #cfg(platform="windows")
-pub extern "C" fn power_unregister_from_effective_power_mode_notifications(registration_handle : UInt64) -> Int32 = "PowerUnregisterFromEffectivePowerModeNotifications"
+pub extern "C" fn power_unregister_from_effective_power_mode_notifications(
+  registration_handle : UInt64,
+) -> Int32 = "PowerUnregisterFromEffectivePowerModeNotifications"
 
 ///|
 /// Win32 API `PowerUnregisterSuspendResumeNotification` (`POWRPROF.dll`).
 /// Cancels a registration to receive notification when the system is suspended or resumed.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-powerunregistersuspendresumenotification>
 #cfg(platform="windows")
-pub extern "C" fn power_unregister_suspend_resume_notification(registration_handle : UInt64) -> UInt32 = "PowerUnregisterSuspendResumeNotification"
-
+pub extern "C" fn power_unregister_suspend_resume_notification(
+  registration_handle : UInt64,
+) -> UInt32 = "PowerUnregisterSuspendResumeNotification"

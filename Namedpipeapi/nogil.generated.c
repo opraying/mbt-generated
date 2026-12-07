@@ -2,6 +2,8 @@
 // [nogil] GIL-releasing trampolines for opraying/win32/Namedpipeapi (see Win32Tools/TRANSLATOR.md).
 #include <moonbit.h>
 #include <stdint.h>
+#include <stddef.h>
+#include <string.h>
 
 #ifdef _WIN32
 // Win32Runtime/runtime.c

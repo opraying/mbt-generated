@@ -9,259 +9,341 @@ pub const WIN32_PACKAGE : String = "Adshlp"
 /// `sizeof(ADSVALUE)` (x64 bytes).
 /// Contains a value specified as an ADSI data type.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/iads/ns-iads-adsvalue>
-pub const SIZEOF_ADSVALUE : Int = 24
+pub const SIZEOF_ADSVALUE : Int32 = 24
+
 ///|
 /// `sizeof(VARIANT)` (x64 bytes).
 /// VARIANTARG describes arguments passed within DISPPARAMS, and VARIANT to specify variant data that cannot be passed by reference.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-variant>
-pub const SIZEOF_VARIANT : Int = 24
+pub const SIZEOF_VARIANT : Int32 = 24
 
 ///|
 /// `offsetof(ADSVALUE, dwType)` (x64 bytes).
-pub const OFF_ADSVALUE_dwType : Int = 0
+pub const OFF_ADSVALUE_dwType : Int32 = 0
+
 ///|
 /// `offsetof(ADSVALUE, Anonymous)` (x64 bytes).
-pub const OFF_ADSVALUE_Anonymous : Int = 8
+pub const OFF_ADSVALUE_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, BackLink)` (x64 bytes).
-pub const OFF_ADSVALUE_BackLink : Int = 8
+pub const OFF_ADSVALUE_BackLink : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, Boolean)` (x64 bytes).
-pub const OFF_ADSVALUE_Boolean : Int = 8
+pub const OFF_ADSVALUE_Boolean : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, CaseExactString)` (x64 bytes).
-pub const OFF_ADSVALUE_CaseExactString : Int = 8
+pub const OFF_ADSVALUE_CaseExactString : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, CaseIgnoreString)` (x64 bytes).
-pub const OFF_ADSVALUE_CaseIgnoreString : Int = 8
+pub const OFF_ADSVALUE_CaseIgnoreString : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, ClassName)` (x64 bytes).
-pub const OFF_ADSVALUE_ClassName : Int = 8
+pub const OFF_ADSVALUE_ClassName : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, DNString)` (x64 bytes).
-pub const OFF_ADSVALUE_DNString : Int = 8
+pub const OFF_ADSVALUE_DNString : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, Email)` (x64 bytes).
-pub const OFF_ADSVALUE_Email : Int = 8
+pub const OFF_ADSVALUE_Email : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, Hold)` (x64 bytes).
-pub const OFF_ADSVALUE_Hold : Int = 8
+pub const OFF_ADSVALUE_Hold : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, Integer)` (x64 bytes).
-pub const OFF_ADSVALUE_Integer : Int = 8
+pub const OFF_ADSVALUE_Integer : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, LargeInteger)` (x64 bytes).
-pub const OFF_ADSVALUE_LargeInteger : Int = 8
+pub const OFF_ADSVALUE_LargeInteger : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, NumericString)` (x64 bytes).
-pub const OFF_ADSVALUE_NumericString : Int = 8
+pub const OFF_ADSVALUE_NumericString : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, OctetString)` (x64 bytes).
-pub const OFF_ADSVALUE_OctetString : Int = 8
+pub const OFF_ADSVALUE_OctetString : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, PrintableString)` (x64 bytes).
-pub const OFF_ADSVALUE_PrintableString : Int = 8
+pub const OFF_ADSVALUE_PrintableString : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, ProviderSpecific)` (x64 bytes).
-pub const OFF_ADSVALUE_ProviderSpecific : Int = 8
+pub const OFF_ADSVALUE_ProviderSpecific : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, SecurityDescriptor)` (x64 bytes).
-pub const OFF_ADSVALUE_SecurityDescriptor : Int = 8
+pub const OFF_ADSVALUE_SecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, Timestamp)` (x64 bytes).
-pub const OFF_ADSVALUE_Timestamp : Int = 8
+pub const OFF_ADSVALUE_Timestamp : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, UTCTime)` (x64 bytes).
-pub const OFF_ADSVALUE_UTCTime : Int = 8
+pub const OFF_ADSVALUE_UTCTime : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pCaseIgnoreList)` (x64 bytes).
-pub const OFF_ADSVALUE_pCaseIgnoreList : Int = 8
+pub const OFF_ADSVALUE_pCaseIgnoreList : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pDNWithBinary)` (x64 bytes).
-pub const OFF_ADSVALUE_pDNWithBinary : Int = 8
+pub const OFF_ADSVALUE_pDNWithBinary : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pDNWithString)` (x64 bytes).
-pub const OFF_ADSVALUE_pDNWithString : Int = 8
+pub const OFF_ADSVALUE_pDNWithString : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pFaxNumber)` (x64 bytes).
-pub const OFF_ADSVALUE_pFaxNumber : Int = 8
+pub const OFF_ADSVALUE_pFaxNumber : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pNetAddress)` (x64 bytes).
-pub const OFF_ADSVALUE_pNetAddress : Int = 8
+pub const OFF_ADSVALUE_pNetAddress : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pOctetList)` (x64 bytes).
-pub const OFF_ADSVALUE_pOctetList : Int = 8
+pub const OFF_ADSVALUE_pOctetList : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pPath)` (x64 bytes).
-pub const OFF_ADSVALUE_pPath : Int = 8
+pub const OFF_ADSVALUE_pPath : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pPostalAddress)` (x64 bytes).
-pub const OFF_ADSVALUE_pPostalAddress : Int = 8
+pub const OFF_ADSVALUE_pPostalAddress : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pReplicaPointer)` (x64 bytes).
-pub const OFF_ADSVALUE_pReplicaPointer : Int = 8
+pub const OFF_ADSVALUE_pReplicaPointer : Int32 = 8
+
 ///|
 /// `offsetof(ADSVALUE, pTypedName)` (x64 bytes).
-pub const OFF_ADSVALUE_pTypedName : Int = 8
+pub const OFF_ADSVALUE_pTypedName : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, Anonymous)` (x64 bytes).
-pub const OFF_VARIANT_Anonymous : Int = 0
+pub const OFF_VARIANT_Anonymous : Int32 = 0
+
 ///|
 /// `offsetof(VARIANT, decVal)` (x64 bytes).
-pub const OFF_VARIANT_decVal : Int = 0
+pub const OFF_VARIANT_decVal : Int32 = 0
+
 ///|
 /// `offsetof(VARIANT, vt)` (x64 bytes).
-pub const OFF_VARIANT_vt : Int = 0
+pub const OFF_VARIANT_vt : Int32 = 0
+
 ///|
 /// `offsetof(VARIANT, wReserved1)` (x64 bytes).
-pub const OFF_VARIANT_wReserved1 : Int = 2
+pub const OFF_VARIANT_wReserved1 : Int32 = 2
+
 ///|
 /// `offsetof(VARIANT, wReserved2)` (x64 bytes).
-pub const OFF_VARIANT_wReserved2 : Int = 4
+pub const OFF_VARIANT_wReserved2 : Int32 = 4
+
 ///|
 /// `offsetof(VARIANT, wReserved3)` (x64 bytes).
-pub const OFF_VARIANT_wReserved3 : Int = 6
+pub const OFF_VARIANT_wReserved3 : Int32 = 6
+
 ///|
 /// `offsetof(VARIANT, __OBSOLETE__VARIANT_BOOL)` (x64 bytes).
-pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int = 8
+pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, __OBSOLETE__VARIANT_PBOOL)` (x64 bytes).
-pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int = 8
+pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, bVal)` (x64 bytes).
-pub const OFF_VARIANT_bVal : Int = 8
+pub const OFF_VARIANT_bVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, boolVal)` (x64 bytes).
-pub const OFF_VARIANT_boolVal : Int = 8
+pub const OFF_VARIANT_boolVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, bstrVal)` (x64 bytes).
-pub const OFF_VARIANT_bstrVal : Int = 8
+pub const OFF_VARIANT_bstrVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, byref)` (x64 bytes).
-pub const OFF_VARIANT_byref : Int = 8
+pub const OFF_VARIANT_byref : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, cVal)` (x64 bytes).
-pub const OFF_VARIANT_cVal : Int = 8
+pub const OFF_VARIANT_cVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, cyVal)` (x64 bytes).
-pub const OFF_VARIANT_cyVal : Int = 8
+pub const OFF_VARIANT_cyVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, date)` (x64 bytes).
-pub const OFF_VARIANT_date : Int = 8
+pub const OFF_VARIANT_date : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, dblVal)` (x64 bytes).
-pub const OFF_VARIANT_dblVal : Int = 8
+pub const OFF_VARIANT_dblVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, fltVal)` (x64 bytes).
-pub const OFF_VARIANT_fltVal : Int = 8
+pub const OFF_VARIANT_fltVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, iVal)` (x64 bytes).
-pub const OFF_VARIANT_iVal : Int = 8
+pub const OFF_VARIANT_iVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, intVal)` (x64 bytes).
-pub const OFF_VARIANT_intVal : Int = 8
+pub const OFF_VARIANT_intVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, lVal)` (x64 bytes).
-pub const OFF_VARIANT_lVal : Int = 8
+pub const OFF_VARIANT_lVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, llVal)` (x64 bytes).
-pub const OFF_VARIANT_llVal : Int = 8
+pub const OFF_VARIANT_llVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, parray)` (x64 bytes).
-pub const OFF_VARIANT_parray : Int = 8
+pub const OFF_VARIANT_parray : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pbVal)` (x64 bytes).
-pub const OFF_VARIANT_pbVal : Int = 8
+pub const OFF_VARIANT_pbVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pboolVal)` (x64 bytes).
-pub const OFF_VARIANT_pboolVal : Int = 8
+pub const OFF_VARIANT_pboolVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pbstrVal)` (x64 bytes).
-pub const OFF_VARIANT_pbstrVal : Int = 8
+pub const OFF_VARIANT_pbstrVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pcVal)` (x64 bytes).
-pub const OFF_VARIANT_pcVal : Int = 8
+pub const OFF_VARIANT_pcVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pcyVal)` (x64 bytes).
-pub const OFF_VARIANT_pcyVal : Int = 8
+pub const OFF_VARIANT_pcyVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdate)` (x64 bytes).
-pub const OFF_VARIANT_pdate : Int = 8
+pub const OFF_VARIANT_pdate : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdblVal)` (x64 bytes).
-pub const OFF_VARIANT_pdblVal : Int = 8
+pub const OFF_VARIANT_pdblVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdecVal)` (x64 bytes).
-pub const OFF_VARIANT_pdecVal : Int = 8
+pub const OFF_VARIANT_pdecVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pdispVal)` (x64 bytes).
-pub const OFF_VARIANT_pdispVal : Int = 8
+pub const OFF_VARIANT_pdispVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pfltVal)` (x64 bytes).
-pub const OFF_VARIANT_pfltVal : Int = 8
+pub const OFF_VARIANT_pfltVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, piVal)` (x64 bytes).
-pub const OFF_VARIANT_piVal : Int = 8
+pub const OFF_VARIANT_piVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pintVal)` (x64 bytes).
-pub const OFF_VARIANT_pintVal : Int = 8
+pub const OFF_VARIANT_pintVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, plVal)` (x64 bytes).
-pub const OFF_VARIANT_plVal : Int = 8
+pub const OFF_VARIANT_plVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pllVal)` (x64 bytes).
-pub const OFF_VARIANT_pllVal : Int = 8
+pub const OFF_VARIANT_pllVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pparray)` (x64 bytes).
-pub const OFF_VARIANT_pparray : Int = 8
+pub const OFF_VARIANT_pparray : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ppdispVal)` (x64 bytes).
-pub const OFF_VARIANT_ppdispVal : Int = 8
+pub const OFF_VARIANT_ppdispVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ppunkVal)` (x64 bytes).
-pub const OFF_VARIANT_ppunkVal : Int = 8
+pub const OFF_VARIANT_ppunkVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pscode)` (x64 bytes).
-pub const OFF_VARIANT_pscode : Int = 8
+pub const OFF_VARIANT_pscode : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, puiVal)` (x64 bytes).
-pub const OFF_VARIANT_puiVal : Int = 8
+pub const OFF_VARIANT_puiVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, puintVal)` (x64 bytes).
-pub const OFF_VARIANT_puintVal : Int = 8
+pub const OFF_VARIANT_puintVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pulVal)` (x64 bytes).
-pub const OFF_VARIANT_pulVal : Int = 8
+pub const OFF_VARIANT_pulVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pullVal)` (x64 bytes).
-pub const OFF_VARIANT_pullVal : Int = 8
+pub const OFF_VARIANT_pullVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, punkVal)` (x64 bytes).
-pub const OFF_VARIANT_punkVal : Int = 8
+pub const OFF_VARIANT_punkVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pvRecord)` (x64 bytes).
-pub const OFF_VARIANT_pvRecord : Int = 8
+pub const OFF_VARIANT_pvRecord : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pvarVal)` (x64 bytes).
-pub const OFF_VARIANT_pvarVal : Int = 8
+pub const OFF_VARIANT_pvarVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, scode)` (x64 bytes).
-pub const OFF_VARIANT_scode : Int = 8
+pub const OFF_VARIANT_scode : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, uiVal)` (x64 bytes).
-pub const OFF_VARIANT_uiVal : Int = 8
+pub const OFF_VARIANT_uiVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, uintVal)` (x64 bytes).
-pub const OFF_VARIANT_uintVal : Int = 8
+pub const OFF_VARIANT_uintVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ulVal)` (x64 bytes).
-pub const OFF_VARIANT_ulVal : Int = 8
+pub const OFF_VARIANT_ulVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, ullVal)` (x64 bytes).
-pub const OFF_VARIANT_ullVal : Int = 8
+pub const OFF_VARIANT_ullVal : Int32 = 8
+
 ///|
 /// `offsetof(VARIANT, pRecInfo)` (x64 bytes).
-pub const OFF_VARIANT_pRecInfo : Int = 16
+pub const OFF_VARIANT_pRecInfo : Int32 = 16
 
 ///|
 /// Win32 API `ADsBuildVarArrayInt` (`ACTIVEDS.dll`).
@@ -271,7 +353,11 @@ pub const OFF_VARIANT_pRecInfo : Int = 16
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsbuildvararrayint>
 #cfg(platform="windows")
 #borrow(lpdw_object_types, p_var)
-pub extern "C" fn a_ds_build_var_array_int(lpdw_object_types : Bytes, dw_object_types : UInt32, p_var : Bytes) -> Int32 = "ADsBuildVarArrayInt"
+pub extern "C" fn a_ds_build_var_array_int(
+  lpdw_object_types : Bytes,
+  dw_object_types : UInt32,
+  p_var : Bytes,
+) -> Int32 = "ADsBuildVarArrayInt"
 
 ///|
 /// Win32 API `ADsBuildVarArrayStr` (`ACTIVEDS.dll`).
@@ -281,7 +367,11 @@ pub extern "C" fn a_ds_build_var_array_int(lpdw_object_types : Bytes, dw_object_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsbuildvararraystr>
 #cfg(platform="windows")
 #borrow(lpp_path_names, p_var)
-pub extern "C" fn a_ds_build_var_array_str(lpp_path_names : Bytes, dw_path_names : UInt32, p_var : Bytes) -> Int32 = "ADsBuildVarArrayStr"
+pub extern "C" fn a_ds_build_var_array_str(
+  lpp_path_names : Bytes,
+  dw_path_names : UInt32,
+  p_var : Bytes,
+) -> Int32 = "ADsBuildVarArrayStr"
 
 ///|
 /// Win32 API `ADsDecodeBinaryData` (`ACTIVEDS.dll`).
@@ -290,7 +380,11 @@ pub extern "C" fn a_ds_build_var_array_str(lpp_path_names : Bytes, dw_path_names
 /// - `pdw_dest_len`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ppb_dest_data, pdw_dest_len)
-pub extern "C" fn a_ds_decode_binary_data_sys(sz_src_data : UInt64, ppb_dest_data : Bytes, pdw_dest_len : Bytes) -> Int32 = "ADsDecodeBinaryData"
+pub extern "C" fn a_ds_decode_binary_data_sys(
+  sz_src_data : UInt64,
+  ppb_dest_data : Bytes,
+  pdw_dest_len : Bytes,
+) -> Int32 = "ADsDecodeBinaryData"
 
 ///|
 /// Win32 API `ADsEncodeBinaryData` (`ACTIVEDS.dll`).
@@ -300,7 +394,11 @@ pub extern "C" fn a_ds_decode_binary_data_sys(sz_src_data : UInt64, ppb_dest_dat
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsencodebinarydata>
 #cfg(platform="windows")
 #borrow(ppsz_dest_data)
-pub extern "C" fn a_ds_encode_binary_data_sys(pb_src_data : UInt64, dw_src_len : UInt32, ppsz_dest_data : Bytes) -> Int32 = "ADsEncodeBinaryData"
+pub extern "C" fn a_ds_encode_binary_data_sys(
+  pb_src_data : UInt64,
+  dw_src_len : UInt32,
+  ppsz_dest_data : Bytes,
+) -> Int32 = "ADsEncodeBinaryData"
 
 ///|
 /// Win32 API `ADsFreeEnumerator` (`ACTIVEDS.dll`).
@@ -318,7 +416,13 @@ pub extern "C" fn a_ds_free_enumerator(p_enum_variant : UInt64) -> Int32 = "ADsF
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsgetlasterror>
 #cfg(platform="windows")
 #borrow(lp_error)
-pub extern "C" fn a_ds_get_last_error_sys(lp_error : Bytes, lp_error_buf : UInt64, dw_error_buf_len : UInt32, lp_name_buf : UInt64, dw_name_buf_len : UInt32) -> Int32 = "ADsGetLastError"
+pub extern "C" fn a_ds_get_last_error_sys(
+  lp_error : Bytes,
+  lp_error_buf : UInt64,
+  dw_error_buf_len : UInt32,
+  lp_name_buf : UInt64,
+  dw_name_buf_len : UInt32,
+) -> Int32 = "ADsGetLastError"
 
 ///|
 /// Win32 API `ADsSetLastError` (`ACTIVEDS.dll`).
@@ -327,14 +431,21 @@ pub extern "C" fn a_ds_get_last_error_sys(lp_error : Bytes, lp_error_buf : UInt6
 /// - `psz_provider`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adssetlasterror>
 #cfg(platform="windows")
-pub extern "C" fn a_ds_set_last_error(dw_err : UInt32, psz_error : UInt64, psz_provider : UInt64) -> Unit = "ADsSetLastError"
+pub extern "C" fn a_ds_set_last_error(
+  dw_err : UInt32,
+  psz_error : UInt64,
+  psz_provider : UInt64,
+) -> Unit = "ADsSetLastError"
 
 ///|
 /// Win32 API `AdsFreeAdsValues` (`ACTIVEDS.dll`).
 /// - `p_ads_values`: `*ADSVALUE` (buffer)
 #cfg(platform="windows")
 #borrow(p_ads_values)
-pub extern "C" fn ads_free_ads_values(p_ads_values : Bytes, dw_num_values : UInt32) -> Unit = "AdsFreeAdsValues"
+pub extern "C" fn ads_free_ads_values(
+  p_ads_values : Bytes,
+  dw_num_values : UInt32,
+) -> Unit = "AdsFreeAdsValues"
 
 ///|
 /// Win32 API `AllocADsMem` (`ACTIVEDS.dll`).
@@ -361,7 +472,14 @@ pub extern "C" fn alloc_a_ds_str_sys(p_str : UInt64) -> UInt64 = "AllocADsStr"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-binarysdtosecuritydescriptor>
 #cfg(platform="windows")
 #borrow(p_varsec)
-pub extern "C" fn binary_sd_to_security_descriptor(p_security_descriptor : UInt64, p_varsec : Bytes, psz_server_name : UInt64, user_name : UInt64, pass_word : UInt64, dw_flags : UInt32) -> Int32 = "BinarySDToSecurityDescriptor"
+pub extern "C" fn binary_sd_to_security_descriptor(
+  p_security_descriptor : UInt64,
+  p_varsec : Bytes,
+  psz_server_name : UInt64,
+  user_name : UInt64,
+  pass_word : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "BinarySDToSecurityDescriptor"
 
 ///|
 /// Win32 API `FreeADsMem` (`ACTIVEDS.dll`).
@@ -385,7 +503,11 @@ pub extern "C" fn free_a_ds_str_sys(p_str : UInt64) -> Int32 = "FreeADsStr"
 /// - `p_old_mem`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-reallocadsmem>
 #cfg(platform="windows")
-pub extern "C" fn realloc_a_ds_mem(p_old_mem : UInt64, cb_old : UInt32, cb_new : UInt32) -> UInt64 = "ReallocADsMem"
+pub extern "C" fn realloc_a_ds_mem(
+  p_old_mem : UInt64,
+  cb_old : UInt32,
+  cb_new : UInt32,
+) -> UInt64 = "ReallocADsMem"
 
 ///|
 /// Win32 API `ReallocADsStr` (`ACTIVEDS.dll`).
@@ -409,22 +531,44 @@ pub extern "C" fn realloc_a_ds_str_sys(pp_str : Bytes, p_str : UInt64) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-securitydescriptortobinarysd>
 #cfg(platform="windows")
 #borrow(v_var_sec_des, pp_security_descriptor, pdw_sd_length)
-pub extern "C" fn security_descriptor_to_binary_sd(v_var_sec_des : Bytes, pp_security_descriptor : Bytes, pdw_sd_length : Bytes, psz_server_name : UInt64, user_name : UInt64, pass_word : UInt64, dw_flags : UInt32) -> Int32 = "SecurityDescriptorToBinarySD"
+pub extern "C" fn security_descriptor_to_binary_sd(
+  v_var_sec_des : Bytes,
+  pp_security_descriptor : Bytes,
+  pdw_sd_length : Bytes,
+  psz_server_name : UInt64,
+  user_name : UInt64,
+  pass_word : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "SecurityDescriptorToBinarySD"
 
 ///|
 /// `ADsDecodeBinaryData` (`ACTIVEDS.dll`), idiomatic form of the raw `a_ds_decode_binary_data_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn a_ds_decode_binary_data(src_data : String, ppb_dest_data : Bytes, dest_len : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn a_ds_decode_binary_data(
+  src_data : String,
+  ppb_dest_data : Bytes,
+  dest_len : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let src_data_w = @Win32Runtime.to_wide_cstr(src_data)
   defer @Win32Runtime.keep_alive(src_data_w)
-  @Win32Runtime.check_hresult(a_ds_decode_binary_data_sys(@Win32Runtime.wide_cstr_ptr(src_data_w), ppb_dest_data, dest_len))
+  @Win32Runtime.check_hresult(
+    a_ds_decode_binary_data_sys(
+      @Win32Runtime.wide_cstr_ptr(src_data_w),
+      ppb_dest_data,
+      dest_len,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn a_ds_decode_binary_data(src_data : String, ppb_dest_data : Bytes, dest_len : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn a_ds_decode_binary_data(
+  src_data : String,
+  ppb_dest_data : Bytes,
+  dest_len : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(src_data)
   ignore(ppb_dest_data)
   ignore(dest_len)
@@ -434,7 +578,11 @@ pub fn a_ds_decode_binary_data(src_data : String, ppb_dest_data : Bytes, dest_le
 ///|
 #cfg(platform="windows")
 #borrow(ppsz_dest_data)
-extern "C" fn a_ds_encode_binary_data_out_ffi(pb_src_data : UInt64, dw_src_len : UInt32, ppsz_dest_data : FixedArray[Byte]) -> Int32 = "ADsEncodeBinaryData"
+extern "C" fn a_ds_encode_binary_data_out_ffi(
+  pb_src_data : UInt64,
+  dw_src_len : UInt32,
+  ppsz_dest_data : FixedArray[Byte],
+) -> Int32 = "ADsEncodeBinaryData"
 
 ///|
 /// `ADsEncodeBinaryData` (`ACTIVEDS.dll`), idiomatic form of the raw `a_ds_encode_binary_data_sys`.
@@ -444,15 +592,23 @@ extern "C" fn a_ds_encode_binary_data_out_ffi(pb_src_data : UInt64, dw_src_len :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsencodebinarydata>
 #cfg(platform="windows")
-pub fn a_ds_encode_binary_data(pb_src_data : UInt64, src_len : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn a_ds_encode_binary_data(
+  pb_src_data : UInt64,
+  src_len : UInt32,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ppsz_dest_data_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(a_ds_encode_binary_data_out_ffi(pb_src_data, src_len, ppsz_dest_data_out))
+  @Win32Runtime.check_hresult(
+    a_ds_encode_binary_data_out_ffi(pb_src_data, src_len, ppsz_dest_data_out),
+  )
   @Win32Runtime.read_u64_le_fixed(ppsz_dest_data_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn a_ds_encode_binary_data(pb_src_data : UInt64, src_len : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn a_ds_encode_binary_data(
+  pb_src_data : UInt64,
+  src_len : UInt32,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(pb_src_data)
   ignore(src_len)
   @Win32Runtime.raise_not_implemented()
@@ -465,15 +621,35 @@ pub fn a_ds_encode_binary_data(pb_src_data : UInt64, src_len : UInt32) -> UInt64
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsgetlasterror>
 #cfg(platform="windows")
-pub fn a_ds_get_last_error(error : Bytes, error_buf : FixedArray[Byte], error_buf_len : UInt32, name_buf : FixedArray[Byte], name_buf_len : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn a_ds_get_last_error(
+  error : Bytes,
+  error_buf : FixedArray[Byte],
+  error_buf_len : UInt32,
+  name_buf : FixedArray[Byte],
+  name_buf_len : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(error_buf)
   defer @Win32Runtime.keep_alive_fixed(name_buf)
-  @Win32Runtime.check_hresult(a_ds_get_last_error_sys(error, @Win32Runtime.fixed_bytes_ptr(error_buf), error_buf_len, @Win32Runtime.fixed_bytes_ptr(name_buf), name_buf_len))
+  @Win32Runtime.check_hresult(
+    a_ds_get_last_error_sys(
+      error,
+      @Win32Runtime.fixed_bytes_ptr(error_buf),
+      error_buf_len,
+      @Win32Runtime.fixed_bytes_ptr(name_buf),
+      name_buf_len,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn a_ds_get_last_error(error : Bytes, error_buf : FixedArray[Byte], error_buf_len : UInt32, name_buf : FixedArray[Byte], name_buf_len : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn a_ds_get_last_error(
+  error : Bytes,
+  error_buf : FixedArray[Byte],
+  error_buf_len : UInt32,
+  name_buf : FixedArray[Byte],
+  name_buf_len : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(error)
   ignore(error_buf)
   ignore(error_buf_len)
@@ -539,4 +715,3 @@ pub fn realloc_a_ds_str(pp_str : Bytes, str : String) -> Bool {
   ignore(str)
   false
 }
-

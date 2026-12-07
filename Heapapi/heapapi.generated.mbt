@@ -9,77 +9,97 @@ pub const WIN32_PACKAGE : String = "Heapapi"
 /// `sizeof(HEAP_SUMMARY)` (x64 bytes).
 /// The HEAP_SUMMARY structure (heapapi.h) represents a heap summary retrieved with a call to the HeapSummary function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/ns-heapapi-heap_summary>
-pub const SIZEOF_HEAP_SUMMARY : Int = 40
+pub const SIZEOF_HEAP_SUMMARY : Int32 = 40
+
 ///|
 /// `sizeof(PROCESS_HEAP_ENTRY)` (x64 bytes).
 /// Contains information about a heap element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-process_heap_entry>
-pub const SIZEOF_PROCESS_HEAP_ENTRY : Int = 40
+pub const SIZEOF_PROCESS_HEAP_ENTRY : Int32 = 40
 
 ///|
 /// `offsetof(HEAP_SUMMARY, cb)` (x64 bytes).
-pub const OFF_HEAP_SUMMARY_cb : Int = 0
+pub const OFF_HEAP_SUMMARY_cb : Int32 = 0
+
 ///|
 /// `offsetof(HEAP_SUMMARY, cbAllocated)` (x64 bytes).
-pub const OFF_HEAP_SUMMARY_cbAllocated : Int = 8
+pub const OFF_HEAP_SUMMARY_cbAllocated : Int32 = 8
+
 ///|
 /// `offsetof(HEAP_SUMMARY, cbCommitted)` (x64 bytes).
-pub const OFF_HEAP_SUMMARY_cbCommitted : Int = 16
+pub const OFF_HEAP_SUMMARY_cbCommitted : Int32 = 16
+
 ///|
 /// `offsetof(HEAP_SUMMARY, cbReserved)` (x64 bytes).
-pub const OFF_HEAP_SUMMARY_cbReserved : Int = 24
+pub const OFF_HEAP_SUMMARY_cbReserved : Int32 = 24
+
 ///|
 /// `offsetof(HEAP_SUMMARY, cbMaxReserve)` (x64 bytes).
-pub const OFF_HEAP_SUMMARY_cbMaxReserve : Int = 32
+pub const OFF_HEAP_SUMMARY_cbMaxReserve : Int32 = 32
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, lpData)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_lpData : Int = 0
+pub const OFF_PROCESS_HEAP_ENTRY_lpData : Int32 = 0
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, cbData)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_cbData : Int = 8
+pub const OFF_PROCESS_HEAP_ENTRY_cbData : Int32 = 8
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, cbOverhead)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_cbOverhead : Int = 12
+pub const OFF_PROCESS_HEAP_ENTRY_cbOverhead : Int32 = 12
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, iRegionIndex)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_iRegionIndex : Int = 13
+pub const OFF_PROCESS_HEAP_ENTRY_iRegionIndex : Int32 = 13
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, wFlags)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_wFlags : Int = 14
+pub const OFF_PROCESS_HEAP_ENTRY_wFlags : Int32 = 14
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, Anonymous)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_Anonymous : Int = 16
+pub const OFF_PROCESS_HEAP_ENTRY_Anonymous : Int32 = 16
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, Block)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_Block : Int = 16
+pub const OFF_PROCESS_HEAP_ENTRY_Block : Int32 = 16
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, Region)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_Region : Int = 16
+pub const OFF_PROCESS_HEAP_ENTRY_Region : Int32 = 16
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, dwCommittedSize)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_dwCommittedSize : Int = 16
+pub const OFF_PROCESS_HEAP_ENTRY_dwCommittedSize : Int32 = 16
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, hMem)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_hMem : Int = 16
+pub const OFF_PROCESS_HEAP_ENTRY_hMem : Int32 = 16
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, dwUnCommittedSize)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_dwUnCommittedSize : Int = 20
+pub const OFF_PROCESS_HEAP_ENTRY_dwUnCommittedSize : Int32 = 20
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, dwReserved)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_dwReserved : Int = 24
+pub const OFF_PROCESS_HEAP_ENTRY_dwReserved : Int32 = 24
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, lpFirstBlock)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_lpFirstBlock : Int = 24
+pub const OFF_PROCESS_HEAP_ENTRY_lpFirstBlock : Int32 = 24
+
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, lpLastBlock)` (x64 bytes).
-pub const OFF_PROCESS_HEAP_ENTRY_lpLastBlock : Int = 32
+pub const OFF_PROCESS_HEAP_ENTRY_lpLastBlock : Int32 = 32
 
 ///|
 /// Fixed inline array length of `PROCESS_HEAP_ENTRY.dwReserved`.
-pub const LEN_PROCESS_HEAP_ENTRY_dwReserved : Int = 3
+pub const LEN_PROCESS_HEAP_ENTRY_dwReserved : Int32 = 3
+
 ///|
 /// Element byte size of `PROCESS_HEAP_ENTRY.dwReserved`.
-pub const ELEM_SIZE_PROCESS_HEAP_ENTRY_dwReserved : Int = 4
+pub const ELEM_SIZE_PROCESS_HEAP_ENTRY_dwReserved : Int32 = 4
 
 ///|
 /// Win32 API `GetProcessHeap` (`KERNEL32.dll`).
@@ -95,14 +115,21 @@ pub extern "C" fn get_process_heap() -> UInt64 = "GetProcessHeap"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-getprocessheaps>
 #cfg(platform="windows")
 #borrow(process_heaps)
-pub extern "C" fn get_process_heaps(number_of_heaps : UInt32, process_heaps : Bytes) -> UInt32 = "GetProcessHeaps"
+pub extern "C" fn get_process_heaps(
+  number_of_heaps : UInt32,
+  process_heaps : Bytes,
+) -> UInt32 = "GetProcessHeaps"
 
 ///|
 /// Win32 API `HeapAlloc` (`KERNEL32.dll`).
 /// Allocates a block of memory from a heap. The allocated memory is not movable.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapalloc>
 #cfg(platform="windows")
-pub extern "C" fn heap_alloc(h_heap : UInt64, dw_flags : UInt32, dw_bytes : UInt64) -> UInt64 = "HeapAlloc"
+pub extern "C" fn heap_alloc(
+  h_heap : UInt64,
+  dw_flags : UInt32,
+  dw_bytes : UInt64,
+) -> UInt64 = "HeapAlloc"
 
 ///|
 /// Win32 API `HeapCompact` (`KERNEL32.dll`).
@@ -116,7 +143,11 @@ pub extern "C" fn heap_compact(h_heap : UInt64, dw_flags : UInt32) -> UInt64 = "
 /// Creates a private heap object that can be used by the calling process. The function reserves space in the virtual address space of the process and allocates physical storage for a specified initial portion of this block.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapcreate>
 #cfg(platform="windows")
-pub extern "C" fn heap_create_sys(fl_options : UInt32, dw_initial_size : UInt64, dw_maximum_size : UInt64) -> UInt64 = "HeapCreate"
+pub extern "C" fn heap_create_sys(
+  fl_options : UInt32,
+  dw_initial_size : UInt64,
+  dw_maximum_size : UInt64,
+) -> UInt64 = "HeapCreate"
 
 ///|
 /// Win32 API `HeapDestroy` (`KERNEL32.dll`).
@@ -131,7 +162,11 @@ pub extern "C" fn heap_destroy_sys(h_heap : UInt64) -> Int32 = "HeapDestroy"
 /// - `lp_mem`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapfree>
 #cfg(platform="windows")
-pub extern "C" fn heap_free_sys(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64) -> Int32 = "HeapFree"
+pub extern "C" fn heap_free_sys(
+  h_heap : UInt64,
+  dw_flags : UInt32,
+  lp_mem : UInt64,
+) -> Int32 = "HeapFree"
 
 ///|
 /// Win32 API `HeapLock` (`KERNEL32.dll`).
@@ -148,7 +183,13 @@ pub extern "C" fn heap_lock_sys(h_heap : UInt64) -> Int32 = "HeapLock"
 /// - `return_length`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapqueryinformation>
 #cfg(platform="windows")
-pub extern "C" fn heap_query_information(heap_handle : UInt64, heap_information_class : Int32, heap_information : UInt64, heap_information_length : UInt64, return_length : UInt64) -> Int32 = "HeapQueryInformation"
+pub extern "C" fn heap_query_information(
+  heap_handle : UInt64,
+  heap_information_class : Int32,
+  heap_information : UInt64,
+  heap_information_length : UInt64,
+  return_length : UInt64,
+) -> Int32 = "HeapQueryInformation"
 
 ///|
 /// Win32 API `HeapReAlloc` (`KERNEL32.dll`).
@@ -156,7 +197,12 @@ pub extern "C" fn heap_query_information(heap_handle : UInt64, heap_information_
 /// - `lp_mem`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaprealloc>
 #cfg(platform="windows")
-pub extern "C" fn heap_re_alloc(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64, dw_bytes : UInt64) -> UInt64 = "HeapReAlloc"
+pub extern "C" fn heap_re_alloc(
+  h_heap : UInt64,
+  dw_flags : UInt32,
+  lp_mem : UInt64,
+  dw_bytes : UInt64,
+) -> UInt64 = "HeapReAlloc"
 
 ///|
 /// Win32 API `HeapSetInformation` (`KERNEL32.dll`).
@@ -165,7 +211,12 @@ pub extern "C" fn heap_re_alloc(h_heap : UInt64, dw_flags : UInt32, lp_mem : UIn
 /// - `heap_information`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapsetinformation>
 #cfg(platform="windows")
-pub extern "C" fn heap_set_information(heap_handle : UInt64, heap_information_class : Int32, heap_information : UInt64, heap_information_length : UInt64) -> Int32 = "HeapSetInformation"
+pub extern "C" fn heap_set_information(
+  heap_handle : UInt64,
+  heap_information_class : Int32,
+  heap_information : UInt64,
+  heap_information_length : UInt64,
+) -> Int32 = "HeapSetInformation"
 
 ///|
 /// Win32 API `HeapSize` (`KERNEL32.dll`).
@@ -173,7 +224,11 @@ pub extern "C" fn heap_set_information(heap_handle : UInt64, heap_information_cl
 /// - `lp_mem`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapsize>
 #cfg(platform="windows")
-pub extern "C" fn heap_size(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64) -> UInt64 = "HeapSize"
+pub extern "C" fn heap_size(
+  h_heap : UInt64,
+  dw_flags : UInt32,
+  lp_mem : UInt64,
+) -> UInt64 = "HeapSize"
 
 ///|
 /// Win32 API `HeapSummary` (`KERNEL32.dll`).
@@ -182,7 +237,11 @@ pub extern "C" fn heap_size(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapsummary>
 #cfg(platform="windows")
 #borrow(lp_summary)
-pub extern "C" fn heap_summary(h_heap : UInt64, dw_flags : UInt32, lp_summary : Bytes) -> Int32 = "HeapSummary"
+pub extern "C" fn heap_summary(
+  h_heap : UInt64,
+  dw_flags : UInt32,
+  lp_summary : Bytes,
+) -> Int32 = "HeapSummary"
 
 ///|
 /// Win32 API `HeapUnlock` (`KERNEL32.dll`).
@@ -197,7 +256,11 @@ pub extern "C" fn heap_unlock_sys(h_heap : UInt64) -> Int32 = "HeapUnlock"
 /// - `lp_mem`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapvalidate>
 #cfg(platform="windows")
-pub extern "C" fn heap_validate(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64) -> Int32 = "HeapValidate"
+pub extern "C" fn heap_validate(
+  h_heap : UInt64,
+  dw_flags : UInt32,
+  lp_mem : UInt64,
+) -> Int32 = "HeapValidate"
 
 ///|
 /// Win32 API `HeapWalk` (`KERNEL32.dll`).
@@ -215,13 +278,23 @@ pub extern "C" fn heap_walk_sys(h_heap : UInt64, lp_entry : Bytes) -> Int32 = "H
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapcreate>
 #cfg(platform="windows")
-pub fn heap_create(fl_options : UInt32, initial_size : UInt64, maximum_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_handle(heap_create_sys(fl_options, initial_size, maximum_size))
+pub fn heap_create(
+  fl_options : UInt32,
+  initial_size : UInt64,
+  maximum_size : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(
+    heap_create_sys(fl_options, initial_size, maximum_size),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_create(fl_options : UInt32, initial_size : UInt64, maximum_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn heap_create(
+  fl_options : UInt32,
+  initial_size : UInt64,
+  maximum_size : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(fl_options)
   ignore(initial_size)
   ignore(maximum_size)
@@ -235,14 +308,18 @@ pub fn heap_create(fl_options : UInt32, initial_size : UInt64, maximum_size : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapdestroy>
 #cfg(platform="windows")
-pub fn heap_destroy(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_destroy(
+  heap : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(heap)
   @Win32Runtime.check_win32_bool(heap_destroy_sys(heap.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_destroy(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_destroy(
+  heap : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(heap)
   @Win32Runtime.raise_not_implemented()
 }
@@ -254,13 +331,21 @@ pub fn heap_destroy(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtim
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapfree>
 #cfg(platform="windows")
-pub fn heap_free(heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_free(
+  heap : UInt64,
+  flags~ : UInt32 = 0U,
+  mem~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(heap_free_sys(heap, flags, mem))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_free(heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_free(
+  heap : UInt64,
+  flags~ : UInt32 = 0U,
+  mem~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(heap)
   ignore(flags)
   ignore(mem)
@@ -274,14 +359,18 @@ pub fn heap_free(heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Un
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaplock>
 #cfg(platform="windows")
-pub fn heap_lock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_lock(
+  heap : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(heap)
   @Win32Runtime.check_win32_bool(heap_lock_sys(heap.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_lock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_lock(
+  heap : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(heap)
   @Win32Runtime.raise_not_implemented()
 }
@@ -293,14 +382,18 @@ pub fn heap_lock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.W
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapunlock>
 #cfg(platform="windows")
-pub fn heap_unlock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_unlock(
+  heap : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(heap)
   @Win32Runtime.check_win32_bool(heap_unlock_sys(heap.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_unlock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_unlock(
+  heap : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(heap)
   @Win32Runtime.raise_not_implemented()
 }
@@ -312,16 +405,21 @@ pub fn heap_unlock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapwalk>
 #cfg(platform="windows")
-pub fn heap_walk(heap : @Win32Runtime.OwnedHandle, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_walk(
+  heap : @Win32Runtime.OwnedHandle,
+  entry : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(heap)
   @Win32Runtime.check_win32_bool(heap_walk_sys(heap.raw(), entry))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_walk(heap : @Win32Runtime.OwnedHandle, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_walk(
+  heap : @Win32Runtime.OwnedHandle,
+  entry : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(heap)
   ignore(entry)
   @Win32Runtime.raise_not_implemented()
 }
-

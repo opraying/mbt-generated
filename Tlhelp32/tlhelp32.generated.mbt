@@ -9,262 +9,341 @@ pub const WIN32_PACKAGE : String = "Tlhelp32"
 /// `sizeof(HEAPENTRY32)` (x64 bytes).
 /// Describes one entry (block) of a heap that is being examined.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heapentry32>
-pub const SIZEOF_HEAPENTRY32 : Int = 56
+pub const SIZEOF_HEAPENTRY32 : Int32 = 56
+
 ///|
 /// `sizeof(HEAPLIST32)` (x64 bytes).
 /// Describes an entry from a list that enumerates the heaps used by a specified process.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heaplist32>
-pub const SIZEOF_HEAPLIST32 : Int = 32
+pub const SIZEOF_HEAPLIST32 : Int32 = 32
+
 ///|
 /// `sizeof(MODULEENTRY32)` (x64 bytes).
 /// The MODULEENTRY32 (tlhelp32.h) structure describes an entry from a list of the modules belonging to the specified process.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32>
-pub const SIZEOF_MODULEENTRY32 : Int = 568
+pub const SIZEOF_MODULEENTRY32 : Int32 = 568
+
 ///|
 /// `sizeof(MODULEENTRY32W)` (x64 bytes).
 /// The MODULEENTRY32W (Unicode) structure (tlhelp32.h) describes an entry from a list of the modules belonging to the specified process.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32w>
-pub const SIZEOF_MODULEENTRY32W : Int = 1080
+pub const SIZEOF_MODULEENTRY32W : Int32 = 1080
+
 ///|
 /// `sizeof(PROCESSENTRY32)` (x64 bytes).
 /// The PROCESSENTRY32 (tlhelp32.h) structure describes an entry from a list of the processes residing in the system address space when a snapshot was taken.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32>
-pub const SIZEOF_PROCESSENTRY32 : Int = 304
+pub const SIZEOF_PROCESSENTRY32 : Int32 = 304
+
 ///|
 /// `sizeof(PROCESSENTRY32W)` (x64 bytes).
 /// The PROCESSENTRY32W (Unicode) structure (tlhelp32.h) describes an entry from a list of the processes residing in the system address space when a snapshot was taken.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32w>
-pub const SIZEOF_PROCESSENTRY32W : Int = 568
+pub const SIZEOF_PROCESSENTRY32W : Int32 = 568
+
 ///|
 /// `sizeof(THREADENTRY32)` (x64 bytes).
 /// Describes an entry from a list of the threads executing in the system when a snapshot was taken.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-threadentry32>
-pub const SIZEOF_THREADENTRY32 : Int = 28
+pub const SIZEOF_THREADENTRY32 : Int32 = 28
 
 ///|
 /// `offsetof(HEAPENTRY32, dwSize)` (x64 bytes).
-pub const OFF_HEAPENTRY32_dwSize : Int = 0
+pub const OFF_HEAPENTRY32_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(HEAPENTRY32, hHandle)` (x64 bytes).
-pub const OFF_HEAPENTRY32_hHandle : Int = 8
+pub const OFF_HEAPENTRY32_hHandle : Int32 = 8
+
 ///|
 /// `offsetof(HEAPENTRY32, dwAddress)` (x64 bytes).
-pub const OFF_HEAPENTRY32_dwAddress : Int = 16
+pub const OFF_HEAPENTRY32_dwAddress : Int32 = 16
+
 ///|
 /// `offsetof(HEAPENTRY32, dwBlockSize)` (x64 bytes).
-pub const OFF_HEAPENTRY32_dwBlockSize : Int = 24
+pub const OFF_HEAPENTRY32_dwBlockSize : Int32 = 24
+
 ///|
 /// `offsetof(HEAPENTRY32, dwFlags)` (x64 bytes).
-pub const OFF_HEAPENTRY32_dwFlags : Int = 32
+pub const OFF_HEAPENTRY32_dwFlags : Int32 = 32
+
 ///|
 /// `offsetof(HEAPENTRY32, dwLockCount)` (x64 bytes).
-pub const OFF_HEAPENTRY32_dwLockCount : Int = 36
+pub const OFF_HEAPENTRY32_dwLockCount : Int32 = 36
+
 ///|
 /// `offsetof(HEAPENTRY32, dwResvd)` (x64 bytes).
-pub const OFF_HEAPENTRY32_dwResvd : Int = 40
+pub const OFF_HEAPENTRY32_dwResvd : Int32 = 40
+
 ///|
 /// `offsetof(HEAPENTRY32, th32ProcessID)` (x64 bytes).
-pub const OFF_HEAPENTRY32_th32ProcessID : Int = 44
+pub const OFF_HEAPENTRY32_th32ProcessID : Int32 = 44
+
 ///|
 /// `offsetof(HEAPENTRY32, th32HeapID)` (x64 bytes).
-pub const OFF_HEAPENTRY32_th32HeapID : Int = 48
+pub const OFF_HEAPENTRY32_th32HeapID : Int32 = 48
+
 ///|
 /// `offsetof(HEAPLIST32, dwSize)` (x64 bytes).
-pub const OFF_HEAPLIST32_dwSize : Int = 0
+pub const OFF_HEAPLIST32_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(HEAPLIST32, th32ProcessID)` (x64 bytes).
-pub const OFF_HEAPLIST32_th32ProcessID : Int = 8
+pub const OFF_HEAPLIST32_th32ProcessID : Int32 = 8
+
 ///|
 /// `offsetof(HEAPLIST32, th32HeapID)` (x64 bytes).
-pub const OFF_HEAPLIST32_th32HeapID : Int = 16
+pub const OFF_HEAPLIST32_th32HeapID : Int32 = 16
+
 ///|
 /// `offsetof(HEAPLIST32, dwFlags)` (x64 bytes).
-pub const OFF_HEAPLIST32_dwFlags : Int = 24
+pub const OFF_HEAPLIST32_dwFlags : Int32 = 24
+
 ///|
 /// `offsetof(MODULEENTRY32, dwSize)` (x64 bytes).
-pub const OFF_MODULEENTRY32_dwSize : Int = 0
+pub const OFF_MODULEENTRY32_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(MODULEENTRY32, th32ModuleID)` (x64 bytes).
-pub const OFF_MODULEENTRY32_th32ModuleID : Int = 4
+pub const OFF_MODULEENTRY32_th32ModuleID : Int32 = 4
+
 ///|
 /// `offsetof(MODULEENTRY32, th32ProcessID)` (x64 bytes).
-pub const OFF_MODULEENTRY32_th32ProcessID : Int = 8
+pub const OFF_MODULEENTRY32_th32ProcessID : Int32 = 8
+
 ///|
 /// `offsetof(MODULEENTRY32, GlblcntUsage)` (x64 bytes).
-pub const OFF_MODULEENTRY32_GlblcntUsage : Int = 12
+pub const OFF_MODULEENTRY32_GlblcntUsage : Int32 = 12
+
 ///|
 /// `offsetof(MODULEENTRY32, ProccntUsage)` (x64 bytes).
-pub const OFF_MODULEENTRY32_ProccntUsage : Int = 16
+pub const OFF_MODULEENTRY32_ProccntUsage : Int32 = 16
+
 ///|
 /// `offsetof(MODULEENTRY32, modBaseAddr)` (x64 bytes).
-pub const OFF_MODULEENTRY32_modBaseAddr : Int = 24
+pub const OFF_MODULEENTRY32_modBaseAddr : Int32 = 24
+
 ///|
 /// `offsetof(MODULEENTRY32, modBaseSize)` (x64 bytes).
-pub const OFF_MODULEENTRY32_modBaseSize : Int = 32
+pub const OFF_MODULEENTRY32_modBaseSize : Int32 = 32
+
 ///|
 /// `offsetof(MODULEENTRY32, hModule)` (x64 bytes).
-pub const OFF_MODULEENTRY32_hModule : Int = 40
+pub const OFF_MODULEENTRY32_hModule : Int32 = 40
+
 ///|
 /// `offsetof(MODULEENTRY32, szModule)` (x64 bytes).
-pub const OFF_MODULEENTRY32_szModule : Int = 48
+pub const OFF_MODULEENTRY32_szModule : Int32 = 48
+
 ///|
 /// `offsetof(MODULEENTRY32, szExePath)` (x64 bytes).
-pub const OFF_MODULEENTRY32_szExePath : Int = 304
+pub const OFF_MODULEENTRY32_szExePath : Int32 = 304
+
 ///|
 /// `offsetof(MODULEENTRY32W, dwSize)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_dwSize : Int = 0
+pub const OFF_MODULEENTRY32W_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(MODULEENTRY32W, th32ModuleID)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_th32ModuleID : Int = 4
+pub const OFF_MODULEENTRY32W_th32ModuleID : Int32 = 4
+
 ///|
 /// `offsetof(MODULEENTRY32W, th32ProcessID)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_th32ProcessID : Int = 8
+pub const OFF_MODULEENTRY32W_th32ProcessID : Int32 = 8
+
 ///|
 /// `offsetof(MODULEENTRY32W, GlblcntUsage)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_GlblcntUsage : Int = 12
+pub const OFF_MODULEENTRY32W_GlblcntUsage : Int32 = 12
+
 ///|
 /// `offsetof(MODULEENTRY32W, ProccntUsage)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_ProccntUsage : Int = 16
+pub const OFF_MODULEENTRY32W_ProccntUsage : Int32 = 16
+
 ///|
 /// `offsetof(MODULEENTRY32W, modBaseAddr)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_modBaseAddr : Int = 24
+pub const OFF_MODULEENTRY32W_modBaseAddr : Int32 = 24
+
 ///|
 /// `offsetof(MODULEENTRY32W, modBaseSize)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_modBaseSize : Int = 32
+pub const OFF_MODULEENTRY32W_modBaseSize : Int32 = 32
+
 ///|
 /// `offsetof(MODULEENTRY32W, hModule)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_hModule : Int = 40
+pub const OFF_MODULEENTRY32W_hModule : Int32 = 40
+
 ///|
 /// `offsetof(MODULEENTRY32W, szModule)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_szModule : Int = 48
+pub const OFF_MODULEENTRY32W_szModule : Int32 = 48
+
 ///|
 /// `offsetof(MODULEENTRY32W, szExePath)` (x64 bytes).
-pub const OFF_MODULEENTRY32W_szExePath : Int = 560
+pub const OFF_MODULEENTRY32W_szExePath : Int32 = 560
+
 ///|
 /// `offsetof(PROCESSENTRY32, dwSize)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_dwSize : Int = 0
+pub const OFF_PROCESSENTRY32_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(PROCESSENTRY32, cntUsage)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_cntUsage : Int = 4
+pub const OFF_PROCESSENTRY32_cntUsage : Int32 = 4
+
 ///|
 /// `offsetof(PROCESSENTRY32, th32ProcessID)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_th32ProcessID : Int = 8
+pub const OFF_PROCESSENTRY32_th32ProcessID : Int32 = 8
+
 ///|
 /// `offsetof(PROCESSENTRY32, th32DefaultHeapID)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_th32DefaultHeapID : Int = 16
+pub const OFF_PROCESSENTRY32_th32DefaultHeapID : Int32 = 16
+
 ///|
 /// `offsetof(PROCESSENTRY32, th32ModuleID)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_th32ModuleID : Int = 24
+pub const OFF_PROCESSENTRY32_th32ModuleID : Int32 = 24
+
 ///|
 /// `offsetof(PROCESSENTRY32, cntThreads)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_cntThreads : Int = 28
+pub const OFF_PROCESSENTRY32_cntThreads : Int32 = 28
+
 ///|
 /// `offsetof(PROCESSENTRY32, th32ParentProcessID)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_th32ParentProcessID : Int = 32
+pub const OFF_PROCESSENTRY32_th32ParentProcessID : Int32 = 32
+
 ///|
 /// `offsetof(PROCESSENTRY32, pcPriClassBase)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_pcPriClassBase : Int = 36
+pub const OFF_PROCESSENTRY32_pcPriClassBase : Int32 = 36
+
 ///|
 /// `offsetof(PROCESSENTRY32, dwFlags)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_dwFlags : Int = 40
+pub const OFF_PROCESSENTRY32_dwFlags : Int32 = 40
+
 ///|
 /// `offsetof(PROCESSENTRY32, szExeFile)` (x64 bytes).
-pub const OFF_PROCESSENTRY32_szExeFile : Int = 44
+pub const OFF_PROCESSENTRY32_szExeFile : Int32 = 44
+
 ///|
 /// `offsetof(PROCESSENTRY32W, dwSize)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_dwSize : Int = 0
+pub const OFF_PROCESSENTRY32W_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(PROCESSENTRY32W, cntUsage)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_cntUsage : Int = 4
+pub const OFF_PROCESSENTRY32W_cntUsage : Int32 = 4
+
 ///|
 /// `offsetof(PROCESSENTRY32W, th32ProcessID)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_th32ProcessID : Int = 8
+pub const OFF_PROCESSENTRY32W_th32ProcessID : Int32 = 8
+
 ///|
 /// `offsetof(PROCESSENTRY32W, th32DefaultHeapID)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_th32DefaultHeapID : Int = 16
+pub const OFF_PROCESSENTRY32W_th32DefaultHeapID : Int32 = 16
+
 ///|
 /// `offsetof(PROCESSENTRY32W, th32ModuleID)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_th32ModuleID : Int = 24
+pub const OFF_PROCESSENTRY32W_th32ModuleID : Int32 = 24
+
 ///|
 /// `offsetof(PROCESSENTRY32W, cntThreads)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_cntThreads : Int = 28
+pub const OFF_PROCESSENTRY32W_cntThreads : Int32 = 28
+
 ///|
 /// `offsetof(PROCESSENTRY32W, th32ParentProcessID)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_th32ParentProcessID : Int = 32
+pub const OFF_PROCESSENTRY32W_th32ParentProcessID : Int32 = 32
+
 ///|
 /// `offsetof(PROCESSENTRY32W, pcPriClassBase)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_pcPriClassBase : Int = 36
+pub const OFF_PROCESSENTRY32W_pcPriClassBase : Int32 = 36
+
 ///|
 /// `offsetof(PROCESSENTRY32W, dwFlags)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_dwFlags : Int = 40
+pub const OFF_PROCESSENTRY32W_dwFlags : Int32 = 40
+
 ///|
 /// `offsetof(PROCESSENTRY32W, szExeFile)` (x64 bytes).
-pub const OFF_PROCESSENTRY32W_szExeFile : Int = 44
+pub const OFF_PROCESSENTRY32W_szExeFile : Int32 = 44
+
 ///|
 /// `offsetof(THREADENTRY32, dwSize)` (x64 bytes).
-pub const OFF_THREADENTRY32_dwSize : Int = 0
+pub const OFF_THREADENTRY32_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(THREADENTRY32, cntUsage)` (x64 bytes).
-pub const OFF_THREADENTRY32_cntUsage : Int = 4
+pub const OFF_THREADENTRY32_cntUsage : Int32 = 4
+
 ///|
 /// `offsetof(THREADENTRY32, th32ThreadID)` (x64 bytes).
-pub const OFF_THREADENTRY32_th32ThreadID : Int = 8
+pub const OFF_THREADENTRY32_th32ThreadID : Int32 = 8
+
 ///|
 /// `offsetof(THREADENTRY32, th32OwnerProcessID)` (x64 bytes).
-pub const OFF_THREADENTRY32_th32OwnerProcessID : Int = 12
+pub const OFF_THREADENTRY32_th32OwnerProcessID : Int32 = 12
+
 ///|
 /// `offsetof(THREADENTRY32, tpBasePri)` (x64 bytes).
-pub const OFF_THREADENTRY32_tpBasePri : Int = 16
+pub const OFF_THREADENTRY32_tpBasePri : Int32 = 16
+
 ///|
 /// `offsetof(THREADENTRY32, tpDeltaPri)` (x64 bytes).
-pub const OFF_THREADENTRY32_tpDeltaPri : Int = 20
+pub const OFF_THREADENTRY32_tpDeltaPri : Int32 = 20
+
 ///|
 /// `offsetof(THREADENTRY32, dwFlags)` (x64 bytes).
-pub const OFF_THREADENTRY32_dwFlags : Int = 24
+pub const OFF_THREADENTRY32_dwFlags : Int32 = 24
 
 ///|
 /// Fixed inline array length of `MODULEENTRY32.szExePath`.
-pub const LEN_MODULEENTRY32_szExePath : Int = 260
+pub const LEN_MODULEENTRY32_szExePath : Int32 = 260
+
 ///|
 /// Element byte size of `MODULEENTRY32.szExePath`.
-pub const ELEM_SIZE_MODULEENTRY32_szExePath : Int = 1
+pub const ELEM_SIZE_MODULEENTRY32_szExePath : Int32 = 1
+
 ///|
 /// Fixed inline array length of `MODULEENTRY32.szModule`.
-pub const LEN_MODULEENTRY32_szModule : Int = 256
+pub const LEN_MODULEENTRY32_szModule : Int32 = 256
+
 ///|
 /// Element byte size of `MODULEENTRY32.szModule`.
-pub const ELEM_SIZE_MODULEENTRY32_szModule : Int = 1
+pub const ELEM_SIZE_MODULEENTRY32_szModule : Int32 = 1
+
 ///|
 /// Fixed inline array length of `MODULEENTRY32W.szExePath`.
-pub const LEN_MODULEENTRY32W_szExePath : Int = 260
+pub const LEN_MODULEENTRY32W_szExePath : Int32 = 260
+
 ///|
 /// Element byte size of `MODULEENTRY32W.szExePath`.
-pub const ELEM_SIZE_MODULEENTRY32W_szExePath : Int = 2
+pub const ELEM_SIZE_MODULEENTRY32W_szExePath : Int32 = 2
+
 ///|
 /// Fixed inline array length of `MODULEENTRY32W.szModule`.
-pub const LEN_MODULEENTRY32W_szModule : Int = 256
+pub const LEN_MODULEENTRY32W_szModule : Int32 = 256
+
 ///|
 /// Element byte size of `MODULEENTRY32W.szModule`.
-pub const ELEM_SIZE_MODULEENTRY32W_szModule : Int = 2
+pub const ELEM_SIZE_MODULEENTRY32W_szModule : Int32 = 2
+
 ///|
 /// Fixed inline array length of `PROCESSENTRY32.szExeFile`.
-pub const LEN_PROCESSENTRY32_szExeFile : Int = 260
+pub const LEN_PROCESSENTRY32_szExeFile : Int32 = 260
+
 ///|
 /// Element byte size of `PROCESSENTRY32.szExeFile`.
-pub const ELEM_SIZE_PROCESSENTRY32_szExeFile : Int = 1
+pub const ELEM_SIZE_PROCESSENTRY32_szExeFile : Int32 = 1
+
 ///|
 /// Fixed inline array length of `PROCESSENTRY32W.szExeFile`.
-pub const LEN_PROCESSENTRY32W_szExeFile : Int = 260
+pub const LEN_PROCESSENTRY32W_szExeFile : Int32 = 260
+
 ///|
 /// Element byte size of `PROCESSENTRY32W.szExeFile`.
-pub const ELEM_SIZE_PROCESSENTRY32W_szExeFile : Int = 2
+pub const ELEM_SIZE_PROCESSENTRY32W_szExeFile : Int32 = 2
 
 ///|
 /// Win32 API `CreateToolhelp32Snapshot` (`KERNEL32.dll`).
 /// Takes a snapshot of the specified processes, as well as the heaps, modules, and threads used by these processes.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>
 #cfg(platform="windows")
-pub extern "C" fn create_toolhelp32_snapshot_sys(dw_flags : UInt32, th32process_id : UInt32) -> UInt64 = "CreateToolhelp32Snapshot"
+pub extern "C" fn create_toolhelp32_snapshot_sys(
+  dw_flags : UInt32,
+  th32process_id : UInt32,
+) -> UInt64 = "CreateToolhelp32Snapshot"
 
 ///|
 /// Win32 API `Heap32First` (`KERNEL32.dll`).
@@ -273,7 +352,11 @@ pub extern "C" fn create_toolhelp32_snapshot_sys(dw_flags : UInt32, th32process_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32first>
 #cfg(platform="windows")
 #borrow(lphe)
-pub extern "C" fn heap32_first_sys(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Int32 = "Heap32First"
+pub extern "C" fn heap32_first_sys(
+  lphe : Bytes,
+  th32process_id : UInt32,
+  th32heap_id : UInt64,
+) -> Int32 = "Heap32First"
 
 ///|
 /// Win32 API `Heap32ListFirst` (`KERNEL32.dll`).
@@ -282,7 +365,10 @@ pub extern "C" fn heap32_first_sys(lphe : Bytes, th32process_id : UInt32, th32he
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst>
 #cfg(platform="windows")
 #borrow(lphl)
-pub extern "C" fn heap32_list_first_sys(h_snapshot : UInt64, lphl : Bytes) -> Int32 = "Heap32ListFirst"
+pub extern "C" fn heap32_list_first_sys(
+  h_snapshot : UInt64,
+  lphl : Bytes,
+) -> Int32 = "Heap32ListFirst"
 
 ///|
 /// Win32 API `Heap32ListNext` (`KERNEL32.dll`).
@@ -291,7 +377,10 @@ pub extern "C" fn heap32_list_first_sys(h_snapshot : UInt64, lphl : Bytes) -> In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext>
 #cfg(platform="windows")
 #borrow(lphl)
-pub extern "C" fn heap32_list_next_sys(h_snapshot : UInt64, lphl : Bytes) -> Int32 = "Heap32ListNext"
+pub extern "C" fn heap32_list_next_sys(
+  h_snapshot : UInt64,
+  lphl : Bytes,
+) -> Int32 = "Heap32ListNext"
 
 ///|
 /// Win32 API `Heap32Next` (`KERNEL32.dll`).
@@ -309,7 +398,10 @@ pub extern "C" fn heap32_next_sys(lphe : Bytes) -> Int32 = "Heap32Next"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>
 #cfg(platform="windows")
 #borrow(lpme)
-pub extern "C" fn module32_first_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32First"
+pub extern "C" fn module32_first_sys(
+  h_snapshot : UInt64,
+  lpme : Bytes,
+) -> Int32 = "Module32First"
 
 ///|
 /// Win32 API `Module32FirstW` (`KERNEL32.dll`).
@@ -318,7 +410,10 @@ pub extern "C" fn module32_first_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw>
 #cfg(platform="windows")
 #borrow(lpme)
-pub extern "C" fn module32_first_w_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32FirstW"
+pub extern "C" fn module32_first_w_sys(
+  h_snapshot : UInt64,
+  lpme : Bytes,
+) -> Int32 = "Module32FirstW"
 
 ///|
 /// Win32 API `Module32Next` (`KERNEL32.dll`).
@@ -336,7 +431,10 @@ pub extern "C" fn module32_next_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw>
 #cfg(platform="windows")
 #borrow(lpme)
-pub extern "C" fn module32_next_w_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32NextW"
+pub extern "C" fn module32_next_w_sys(
+  h_snapshot : UInt64,
+  lpme : Bytes,
+) -> Int32 = "Module32NextW"
 
 ///|
 /// Win32 API `Process32First` (`KERNEL32.dll`).
@@ -345,7 +443,10 @@ pub extern "C" fn module32_next_w_sys(h_snapshot : UInt64, lpme : Bytes) -> Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first>
 #cfg(platform="windows")
 #borrow(lppe)
-pub extern "C" fn process32_first_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32First"
+pub extern "C" fn process32_first_sys(
+  h_snapshot : UInt64,
+  lppe : Bytes,
+) -> Int32 = "Process32First"
 
 ///|
 /// Win32 API `Process32FirstW` (`KERNEL32.dll`).
@@ -354,7 +455,10 @@ pub extern "C" fn process32_first_sys(h_snapshot : UInt64, lppe : Bytes) -> Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw>
 #cfg(platform="windows")
 #borrow(lppe)
-pub extern "C" fn process32_first_w_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32FirstW"
+pub extern "C" fn process32_first_w_sys(
+  h_snapshot : UInt64,
+  lppe : Bytes,
+) -> Int32 = "Process32FirstW"
 
 ///|
 /// Win32 API `Process32Next` (`KERNEL32.dll`).
@@ -363,7 +467,10 @@ pub extern "C" fn process32_first_w_sys(h_snapshot : UInt64, lppe : Bytes) -> In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next>
 #cfg(platform="windows")
 #borrow(lppe)
-pub extern "C" fn process32_next_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32Next"
+pub extern "C" fn process32_next_sys(
+  h_snapshot : UInt64,
+  lppe : Bytes,
+) -> Int32 = "Process32Next"
 
 ///|
 /// Win32 API `Process32NextW` (`KERNEL32.dll`).
@@ -372,7 +479,10 @@ pub extern "C" fn process32_next_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw>
 #cfg(platform="windows")
 #borrow(lppe)
-pub extern "C" fn process32_next_w_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32NextW"
+pub extern "C" fn process32_next_w_sys(
+  h_snapshot : UInt64,
+  lppe : Bytes,
+) -> Int32 = "Process32NextW"
 
 ///|
 /// Win32 API `Thread32First` (`KERNEL32.dll`).
@@ -381,7 +491,10 @@ pub extern "C" fn process32_next_w_sys(h_snapshot : UInt64, lppe : Bytes) -> Int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first>
 #cfg(platform="windows")
 #borrow(lpte)
-pub extern "C" fn thread32_first_sys(h_snapshot : UInt64, lpte : Bytes) -> Int32 = "Thread32First"
+pub extern "C" fn thread32_first_sys(
+  h_snapshot : UInt64,
+  lpte : Bytes,
+) -> Int32 = "Thread32First"
 
 ///|
 /// Win32 API `Thread32Next` (`KERNEL32.dll`).
@@ -401,7 +514,13 @@ pub extern "C" fn thread32_next_sys(h_snapshot : UInt64, lpte : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-toolhelp32readprocessmemory>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_read)
-pub extern "C" fn toolhelp32_read_process_memory(th32process_id : UInt32, lp_base_address : UInt64, lp_buffer : UInt64, cb_read : UInt64, lp_number_of_bytes_read : Bytes) -> Int32 = "Toolhelp32ReadProcessMemory"
+pub extern "C" fn toolhelp32_read_process_memory(
+  th32process_id : UInt32,
+  lp_base_address : UInt64,
+  lp_buffer : UInt64,
+  cb_read : UInt64,
+  lp_number_of_bytes_read : Bytes,
+) -> Int32 = "Toolhelp32ReadProcessMemory"
 
 ///|
 /// `CreateToolhelp32Snapshot` (`KERNEL32.dll`), idiomatic form of the raw `create_toolhelp32_snapshot_sys`.
@@ -410,13 +529,21 @@ pub extern "C" fn toolhelp32_read_process_memory(th32process_id : UInt32, lp_bas
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>
 #cfg(platform="windows")
-pub fn create_toolhelp32_snapshot(th32process_id : UInt32, flags? : UInt32 = 0U) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.OwnedHandle::from_raw_checked(create_toolhelp32_snapshot_sys(flags, th32process_id))
+pub fn create_toolhelp32_snapshot(
+  th32process_id : UInt32,
+  flags~ : UInt32 = 0U,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.OwnedHandle::from_raw_checked(
+    create_toolhelp32_snapshot_sys(flags, th32process_id),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_toolhelp32_snapshot(th32process_id : UInt32, flags? : UInt32 = 0U) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+pub fn create_toolhelp32_snapshot(
+  th32process_id : UInt32,
+  flags~ : UInt32 = 0U,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(th32process_id)
   @Win32Runtime.raise_not_implemented()
@@ -429,13 +556,23 @@ pub fn create_toolhelp32_snapshot(th32process_id : UInt32, flags? : UInt32 = 0U)
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32first>
 #cfg(platform="windows")
-pub fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap32_first_sys(lphe, th32process_id, th32heap_id))
+pub fn heap32_first(
+  lphe : Bytes,
+  th32process_id : UInt32,
+  th32heap_id : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    heap32_first_sys(lphe, th32process_id, th32heap_id),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap32_first(
+  lphe : Bytes,
+  th32process_id : UInt32,
+  th32heap_id : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(lphe)
   ignore(th32process_id)
   ignore(th32heap_id)
@@ -449,14 +586,20 @@ pub fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64)
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst>
 #cfg(platform="windows")
-pub fn heap32_list_first(snapshot : @Win32Runtime.OwnedHandle, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap32_list_first(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lphl : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(heap32_list_first_sys(snapshot.raw(), lphl))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap32_list_first(snapshot : @Win32Runtime.OwnedHandle, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap32_list_first(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lphl : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lphl)
   @Win32Runtime.raise_not_implemented()
@@ -469,14 +612,20 @@ pub fn heap32_list_first(snapshot : @Win32Runtime.OwnedHandle, lphl : Bytes) -> 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext>
 #cfg(platform="windows")
-pub fn heap32_list_next(snapshot : @Win32Runtime.OwnedHandle, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap32_list_next(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lphl : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(heap32_list_next_sys(snapshot.raw(), lphl))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap32_list_next(snapshot : @Win32Runtime.OwnedHandle, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap32_list_next(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lphl : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lphl)
   @Win32Runtime.raise_not_implemented()
@@ -507,14 +656,20 @@ pub fn heap32_next(lphe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>
 #cfg(platform="windows")
-pub fn module32_first(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn module32_first(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpme : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(module32_first_sys(snapshot.raw(), lpme))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn module32_first(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn module32_first(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpme : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lpme)
   @Win32Runtime.raise_not_implemented()
@@ -527,14 +682,20 @@ pub fn module32_first(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Uni
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw>
 #cfg(platform="windows")
-pub fn module32_first_w(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn module32_first_w(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpme : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(module32_first_w_sys(snapshot.raw(), lpme))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn module32_first_w(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn module32_first_w(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpme : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lpme)
   @Win32Runtime.raise_not_implemented()
@@ -547,14 +708,20 @@ pub fn module32_first_w(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>
 #cfg(platform="windows")
-pub fn module32_next(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn module32_next(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpme : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(module32_next_sys(snapshot.raw(), lpme))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn module32_next(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn module32_next(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpme : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lpme)
   @Win32Runtime.raise_not_implemented()
@@ -567,14 +734,20 @@ pub fn module32_next(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Unit
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw>
 #cfg(platform="windows")
-pub fn module32_next_w(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn module32_next_w(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpme : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(module32_next_w_sys(snapshot.raw(), lpme))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn module32_next_w(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn module32_next_w(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpme : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lpme)
   @Win32Runtime.raise_not_implemented()
@@ -587,14 +760,20 @@ pub fn module32_next_w(snapshot : @Win32Runtime.OwnedHandle, lpme : Bytes) -> Un
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first>
 #cfg(platform="windows")
-pub fn process32_first(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn process32_first(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lppe : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(process32_first_sys(snapshot.raw(), lppe))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn process32_first(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn process32_first(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lppe : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lppe)
   @Win32Runtime.raise_not_implemented()
@@ -607,14 +786,20 @@ pub fn process32_first(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Un
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw>
 #cfg(platform="windows")
-pub fn process32_first_w(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn process32_first_w(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lppe : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(process32_first_w_sys(snapshot.raw(), lppe))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn process32_first_w(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn process32_first_w(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lppe : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lppe)
   @Win32Runtime.raise_not_implemented()
@@ -627,14 +812,20 @@ pub fn process32_first_w(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next>
 #cfg(platform="windows")
-pub fn process32_next(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn process32_next(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lppe : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(process32_next_sys(snapshot.raw(), lppe))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn process32_next(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn process32_next(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lppe : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lppe)
   @Win32Runtime.raise_not_implemented()
@@ -647,14 +838,20 @@ pub fn process32_next(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Uni
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw>
 #cfg(platform="windows")
-pub fn process32_next_w(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn process32_next_w(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lppe : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(process32_next_w_sys(snapshot.raw(), lppe))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn process32_next_w(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn process32_next_w(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lppe : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lppe)
   @Win32Runtime.raise_not_implemented()
@@ -667,14 +864,20 @@ pub fn process32_next_w(snapshot : @Win32Runtime.OwnedHandle, lppe : Bytes) -> U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first>
 #cfg(platform="windows")
-pub fn thread32_first(snapshot : @Win32Runtime.OwnedHandle, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn thread32_first(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpte : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(thread32_first_sys(snapshot.raw(), lpte))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn thread32_first(snapshot : @Win32Runtime.OwnedHandle, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn thread32_first(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpte : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lpte)
   @Win32Runtime.raise_not_implemented()
@@ -687,16 +890,21 @@ pub fn thread32_first(snapshot : @Win32Runtime.OwnedHandle, lpte : Bytes) -> Uni
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32next>
 #cfg(platform="windows")
-pub fn thread32_next(snapshot : @Win32Runtime.OwnedHandle, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn thread32_next(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpte : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(snapshot)
   @Win32Runtime.check_win32_bool(thread32_next_sys(snapshot.raw(), lpte))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn thread32_next(snapshot : @Win32Runtime.OwnedHandle, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn thread32_next(
+  snapshot : @Win32Runtime.OwnedHandle,
+  lpte : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(snapshot)
   ignore(lpte)
   @Win32Runtime.raise_not_implemented()
 }
-

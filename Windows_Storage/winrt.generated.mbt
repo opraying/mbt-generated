@@ -7,9 +7,26 @@
 pub const WINRT_NAMESPACE : String = "Windows.Storage"
 
 ///|
-fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
-  let b = fn(s : Int) { (d4 >> s).to_byte() }
-  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
+fn winrt_guid(
+  d1 : UInt32,
+  d2 : UInt16,
+  d3 : UInt16,
+  d4 : UInt64,
+) -> @Win32Runtime.Guid {
+  let b = fn(s : Int32) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(
+    d1,
+    d2,
+    d3,
+    b(56),
+    b(48),
+    b(40),
+    b(32),
+    b(24),
+    b(16),
+    b(8),
+    b(0),
+  )
 }
 
 ///|
@@ -48,12 +65,12 @@ fn winrt_take_string(raw : UInt64) -> String {
 ///|
 /// `Windows.Storage.FileAccessMode::Read` = `0`.
 /// Access the file stream in read-only mode.
-pub const FILE_ACCESS_MODE_READ : Int = 0
+pub const FILE_ACCESS_MODE_READ : Int32 = 0
 
 ///|
 /// `Windows.Storage.FileAccessMode::ReadWrite` = `1`.
 /// Access the file stream in read/write mode.
-pub const FILE_ACCESS_MODE_READ_WRITE : Int = 1
+pub const FILE_ACCESS_MODE_READ_WRITE : Int32 = 1
 
 ///|
 /// `Windows.Storage.FileAccessMode` (WinRT enum, Int32). `Unrecognized(v)` carries values
@@ -65,7 +82,7 @@ pub const FILE_ACCESS_MODE_READ_WRITE : Int = 1
 pub(all) enum FileAccessMode {
   Read
   ReadWrite
-  Unrecognized(Int)
+  Unrecognized(Int32)
 }
 
 ///|
@@ -79,7 +96,7 @@ pub extend FileAccessMode with @debug.Debug::{to_repr}
 
 ///|
 /// The ABI value.
-pub fn FileAccessMode::to_int(self : FileAccessMode) -> Int {
+pub fn FileAccessMode::to_int(self : FileAccessMode) -> Int32 {
   match self {
     Read => 0
     ReadWrite => 1
@@ -89,7 +106,7 @@ pub fn FileAccessMode::to_int(self : FileAccessMode) -> Int {
 
 ///|
 /// From the ABI value (unknown values → `Unrecognized(v)`).
-pub fn FileAccessMode::from_int(v : Int) -> FileAccessMode {
+pub fn FileAccessMode::from_int(v : Int32) -> FileAccessMode {
   match v {
     0 => Read
     1 => ReadWrite
@@ -108,7 +125,7 @@ pub fn FileAccessMode::name(self : FileAccessMode) -> String {
 }
 
 ///|
-pub impl Show for FileAccessMode with output(self, logger) {
+pub impl Show for FileAccessMode with fn output(self, logger) {
   logger.write_string(self.name())
 }
 
@@ -120,32 +137,32 @@ pub extend FileAccessMode with Show::{output, to_string}
 ///|
 /// `Windows.Storage.FileAttributes::Normal` = `0U`.
 /// The item is normal. That is, the item doesn't have any of the other values in the enumeration.
-pub const FILE_ATTRIBUTES_NORMAL : UInt = 0U
+pub const FILE_ATTRIBUTES_NORMAL : UInt32 = 0U
 
 ///|
 /// `Windows.Storage.FileAttributes::ReadOnly` = `1U`.
 /// The item is read-only.
-pub const FILE_ATTRIBUTES_READ_ONLY : UInt = 1U
+pub const FILE_ATTRIBUTES_READ_ONLY : UInt32 = 1U
 
 ///|
 /// `Windows.Storage.FileAttributes::Directory` = `16U`.
 /// The item is a directory.
-pub const FILE_ATTRIBUTES_DIRECTORY : UInt = 16U
+pub const FILE_ATTRIBUTES_DIRECTORY : UInt32 = 16U
 
 ///|
 /// `Windows.Storage.FileAttributes::Archive` = `32U`.
 /// The item is archived.
-pub const FILE_ATTRIBUTES_ARCHIVE : UInt = 32U
+pub const FILE_ATTRIBUTES_ARCHIVE : UInt32 = 32U
 
 ///|
 /// `Windows.Storage.FileAttributes::Temporary` = `256U`.
 /// The item is a temporary file.
-pub const FILE_ATTRIBUTES_TEMPORARY : UInt = 256U
+pub const FILE_ATTRIBUTES_TEMPORARY : UInt32 = 256U
 
 ///|
 /// `Windows.Storage.FileAttributes::LocallyIncomplete` = `512U`.
 /// The item is locally incomplete. Windows only.
-pub const FILE_ATTRIBUTES_LOCALLY_INCOMPLETE : UInt = 512U
+pub const FILE_ATTRIBUTES_LOCALLY_INCOMPLETE : UInt32 = 512U
 
 ///|
 /// `Windows.Storage.FileAttributes` (WinRT `[Flags]` enum, UInt32): the raw bits, combined
@@ -154,7 +171,7 @@ pub const FILE_ATTRIBUTES_LOCALLY_INCOMPLETE : UInt = 512U
 /// Describes the attributes of a file or folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.fileattributes>
 #derive(Eq, Hash, Debug)
-pub(all) struct FileAttributes(UInt)
+pub(all) struct FileAttributes(UInt32)
 
 ///|
 pub extend FileAttributes with Eq::{equal, not_equal}
@@ -203,19 +220,22 @@ pub fn FileAttributes::locally_incomplete() -> FileAttributes {
 
 ///|
 /// The raw bits (ABI value).
-pub fn FileAttributes::bits(self : FileAttributes) -> UInt {
+pub fn FileAttributes::bits(self : FileAttributes) -> UInt32 {
   self.0
 }
 
 ///|
 /// From raw bits (unknown bits are kept).
-pub fn FileAttributes::from_bits(bits : UInt) -> FileAttributes {
+pub fn FileAttributes::from_bits(bits : UInt32) -> FileAttributes {
   FileAttributes(bits)
 }
 
 ///|
 /// Every bit of `other` is set in `self`.
-pub fn FileAttributes::contains(self : FileAttributes, other : FileAttributes) -> Bool {
+pub fn FileAttributes::contains(
+  self : FileAttributes,
+  other : FileAttributes,
+) -> Bool {
   (self.0 & other.0) == other.0
 }
 
@@ -226,7 +246,7 @@ pub fn FileAttributes::is_empty(self : FileAttributes) -> Bool {
 }
 
 ///|
-pub impl BitOr for FileAttributes with lor(a, b) {
+pub impl BitOr for FileAttributes with fn lor(a, b) {
   FileAttributes(a.0 | b.0)
 }
 
@@ -234,7 +254,7 @@ pub impl BitOr for FileAttributes with lor(a, b) {
 pub extend FileAttributes with BitOr::{lor}
 
 ///|
-pub impl BitAnd for FileAttributes with land(a, b) {
+pub impl BitAnd for FileAttributes with fn land(a, b) {
   FileAttributes(a.0 & b.0)
 }
 
@@ -242,7 +262,7 @@ pub impl BitAnd for FileAttributes with land(a, b) {
 pub extend FileAttributes with BitAnd::{land}
 
 ///|
-pub impl BitXOr for FileAttributes with lxor(a, b) {
+pub impl BitXOr for FileAttributes with fn lxor(a, b) {
   FileAttributes(a.0 ^ b.0)
 }
 
@@ -251,13 +271,16 @@ pub extend FileAttributes with BitXOr::{lxor}
 
 ///|
 /// Clear every bit set in `other` from `self` (`self & ~other`).
-pub fn FileAttributes::without(self : FileAttributes, other : FileAttributes) -> FileAttributes {
+pub fn FileAttributes::without(
+  self : FileAttributes,
+  other : FileAttributes,
+) -> FileAttributes {
   FileAttributes(self.0 & (other.0 ^ 0xFFFFFFFFU))
 }
 
 ///|
 /// Member names joined with ` | ` (unknown bits as `0x...`).
-pub impl Show for FileAttributes with output(self, logger) {
+pub impl Show for FileAttributes with fn output(self, logger) {
   if self.0 == 0U {
     logger.write_string("Normal")
     return
@@ -320,17 +343,17 @@ pub extend FileAttributes with Show::{output, to_string}
 ///|
 /// `Windows.Storage.StorageItemTypes::None` = `0U`.
 /// A storage item that is neither a file nor a folder.
-pub const STORAGE_ITEM_TYPES_NONE : UInt = 0U
+pub const STORAGE_ITEM_TYPES_NONE : UInt32 = 0U
 
 ///|
 /// `Windows.Storage.StorageItemTypes::File` = `1U`.
 /// A file that is represented as a StorageFile instance.
-pub const STORAGE_ITEM_TYPES_FILE : UInt = 1U
+pub const STORAGE_ITEM_TYPES_FILE : UInt32 = 1U
 
 ///|
 /// `Windows.Storage.StorageItemTypes::Folder` = `2U`.
 /// A folder that is represented as a StorageFolder instance.
-pub const STORAGE_ITEM_TYPES_FOLDER : UInt = 2U
+pub const STORAGE_ITEM_TYPES_FOLDER : UInt32 = 2U
 
 ///|
 /// `Windows.Storage.StorageItemTypes` (WinRT `[Flags]` enum, UInt32): the raw bits, combined
@@ -339,7 +362,7 @@ pub const STORAGE_ITEM_TYPES_FOLDER : UInt = 2U
 /// Describes whether an item that implements the IStorageItem interface is a file or a folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.storageitemtypes>
 #derive(Eq, Hash, Debug)
-pub(all) struct StorageItemTypes(UInt)
+pub(all) struct StorageItemTypes(UInt32)
 
 ///|
 pub extend StorageItemTypes with Eq::{equal, not_equal}
@@ -370,19 +393,22 @@ pub fn StorageItemTypes::folder() -> StorageItemTypes {
 
 ///|
 /// The raw bits (ABI value).
-pub fn StorageItemTypes::bits(self : StorageItemTypes) -> UInt {
+pub fn StorageItemTypes::bits(self : StorageItemTypes) -> UInt32 {
   self.0
 }
 
 ///|
 /// From raw bits (unknown bits are kept).
-pub fn StorageItemTypes::from_bits(bits : UInt) -> StorageItemTypes {
+pub fn StorageItemTypes::from_bits(bits : UInt32) -> StorageItemTypes {
   StorageItemTypes(bits)
 }
 
 ///|
 /// Every bit of `other` is set in `self`.
-pub fn StorageItemTypes::contains(self : StorageItemTypes, other : StorageItemTypes) -> Bool {
+pub fn StorageItemTypes::contains(
+  self : StorageItemTypes,
+  other : StorageItemTypes,
+) -> Bool {
   (self.0 & other.0) == other.0
 }
 
@@ -393,7 +419,7 @@ pub fn StorageItemTypes::is_empty(self : StorageItemTypes) -> Bool {
 }
 
 ///|
-pub impl BitOr for StorageItemTypes with lor(a, b) {
+pub impl BitOr for StorageItemTypes with fn lor(a, b) {
   StorageItemTypes(a.0 | b.0)
 }
 
@@ -401,7 +427,7 @@ pub impl BitOr for StorageItemTypes with lor(a, b) {
 pub extend StorageItemTypes with BitOr::{lor}
 
 ///|
-pub impl BitAnd for StorageItemTypes with land(a, b) {
+pub impl BitAnd for StorageItemTypes with fn land(a, b) {
   StorageItemTypes(a.0 & b.0)
 }
 
@@ -409,7 +435,7 @@ pub impl BitAnd for StorageItemTypes with land(a, b) {
 pub extend StorageItemTypes with BitAnd::{land}
 
 ///|
-pub impl BitXOr for StorageItemTypes with lxor(a, b) {
+pub impl BitXOr for StorageItemTypes with fn lxor(a, b) {
   StorageItemTypes(a.0 ^ b.0)
 }
 
@@ -418,13 +444,16 @@ pub extend StorageItemTypes with BitXOr::{lxor}
 
 ///|
 /// Clear every bit set in `other` from `self` (`self & ~other`).
-pub fn StorageItemTypes::without(self : StorageItemTypes, other : StorageItemTypes) -> StorageItemTypes {
+pub fn StorageItemTypes::without(
+  self : StorageItemTypes,
+  other : StorageItemTypes,
+) -> StorageItemTypes {
   StorageItemTypes(self.0 & (other.0 ^ 0xFFFFFFFFU))
 }
 
 ///|
 /// Member names joined with ` | ` (unknown bits as `0x...`).
-pub impl Show for StorageItemTypes with output(self, logger) {
+pub impl Show for StorageItemTypes with fn output(self, logger) {
   if self.0 == 0U {
     logger.write_string("None")
     return
@@ -463,17 +492,17 @@ pub extend StorageItemTypes with Show::{output, to_string}
 ///|
 /// `Windows.Storage.NameCollisionOption::GenerateUniqueName` = `0`.
 /// Automatically append a number to the base of the specified name if the file or folder already exists.
-pub const NAME_COLLISION_OPTION_GENERATE_UNIQUE_NAME : Int = 0
+pub const NAME_COLLISION_OPTION_GENERATE_UNIQUE_NAME : Int32 = 0
 
 ///|
 /// `Windows.Storage.NameCollisionOption::ReplaceExisting` = `1`.
 /// Replace the existing item if the file or folder already exists.
-pub const NAME_COLLISION_OPTION_REPLACE_EXISTING : Int = 1
+pub const NAME_COLLISION_OPTION_REPLACE_EXISTING : Int32 = 1
 
 ///|
 /// `Windows.Storage.NameCollisionOption::FailIfExists` = `2`.
 /// Raise an exception of type **System.Exception** if the file or folder already exists.
-pub const NAME_COLLISION_OPTION_FAIL_IF_EXISTS : Int = 2
+pub const NAME_COLLISION_OPTION_FAIL_IF_EXISTS : Int32 = 2
 
 ///|
 /// `Windows.Storage.NameCollisionOption` (WinRT enum, Int32). `Unrecognized(v)` carries values
@@ -486,7 +515,7 @@ pub(all) enum NameCollisionOption {
   GenerateUniqueName
   ReplaceExisting
   FailIfExists
-  Unrecognized(Int)
+  Unrecognized(Int32)
 }
 
 ///|
@@ -500,7 +529,7 @@ pub extend NameCollisionOption with @debug.Debug::{to_repr}
 
 ///|
 /// The ABI value.
-pub fn NameCollisionOption::to_int(self : NameCollisionOption) -> Int {
+pub fn NameCollisionOption::to_int(self : NameCollisionOption) -> Int32 {
   match self {
     GenerateUniqueName => 0
     ReplaceExisting => 1
@@ -511,7 +540,7 @@ pub fn NameCollisionOption::to_int(self : NameCollisionOption) -> Int {
 
 ///|
 /// From the ABI value (unknown values → `Unrecognized(v)`).
-pub fn NameCollisionOption::from_int(v : Int) -> NameCollisionOption {
+pub fn NameCollisionOption::from_int(v : Int32) -> NameCollisionOption {
   match v {
     0 => GenerateUniqueName
     1 => ReplaceExisting
@@ -532,7 +561,7 @@ pub fn NameCollisionOption::name(self : NameCollisionOption) -> String {
 }
 
 ///|
-pub impl Show for NameCollisionOption with output(self, logger) {
+pub impl Show for NameCollisionOption with fn output(self, logger) {
   logger.write_string(self.name())
 }
 
@@ -544,12 +573,12 @@ pub extend NameCollisionOption with Show::{output, to_string}
 ///|
 /// `Windows.Storage.StorageDeleteOption::Default` = `0`.
 /// Specifies the default behavior.
-pub const STORAGE_DELETE_OPTION_DEFAULT : Int = 0
+pub const STORAGE_DELETE_OPTION_DEFAULT : Int32 = 0
 
 ///|
 /// `Windows.Storage.StorageDeleteOption::PermanentDelete` = `1`.
 /// Permanently deletes the item. The item is not moved to the Recycle Bin.
-pub const STORAGE_DELETE_OPTION_PERMANENT_DELETE : Int = 1
+pub const STORAGE_DELETE_OPTION_PERMANENT_DELETE : Int32 = 1
 
 ///|
 /// `Windows.Storage.StorageDeleteOption` (WinRT enum, Int32). `Unrecognized(v)` carries values
@@ -561,7 +590,7 @@ pub const STORAGE_DELETE_OPTION_PERMANENT_DELETE : Int = 1
 pub(all) enum StorageDeleteOption {
   Default
   PermanentDelete
-  Unrecognized(Int)
+  Unrecognized(Int32)
 }
 
 ///|
@@ -575,7 +604,7 @@ pub extend StorageDeleteOption with @debug.Debug::{to_repr}
 
 ///|
 /// The ABI value.
-pub fn StorageDeleteOption::to_int(self : StorageDeleteOption) -> Int {
+pub fn StorageDeleteOption::to_int(self : StorageDeleteOption) -> Int32 {
   match self {
     Default => 0
     PermanentDelete => 1
@@ -585,7 +614,7 @@ pub fn StorageDeleteOption::to_int(self : StorageDeleteOption) -> Int {
 
 ///|
 /// From the ABI value (unknown values → `Unrecognized(v)`).
-pub fn StorageDeleteOption::from_int(v : Int) -> StorageDeleteOption {
+pub fn StorageDeleteOption::from_int(v : Int32) -> StorageDeleteOption {
   match v {
     0 => Default
     1 => PermanentDelete
@@ -604,7 +633,7 @@ pub fn StorageDeleteOption::name(self : StorageDeleteOption) -> String {
 }
 
 ///|
-pub impl Show for StorageDeleteOption with output(self, logger) {
+pub impl Show for StorageDeleteOption with fn output(self, logger) {
   logger.write_string(self.name())
 }
 
@@ -616,22 +645,22 @@ pub extend StorageDeleteOption with Show::{output, to_string}
 ///|
 /// `Windows.Storage.CreationCollisionOption::GenerateUniqueName` = `0`.
 /// Automatically append a number to the base of the specified name if the file or folder already exists.
-pub const CREATION_COLLISION_OPTION_GENERATE_UNIQUE_NAME : Int = 0
+pub const CREATION_COLLISION_OPTION_GENERATE_UNIQUE_NAME : Int32 = 0
 
 ///|
 /// `Windows.Storage.CreationCollisionOption::ReplaceExisting` = `1`.
 /// Replace the existing item if the file or folder already exists.
-pub const CREATION_COLLISION_OPTION_REPLACE_EXISTING : Int = 1
+pub const CREATION_COLLISION_OPTION_REPLACE_EXISTING : Int32 = 1
 
 ///|
 /// `Windows.Storage.CreationCollisionOption::FailIfExists` = `2`.
 /// Raise an exception of type **System.Exception** if the file or folder already exists.
-pub const CREATION_COLLISION_OPTION_FAIL_IF_EXISTS : Int = 2
+pub const CREATION_COLLISION_OPTION_FAIL_IF_EXISTS : Int32 = 2
 
 ///|
 /// `Windows.Storage.CreationCollisionOption::OpenIfExists` = `3`.
 /// Return the existing item if the file or folder already exists.
-pub const CREATION_COLLISION_OPTION_OPEN_IF_EXISTS : Int = 3
+pub const CREATION_COLLISION_OPTION_OPEN_IF_EXISTS : Int32 = 3
 
 ///|
 /// `Windows.Storage.CreationCollisionOption` (WinRT enum, Int32). `Unrecognized(v)` carries values
@@ -645,7 +674,7 @@ pub(all) enum CreationCollisionOption {
   ReplaceExisting
   FailIfExists
   OpenIfExists
-  Unrecognized(Int)
+  Unrecognized(Int32)
 }
 
 ///|
@@ -659,7 +688,7 @@ pub extend CreationCollisionOption with @debug.Debug::{to_repr}
 
 ///|
 /// The ABI value.
-pub fn CreationCollisionOption::to_int(self : CreationCollisionOption) -> Int {
+pub fn CreationCollisionOption::to_int(self : CreationCollisionOption) -> Int32 {
   match self {
     GenerateUniqueName => 0
     ReplaceExisting => 1
@@ -671,7 +700,7 @@ pub fn CreationCollisionOption::to_int(self : CreationCollisionOption) -> Int {
 
 ///|
 /// From the ABI value (unknown values → `Unrecognized(v)`).
-pub fn CreationCollisionOption::from_int(v : Int) -> CreationCollisionOption {
+pub fn CreationCollisionOption::from_int(v : Int32) -> CreationCollisionOption {
   match v {
     0 => GenerateUniqueName
     1 => ReplaceExisting
@@ -694,7 +723,7 @@ pub fn CreationCollisionOption::name(self : CreationCollisionOption) -> String {
 }
 
 ///|
-pub impl Show for CreationCollisionOption with output(self, logger) {
+pub impl Show for CreationCollisionOption with fn output(self, logger) {
   logger.write_string(self.name())
 }
 
@@ -732,7 +761,9 @@ pub fn IStorageFile::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStorageFile {
 ///|
 /// `QueryInterface` `obj` for `IStorageFile` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IStorageFile::query(obj : @Win32Runtime.ComPtr) -> IStorageFile raise @Win32Runtime.Win32Failure {
+pub fn IStorageFile::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IStorageFile raise @Win32Runtime.Win32Failure {
   IStorageFile(obj.query_interface(IStorageFile::iid()))
 }
 
@@ -749,17 +780,17 @@ pub fn IStorageFile::as_com_ptr(self : IStorageFile) -> @Win32Runtime.ComPtr {
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IStorageFile with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IStorageFile with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFile with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IStorageFile with fn com_iid(_) {
   IStorageFile::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFile with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IStorageFile with fn com_from_ptr(p) {
   IStorageFile::from_com(p)
 }
 
@@ -768,17 +799,17 @@ pub impl @Win32Runtime.ComInterface for IStorageFile with com_from_ptr(p) {
 pub extend IStorageFile with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFile with iid() {
+pub impl @Win32Runtime.IsComInterface for IStorageFile with fn iid() {
   IStorageFile::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFile with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IStorageFile with fn from_com_ptr(p) {
   IStorageFile::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFile with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IStorageFile with fn as_com_ptr(self) {
   self.0
 }
 
@@ -786,21 +817,25 @@ pub impl @Win32Runtime.IsComInterface for IStorageFile with as_com_ptr(self) {
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IStorageFile`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IStorageFile::cast(x : T) -> IStorageFile? {
-  try Some(IStorageFile::query(x.as_com_ptr())) catch {
+  Some(IStorageFile::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFile::query_as(self : IStorageFile) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFile::query_as(
+  self : IStorageFile,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFile::cast_as(self : IStorageFile) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFile::cast_as(
+  self : IStorageFile,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -815,7 +850,9 @@ pub fn IStorageFile::release(self : IStorageFile) -> Unit {
 /// `IStorageFile::get_FileType` [propget] (vtable slot 6).
 /// Gets the type (file name extension) of the file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.filetype>
-pub fn IStorageFile::file_type(self : IStorageFile) -> String raise @Win32Runtime.Win32Failure {
+pub fn IStorageFile::file_type(
+  self : IStorageFile,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -826,7 +863,9 @@ pub fn IStorageFile::file_type(self : IStorageFile) -> String raise @Win32Runtim
 /// `IStorageFile::get_ContentType` [propget] (vtable slot 7).
 /// Gets the MIME type of the contents of the file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.contenttype>
-pub fn IStorageFile::content_type(self : IStorageFile) -> String raise @Win32Runtime.Win32Failure {
+pub fn IStorageFile::content_type(
+  self : IStorageFile,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -837,11 +876,32 @@ pub fn IStorageFile::content_type(self : IStorageFile) -> String raise @Win32Run
 /// `IStorageFile::OpenAsync` (vtable slot 8).
 /// Opens a random-access stream over the file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.openasync>
-pub fn IStorageFile::open_op(self : IStorageFile, access_mode : FileAccessMode) -> @Win32Runtime.AsyncOperation[@Windows_Storage_Streams.IRandomAccessStream] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFile::open_op(
+  self : IStorageFile,
+  access_mode : FileAccessMode,
+) -> @Win32Runtime.AsyncOperation[@Windows_Storage_Streams.IRandomAccessStream] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(8, access_mode.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    8,
+    access_mode.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["{905a0fe1-bc53-11df-8c49-001e4fc686da}"]), completed_slot=6, results_slot=8, result_size=8, w_b => @Windows_Storage_Streams.IRandomAccessStream::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["{905a0fe1-bc53-11df-8c49-001e4fc686da}"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => {
+      @Windows_Storage_Streams.IRandomAccessStream::from_com(
+        winrt_adopt(winrt_out_u64(w_b)),
+      )
+    },
+  )
 }
 
 ///|
@@ -849,7 +909,10 @@ pub fn IStorageFile::open_op(self : IStorageFile, access_mode : FileAccessMode) 
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Opens a random-access stream over the file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.openasync>
-pub async fn IStorageFile::open_async(self : IStorageFile, access_mode : FileAccessMode) -> @Windows_Storage_Streams.IRandomAccessStream {
+pub async fn IStorageFile::open_async(
+  self : IStorageFile,
+  access_mode : FileAccessMode,
+) -> @Windows_Storage_Streams.IRandomAccessStream {
   let w_op = self.open_op(access_mode)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -859,25 +922,45 @@ pub async fn IStorageFile::open_async(self : IStorageFile, access_mode : FileAcc
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `open_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};{905a0fe1-bc53-11df-8c49-001e4fc686da})`).
 pub fn IStorageFile::open_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["{905a0fe1-bc53-11df-8c49-001e4fc686da}"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["{905a0fe1-bc53-11df-8c49-001e4fc686da}"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `open_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFile::open_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["{905a0fe1-bc53-11df-8c49-001e4fc686da}"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["{905a0fe1-bc53-11df-8c49-001e4fc686da}"],
+  )
 }
 
 ///|
 /// `IStorageFile::OpenTransactedWriteAsync` (vtable slot 9).
 /// Opens a transacted, random-access stream for writing to the file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.opentransactedwriteasync>
-pub fn IStorageFile::open_transacted_write_op(self : IStorageFile) -> @Win32Runtime.AsyncOperation[IStorageStreamTransaction] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFile::open_transacted_write_op(
+  self : IStorageFile,
+) -> @Win32Runtime.AsyncOperation[IStorageStreamTransaction] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageStreamTransaction;{f67cf363-a53d-4d94-ae2c-67232d93acdd})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageStreamTransaction::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "rc(Windows.Storage.StorageStreamTransaction;{f67cf363-a53d-4d94-ae2c-67232d93acdd})",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageStreamTransaction::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -885,7 +968,9 @@ pub fn IStorageFile::open_transacted_write_op(self : IStorageFile) -> @Win32Runt
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Opens a transacted, random-access stream for writing to the file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.opentransactedwriteasync>
-pub async fn IStorageFile::open_transacted_write_async(self : IStorageFile) -> IStorageStreamTransaction {
+pub async fn IStorageFile::open_transacted_write_async(
+  self : IStorageFile,
+) -> IStorageStreamTransaction {
   let w_op = self.open_transacted_write_op()
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -895,54 +980,121 @@ pub async fn IStorageFile::open_transacted_write_async(self : IStorageFile) -> I
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `open_transacted_write_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageStreamTransaction;{f67cf363-a53d-4d94-ae2c-67232d93acdd}))`).
 pub fn IStorageFile::open_transacted_write_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageStreamTransaction;{f67cf363-a53d-4d94-ae2c-67232d93acdd})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    [
+      "rc(Windows.Storage.StorageStreamTransaction;{f67cf363-a53d-4d94-ae2c-67232d93acdd})",
+    ],
+  )
 }
 
 ///|
 /// IID of the completion handler for `open_transacted_write_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFile::open_transacted_write_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageStreamTransaction;{f67cf363-a53d-4d94-ae2c-67232d93acdd})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    [
+      "rc(Windows.Storage.StorageStreamTransaction;{f67cf363-a53d-4d94-ae2c-67232d93acdd})",
+    ],
+  )
 }
 
 ///|
 /// `IStorageFile::CopyOverloadDefaultNameAndOptions` (vtable slot 10).
 /// Creates a copy of the file in the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.copyasync>
-fn IStorageFile::copy_async_slot10(self : IStorageFile, destination_folder : IStorageFolder) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+fn IStorageFile::copy_async_slot10(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(destination_folder.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(10, destination_folder.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    10,
+    destination_folder.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
 /// `IStorageFile::CopyOverloadDefaultOptions` (vtable slot 11).
 /// Creates a copy of the file in the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.copyasync>
-fn IStorageFile::copy_async_slot11(self : IStorageFile, destination_folder : IStorageFolder, desired_new_name : String) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+fn IStorageFile::copy_async_slot11(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+  desired_new_name : String,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(destination_folder.as_com())
   let w_h1 = @Win32Runtime.HString::from_string(desired_new_name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(11, destination_folder.as_com().raw(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    11,
+    destination_folder.as_com().raw(),
+    w_h1.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
 /// `IStorageFile::CopyOverload` (vtable slot 12).
 /// Creates a copy of the file in the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.copyasync>
-fn IStorageFile::copy_async_slot12(self : IStorageFile, destination_folder : IStorageFolder, desired_new_name : String, option : NameCollisionOption) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+fn IStorageFile::copy_async_slot12(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+  desired_new_name : String,
+  option : NameCollisionOption,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(destination_folder.as_com())
   let w_h1 = @Win32Runtime.HString::from_string(desired_new_name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(12, destination_folder.as_com().raw(), w_h1.raw_ptr(), option.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    12,
+    destination_folder.as_com().raw(),
+    w_h1.raw_ptr(),
+    option.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -951,11 +1103,18 @@ fn IStorageFile::copy_async_slot12(self : IStorageFile, destination_folder : ISt
 /// extra arguments raises `E_INVALIDARG`.
 /// Creates a copy of the file in the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.copyasync>
-pub fn IStorageFile::copy_op(self : IStorageFile, destination_folder : IStorageFolder, desired_new_name? : String, option? : NameCollisionOption) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFile::copy_op(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+  desired_new_name? : String,
+  option? : NameCollisionOption,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   match (desired_new_name, option) {
     (None, None) => self.copy_async_slot10(destination_folder)
-    (Some(desired_new_name), None) => self.copy_async_slot11(destination_folder, desired_new_name)
-    (Some(desired_new_name), Some(option)) => self.copy_async_slot12(destination_folder, desired_new_name, option)
+    (Some(desired_new_name), None) =>
+      self.copy_async_slot11(destination_folder, desired_new_name)
+    (Some(desired_new_name), Some(option)) =>
+      self.copy_async_slot12(destination_folder, desired_new_name, option)
     _ => @Win32Runtime.raise_hresult(-2147024809) // E_INVALIDARG
   }
 }
@@ -965,7 +1124,12 @@ pub fn IStorageFile::copy_op(self : IStorageFile, destination_folder : IStorageF
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Creates a copy of the file in the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.copyasync>
-pub async fn IStorageFile::copy_async(self : IStorageFile, destination_folder : IStorageFolder, desired_new_name? : String, option? : NameCollisionOption) -> IStorageFile {
+pub async fn IStorageFile::copy_async(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+  desired_new_name? : String,
+  option? : NameCollisionOption,
+) -> IStorageFile {
   let w_op = self.copy_op(destination_folder, desired_new_name?, option?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -975,26 +1139,46 @@ pub async fn IStorageFile::copy_async(self : IStorageFile, destination_folder : 
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `copy_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFile::copy_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `copy_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFile::copy_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// `IStorageFile::CopyAndReplaceAsync` (vtable slot 13).
 /// Replaces the specified file with a copy of the current file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.copyandreplaceasync>
-pub fn IStorageFile::copy_and_replace_op(self : IStorageFile, file_to_replace : IStorageFile) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFile::copy_and_replace_op(
+  self : IStorageFile,
+  file_to_replace : IStorageFile,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file_to_replace.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(13, file_to_replace.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    13,
+    file_to_replace.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1002,7 +1186,10 @@ pub fn IStorageFile::copy_and_replace_op(self : IStorageFile, file_to_replace : 
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Replaces the specified file with a copy of the current file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.copyandreplaceasync>
-pub async fn IStorageFile::copy_and_replace_async(self : IStorageFile, file_to_replace : IStorageFile) -> Unit {
+pub async fn IStorageFile::copy_and_replace_async(
+  self : IStorageFile,
+  file_to_replace : IStorageFile,
+) -> Unit {
   let w_op = self.copy_and_replace_op(file_to_replace)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1019,40 +1206,88 @@ pub fn IStorageFile::copy_and_replace_async_completed_handler_iid() -> @Win32Run
 /// `IStorageFile::MoveOverloadDefaultNameAndOptions` (vtable slot 14).
 /// Moves the current file to the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.moveasync>
-fn IStorageFile::move_async_slot14(self : IStorageFile, destination_folder : IStorageFolder) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IStorageFile::move_async_slot14(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(destination_folder.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(14, destination_folder.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    14,
+    destination_folder.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IStorageFile::MoveOverloadDefaultOptions` (vtable slot 15).
 /// Moves the current file to the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.moveasync>
-fn IStorageFile::move_async_slot15(self : IStorageFile, destination_folder : IStorageFolder, desired_new_name : String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IStorageFile::move_async_slot15(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+  desired_new_name : String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(destination_folder.as_com())
   let w_h1 = @Win32Runtime.HString::from_string(desired_new_name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(15, destination_folder.as_com().raw(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    15,
+    destination_folder.as_com().raw(),
+    w_h1.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IStorageFile::MoveOverload` (vtable slot 16).
 /// Moves the current file to the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.moveasync>
-fn IStorageFile::move_async_slot16(self : IStorageFile, destination_folder : IStorageFolder, desired_new_name : String, option : NameCollisionOption) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IStorageFile::move_async_slot16(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+  desired_new_name : String,
+  option : NameCollisionOption,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(destination_folder.as_com())
   let w_h1 = @Win32Runtime.HString::from_string(desired_new_name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(16, destination_folder.as_com().raw(), w_h1.raw_ptr(), option.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    16,
+    destination_folder.as_com().raw(),
+    w_h1.raw_ptr(),
+    option.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1061,11 +1296,18 @@ fn IStorageFile::move_async_slot16(self : IStorageFile, destination_folder : ISt
 /// extra arguments raises `E_INVALIDARG`.
 /// Moves the current file to the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.moveasync>
-pub fn IStorageFile::move_op(self : IStorageFile, destination_folder : IStorageFolder, desired_new_name? : String, option? : NameCollisionOption) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFile::move_op(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+  desired_new_name? : String,
+  option? : NameCollisionOption,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match (desired_new_name, option) {
     (None, None) => self.move_async_slot14(destination_folder)
-    (Some(desired_new_name), None) => self.move_async_slot15(destination_folder, desired_new_name)
-    (Some(desired_new_name), Some(option)) => self.move_async_slot16(destination_folder, desired_new_name, option)
+    (Some(desired_new_name), None) =>
+      self.move_async_slot15(destination_folder, desired_new_name)
+    (Some(desired_new_name), Some(option)) =>
+      self.move_async_slot16(destination_folder, desired_new_name, option)
     _ => @Win32Runtime.raise_hresult(-2147024809) // E_INVALIDARG
   }
 }
@@ -1075,7 +1317,12 @@ pub fn IStorageFile::move_op(self : IStorageFile, destination_folder : IStorageF
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Moves the current file to the specified folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.moveasync>
-pub async fn IStorageFile::move_async(self : IStorageFile, destination_folder : IStorageFolder, desired_new_name? : String, option? : NameCollisionOption) -> Unit {
+pub async fn IStorageFile::move_async(
+  self : IStorageFile,
+  destination_folder : IStorageFolder,
+  desired_new_name? : String,
+  option? : NameCollisionOption,
+) -> Unit {
   let w_op = self.move_op(destination_folder, desired_new_name?, option?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1092,12 +1339,26 @@ pub fn IStorageFile::move_async_completed_handler_iid() -> @Win32Runtime.Guid {
 /// `IStorageFile::MoveAndReplaceAsync` (vtable slot 17).
 /// Moves the current file to the location of the specified file and replaces the specified file in that location.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.moveandreplaceasync>
-pub fn IStorageFile::move_and_replace_op(self : IStorageFile, file_to_replace : IStorageFile) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFile::move_and_replace_op(
+  self : IStorageFile,
+  file_to_replace : IStorageFile,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file_to_replace.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(17, file_to_replace.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    17,
+    file_to_replace.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1105,7 +1366,10 @@ pub fn IStorageFile::move_and_replace_op(self : IStorageFile, file_to_replace : 
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Moves the current file to the location of the specified file and replaces the specified file in that location.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.moveandreplaceasync>
-pub async fn IStorageFile::move_and_replace_async(self : IStorageFile, file_to_replace : IStorageFile) -> Unit {
+pub async fn IStorageFile::move_and_replace_async(
+  self : IStorageFile,
+  file_to_replace : IStorageFile,
+) -> Unit {
   let w_op = self.move_and_replace_op(file_to_replace)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1152,7 +1416,9 @@ pub fn IStorageItem::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStorageItem {
 ///|
 /// `QueryInterface` `obj` for `IStorageItem` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IStorageItem::query(obj : @Win32Runtime.ComPtr) -> IStorageItem raise @Win32Runtime.Win32Failure {
+pub fn IStorageItem::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IStorageItem raise @Win32Runtime.Win32Failure {
   IStorageItem(obj.query_interface(IStorageItem::iid()))
 }
 
@@ -1169,17 +1435,17 @@ pub fn IStorageItem::as_com_ptr(self : IStorageItem) -> @Win32Runtime.ComPtr {
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IStorageItem with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IStorageItem with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageItem with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IStorageItem with fn com_iid(_) {
   IStorageItem::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageItem with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IStorageItem with fn com_from_ptr(p) {
   IStorageItem::from_com(p)
 }
 
@@ -1188,17 +1454,17 @@ pub impl @Win32Runtime.ComInterface for IStorageItem with com_from_ptr(p) {
 pub extend IStorageItem with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageItem with iid() {
+pub impl @Win32Runtime.IsComInterface for IStorageItem with fn iid() {
   IStorageItem::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageItem with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IStorageItem with fn from_com_ptr(p) {
   IStorageItem::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageItem with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IStorageItem with fn as_com_ptr(self) {
   self.0
 }
 
@@ -1206,21 +1472,25 @@ pub impl @Win32Runtime.IsComInterface for IStorageItem with as_com_ptr(self) {
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IStorageItem`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IStorageItem::cast(x : T) -> IStorageItem? {
-  try Some(IStorageItem::query(x.as_com_ptr())) catch {
+  Some(IStorageItem::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageItem::query_as(self : IStorageItem) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageItem::query_as(
+  self : IStorageItem,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageItem::cast_as(self : IStorageItem) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageItem::cast_as(
+  self : IStorageItem,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1235,26 +1505,56 @@ pub fn IStorageItem::release(self : IStorageItem) -> Unit {
 /// `IStorageItem::RenameAsyncOverloadDefaultOptions` (vtable slot 6).
 /// Renames the current item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.renameasync>
-fn IStorageItem::rename_async_slot6(self : IStorageItem, desired_name : String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IStorageItem::rename_async_slot6(
+  self : IStorageItem,
+  desired_name : String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(desired_name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IStorageItem::RenameAsync` (vtable slot 7).
 /// Renames the current item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.renameasync>
-fn IStorageItem::rename_async_slot7(self : IStorageItem, desired_name : String, option : NameCollisionOption) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IStorageItem::rename_async_slot7(
+  self : IStorageItem,
+  desired_name : String,
+  option : NameCollisionOption,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(desired_name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(7, w_h0.raw_ptr(), option.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    7,
+    w_h0.raw_ptr(),
+    option.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1263,7 +1563,11 @@ fn IStorageItem::rename_async_slot7(self : IStorageItem, desired_name : String, 
 /// extra arguments raises `E_INVALIDARG`.
 /// Renames the current item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.renameasync>
-pub fn IStorageItem::rename_op(self : IStorageItem, desired_name : String, option? : NameCollisionOption) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IStorageItem::rename_op(
+  self : IStorageItem,
+  desired_name : String,
+  option? : NameCollisionOption,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match option {
     Some(option) => self.rename_async_slot7(desired_name, option)
     None => self.rename_async_slot6(desired_name)
@@ -1275,7 +1579,11 @@ pub fn IStorageItem::rename_op(self : IStorageItem, desired_name : String, optio
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Renames the current item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.renameasync>
-pub async fn IStorageItem::rename_async(self : IStorageItem, desired_name : String, option? : NameCollisionOption) -> Unit {
+pub async fn IStorageItem::rename_async(
+  self : IStorageItem,
+  desired_name : String,
+  option? : NameCollisionOption,
+) -> Unit {
   let w_op = self.rename_op(desired_name, option?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1292,22 +1600,45 @@ pub fn IStorageItem::rename_async_completed_handler_iid() -> @Win32Runtime.Guid 
 /// `IStorageItem::DeleteAsyncOverloadDefaultOptions` (vtable slot 8).
 /// Deletes the current item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.deleteasync>
-fn IStorageItem::delete_async_slot8(self : IStorageItem) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IStorageItem::delete_async_slot8(
+  self : IStorageItem,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IStorageItem::DeleteAsync` (vtable slot 9).
 /// Deletes the current item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.deleteasync>
-fn IStorageItem::delete_async_slot9(self : IStorageItem, option : StorageDeleteOption) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IStorageItem::delete_async_slot9(
+  self : IStorageItem,
+  option : StorageDeleteOption,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(9, option.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    9,
+    option.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1316,7 +1647,10 @@ fn IStorageItem::delete_async_slot9(self : IStorageItem, option : StorageDeleteO
 /// extra arguments raises `E_INVALIDARG`.
 /// Deletes the current item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.deleteasync>
-pub fn IStorageItem::delete_op(self : IStorageItem, option? : StorageDeleteOption) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IStorageItem::delete_op(
+  self : IStorageItem,
+  option? : StorageDeleteOption,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match option {
     Some(option) => self.delete_async_slot9(option)
     None => self.delete_async_slot8()
@@ -1328,7 +1662,10 @@ pub fn IStorageItem::delete_op(self : IStorageItem, option? : StorageDeleteOptio
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Deletes the current item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.deleteasync>
-pub async fn IStorageItem::delete_async(self : IStorageItem, option? : StorageDeleteOption) -> Unit {
+pub async fn IStorageItem::delete_async(
+  self : IStorageItem,
+  option? : StorageDeleteOption,
+) -> Unit {
   let w_op = self.delete_op(option?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1345,11 +1682,25 @@ pub fn IStorageItem::delete_async_completed_handler_iid() -> @Win32Runtime.Guid 
 /// `IStorageItem::GetBasicPropertiesAsync` (vtable slot 10).
 /// Gets the basic properties of the current item (like a file or folder).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.getbasicpropertiesasync>
-pub fn IStorageItem::get_basic_properties_op(self : IStorageItem) -> @Win32Runtime.AsyncOperation[IBasicProperties] raise @Win32Runtime.Win32Failure {
+pub fn IStorageItem::get_basic_properties_op(
+  self : IStorageItem,
+) -> @Win32Runtime.AsyncOperation[IBasicProperties] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.FileProperties.BasicProperties;{d05d55db-785e-4a66-be02-9beec58aea81})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IBasicProperties::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "rc(Windows.Storage.FileProperties.BasicProperties;{d05d55db-785e-4a66-be02-9beec58aea81})",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IBasicProperties::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -1357,7 +1708,9 @@ pub fn IStorageItem::get_basic_properties_op(self : IStorageItem) -> @Win32Runti
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets the basic properties of the current item (like a file or folder).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.getbasicpropertiesasync>
-pub async fn IStorageItem::get_basic_properties_async(self : IStorageItem) -> IBasicProperties {
+pub async fn IStorageItem::get_basic_properties_async(
+  self : IStorageItem,
+) -> IBasicProperties {
   let w_op = self.get_basic_properties_op()
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1367,21 +1720,33 @@ pub async fn IStorageItem::get_basic_properties_async(self : IStorageItem) -> IB
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_basic_properties_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.FileProperties.BasicProperties;{d05d55db-785e-4a66-be02-9beec58aea81}))`).
 pub fn IStorageItem::get_basic_properties_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.FileProperties.BasicProperties;{d05d55db-785e-4a66-be02-9beec58aea81})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    [
+      "rc(Windows.Storage.FileProperties.BasicProperties;{d05d55db-785e-4a66-be02-9beec58aea81})",
+    ],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_basic_properties_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageItem::get_basic_properties_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.FileProperties.BasicProperties;{d05d55db-785e-4a66-be02-9beec58aea81})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    [
+      "rc(Windows.Storage.FileProperties.BasicProperties;{d05d55db-785e-4a66-be02-9beec58aea81})",
+    ],
+  )
 }
 
 ///|
 /// `IStorageItem::get_Name` [propget] (vtable slot 11).
 /// Gets the name of the item including the file name extension if there is one.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.name>
-pub fn IStorageItem::name(self : IStorageItem) -> String raise @Win32Runtime.Win32Failure {
+pub fn IStorageItem::name(
+  self : IStorageItem,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1392,7 +1757,9 @@ pub fn IStorageItem::name(self : IStorageItem) -> String raise @Win32Runtime.Win
 /// `IStorageItem::get_Path` [propget] (vtable slot 12).
 /// Gets the full file-system path of the item, if the item has a path.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.path>
-pub fn IStorageItem::path(self : IStorageItem) -> String raise @Win32Runtime.Win32Failure {
+pub fn IStorageItem::path(
+  self : IStorageItem,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1403,7 +1770,9 @@ pub fn IStorageItem::path(self : IStorageItem) -> String raise @Win32Runtime.Win
 /// `IStorageItem::get_Attributes` [propget] (vtable slot 13).
 /// Gets the attributes of a storage item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.attributes>
-pub fn IStorageItem::attributes(self : IStorageItem) -> FileAttributes raise @Win32Runtime.Win32Failure {
+pub fn IStorageItem::attributes(
+  self : IStorageItem,
+) -> FileAttributes raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1414,7 +1783,9 @@ pub fn IStorageItem::attributes(self : IStorageItem) -> FileAttributes raise @Wi
 /// `IStorageItem::get_DateCreated` [propget] (vtable slot 14).
 /// Gets the date and time when the current item was created.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.datecreated>
-pub fn IStorageItem::date_created(self : IStorageItem) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IStorageItem::date_created(
+  self : IStorageItem,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1425,9 +1796,16 @@ pub fn IStorageItem::date_created(self : IStorageItem) -> Int64 raise @Win32Runt
 /// `IStorageItem::IsOfType` (vtable slot 15).
 /// Determines whether the current IStorageItem matches the specified StorageItemTypes value.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem.isoftype>
-pub fn IStorageItem::is_of_type(self : IStorageItem, type_ : StorageItemTypes) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn IStorageItem::is_of_type(
+  self : IStorageItem,
+  type_ : StorageItemTypes,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(15, type_.bits().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    15,
+    type_.bits().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1459,14 +1837,18 @@ pub fn IFileIOStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IFileIOStatics {
 
 ///|
 /// Adopt an owned pointer that already is a `IFileIOStatics` (`IsComInterface` alias).
-pub fn IFileIOStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IFileIOStatics {
+pub fn IFileIOStatics::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IFileIOStatics {
   IFileIOStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IFileIOStatics` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IFileIOStatics::query(obj : @Win32Runtime.ComPtr) -> IFileIOStatics raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IFileIOStatics raise @Win32Runtime.Win32Failure {
   IFileIOStatics(obj.query_interface(IFileIOStatics::iid()))
 }
 
@@ -1478,63 +1860,76 @@ pub fn IFileIOStatics::as_com(self : IFileIOStatics) -> @Win32Runtime.ComPtr {
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IFileIOStatics::as_com_ptr(self : IFileIOStatics) -> @Win32Runtime.ComPtr {
+pub fn IFileIOStatics::as_com_ptr(
+  self : IFileIOStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IFileIOStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IFileIOStatics with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IFileIOStatics with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IFileIOStatics with fn com_iid(_) {
   IFileIOStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IFileIOStatics with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IFileIOStatics with fn com_from_ptr(p) {
   IFileIOStatics::from_com(p)
 }
 
 ///|
 #deprecated("use IFileIOStatics::iid / IFileIOStatics::from_com")
-pub extend IFileIOStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IFileIOStatics with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IFileIOStatics with iid() {
+pub impl @Win32Runtime.IsComInterface for IFileIOStatics with fn iid() {
   IFileIOStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IFileIOStatics with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IFileIOStatics with fn from_com_ptr(p) {
   IFileIOStatics::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IFileIOStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IFileIOStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IFileIOStatics`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IFileIOStatics::cast(x : T) -> IFileIOStatics? {
-  try Some(IFileIOStatics::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IFileIOStatics::cast(
+  x : T,
+) -> IFileIOStatics? {
+  Some(IFileIOStatics::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IFileIOStatics::query_as(self : IFileIOStatics) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IFileIOStatics::query_as(
+  self : IFileIOStatics,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IFileIOStatics::cast_as(self : IFileIOStatics) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IFileIOStatics::cast_as(
+  self : IFileIOStatics,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1549,24 +1944,60 @@ pub fn IFileIOStatics::release(self : IFileIOStatics) -> Unit {
 /// `IFileIOStatics::ReadTextAsync` (vtable slot 6).
 /// Reads the contents of the specified file and returns text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readtextasync>
-fn IFileIOStatics::read_text_async_slot6(self : IFileIOStatics, file : IStorageFile) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::read_text_async_slot6(
+  self : IFileIOStatics,
+  file : IStorageFile,
+) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, file.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    file.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["string"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_take_string(winrt_out_u64(w_b)))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["string"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => winrt_take_string(winrt_out_u64(w_b)),
+  )
 }
 
 ///|
 /// `IFileIOStatics::ReadTextWithEncodingAsync` (vtable slot 7).
 /// Reads the contents of the specified file and returns text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readtextasync>
-fn IFileIOStatics::read_text_async_slot7(self : IFileIOStatics, file : IStorageFile, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::read_text_async_slot7(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(7, file.as_com().raw(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    7,
+    file.as_com().raw(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["string"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_take_string(winrt_out_u64(w_b)))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["string"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => winrt_take_string(winrt_out_u64(w_b)),
+  )
 }
 
 ///|
@@ -1575,7 +2006,11 @@ fn IFileIOStatics::read_text_async_slot7(self : IFileIOStatics, file : IStorageF
 /// extra arguments raises `E_INVALIDARG`.
 /// Reads the contents of the specified file and returns text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readtextasync>
-pub fn IFileIOStatics::read_text_op(self : IFileIOStatics, file : IStorageFile, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::read_text_op(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
   match encoding {
     Some(encoding) => self.read_text_async_slot7(file, encoding)
     None => self.read_text_async_slot6(file)
@@ -1587,7 +2022,11 @@ pub fn IFileIOStatics::read_text_op(self : IFileIOStatics, file : IStorageFile, 
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Reads the contents of the specified file and returns text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readtextasync>
-pub async fn IFileIOStatics::read_text_async(self : IFileIOStatics, file : IStorageFile, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> String {
+pub async fn IFileIOStatics::read_text_async(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> String {
   let w_op = self.read_text_op(file, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1597,42 +2036,82 @@ pub async fn IFileIOStatics::read_text_async(self : IFileIOStatics, file : IStor
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `read_text_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};string)`).
 pub fn IFileIOStatics::read_text_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["string"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `read_text_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IFileIOStatics::read_text_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["string"],
+  )
 }
 
 ///|
 /// `IFileIOStatics::WriteTextAsync` (vtable slot 8).
 /// Writes text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writetextasync>
-fn IFileIOStatics::write_text_async_slot8(self : IFileIOStatics, file : IStorageFile, contents : String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::write_text_async_slot8(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  contents : String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   let w_h1 = @Win32Runtime.HString::from_string(contents)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(8, file.as_com().raw(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    8,
+    file.as_com().raw(),
+    w_h1.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IFileIOStatics::WriteTextWithEncodingAsync` (vtable slot 9).
 /// Writes text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writetextasync>
-fn IFileIOStatics::write_text_async_slot9(self : IFileIOStatics, file : IStorageFile, contents : String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::write_text_async_slot9(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  contents : String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   let w_h1 = @Win32Runtime.HString::from_string(contents)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(9, file.as_com().raw(), w_h1.raw_ptr(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    9,
+    file.as_com().raw(),
+    w_h1.raw_ptr(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1641,7 +2120,12 @@ fn IFileIOStatics::write_text_async_slot9(self : IFileIOStatics, file : IStorage
 /// extra arguments raises `E_INVALIDARG`.
 /// Writes text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writetextasync>
-pub fn IFileIOStatics::write_text_op(self : IFileIOStatics, file : IStorageFile, contents : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::write_text_op(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  contents : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match encoding {
     Some(encoding) => self.write_text_async_slot9(file, contents, encoding)
     None => self.write_text_async_slot8(file, contents)
@@ -1653,7 +2137,12 @@ pub fn IFileIOStatics::write_text_op(self : IFileIOStatics, file : IStorageFile,
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Writes text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writetextasync>
-pub async fn IFileIOStatics::write_text_async(self : IFileIOStatics, file : IStorageFile, contents : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> Unit {
+pub async fn IFileIOStatics::write_text_async(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  contents : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> Unit {
   let w_op = self.write_text_op(file, contents, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1670,28 +2159,62 @@ pub fn IFileIOStatics::write_text_async_completed_handler_iid() -> @Win32Runtime
 /// `IFileIOStatics::AppendTextAsync` (vtable slot 10).
 /// Appends text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.appendtextasync>
-fn IFileIOStatics::append_text_async_slot10(self : IFileIOStatics, file : IStorageFile, contents : String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::append_text_async_slot10(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  contents : String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   let w_h1 = @Win32Runtime.HString::from_string(contents)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(10, file.as_com().raw(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    10,
+    file.as_com().raw(),
+    w_h1.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IFileIOStatics::AppendTextWithEncodingAsync` (vtable slot 11).
 /// Appends text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.appendtextasync>
-fn IFileIOStatics::append_text_async_slot11(self : IFileIOStatics, file : IStorageFile, contents : String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::append_text_async_slot11(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  contents : String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   let w_h1 = @Win32Runtime.HString::from_string(contents)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(11, file.as_com().raw(), w_h1.raw_ptr(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    11,
+    file.as_com().raw(),
+    w_h1.raw_ptr(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1700,7 +2223,12 @@ fn IFileIOStatics::append_text_async_slot11(self : IFileIOStatics, file : IStora
 /// extra arguments raises `E_INVALIDARG`.
 /// Appends text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.appendtextasync>
-pub fn IFileIOStatics::append_text_op(self : IFileIOStatics, file : IStorageFile, contents : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::append_text_op(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  contents : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match encoding {
     Some(encoding) => self.append_text_async_slot11(file, contents, encoding)
     None => self.append_text_async_slot10(file, contents)
@@ -1712,7 +2240,12 @@ pub fn IFileIOStatics::append_text_op(self : IFileIOStatics, file : IStorageFile
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Appends text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.appendtextasync>
-pub async fn IFileIOStatics::append_text_async(self : IFileIOStatics, file : IStorageFile, contents : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> Unit {
+pub async fn IFileIOStatics::append_text_async(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  contents : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> Unit {
   let w_op = self.append_text_op(file, contents, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1729,24 +2262,60 @@ pub fn IFileIOStatics::append_text_async_completed_handler_iid() -> @Win32Runtim
 /// `IFileIOStatics::ReadLinesAsync` (vtable slot 12).
 /// Reads the contents of the specified file and returns lines of text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readlinesasync>
-fn IFileIOStatics::read_lines_async_slot12(self : IFileIOStatics, file : IStorageFile) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::read_lines_async_slot12(
+  self : IFileIOStatics,
+  file : IStorageFile,
+) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(12, file.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    12,
+    file.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"]), completed_slot=6, results_slot=8, result_size=8, w_b => IVector_String::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IVector_String::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
 /// `IFileIOStatics::ReadLinesWithEncodingAsync` (vtable slot 13).
 /// Reads the contents of the specified file and returns lines of text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readlinesasync>
-fn IFileIOStatics::read_lines_async_slot13(self : IFileIOStatics, file : IStorageFile, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::read_lines_async_slot13(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(13, file.as_com().raw(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    13,
+    file.as_com().raw(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"]), completed_slot=6, results_slot=8, result_size=8, w_b => IVector_String::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IVector_String::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -1755,7 +2324,11 @@ fn IFileIOStatics::read_lines_async_slot13(self : IFileIOStatics, file : IStorag
 /// extra arguments raises `E_INVALIDARG`.
 /// Reads the contents of the specified file and returns lines of text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readlinesasync>
-pub fn IFileIOStatics::read_lines_op(self : IFileIOStatics, file : IStorageFile, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::read_lines_op(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
   match encoding {
     Some(encoding) => self.read_lines_async_slot13(file, encoding)
     None => self.read_lines_async_slot12(file)
@@ -1767,7 +2340,11 @@ pub fn IFileIOStatics::read_lines_op(self : IFileIOStatics, file : IStorageFile,
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Reads the contents of the specified file and returns lines of text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readlinesasync>
-pub async fn IFileIOStatics::read_lines_async(self : IFileIOStatics, file : IStorageFile, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> IVector_String {
+pub async fn IFileIOStatics::read_lines_async(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> IVector_String {
   let w_op = self.read_lines_op(file, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1777,40 +2354,80 @@ pub async fn IFileIOStatics::read_lines_async(self : IFileIOStatics, file : ISto
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `read_lines_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string))`).
 pub fn IFileIOStatics::read_lines_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `read_lines_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IFileIOStatics::read_lines_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"],
+  )
 }
 
 ///|
 /// `IFileIOStatics::WriteLinesAsync` (vtable slot 14).
 /// Writes lines of text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writelinesasync>
-fn IFileIOStatics::write_lines_async_slot14(self : IFileIOStatics, file : IStorageFile, lines : IIterable_String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::write_lines_async_slot14(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  lines : IIterable_String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   defer @Win32Runtime.keep_alive_com(lines.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(14, file.as_com().raw(), lines.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    14,
+    file.as_com().raw(),
+    lines.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IFileIOStatics::WriteLinesWithEncodingAsync` (vtable slot 15).
 /// Writes lines of text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writelinesasync>
-fn IFileIOStatics::write_lines_async_slot15(self : IFileIOStatics, file : IStorageFile, lines : IIterable_String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::write_lines_async_slot15(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  lines : IIterable_String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   defer @Win32Runtime.keep_alive_com(lines.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(15, file.as_com().raw(), lines.as_com().raw(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    15,
+    file.as_com().raw(),
+    lines.as_com().raw(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1819,7 +2436,12 @@ fn IFileIOStatics::write_lines_async_slot15(self : IFileIOStatics, file : IStora
 /// extra arguments raises `E_INVALIDARG`.
 /// Writes lines of text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writelinesasync>
-pub fn IFileIOStatics::write_lines_op(self : IFileIOStatics, file : IStorageFile, lines : IIterable_String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::write_lines_op(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  lines : IIterable_String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match encoding {
     Some(encoding) => self.write_lines_async_slot15(file, lines, encoding)
     None => self.write_lines_async_slot14(file, lines)
@@ -1831,7 +2453,12 @@ pub fn IFileIOStatics::write_lines_op(self : IFileIOStatics, file : IStorageFile
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Writes lines of text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writelinesasync>
-pub async fn IFileIOStatics::write_lines_async(self : IFileIOStatics, file : IStorageFile, lines : IIterable_String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> Unit {
+pub async fn IFileIOStatics::write_lines_async(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  lines : IIterable_String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> Unit {
   let w_op = self.write_lines_op(file, lines, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1848,26 +2475,60 @@ pub fn IFileIOStatics::write_lines_async_completed_handler_iid() -> @Win32Runtim
 /// `IFileIOStatics::AppendLinesAsync` (vtable slot 16).
 /// Appends lines of text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.appendlinesasync>
-fn IFileIOStatics::append_lines_async_slot16(self : IFileIOStatics, file : IStorageFile, lines : IIterable_String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::append_lines_async_slot16(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  lines : IIterable_String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   defer @Win32Runtime.keep_alive_com(lines.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(16, file.as_com().raw(), lines.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    16,
+    file.as_com().raw(),
+    lines.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IFileIOStatics::AppendLinesWithEncodingAsync` (vtable slot 17).
 /// Appends lines of text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.appendlinesasync>
-fn IFileIOStatics::append_lines_async_slot17(self : IFileIOStatics, file : IStorageFile, lines : IIterable_String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IFileIOStatics::append_lines_async_slot17(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  lines : IIterable_String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   defer @Win32Runtime.keep_alive_com(lines.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(17, file.as_com().raw(), lines.as_com().raw(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    17,
+    file.as_com().raw(),
+    lines.as_com().raw(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1876,7 +2537,12 @@ fn IFileIOStatics::append_lines_async_slot17(self : IFileIOStatics, file : IStor
 /// extra arguments raises `E_INVALIDARG`.
 /// Appends lines of text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.appendlinesasync>
-pub fn IFileIOStatics::append_lines_op(self : IFileIOStatics, file : IStorageFile, lines : IIterable_String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::append_lines_op(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  lines : IIterable_String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match encoding {
     Some(encoding) => self.append_lines_async_slot17(file, lines, encoding)
     None => self.append_lines_async_slot16(file, lines)
@@ -1888,7 +2554,12 @@ pub fn IFileIOStatics::append_lines_op(self : IFileIOStatics, file : IStorageFil
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Appends lines of text to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.appendlinesasync>
-pub async fn IFileIOStatics::append_lines_async(self : IFileIOStatics, file : IStorageFile, lines : IIterable_String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> Unit {
+pub async fn IFileIOStatics::append_lines_async(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  lines : IIterable_String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> Unit {
   let w_op = self.append_lines_op(file, lines, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1905,12 +2576,33 @@ pub fn IFileIOStatics::append_lines_async_completed_handler_iid() -> @Win32Runti
 /// `IFileIOStatics::ReadBufferAsync` (vtable slot 18).
 /// Reads the contents of the specified file and returns a buffer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readbufferasync>
-pub fn IFileIOStatics::read_buffer_op(self : IFileIOStatics, file : IStorageFile) -> @Win32Runtime.AsyncOperation[@Windows_Storage_Streams.IBuffer] raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::read_buffer_op(
+  self : IFileIOStatics,
+  file : IStorageFile,
+) -> @Win32Runtime.AsyncOperation[@Windows_Storage_Streams.IBuffer] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(18, file.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    18,
+    file.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"]), completed_slot=6, results_slot=8, result_size=8, w_b => @Windows_Storage_Streams.IBuffer::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => {
+      @Windows_Storage_Streams.IBuffer::from_com(
+        winrt_adopt(winrt_out_u64(w_b)),
+      )
+    },
+  )
 }
 
 ///|
@@ -1918,7 +2610,10 @@ pub fn IFileIOStatics::read_buffer_op(self : IFileIOStatics, file : IStorageFile
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Reads the contents of the specified file and returns a buffer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.readbufferasync>
-pub async fn IFileIOStatics::read_buffer_async(self : IFileIOStatics, file : IStorageFile) -> @Windows_Storage_Streams.IBuffer {
+pub async fn IFileIOStatics::read_buffer_async(
+  self : IFileIOStatics,
+  file : IStorageFile,
+) -> @Windows_Storage_Streams.IBuffer {
   let w_op = self.read_buffer_op(file)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1928,27 +2623,49 @@ pub async fn IFileIOStatics::read_buffer_async(self : IFileIOStatics, file : ISt
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `read_buffer_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};{905a0fe0-bc53-11df-8c49-001e4fc686da})`).
 pub fn IFileIOStatics::read_buffer_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `read_buffer_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IFileIOStatics::read_buffer_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"],
+  )
 }
 
 ///|
 /// `IFileIOStatics::WriteBufferAsync` (vtable slot 19).
 /// Writes data from a buffer to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writebufferasync>
-pub fn IFileIOStatics::write_buffer_op(self : IFileIOStatics, file : IStorageFile, buffer : @Windows_Storage_Streams.IBuffer) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::write_buffer_op(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  buffer : @Windows_Storage_Streams.IBuffer,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(19, file.as_com().raw(), buffer.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    19,
+    file.as_com().raw(),
+    buffer.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1956,7 +2673,11 @@ pub fn IFileIOStatics::write_buffer_op(self : IFileIOStatics, file : IStorageFil
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Writes data from a buffer to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writebufferasync>
-pub async fn IFileIOStatics::write_buffer_async(self : IFileIOStatics, file : IStorageFile, buffer : @Windows_Storage_Streams.IBuffer) -> Unit {
+pub async fn IFileIOStatics::write_buffer_async(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  buffer : @Windows_Storage_Streams.IBuffer,
+) -> Unit {
   let w_op = self.write_buffer_op(file, buffer)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -1973,13 +2694,30 @@ pub fn IFileIOStatics::write_buffer_async_completed_handler_iid() -> @Win32Runti
 /// `IFileIOStatics::WriteBytesAsync` (vtable slot 20).
 /// Writes an array of bytes of data to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writebytesasync>
-pub fn IFileIOStatics::write_bytes_op(self : IFileIOStatics, file : IStorageFile, buffer : Bytes) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IFileIOStatics::write_bytes_op(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  buffer : Bytes,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file.as_com())
   defer @Win32Runtime.keep_alive(buffer)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(20, file.as_com().raw(), buffer.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(buffer), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    20,
+    file.as_com().raw(),
+    buffer.length().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.bytes_ptr(buffer),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -1987,7 +2725,11 @@ pub fn IFileIOStatics::write_bytes_op(self : IFileIOStatics, file : IStorageFile
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Writes an array of bytes of data to the specified file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ifileiostatics.writebytesasync>
-pub async fn IFileIOStatics::write_bytes_async(self : IFileIOStatics, file : IStorageFile, buffer : Bytes) -> Unit {
+pub async fn IFileIOStatics::write_bytes_async(
+  self : IFileIOStatics,
+  file : IStorageFile,
+  buffer : Bytes,
+) -> Unit {
   let w_op = self.write_bytes_op(file, buffer)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2027,14 +2769,18 @@ pub fn IPathIOStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IPathIOStatics {
 
 ///|
 /// Adopt an owned pointer that already is a `IPathIOStatics` (`IsComInterface` alias).
-pub fn IPathIOStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPathIOStatics {
+pub fn IPathIOStatics::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IPathIOStatics {
   IPathIOStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IPathIOStatics` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IPathIOStatics::query(obj : @Win32Runtime.ComPtr) -> IPathIOStatics raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IPathIOStatics raise @Win32Runtime.Win32Failure {
   IPathIOStatics(obj.query_interface(IPathIOStatics::iid()))
 }
 
@@ -2046,63 +2792,76 @@ pub fn IPathIOStatics::as_com(self : IPathIOStatics) -> @Win32Runtime.ComPtr {
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IPathIOStatics::as_com_ptr(self : IPathIOStatics) -> @Win32Runtime.ComPtr {
+pub fn IPathIOStatics::as_com_ptr(
+  self : IPathIOStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IPathIOStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IPathIOStatics with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IPathIOStatics with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IPathIOStatics with fn com_iid(_) {
   IPathIOStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IPathIOStatics with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IPathIOStatics with fn com_from_ptr(p) {
   IPathIOStatics::from_com(p)
 }
 
 ///|
 #deprecated("use IPathIOStatics::iid / IPathIOStatics::from_com")
-pub extend IPathIOStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IPathIOStatics with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IPathIOStatics with iid() {
+pub impl @Win32Runtime.IsComInterface for IPathIOStatics with fn iid() {
   IPathIOStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IPathIOStatics with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IPathIOStatics with fn from_com_ptr(p) {
   IPathIOStatics::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IPathIOStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IPathIOStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IPathIOStatics`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IPathIOStatics::cast(x : T) -> IPathIOStatics? {
-  try Some(IPathIOStatics::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IPathIOStatics::cast(
+  x : T,
+) -> IPathIOStatics? {
+  Some(IPathIOStatics::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IPathIOStatics::query_as(self : IPathIOStatics) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IPathIOStatics::query_as(
+  self : IPathIOStatics,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IPathIOStatics::cast_as(self : IPathIOStatics) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IPathIOStatics::cast_as(
+  self : IPathIOStatics,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2117,26 +2876,62 @@ pub fn IPathIOStatics::release(self : IPathIOStatics) -> Unit {
 /// `IPathIOStatics::ReadTextAsync` (vtable slot 6).
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readtextasync>
-fn IPathIOStatics::read_text_async_slot6(self : IPathIOStatics, absolute_path : String) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::read_text_async_slot6(
+  self : IPathIOStatics,
+  absolute_path : String,
+) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["string"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_take_string(winrt_out_u64(w_b)))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["string"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => winrt_take_string(winrt_out_u64(w_b)),
+  )
 }
 
 ///|
 /// `IPathIOStatics::ReadTextWithEncodingAsync` (vtable slot 7).
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readtextasync>
-fn IPathIOStatics::read_text_async_slot7(self : IPathIOStatics, absolute_path : String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::read_text_async_slot7(
+  self : IPathIOStatics,
+  absolute_path : String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(7, w_h0.raw_ptr(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    7,
+    w_h0.raw_ptr(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["string"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_take_string(winrt_out_u64(w_b)))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["string"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => winrt_take_string(winrt_out_u64(w_b)),
+  )
 }
 
 ///|
@@ -2145,7 +2940,11 @@ fn IPathIOStatics::read_text_async_slot7(self : IPathIOStatics, absolute_path : 
 /// extra arguments raises `E_INVALIDARG`.
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readtextasync>
-pub fn IPathIOStatics::read_text_op(self : IPathIOStatics, absolute_path : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::read_text_op(
+  self : IPathIOStatics,
+  absolute_path : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
   match encoding {
     Some(encoding) => self.read_text_async_slot7(absolute_path, encoding)
     None => self.read_text_async_slot6(absolute_path)
@@ -2157,7 +2956,11 @@ pub fn IPathIOStatics::read_text_op(self : IPathIOStatics, absolute_path : Strin
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readtextasync>
-pub async fn IPathIOStatics::read_text_async(self : IPathIOStatics, absolute_path : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> String {
+pub async fn IPathIOStatics::read_text_async(
+  self : IPathIOStatics,
+  absolute_path : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> String {
   let w_op = self.read_text_op(absolute_path, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2167,44 +2970,84 @@ pub async fn IPathIOStatics::read_text_async(self : IPathIOStatics, absolute_pat
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `read_text_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};string)`).
 pub fn IPathIOStatics::read_text_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["string"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `read_text_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IPathIOStatics::read_text_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["string"],
+  )
 }
 
 ///|
 /// `IPathIOStatics::WriteTextAsync` (vtable slot 8).
 /// Writes text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writetextasync>
-fn IPathIOStatics::write_text_async_slot8(self : IPathIOStatics, absolute_path : String, contents : String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::write_text_async_slot8(
+  self : IPathIOStatics,
+  absolute_path : String,
+  contents : String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   let w_h1 = @Win32Runtime.HString::from_string(contents)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(8, w_h0.raw_ptr(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    8,
+    w_h0.raw_ptr(),
+    w_h1.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IPathIOStatics::WriteTextWithEncodingAsync` (vtable slot 9).
 /// Writes text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writetextasync>
-fn IPathIOStatics::write_text_async_slot9(self : IPathIOStatics, absolute_path : String, contents : String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::write_text_async_slot9(
+  self : IPathIOStatics,
+  absolute_path : String,
+  contents : String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   let w_h1 = @Win32Runtime.HString::from_string(contents)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(9, w_h0.raw_ptr(), w_h1.raw_ptr(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    9,
+    w_h0.raw_ptr(),
+    w_h1.raw_ptr(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -2213,9 +3056,15 @@ fn IPathIOStatics::write_text_async_slot9(self : IPathIOStatics, absolute_path :
 /// extra arguments raises `E_INVALIDARG`.
 /// Writes text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writetextasync>
-pub fn IPathIOStatics::write_text_op(self : IPathIOStatics, absolute_path : String, contents : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::write_text_op(
+  self : IPathIOStatics,
+  absolute_path : String,
+  contents : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match encoding {
-    Some(encoding) => self.write_text_async_slot9(absolute_path, contents, encoding)
+    Some(encoding) =>
+      self.write_text_async_slot9(absolute_path, contents, encoding)
     None => self.write_text_async_slot8(absolute_path, contents)
   }
 }
@@ -2225,7 +3074,12 @@ pub fn IPathIOStatics::write_text_op(self : IPathIOStatics, absolute_path : Stri
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Writes text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writetextasync>
-pub async fn IPathIOStatics::write_text_async(self : IPathIOStatics, absolute_path : String, contents : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> Unit {
+pub async fn IPathIOStatics::write_text_async(
+  self : IPathIOStatics,
+  absolute_path : String,
+  contents : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> Unit {
   let w_op = self.write_text_op(absolute_path, contents, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2242,30 +3096,64 @@ pub fn IPathIOStatics::write_text_async_completed_handler_iid() -> @Win32Runtime
 /// `IPathIOStatics::AppendTextAsync` (vtable slot 10).
 /// Appends text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.appendtextasync>
-fn IPathIOStatics::append_text_async_slot10(self : IPathIOStatics, absolute_path : String, contents : String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::append_text_async_slot10(
+  self : IPathIOStatics,
+  absolute_path : String,
+  contents : String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   let w_h1 = @Win32Runtime.HString::from_string(contents)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(10, w_h0.raw_ptr(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    10,
+    w_h0.raw_ptr(),
+    w_h1.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IPathIOStatics::AppendTextWithEncodingAsync` (vtable slot 11).
 /// Appends text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.appendtextasync>
-fn IPathIOStatics::append_text_async_slot11(self : IPathIOStatics, absolute_path : String, contents : String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::append_text_async_slot11(
+  self : IPathIOStatics,
+  absolute_path : String,
+  contents : String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   let w_h1 = @Win32Runtime.HString::from_string(contents)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(11, w_h0.raw_ptr(), w_h1.raw_ptr(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    11,
+    w_h0.raw_ptr(),
+    w_h1.raw_ptr(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -2274,9 +3162,15 @@ fn IPathIOStatics::append_text_async_slot11(self : IPathIOStatics, absolute_path
 /// extra arguments raises `E_INVALIDARG`.
 /// Appends text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.appendtextasync>
-pub fn IPathIOStatics::append_text_op(self : IPathIOStatics, absolute_path : String, contents : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::append_text_op(
+  self : IPathIOStatics,
+  absolute_path : String,
+  contents : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match encoding {
-    Some(encoding) => self.append_text_async_slot11(absolute_path, contents, encoding)
+    Some(encoding) =>
+      self.append_text_async_slot11(absolute_path, contents, encoding)
     None => self.append_text_async_slot10(absolute_path, contents)
   }
 }
@@ -2286,7 +3180,12 @@ pub fn IPathIOStatics::append_text_op(self : IPathIOStatics, absolute_path : Str
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Appends text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.appendtextasync>
-pub async fn IPathIOStatics::append_text_async(self : IPathIOStatics, absolute_path : String, contents : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> Unit {
+pub async fn IPathIOStatics::append_text_async(
+  self : IPathIOStatics,
+  absolute_path : String,
+  contents : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> Unit {
   let w_op = self.append_text_op(absolute_path, contents, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2303,26 +3202,62 @@ pub fn IPathIOStatics::append_text_async_completed_handler_iid() -> @Win32Runtim
 /// `IPathIOStatics::ReadLinesAsync` (vtable slot 12).
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns lines of text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readlinesasync>
-fn IPathIOStatics::read_lines_async_slot12(self : IPathIOStatics, absolute_path : String) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::read_lines_async_slot12(
+  self : IPathIOStatics,
+  absolute_path : String,
+) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(12, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    12,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"]), completed_slot=6, results_slot=8, result_size=8, w_b => IVector_String::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IVector_String::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
 /// `IPathIOStatics::ReadLinesWithEncodingAsync` (vtable slot 13).
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns lines of text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readlinesasync>
-fn IPathIOStatics::read_lines_async_slot13(self : IPathIOStatics, absolute_path : String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::read_lines_async_slot13(
+  self : IPathIOStatics,
+  absolute_path : String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(13, w_h0.raw_ptr(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    13,
+    w_h0.raw_ptr(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"]), completed_slot=6, results_slot=8, result_size=8, w_b => IVector_String::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IVector_String::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -2331,7 +3266,11 @@ fn IPathIOStatics::read_lines_async_slot13(self : IPathIOStatics, absolute_path 
 /// extra arguments raises `E_INVALIDARG`.
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns lines of text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readlinesasync>
-pub fn IPathIOStatics::read_lines_op(self : IPathIOStatics, absolute_path : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::read_lines_op(
+  self : IPathIOStatics,
+  absolute_path : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[IVector_String] raise @Win32Runtime.Win32Failure {
   match encoding {
     Some(encoding) => self.read_lines_async_slot13(absolute_path, encoding)
     None => self.read_lines_async_slot12(absolute_path)
@@ -2343,7 +3282,11 @@ pub fn IPathIOStatics::read_lines_op(self : IPathIOStatics, absolute_path : Stri
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns lines of text.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readlinesasync>
-pub async fn IPathIOStatics::read_lines_async(self : IPathIOStatics, absolute_path : String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> IVector_String {
+pub async fn IPathIOStatics::read_lines_async(
+  self : IPathIOStatics,
+  absolute_path : String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> IVector_String {
   let w_op = self.read_lines_op(absolute_path, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2353,42 +3296,82 @@ pub async fn IPathIOStatics::read_lines_async(self : IPathIOStatics, absolute_pa
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `read_lines_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string))`).
 pub fn IPathIOStatics::read_lines_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `read_lines_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IPathIOStatics::read_lines_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)"],
+  )
 }
 
 ///|
 /// `IPathIOStatics::WriteLinesAsync` (vtable slot 14).
 /// Writes lines of text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writelinesasync>
-fn IPathIOStatics::write_lines_async_slot14(self : IPathIOStatics, absolute_path : String, lines : IIterable_String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::write_lines_async_slot14(
+  self : IPathIOStatics,
+  absolute_path : String,
+  lines : IIterable_String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive_com(lines.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(14, w_h0.raw_ptr(), lines.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    14,
+    w_h0.raw_ptr(),
+    lines.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IPathIOStatics::WriteLinesWithEncodingAsync` (vtable slot 15).
 /// Writes lines of text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writelinesasync>
-fn IPathIOStatics::write_lines_async_slot15(self : IPathIOStatics, absolute_path : String, lines : IIterable_String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::write_lines_async_slot15(
+  self : IPathIOStatics,
+  absolute_path : String,
+  lines : IIterable_String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive_com(lines.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(15, w_h0.raw_ptr(), lines.as_com().raw(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    15,
+    w_h0.raw_ptr(),
+    lines.as_com().raw(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -2397,9 +3380,15 @@ fn IPathIOStatics::write_lines_async_slot15(self : IPathIOStatics, absolute_path
 /// extra arguments raises `E_INVALIDARG`.
 /// Writes lines of text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writelinesasync>
-pub fn IPathIOStatics::write_lines_op(self : IPathIOStatics, absolute_path : String, lines : IIterable_String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::write_lines_op(
+  self : IPathIOStatics,
+  absolute_path : String,
+  lines : IIterable_String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match encoding {
-    Some(encoding) => self.write_lines_async_slot15(absolute_path, lines, encoding)
+    Some(encoding) =>
+      self.write_lines_async_slot15(absolute_path, lines, encoding)
     None => self.write_lines_async_slot14(absolute_path, lines)
   }
 }
@@ -2409,7 +3398,12 @@ pub fn IPathIOStatics::write_lines_op(self : IPathIOStatics, absolute_path : Str
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Writes lines of text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writelinesasync>
-pub async fn IPathIOStatics::write_lines_async(self : IPathIOStatics, absolute_path : String, lines : IIterable_String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> Unit {
+pub async fn IPathIOStatics::write_lines_async(
+  self : IPathIOStatics,
+  absolute_path : String,
+  lines : IIterable_String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> Unit {
   let w_op = self.write_lines_op(absolute_path, lines, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2426,28 +3420,62 @@ pub fn IPathIOStatics::write_lines_async_completed_handler_iid() -> @Win32Runtim
 /// `IPathIOStatics::AppendLinesAsync` (vtable slot 16).
 /// Appends lines of text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.appendlinesasync>
-fn IPathIOStatics::append_lines_async_slot16(self : IPathIOStatics, absolute_path : String, lines : IIterable_String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::append_lines_async_slot16(
+  self : IPathIOStatics,
+  absolute_path : String,
+  lines : IIterable_String,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive_com(lines.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(16, w_h0.raw_ptr(), lines.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    16,
+    w_h0.raw_ptr(),
+    lines.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
 /// `IPathIOStatics::AppendLinesWithEncodingAsync` (vtable slot 17).
 /// Appends lines of text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.appendlinesasync>
-fn IPathIOStatics::append_lines_async_slot17(self : IPathIOStatics, absolute_path : String, lines : IIterable_String, encoding : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+fn IPathIOStatics::append_lines_async_slot17(
+  self : IPathIOStatics,
+  absolute_path : String,
+  lines : IIterable_String,
+  encoding : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive_com(lines.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(17, w_h0.raw_ptr(), lines.as_com().raw(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    17,
+    w_h0.raw_ptr(),
+    lines.as_com().raw(),
+    encoding.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -2456,9 +3484,15 @@ fn IPathIOStatics::append_lines_async_slot17(self : IPathIOStatics, absolute_pat
 /// extra arguments raises `E_INVALIDARG`.
 /// Appends lines of text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.appendlinesasync>
-pub fn IPathIOStatics::append_lines_op(self : IPathIOStatics, absolute_path : String, lines : IIterable_String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::append_lines_op(
+  self : IPathIOStatics,
+  absolute_path : String,
+  lines : IIterable_String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   match encoding {
-    Some(encoding) => self.append_lines_async_slot17(absolute_path, lines, encoding)
+    Some(encoding) =>
+      self.append_lines_async_slot17(absolute_path, lines, encoding)
     None => self.append_lines_async_slot16(absolute_path, lines)
   }
 }
@@ -2468,7 +3502,12 @@ pub fn IPathIOStatics::append_lines_op(self : IPathIOStatics, absolute_path : St
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Appends lines of text to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.appendlinesasync>
-pub async fn IPathIOStatics::append_lines_async(self : IPathIOStatics, absolute_path : String, lines : IIterable_String, encoding? : @Windows_Storage_Streams.UnicodeEncoding) -> Unit {
+pub async fn IPathIOStatics::append_lines_async(
+  self : IPathIOStatics,
+  absolute_path : String,
+  lines : IIterable_String,
+  encoding? : @Windows_Storage_Streams.UnicodeEncoding,
+) -> Unit {
   let w_op = self.append_lines_op(absolute_path, lines, encoding?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2485,13 +3524,34 @@ pub fn IPathIOStatics::append_lines_async_completed_handler_iid() -> @Win32Runti
 /// `IPathIOStatics::ReadBufferAsync` (vtable slot 18).
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns a buffer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readbufferasync>
-pub fn IPathIOStatics::read_buffer_op(self : IPathIOStatics, absolute_path : String) -> @Win32Runtime.AsyncOperation[@Windows_Storage_Streams.IBuffer] raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::read_buffer_op(
+  self : IPathIOStatics,
+  absolute_path : String,
+) -> @Win32Runtime.AsyncOperation[@Windows_Storage_Streams.IBuffer] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(18, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    18,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"]), completed_slot=6, results_slot=8, result_size=8, w_b => @Windows_Storage_Streams.IBuffer::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => {
+      @Windows_Storage_Streams.IBuffer::from_com(
+        winrt_adopt(winrt_out_u64(w_b)),
+      )
+    },
+  )
 }
 
 ///|
@@ -2499,7 +3559,10 @@ pub fn IPathIOStatics::read_buffer_op(self : IPathIOStatics, absolute_path : Str
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Reads the contents of the file at the specified path or Uniform Resource Identifier (URI) and returns a buffer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.readbufferasync>
-pub async fn IPathIOStatics::read_buffer_async(self : IPathIOStatics, absolute_path : String) -> @Windows_Storage_Streams.IBuffer {
+pub async fn IPathIOStatics::read_buffer_async(
+  self : IPathIOStatics,
+  absolute_path : String,
+) -> @Windows_Storage_Streams.IBuffer {
   let w_op = self.read_buffer_op(absolute_path)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2509,28 +3572,50 @@ pub async fn IPathIOStatics::read_buffer_async(self : IPathIOStatics, absolute_p
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `read_buffer_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};{905a0fe0-bc53-11df-8c49-001e4fc686da})`).
 pub fn IPathIOStatics::read_buffer_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `read_buffer_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IPathIOStatics::read_buffer_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["{905a0fe0-bc53-11df-8c49-001e4fc686da}"],
+  )
 }
 
 ///|
 /// `IPathIOStatics::WriteBufferAsync` (vtable slot 19).
 /// Writes data from a buffer to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writebufferasync>
-pub fn IPathIOStatics::write_buffer_op(self : IPathIOStatics, absolute_path : String, buffer : @Windows_Storage_Streams.IBuffer) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::write_buffer_op(
+  self : IPathIOStatics,
+  absolute_path : String,
+  buffer : @Windows_Storage_Streams.IBuffer,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(19, w_h0.raw_ptr(), buffer.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    19,
+    w_h0.raw_ptr(),
+    buffer.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -2538,7 +3623,11 @@ pub fn IPathIOStatics::write_buffer_op(self : IPathIOStatics, absolute_path : St
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Writes data from a buffer to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writebufferasync>
-pub async fn IPathIOStatics::write_buffer_async(self : IPathIOStatics, absolute_path : String, buffer : @Windows_Storage_Streams.IBuffer) -> Unit {
+pub async fn IPathIOStatics::write_buffer_async(
+  self : IPathIOStatics,
+  absolute_path : String,
+  buffer : @Windows_Storage_Streams.IBuffer,
+) -> Unit {
   let w_op = self.write_buffer_op(absolute_path, buffer)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2555,14 +3644,31 @@ pub fn IPathIOStatics::write_buffer_async_completed_handler_iid() -> @Win32Runti
 /// `IPathIOStatics::WriteBytesAsync` (vtable slot 20).
 /// Writes a single byte of data to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writebytesasync>
-pub fn IPathIOStatics::write_bytes_op(self : IPathIOStatics, absolute_path : String, buffer : Bytes) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IPathIOStatics::write_bytes_op(
+  self : IPathIOStatics,
+  absolute_path : String,
+  buffer : Bytes,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive(buffer)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(20, w_h0.raw_ptr(), buffer.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(buffer), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    20,
+    w_h0.raw_ptr(),
+    buffer.length().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.bytes_ptr(buffer),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -2570,7 +3676,11 @@ pub fn IPathIOStatics::write_bytes_op(self : IPathIOStatics, absolute_path : Str
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Writes a single byte of data to the file at the specified path or Uniform Resource Identifier (URI).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics.writebytesasync>
-pub async fn IPathIOStatics::write_bytes_async(self : IPathIOStatics, absolute_path : String, buffer : Bytes) -> Unit {
+pub async fn IPathIOStatics::write_bytes_async(
+  self : IPathIOStatics,
+  absolute_path : String,
+  buffer : Bytes,
+) -> Unit {
   let w_op = self.write_bytes_op(absolute_path, buffer)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2610,14 +3720,18 @@ pub fn IStorageFolder::from_com(ptr : @Win32Runtime.ComPtr) -> IStorageFolder {
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageFolder` (`IsComInterface` alias).
-pub fn IStorageFolder::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStorageFolder {
+pub fn IStorageFolder::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageFolder {
   IStorageFolder(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IStorageFolder` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IStorageFolder::query(obj : @Win32Runtime.ComPtr) -> IStorageFolder raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolder::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IStorageFolder raise @Win32Runtime.Win32Failure {
   IStorageFolder(obj.query_interface(IStorageFolder::iid()))
 }
 
@@ -2629,63 +3743,76 @@ pub fn IStorageFolder::as_com(self : IStorageFolder) -> @Win32Runtime.ComPtr {
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IStorageFolder::as_com_ptr(self : IStorageFolder) -> @Win32Runtime.ComPtr {
+pub fn IStorageFolder::as_com_ptr(
+  self : IStorageFolder,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IStorageFolder with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IStorageFolder with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFolder with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IStorageFolder with fn com_iid(_) {
   IStorageFolder::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFolder with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IStorageFolder with fn com_from_ptr(p) {
   IStorageFolder::from_com(p)
 }
 
 ///|
 #deprecated("use IStorageFolder::iid / IStorageFolder::from_com")
-pub extend IStorageFolder with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IStorageFolder with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFolder with iid() {
+pub impl @Win32Runtime.IsComInterface for IStorageFolder with fn iid() {
   IStorageFolder::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFolder with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IStorageFolder with fn from_com_ptr(p) {
   IStorageFolder::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFolder with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IStorageFolder with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IStorageFolder`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IStorageFolder::cast(x : T) -> IStorageFolder? {
-  try Some(IStorageFolder::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IStorageFolder::cast(
+  x : T,
+) -> IStorageFolder? {
+  Some(IStorageFolder::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFolder::query_as(self : IStorageFolder) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolder::query_as(
+  self : IStorageFolder,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFolder::cast_as(self : IStorageFolder) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolder::cast_as(
+  self : IStorageFolder,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2700,26 +3827,62 @@ pub fn IStorageFolder::release(self : IStorageFolder) -> Unit {
 /// `IStorageFolder::CreateFileAsyncOverloadDefaultOptions` (vtable slot 6).
 /// Creates a new file in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.createfileasync>
-fn IStorageFolder::create_file_async_slot6(self : IStorageFolder, desired_name : String) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+fn IStorageFolder::create_file_async_slot6(
+  self : IStorageFolder,
+  desired_name : String,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(desired_name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
 /// `IStorageFolder::CreateFileAsync` (vtable slot 7).
 /// Creates a new file in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.createfileasync>
-fn IStorageFolder::create_file_async_slot7(self : IStorageFolder, desired_name : String, options : CreationCollisionOption) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+fn IStorageFolder::create_file_async_slot7(
+  self : IStorageFolder,
+  desired_name : String,
+  options : CreationCollisionOption,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(desired_name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(7, w_h0.raw_ptr(), options.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    7,
+    w_h0.raw_ptr(),
+    options.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -2728,7 +3891,11 @@ fn IStorageFolder::create_file_async_slot7(self : IStorageFolder, desired_name :
 /// extra arguments raises `E_INVALIDARG`.
 /// Creates a new file in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.createfileasync>
-pub fn IStorageFolder::create_file_op(self : IStorageFolder, desired_name : String, options? : CreationCollisionOption) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolder::create_file_op(
+  self : IStorageFolder,
+  desired_name : String,
+  options? : CreationCollisionOption,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   match options {
     Some(options) => self.create_file_async_slot7(desired_name, options)
     None => self.create_file_async_slot6(desired_name)
@@ -2740,7 +3907,11 @@ pub fn IStorageFolder::create_file_op(self : IStorageFolder, desired_name : Stri
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Creates a new file in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.createfileasync>
-pub async fn IStorageFolder::create_file_async(self : IStorageFolder, desired_name : String, options? : CreationCollisionOption) -> IStorageFile {
+pub async fn IStorageFolder::create_file_async(
+  self : IStorageFolder,
+  desired_name : String,
+  options? : CreationCollisionOption,
+) -> IStorageFile {
   let w_op = self.create_file_op(desired_name, options?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2750,40 +3921,86 @@ pub async fn IStorageFolder::create_file_async(self : IStorageFolder, desired_na
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `create_file_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFolder::create_file_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `create_file_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolder::create_file_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// `IStorageFolder::CreateFolderAsyncOverloadDefaultOptions` (vtable slot 8).
 /// Creates a new folder in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.createfolderasync>
-fn IStorageFolder::create_folder_async_slot8(self : IStorageFolder, desired_name : String) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
+fn IStorageFolder::create_folder_async_slot8(
+  self : IStorageFolder,
+  desired_name : String,
+) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(desired_name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    8,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
 /// `IStorageFolder::CreateFolderAsync` (vtable slot 9).
 /// Creates a new folder in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.createfolderasync>
-fn IStorageFolder::create_folder_async_slot9(self : IStorageFolder, desired_name : String, options : CreationCollisionOption) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
+fn IStorageFolder::create_folder_async_slot9(
+  self : IStorageFolder,
+  desired_name : String,
+  options : CreationCollisionOption,
+) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(desired_name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(9, w_h0.raw_ptr(), options.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    9,
+    w_h0.raw_ptr(),
+    options.to_int().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -2792,7 +4009,11 @@ fn IStorageFolder::create_folder_async_slot9(self : IStorageFolder, desired_name
 /// extra arguments raises `E_INVALIDARG`.
 /// Creates a new folder in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.createfolderasync>
-pub fn IStorageFolder::create_folder_op(self : IStorageFolder, desired_name : String, options? : CreationCollisionOption) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolder::create_folder_op(
+  self : IStorageFolder,
+  desired_name : String,
+  options? : CreationCollisionOption,
+) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
   match options {
     Some(options) => self.create_folder_async_slot9(desired_name, options)
     None => self.create_folder_async_slot8(desired_name)
@@ -2804,7 +4025,11 @@ pub fn IStorageFolder::create_folder_op(self : IStorageFolder, desired_name : St
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Creates a new folder in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.createfolderasync>
-pub async fn IStorageFolder::create_folder_async(self : IStorageFolder, desired_name : String, options? : CreationCollisionOption) -> IStorageFolder {
+pub async fn IStorageFolder::create_folder_async(
+  self : IStorageFolder,
+  desired_name : String,
+  options? : CreationCollisionOption,
+) -> IStorageFolder {
   let w_op = self.create_folder_op(desired_name, options?)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2814,27 +4039,50 @@ pub async fn IStorageFolder::create_folder_async(self : IStorageFolder, desired_
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `create_folder_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))`).
 pub fn IStorageFolder::create_folder_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `create_folder_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolder::create_folder_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// `IStorageFolder::GetFileAsync` (vtable slot 10).
 /// Gets the specified file from the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getfileasync>
-pub fn IStorageFolder::get_file_op(self : IStorageFolder, name : String) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolder::get_file_op(
+  self : IStorageFolder,
+  name : String,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(10, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    10,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -2842,7 +4090,10 @@ pub fn IStorageFolder::get_file_op(self : IStorageFolder, name : String) -> @Win
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets the specified file from the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getfileasync>
-pub async fn IStorageFolder::get_file_async(self : IStorageFolder, name : String) -> IStorageFile {
+pub async fn IStorageFolder::get_file_async(
+  self : IStorageFolder,
+  name : String,
+) -> IStorageFile {
   let w_op = self.get_file_op(name)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2852,27 +4103,52 @@ pub async fn IStorageFolder::get_file_async(self : IStorageFolder, name : String
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_file_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFolder::get_file_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_file_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolder::get_file_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// `IStorageFolder::GetFolderAsync` (vtable slot 11).
 /// Gets the specified folder from the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getfolderasync>
-pub fn IStorageFolder::get_folder_op(self : IStorageFolder, name : String) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolder::get_folder_op(
+  self : IStorageFolder,
+  name : String,
+) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(11, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    11,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -2880,7 +4156,10 @@ pub fn IStorageFolder::get_folder_op(self : IStorageFolder, name : String) -> @W
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets the specified folder from the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getfolderasync>
-pub async fn IStorageFolder::get_folder_async(self : IStorageFolder, name : String) -> IStorageFolder {
+pub async fn IStorageFolder::get_folder_async(
+  self : IStorageFolder,
+  name : String,
+) -> IStorageFolder {
   let w_op = self.get_folder_op(name)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2890,27 +4169,50 @@ pub async fn IStorageFolder::get_folder_async(self : IStorageFolder, name : Stri
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_folder_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))`).
 pub fn IStorageFolder::get_folder_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_folder_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolder::get_folder_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// `IStorageFolder::GetItemAsync` (vtable slot 12).
 /// Gets the specified item from the IStorageFolder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getitemasync>
-pub fn IStorageFolder::get_item_op(self : IStorageFolder, name : String) -> @Win32Runtime.AsyncOperation[IStorageItem] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolder::get_item_op(
+  self : IStorageFolder,
+  name : String,
+) -> @Win32Runtime.AsyncOperation[IStorageItem] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(12, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    12,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["{4207a996-ca2f-42f7-bde8-8b10457a7f30}"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageItem::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["{4207a996-ca2f-42f7-bde8-8b10457a7f30}"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageItem::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -2918,7 +4220,10 @@ pub fn IStorageFolder::get_item_op(self : IStorageFolder, name : String) -> @Win
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets the specified item from the IStorageFolder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getitemasync>
-pub async fn IStorageFolder::get_item_async(self : IStorageFolder, name : String) -> IStorageItem {
+pub async fn IStorageFolder::get_item_async(
+  self : IStorageFolder,
+  name : String,
+) -> IStorageItem {
   let w_op = self.get_item_op(name)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2928,25 +4233,45 @@ pub async fn IStorageFolder::get_item_async(self : IStorageFolder, name : String
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_item_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};{4207a996-ca2f-42f7-bde8-8b10457a7f30})`).
 pub fn IStorageFolder::get_item_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["{4207a996-ca2f-42f7-bde8-8b10457a7f30}"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["{4207a996-ca2f-42f7-bde8-8b10457a7f30}"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_item_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolder::get_item_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["{4207a996-ca2f-42f7-bde8-8b10457a7f30}"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["{4207a996-ca2f-42f7-bde8-8b10457a7f30}"],
+  )
 }
 
 ///|
 /// `IStorageFolder::GetFilesAsync` (vtable slot 13).
 /// Gets the files from the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getfilesasync>
-pub fn IStorageFolder::get_files_op(self : IStorageFolder) -> @Win32Runtime.AsyncOperation[IVectorView_StorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolder::get_files_op(
+  self : IStorageFolder,
+) -> @Win32Runtime.AsyncOperation[IVectorView_StorageFile] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))"]), completed_slot=6, results_slot=8, result_size=8, w_b => IVectorView_StorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IVectorView_StorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -2954,7 +4279,9 @@ pub fn IStorageFolder::get_files_op(self : IStorageFolder) -> @Win32Runtime.Asyn
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets the files from the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getfilesasync>
-pub async fn IStorageFolder::get_files_async(self : IStorageFolder) -> IVectorView_StorageFile {
+pub async fn IStorageFolder::get_files_async(
+  self : IStorageFolder,
+) -> IVectorView_StorageFile {
   let w_op = self.get_files_op()
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -2964,25 +4291,49 @@ pub async fn IStorageFolder::get_files_async(self : IStorageFolder) -> IVectorVi
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_files_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})))`).
 pub fn IStorageFolder::get_files_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    [
+      "pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))",
+    ],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_files_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolder::get_files_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    [
+      "pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))",
+    ],
+  )
 }
 
 ///|
 /// `IStorageFolder::GetFoldersAsync` (vtable slot 14).
 /// Gets the folders in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getfoldersasync>
-pub fn IStorageFolder::get_folders_op(self : IStorageFolder) -> @Win32Runtime.AsyncOperation[IVectorView_StorageFolder] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolder::get_folders_op(
+  self : IStorageFolder,
+) -> @Win32Runtime.AsyncOperation[IVectorView_StorageFolder] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))"]), completed_slot=6, results_slot=8, result_size=8, w_b => IVectorView_StorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IVectorView_StorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -2990,7 +4341,9 @@ pub fn IStorageFolder::get_folders_op(self : IStorageFolder) -> @Win32Runtime.As
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets the folders in the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getfoldersasync>
-pub async fn IStorageFolder::get_folders_async(self : IStorageFolder) -> IVectorView_StorageFolder {
+pub async fn IStorageFolder::get_folders_async(
+  self : IStorageFolder,
+) -> IVectorView_StorageFolder {
   let w_op = self.get_folders_op()
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -3000,25 +4353,49 @@ pub async fn IStorageFolder::get_folders_async(self : IStorageFolder) -> IVector
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_folders_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})))`).
 pub fn IStorageFolder::get_folders_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    [
+      "pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))",
+    ],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_folders_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolder::get_folders_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    [
+      "pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))",
+    ],
+  )
 }
 
 ///|
 /// `IStorageFolder::GetItemsAsync` (vtable slot 15).
 /// Gets the items from the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getitemsasync>
-pub fn IStorageFolder::get_items_op(self : IStorageFolder) -> @Win32Runtime.AsyncOperation[IVectorView_IStorageItem] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolder::get_items_op(
+  self : IStorageFolder,
+) -> @Win32Runtime.AsyncOperation[IVectorView_IStorageItem] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(15, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};{4207a996-ca2f-42f7-bde8-8b10457a7f30})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IVectorView_IStorageItem::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};{4207a996-ca2f-42f7-bde8-8b10457a7f30})",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IVectorView_IStorageItem::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -3026,7 +4403,9 @@ pub fn IStorageFolder::get_items_op(self : IStorageFolder) -> @Win32Runtime.Asyn
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets the items from the current folder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder.getitemsasync>
-pub async fn IStorageFolder::get_items_async(self : IStorageFolder) -> IVectorView_IStorageItem {
+pub async fn IStorageFolder::get_items_async(
+  self : IStorageFolder,
+) -> IVectorView_IStorageItem {
   let w_op = self.get_items_op()
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -3036,14 +4415,24 @@ pub async fn IStorageFolder::get_items_async(self : IStorageFolder) -> IVectorVi
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_items_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};{4207a996-ca2f-42f7-bde8-8b10457a7f30}))`).
 pub fn IStorageFolder::get_items_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};{4207a996-ca2f-42f7-bde8-8b10457a7f30})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    [
+      "pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};{4207a996-ca2f-42f7-bde8-8b10457a7f30})",
+    ],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_items_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolder::get_items_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};{4207a996-ca2f-42f7-bde8-8b10457a7f30})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    [
+      "pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};{4207a996-ca2f-42f7-bde8-8b10457a7f30})",
+    ],
+  )
 }
 
 ///|
@@ -3067,88 +4456,113 @@ pub fn IStorageFileStatics::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageFileStatics` (no QueryInterface).
-pub fn IStorageFileStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IStorageFileStatics {
+pub fn IStorageFileStatics::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageFileStatics {
   IStorageFileStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageFileStatics` (`IsComInterface` alias).
-pub fn IStorageFileStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStorageFileStatics {
+pub fn IStorageFileStatics::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageFileStatics {
   IStorageFileStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IStorageFileStatics` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IStorageFileStatics::query(obj : @Win32Runtime.ComPtr) -> IStorageFileStatics raise @Win32Runtime.Win32Failure {
+pub fn IStorageFileStatics::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IStorageFileStatics raise @Win32Runtime.Win32Failure {
   IStorageFileStatics(obj.query_interface(IStorageFileStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IStorageFileStatics::as_com(self : IStorageFileStatics) -> @Win32Runtime.ComPtr {
+pub fn IStorageFileStatics::as_com(
+  self : IStorageFileStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IStorageFileStatics::as_com_ptr(self : IStorageFileStatics) -> @Win32Runtime.ComPtr {
+pub fn IStorageFileStatics::as_com_ptr(
+  self : IStorageFileStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IStorageFileStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IStorageFileStatics with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFileStatics with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IStorageFileStatics with fn com_iid(_) {
   IStorageFileStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFileStatics with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IStorageFileStatics with fn com_from_ptr(
+  p,
+) {
   IStorageFileStatics::from_com(p)
 }
 
 ///|
 #deprecated("use IStorageFileStatics::iid / IStorageFileStatics::from_com")
-pub extend IStorageFileStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IStorageFileStatics with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFileStatics with iid() {
+pub impl @Win32Runtime.IsComInterface for IStorageFileStatics with fn iid() {
   IStorageFileStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFileStatics with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IStorageFileStatics with fn from_com_ptr(
+  p,
+) {
   IStorageFileStatics::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFileStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IStorageFileStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IStorageFileStatics`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IStorageFileStatics::cast(x : T) -> IStorageFileStatics? {
-  try Some(IStorageFileStatics::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IStorageFileStatics::cast(
+  x : T,
+) -> IStorageFileStatics? {
+  Some(IStorageFileStatics::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics::query_as(self : IStorageFileStatics) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics::query_as(
+  self : IStorageFileStatics,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics::cast_as(self : IStorageFileStatics) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics::cast_as(
+  self : IStorageFileStatics,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3163,13 +4577,30 @@ pub fn IStorageFileStatics::release(self : IStorageFileStatics) -> Unit {
 /// `IStorageFileStatics::GetFileFromPathAsync` (vtable slot 6).
 /// Gets a StorageFile object to represent the file at the specified path.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.getfilefrompathasync>
-pub fn IStorageFileStatics::get_file_from_path_op(self : IStorageFileStatics, path : String) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFileStatics::get_file_from_path_op(
+  self : IStorageFileStatics,
+  path : String,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(path)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -3177,7 +4608,10 @@ pub fn IStorageFileStatics::get_file_from_path_op(self : IStorageFileStatics, pa
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets a StorageFile object to represent the file at the specified path.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.getfilefrompathasync>
-pub async fn IStorageFileStatics::get_file_from_path_async(self : IStorageFileStatics, path : String) -> IStorageFile {
+pub async fn IStorageFileStatics::get_file_from_path_async(
+  self : IStorageFileStatics,
+  path : String,
+) -> IStorageFile {
   let w_op = self.get_file_from_path_op(path)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -3187,26 +4621,49 @@ pub async fn IStorageFileStatics::get_file_from_path_async(self : IStorageFileSt
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_file_from_path_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFileStatics::get_file_from_path_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_file_from_path_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFileStatics::get_file_from_path_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// `IStorageFileStatics::GetFileFromApplicationUriAsync` (vtable slot 7).
 /// Gets a StorageFile object to represent the specified Uniform Resource Identifier (URI) app resource. For examples of sample URIs see Load images and assets tailored for scale, theme, high contrast, and others.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.getfilefromapplicationuriasync>
-pub fn IStorageFileStatics::get_file_from_application_uri_op(self : IStorageFileStatics, uri : @Windows_Foundation.IUriRuntimeClass) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFileStatics::get_file_from_application_uri_op(
+  self : IStorageFileStatics,
+  uri : @Windows_Foundation.IUriRuntimeClass,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(uri.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(7, uri.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    7,
+    uri.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -3214,7 +4671,10 @@ pub fn IStorageFileStatics::get_file_from_application_uri_op(self : IStorageFile
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets a StorageFile object to represent the specified Uniform Resource Identifier (URI) app resource. For examples of sample URIs see Load images and assets tailored for scale, theme, high contrast, and others.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.getfilefromapplicationuriasync>
-pub async fn IStorageFileStatics::get_file_from_application_uri_async(self : IStorageFileStatics, uri : @Windows_Foundation.IUriRuntimeClass) -> IStorageFile {
+pub async fn IStorageFileStatics::get_file_from_application_uri_async(
+  self : IStorageFileStatics,
+  uri : @Windows_Foundation.IUriRuntimeClass,
+) -> IStorageFile {
   let w_op = self.get_file_from_application_uri_op(uri)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -3224,29 +4684,56 @@ pub async fn IStorageFileStatics::get_file_from_application_uri_async(self : ISt
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_file_from_application_uri_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFileStatics::get_file_from_application_uri_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_file_from_application_uri_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFileStatics::get_file_from_application_uri_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// `IStorageFileStatics::CreateStreamedFileAsync` (vtable slot 8).
 /// Creates a StorageFile to represent the specified stream of data. This method lets the app produce the data on-demand by specifying a function to be invoked when the StorageFile that represents the stream is first accessed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.createstreamedfileasync>
-pub fn IStorageFileStatics::create_streamed_file_op(self : IStorageFileStatics, display_name_with_extension : String, data_requested : @Win32Runtime.ComPtr, thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFileStatics::create_streamed_file_op(
+  self : IStorageFileStatics,
+  display_name_with_extension : String,
+  data_requested : @Win32Runtime.ComPtr,
+  thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(display_name_with_extension)
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive_com(data_requested)
   defer @Win32Runtime.keep_alive_com(thumbnail.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(8, w_h0.raw_ptr(), data_requested.raw(), thumbnail.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    8,
+    w_h0.raw_ptr(),
+    data_requested.raw(),
+    thumbnail.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -3254,8 +4741,15 @@ pub fn IStorageFileStatics::create_streamed_file_op(self : IStorageFileStatics, 
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Creates a StorageFile to represent the specified stream of data. This method lets the app produce the data on-demand by specifying a function to be invoked when the StorageFile that represents the stream is first accessed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.createstreamedfileasync>
-pub async fn IStorageFileStatics::create_streamed_file_async(self : IStorageFileStatics, display_name_with_extension : String, data_requested : @Win32Runtime.ComPtr, thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference) -> IStorageFile {
-  let w_op = self.create_streamed_file_op(display_name_with_extension, data_requested, thumbnail)
+pub async fn IStorageFileStatics::create_streamed_file_async(
+  self : IStorageFileStatics,
+  display_name_with_extension : String,
+  data_requested : @Win32Runtime.ComPtr,
+  thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference,
+) -> IStorageFile {
+  let w_op = self.create_streamed_file_op(
+    display_name_with_extension, data_requested, thumbnail,
+  )
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
 }
@@ -3264,28 +4758,55 @@ pub async fn IStorageFileStatics::create_streamed_file_async(self : IStorageFile
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `create_streamed_file_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFileStatics::create_streamed_file_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `create_streamed_file_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFileStatics::create_streamed_file_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// `IStorageFileStatics::ReplaceWithStreamedFileAsync` (vtable slot 9).
 /// Replaces the contents of the file referred to by the specified IStorageFile object with a new data stream. This method lets the app produce the data on-demand by specifying a function to be invoked when the StorageFile that represents the stream is first accessed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.replacewithstreamedfileasync>
-pub fn IStorageFileStatics::replace_with_streamed_file_op(self : IStorageFileStatics, file_to_replace : IStorageFile, data_requested : @Win32Runtime.ComPtr, thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFileStatics::replace_with_streamed_file_op(
+  self : IStorageFileStatics,
+  file_to_replace : IStorageFile,
+  data_requested : @Win32Runtime.ComPtr,
+  thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file_to_replace.as_com())
   defer @Win32Runtime.keep_alive_com(data_requested)
   defer @Win32Runtime.keep_alive_com(thumbnail.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(9, file_to_replace.as_com().raw(), data_requested.raw(), thumbnail.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    9,
+    file_to_replace.as_com().raw(),
+    data_requested.raw(),
+    thumbnail.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -3293,8 +4814,15 @@ pub fn IStorageFileStatics::replace_with_streamed_file_op(self : IStorageFileSta
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Replaces the contents of the file referred to by the specified IStorageFile object with a new data stream. This method lets the app produce the data on-demand by specifying a function to be invoked when the StorageFile that represents the stream is first accessed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.replacewithstreamedfileasync>
-pub async fn IStorageFileStatics::replace_with_streamed_file_async(self : IStorageFileStatics, file_to_replace : IStorageFile, data_requested : @Win32Runtime.ComPtr, thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference) -> IStorageFile {
-  let w_op = self.replace_with_streamed_file_op(file_to_replace, data_requested, thumbnail)
+pub async fn IStorageFileStatics::replace_with_streamed_file_async(
+  self : IStorageFileStatics,
+  file_to_replace : IStorageFile,
+  data_requested : @Win32Runtime.ComPtr,
+  thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference,
+) -> IStorageFile {
+  let w_op = self.replace_with_streamed_file_op(
+    file_to_replace, data_requested, thumbnail,
+  )
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
 }
@@ -3303,29 +4831,56 @@ pub async fn IStorageFileStatics::replace_with_streamed_file_async(self : IStora
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `replace_with_streamed_file_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFileStatics::replace_with_streamed_file_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `replace_with_streamed_file_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFileStatics::replace_with_streamed_file_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// `IStorageFileStatics::CreateStreamedFileFromUriAsync` (vtable slot 10).
 /// Creates a StorageFile to represent a stream of data from the specified Uniform Resource Identifier (URI) resource. This method lets the app download the data on-demand when the StorageFile that represents the stream is first accessed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.createstreamedfilefromuriasync>
-pub fn IStorageFileStatics::create_streamed_file_from_uri_op(self : IStorageFileStatics, display_name_with_extension : String, uri : @Windows_Foundation.IUriRuntimeClass, thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFileStatics::create_streamed_file_from_uri_op(
+  self : IStorageFileStatics,
+  display_name_with_extension : String,
+  uri : @Windows_Foundation.IUriRuntimeClass,
+  thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(display_name_with_extension)
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive_com(uri.as_com())
   defer @Win32Runtime.keep_alive_com(thumbnail.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(10, w_h0.raw_ptr(), uri.as_com().raw(), thumbnail.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    10,
+    w_h0.raw_ptr(),
+    uri.as_com().raw(),
+    thumbnail.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -3333,8 +4888,15 @@ pub fn IStorageFileStatics::create_streamed_file_from_uri_op(self : IStorageFile
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Creates a StorageFile to represent a stream of data from the specified Uniform Resource Identifier (URI) resource. This method lets the app download the data on-demand when the StorageFile that represents the stream is first accessed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.createstreamedfilefromuriasync>
-pub async fn IStorageFileStatics::create_streamed_file_from_uri_async(self : IStorageFileStatics, display_name_with_extension : String, uri : @Windows_Foundation.IUriRuntimeClass, thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference) -> IStorageFile {
-  let w_op = self.create_streamed_file_from_uri_op(display_name_with_extension, uri, thumbnail)
+pub async fn IStorageFileStatics::create_streamed_file_from_uri_async(
+  self : IStorageFileStatics,
+  display_name_with_extension : String,
+  uri : @Windows_Foundation.IUriRuntimeClass,
+  thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference,
+) -> IStorageFile {
+  let w_op = self.create_streamed_file_from_uri_op(
+    display_name_with_extension, uri, thumbnail,
+  )
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
 }
@@ -3343,28 +4905,55 @@ pub async fn IStorageFileStatics::create_streamed_file_from_uri_async(self : ISt
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `create_streamed_file_from_uri_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFileStatics::create_streamed_file_from_uri_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `create_streamed_file_from_uri_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFileStatics::create_streamed_file_from_uri_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// `IStorageFileStatics::ReplaceWithStreamedFileFromUriAsync` (vtable slot 11).
 /// Replaces the contents of the file referred to by the specified IStorageFile object with a new data stream of the specified Uniform Resource Identifier (URI). This method lets the app download the data on-demand when the StorageFile that represents the stream is first accessed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.replacewithstreamedfilefromuriasync>
-pub fn IStorageFileStatics::replace_with_streamed_file_from_uri_op(self : IStorageFileStatics, file_to_replace : IStorageFile, uri : @Windows_Foundation.IUriRuntimeClass, thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFileStatics::replace_with_streamed_file_from_uri_op(
+  self : IStorageFileStatics,
+  file_to_replace : IStorageFile,
+  uri : @Windows_Foundation.IUriRuntimeClass,
+  thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file_to_replace.as_com())
   defer @Win32Runtime.keep_alive_com(uri.as_com())
   defer @Win32Runtime.keep_alive_com(thumbnail.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(11, file_to_replace.as_com().raw(), uri.as_com().raw(), thumbnail.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    11,
+    file_to_replace.as_com().raw(),
+    uri.as_com().raw(),
+    thumbnail.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -3372,8 +4961,15 @@ pub fn IStorageFileStatics::replace_with_streamed_file_from_uri_op(self : IStora
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Replaces the contents of the file referred to by the specified IStorageFile object with a new data stream of the specified Uniform Resource Identifier (URI). This method lets the app download the data on-demand when the StorageFile that represents the stream is first accessed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics.replacewithstreamedfilefromuriasync>
-pub async fn IStorageFileStatics::replace_with_streamed_file_from_uri_async(self : IStorageFileStatics, file_to_replace : IStorageFile, uri : @Windows_Foundation.IUriRuntimeClass, thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference) -> IStorageFile {
-  let w_op = self.replace_with_streamed_file_from_uri_op(file_to_replace, uri, thumbnail)
+pub async fn IStorageFileStatics::replace_with_streamed_file_from_uri_async(
+  self : IStorageFileStatics,
+  file_to_replace : IStorageFile,
+  uri : @Windows_Foundation.IUriRuntimeClass,
+  thumbnail : @Windows_Storage_Streams.IRandomAccessStreamReference,
+) -> IStorageFile {
+  let w_op = self.replace_with_streamed_file_from_uri_op(
+    file_to_replace, uri, thumbnail,
+  )
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
 }
@@ -3382,14 +4978,20 @@ pub async fn IStorageFileStatics::replace_with_streamed_file_from_uri_async(self
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `replace_with_streamed_file_from_uri_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFileStatics::replace_with_streamed_file_from_uri_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `replace_with_streamed_file_from_uri_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFileStatics::replace_with_streamed_file_from_uri_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
@@ -3417,95 +5019,129 @@ pub fn IStorageFileStatics2::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageFileStatics2` (no QueryInterface).
-pub fn IStorageFileStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> IStorageFileStatics2 {
+pub fn IStorageFileStatics2::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageFileStatics2 {
   IStorageFileStatics2(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageFileStatics2` (`IsComInterface` alias).
-pub fn IStorageFileStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStorageFileStatics2 {
+pub fn IStorageFileStatics2::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageFileStatics2 {
   IStorageFileStatics2(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IStorageFileStatics2` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IStorageFileStatics2::query(obj : @Win32Runtime.ComPtr) -> IStorageFileStatics2 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.require_api_contract("Windows.Foundation.UniversalApiContract", 10, 19041, api="Windows.Storage.IStorageFileStatics2")
+pub fn IStorageFileStatics2::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IStorageFileStatics2 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.require_api_contract(
+    "Windows.Foundation.UniversalApiContract",
+    10,
+    19041,
+    api="Windows.Storage.IStorageFileStatics2",
+  )
   IStorageFileStatics2(obj.query_interface(IStorageFileStatics2::iid()))
 }
 
 ///|
 /// Whether `IStorageFileStatics2` is available on the running Windows.
 pub fn IStorageFileStatics2::query_available() -> Bool {
-  @Win32Runtime.api_contract_present("Windows.Foundation.UniversalApiContract", 10)
+  @Win32Runtime.api_contract_present(
+    "Windows.Foundation.UniversalApiContract", 10,
+  )
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IStorageFileStatics2::as_com(self : IStorageFileStatics2) -> @Win32Runtime.ComPtr {
+pub fn IStorageFileStatics2::as_com(
+  self : IStorageFileStatics2,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IStorageFileStatics2::as_com_ptr(self : IStorageFileStatics2) -> @Win32Runtime.ComPtr {
+pub fn IStorageFileStatics2::as_com_ptr(
+  self : IStorageFileStatics2,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IStorageFileStatics2 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IStorageFileStatics2 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFileStatics2 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IStorageFileStatics2 with fn com_iid(_) {
   IStorageFileStatics2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFileStatics2 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IStorageFileStatics2 with fn com_from_ptr(
+  p,
+) {
   IStorageFileStatics2::from_com(p)
 }
 
 ///|
 #deprecated("use IStorageFileStatics2::iid / IStorageFileStatics2::from_com")
-pub extend IStorageFileStatics2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IStorageFileStatics2 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFileStatics2 with iid() {
+pub impl @Win32Runtime.IsComInterface for IStorageFileStatics2 with fn iid() {
   IStorageFileStatics2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFileStatics2 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IStorageFileStatics2 with fn from_com_ptr(
+  p,
+) {
   IStorageFileStatics2::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFileStatics2 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IStorageFileStatics2 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IStorageFileStatics2`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IStorageFileStatics2::cast(x : T) -> IStorageFileStatics2? {
-  try Some(IStorageFileStatics2::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IStorageFileStatics2::cast(
+  x : T,
+) -> IStorageFileStatics2? {
+  Some(IStorageFileStatics2::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics2::query_as(self : IStorageFileStatics2) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics2::query_as(
+  self : IStorageFileStatics2,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics2::cast_as(self : IStorageFileStatics2) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics2::cast_as(
+  self : IStorageFileStatics2,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3519,21 +5155,44 @@ pub fn IStorageFileStatics2::release(self : IStorageFileStatics2) -> Unit {
 ///|
 /// `IStorageFileStatics2::GetFileFromPathForUserAsync` (vtable slot 6).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics2.getfilefrompathforuserasync>
-pub fn IStorageFileStatics2::get_file_from_path_for_user_op(self : IStorageFileStatics2, user : @Win32Runtime.ComPtr, path : String) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFileStatics2::get_file_from_path_for_user_op(
+  self : IStorageFileStatics2,
+  user : @Win32Runtime.ComPtr,
+  path : String,
+) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(user)
   let w_h1 = @Win32Runtime.HString::from_string(path)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(6, user.raw(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    6,
+    user.raw(),
+    w_h1.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
 /// Await `IStorageFileStatics2::GetFileFromPathForUserAsync` (`IStorageFileStatics2::get_file_from_path_for_user_op`).
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefilestatics2.getfilefrompathforuserasync>
-pub async fn IStorageFileStatics2::get_file_from_path_for_user_async(self : IStorageFileStatics2, user : @Win32Runtime.ComPtr, path : String) -> IStorageFile {
+pub async fn IStorageFileStatics2::get_file_from_path_for_user_async(
+  self : IStorageFileStatics2,
+  user : @Win32Runtime.ComPtr,
+  path : String,
+) -> IStorageFile {
   let w_op = self.get_file_from_path_for_user_op(user, path)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -3543,14 +5202,20 @@ pub async fn IStorageFileStatics2::get_file_from_path_for_user_async(self : ISto
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_file_from_path_for_user_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea}))`).
 pub fn IStorageFileStatics2::get_file_from_path_for_user_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_file_from_path_for_user_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFileStatics2::get_file_from_path_for_user_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
@@ -3587,7 +5252,9 @@ pub fn IQueryOptions::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IQueryOptions 
 ///|
 /// `QueryInterface` `obj` for `IQueryOptions` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IQueryOptions::query(obj : @Win32Runtime.ComPtr) -> IQueryOptions raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IQueryOptions raise @Win32Runtime.Win32Failure {
   IQueryOptions(obj.query_interface(IQueryOptions::iid()))
 }
 
@@ -3604,36 +5271,39 @@ pub fn IQueryOptions::as_com_ptr(self : IQueryOptions) -> @Win32Runtime.ComPtr {
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IQueryOptions with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IQueryOptions with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IQueryOptions with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IQueryOptions with fn com_iid(_) {
   IQueryOptions::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IQueryOptions with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IQueryOptions with fn com_from_ptr(p) {
   IQueryOptions::from_com(p)
 }
 
 ///|
 #deprecated("use IQueryOptions::iid / IQueryOptions::from_com")
-pub extend IQueryOptions with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IQueryOptions with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IQueryOptions with iid() {
+pub impl @Win32Runtime.IsComInterface for IQueryOptions with fn iid() {
   IQueryOptions::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IQueryOptions with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IQueryOptions with fn from_com_ptr(p) {
   IQueryOptions::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IQueryOptions with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IQueryOptions with fn as_com_ptr(self) {
   self.0
 }
 
@@ -3641,21 +5311,25 @@ pub impl @Win32Runtime.IsComInterface for IQueryOptions with as_com_ptr(self) {
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IQueryOptions`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IQueryOptions::cast(x : T) -> IQueryOptions? {
-  try Some(IQueryOptions::query(x.as_com_ptr())) catch {
+  Some(IQueryOptions::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IQueryOptions::query_as(self : IQueryOptions) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptions::query_as(
+  self : IQueryOptions,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IQueryOptions::cast_as(self : IQueryOptions) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptions::cast_as(
+  self : IQueryOptions,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3670,7 +5344,9 @@ pub fn IQueryOptions::release(self : IQueryOptions) -> Unit {
 /// `IQueryOptions::get_FileTypeFilter` [propget] (vtable slot 6).
 /// Gets a list of file name extensions used to filter the search results. If the list is empty, the results include all file types.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.filetypefilter>
-pub fn IQueryOptions::file_type_filter(self : IQueryOptions) -> IVector_String? raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::file_type_filter(
+  self : IQueryOptions,
+) -> IVector_String? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3681,14 +5357,19 @@ pub fn IQueryOptions::file_type_filter(self : IQueryOptions) -> IVector_String? 
 /// IID of the `Windows.Foundation.Collections.IVector`1` instance returned by `file_type_filter`
 /// (signature `pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)`).
 pub fn IQueryOptions::file_type_filter_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL),
+    ["string"],
+  )
 }
 
 ///|
 /// `IQueryOptions::get_FolderDepth` [propget] (vtable slot 7).
 /// Indicates whether the search query should produce a shallow view of the folder contents or a deep recursive view of all files and subfolder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.folderdepth>
-pub fn IQueryOptions::folder_depth(self : IQueryOptions) -> Int raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::folder_depth(
+  self : IQueryOptions,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3699,7 +5380,10 @@ pub fn IQueryOptions::folder_depth(self : IQueryOptions) -> Int raise @Win32Runt
 /// `IQueryOptions::put_FolderDepth` [propput] (vtable slot 8).
 /// Indicates whether the search query should produce a shallow view of the folder contents or a deep recursive view of all files and subfolder.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.folderdepth>
-pub fn IQueryOptions::set_folder_depth(self : IQueryOptions, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::set_folder_depth(
+  self : IQueryOptions,
+  value : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call1(8, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -3708,7 +5392,9 @@ pub fn IQueryOptions::set_folder_depth(self : IQueryOptions, value : Int) -> Uni
 /// `IQueryOptions::get_ApplicationSearchFilter` [propget] (vtable slot 9).
 /// Gets or sets an application-defined Advanced Query Syntax (AQS) string for filtering files by keywords or properties. This property is combined with the UserSearchFilter to create the query's search filter.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.applicationsearchfilter>
-pub fn IQueryOptions::application_search_filter(self : IQueryOptions) -> String raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::application_search_filter(
+  self : IQueryOptions,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3719,7 +5405,10 @@ pub fn IQueryOptions::application_search_filter(self : IQueryOptions) -> String 
 /// `IQueryOptions::put_ApplicationSearchFilter` [propput] (vtable slot 10).
 /// Gets or sets an application-defined Advanced Query Syntax (AQS) string for filtering files by keywords or properties. This property is combined with the UserSearchFilter to create the query's search filter.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.applicationsearchfilter>
-pub fn IQueryOptions::set_application_search_filter(self : IQueryOptions, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::set_application_search_filter(
+  self : IQueryOptions,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_hr = self.0.call1(10, w_h0.raw_ptr())
@@ -3730,7 +5419,9 @@ pub fn IQueryOptions::set_application_search_filter(self : IQueryOptions, value 
 /// `IQueryOptions::get_UserSearchFilter` [propget] (vtable slot 11).
 /// Gets or sets a user-defined Advanced Query Syntax (AQS) string for filtering files by keywords or properties. This property is combined with the ApplicationSearchFilter to create the query's search filter.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.usersearchfilter>
-pub fn IQueryOptions::user_search_filter(self : IQueryOptions) -> String raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::user_search_filter(
+  self : IQueryOptions,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3741,7 +5432,10 @@ pub fn IQueryOptions::user_search_filter(self : IQueryOptions) -> String raise @
 /// `IQueryOptions::put_UserSearchFilter` [propput] (vtable slot 12).
 /// Gets or sets a user-defined Advanced Query Syntax (AQS) string for filtering files by keywords or properties. This property is combined with the ApplicationSearchFilter to create the query's search filter.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.usersearchfilter>
-pub fn IQueryOptions::set_user_search_filter(self : IQueryOptions, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::set_user_search_filter(
+  self : IQueryOptions,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_hr = self.0.call1(12, w_h0.raw_ptr())
@@ -3752,7 +5446,9 @@ pub fn IQueryOptions::set_user_search_filter(self : IQueryOptions, value : Strin
 /// `IQueryOptions::get_Language` [propget] (vtable slot 13).
 /// Gets or sets the Internet Engineering Task Force (IETF) language tag (BCP47 standard) that identifies the language associated with the query. This determines the language-specific algorithm used by the system to break the query into individual search tokens.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.language>
-pub fn IQueryOptions::language(self : IQueryOptions) -> String raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::language(
+  self : IQueryOptions,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3763,7 +5459,10 @@ pub fn IQueryOptions::language(self : IQueryOptions) -> String raise @Win32Runti
 /// `IQueryOptions::put_Language` [propput] (vtable slot 14).
 /// Gets or sets the Internet Engineering Task Force (IETF) language tag (BCP47 standard) that identifies the language associated with the query. This determines the language-specific algorithm used by the system to break the query into individual search tokens.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.language>
-pub fn IQueryOptions::set_language(self : IQueryOptions, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::set_language(
+  self : IQueryOptions,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_hr = self.0.call1(14, w_h0.raw_ptr())
@@ -3774,7 +5473,9 @@ pub fn IQueryOptions::set_language(self : IQueryOptions, value : String) -> Unit
 /// `IQueryOptions::get_IndexerOption` [propget] (vtable slot 15).
 /// Gets or sets a value that specifies whether the system index or the file system is used to retrieve query results. The indexer can retrieve results faster but is not available in all file locations.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.indexeroption>
-pub fn IQueryOptions::indexer_option(self : IQueryOptions) -> Int raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::indexer_option(
+  self : IQueryOptions,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(15, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3785,7 +5486,10 @@ pub fn IQueryOptions::indexer_option(self : IQueryOptions) -> Int raise @Win32Ru
 /// `IQueryOptions::put_IndexerOption` [propput] (vtable slot 16).
 /// Gets or sets a value that specifies whether the system index or the file system is used to retrieve query results. The indexer can retrieve results faster but is not available in all file locations.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.indexeroption>
-pub fn IQueryOptions::set_indexer_option(self : IQueryOptions, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::set_indexer_option(
+  self : IQueryOptions,
+  value : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call1(16, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -3794,7 +5498,9 @@ pub fn IQueryOptions::set_indexer_option(self : IQueryOptions, value : Int) -> U
 /// `IQueryOptions::get_SortOrder` [propget] (vtable slot 17).
 /// Gets the list of SortEntry structures that specify how to sort content (like files and subfolders) in query results. Use this list to customize how query results are sorted.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.sortorder>
-pub fn IQueryOptions::sort_order(self : IQueryOptions) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::sort_order(
+  self : IQueryOptions,
+) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(17, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3805,14 +5511,19 @@ pub fn IQueryOptions::sort_order(self : IQueryOptions) -> @Win32Runtime.ComPtr? 
 /// IID of the `Windows.Foundation.Collections.IVector`1` instance returned by `sort_order`
 /// (signature `pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};struct(Windows.Storage.Search.SortEntry;string;b1))`).
 pub fn IQueryOptions::sort_order_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL), ["struct(Windows.Storage.Search.SortEntry;string;b1)"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL),
+    ["struct(Windows.Storage.Search.SortEntry;string;b1)"],
+  )
 }
 
 ///|
 /// `IQueryOptions::get_GroupPropertyName` [propget] (vtable slot 18).
 /// Gets the name of the property used to group query results if the QueryOptions object was created using a CommonFolderQuery. For example, if CommonFolderQuery.GroupByYear is used to create a QueryOptions object, the value of this property is System.ItemDate.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.grouppropertyname>
-pub fn IQueryOptions::group_property_name(self : IQueryOptions) -> String raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::group_property_name(
+  self : IQueryOptions,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(18, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3823,7 +5534,9 @@ pub fn IQueryOptions::group_property_name(self : IQueryOptions) -> String raise 
 /// `IQueryOptions::get_DateStackOption` [propget] (vtable slot 19).
 /// Gets the unit of time used to group files into folders if the QueryOptions object was created with a CommonFolderQuery based on date. For example, if CommonFolderQuery.GroupByYear is used to create a QueryOptions object, the value of this property is DateStackOption.Year.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.datestackoption>
-pub fn IQueryOptions::date_stack_option(self : IQueryOptions) -> Int raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::date_stack_option(
+  self : IQueryOptions,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3834,7 +5547,9 @@ pub fn IQueryOptions::date_stack_option(self : IQueryOptions) -> Int raise @Win3
 /// `IQueryOptions::SaveToString` (vtable slot 20).
 /// Converts the values of a QueryOptions object to a string that can be used to initialize the values of a QueryOptions object by calling LoadFromString.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.savetostring>
-pub fn IQueryOptions::save_to_string(self : IQueryOptions) -> String raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::save_to_string(
+  self : IQueryOptions,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -3845,7 +5560,10 @@ pub fn IQueryOptions::save_to_string(self : IQueryOptions) -> String raise @Win3
 /// `IQueryOptions::LoadFromString` (vtable slot 21).
 /// Initializes the current instance of the QueryOptions class with search parameters specified by a string that was created by the SaveToString method.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.loadfromstring>
-pub fn IQueryOptions::load_from_string(self : IQueryOptions, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::load_from_string(
+  self : IQueryOptions,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_hr = self.0.call1(21, w_h0.raw_ptr())
@@ -3856,8 +5574,18 @@ pub fn IQueryOptions::load_from_string(self : IQueryOptions, value : String) -> 
 /// `IQueryOptions::SetThumbnailPrefetch` (vtable slot 22).
 /// Specifies the type and size of thumbnails that the system should start loading immediately when items are accessed (instead of retrieving them on a case-by-case basis). This uses more resources but makes thumbnail retrieval on query results faster.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.setthumbnailprefetch>
-pub fn IQueryOptions::set_thumbnail_prefetch(self : IQueryOptions, mode : Int, requested_size : UInt, options : UInt) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.0.call3(22, mode.reinterpret_as_uint().to_uint64(), requested_size.to_uint64(), options.to_uint64())
+pub fn IQueryOptions::set_thumbnail_prefetch(
+  self : IQueryOptions,
+  mode : Int32,
+  requested_size : UInt32,
+  options : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let w_hr = self.0.call3(
+    22,
+    mode.reinterpret_as_uint().to_uint64(),
+    requested_size.to_uint64(),
+    options.to_uint64(),
+  )
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -3865,9 +5593,17 @@ pub fn IQueryOptions::set_thumbnail_prefetch(self : IQueryOptions, mode : Int, r
 /// `IQueryOptions::SetPropertyPrefetch` (vtable slot 23).
 /// Specifies properties that the system should load in advance for all items in the query result set while the query is being executed (instead of retrieving them on a case-by-case basis).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions.setpropertyprefetch>
-pub fn IQueryOptions::set_property_prefetch(self : IQueryOptions, options : UInt, properties_to_retrieve : IIterable_String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptions::set_property_prefetch(
+  self : IQueryOptions,
+  options : UInt32,
+  properties_to_retrieve : IIterable_String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(properties_to_retrieve.as_com())
-  let w_hr = self.0.call2(23, options.to_uint64(), properties_to_retrieve.as_com().raw())
+  let w_hr = self.0.call2(
+    23,
+    options.to_uint64(),
+    properties_to_retrieve.as_com().raw(),
+  )
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -3892,88 +5628,115 @@ pub fn IStorageFolderStatics::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageFolderStatics` (no QueryInterface).
-pub fn IStorageFolderStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IStorageFolderStatics {
+pub fn IStorageFolderStatics::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageFolderStatics {
   IStorageFolderStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageFolderStatics` (`IsComInterface` alias).
-pub fn IStorageFolderStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStorageFolderStatics {
+pub fn IStorageFolderStatics::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageFolderStatics {
   IStorageFolderStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IStorageFolderStatics` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IStorageFolderStatics::query(obj : @Win32Runtime.ComPtr) -> IStorageFolderStatics raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolderStatics::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IStorageFolderStatics raise @Win32Runtime.Win32Failure {
   IStorageFolderStatics(obj.query_interface(IStorageFolderStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IStorageFolderStatics::as_com(self : IStorageFolderStatics) -> @Win32Runtime.ComPtr {
+pub fn IStorageFolderStatics::as_com(
+  self : IStorageFolderStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IStorageFolderStatics::as_com_ptr(self : IStorageFolderStatics) -> @Win32Runtime.ComPtr {
+pub fn IStorageFolderStatics::as_com_ptr(
+  self : IStorageFolderStatics,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IStorageFolderStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IStorageFolderStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFolderStatics with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IStorageFolderStatics with fn com_iid(_) {
   IStorageFolderStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFolderStatics with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IStorageFolderStatics with fn com_from_ptr(
+  p,
+) {
   IStorageFolderStatics::from_com(p)
 }
 
 ///|
 #deprecated("use IStorageFolderStatics::iid / IStorageFolderStatics::from_com")
-pub extend IStorageFolderStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IStorageFolderStatics with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics with iid() {
+pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics with fn iid() {
   IStorageFolderStatics::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics with fn from_com_ptr(
+  p,
+) {
   IStorageFolderStatics::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IStorageFolderStatics`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IStorageFolderStatics::cast(x : T) -> IStorageFolderStatics? {
-  try Some(IStorageFolderStatics::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IStorageFolderStatics::cast(
+  x : T,
+) -> IStorageFolderStatics? {
+  Some(IStorageFolderStatics::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics::query_as(self : IStorageFolderStatics) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics::query_as(
+  self : IStorageFolderStatics,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics::cast_as(self : IStorageFolderStatics) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics::cast_as(
+  self : IStorageFolderStatics,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3988,13 +5751,32 @@ pub fn IStorageFolderStatics::release(self : IStorageFolderStatics) -> Unit {
 /// `IStorageFolderStatics::GetFolderFromPathAsync` (vtable slot 6).
 /// Gets the folder that has the specified absolute path in the file system.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolderstatics.getfolderfrompathasync>
-pub fn IStorageFolderStatics::get_folder_from_path_op(self : IStorageFolderStatics, path : String) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolderStatics::get_folder_from_path_op(
+  self : IStorageFolderStatics,
+  path : String,
+) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(path)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
@@ -4002,7 +5784,10 @@ pub fn IStorageFolderStatics::get_folder_from_path_op(self : IStorageFolderStati
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Gets the folder that has the specified absolute path in the file system.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolderstatics.getfolderfrompathasync>
-pub async fn IStorageFolderStatics::get_folder_from_path_async(self : IStorageFolderStatics, path : String) -> IStorageFolder {
+pub async fn IStorageFolderStatics::get_folder_from_path_async(
+  self : IStorageFolderStatics,
+  path : String,
+) -> IStorageFolder {
   let w_op = self.get_folder_from_path_op(path)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -4012,14 +5797,20 @@ pub async fn IStorageFolderStatics::get_folder_from_path_async(self : IStorageFo
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_folder_from_path_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))`).
 pub fn IStorageFolderStatics::get_folder_from_path_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_folder_from_path_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolderStatics::get_folder_from_path_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
@@ -4044,95 +5835,131 @@ pub fn IStorageFolderStatics2::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageFolderStatics2` (no QueryInterface).
-pub fn IStorageFolderStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> IStorageFolderStatics2 {
+pub fn IStorageFolderStatics2::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageFolderStatics2 {
   IStorageFolderStatics2(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageFolderStatics2` (`IsComInterface` alias).
-pub fn IStorageFolderStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStorageFolderStatics2 {
+pub fn IStorageFolderStatics2::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageFolderStatics2 {
   IStorageFolderStatics2(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IStorageFolderStatics2` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IStorageFolderStatics2::query(obj : @Win32Runtime.ComPtr) -> IStorageFolderStatics2 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.require_api_contract("Windows.Foundation.UniversalApiContract", 10, 19041, api="Windows.Storage.IStorageFolderStatics2")
+pub fn IStorageFolderStatics2::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IStorageFolderStatics2 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.require_api_contract(
+    "Windows.Foundation.UniversalApiContract",
+    10,
+    19041,
+    api="Windows.Storage.IStorageFolderStatics2",
+  )
   IStorageFolderStatics2(obj.query_interface(IStorageFolderStatics2::iid()))
 }
 
 ///|
 /// Whether `IStorageFolderStatics2` is available on the running Windows.
 pub fn IStorageFolderStatics2::query_available() -> Bool {
-  @Win32Runtime.api_contract_present("Windows.Foundation.UniversalApiContract", 10)
+  @Win32Runtime.api_contract_present(
+    "Windows.Foundation.UniversalApiContract", 10,
+  )
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IStorageFolderStatics2::as_com(self : IStorageFolderStatics2) -> @Win32Runtime.ComPtr {
+pub fn IStorageFolderStatics2::as_com(
+  self : IStorageFolderStatics2,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IStorageFolderStatics2::as_com_ptr(self : IStorageFolderStatics2) -> @Win32Runtime.ComPtr {
+pub fn IStorageFolderStatics2::as_com_ptr(
+  self : IStorageFolderStatics2,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IStorageFolderStatics2 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IStorageFolderStatics2 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFolderStatics2 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IStorageFolderStatics2 with fn com_iid(
+  _,
+) {
   IStorageFolderStatics2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageFolderStatics2 with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IStorageFolderStatics2 with fn com_from_ptr(
+  p,
+) {
   IStorageFolderStatics2::from_com(p)
 }
 
 ///|
 #deprecated("use IStorageFolderStatics2::iid / IStorageFolderStatics2::from_com")
-pub extend IStorageFolderStatics2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IStorageFolderStatics2 with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics2 with iid() {
+pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics2 with fn iid() {
   IStorageFolderStatics2::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics2 with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics2 with fn from_com_ptr(
+  p,
+) {
   IStorageFolderStatics2::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics2 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IStorageFolderStatics2 with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IStorageFolderStatics2`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IStorageFolderStatics2::cast(x : T) -> IStorageFolderStatics2? {
-  try Some(IStorageFolderStatics2::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IStorageFolderStatics2::cast(
+  x : T,
+) -> IStorageFolderStatics2? {
+  Some(IStorageFolderStatics2::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics2::query_as(self : IStorageFolderStatics2) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics2::query_as(
+  self : IStorageFolderStatics2,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics2::cast_as(self : IStorageFolderStatics2) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics2::cast_as(
+  self : IStorageFolderStatics2,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4146,21 +5973,46 @@ pub fn IStorageFolderStatics2::release(self : IStorageFolderStatics2) -> Unit {
 ///|
 /// `IStorageFolderStatics2::GetFolderFromPathForUserAsync` (vtable slot 6).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolderstatics2.getfolderfrompathforuserasync>
-pub fn IStorageFolderStatics2::get_folder_from_path_for_user_op(self : IStorageFolderStatics2, user : @Win32Runtime.ComPtr, path : String) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
+pub fn IStorageFolderStatics2::get_folder_from_path_for_user_op(
+  self : IStorageFolderStatics2,
+  user : @Win32Runtime.ComPtr,
+  path : String,
+) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(user)
   let w_h1 = @Win32Runtime.HString::from_string(path)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(6, user.raw(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    6,
+    user.raw(),
+    w_h1.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"]), completed_slot=6, results_slot=8, result_size=8, w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))))
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=@Win32Runtime.winrt_parameterized_iid(
+      winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+      [
+        "rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})",
+      ],
+    ),
+    completed_slot=6,
+    results_slot=8,
+    result_size=8,
+    w_b => IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_b))),
+  )
 }
 
 ///|
 /// Await `IStorageFolderStatics2::GetFolderFromPathForUserAsync` (`IStorageFolderStatics2::get_folder_from_path_for_user_op`).
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolderstatics2.getfolderfrompathforuserasync>
-pub async fn IStorageFolderStatics2::get_folder_from_path_for_user_async(self : IStorageFolderStatics2, user : @Win32Runtime.ComPtr, path : String) -> IStorageFolder {
+pub async fn IStorageFolderStatics2::get_folder_from_path_for_user_async(
+  self : IStorageFolderStatics2,
+  user : @Win32Runtime.ComPtr,
+  path : String,
+) -> IStorageFolder {
   let w_op = self.get_folder_from_path_for_user_op(user, path)
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -4170,14 +6022,20 @@ pub async fn IStorageFolderStatics2::get_folder_from_path_for_user_async(self : 
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_folder_from_path_for_user_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))`).
 pub fn IStorageFolderStatics2::get_folder_from_path_for_user_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// IID of the completion handler for `get_folder_from_path_for_user_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IStorageFolderStatics2::get_folder_from_path_for_user_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
@@ -4204,95 +6062,128 @@ pub fn IStorageStreamTransaction::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageStreamTransaction` (no QueryInterface).
-pub fn IStorageStreamTransaction::from_com(ptr : @Win32Runtime.ComPtr) -> IStorageStreamTransaction {
+pub fn IStorageStreamTransaction::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageStreamTransaction {
   IStorageStreamTransaction(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IStorageStreamTransaction` (`IsComInterface` alias).
-pub fn IStorageStreamTransaction::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStorageStreamTransaction {
+pub fn IStorageStreamTransaction::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IStorageStreamTransaction {
   IStorageStreamTransaction(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IStorageStreamTransaction` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IStorageStreamTransaction::query(obj : @Win32Runtime.ComPtr) -> IStorageStreamTransaction raise @Win32Runtime.Win32Failure {
-  IStorageStreamTransaction(obj.query_interface(IStorageStreamTransaction::iid()))
+pub fn IStorageStreamTransaction::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IStorageStreamTransaction raise @Win32Runtime.Win32Failure {
+  IStorageStreamTransaction(
+    obj.query_interface(IStorageStreamTransaction::iid()),
+  )
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IStorageStreamTransaction::as_com(self : IStorageStreamTransaction) -> @Win32Runtime.ComPtr {
+pub fn IStorageStreamTransaction::as_com(
+  self : IStorageStreamTransaction,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IStorageStreamTransaction::as_com_ptr(self : IStorageStreamTransaction) -> @Win32Runtime.ComPtr {
+pub fn IStorageStreamTransaction::as_com_ptr(
+  self : IStorageStreamTransaction,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IStorageStreamTransaction with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IStorageStreamTransaction with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageStreamTransaction with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IStorageStreamTransaction with fn com_iid(
+  _,
+) {
   IStorageStreamTransaction::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IStorageStreamTransaction with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IStorageStreamTransaction with fn com_from_ptr(
+  p,
+) {
   IStorageStreamTransaction::from_com(p)
 }
 
 ///|
 #deprecated("use IStorageStreamTransaction::iid / IStorageStreamTransaction::from_com")
-pub extend IStorageStreamTransaction with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IStorageStreamTransaction with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageStreamTransaction with iid() {
+pub impl @Win32Runtime.IsComInterface for IStorageStreamTransaction with fn iid() {
   IStorageStreamTransaction::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageStreamTransaction with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IStorageStreamTransaction with fn from_com_ptr(
+  p,
+) {
   IStorageStreamTransaction::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IStorageStreamTransaction with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IStorageStreamTransaction with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IStorageStreamTransaction`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IStorageStreamTransaction::cast(x : T) -> IStorageStreamTransaction? {
-  try Some(IStorageStreamTransaction::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IStorageStreamTransaction::cast(
+  x : T,
+) -> IStorageStreamTransaction? {
+  Some(IStorageStreamTransaction::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageStreamTransaction::query_as(self : IStorageStreamTransaction) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageStreamTransaction::query_as(
+  self : IStorageStreamTransaction,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IStorageStreamTransaction::cast_as(self : IStorageStreamTransaction) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IStorageStreamTransaction::cast_as(
+  self : IStorageStreamTransaction,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Release the interface pointer.
-pub fn IStorageStreamTransaction::release(self : IStorageStreamTransaction) -> Unit {
+pub fn IStorageStreamTransaction::release(
+  self : IStorageStreamTransaction,
+) -> Unit {
   ignore(self.0.release())
 }
 
@@ -4300,22 +6191,35 @@ pub fn IStorageStreamTransaction::release(self : IStorageStreamTransaction) -> U
 /// `IStorageStreamTransaction::get_Stream` [propget] (vtable slot 6).
 /// Gets the random-access stream used in the transaction.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragestreamtransaction.stream>
-pub fn IStorageStreamTransaction::stream(self : IStorageStreamTransaction) -> @Windows_Storage_Streams.IRandomAccessStream? raise @Win32Runtime.Win32Failure {
+pub fn IStorageStreamTransaction::stream(
+  self : IStorageStreamTransaction,
+) -> @Windows_Storage_Streams.IRandomAccessStream? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => @Windows_Storage_Streams.IRandomAccessStream::from_com(p))
+  winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => {
+    @Windows_Storage_Streams.IRandomAccessStream::from_com(p)
+  })
 }
 
 ///|
 /// `IStorageStreamTransaction::CommitAsync` (vtable slot 7).
 /// Save the stream to the underlying file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragestreamtransaction.commitasync>
-pub fn IStorageStreamTransaction::commit_op(self : IStorageStreamTransaction) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IStorageStreamTransaction::commit_op(
+  self : IStorageStreamTransaction,
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(
+    winrt_adopt(winrt_out_u64(w_out0)),
+    handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL),
+    completed_slot=6,
+    results_slot=8,
+    result_size=0,
+    _ => (),
+  )
 }
 
 ///|
@@ -4323,7 +6227,9 @@ pub fn IStorageStreamTransaction::commit_op(self : IStorageStreamTransaction) ->
 /// Cancelling the task cancels the underlying WinRT async operation.
 /// Save the stream to the underlying file.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragestreamtransaction.commitasync>
-pub async fn IStorageStreamTransaction::commit_async(self : IStorageStreamTransaction) -> Unit {
+pub async fn IStorageStreamTransaction::commit_async(
+  self : IStorageStreamTransaction,
+) -> Unit {
   let w_op = self.commit_op()
   defer w_op.release()
   @Win32Runtime.wait_async(w_op)
@@ -4360,88 +6266,115 @@ pub fn IQueryOptionsFactory::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IQueryOptionsFactory` (no QueryInterface).
-pub fn IQueryOptionsFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IQueryOptionsFactory {
+pub fn IQueryOptionsFactory::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IQueryOptionsFactory {
   IQueryOptionsFactory(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IQueryOptionsFactory` (`IsComInterface` alias).
-pub fn IQueryOptionsFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IQueryOptionsFactory {
+pub fn IQueryOptionsFactory::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IQueryOptionsFactory {
   IQueryOptionsFactory(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IQueryOptionsFactory` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IQueryOptionsFactory::query(obj : @Win32Runtime.ComPtr) -> IQueryOptionsFactory raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptionsFactory::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IQueryOptionsFactory raise @Win32Runtime.Win32Failure {
   IQueryOptionsFactory(obj.query_interface(IQueryOptionsFactory::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IQueryOptionsFactory::as_com(self : IQueryOptionsFactory) -> @Win32Runtime.ComPtr {
+pub fn IQueryOptionsFactory::as_com(
+  self : IQueryOptionsFactory,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IQueryOptionsFactory::as_com_ptr(self : IQueryOptionsFactory) -> @Win32Runtime.ComPtr {
+pub fn IQueryOptionsFactory::as_com_ptr(
+  self : IQueryOptionsFactory,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IQueryOptionsFactory with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IQueryOptionsFactory with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IQueryOptionsFactory with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IQueryOptionsFactory with fn com_iid(_) {
   IQueryOptionsFactory::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IQueryOptionsFactory with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IQueryOptionsFactory with fn com_from_ptr(
+  p,
+) {
   IQueryOptionsFactory::from_com(p)
 }
 
 ///|
 #deprecated("use IQueryOptionsFactory::iid / IQueryOptionsFactory::from_com")
-pub extend IQueryOptionsFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IQueryOptionsFactory with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IQueryOptionsFactory with iid() {
+pub impl @Win32Runtime.IsComInterface for IQueryOptionsFactory with fn iid() {
   IQueryOptionsFactory::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IQueryOptionsFactory with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IQueryOptionsFactory with fn from_com_ptr(
+  p,
+) {
   IQueryOptionsFactory::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IQueryOptionsFactory with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IQueryOptionsFactory with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IQueryOptionsFactory`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IQueryOptionsFactory::cast(x : T) -> IQueryOptionsFactory? {
-  try Some(IQueryOptionsFactory::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IQueryOptionsFactory::cast(
+  x : T,
+) -> IQueryOptionsFactory? {
+  Some(IQueryOptionsFactory::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IQueryOptionsFactory::query_as(self : IQueryOptionsFactory) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptionsFactory::query_as(
+  self : IQueryOptionsFactory,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IQueryOptionsFactory::cast_as(self : IQueryOptionsFactory) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptionsFactory::cast_as(
+  self : IQueryOptionsFactory,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4455,10 +6388,19 @@ pub fn IQueryOptionsFactory::release(self : IQueryOptionsFactory) -> Unit {
 ///|
 /// `IQueryOptionsFactory::CreateCommonFileQuery` (vtable slot 6).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptionsfactory.createcommonfilequery>
-pub fn IQueryOptionsFactory::create_common_file_query(self : IQueryOptionsFactory, query : Int, file_type_filter : IIterable_String) -> IQueryOptions raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptionsFactory::create_common_file_query(
+  self : IQueryOptionsFactory,
+  query : Int32,
+  file_type_filter : IIterable_String,
+) -> IQueryOptions raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file_type_filter.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(6, query.reinterpret_as_uint().to_uint64(), file_type_filter.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(
+    6,
+    query.reinterpret_as_uint().to_uint64(),
+    file_type_filter.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   IQueryOptions::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -4466,9 +6408,16 @@ pub fn IQueryOptionsFactory::create_common_file_query(self : IQueryOptionsFactor
 ///|
 /// `IQueryOptionsFactory::CreateCommonFolderQuery` (vtable slot 7).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptionsfactory.createcommonfolderquery>
-pub fn IQueryOptionsFactory::create_common_folder_query(self : IQueryOptionsFactory, query : Int) -> IQueryOptions raise @Win32Runtime.Win32Failure {
+pub fn IQueryOptionsFactory::create_common_folder_query(
+  self : IQueryOptionsFactory,
+  query : Int32,
+) -> IQueryOptions raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(7, query.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    7,
+    query.reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   IQueryOptions::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -4497,88 +6446,111 @@ pub fn IBasicProperties::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Adopt an owned pointer that already is a `IBasicProperties` (no QueryInterface).
-pub fn IBasicProperties::from_com(ptr : @Win32Runtime.ComPtr) -> IBasicProperties {
+pub fn IBasicProperties::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IBasicProperties {
   IBasicProperties(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IBasicProperties` (`IsComInterface` alias).
-pub fn IBasicProperties::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IBasicProperties {
+pub fn IBasicProperties::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IBasicProperties {
   IBasicProperties(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IBasicProperties` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IBasicProperties::query(obj : @Win32Runtime.ComPtr) -> IBasicProperties raise @Win32Runtime.Win32Failure {
+pub fn IBasicProperties::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IBasicProperties raise @Win32Runtime.Win32Failure {
   IBasicProperties(obj.query_interface(IBasicProperties::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IBasicProperties::as_com(self : IBasicProperties) -> @Win32Runtime.ComPtr {
+pub fn IBasicProperties::as_com(
+  self : IBasicProperties,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IBasicProperties::as_com_ptr(self : IBasicProperties) -> @Win32Runtime.ComPtr {
+pub fn IBasicProperties::as_com_ptr(
+  self : IBasicProperties,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IBasicProperties with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IBasicProperties with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IBasicProperties with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IBasicProperties with fn com_iid(_) {
   IBasicProperties::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IBasicProperties with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IBasicProperties with fn com_from_ptr(p) {
   IBasicProperties::from_com(p)
 }
 
 ///|
 #deprecated("use IBasicProperties::iid / IBasicProperties::from_com")
-pub extend IBasicProperties with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IBasicProperties with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IBasicProperties with iid() {
+pub impl @Win32Runtime.IsComInterface for IBasicProperties with fn iid() {
   IBasicProperties::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IBasicProperties with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IBasicProperties with fn from_com_ptr(
+  p,
+) {
   IBasicProperties::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IBasicProperties with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IBasicProperties with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IBasicProperties`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IBasicProperties::cast(x : T) -> IBasicProperties? {
-  try Some(IBasicProperties::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IBasicProperties::cast(
+  x : T,
+) -> IBasicProperties? {
+  Some(IBasicProperties::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IBasicProperties::query_as(self : IBasicProperties) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IBasicProperties::query_as(
+  self : IBasicProperties,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IBasicProperties::cast_as(self : IBasicProperties) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IBasicProperties::cast_as(
+  self : IBasicProperties,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4593,7 +6565,9 @@ pub fn IBasicProperties::release(self : IBasicProperties) -> Unit {
 /// `IBasicProperties::get_Size` [propget] (vtable slot 6).
 /// Gets the size of the file in bytes.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.fileproperties.ibasicproperties.size>
-pub fn IBasicProperties::size(self : IBasicProperties) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn IBasicProperties::size(
+  self : IBasicProperties,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -4604,7 +6578,9 @@ pub fn IBasicProperties::size(self : IBasicProperties) -> UInt64 raise @Win32Run
 /// `IBasicProperties::get_DateModified` [propget] (vtable slot 7).
 /// Gets the timestamp of the last time the file was modified.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.fileproperties.ibasicproperties.datemodified>
-pub fn IBasicProperties::date_modified(self : IBasicProperties) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IBasicProperties::date_modified(
+  self : IBasicProperties,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -4615,7 +6591,9 @@ pub fn IBasicProperties::date_modified(self : IBasicProperties) -> Int64 raise @
 /// `IBasicProperties::get_ItemDate` [propget] (vtable slot 8).
 /// Gets the most relevant date for the item.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.fileproperties.ibasicproperties.itemdate>
-pub fn IBasicProperties::item_date(self : IBasicProperties) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn IBasicProperties::item_date(
+  self : IBasicProperties,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -4638,93 +6616,119 @@ pub struct IIterable_String(@Win32Runtime.ComPtr)
 ///|
 /// IID of `IIterable`1`.
 pub fn IIterable_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFAA585EAU, 0x6214, 0x4217, 0xAFDA7F46DE5869B3UL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFAA585EAU, 0x6214, 0x4217, 0xAFDA7F46DE5869B3UL),
+    ["string"],
+  )
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IIterable`1` (no QueryInterface).
-pub fn IIterable_String::from_com(ptr : @Win32Runtime.ComPtr) -> IIterable_String {
+pub fn IIterable_String::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IIterable_String {
   IIterable_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IIterable`1` (`IsComInterface` alias).
-pub fn IIterable_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterable_String {
+pub fn IIterable_String::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IIterable_String {
   IIterable_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IIterable`1` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IIterable_String::query(obj : @Win32Runtime.ComPtr) -> IIterable_String raise @Win32Runtime.Win32Failure {
+pub fn IIterable_String::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IIterable_String raise @Win32Runtime.Win32Failure {
   IIterable_String(obj.query_interface(IIterable_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IIterable_String::as_com(self : IIterable_String) -> @Win32Runtime.ComPtr {
+pub fn IIterable_String::as_com(
+  self : IIterable_String,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IIterable_String::as_com_ptr(self : IIterable_String) -> @Win32Runtime.ComPtr {
+pub fn IIterable_String::as_com_ptr(
+  self : IIterable_String,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IIterable_String with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IIterable_String with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IIterable_String with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IIterable_String with fn com_iid(_) {
   IIterable_String::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IIterable_String with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IIterable_String with fn com_from_ptr(p) {
   IIterable_String::from_com(p)
 }
 
 ///|
 #deprecated("use IIterable_String::iid / IIterable_String::from_com")
-pub extend IIterable_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IIterable_String with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IIterable_String with iid() {
+pub impl @Win32Runtime.IsComInterface for IIterable_String with fn iid() {
   IIterable_String::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IIterable_String with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IIterable_String with fn from_com_ptr(
+  p,
+) {
   IIterable_String::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IIterable_String with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IIterable_String with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IIterable_String`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IIterable_String::cast(x : T) -> IIterable_String? {
-  try Some(IIterable_String::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IIterable_String::cast(
+  x : T,
+) -> IIterable_String? {
+  Some(IIterable_String::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::query_as(self : IIterable_String) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::query_as(
+  self : IIterable_String,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::cast_as(self : IIterable_String) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::cast_as(
+  self : IIterable_String,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4739,7 +6743,9 @@ pub fn IIterable_String::release(self : IIterable_String) -> Unit {
 /// `IIterable`1::First` (vtable slot 6).
 /// Returns an iterator for the items in the collection.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable-1.first>
-pub fn IIterable_String::first(self : IIterable_String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IIterable_String::first(
+  self : IIterable_String,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -4750,7 +6756,10 @@ pub fn IIterable_String::first(self : IIterable_String) -> @Win32Runtime.ComPtr 
 /// IID of the `Windows.Foundation.Collections.IIterator`1` instance returned by `first`
 /// (signature `pinterface({6a79e863-4300-459a-9966-cbb660963ee1};string)`).
 pub fn IIterable_String::first_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL),
+    ["string"],
+  )
 }
 
 ///|
@@ -4769,93 +6778,121 @@ pub struct IVectorView_String(@Win32Runtime.ComPtr)
 ///|
 /// IID of `IVectorView`1`.
 pub fn IVectorView_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL),
+    ["string"],
+  )
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (no QueryInterface).
-pub fn IVectorView_String::from_com(ptr : @Win32Runtime.ComPtr) -> IVectorView_String {
+pub fn IVectorView_String::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IVectorView_String {
   IVectorView_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (`IsComInterface` alias).
-pub fn IVectorView_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVectorView_String {
+pub fn IVectorView_String::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IVectorView_String {
   IVectorView_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IVectorView`1` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IVectorView_String::query(obj : @Win32Runtime.ComPtr) -> IVectorView_String raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_String::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IVectorView_String raise @Win32Runtime.Win32Failure {
   IVectorView_String(obj.query_interface(IVectorView_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IVectorView_String::as_com(self : IVectorView_String) -> @Win32Runtime.ComPtr {
+pub fn IVectorView_String::as_com(
+  self : IVectorView_String,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IVectorView_String::as_com_ptr(self : IVectorView_String) -> @Win32Runtime.ComPtr {
+pub fn IVectorView_String::as_com_ptr(
+  self : IVectorView_String,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IVectorView_String with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IVectorView_String with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVectorView_String with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IVectorView_String with fn com_iid(_) {
   IVectorView_String::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVectorView_String with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IVectorView_String with fn com_from_ptr(
+  p,
+) {
   IVectorView_String::from_com(p)
 }
 
 ///|
 #deprecated("use IVectorView_String::iid / IVectorView_String::from_com")
-pub extend IVectorView_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IVectorView_String with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_String with iid() {
+pub impl @Win32Runtime.IsComInterface for IVectorView_String with fn iid() {
   IVectorView_String::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_String with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IVectorView_String with fn from_com_ptr(
+  p,
+) {
   IVectorView_String::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_String with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IVectorView_String with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IVectorView_String`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IVectorView_String::cast(x : T) -> IVectorView_String? {
-  try Some(IVectorView_String::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IVectorView_String::cast(
+  x : T,
+) -> IVectorView_String? {
+  Some(IVectorView_String::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::query_as(self : IVectorView_String) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::query_as(
+  self : IVectorView_String,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::cast_as(self : IVectorView_String) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::cast_as(
+  self : IVectorView_String,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4871,9 +6908,16 @@ pub fn IVectorView_String::release(self : IVectorView_String) -> Unit {
 /// Returns the item at the specified index in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat>
 #alias("_[_]")
-pub fn IVectorView_String::get_at(self : IVectorView_String, index : UInt) -> String raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_String::get_at(
+  self : IVectorView_String,
+  index : UInt32,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    index.to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -4882,7 +6926,9 @@ pub fn IVectorView_String::get_at(self : IVectorView_String, index : UInt) -> St
 /// `IVectorView`1::get_Size` [propget] (vtable slot 7).
 /// Gets the number of items in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.size>
-pub fn IVectorView_String::size(self : IVectorView_String) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_String::size(
+  self : IVectorView_String,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -4893,35 +6939,61 @@ pub fn IVectorView_String::size(self : IVectorView_String) -> UInt raise @Win32R
 /// `IVectorView`1::IndexOf` (vtable slot 8).
 /// Retrieves the index of a specified item in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.indexof>
-pub fn IVectorView_String::index_of(self : IVectorView_String, value : String) -> UInt? raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_String::index_of(
+  self : IVectorView_String,
+  value : String,
+) -> UInt32? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(
+    8,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+    @Win32Runtime.fixed_bytes_ptr(w_out1),
+  )
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
-  if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
+  if w_out1[0] != b'\x00' {
+    Some(w_r0)
+  } else {
+    None
+  }
 }
 
 ///|
 /// `IVectorView`1::GetMany` (vtable slot 9).
 /// Gets a collection of items from the vector view beginning at the given index.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getmany>
-pub fn IVectorView_String::get_many(self : IVectorView_String, start_index : UInt, items : Array[String]) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_String::get_many(
+  self : IVectorView_String,
+  start_index : UInt32,
+  items : Array[String],
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(9, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    9,
+    start_index.to_uint64(),
+    items.length().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_f1),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
-    items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8))
+    items[w_i] = winrt_take_string(
+      @Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8),
+    )
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
 /// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.
-pub fn IVectorView_String::to_array(self : IVectorView_String) -> Array[String] raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_String::to_array(
+  self : IVectorView_String,
+) -> Array[String] raise @Win32Runtime.Win32Failure {
   let w_n = self.size().reinterpret_as_int()
   let w_items : Array[String] = Array(capacity=w_n)
   for w_i in 0..<w_n {
@@ -4932,7 +7004,9 @@ pub fn IVectorView_String::to_array(self : IVectorView_String) -> Array[String] 
 
 ///|
 /// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).
-pub fn IVectorView_String::iter(self : IVectorView_String) -> Iter[String] raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_String::iter(
+  self : IVectorView_String,
+) -> Iter[String] raise @Win32Runtime.Win32Failure {
   self.to_array().iter()
 }
 
@@ -4952,93 +7026,125 @@ pub struct IVectorView_StorageFile(@Win32Runtime.ComPtr)
 ///|
 /// IID of `IVectorView`1`.
 pub fn IVectorView_StorageFile::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL),
+    ["rc(Windows.Storage.StorageFile;{fa3f6186-4214-428c-a64c-14c9ac7315ea})"],
+  )
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (no QueryInterface).
-pub fn IVectorView_StorageFile::from_com(ptr : @Win32Runtime.ComPtr) -> IVectorView_StorageFile {
+pub fn IVectorView_StorageFile::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IVectorView_StorageFile {
   IVectorView_StorageFile(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (`IsComInterface` alias).
-pub fn IVectorView_StorageFile::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVectorView_StorageFile {
+pub fn IVectorView_StorageFile::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IVectorView_StorageFile {
   IVectorView_StorageFile(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IVectorView`1` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IVectorView_StorageFile::query(obj : @Win32Runtime.ComPtr) -> IVectorView_StorageFile raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFile::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IVectorView_StorageFile raise @Win32Runtime.Win32Failure {
   IVectorView_StorageFile(obj.query_interface(IVectorView_StorageFile::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IVectorView_StorageFile::as_com(self : IVectorView_StorageFile) -> @Win32Runtime.ComPtr {
+pub fn IVectorView_StorageFile::as_com(
+  self : IVectorView_StorageFile,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IVectorView_StorageFile::as_com_ptr(self : IVectorView_StorageFile) -> @Win32Runtime.ComPtr {
+pub fn IVectorView_StorageFile::as_com_ptr(
+  self : IVectorView_StorageFile,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IVectorView_StorageFile with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IVectorView_StorageFile with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVectorView_StorageFile with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IVectorView_StorageFile with fn com_iid(
+  _,
+) {
   IVectorView_StorageFile::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVectorView_StorageFile with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IVectorView_StorageFile with fn com_from_ptr(
+  p,
+) {
   IVectorView_StorageFile::from_com(p)
 }
 
 ///|
 #deprecated("use IVectorView_StorageFile::iid / IVectorView_StorageFile::from_com")
-pub extend IVectorView_StorageFile with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IVectorView_StorageFile with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFile with iid() {
+pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFile with fn iid() {
   IVectorView_StorageFile::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFile with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFile with fn from_com_ptr(
+  p,
+) {
   IVectorView_StorageFile::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFile with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFile with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IVectorView_StorageFile`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IVectorView_StorageFile::cast(x : T) -> IVectorView_StorageFile? {
-  try Some(IVectorView_StorageFile::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IVectorView_StorageFile::cast(
+  x : T,
+) -> IVectorView_StorageFile? {
+  Some(IVectorView_StorageFile::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFile::query_as(self : IVectorView_StorageFile) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFile::query_as(
+  self : IVectorView_StorageFile,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFile::cast_as(self : IVectorView_StorageFile) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFile::cast_as(
+  self : IVectorView_StorageFile,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -5054,9 +7160,16 @@ pub fn IVectorView_StorageFile::release(self : IVectorView_StorageFile) -> Unit 
 /// Returns the item at the specified index in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat>
 #alias("_[_]")
-pub fn IVectorView_StorageFile::get_at(self : IVectorView_StorageFile, index : UInt) -> IStorageFile raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFile::get_at(
+  self : IVectorView_StorageFile,
+  index : UInt32,
+) -> IStorageFile raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    index.to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   IStorageFile::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -5065,7 +7178,9 @@ pub fn IVectorView_StorageFile::get_at(self : IVectorView_StorageFile, index : U
 /// `IVectorView`1::get_Size` [propget] (vtable slot 7).
 /// Gets the number of items in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.size>
-pub fn IVectorView_StorageFile::size(self : IVectorView_StorageFile) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFile::size(
+  self : IVectorView_StorageFile,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -5076,34 +7191,60 @@ pub fn IVectorView_StorageFile::size(self : IVectorView_StorageFile) -> UInt rai
 /// `IVectorView`1::IndexOf` (vtable slot 8).
 /// Retrieves the index of a specified item in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.indexof>
-pub fn IVectorView_StorageFile::index_of(self : IVectorView_StorageFile, value : IStorageFile) -> UInt? raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFile::index_of(
+  self : IVectorView_StorageFile,
+  value : IStorageFile,
+) -> UInt32? raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(8, value.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(
+    8,
+    value.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+    @Win32Runtime.fixed_bytes_ptr(w_out1),
+  )
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
-  if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
+  if w_out1[0] != b'\x00' {
+    Some(w_r0)
+  } else {
+    None
+  }
 }
 
 ///|
 /// `IVectorView`1::GetMany` (vtable slot 9).
 /// Gets a collection of items from the vector view beginning at the given index.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getmany>
-pub fn IVectorView_StorageFile::get_many(self : IVectorView_StorageFile, start_index : UInt, items : Array[IStorageFile?]) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFile::get_many(
+  self : IVectorView_StorageFile,
+  start_index : UInt32,
+  items : Array[IStorageFile?],
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(9, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    9,
+    start_index.to_uint64(),
+    items.length().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_f1),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
-    items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8)).map(p => IStorageFile::from_com(p))
+    items[w_i] = @Win32Runtime.ComPtr::from_raw(
+      @Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8),
+    ).map(p => IStorageFile::from_com(p))
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
 /// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.
-pub fn IVectorView_StorageFile::to_array(self : IVectorView_StorageFile) -> Array[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFile::to_array(
+  self : IVectorView_StorageFile,
+) -> Array[IStorageFile] raise @Win32Runtime.Win32Failure {
   let w_n = self.size().reinterpret_as_int()
   let w_items : Array[IStorageFile] = Array(capacity=w_n)
   for w_i in 0..<w_n {
@@ -5114,7 +7255,9 @@ pub fn IVectorView_StorageFile::to_array(self : IVectorView_StorageFile) -> Arra
 
 ///|
 /// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).
-pub fn IVectorView_StorageFile::iter(self : IVectorView_StorageFile) -> Iter[IStorageFile] raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFile::iter(
+  self : IVectorView_StorageFile,
+) -> Iter[IStorageFile] raise @Win32Runtime.Win32Failure {
   self.to_array().iter()
 }
 
@@ -5134,100 +7277,136 @@ pub struct IVectorView_StorageFolder(@Win32Runtime.ComPtr)
 ///|
 /// IID of `IVectorView`1`.
 pub fn IVectorView_StorageFolder::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (no QueryInterface).
-pub fn IVectorView_StorageFolder::from_com(ptr : @Win32Runtime.ComPtr) -> IVectorView_StorageFolder {
+pub fn IVectorView_StorageFolder::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IVectorView_StorageFolder {
   IVectorView_StorageFolder(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (`IsComInterface` alias).
-pub fn IVectorView_StorageFolder::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVectorView_StorageFolder {
+pub fn IVectorView_StorageFolder::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IVectorView_StorageFolder {
   IVectorView_StorageFolder(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IVectorView`1` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IVectorView_StorageFolder::query(obj : @Win32Runtime.ComPtr) -> IVectorView_StorageFolder raise @Win32Runtime.Win32Failure {
-  IVectorView_StorageFolder(obj.query_interface(IVectorView_StorageFolder::iid()))
+pub fn IVectorView_StorageFolder::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IVectorView_StorageFolder raise @Win32Runtime.Win32Failure {
+  IVectorView_StorageFolder(
+    obj.query_interface(IVectorView_StorageFolder::iid()),
+  )
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IVectorView_StorageFolder::as_com(self : IVectorView_StorageFolder) -> @Win32Runtime.ComPtr {
+pub fn IVectorView_StorageFolder::as_com(
+  self : IVectorView_StorageFolder,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IVectorView_StorageFolder::as_com_ptr(self : IVectorView_StorageFolder) -> @Win32Runtime.ComPtr {
+pub fn IVectorView_StorageFolder::as_com_ptr(
+  self : IVectorView_StorageFolder,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IVectorView_StorageFolder with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IVectorView_StorageFolder with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVectorView_StorageFolder with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IVectorView_StorageFolder with fn com_iid(
+  _,
+) {
   IVectorView_StorageFolder::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVectorView_StorageFolder with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IVectorView_StorageFolder with fn com_from_ptr(
+  p,
+) {
   IVectorView_StorageFolder::from_com(p)
 }
 
 ///|
 #deprecated("use IVectorView_StorageFolder::iid / IVectorView_StorageFolder::from_com")
-pub extend IVectorView_StorageFolder with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IVectorView_StorageFolder with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFolder with iid() {
+pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFolder with fn iid() {
   IVectorView_StorageFolder::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFolder with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFolder with fn from_com_ptr(
+  p,
+) {
   IVectorView_StorageFolder::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFolder with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IVectorView_StorageFolder with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IVectorView_StorageFolder`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IVectorView_StorageFolder::cast(x : T) -> IVectorView_StorageFolder? {
-  try Some(IVectorView_StorageFolder::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IVectorView_StorageFolder::cast(
+  x : T,
+) -> IVectorView_StorageFolder? {
+  Some(IVectorView_StorageFolder::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFolder::query_as(self : IVectorView_StorageFolder) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFolder::query_as(
+  self : IVectorView_StorageFolder,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFolder::cast_as(self : IVectorView_StorageFolder) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFolder::cast_as(
+  self : IVectorView_StorageFolder,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Release the interface pointer.
-pub fn IVectorView_StorageFolder::release(self : IVectorView_StorageFolder) -> Unit {
+pub fn IVectorView_StorageFolder::release(
+  self : IVectorView_StorageFolder,
+) -> Unit {
   ignore(self.0.release())
 }
 
@@ -5236,9 +7415,16 @@ pub fn IVectorView_StorageFolder::release(self : IVectorView_StorageFolder) -> U
 /// Returns the item at the specified index in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat>
 #alias("_[_]")
-pub fn IVectorView_StorageFolder::get_at(self : IVectorView_StorageFolder, index : UInt) -> IStorageFolder raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFolder::get_at(
+  self : IVectorView_StorageFolder,
+  index : UInt32,
+) -> IStorageFolder raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    index.to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   IStorageFolder::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -5247,7 +7433,9 @@ pub fn IVectorView_StorageFolder::get_at(self : IVectorView_StorageFolder, index
 /// `IVectorView`1::get_Size` [propget] (vtable slot 7).
 /// Gets the number of items in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.size>
-pub fn IVectorView_StorageFolder::size(self : IVectorView_StorageFolder) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFolder::size(
+  self : IVectorView_StorageFolder,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -5258,34 +7446,60 @@ pub fn IVectorView_StorageFolder::size(self : IVectorView_StorageFolder) -> UInt
 /// `IVectorView`1::IndexOf` (vtable slot 8).
 /// Retrieves the index of a specified item in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.indexof>
-pub fn IVectorView_StorageFolder::index_of(self : IVectorView_StorageFolder, value : IStorageFolder) -> UInt? raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFolder::index_of(
+  self : IVectorView_StorageFolder,
+  value : IStorageFolder,
+) -> UInt32? raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(8, value.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(
+    8,
+    value.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+    @Win32Runtime.fixed_bytes_ptr(w_out1),
+  )
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
-  if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
+  if w_out1[0] != b'\x00' {
+    Some(w_r0)
+  } else {
+    None
+  }
 }
 
 ///|
 /// `IVectorView`1::GetMany` (vtable slot 9).
 /// Gets a collection of items from the vector view beginning at the given index.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getmany>
-pub fn IVectorView_StorageFolder::get_many(self : IVectorView_StorageFolder, start_index : UInt, items : Array[IStorageFolder?]) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFolder::get_many(
+  self : IVectorView_StorageFolder,
+  start_index : UInt32,
+  items : Array[IStorageFolder?],
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(9, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    9,
+    start_index.to_uint64(),
+    items.length().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_f1),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
-    items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8)).map(p => IStorageFolder::from_com(p))
+    items[w_i] = @Win32Runtime.ComPtr::from_raw(
+      @Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8),
+    ).map(p => IStorageFolder::from_com(p))
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
 /// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.
-pub fn IVectorView_StorageFolder::to_array(self : IVectorView_StorageFolder) -> Array[IStorageFolder] raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFolder::to_array(
+  self : IVectorView_StorageFolder,
+) -> Array[IStorageFolder] raise @Win32Runtime.Win32Failure {
   let w_n = self.size().reinterpret_as_int()
   let w_items : Array[IStorageFolder] = Array(capacity=w_n)
   for w_i in 0..<w_n {
@@ -5296,7 +7510,9 @@ pub fn IVectorView_StorageFolder::to_array(self : IVectorView_StorageFolder) -> 
 
 ///|
 /// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).
-pub fn IVectorView_StorageFolder::iter(self : IVectorView_StorageFolder) -> Iter[IStorageFolder] raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_StorageFolder::iter(
+  self : IVectorView_StorageFolder,
+) -> Iter[IStorageFolder] raise @Win32Runtime.Win32Failure {
   self.to_array().iter()
 }
 
@@ -5316,100 +7532,134 @@ pub struct IVectorView_IStorageItem(@Win32Runtime.ComPtr)
 ///|
 /// IID of `IVectorView`1`.
 pub fn IVectorView_IStorageItem::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["{4207a996-ca2f-42f7-bde8-8b10457a7f30}"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL),
+    ["{4207a996-ca2f-42f7-bde8-8b10457a7f30}"],
+  )
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (no QueryInterface).
-pub fn IVectorView_IStorageItem::from_com(ptr : @Win32Runtime.ComPtr) -> IVectorView_IStorageItem {
+pub fn IVectorView_IStorageItem::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IVectorView_IStorageItem {
   IVectorView_IStorageItem(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (`IsComInterface` alias).
-pub fn IVectorView_IStorageItem::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVectorView_IStorageItem {
+pub fn IVectorView_IStorageItem::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IVectorView_IStorageItem {
   IVectorView_IStorageItem(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IVectorView`1` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IVectorView_IStorageItem::query(obj : @Win32Runtime.ComPtr) -> IVectorView_IStorageItem raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_IStorageItem::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IVectorView_IStorageItem raise @Win32Runtime.Win32Failure {
   IVectorView_IStorageItem(obj.query_interface(IVectorView_IStorageItem::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IVectorView_IStorageItem::as_com(self : IVectorView_IStorageItem) -> @Win32Runtime.ComPtr {
+pub fn IVectorView_IStorageItem::as_com(
+  self : IVectorView_IStorageItem,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IVectorView_IStorageItem::as_com_ptr(self : IVectorView_IStorageItem) -> @Win32Runtime.ComPtr {
+pub fn IVectorView_IStorageItem::as_com_ptr(
+  self : IVectorView_IStorageItem,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IVectorView_IStorageItem with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IVectorView_IStorageItem with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVectorView_IStorageItem with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IVectorView_IStorageItem with fn com_iid(
+  _,
+) {
   IVectorView_IStorageItem::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVectorView_IStorageItem with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IVectorView_IStorageItem with fn com_from_ptr(
+  p,
+) {
   IVectorView_IStorageItem::from_com(p)
 }
 
 ///|
 #deprecated("use IVectorView_IStorageItem::iid / IVectorView_IStorageItem::from_com")
-pub extend IVectorView_IStorageItem with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IVectorView_IStorageItem with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_IStorageItem with iid() {
+pub impl @Win32Runtime.IsComInterface for IVectorView_IStorageItem with fn iid() {
   IVectorView_IStorageItem::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_IStorageItem with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IVectorView_IStorageItem with fn from_com_ptr(
+  p,
+) {
   IVectorView_IStorageItem::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVectorView_IStorageItem with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IVectorView_IStorageItem with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IVectorView_IStorageItem`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IVectorView_IStorageItem::cast(x : T) -> IVectorView_IStorageItem? {
-  try Some(IVectorView_IStorageItem::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IVectorView_IStorageItem::cast(
+  x : T,
+) -> IVectorView_IStorageItem? {
+  Some(IVectorView_IStorageItem::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IVectorView_IStorageItem::query_as(self : IVectorView_IStorageItem) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_IStorageItem::query_as(
+  self : IVectorView_IStorageItem,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IVectorView_IStorageItem::cast_as(self : IVectorView_IStorageItem) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_IStorageItem::cast_as(
+  self : IVectorView_IStorageItem,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Release the interface pointer.
-pub fn IVectorView_IStorageItem::release(self : IVectorView_IStorageItem) -> Unit {
+pub fn IVectorView_IStorageItem::release(
+  self : IVectorView_IStorageItem,
+) -> Unit {
   ignore(self.0.release())
 }
 
@@ -5418,9 +7668,16 @@ pub fn IVectorView_IStorageItem::release(self : IVectorView_IStorageItem) -> Uni
 /// Returns the item at the specified index in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat>
 #alias("_[_]")
-pub fn IVectorView_IStorageItem::get_at(self : IVectorView_IStorageItem, index : UInt) -> IStorageItem raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_IStorageItem::get_at(
+  self : IVectorView_IStorageItem,
+  index : UInt32,
+) -> IStorageItem raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    index.to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   IStorageItem::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -5429,7 +7686,9 @@ pub fn IVectorView_IStorageItem::get_at(self : IVectorView_IStorageItem, index :
 /// `IVectorView`1::get_Size` [propget] (vtable slot 7).
 /// Gets the number of items in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.size>
-pub fn IVectorView_IStorageItem::size(self : IVectorView_IStorageItem) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_IStorageItem::size(
+  self : IVectorView_IStorageItem,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -5440,34 +7699,60 @@ pub fn IVectorView_IStorageItem::size(self : IVectorView_IStorageItem) -> UInt r
 /// `IVectorView`1::IndexOf` (vtable slot 8).
 /// Retrieves the index of a specified item in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.indexof>
-pub fn IVectorView_IStorageItem::index_of(self : IVectorView_IStorageItem, value : IStorageItem) -> UInt? raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_IStorageItem::index_of(
+  self : IVectorView_IStorageItem,
+  value : IStorageItem,
+) -> UInt32? raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(8, value.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(
+    8,
+    value.as_com().raw(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+    @Win32Runtime.fixed_bytes_ptr(w_out1),
+  )
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
-  if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
+  if w_out1[0] != b'\x00' {
+    Some(w_r0)
+  } else {
+    None
+  }
 }
 
 ///|
 /// `IVectorView`1::GetMany` (vtable slot 9).
 /// Gets a collection of items from the vector view beginning at the given index.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getmany>
-pub fn IVectorView_IStorageItem::get_many(self : IVectorView_IStorageItem, start_index : UInt, items : Array[IStorageItem?]) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_IStorageItem::get_many(
+  self : IVectorView_IStorageItem,
+  start_index : UInt32,
+  items : Array[IStorageItem?],
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(9, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    9,
+    start_index.to_uint64(),
+    items.length().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_f1),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
-    items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8)).map(p => IStorageItem::from_com(p))
+    items[w_i] = @Win32Runtime.ComPtr::from_raw(
+      @Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8),
+    ).map(p => IStorageItem::from_com(p))
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
 /// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.
-pub fn IVectorView_IStorageItem::to_array(self : IVectorView_IStorageItem) -> Array[IStorageItem] raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_IStorageItem::to_array(
+  self : IVectorView_IStorageItem,
+) -> Array[IStorageItem] raise @Win32Runtime.Win32Failure {
   let w_n = self.size().reinterpret_as_int()
   let w_items : Array[IStorageItem] = Array(capacity=w_n)
   for w_i in 0..<w_n {
@@ -5478,7 +7763,9 @@ pub fn IVectorView_IStorageItem::to_array(self : IVectorView_IStorageItem) -> Ar
 
 ///|
 /// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).
-pub fn IVectorView_IStorageItem::iter(self : IVectorView_IStorageItem) -> Iter[IStorageItem] raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_IStorageItem::iter(
+  self : IVectorView_IStorageItem,
+) -> Iter[IStorageItem] raise @Win32Runtime.Win32Failure {
   self.to_array().iter()
 }
 
@@ -5498,106 +7785,145 @@ pub struct IAsyncOperation_StorageFolder(@Win32Runtime.ComPtr)
 ///|
 /// IID of `IAsyncOperation`1`.
 pub fn IAsyncOperation_StorageFolder::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// IID of this operation's completion handler (pass to `@WinRT.await_async`).
 pub fn IAsyncOperation_StorageFolder::completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IAsyncOperation`1` (no QueryInterface).
-pub fn IAsyncOperation_StorageFolder::from_com(ptr : @Win32Runtime.ComPtr) -> IAsyncOperation_StorageFolder {
+pub fn IAsyncOperation_StorageFolder::from_com(
+  ptr : @Win32Runtime.ComPtr,
+) -> IAsyncOperation_StorageFolder {
   IAsyncOperation_StorageFolder(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IAsyncOperation`1` (`IsComInterface` alias).
-pub fn IAsyncOperation_StorageFolder::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAsyncOperation_StorageFolder {
+pub fn IAsyncOperation_StorageFolder::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IAsyncOperation_StorageFolder {
   IAsyncOperation_StorageFolder(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IAsyncOperation`1` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IAsyncOperation_StorageFolder::query(obj : @Win32Runtime.ComPtr) -> IAsyncOperation_StorageFolder raise @Win32Runtime.Win32Failure {
-  IAsyncOperation_StorageFolder(obj.query_interface(IAsyncOperation_StorageFolder::iid()))
+pub fn IAsyncOperation_StorageFolder::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IAsyncOperation_StorageFolder raise @Win32Runtime.Win32Failure {
+  IAsyncOperation_StorageFolder(
+    obj.query_interface(IAsyncOperation_StorageFolder::iid()),
+  )
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IAsyncOperation_StorageFolder::as_com(self : IAsyncOperation_StorageFolder) -> @Win32Runtime.ComPtr {
+pub fn IAsyncOperation_StorageFolder::as_com(
+  self : IAsyncOperation_StorageFolder,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IAsyncOperation_StorageFolder::as_com_ptr(self : IAsyncOperation_StorageFolder) -> @Win32Runtime.ComPtr {
+pub fn IAsyncOperation_StorageFolder::as_com_ptr(
+  self : IAsyncOperation_StorageFolder,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IAsyncOperation_StorageFolder with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IAsyncOperation_StorageFolder with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IAsyncOperation_StorageFolder with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IAsyncOperation_StorageFolder with fn com_iid(
+  _,
+) {
   IAsyncOperation_StorageFolder::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IAsyncOperation_StorageFolder with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IAsyncOperation_StorageFolder with fn com_from_ptr(
+  p,
+) {
   IAsyncOperation_StorageFolder::from_com(p)
 }
 
 ///|
 #deprecated("use IAsyncOperation_StorageFolder::iid / IAsyncOperation_StorageFolder::from_com")
-pub extend IAsyncOperation_StorageFolder with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IAsyncOperation_StorageFolder with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IAsyncOperation_StorageFolder with iid() {
+pub impl @Win32Runtime.IsComInterface for IAsyncOperation_StorageFolder with fn iid() {
   IAsyncOperation_StorageFolder::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IAsyncOperation_StorageFolder with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IAsyncOperation_StorageFolder with fn from_com_ptr(
+  p,
+) {
   IAsyncOperation_StorageFolder::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IAsyncOperation_StorageFolder with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IAsyncOperation_StorageFolder with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IAsyncOperation_StorageFolder`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IAsyncOperation_StorageFolder::cast(x : T) -> IAsyncOperation_StorageFolder? {
-  try Some(IAsyncOperation_StorageFolder::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IAsyncOperation_StorageFolder::cast(
+  x : T,
+) -> IAsyncOperation_StorageFolder? {
+  Some(IAsyncOperation_StorageFolder::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IAsyncOperation_StorageFolder::query_as(self : IAsyncOperation_StorageFolder) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncOperation_StorageFolder::query_as(
+  self : IAsyncOperation_StorageFolder,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IAsyncOperation_StorageFolder::cast_as(self : IAsyncOperation_StorageFolder) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncOperation_StorageFolder::cast_as(
+  self : IAsyncOperation_StorageFolder,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// Release the interface pointer.
-pub fn IAsyncOperation_StorageFolder::release(self : IAsyncOperation_StorageFolder) -> Unit {
+pub fn IAsyncOperation_StorageFolder::release(
+  self : IAsyncOperation_StorageFolder,
+) -> Unit {
   ignore(self.0.release())
 }
 
@@ -5605,7 +7931,10 @@ pub fn IAsyncOperation_StorageFolder::release(self : IAsyncOperation_StorageFold
 /// `IAsyncOperation`1::put_Completed` [propput] (vtable slot 6).
 /// Gets or sets the method that handles the operation completed notification.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncoperation-1.completed>
-pub fn IAsyncOperation_StorageFolder::set_completed(self : IAsyncOperation_StorageFolder, handler : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IAsyncOperation_StorageFolder::set_completed(
+  self : IAsyncOperation_StorageFolder,
+  handler : @Win32Runtime.ComPtr,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_hr = self.0.call1(6, handler.raw())
   @Win32Runtime.check_hresult(w_hr)
@@ -5615,7 +7944,9 @@ pub fn IAsyncOperation_StorageFolder::set_completed(self : IAsyncOperation_Stora
 /// `IAsyncOperation`1::get_Completed` [propget] (vtable slot 7).
 /// Gets or sets the method that handles the operation completed notification.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncoperation-1.completed>
-pub fn IAsyncOperation_StorageFolder::completed(self : IAsyncOperation_StorageFolder) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
+pub fn IAsyncOperation_StorageFolder::completed(
+  self : IAsyncOperation_StorageFolder,
+) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -5626,14 +7957,19 @@ pub fn IAsyncOperation_StorageFolder::completed(self : IAsyncOperation_StorageFo
 /// IID of the `Windows.Foundation.AsyncOperationCompletedHandler`1` instance returned by `completed`
 /// (signature `pinterface({fcdcf02c-e5d8-4478-915a-4d90b74b83a5};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))`).
 pub fn IAsyncOperation_StorageFolder::completed_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL),
+    ["rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"],
+  )
 }
 
 ///|
 /// `IAsyncOperation`1::GetResults` (vtable slot 8).
 /// Returns the results of the operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncoperation-1.getresults>
-pub fn IAsyncOperation_StorageFolder::get_results(self : IAsyncOperation_StorageFolder) -> IStorageFolder raise @Win32Runtime.Win32Failure {
+pub fn IAsyncOperation_StorageFolder::get_results(
+  self : IAsyncOperation_StorageFolder,
+) -> IStorageFolder raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -5656,7 +7992,10 @@ pub struct IVector_String(@Win32Runtime.ComPtr)
 ///|
 /// IID of `IVector`1`.
 pub fn IVector_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL),
+    ["string"],
+  )
 }
 
 ///|
@@ -5667,14 +8006,18 @@ pub fn IVector_String::from_com(ptr : @Win32Runtime.ComPtr) -> IVector_String {
 
 ///|
 /// Adopt an owned pointer that already is a `IVector`1` (`IsComInterface` alias).
-pub fn IVector_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVector_String {
+pub fn IVector_String::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IVector_String {
   IVector_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IVector`1` (new reference; `obj` stays owned
 /// by the caller).
-pub fn IVector_String::query(obj : @Win32Runtime.ComPtr) -> IVector_String raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IVector_String raise @Win32Runtime.Win32Failure {
   IVector_String(obj.query_interface(IVector_String::iid()))
 }
 
@@ -5686,63 +8029,76 @@ pub fn IVector_String::as_com(self : IVector_String) -> @Win32Runtime.ComPtr {
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
-pub fn IVector_String::as_com_ptr(self : IVector_String) -> @Win32Runtime.ComPtr {
+pub fn IVector_String::as_com_ptr(
+  self : IVector_String,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IVector_String with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IVector_String with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVector_String with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IVector_String with fn com_iid(_) {
   IVector_String::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IVector_String with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IVector_String with fn com_from_ptr(p) {
   IVector_String::from_com(p)
 }
 
 ///|
 #deprecated("use IVector_String::iid / IVector_String::from_com")
-pub extend IVector_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IVector_String with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVector_String with iid() {
+pub impl @Win32Runtime.IsComInterface for IVector_String with fn iid() {
   IVector_String::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVector_String with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IVector_String with fn from_com_ptr(p) {
   IVector_String::from_com(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IVector_String with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IVector_String with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IVector_String`
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
-pub fn[T : @Win32Runtime.AsComPtr] IVector_String::cast(x : T) -> IVector_String? {
-  try Some(IVector_String::query(x.as_com_ptr())) catch {
+pub fn[T : @Win32Runtime.AsComPtr] IVector_String::cast(
+  x : T,
+) -> IVector_String? {
+  Some(IVector_String::query(x.as_com_ptr())) catch {
     _ => None
   }
 }
 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IVector_String::query_as(self : IVector_String) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::query_as(
+  self : IVector_String,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IVector_String::cast_as(self : IVector_String) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::cast_as(
+  self : IVector_String,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -5758,9 +8114,16 @@ pub fn IVector_String::release(self : IVector_String) -> Unit {
 /// Returns the item at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getat>
 #alias("_[_]")
-pub fn IVector_String::get_at(self : IVector_String, index : UInt) -> String raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::get_at(
+  self : IVector_String,
+  index : UInt32,
+) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(
+    6,
+    index.to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -5769,7 +8132,9 @@ pub fn IVector_String::get_at(self : IVector_String, index : UInt) -> String rai
 /// `IVector`1::get_Size` [propget] (vtable slot 7).
 /// Gets the number of items in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.size>
-pub fn IVector_String::size(self : IVector_String) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::size(
+  self : IVector_String,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -5780,7 +8145,9 @@ pub fn IVector_String::size(self : IVector_String) -> UInt raise @Win32Runtime.W
 /// `IVector`1::GetView` (vtable slot 8).
 /// Returns an immutable view of the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getview>
-pub fn IVector_String::get_view(self : IVector_String) -> IVectorView_String raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::get_view(
+  self : IVector_String,
+) -> IVectorView_String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -5791,22 +8158,37 @@ pub fn IVector_String::get_view(self : IVector_String) -> IVectorView_String rai
 /// IID of the `Windows.Foundation.Collections.IVectorView`1` instance returned by `get_view`
 /// (signature `pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};string)`).
 pub fn IVector_String::get_view_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(
+    winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL),
+    ["string"],
+  )
 }
 
 ///|
 /// `IVector`1::IndexOf` (vtable slot 9).
 /// Retrieves the index of a specified item in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.indexof>
-pub fn IVector_String::index_of(self : IVector_String, value : String) -> UInt? raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::index_of(
+  self : IVector_String,
+  value : String,
+) -> UInt32? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call3(9, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(
+    9,
+    w_h0.raw_ptr(),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+    @Win32Runtime.fixed_bytes_ptr(w_out1),
+  )
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
-  if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
+  if w_out1[0] != b'\x00' {
+    Some(w_r0)
+  } else {
+    None
+  }
 }
 
 ///|
@@ -5814,7 +8196,11 @@ pub fn IVector_String::index_of(self : IVector_String, value : String) -> UInt? 
 /// Sets the value at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.setat>
 #alias("_[_]=_")
-pub fn IVector_String::set_at(self : IVector_String, index : UInt, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::set_at(
+  self : IVector_String,
+  index : UInt32,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h1 = @Win32Runtime.HString::from_string(value)
   defer w_h1.delete()
   let w_hr = self.0.call2(10, index.to_uint64(), w_h1.raw_ptr())
@@ -5825,7 +8211,11 @@ pub fn IVector_String::set_at(self : IVector_String, index : UInt, value : Strin
 /// `IVector`1::InsertAt` (vtable slot 11).
 /// Inserts an item at a specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.insertat>
-pub fn IVector_String::insert_at(self : IVector_String, index : UInt, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::insert_at(
+  self : IVector_String,
+  index : UInt32,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h1 = @Win32Runtime.HString::from_string(value)
   defer w_h1.delete()
   let w_hr = self.0.call2(11, index.to_uint64(), w_h1.raw_ptr())
@@ -5836,7 +8226,10 @@ pub fn IVector_String::insert_at(self : IVector_String, index : UInt, value : St
 /// `IVector`1::RemoveAt` (vtable slot 12).
 /// Removes the item at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeat>
-pub fn IVector_String::remove_at(self : IVector_String, index : UInt) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::remove_at(
+  self : IVector_String,
+  index : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call1(12, index.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -5845,7 +8238,10 @@ pub fn IVector_String::remove_at(self : IVector_String, index : UInt) -> Unit ra
 /// `IVector`1::Append` (vtable slot 13).
 /// Appends an item to the end of the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.append>
-pub fn IVector_String::append(self : IVector_String, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::append(
+  self : IVector_String,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_hr = self.0.call1(13, w_h0.raw_ptr())
@@ -5856,7 +8252,9 @@ pub fn IVector_String::append(self : IVector_String, value : String) -> Unit rai
 /// `IVector`1::RemoveAtEnd` (vtable slot 14).
 /// Removes the last item from the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeatend>
-pub fn IVector_String::remove_at_end(self : IVector_String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::remove_at_end(
+  self : IVector_String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call0(14)
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -5865,7 +8263,9 @@ pub fn IVector_String::remove_at_end(self : IVector_String) -> Unit raise @Win32
 /// `IVector`1::Clear` (vtable slot 15).
 /// Removes all items from the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.clear>
-pub fn IVector_String::clear(self : IVector_String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::clear(
+  self : IVector_String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.0.call0(15)
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -5874,13 +8274,25 @@ pub fn IVector_String::clear(self : IVector_String) -> Unit raise @Win32Runtime.
 /// `IVector`1::GetMany` (vtable slot 16).
 /// Gets a collection of items from the vector beginning at the given index.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getmany>
-pub fn IVector_String::get_many(self : IVector_String, start_index : UInt, items : Array[String]) -> UInt raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::get_many(
+  self : IVector_String,
+  start_index : UInt32,
+  items : Array[String],
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.0.call4(16, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(
+    16,
+    start_index.to_uint64(),
+    items.length().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_f1),
+    @Win32Runtime.fixed_bytes_ptr(w_out0),
+  )
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
-    items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8))
+    items[w_i] = winrt_take_string(
+      @Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8),
+    )
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -5889,7 +8301,10 @@ pub fn IVector_String::get_many(self : IVector_String, start_index : UInt, items
 /// `IVector`1::ReplaceAll` (vtable slot 17).
 /// Replaces all the items in the vector with the specified items.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.replaceall>
-pub fn IVector_String::replace_all(self : IVector_String, items : ArrayView[String]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::replace_all(
+  self : IVector_String,
+  items : ArrayView[String],
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hs0 : Array[@Win32Runtime.HString] = []
   defer w_hs0.each(h => h.delete())
   let w_a0 = FixedArray::make(items.length() * 8, b'\x00')
@@ -5899,13 +8314,19 @@ pub fn IVector_String::replace_all(self : IVector_String, items : ArrayView[Stri
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_h.raw_ptr())
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
-  let w_hr = self.0.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))
+  let w_hr = self.0.call2(
+    17,
+    items.length().reinterpret_as_uint().to_uint64(),
+    @Win32Runtime.fixed_bytes_ptr(w_a0),
+  )
   @Win32Runtime.check_hresult(w_hr)
 }
 
 ///|
 /// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.
-pub fn IVector_String::to_array(self : IVector_String) -> Array[String] raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::to_array(
+  self : IVector_String,
+) -> Array[String] raise @Win32Runtime.Win32Failure {
   let w_n = self.size().reinterpret_as_int()
   let w_items : Array[String] = Array(capacity=w_n)
   for w_i in 0..<w_n {
@@ -5916,7 +8337,9 @@ pub fn IVector_String::to_array(self : IVector_String) -> Array[String] raise @W
 
 ///|
 /// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).
-pub fn IVector_String::iter(self : IVector_String) -> Iter[String] raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::iter(
+  self : IVector_String,
+) -> Iter[String] raise @Win32Runtime.Win32Failure {
   self.to_array().iter()
 }
 
@@ -5941,7 +8364,9 @@ pub const FILE_IO_SIG : String = "rc(Windows.Storage.FileIO;)"
 ///|
 /// `FileIO` statics (`IFileIOStatics`, via RoGetActivationFactory).
 pub fn file_io_statics() -> IFileIOStatics raise @Win32Runtime.Win32Failure {
-  IFileIOStatics::from_com(@Roapi.ro_get_activation_factory(FILE_IO_CLASS, IFileIOStatics::iid()))
+  IFileIOStatics::from_com(
+    @Roapi.ro_get_activation_factory(FILE_IO_CLASS, IFileIOStatics::iid()),
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -5962,7 +8387,9 @@ pub const PATH_IO_SIG : String = "rc(Windows.Storage.PathIO;)"
 ///|
 /// `PathIO` statics (`IPathIOStatics`, via RoGetActivationFactory).
 pub fn path_io_statics() -> IPathIOStatics raise @Win32Runtime.Win32Failure {
-  IPathIOStatics::from_com(@Roapi.ro_get_activation_factory(PATH_IO_CLASS, IPathIOStatics::iid()))
+  IPathIOStatics::from_com(
+    @Roapi.ro_get_activation_factory(PATH_IO_CLASS, IPathIOStatics::iid()),
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -5990,20 +8417,37 @@ pub fn storage_file_default_iid() -> @Win32Runtime.Guid {
 /// `StorageFile` statics (`IStorageFileStatics2`, via RoGetActivationFactory).
 /// Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 pub fn storage_file_statics2() -> IStorageFileStatics2 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.require_api_contract("Windows.Foundation.UniversalApiContract", 10, 19041, api="Windows.Storage.IStorageFileStatics2")
-  IStorageFileStatics2::from_com(@Roapi.ro_get_activation_factory(STORAGE_FILE_CLASS, IStorageFileStatics2::iid()))
+  @Win32Runtime.require_api_contract(
+    "Windows.Foundation.UniversalApiContract",
+    10,
+    19041,
+    api="Windows.Storage.IStorageFileStatics2",
+  )
+  IStorageFileStatics2::from_com(
+    @Roapi.ro_get_activation_factory(
+      STORAGE_FILE_CLASS,
+      IStorageFileStatics2::iid(),
+    ),
+  )
 }
 
 ///|
 /// Whether `storage_file_statics2` is available on the running Windows.
 pub fn storage_file_statics2_available() -> Bool {
-  @Win32Runtime.api_contract_present("Windows.Foundation.UniversalApiContract", 10)
+  @Win32Runtime.api_contract_present(
+    "Windows.Foundation.UniversalApiContract", 10,
+  )
 }
 
 ///|
 /// `StorageFile` statics (`IStorageFileStatics`, via RoGetActivationFactory).
 pub fn storage_file_statics() -> IStorageFileStatics raise @Win32Runtime.Win32Failure {
-  IStorageFileStatics::from_com(@Roapi.ro_get_activation_factory(STORAGE_FILE_CLASS, IStorageFileStatics::iid()))
+  IStorageFileStatics::from_com(
+    @Roapi.ro_get_activation_factory(
+      STORAGE_FILE_CLASS,
+      IStorageFileStatics::iid(),
+    ),
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -6031,20 +8475,37 @@ pub fn storage_folder_default_iid() -> @Win32Runtime.Guid {
 /// `StorageFolder` statics (`IStorageFolderStatics2`, via RoGetActivationFactory).
 /// Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 pub fn storage_folder_statics2() -> IStorageFolderStatics2 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.require_api_contract("Windows.Foundation.UniversalApiContract", 10, 19041, api="Windows.Storage.IStorageFolderStatics2")
-  IStorageFolderStatics2::from_com(@Roapi.ro_get_activation_factory(STORAGE_FOLDER_CLASS, IStorageFolderStatics2::iid()))
+  @Win32Runtime.require_api_contract(
+    "Windows.Foundation.UniversalApiContract",
+    10,
+    19041,
+    api="Windows.Storage.IStorageFolderStatics2",
+  )
+  IStorageFolderStatics2::from_com(
+    @Roapi.ro_get_activation_factory(
+      STORAGE_FOLDER_CLASS,
+      IStorageFolderStatics2::iid(),
+    ),
+  )
 }
 
 ///|
 /// Whether `storage_folder_statics2` is available on the running Windows.
 pub fn storage_folder_statics2_available() -> Bool {
-  @Win32Runtime.api_contract_present("Windows.Foundation.UniversalApiContract", 10)
+  @Win32Runtime.api_contract_present(
+    "Windows.Foundation.UniversalApiContract", 10,
+  )
 }
 
 ///|
 /// `StorageFolder` statics (`IStorageFolderStatics`, via RoGetActivationFactory).
 pub fn storage_folder_statics() -> IStorageFolderStatics raise @Win32Runtime.Win32Failure {
-  IStorageFolderStatics::from_com(@Roapi.ro_get_activation_factory(STORAGE_FOLDER_CLASS, IStorageFolderStatics::iid()))
+  IStorageFolderStatics::from_com(
+    @Roapi.ro_get_activation_factory(
+      STORAGE_FOLDER_CLASS,
+      IStorageFolderStatics::iid(),
+    ),
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -6079,7 +8540,12 @@ pub fn query_options_new() -> IQueryOptions raise @Win32Runtime.Win32Failure {
 ///|
 /// `QueryOptions` activation factory (`IQueryOptionsFactory`, via RoGetActivationFactory).
 pub fn query_options_factory() -> IQueryOptionsFactory raise @Win32Runtime.Win32Failure {
-  IQueryOptionsFactory::from_com(@Roapi.ro_get_activation_factory(QUERY_OPTIONS_CLASS, IQueryOptionsFactory::iid()))
+  IQueryOptionsFactory::from_com(
+    @Roapi.ro_get_activation_factory(
+      QUERY_OPTIONS_CLASS,
+      IQueryOptionsFactory::iid(),
+    ),
+  )
 }
 
 // ---------------------------------------------------------------------------

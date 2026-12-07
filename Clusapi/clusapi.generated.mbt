@@ -9,51 +9,63 @@ pub const WIN32_PACKAGE : String = "Clusapi"
 /// `sizeof(CLUSTERVERSIONINFO)` (x64 bytes).
 /// Describes information about the version of the Cluster service installed locally on a node.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/ns-clusapi-clusterversioninfo>
-pub const SIZEOF_CLUSTERVERSIONINFO : Int = 284
+pub const SIZEOF_CLUSTERVERSIONINFO : Int32 = 284
 
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, dwVersionInfoSize)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_dwVersionInfoSize : Int = 0
+pub const OFF_CLUSTERVERSIONINFO_dwVersionInfoSize : Int32 = 0
+
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, MajorVersion)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_MajorVersion : Int = 4
+pub const OFF_CLUSTERVERSIONINFO_MajorVersion : Int32 = 4
+
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, MinorVersion)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_MinorVersion : Int = 6
+pub const OFF_CLUSTERVERSIONINFO_MinorVersion : Int32 = 6
+
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, BuildNumber)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_BuildNumber : Int = 8
+pub const OFF_CLUSTERVERSIONINFO_BuildNumber : Int32 = 8
+
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, szVendorId)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_szVendorId : Int = 10
+pub const OFF_CLUSTERVERSIONINFO_szVendorId : Int32 = 10
+
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, szCSDVersion)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_szCSDVersion : Int = 138
+pub const OFF_CLUSTERVERSIONINFO_szCSDVersion : Int32 = 138
+
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, dwClusterHighestVersion)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_dwClusterHighestVersion : Int = 268
+pub const OFF_CLUSTERVERSIONINFO_dwClusterHighestVersion : Int32 = 268
+
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, dwClusterLowestVersion)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_dwClusterLowestVersion : Int = 272
+pub const OFF_CLUSTERVERSIONINFO_dwClusterLowestVersion : Int32 = 272
+
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, dwFlags)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_dwFlags : Int = 276
+pub const OFF_CLUSTERVERSIONINFO_dwFlags : Int32 = 276
+
 ///|
 /// `offsetof(CLUSTERVERSIONINFO, dwReserved)` (x64 bytes).
-pub const OFF_CLUSTERVERSIONINFO_dwReserved : Int = 280
+pub const OFF_CLUSTERVERSIONINFO_dwReserved : Int32 = 280
 
 ///|
 /// Fixed inline array length of `CLUSTERVERSIONINFO.szCSDVersion`.
-pub const LEN_CLUSTERVERSIONINFO_szCSDVersion : Int = 64
+pub const LEN_CLUSTERVERSIONINFO_szCSDVersion : Int32 = 64
+
 ///|
 /// Element byte size of `CLUSTERVERSIONINFO.szCSDVersion`.
-pub const ELEM_SIZE_CLUSTERVERSIONINFO_szCSDVersion : Int = 2
+pub const ELEM_SIZE_CLUSTERVERSIONINFO_szCSDVersion : Int32 = 2
+
 ///|
 /// Fixed inline array length of `CLUSTERVERSIONINFO.szVendorId`.
-pub const LEN_CLUSTERVERSIONINFO_szVendorId : Int = 64
+pub const LEN_CLUSTERVERSIONINFO_szVendorId : Int32 = 64
+
 ///|
 /// Element byte size of `CLUSTERVERSIONINFO.szVendorId`.
-pub const ELEM_SIZE_CLUSTERVERSIONINFO_szVendorId : Int = 2
+pub const ELEM_SIZE_CLUSTERVERSIONINFO_szVendorId : Int32 = 2
 
 ///|
 /// Win32 API `CloseCluster` (`CLUSAPI.dll`).
@@ -90,7 +102,11 @@ pub extern "C" fn close_cluster_resource_sys(h_resource : UInt64) -> Int32 = "Cl
 /// - `lpcch_node_name`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclustergroupstate>
 #cfg(platform="windows")
-pub extern "C" fn get_cluster_group_state(h_group : UInt64, lpsz_node_name : UInt64, lpcch_node_name : UInt64) -> Int32 = "GetClusterGroupState"
+pub extern "C" fn get_cluster_group_state(
+  h_group : UInt64,
+  lpsz_node_name : UInt64,
+  lpcch_node_name : UInt64,
+) -> Int32 = "GetClusterGroupState"
 
 ///|
 /// Win32 API `GetClusterInformation` (`CLUSAPI.dll`).
@@ -101,7 +117,12 @@ pub extern "C" fn get_cluster_group_state(h_group : UInt64, lpsz_node_name : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclusterinformation>
 #cfg(platform="windows")
 #borrow(lpcch_cluster_name)
-pub extern "C" fn get_cluster_information(h_cluster : UInt64, lpsz_cluster_name : UInt64, lpcch_cluster_name : Bytes, lp_cluster_info : UInt64) -> UInt32 = "GetClusterInformation"
+pub extern "C" fn get_cluster_information(
+  h_cluster : UInt64,
+  lpsz_cluster_name : UInt64,
+  lpcch_cluster_name : Bytes,
+  lp_cluster_info : UInt64,
+) -> UInt32 = "GetClusterInformation"
 
 ///|
 /// Win32 API `GetClusterNodeState` (`CLUSAPI.dll`).
@@ -119,7 +140,13 @@ pub extern "C" fn get_cluster_node_state(h_node : UInt64) -> Int32 = "GetCluster
 /// - `lpcch_group_name`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclusterresourcestate>
 #cfg(platform="windows")
-pub extern "C" fn get_cluster_resource_state(h_resource : UInt64, lpsz_node_name : UInt64, lpcch_node_name : UInt64, lpsz_group_name : UInt64, lpcch_group_name : UInt64) -> Int32 = "GetClusterResourceState"
+pub extern "C" fn get_cluster_resource_state(
+  h_resource : UInt64,
+  lpsz_node_name : UInt64,
+  lpcch_node_name : UInt64,
+  lpsz_group_name : UInt64,
+  lpcch_group_name : UInt64,
+) -> Int32 = "GetClusterResourceState"
 
 ///|
 /// Win32 API `GetNodeClusterState` (`CLUSAPI.dll`).
@@ -129,7 +156,10 @@ pub extern "C" fn get_cluster_resource_state(h_resource : UInt64, lpsz_node_name
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getnodeclusterstate>
 #cfg(platform="windows")
 #borrow(pdw_cluster_state)
-pub extern "C" fn get_node_cluster_state_sys(lpsz_node_name : UInt64, pdw_cluster_state : Bytes) -> UInt32 = "GetNodeClusterState"
+pub extern "C" fn get_node_cluster_state_sys(
+  lpsz_node_name : UInt64,
+  pdw_cluster_state : Bytes,
+) -> UInt32 = "GetNodeClusterState"
 
 ///|
 /// Win32 API `OfflineClusterGroup` (`CLUSAPI.dll`).
@@ -150,7 +180,10 @@ pub extern "C" fn offline_cluster_resource(h_resource : UInt64) -> UInt32 = "Off
 /// Brings a group online. (OnlineClusterGroup)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-onlineclustergroup>
 #cfg(platform="windows")
-pub extern "C" fn online_cluster_group(h_group : UInt64, h_destination_node : UInt64) -> UInt32 = "OnlineClusterGroup"
+pub extern "C" fn online_cluster_group(
+  h_group : UInt64,
+  h_destination_node : UInt64,
+) -> UInt32 = "OnlineClusterGroup"
 
 ///|
 /// Win32 API `OnlineClusterResource` (`CLUSAPI.dll`).
@@ -173,7 +206,10 @@ pub extern "C" fn open_cluster_sys(lpsz_cluster_name : UInt64) -> UInt64 = "Open
 /// - `lpsz_group_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclustergroup>
 #cfg(platform="windows")
-pub extern "C" fn open_cluster_group_sys(h_cluster : UInt64, lpsz_group_name : UInt64) -> UInt64 = "OpenClusterGroup"
+pub extern "C" fn open_cluster_group_sys(
+  h_cluster : UInt64,
+  lpsz_group_name : UInt64,
+) -> UInt64 = "OpenClusterGroup"
 
 ///|
 /// Win32 API `OpenClusterNode` (`CLUSAPI.dll`).
@@ -181,7 +217,10 @@ pub extern "C" fn open_cluster_group_sys(h_cluster : UInt64, lpsz_group_name : U
 /// - `lpsz_node_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusternode>
 #cfg(platform="windows")
-pub extern "C" fn open_cluster_node_sys(h_cluster : UInt64, lpsz_node_name : UInt64) -> UInt64 = "OpenClusterNode"
+pub extern "C" fn open_cluster_node_sys(
+  h_cluster : UInt64,
+  lpsz_node_name : UInt64,
+) -> UInt64 = "OpenClusterNode"
 
 ///|
 /// Win32 API `OpenClusterResource` (`CLUSAPI.dll`).
@@ -189,7 +228,10 @@ pub extern "C" fn open_cluster_node_sys(h_cluster : UInt64, lpsz_node_name : UIn
 /// - `lpsz_resource_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusterresource>
 #cfg(platform="windows")
-pub extern "C" fn open_cluster_resource_sys(h_cluster : UInt64, lpsz_resource_name : UInt64) -> UInt64 = "OpenClusterResource"
+pub extern "C" fn open_cluster_resource_sys(
+  h_cluster : UInt64,
+  lpsz_resource_name : UInt64,
+) -> UInt64 = "OpenClusterResource"
 
 ///|
 /// `CloseClusterGroup` (`CLUSAPI.dll`), idiomatic form of the raw `close_cluster_group_sys`.
@@ -198,13 +240,17 @@ pub extern "C" fn open_cluster_resource_sys(h_cluster : UInt64, lpsz_resource_na
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclustergroup>
 #cfg(platform="windows")
-pub fn close_cluster_group(group : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_cluster_group(
+  group : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(close_cluster_group_sys(group))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_cluster_group(group : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_cluster_group(
+  group : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(group)
   @Win32Runtime.raise_not_implemented()
 }
@@ -216,13 +262,17 @@ pub fn close_cluster_group(group : UInt64) -> Unit raise @Win32Runtime.Win32Fail
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusternode>
 #cfg(platform="windows")
-pub fn close_cluster_node(node : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_cluster_node(
+  node : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(close_cluster_node_sys(node))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_cluster_node(node : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_cluster_node(
+  node : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(node)
   @Win32Runtime.raise_not_implemented()
 }
@@ -234,13 +284,17 @@ pub fn close_cluster_node(node : UInt64) -> Unit raise @Win32Runtime.Win32Failur
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusterresource>
 #cfg(platform="windows")
-pub fn close_cluster_resource(resource : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_cluster_resource(
+  resource : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(close_cluster_resource_sys(resource))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_cluster_resource(resource : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_cluster_resource(
+  resource : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(resource)
   @Win32Runtime.raise_not_implemented()
 }
@@ -248,7 +302,10 @@ pub fn close_cluster_resource(resource : UInt64) -> Unit raise @Win32Runtime.Win
 ///|
 #cfg(platform="windows")
 #borrow(pdw_cluster_state)
-extern "C" fn get_node_cluster_state_out_ffi(lpsz_node_name : UInt64, pdw_cluster_state : FixedArray[Byte]) -> UInt32 = "GetNodeClusterState"
+extern "C" fn get_node_cluster_state_out_ffi(
+  lpsz_node_name : UInt64,
+  pdw_cluster_state : FixedArray[Byte],
+) -> UInt32 = "GetNodeClusterState"
 
 ///|
 /// `GetNodeClusterState` (`CLUSAPI.dll`), idiomatic form of the raw `get_node_cluster_state_sys`.
@@ -261,7 +318,10 @@ pub fn get_node_cluster_state(node_name? : String) -> (UInt32, UInt32) {
   let node_name_w = node_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(node_name_w)
   let cluster_state_out = FixedArray::make(8, b'\x00')
-  let r = get_node_cluster_state_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(node_name_w), cluster_state_out)
+  let r = get_node_cluster_state_out_ffi(
+    @Win32Runtime.wide_cstr_ptr_opt(node_name_w),
+    cluster_state_out,
+  )
   (r, @Win32Runtime.read_u32_le_fixed(cluster_state_out, 0))
 }
 
@@ -279,15 +339,21 @@ pub fn get_node_cluster_state(node_name? : String) -> (UInt32, UInt32) {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-opencluster>
 #cfg(platform="windows")
-pub fn open_cluster(cluster_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster(
+  cluster_name? : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let cluster_name_w = cluster_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(cluster_name_w)
-  @Win32Runtime.check_win32_handle(open_cluster_sys(@Win32Runtime.wide_cstr_ptr_opt(cluster_name_w)))
+  @Win32Runtime.check_win32_handle(
+    open_cluster_sys(@Win32Runtime.wide_cstr_ptr_opt(cluster_name_w)),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_cluster(cluster_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster(
+  cluster_name? : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(cluster_name)
   @Win32Runtime.raise_not_implemented()
 }
@@ -299,15 +365,23 @@ pub fn open_cluster(cluster_name? : String) -> UInt64 raise @Win32Runtime.Win32F
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclustergroup>
 #cfg(platform="windows")
-pub fn open_cluster_group(cluster : UInt64, group_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster_group(
+  cluster : UInt64,
+  group_name : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let group_name_w = @Win32Runtime.to_wide_cstr(group_name)
   defer @Win32Runtime.keep_alive(group_name_w)
-  @Win32Runtime.check_win32_handle(open_cluster_group_sys(cluster, @Win32Runtime.wide_cstr_ptr(group_name_w)))
+  @Win32Runtime.check_win32_handle(
+    open_cluster_group_sys(cluster, @Win32Runtime.wide_cstr_ptr(group_name_w)),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_cluster_group(cluster : UInt64, group_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster_group(
+  cluster : UInt64,
+  group_name : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(cluster)
   ignore(group_name)
   @Win32Runtime.raise_not_implemented()
@@ -320,15 +394,23 @@ pub fn open_cluster_group(cluster : UInt64, group_name : String) -> UInt64 raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusternode>
 #cfg(platform="windows")
-pub fn open_cluster_node(cluster : UInt64, node_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster_node(
+  cluster : UInt64,
+  node_name : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let node_name_w = @Win32Runtime.to_wide_cstr(node_name)
   defer @Win32Runtime.keep_alive(node_name_w)
-  @Win32Runtime.check_win32_handle(open_cluster_node_sys(cluster, @Win32Runtime.wide_cstr_ptr(node_name_w)))
+  @Win32Runtime.check_win32_handle(
+    open_cluster_node_sys(cluster, @Win32Runtime.wide_cstr_ptr(node_name_w)),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_cluster_node(cluster : UInt64, node_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster_node(
+  cluster : UInt64,
+  node_name : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(cluster)
   ignore(node_name)
   @Win32Runtime.raise_not_implemented()
@@ -341,17 +423,27 @@ pub fn open_cluster_node(cluster : UInt64, node_name : String) -> UInt64 raise @
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusterresource>
 #cfg(platform="windows")
-pub fn open_cluster_resource(cluster : UInt64, resource_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster_resource(
+  cluster : UInt64,
+  resource_name : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let resource_name_w = @Win32Runtime.to_wide_cstr(resource_name)
   defer @Win32Runtime.keep_alive(resource_name_w)
-  @Win32Runtime.check_win32_handle(open_cluster_resource_sys(cluster, @Win32Runtime.wide_cstr_ptr(resource_name_w)))
+  @Win32Runtime.check_win32_handle(
+    open_cluster_resource_sys(
+      cluster,
+      @Win32Runtime.wide_cstr_ptr(resource_name_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_cluster_resource(cluster : UInt64, resource_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster_resource(
+  cluster : UInt64,
+  resource_name : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(cluster)
   ignore(resource_name)
   @Win32Runtime.raise_not_implemented()
 }
-

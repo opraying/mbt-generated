@@ -9,82 +9,103 @@ pub const WIN32_PACKAGE : String = "Mscat"
 /// `sizeof(CATALOG_INFO)` (x64 bytes).
 /// The CATALOG_INFO structure contains the name of a catalog file. This structure is used by the CryptCATCatalogInfoFromContext function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mscat/ns-mscat-catalog_info>
-pub const SIZEOF_CATALOG_INFO : Int = 524
+pub const SIZEOF_CATALOG_INFO : Int32 = 524
+
 ///|
 /// `sizeof(CERT_STRONG_SIGN_PARA)` (x64 bytes).
 /// Contains parameters used to check for strong signatures on certificates, certificate revocation lists (CRLs), online certificate status protocol (OCSP) responses, and PKCS
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_strong_sign_para>
-pub const SIZEOF_CERT_STRONG_SIGN_PARA : Int = 16
+pub const SIZEOF_CERT_STRONG_SIGN_PARA : Int32 = 16
+
 ///|
 /// `sizeof(CRYPTCATMEMBER)` (x64 bytes).
 /// The CRYPTCATMEMBER structure provides information about a catalog member. This structure is used by the CryptCATGetMemberInfo and CryptCATEnumerateAttr functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mscat/ns-mscat-cryptcatmember>
-pub const SIZEOF_CRYPTCATMEMBER : Int = 104
+pub const SIZEOF_CRYPTCATMEMBER : Int32 = 104
 
 ///|
 /// `offsetof(CATALOG_INFO, cbStruct)` (x64 bytes).
-pub const OFF_CATALOG_INFO_cbStruct : Int = 0
+pub const OFF_CATALOG_INFO_cbStruct : Int32 = 0
+
 ///|
 /// `offsetof(CATALOG_INFO, wszCatalogFile)` (x64 bytes).
-pub const OFF_CATALOG_INFO_wszCatalogFile : Int = 4
+pub const OFF_CATALOG_INFO_wszCatalogFile : Int32 = 4
+
 ///|
 /// `offsetof(CERT_STRONG_SIGN_PARA, cbSize)` (x64 bytes).
-pub const OFF_CERT_STRONG_SIGN_PARA_cbSize : Int = 0
+pub const OFF_CERT_STRONG_SIGN_PARA_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(CERT_STRONG_SIGN_PARA, dwInfoChoice)` (x64 bytes).
-pub const OFF_CERT_STRONG_SIGN_PARA_dwInfoChoice : Int = 4
+pub const OFF_CERT_STRONG_SIGN_PARA_dwInfoChoice : Int32 = 4
+
 ///|
 /// `offsetof(CERT_STRONG_SIGN_PARA, Anonymous)` (x64 bytes).
-pub const OFF_CERT_STRONG_SIGN_PARA_Anonymous : Int = 8
+pub const OFF_CERT_STRONG_SIGN_PARA_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(CERT_STRONG_SIGN_PARA, pSerializedInfo)` (x64 bytes).
-pub const OFF_CERT_STRONG_SIGN_PARA_pSerializedInfo : Int = 8
+pub const OFF_CERT_STRONG_SIGN_PARA_pSerializedInfo : Int32 = 8
+
 ///|
 /// `offsetof(CERT_STRONG_SIGN_PARA, pszOID)` (x64 bytes).
-pub const OFF_CERT_STRONG_SIGN_PARA_pszOID : Int = 8
+pub const OFF_CERT_STRONG_SIGN_PARA_pszOID : Int32 = 8
+
 ///|
 /// `offsetof(CERT_STRONG_SIGN_PARA, pvInfo)` (x64 bytes).
-pub const OFF_CERT_STRONG_SIGN_PARA_pvInfo : Int = 8
+pub const OFF_CERT_STRONG_SIGN_PARA_pvInfo : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, cbStruct)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_cbStruct : Int = 0
+pub const OFF_CRYPTCATMEMBER_cbStruct : Int32 = 0
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, pwszReferenceTag)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_pwszReferenceTag : Int = 8
+pub const OFF_CRYPTCATMEMBER_pwszReferenceTag : Int32 = 8
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, pwszFileName)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_pwszFileName : Int = 16
+pub const OFF_CRYPTCATMEMBER_pwszFileName : Int32 = 16
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, gSubjectType)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_gSubjectType : Int = 24
+pub const OFF_CRYPTCATMEMBER_gSubjectType : Int32 = 24
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, fdwMemberFlags)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_fdwMemberFlags : Int = 40
+pub const OFF_CRYPTCATMEMBER_fdwMemberFlags : Int32 = 40
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, pIndirectData)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_pIndirectData : Int = 48
+pub const OFF_CRYPTCATMEMBER_pIndirectData : Int32 = 48
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, dwCertVersion)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_dwCertVersion : Int = 56
+pub const OFF_CRYPTCATMEMBER_dwCertVersion : Int32 = 56
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, dwReserved)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_dwReserved : Int = 60
+pub const OFF_CRYPTCATMEMBER_dwReserved : Int32 = 60
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, hReserved)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_hReserved : Int = 64
+pub const OFF_CRYPTCATMEMBER_hReserved : Int32 = 64
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, sEncodedIndirectData)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_sEncodedIndirectData : Int = 72
+pub const OFF_CRYPTCATMEMBER_sEncodedIndirectData : Int32 = 72
+
 ///|
 /// `offsetof(CRYPTCATMEMBER, sEncodedMemberInfo)` (x64 bytes).
-pub const OFF_CRYPTCATMEMBER_sEncodedMemberInfo : Int = 88
+pub const OFF_CRYPTCATMEMBER_sEncodedMemberInfo : Int32 = 88
 
 ///|
 /// Fixed inline array length of `CATALOG_INFO.wszCatalogFile`.
-pub const LEN_CATALOG_INFO_wszCatalogFile : Int = 260
+pub const LEN_CATALOG_INFO_wszCatalogFile : Int32 = 260
+
 ///|
 /// Element byte size of `CATALOG_INFO.wszCatalogFile`.
-pub const ELEM_SIZE_CATALOG_INFO_wszCatalogFile : Int = 2
+pub const ELEM_SIZE_CATALOG_INFO_wszCatalogFile : Int32 = 2
 
 ///|
 /// Win32 API `CryptCATAdminAcquireContext` (`WINTRUST.dll`).
@@ -94,7 +115,11 @@ pub const ELEM_SIZE_CATALOG_INFO_wszCatalogFile : Int = 2
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminacquirecontext>
 #cfg(platform="windows")
 #borrow(ph_cat_admin)
-pub extern "C" fn crypt_cat_admin_acquire_context(ph_cat_admin : Bytes, pg_subsystem : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminAcquireContext"
+pub extern "C" fn crypt_cat_admin_acquire_context(
+  ph_cat_admin : Bytes,
+  pg_subsystem : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "CryptCATAdminAcquireContext"
 
 ///|
 /// Win32 API `CryptCATAdminAcquireContext2` (`WINTRUST.dll`).
@@ -106,7 +131,13 @@ pub extern "C" fn crypt_cat_admin_acquire_context(ph_cat_admin : Bytes, pg_subsy
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminacquirecontext2>
 #cfg(platform="windows")
 #borrow(ph_cat_admin)
-pub extern "C" fn crypt_cat_admin_acquire_context2(ph_cat_admin : Bytes, pg_subsystem : UInt64, pwsz_hash_algorithm : UInt64, p_strong_hash_policy : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminAcquireContext2"
+pub extern "C" fn crypt_cat_admin_acquire_context2(
+  ph_cat_admin : Bytes,
+  pg_subsystem : UInt64,
+  pwsz_hash_algorithm : UInt64,
+  p_strong_hash_policy : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "CryptCATAdminAcquireContext2"
 
 ///|
 /// Win32 API `CryptCATAdminAddCatalog` (`WINTRUST.dll`).
@@ -115,7 +146,12 @@ pub extern "C" fn crypt_cat_admin_acquire_context2(ph_cat_admin : Bytes, pg_subs
 /// - `pwsz_select_base_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminaddcatalog>
 #cfg(platform="windows")
-pub extern "C" fn crypt_cat_admin_add_catalog(h_cat_admin : Int64, pwsz_catalog_file : UInt64, pwsz_select_base_name : UInt64, dw_flags : UInt32) -> Int64 = "CryptCATAdminAddCatalog"
+pub extern "C" fn crypt_cat_admin_add_catalog(
+  h_cat_admin : Int64,
+  pwsz_catalog_file : UInt64,
+  pwsz_select_base_name : UInt64,
+  dw_flags : UInt32,
+) -> Int64 = "CryptCATAdminAddCatalog"
 
 ///|
 /// Win32 API `CryptCATAdminCalcHashFromFileHandle` (`WINTRUST.dll`).
@@ -125,7 +161,12 @@ pub extern "C" fn crypt_cat_admin_add_catalog(h_cat_admin : Int64, pwsz_catalog_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadmincalchashfromfilehandle>
 #cfg(platform="windows")
 #borrow(pcb_hash)
-pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle(h_file : UInt64, pcb_hash : Bytes, pb_hash : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminCalcHashFromFileHandle"
+pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle(
+  h_file : UInt64,
+  pcb_hash : Bytes,
+  pb_hash : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "CryptCATAdminCalcHashFromFileHandle"
 
 ///|
 /// Win32 API `CryptCATAdminCalcHashFromFileHandle2` (`WINTRUST.dll`).
@@ -135,7 +176,13 @@ pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle(h_file : UInt64, pc
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadmincalchashfromfilehandle2>
 #cfg(platform="windows")
 #borrow(pcb_hash)
-pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle2(h_cat_admin : Int64, h_file : UInt64, pcb_hash : Bytes, pb_hash : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminCalcHashFromFileHandle2"
+pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle2(
+  h_cat_admin : Int64,
+  h_file : UInt64,
+  pcb_hash : Bytes,
+  pb_hash : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "CryptCATAdminCalcHashFromFileHandle2"
 
 ///|
 /// Win32 API `CryptCATAdminEnumCatalogFromHash` (`WINTRUST.dll`).
@@ -144,21 +191,34 @@ pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle2(h_cat_admin : Int6
 /// - `ph_prev_cat_info`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminenumcatalogfromhash>
 #cfg(platform="windows")
-pub extern "C" fn crypt_cat_admin_enum_catalog_from_hash(h_cat_admin : Int64, pb_hash : UInt64, cb_hash : UInt32, dw_flags : UInt32, ph_prev_cat_info : UInt64) -> Int64 = "CryptCATAdminEnumCatalogFromHash"
+pub extern "C" fn crypt_cat_admin_enum_catalog_from_hash(
+  h_cat_admin : Int64,
+  pb_hash : UInt64,
+  cb_hash : UInt32,
+  dw_flags : UInt32,
+  ph_prev_cat_info : UInt64,
+) -> Int64 = "CryptCATAdminEnumCatalogFromHash"
 
 ///|
 /// Win32 API `CryptCATAdminReleaseCatalogContext` (`WINTRUST.dll`).
 /// Releases a handle to a catalog context previously returned by the CryptCATAdminAddCatalog function.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminreleasecatalogcontext>
 #cfg(platform="windows")
-pub extern "C" fn crypt_cat_admin_release_catalog_context(h_cat_admin : Int64, h_cat_info : Int64, dw_flags : UInt32) -> Int32 = "CryptCATAdminReleaseCatalogContext"
+pub extern "C" fn crypt_cat_admin_release_catalog_context(
+  h_cat_admin : Int64,
+  h_cat_info : Int64,
+  dw_flags : UInt32,
+) -> Int32 = "CryptCATAdminReleaseCatalogContext"
 
 ///|
 /// Win32 API `CryptCATAdminReleaseContext` (`WINTRUST.dll`).
 /// Releases the handle previously assigned by the CryptCATAdminAcquireContext function.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminreleasecontext>
 #cfg(platform="windows")
-pub extern "C" fn crypt_cat_admin_release_context(h_cat_admin : Int64, dw_flags : UInt32) -> Int32 = "CryptCATAdminReleaseContext"
+pub extern "C" fn crypt_cat_admin_release_context(
+  h_cat_admin : Int64,
+  dw_flags : UInt32,
+) -> Int32 = "CryptCATAdminReleaseContext"
 
 ///|
 /// Win32 API `CryptCATAdminRemoveCatalog` (`WINTRUST.dll`).
@@ -166,7 +226,11 @@ pub extern "C" fn crypt_cat_admin_release_context(h_cat_admin : Int64, dw_flags 
 /// - `pwsz_catalog_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminremovecatalog>
 #cfg(platform="windows")
-pub extern "C" fn crypt_cat_admin_remove_catalog(h_cat_admin : Int64, pwsz_catalog_file : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminRemoveCatalog"
+pub extern "C" fn crypt_cat_admin_remove_catalog(
+  h_cat_admin : Int64,
+  pwsz_catalog_file : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "CryptCATAdminRemoveCatalog"
 
 ///|
 /// Win32 API `CryptCATAdminResolveCatalogPath` (`WINTRUST.dll`).
@@ -176,7 +240,12 @@ pub extern "C" fn crypt_cat_admin_remove_catalog(h_cat_admin : Int64, pwsz_catal
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminresolvecatalogpath>
 #cfg(platform="windows")
 #borrow(ps_cat_info)
-pub extern "C" fn crypt_cat_admin_resolve_catalog_path(h_cat_admin : Int64, pwsz_catalog_file : UInt64, ps_cat_info : Bytes, dw_flags : UInt32) -> Int32 = "CryptCATAdminResolveCatalogPath"
+pub extern "C" fn crypt_cat_admin_resolve_catalog_path(
+  h_cat_admin : Int64,
+  pwsz_catalog_file : UInt64,
+  ps_cat_info : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "CryptCATAdminResolveCatalogPath"
 
 ///|
 /// Win32 API `CryptCATCatalogInfoFromContext` (`WINTRUST.dll`).
@@ -185,7 +254,11 @@ pub extern "C" fn crypt_cat_admin_resolve_catalog_path(h_cat_admin : Int64, pwsz
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatcataloginfofromcontext>
 #cfg(platform="windows")
 #borrow(ps_cat_info)
-pub extern "C" fn crypt_cat_catalog_info_from_context(h_cat_info : Int64, ps_cat_info : Bytes, dw_flags : UInt32) -> Int32 = "CryptCATCatalogInfoFromContext"
+pub extern "C" fn crypt_cat_catalog_info_from_context(
+  h_cat_info : Int64,
+  ps_cat_info : Bytes,
+  dw_flags : UInt32,
+) -> Int32 = "CryptCATCatalogInfoFromContext"
 
 ///|
 /// Win32 API `CryptCATClose` (`WINTRUST.dll`).
@@ -201,7 +274,10 @@ pub extern "C" fn crypt_cat_close(h_catalog : UInt64) -> Int32 = "CryptCATClose"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatenumeratemember>
 #cfg(platform="windows")
 #borrow(p_prev_member)
-pub extern "C" fn crypt_cat_enumerate_member(h_catalog : UInt64, p_prev_member : Bytes) -> UInt64 = "CryptCATEnumerateMember"
+pub extern "C" fn crypt_cat_enumerate_member(
+  h_catalog : UInt64,
+  p_prev_member : Bytes,
+) -> UInt64 = "CryptCATEnumerateMember"
 
 ///|
 /// Win32 API `CryptCATGetMemberInfo` (`WINTRUST.dll`).
@@ -209,7 +285,10 @@ pub extern "C" fn crypt_cat_enumerate_member(h_catalog : UInt64, p_prev_member :
 /// - `pwsz_reference_tag`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatgetmemberinfo>
 #cfg(platform="windows")
-pub extern "C" fn crypt_cat_get_member_info(h_catalog : UInt64, pwsz_reference_tag : UInt64) -> UInt64 = "CryptCATGetMemberInfo"
+pub extern "C" fn crypt_cat_get_member_info(
+  h_catalog : UInt64,
+  pwsz_reference_tag : UInt64,
+) -> UInt64 = "CryptCATGetMemberInfo"
 
 ///|
 /// Win32 API `CryptCATOpen` (`WINTRUST.dll`).
@@ -217,7 +296,13 @@ pub extern "C" fn crypt_cat_get_member_info(h_catalog : UInt64, pwsz_reference_t
 /// - `pwsz_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatopen>
 #cfg(platform="windows")
-pub extern "C" fn crypt_cat_open(pwsz_file_name : UInt64, fdw_open_flags : UInt32, h_prov : UInt64, dw_public_version : UInt32, dw_encoding_type : UInt32) -> UInt64 = "CryptCATOpen"
+pub extern "C" fn crypt_cat_open(
+  pwsz_file_name : UInt64,
+  fdw_open_flags : UInt32,
+  h_prov : UInt64,
+  dw_public_version : UInt32,
+  dw_encoding_type : UInt32,
+) -> UInt64 = "CryptCATOpen"
 
 ///|
 /// Win32 API `CryptCATPersistStore` (`WINTRUST.dll`).
@@ -225,4 +310,3 @@ pub extern "C" fn crypt_cat_open(pwsz_file_name : UInt64, fdw_open_flags : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatpersiststore>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_persist_store(h_catalog : UInt64) -> Int32 = "CryptCATPersistStore"
-

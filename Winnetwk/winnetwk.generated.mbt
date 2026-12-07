@@ -11,7 +11,11 @@ pub const WIN32_PACKAGE : String = "Winnetwk"
 /// - `lp_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetcancelconnection2a>
 #cfg(platform="windows")
-pub extern "C" fn w_net_cancel_connection2a(lp_name : UInt64, dw_flags : UInt32, f_force : Int32) -> UInt32 = "WNetCancelConnection2A"
+pub extern "C" fn w_net_cancel_connection2a(
+  lp_name : UInt64,
+  dw_flags : UInt32,
+  f_force : Int32,
+) -> UInt32 = "WNetCancelConnection2A"
 
 ///|
 /// Win32 API `WNetCancelConnection2W` (`MPR.dll`).
@@ -19,7 +23,11 @@ pub extern "C" fn w_net_cancel_connection2a(lp_name : UInt64, dw_flags : UInt32,
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetcancelconnection2w>
 #cfg(platform="windows")
-pub extern "C" fn w_net_cancel_connection2w(lp_name : UInt64, dw_flags : UInt32, f_force : Int32) -> UInt32 = "WNetCancelConnection2W"
+pub extern "C" fn w_net_cancel_connection2w(
+  lp_name : UInt64,
+  dw_flags : UInt32,
+  f_force : Int32,
+) -> UInt32 = "WNetCancelConnection2W"
 
 ///|
 /// Win32 API `WNetCancelConnectionA` (`MPR.dll`).
@@ -27,7 +35,10 @@ pub extern "C" fn w_net_cancel_connection2w(lp_name : UInt64, dw_flags : UInt32,
 /// - `lp_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetcancelconnectiona>
 #cfg(platform="windows")
-pub extern "C" fn w_net_cancel_connection_a(lp_name : UInt64, f_force : Int32) -> UInt32 = "WNetCancelConnectionA"
+pub extern "C" fn w_net_cancel_connection_a(
+  lp_name : UInt64,
+  f_force : Int32,
+) -> UInt32 = "WNetCancelConnectionA"
 
 ///|
 /// Win32 API `WNetCancelConnectionW` (`MPR.dll`).
@@ -35,7 +46,10 @@ pub extern "C" fn w_net_cancel_connection_a(lp_name : UInt64, f_force : Int32) -
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetcancelconnectionw>
 #cfg(platform="windows")
-pub extern "C" fn w_net_cancel_connection_w(lp_name : UInt64, f_force : Int32) -> UInt32 = "WNetCancelConnectionW"
+pub extern "C" fn w_net_cancel_connection_w(
+  lp_name : UInt64,
+  f_force : Int32,
+) -> UInt32 = "WNetCancelConnectionW"
 
 ///|
 /// Win32 API `WNetCloseEnum` (`MPR.dll`).
@@ -53,7 +67,11 @@ pub extern "C" fn w_net_close_enum(h_enum : UInt64) -> UInt32 = "WNetCloseEnum"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetgetconnectiona>
 #cfg(platform="windows")
 #borrow(lpn_length)
-pub extern "C" fn w_net_get_connection_a(lp_local_name : UInt64, lp_remote_name : UInt64, lpn_length : Bytes) -> UInt32 = "WNetGetConnectionA"
+pub extern "C" fn w_net_get_connection_a(
+  lp_local_name : UInt64,
+  lp_remote_name : UInt64,
+  lpn_length : Bytes,
+) -> UInt32 = "WNetGetConnectionA"
 
 ///|
 /// Win32 API `WNetGetConnectionW` (`MPR.dll`).
@@ -64,7 +82,11 @@ pub extern "C" fn w_net_get_connection_a(lp_local_name : UInt64, lp_remote_name 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetgetconnectionw>
 #cfg(platform="windows")
 #borrow(lpn_length)
-pub extern "C" fn w_net_get_connection_w(lp_local_name : UInt64, lp_remote_name : UInt64, lpn_length : Bytes) -> UInt32 = "WNetGetConnectionW"
+pub extern "C" fn w_net_get_connection_w(
+  lp_local_name : UInt64,
+  lp_remote_name : UInt64,
+  lpn_length : Bytes,
+) -> UInt32 = "WNetGetConnectionW"
 
 ///|
 /// Win32 API `WNetGetUserA` (`MPR.dll`).
@@ -75,7 +97,11 @@ pub extern "C" fn w_net_get_connection_w(lp_local_name : UInt64, lp_remote_name 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetgetusera>
 #cfg(platform="windows")
 #borrow(lpn_length)
-pub extern "C" fn w_net_get_user_a(lp_name : UInt64, lp_user_name : UInt64, lpn_length : Bytes) -> UInt32 = "WNetGetUserA"
+pub extern "C" fn w_net_get_user_a(
+  lp_name : UInt64,
+  lp_user_name : UInt64,
+  lpn_length : Bytes,
+) -> UInt32 = "WNetGetUserA"
 
 ///|
 /// Win32 API `WNetGetUserW` (`MPR.dll`).
@@ -86,5 +112,8 @@ pub extern "C" fn w_net_get_user_a(lp_name : UInt64, lp_user_name : UInt64, lpn_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetgetuserw>
 #cfg(platform="windows")
 #borrow(lpn_length)
-pub extern "C" fn w_net_get_user_w(lp_name : UInt64, lp_user_name : UInt64, lpn_length : Bytes) -> UInt32 = "WNetGetUserW"
-
+pub extern "C" fn w_net_get_user_w(
+  lp_name : UInt64,
+  lp_user_name : UInt64,
+  lpn_length : Bytes,
+) -> UInt32 = "WNetGetUserW"

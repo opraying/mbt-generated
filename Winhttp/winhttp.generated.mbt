@@ -9,204 +9,268 @@ pub const WIN32_PACKAGE : String = "Winhttp"
 /// `sizeof(URL_COMPONENTS)` (x64 bytes).
 /// The URL_COMPONENTS structure contains the constituent parts of a URL. This structure is used with the WinHttpCrackUrl and WinHttpCreateUrl functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-url_components>
-pub const SIZEOF_URL_COMPONENTS : Int = 104
+pub const SIZEOF_URL_COMPONENTS : Int32 = 104
 
 ///|
 /// `offsetof(URL_COMPONENTS, dwStructSize)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_dwStructSize : Int = 0
+pub const OFF_URL_COMPONENTS_dwStructSize : Int32 = 0
+
 ///|
 /// `offsetof(URL_COMPONENTS, lpszScheme)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_lpszScheme : Int = 8
+pub const OFF_URL_COMPONENTS_lpszScheme : Int32 = 8
+
 ///|
 /// `offsetof(URL_COMPONENTS, dwSchemeLength)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_dwSchemeLength : Int = 16
+pub const OFF_URL_COMPONENTS_dwSchemeLength : Int32 = 16
+
 ///|
 /// `offsetof(URL_COMPONENTS, nScheme)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_nScheme : Int = 20
+pub const OFF_URL_COMPONENTS_nScheme : Int32 = 20
+
 ///|
 /// `offsetof(URL_COMPONENTS, lpszHostName)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_lpszHostName : Int = 24
+pub const OFF_URL_COMPONENTS_lpszHostName : Int32 = 24
+
 ///|
 /// `offsetof(URL_COMPONENTS, dwHostNameLength)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_dwHostNameLength : Int = 32
+pub const OFF_URL_COMPONENTS_dwHostNameLength : Int32 = 32
+
 ///|
 /// `offsetof(URL_COMPONENTS, nPort)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_nPort : Int = 36
+pub const OFF_URL_COMPONENTS_nPort : Int32 = 36
+
 ///|
 /// `offsetof(URL_COMPONENTS, lpszUserName)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_lpszUserName : Int = 40
+pub const OFF_URL_COMPONENTS_lpszUserName : Int32 = 40
+
 ///|
 /// `offsetof(URL_COMPONENTS, dwUserNameLength)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_dwUserNameLength : Int = 48
+pub const OFF_URL_COMPONENTS_dwUserNameLength : Int32 = 48
+
 ///|
 /// `offsetof(URL_COMPONENTS, lpszPassword)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_lpszPassword : Int = 56
+pub const OFF_URL_COMPONENTS_lpszPassword : Int32 = 56
+
 ///|
 /// `offsetof(URL_COMPONENTS, dwPasswordLength)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_dwPasswordLength : Int = 64
+pub const OFF_URL_COMPONENTS_dwPasswordLength : Int32 = 64
+
 ///|
 /// `offsetof(URL_COMPONENTS, lpszUrlPath)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_lpszUrlPath : Int = 72
+pub const OFF_URL_COMPONENTS_lpszUrlPath : Int32 = 72
+
 ///|
 /// `offsetof(URL_COMPONENTS, dwUrlPathLength)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_dwUrlPathLength : Int = 80
+pub const OFF_URL_COMPONENTS_dwUrlPathLength : Int32 = 80
+
 ///|
 /// `offsetof(URL_COMPONENTS, lpszExtraInfo)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_lpszExtraInfo : Int = 88
+pub const OFF_URL_COMPONENTS_lpszExtraInfo : Int32 = 88
+
 ///|
 /// `offsetof(URL_COMPONENTS, dwExtraInfoLength)` (x64 bytes).
-pub const OFF_URL_COMPONENTS_dwExtraInfoLength : Int = 96
+pub const OFF_URL_COMPONENTS_dwExtraInfoLength : Int32 = 96
 
 ///|
 /// Win32 constant `ERROR_WINHTTP_CANNOT_CONNECT`.
 pub const ERROR_WINHTTP_CANNOT_CONNECT : UInt32 = 12029U
+
 ///|
 /// Win32 constant `ERROR_WINHTTP_HEADER_NOT_FOUND`.
 pub const ERROR_WINHTTP_HEADER_NOT_FOUND : UInt32 = 12150U
+
 ///|
 /// Win32 constant `ERROR_WINHTTP_INVALID_SERVER_RESPONSE`.
 pub const ERROR_WINHTTP_INVALID_SERVER_RESPONSE : UInt32 = 12152U
+
 ///|
 /// Win32 constant `ERROR_WINHTTP_INVALID_URL`.
 pub const ERROR_WINHTTP_INVALID_URL : UInt32 = 12005U
+
 ///|
 /// Win32 constant `ERROR_WINHTTP_OPERATION_CANCELLED`.
 pub const ERROR_WINHTTP_OPERATION_CANCELLED : UInt32 = 12017U
+
 ///|
 /// Win32 constant `ERROR_WINHTTP_TIMEOUT`.
 pub const ERROR_WINHTTP_TIMEOUT : UInt32 = 12002U
+
 ///|
 /// Win32 constant `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`.
 pub const ERROR_WINHTTP_UNRECOGNIZED_SCHEME : UInt32 = 12006U
+
 ///|
 /// Win32 constant `INTERNET_DEFAULT_HTTPS_PORT`.
 pub const INTERNET_DEFAULT_HTTPS_PORT : UInt32 = 443U
+
 ///|
 /// Win32 constant `INTERNET_DEFAULT_HTTP_PORT`.
 pub const INTERNET_DEFAULT_HTTP_PORT : UInt32 = 80U
+
 ///|
 /// Win32 constant `WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY`.
 pub const WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY : UInt32 = 4U
+
 ///|
 /// Win32 constant `WINHTTP_ACCESS_TYPE_DEFAULT_PROXY`.
 pub const WINHTTP_ACCESS_TYPE_DEFAULT_PROXY : UInt32 = 0U
+
 ///|
 /// Win32 constant `WINHTTP_ACCESS_TYPE_NAMED_PROXY`.
 pub const WINHTTP_ACCESS_TYPE_NAMED_PROXY : UInt32 = 3U
+
 ///|
 /// Win32 constant `WINHTTP_ACCESS_TYPE_NO_PROXY`.
 pub const WINHTTP_ACCESS_TYPE_NO_PROXY : UInt32 = 1U
+
 ///|
 /// Win32 constant `WINHTTP_ADDREQ_FLAG_ADD`.
 pub const WINHTTP_ADDREQ_FLAG_ADD : UInt32 = 536870912U
+
 ///|
 /// Win32 constant `WINHTTP_ADDREQ_FLAG_REPLACE`.
 pub const WINHTTP_ADDREQ_FLAG_REPLACE : UInt32 = 2147483648U
+
 ///|
 /// Win32 constant `WINHTTP_DISABLE_COOKIES`.
 pub const WINHTTP_DISABLE_COOKIES : UInt32 = 1U
+
 ///|
 /// Win32 constant `WINHTTP_FLAG_REFRESH`.
 pub const WINHTTP_FLAG_REFRESH : UInt32 = 256U
+
 ///|
 /// Win32 constant `WINHTTP_FLAG_SECURE`.
 pub const WINHTTP_FLAG_SECURE : UInt32 = 8388608U
+
 ///|
 /// Win32 constant `WINHTTP_OPTION_DISABLE_FEATURE`.
 pub const WINHTTP_OPTION_DISABLE_FEATURE : UInt32 = 63U
+
 ///|
 /// Win32 constant `WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET`.
 pub const WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET : UInt32 = 114U
+
 ///|
 /// Win32 constant `WINHTTP_OPTION_WEB_SOCKET_CLOSE_TIMEOUT`.
 pub const WINHTTP_OPTION_WEB_SOCKET_CLOSE_TIMEOUT : UInt32 = 115U
+
 ///|
 /// Win32 constant `WINHTTP_OPTION_WEB_SOCKET_KEEPALIVE_INTERVAL`.
 pub const WINHTTP_OPTION_WEB_SOCKET_KEEPALIVE_INTERVAL : UInt32 = 116U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_CONTENT_LENGTH`.
 pub const WINHTTP_QUERY_CONTENT_LENGTH : UInt32 = 5U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_CONTENT_TYPE`.
 pub const WINHTTP_QUERY_CONTENT_TYPE : UInt32 = 1U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_CUSTOM`.
 pub const WINHTTP_QUERY_CUSTOM : UInt32 = 65535U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_FLAG_NUMBER`.
 pub const WINHTTP_QUERY_FLAG_NUMBER : UInt32 = 536870912U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_FLAG_REQUEST_HEADERS`.
 pub const WINHTTP_QUERY_FLAG_REQUEST_HEADERS : UInt32 = 2147483648U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_LOCATION`.
 pub const WINHTTP_QUERY_LOCATION : UInt32 = 33U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_RAW_HEADERS`.
 pub const WINHTTP_QUERY_RAW_HEADERS : UInt32 = 21U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_RAW_HEADERS_CRLF`.
 pub const WINHTTP_QUERY_RAW_HEADERS_CRLF : UInt32 = 22U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_SERVER`.
 pub const WINHTTP_QUERY_SERVER : UInt32 = 37U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_STATUS_CODE`.
 pub const WINHTTP_QUERY_STATUS_CODE : UInt32 = 19U
+
 ///|
 /// Win32 constant `WINHTTP_QUERY_STATUS_TEXT`.
 pub const WINHTTP_QUERY_STATUS_TEXT : UInt32 = 20U
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_ABORTED_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_ABORTED_CLOSE_STATUS : Int32 = 1006
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_BINARY_FRAGMENT_BUFFER_TYPE`.
 pub const WINHTTP_WEB_SOCKET_BINARY_FRAGMENT_BUFFER_TYPE : Int32 = 1
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE`.
 pub const WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE : Int32 = 0
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE`.
 pub const WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE : Int32 = 4
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_EMPTY_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_EMPTY_CLOSE_STATUS : Int32 = 1005
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_ENDPOINT_TERMINATED_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_ENDPOINT_TERMINATED_CLOSE_STATUS : Int32 = 1001
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS : Int32 = 1003
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS : Int32 = 1007
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH`.
 pub const WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH : UInt32 = 123U
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS : Int32 = 1009
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS : Int32 = 1008
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS : Int32 = 1002
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS : Int32 = 1015
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS : Int32 = 1011
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS : Int32 = 1000
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS`.
 pub const WINHTTP_WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS : Int32 = 1010
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_UTF8_FRAGMENT_BUFFER_TYPE`.
 pub const WINHTTP_WEB_SOCKET_UTF8_FRAGMENT_BUFFER_TYPE : Int32 = 3
+
 ///|
 /// Win32 constant `WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE`.
 pub const WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE : Int32 = 2
@@ -218,7 +282,12 @@ pub const WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE : Int32 = 2
 /// - `lpsz_headers`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpaddrequestheaders>
 #cfg(platform="windows")
-pub extern "C" fn win_http_add_request_headers(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_modifiers : UInt32) -> Int32 = "WinHttpAddRequestHeaders"
+pub extern "C" fn win_http_add_request_headers(
+  h_request : UInt64,
+  lpsz_headers : UInt64,
+  dw_headers_length : UInt32,
+  dw_modifiers : UInt32,
+) -> Int32 = "WinHttpAddRequestHeaders"
 
 ///|
 /// Win32 API `WinHttpCheckPlatform` (`WINHTTP.dll`).
@@ -242,7 +311,12 @@ pub extern "C" fn win_http_close_handle(h_internet : UInt64) -> Int32 = "WinHttp
 /// - `pswz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpconnect>
 #cfg(platform="windows")
-pub extern "C" fn win_http_connect(h_session : UInt64, pswz_server_name : UInt64, n_server_port : UInt16, dw_reserved : UInt32) -> UInt64 = "WinHttpConnect"
+pub extern "C" fn win_http_connect(
+  h_session : UInt64,
+  pswz_server_name : UInt64,
+  n_server_port : UInt16,
+  dw_reserved : UInt32,
+) -> UInt64 = "WinHttpConnect"
 
 ///|
 /// Win32 API `WinHttpCrackUrl` (`WINHTTP.dll`).
@@ -252,7 +326,12 @@ pub extern "C" fn win_http_connect(h_session : UInt64, pswz_server_name : UInt64
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpcrackurl>
 #cfg(platform="windows")
 #borrow(lp_url_components)
-pub extern "C" fn win_http_crack_url(pwsz_url : UInt64, dw_url_length : UInt32, dw_flags : UInt32, lp_url_components : Bytes) -> Int32 = "WinHttpCrackUrl"
+pub extern "C" fn win_http_crack_url(
+  pwsz_url : UInt64,
+  dw_url_length : UInt32,
+  dw_flags : UInt32,
+  lp_url_components : Bytes,
+) -> Int32 = "WinHttpCrackUrl"
 
 ///|
 /// Win32 API `WinHttpOpen` (`WINHTTP.dll`).
@@ -262,7 +341,13 @@ pub extern "C" fn win_http_crack_url(pwsz_url : UInt64, dw_url_length : UInt32, 
 /// - `psz_proxy_bypass_w`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpopen>
 #cfg(platform="windows")
-pub extern "C" fn win_http_open(psz_agent_w : UInt64, dw_access_type : UInt32, psz_proxy_w : UInt64, psz_proxy_bypass_w : UInt64, dw_flags : UInt32) -> UInt64 = "WinHttpOpen"
+pub extern "C" fn win_http_open(
+  psz_agent_w : UInt64,
+  dw_access_type : UInt32,
+  psz_proxy_w : UInt64,
+  psz_proxy_bypass_w : UInt64,
+  dw_flags : UInt32,
+) -> UInt64 = "WinHttpOpen"
 
 ///|
 /// Win32 API `WinHttpOpenRequest` (`WINHTTP.dll`).
@@ -276,7 +361,15 @@ pub extern "C" fn win_http_open(psz_agent_w : UInt64, dw_access_type : UInt32, p
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpopenrequest>
 #cfg(platform="windows")
 #borrow(ppwsz_accept_types)
-pub extern "C" fn win_http_open_request(h_connect : UInt64, pwsz_verb : UInt64, pwsz_object_name : UInt64, pwsz_version : UInt64, pwsz_referrer : UInt64, ppwsz_accept_types : Bytes, dw_flags : UInt32) -> UInt64 = "WinHttpOpenRequest"
+pub extern "C" fn win_http_open_request(
+  h_connect : UInt64,
+  pwsz_verb : UInt64,
+  pwsz_object_name : UInt64,
+  pwsz_version : UInt64,
+  pwsz_referrer : UInt64,
+  ppwsz_accept_types : Bytes,
+  dw_flags : UInt32,
+) -> UInt64 = "WinHttpOpenRequest"
 
 ///|
 /// Win32 API `WinHttpQueryDataAvailable` (`WINHTTP.dll`).
@@ -287,7 +380,10 @@ pub extern "C" fn win_http_open_request(h_connect : UInt64, pwsz_verb : UInt64, 
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_available)
-pub extern "C" fn win_http_query_data_available(h_request : UInt64, lpdw_number_of_bytes_available : Bytes) -> Int32 = "win32_nogil_Winhttp_WinHttpQueryDataAvailable"
+pub extern "C" fn win_http_query_data_available(
+  h_request : UInt64,
+  lpdw_number_of_bytes_available : Bytes,
+) -> Int32 = "win32_nogil_Winhttp_WinHttpQueryDataAvailable"
 
 ///|
 /// Win32 API `WinHttpQueryHeaders` (`WINHTTP.dll`).
@@ -300,7 +396,14 @@ pub extern "C" fn win_http_query_data_available(h_request : UInt64, lpdw_number_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpqueryheaders>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length, lpdw_index)
-pub extern "C" fn win_http_query_headers(h_request : UInt64, dw_info_level : UInt32, pwsz_name : UInt64, lp_buffer : UInt64, lpdw_buffer_length : Bytes, lpdw_index : Bytes) -> Int32 = "WinHttpQueryHeaders"
+pub extern "C" fn win_http_query_headers(
+  h_request : UInt64,
+  dw_info_level : UInt32,
+  pwsz_name : UInt64,
+  lp_buffer : UInt64,
+  lpdw_buffer_length : Bytes,
+  lpdw_index : Bytes,
+) -> Int32 = "WinHttpQueryHeaders"
 
 ///|
 /// Win32 API `WinHttpQueryOption` (`WINHTTP.dll`).
@@ -311,7 +414,12 @@ pub extern "C" fn win_http_query_headers(h_request : UInt64, dw_info_level : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpqueryoption>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
-pub extern "C" fn win_http_query_option(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, lpdw_buffer_length : Bytes) -> Int32 = "WinHttpQueryOption"
+pub extern "C" fn win_http_query_option(
+  h_internet : UInt64,
+  dw_option : UInt32,
+  lp_buffer : UInt64,
+  lpdw_buffer_length : Bytes,
+) -> Int32 = "WinHttpQueryOption"
 
 ///|
 /// Win32 API `WinHttpReadData` (`WINHTTP.dll`).
@@ -323,7 +431,12 @@ pub extern "C" fn win_http_query_option(h_internet : UInt64, dw_option : UInt32,
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_read)
-pub extern "C" fn win_http_read_data(h_request : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read : UInt32, lpdw_number_of_bytes_read : Bytes) -> Int32 = "win32_nogil_Winhttp_WinHttpReadData"
+pub extern "C" fn win_http_read_data(
+  h_request : UInt64,
+  lp_buffer : UInt64,
+  dw_number_of_bytes_to_read : UInt32,
+  lpdw_number_of_bytes_read : Bytes,
+) -> Int32 = "win32_nogil_Winhttp_WinHttpReadData"
 
 ///|
 /// Win32 API `WinHttpReceiveResponse` (`WINHTTP.dll`).
@@ -333,7 +446,10 @@ pub extern "C" fn win_http_read_data(h_request : UInt64, lp_buffer : UInt64, dw_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpreceiveresponse>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn win_http_receive_response(h_request : UInt64, lp_reserved : UInt64) -> Int32 = "win32_nogil_Winhttp_WinHttpReceiveResponse"
+pub extern "C" fn win_http_receive_response(
+  h_request : UInt64,
+  lp_reserved : UInt64,
+) -> Int32 = "win32_nogil_Winhttp_WinHttpReceiveResponse"
 
 ///|
 /// Win32 API `WinHttpSendRequest` (`WINHTTP.dll`).
@@ -344,7 +460,15 @@ pub extern "C" fn win_http_receive_response(h_request : UInt64, lp_reserved : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsendrequest>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn win_http_send_request(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, lp_optional : UInt64, dw_optional_length : UInt32, dw_total_length : UInt32, dw_context : UInt64) -> Int32 = "win32_nogil_Winhttp_WinHttpSendRequest"
+pub extern "C" fn win_http_send_request(
+  h_request : UInt64,
+  lpsz_headers : UInt64,
+  dw_headers_length : UInt32,
+  lp_optional : UInt64,
+  dw_optional_length : UInt32,
+  dw_total_length : UInt32,
+  dw_context : UInt64,
+) -> Int32 = "win32_nogil_Winhttp_WinHttpSendRequest"
 
 ///|
 /// Win32 API `WinHttpSetOption` (`WINHTTP.dll`).
@@ -353,7 +477,12 @@ pub extern "C" fn win_http_send_request(h_request : UInt64, lpsz_headers : UInt6
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsetoption>
 #cfg(platform="windows")
-pub extern "C" fn win_http_set_option(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, dw_buffer_length : UInt32) -> Int32 = "WinHttpSetOption"
+pub extern "C" fn win_http_set_option(
+  h_internet : UInt64,
+  dw_option : UInt32,
+  lp_buffer : UInt64,
+  dw_buffer_length : UInt32,
+) -> Int32 = "WinHttpSetOption"
 
 ///|
 /// Win32 API `WinHttpSetTimeouts` (`WINHTTP.dll`).
@@ -361,7 +490,13 @@ pub extern "C" fn win_http_set_option(h_internet : UInt64, dw_option : UInt32, l
 /// - `h_internet`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsettimeouts>
 #cfg(platform="windows")
-pub extern "C" fn win_http_set_timeouts(h_internet : UInt64, n_resolve_timeout : Int32, n_connect_timeout : Int32, n_send_timeout : Int32, n_receive_timeout : Int32) -> Int32 = "WinHttpSetTimeouts"
+pub extern "C" fn win_http_set_timeouts(
+  h_internet : UInt64,
+  n_resolve_timeout : Int32,
+  n_connect_timeout : Int32,
+  n_send_timeout : Int32,
+  n_receive_timeout : Int32,
+) -> Int32 = "WinHttpSetTimeouts"
 
 ///|
 /// Win32 API `WinHttpWebSocketClose` (`WINHTTP.dll`).
@@ -371,7 +506,12 @@ pub extern "C" fn win_http_set_timeouts(h_internet : UInt64, n_resolve_timeout :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketclose>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn win_http_web_socket_close(h_web_socket : UInt64, us_status : UInt16, pv_reason : UInt64, dw_reason_length : UInt32) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketClose"
+pub extern "C" fn win_http_web_socket_close(
+  h_web_socket : UInt64,
+  us_status : UInt16,
+  pv_reason : UInt64,
+  dw_reason_length : UInt32,
+) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketClose"
 
 ///|
 /// Win32 API `WinHttpWebSocketCompleteUpgrade` (`WINHTTP.dll`).
@@ -379,7 +519,10 @@ pub extern "C" fn win_http_web_socket_close(h_web_socket : UInt64, us_status : U
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketcompleteupgrade>
 #cfg(platform="windows")
-pub extern "C" fn win_http_web_socket_complete_upgrade(h_request : UInt64, p_context : UInt64) -> UInt64 = "WinHttpWebSocketCompleteUpgrade"
+pub extern "C" fn win_http_web_socket_complete_upgrade(
+  h_request : UInt64,
+  p_context : UInt64,
+) -> UInt64 = "WinHttpWebSocketCompleteUpgrade"
 
 ///|
 /// Win32 API `WinHttpWebSocketQueryCloseStatus` (`WINHTTP.dll`).
@@ -391,7 +534,13 @@ pub extern "C" fn win_http_web_socket_complete_upgrade(h_request : UInt64, p_con
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketqueryclosestatus>
 #cfg(platform="windows")
 #borrow(pdw_reason_length_consumed)
-pub extern "C" fn win_http_web_socket_query_close_status(h_web_socket : UInt64, pus_status : UInt64, pv_reason : UInt64, dw_reason_length : UInt32, pdw_reason_length_consumed : Bytes) -> UInt32 = "WinHttpWebSocketQueryCloseStatus"
+pub extern "C" fn win_http_web_socket_query_close_status(
+  h_web_socket : UInt64,
+  pus_status : UInt64,
+  pv_reason : UInt64,
+  dw_reason_length : UInt32,
+  pdw_reason_length_consumed : Bytes,
+) -> UInt32 = "WinHttpWebSocketQueryCloseStatus"
 
 ///|
 /// Win32 API `WinHttpWebSocketReceive` (`WINHTTP.dll`).
@@ -404,7 +553,13 @@ pub extern "C" fn win_http_web_socket_query_close_status(h_web_socket : UInt64, 
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(pdw_bytes_read, pe_buffer_type)
-pub extern "C" fn win_http_web_socket_receive(h_web_socket : UInt64, pv_buffer : UInt64, dw_buffer_length : UInt32, pdw_bytes_read : Bytes, pe_buffer_type : Bytes) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketReceive"
+pub extern "C" fn win_http_web_socket_receive(
+  h_web_socket : UInt64,
+  pv_buffer : UInt64,
+  dw_buffer_length : UInt32,
+  pdw_bytes_read : Bytes,
+  pe_buffer_type : Bytes,
+) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketReceive"
 
 ///|
 /// Win32 API `WinHttpWebSocketSend` (`WINHTTP.dll`).
@@ -414,7 +569,12 @@ pub extern "C" fn win_http_web_socket_receive(h_web_socket : UInt64, pv_buffer :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketsend>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn win_http_web_socket_send(h_web_socket : UInt64, e_buffer_type : Int32, pv_buffer : UInt64, dw_buffer_length : UInt32) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketSend"
+pub extern "C" fn win_http_web_socket_send(
+  h_web_socket : UInt64,
+  e_buffer_type : Int32,
+  pv_buffer : UInt64,
+  dw_buffer_length : UInt32,
+) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketSend"
 
 ///|
 /// Win32 API `WinHttpWebSocketShutdown` (`WINHTTP.dll`).
@@ -424,5 +584,9 @@ pub extern "C" fn win_http_web_socket_send(h_web_socket : UInt64, e_buffer_type 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketshutdown>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
-pub extern "C" fn win_http_web_socket_shutdown(h_web_socket : UInt64, us_status : UInt16, pv_reason : UInt64, dw_reason_length : UInt32) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketShutdown"
-
+pub extern "C" fn win_http_web_socket_shutdown(
+  h_web_socket : UInt64,
+  us_status : UInt16,
+  pv_reason : UInt64,
+  dw_reason_length : UInt32,
+) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketShutdown"

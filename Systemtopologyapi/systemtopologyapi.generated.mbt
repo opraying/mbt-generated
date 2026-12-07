@@ -9,38 +9,45 @@ pub const WIN32_PACKAGE : String = "Systemtopologyapi"
 /// `sizeof(GROUP_AFFINITY)` (x64 bytes).
 /// Represents a processor group-specific affinity, such as the affinity of a thread.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-group_affinity>
-pub const SIZEOF_GROUP_AFFINITY : Int = 16
+pub const SIZEOF_GROUP_AFFINITY : Int32 = 16
+
 ///|
 /// `sizeof(PROCESSOR_NUMBER)` (x64 bytes).
 /// Represents a logical processor in a processor group.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-processor_number>
-pub const SIZEOF_PROCESSOR_NUMBER : Int = 4
+pub const SIZEOF_PROCESSOR_NUMBER : Int32 = 4
 
 ///|
 /// `offsetof(GROUP_AFFINITY, Mask)` (x64 bytes).
-pub const OFF_GROUP_AFFINITY_Mask : Int = 0
+pub const OFF_GROUP_AFFINITY_Mask : Int32 = 0
+
 ///|
 /// `offsetof(GROUP_AFFINITY, Group)` (x64 bytes).
-pub const OFF_GROUP_AFFINITY_Group : Int = 8
+pub const OFF_GROUP_AFFINITY_Group : Int32 = 8
+
 ///|
 /// `offsetof(GROUP_AFFINITY, Reserved)` (x64 bytes).
-pub const OFF_GROUP_AFFINITY_Reserved : Int = 10
+pub const OFF_GROUP_AFFINITY_Reserved : Int32 = 10
+
 ///|
 /// `offsetof(PROCESSOR_NUMBER, Group)` (x64 bytes).
-pub const OFF_PROCESSOR_NUMBER_Group : Int = 0
+pub const OFF_PROCESSOR_NUMBER_Group : Int32 = 0
+
 ///|
 /// `offsetof(PROCESSOR_NUMBER, Number)` (x64 bytes).
-pub const OFF_PROCESSOR_NUMBER_Number : Int = 2
+pub const OFF_PROCESSOR_NUMBER_Number : Int32 = 2
+
 ///|
 /// `offsetof(PROCESSOR_NUMBER, Reserved)` (x64 bytes).
-pub const OFF_PROCESSOR_NUMBER_Reserved : Int = 3
+pub const OFF_PROCESSOR_NUMBER_Reserved : Int32 = 3
 
 ///|
 /// Fixed inline array length of `GROUP_AFFINITY.Reserved`.
-pub const LEN_GROUP_AFFINITY_Reserved : Int = 3
+pub const LEN_GROUP_AFFINITY_Reserved : Int32 = 3
+
 ///|
 /// Element byte size of `GROUP_AFFINITY.Reserved`.
-pub const ELEM_SIZE_GROUP_AFFINITY_Reserved : Int = 2
+pub const ELEM_SIZE_GROUP_AFFINITY_Reserved : Int32 = 2
 
 ///|
 /// Win32 API `GetNumaAvailableMemoryNode` (`KERNEL32.dll`).
@@ -49,7 +56,10 @@ pub const ELEM_SIZE_GROUP_AFFINITY_Reserved : Int = 2
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaavailablememorynode>
 #cfg(platform="windows")
 #borrow(available_bytes)
-pub extern "C" fn get_numa_available_memory_node(node : Byte, available_bytes : Bytes) -> Int32 = "GetNumaAvailableMemoryNode"
+pub extern "C" fn get_numa_available_memory_node(
+  node : Byte,
+  available_bytes : Bytes,
+) -> Int32 = "GetNumaAvailableMemoryNode"
 
 ///|
 /// Win32 API `GetNumaAvailableMemoryNodeEx` (`KERNEL32.dll`).
@@ -58,7 +68,10 @@ pub extern "C" fn get_numa_available_memory_node(node : Byte, available_bytes : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaavailablememorynodeex>
 #cfg(platform="windows")
 #borrow(available_bytes)
-pub extern "C" fn get_numa_available_memory_node_ex(node : UInt16, available_bytes : Bytes) -> Int32 = "GetNumaAvailableMemoryNodeEx"
+pub extern "C" fn get_numa_available_memory_node_ex(
+  node : UInt16,
+  available_bytes : Bytes,
+) -> Int32 = "GetNumaAvailableMemoryNodeEx"
 
 ///|
 /// Win32 API `GetNumaHighestNodeNumber` (`KERNEL32.dll`).
@@ -67,7 +80,9 @@ pub extern "C" fn get_numa_available_memory_node_ex(node : UInt16, available_byt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumahighestnodenumber>
 #cfg(platform="windows")
 #borrow(highest_node_number)
-pub extern "C" fn get_numa_highest_node_number_sys(highest_node_number : Bytes) -> Int32 = "GetNumaHighestNodeNumber"
+pub extern "C" fn get_numa_highest_node_number_sys(
+  highest_node_number : Bytes,
+) -> Int32 = "GetNumaHighestNodeNumber"
 
 ///|
 /// Win32 API `GetNumaNodeNumberFromHandle` (`KERNEL32.dll`).
@@ -75,7 +90,10 @@ pub extern "C" fn get_numa_highest_node_number_sys(highest_node_number : Bytes) 
 /// - `node_number`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumanodenumberfromhandle>
 #cfg(platform="windows")
-pub extern "C" fn get_numa_node_number_from_handle(h_file : UInt64, node_number : UInt64) -> Int32 = "GetNumaNodeNumberFromHandle"
+pub extern "C" fn get_numa_node_number_from_handle(
+  h_file : UInt64,
+  node_number : UInt64,
+) -> Int32 = "GetNumaNodeNumberFromHandle"
 
 ///|
 /// Win32 API `GetNumaNodeProcessorMask` (`KERNEL32.dll`).
@@ -84,7 +102,10 @@ pub extern "C" fn get_numa_node_number_from_handle(h_file : UInt64, node_number 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumanodeprocessormask>
 #cfg(platform="windows")
 #borrow(processor_mask)
-pub extern "C" fn get_numa_node_processor_mask(node : Byte, processor_mask : Bytes) -> Int32 = "GetNumaNodeProcessorMask"
+pub extern "C" fn get_numa_node_processor_mask(
+  node : Byte,
+  processor_mask : Bytes,
+) -> Int32 = "GetNumaNodeProcessorMask"
 
 ///|
 /// Win32 API `GetNumaNodeProcessorMask2` (`KERNEL32.dll`).
@@ -93,7 +114,12 @@ pub extern "C" fn get_numa_node_processor_mask(node : Byte, processor_mask : Byt
 /// - `required_mask_count`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormask2>
 #cfg(platform="windows")
-pub extern "C" fn get_numa_node_processor_mask2_sys(node_number : UInt16, processor_masks : UInt64, processor_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetNumaNodeProcessorMask2"
+pub extern "C" fn get_numa_node_processor_mask2_sys(
+  node_number : UInt16,
+  processor_masks : UInt64,
+  processor_mask_count : UInt16,
+  required_mask_count : UInt64,
+) -> Int32 = "GetNumaNodeProcessorMask2"
 
 ///|
 /// Win32 API `GetNumaNodeProcessorMaskEx` (`KERNEL32.dll`).
@@ -102,7 +128,10 @@ pub extern "C" fn get_numa_node_processor_mask2_sys(node_number : UInt16, proces
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormaskex>
 #cfg(platform="windows")
 #borrow(processor_mask)
-pub extern "C" fn get_numa_node_processor_mask_ex(node : UInt16, processor_mask : Bytes) -> Int32 = "GetNumaNodeProcessorMaskEx"
+pub extern "C" fn get_numa_node_processor_mask_ex(
+  node : UInt16,
+  processor_mask : Bytes,
+) -> Int32 = "GetNumaNodeProcessorMaskEx"
 
 ///|
 /// Win32 API `GetNumaProcessorNode` (`KERNEL32.dll`).
@@ -110,7 +139,10 @@ pub extern "C" fn get_numa_node_processor_mask_ex(node : UInt16, processor_mask 
 /// - `node_number`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaprocessornode>
 #cfg(platform="windows")
-pub extern "C" fn get_numa_processor_node(processor : Byte, node_number : UInt64) -> Int32 = "GetNumaProcessorNode"
+pub extern "C" fn get_numa_processor_node(
+  processor : Byte,
+  node_number : UInt64,
+) -> Int32 = "GetNumaProcessorNode"
 
 ///|
 /// Win32 API `GetNumaProcessorNodeEx` (`KERNEL32.dll`).
@@ -120,7 +152,10 @@ pub extern "C" fn get_numa_processor_node(processor : Byte, node_number : UInt64
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaprocessornodeex>
 #cfg(platform="windows")
 #borrow(processor)
-pub extern "C" fn get_numa_processor_node_ex(processor : Bytes, node_number : UInt64) -> Int32 = "GetNumaProcessorNodeEx"
+pub extern "C" fn get_numa_processor_node_ex(
+  processor : Bytes,
+  node_number : UInt64,
+) -> Int32 = "GetNumaProcessorNodeEx"
 
 ///|
 /// Win32 API `GetNumaProximityNode` (`KERNEL32.dll`).
@@ -128,7 +163,10 @@ pub extern "C" fn get_numa_processor_node_ex(processor : Bytes, node_number : UI
 /// - `node_number`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaproximitynode>
 #cfg(platform="windows")
-pub extern "C" fn get_numa_proximity_node(proximity_id : UInt32, node_number : UInt64) -> Int32 = "GetNumaProximityNode"
+pub extern "C" fn get_numa_proximity_node(
+  proximity_id : UInt32,
+  node_number : UInt64,
+) -> Int32 = "GetNumaProximityNode"
 
 ///|
 /// Win32 API `GetNumaProximityNodeEx` (`KERNEL32.dll`).
@@ -136,12 +174,17 @@ pub extern "C" fn get_numa_proximity_node(proximity_id : UInt32, node_number : U
 /// - `node_number`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumaproximitynodeex>
 #cfg(platform="windows")
-pub extern "C" fn get_numa_proximity_node_ex_sys(proximity_id : UInt32, node_number : UInt64) -> Int32 = "GetNumaProximityNodeEx"
+pub extern "C" fn get_numa_proximity_node_ex_sys(
+  proximity_id : UInt32,
+  node_number : UInt64,
+) -> Int32 = "GetNumaProximityNodeEx"
 
 ///|
 #cfg(platform="windows")
 #borrow(highest_node_number)
-extern "C" fn get_numa_highest_node_number_out_ffi(highest_node_number : FixedArray[Byte]) -> Int32 = "GetNumaHighestNodeNumber"
+extern "C" fn get_numa_highest_node_number_out_ffi(
+  highest_node_number : FixedArray[Byte],
+) -> Int32 = "GetNumaHighestNodeNumber"
 
 ///|
 /// `GetNumaHighestNodeNumber` (`KERNEL32.dll`), idiomatic form of the raw `get_numa_highest_node_number_sys`.
@@ -153,7 +196,9 @@ extern "C" fn get_numa_highest_node_number_out_ffi(highest_node_number : FixedAr
 #cfg(platform="windows")
 pub fn get_numa_highest_node_number() -> UInt32 raise @Win32Runtime.Win32Failure {
   let highest_node_number_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_numa_highest_node_number_out_ffi(highest_node_number_out))
+  @Win32Runtime.check_win32_bool(
+    get_numa_highest_node_number_out_ffi(highest_node_number_out),
+  )
   @Win32Runtime.read_u32_le_fixed(highest_node_number_out, 0)
 }
 
@@ -170,17 +215,35 @@ pub fn get_numa_highest_node_number() -> UInt32 raise @Win32Runtime.Win32Failure
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormask2>
 #cfg(platform="windows")
-pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count : UInt16, processor_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_numa_node_processor_mask2(
+  node_number : UInt16,
+  processor_mask_count : UInt16,
+  processor_masks? : FixedArray[Byte],
+) -> UInt16? {
   defer @Win32Runtime.keep_alive_fixed_opt(processor_masks)
   let required_mask_count_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(required_mask_count_out)
-  let ok = get_numa_node_processor_mask2_sys(node_number, @Win32Runtime.fixed_bytes_ptr_opt(processor_masks), processor_mask_count, @Win32Runtime.fixed_bytes_ptr(required_mask_count_out)) != 0
-  if ok { Some(@Win32Runtime.read_u16_le_fixed(required_mask_count_out, 0)) } else { None }
+  let ok = get_numa_node_processor_mask2_sys(
+      node_number,
+      @Win32Runtime.fixed_bytes_ptr_opt(processor_masks),
+      processor_mask_count,
+      @Win32Runtime.fixed_bytes_ptr(required_mask_count_out),
+    ) !=
+    0
+  if ok {
+    Some(@Win32Runtime.read_u16_le_fixed(required_mask_count_out, 0))
+  } else {
+    None
+  }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count : UInt16, processor_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_numa_node_processor_mask2(
+  node_number : UInt16,
+  processor_mask_count : UInt16,
+  processor_masks? : FixedArray[Byte],
+) -> UInt16? {
   ignore(node_number)
   ignore(processor_masks)
   ignore(processor_mask_count)
@@ -197,8 +260,16 @@ pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count 
 pub fn get_numa_proximity_node_ex(proximity_id : UInt32) -> UInt16? {
   let node_number_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(node_number_out)
-  let ok = get_numa_proximity_node_ex_sys(proximity_id, @Win32Runtime.fixed_bytes_ptr(node_number_out)) != 0
-  if ok { Some(@Win32Runtime.read_u16_le_fixed(node_number_out, 0)) } else { None }
+  let ok = get_numa_proximity_node_ex_sys(
+      proximity_id,
+      @Win32Runtime.fixed_bytes_ptr(node_number_out),
+    ) !=
+    0
+  if ok {
+    Some(@Win32Runtime.read_u16_le_fixed(node_number_out, 0))
+  } else {
+    None
+  }
 }
 
 ///|
@@ -207,4 +278,3 @@ pub fn get_numa_proximity_node_ex(proximity_id : UInt32) -> UInt16? {
   ignore(proximity_id)
   None
 }
-

@@ -38,7 +38,12 @@ pub extern "C" fn gl_clear(mask : UInt32) -> Unit = "glClear"
 /// The glClearColor function specifies clear values for the color buffers.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glclearcolor>
 #cfg(platform="windows")
-pub extern "C" fn gl_clear_color(red : Float, green : Float, blue : Float, alpha : Float) -> Unit = "glClearColor"
+pub extern "C" fn gl_clear_color(
+  red : Float,
+  green : Float,
+  blue : Float,
+  alpha : Float,
+) -> Unit = "glClearColor"
 
 ///|
 /// Win32 API `glClearDepth` (`OPENGL32.dll`).
@@ -82,7 +87,11 @@ pub extern "C" fn gl_disable(cap : UInt32) -> Unit = "glDisable"
 /// The glDrawArrays function specifies multiple primitives to render.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gldrawarrays>
 #cfg(platform="windows")
-pub extern "C" fn gl_draw_arrays(mode : UInt32, first : Int32, count : Int32) -> Unit = "glDrawArrays"
+pub extern "C" fn gl_draw_arrays(
+  mode : UInt32,
+  first : Int32,
+  count : Int32,
+) -> Unit = "glDrawArrays"
 
 ///|
 /// Win32 API `glEnable` (`OPENGL32.dll`).
@@ -147,14 +156,25 @@ pub extern "C" fn gl_matrix_mode(mode : UInt32) -> Unit = "glMatrixMode"
 /// The glOrtho function multiplies the current matrix by an orthographic matrix.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glortho>
 #cfg(platform="windows")
-pub extern "C" fn gl_ortho(left : Double, right : Double, bottom : Double, top : Double, z_near : Double, z_far : Double) -> Unit = "glOrtho"
+pub extern "C" fn gl_ortho(
+  left : Double,
+  right : Double,
+  bottom : Double,
+  top : Double,
+  z_near : Double,
+  z_far : Double,
+) -> Unit = "glOrtho"
 
 ///|
 /// Win32 API `glTexParameteri` (`OPENGL32.dll`).
 /// Sets texture parameters. | glTexParameteri function (Gl.h)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gltexparameteri>
 #cfg(platform="windows")
-pub extern "C" fn gl_tex_parameteri(target : UInt32, pname : UInt32, param2 : Int32) -> Unit = "glTexParameteri"
+pub extern "C" fn gl_tex_parameteri(
+  target : UInt32,
+  pname : UInt32,
+  param2 : Int32,
+) -> Unit = "glTexParameteri"
 
 ///|
 /// Win32 API `glVertex3f` (`OPENGL32.dll`).
@@ -168,5 +188,9 @@ pub extern "C" fn gl_vertex3f(x : Float, y : Float, z : Float) -> Unit = "glVert
 /// The glViewport function sets the viewport.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glviewport>
 #cfg(platform="windows")
-pub extern "C" fn gl_viewport(x : Int32, y : Int32, width : Int32, height : Int32) -> Unit = "glViewport"
-
+pub extern "C" fn gl_viewport(
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
+) -> Unit = "glViewport"

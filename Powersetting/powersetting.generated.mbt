@@ -13,7 +13,10 @@ pub const WIN32_PACKAGE : String = "Powersetting"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powergetactivescheme>
 #cfg(platform="windows")
 #borrow(active_policy_guid)
-pub extern "C" fn power_get_active_scheme(user_root_power_key : UInt64, active_policy_guid : Bytes) -> UInt32 = "PowerGetActiveScheme"
+pub extern "C" fn power_get_active_scheme(
+  user_root_power_key : UInt64,
+  active_policy_guid : Bytes,
+) -> UInt32 = "PowerGetActiveScheme"
 
 ///|
 /// Win32 API `PowerReadACDefaultIndex` (`POWRPROF.dll`).
@@ -26,7 +29,13 @@ pub extern "C" fn power_get_active_scheme(user_root_power_key : UInt64, active_p
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadacdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid, ac_default_index)
-pub extern "C" fn power_read_ac_default_index(root_power_key : UInt64, scheme_personality_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : Bytes, ac_default_index : Bytes) -> UInt32 = "PowerReadACDefaultIndex"
+pub extern "C" fn power_read_ac_default_index(
+  root_power_key : UInt64,
+  scheme_personality_guid : Bytes,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : Bytes,
+  ac_default_index : Bytes,
+) -> UInt32 = "PowerReadACDefaultIndex"
 
 ///|
 /// Win32 API `PowerReadACValue` (`POWRPROF.dll`).
@@ -40,7 +49,15 @@ pub extern "C" fn power_read_ac_default_index(root_power_key : UInt64, scheme_pe
 /// - `buffer_size`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerreadacvalue>
 #cfg(platform="windows")
-pub extern "C" fn power_read_ac_value(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, type_ : UInt64, buffer : UInt64, buffer_size : UInt64) -> UInt32 = "PowerReadACValue"
+pub extern "C" fn power_read_ac_value(
+  root_power_key : UInt64,
+  scheme_guid : UInt64,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : UInt64,
+  type_ : UInt64,
+  buffer : UInt64,
+  buffer_size : UInt64,
+) -> UInt32 = "PowerReadACValue"
 
 ///|
 /// Win32 API `PowerReadACValueIndex` (`POWRPROF.dll`).
@@ -53,7 +70,13 @@ pub extern "C" fn power_read_ac_value(root_power_key : UInt64, scheme_guid : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadacvalueindex>
 #cfg(platform="windows")
 #borrow(ac_value_index)
-pub extern "C" fn power_read_ac_value_index(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, ac_value_index : Bytes) -> UInt32 = "PowerReadACValueIndex"
+pub extern "C" fn power_read_ac_value_index(
+  root_power_key : UInt64,
+  scheme_guid : UInt64,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : UInt64,
+  ac_value_index : Bytes,
+) -> UInt32 = "PowerReadACValueIndex"
 
 ///|
 /// Win32 API `PowerReadDCDefaultIndex` (`POWRPROF.dll`).
@@ -66,7 +89,13 @@ pub extern "C" fn power_read_ac_value_index(root_power_key : UInt64, scheme_guid
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddcdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid, dc_default_index)
-pub extern "C" fn power_read_dc_default_index(root_power_key : UInt64, scheme_personality_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : Bytes, dc_default_index : Bytes) -> UInt32 = "PowerReadDCDefaultIndex"
+pub extern "C" fn power_read_dc_default_index(
+  root_power_key : UInt64,
+  scheme_personality_guid : Bytes,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : Bytes,
+  dc_default_index : Bytes,
+) -> UInt32 = "PowerReadDCDefaultIndex"
 
 ///|
 /// Win32 API `PowerReadDCValue` (`POWRPROF.dll`).
@@ -81,7 +110,15 @@ pub extern "C" fn power_read_dc_default_index(root_power_key : UInt64, scheme_pe
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerreaddcvalue>
 #cfg(platform="windows")
 #borrow(buffer_size)
-pub extern "C" fn power_read_dc_value(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, type_ : UInt64, buffer : UInt64, buffer_size : Bytes) -> UInt32 = "PowerReadDCValue"
+pub extern "C" fn power_read_dc_value(
+  root_power_key : UInt64,
+  scheme_guid : UInt64,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : UInt64,
+  type_ : UInt64,
+  buffer : UInt64,
+  buffer_size : Bytes,
+) -> UInt32 = "PowerReadDCValue"
 
 ///|
 /// Win32 API `PowerReadDCValueIndex` (`POWRPROF.dll`).
@@ -94,7 +131,13 @@ pub extern "C" fn power_read_dc_value(root_power_key : UInt64, scheme_guid : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddcvalueindex>
 #cfg(platform="windows")
 #borrow(dc_value_index)
-pub extern "C" fn power_read_dc_value_index(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, dc_value_index : Bytes) -> UInt32 = "PowerReadDCValueIndex"
+pub extern "C" fn power_read_dc_value_index(
+  root_power_key : UInt64,
+  scheme_guid : UInt64,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : UInt64,
+  dc_value_index : Bytes,
+) -> UInt32 = "PowerReadDCValueIndex"
 
 ///|
 /// Win32 API `PowerReadDescription` (`POWRPROF.dll`).
@@ -108,7 +151,14 @@ pub extern "C" fn power_read_dc_value_index(root_power_key : UInt64, scheme_guid
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddescription>
 #cfg(platform="windows")
 #borrow(buffer_size)
-pub extern "C" fn power_read_description(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, buffer : UInt64, buffer_size : Bytes) -> UInt32 = "PowerReadDescription"
+pub extern "C" fn power_read_description(
+  root_power_key : UInt64,
+  scheme_guid : UInt64,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : UInt64,
+  buffer : UInt64,
+  buffer_size : Bytes,
+) -> UInt32 = "PowerReadDescription"
 
 ///|
 /// Win32 API `PowerReadFriendlyName` (`POWRPROF.dll`).
@@ -122,7 +172,14 @@ pub extern "C" fn power_read_description(root_power_key : UInt64, scheme_guid : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadfriendlyname>
 #cfg(platform="windows")
 #borrow(buffer_size)
-pub extern "C" fn power_read_friendly_name(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, buffer : UInt64, buffer_size : Bytes) -> UInt32 = "PowerReadFriendlyName"
+pub extern "C" fn power_read_friendly_name(
+  root_power_key : UInt64,
+  scheme_guid : UInt64,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : UInt64,
+  buffer : UInt64,
+  buffer_size : Bytes,
+) -> UInt32 = "PowerReadFriendlyName"
 
 ///|
 /// Win32 API `PowerReadSettingAttributes` (`POWRPROF.dll`).
@@ -131,7 +188,10 @@ pub extern "C" fn power_read_friendly_name(root_power_key : UInt64, scheme_guid 
 /// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadsettingattributes>
 #cfg(platform="windows")
-pub extern "C" fn power_read_setting_attributes(sub_group_guid : UInt64, power_setting_guid : UInt64) -> UInt32 = "PowerReadSettingAttributes"
+pub extern "C" fn power_read_setting_attributes(
+  sub_group_guid : UInt64,
+  power_setting_guid : UInt64,
+) -> UInt32 = "PowerReadSettingAttributes"
 
 ///|
 /// Win32 API `PowerSetActiveScheme` (`POWRPROF.dll`).
@@ -140,7 +200,10 @@ pub extern "C" fn power_read_setting_attributes(sub_group_guid : UInt64, power_s
 /// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersetactivescheme>
 #cfg(platform="windows")
-pub extern "C" fn power_set_active_scheme(user_root_power_key : UInt64, scheme_guid : UInt64) -> UInt32 = "PowerSetActiveScheme"
+pub extern "C" fn power_set_active_scheme(
+  user_root_power_key : UInt64,
+  scheme_guid : UInt64,
+) -> UInt32 = "PowerSetActiveScheme"
 
 ///|
 /// Win32 API `PowerSettingAccessCheck` (`POWRPROF.dll`).
@@ -148,7 +211,10 @@ pub extern "C" fn power_set_active_scheme(user_root_power_key : UInt64, scheme_g
 /// - `power_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powersettingaccesscheck>
 #cfg(platform="windows")
-pub extern "C" fn power_setting_access_check(access_flags : Int32, power_guid : UInt64) -> UInt32 = "PowerSettingAccessCheck"
+pub extern "C" fn power_setting_access_check(
+  access_flags : Int32,
+  power_guid : UInt64,
+) -> UInt32 = "PowerSettingAccessCheck"
 
 ///|
 /// Win32 API `PowerWriteACDefaultIndex` (`POWRPROF.dll`).
@@ -160,7 +226,13 @@ pub extern "C" fn power_setting_access_check(access_flags : Int32, power_guid : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwriteacdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid)
-pub extern "C" fn power_write_ac_default_index(root_system_power_key : UInt64, scheme_personality_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : Bytes, default_ac_index : UInt32) -> UInt32 = "PowerWriteACDefaultIndex"
+pub extern "C" fn power_write_ac_default_index(
+  root_system_power_key : UInt64,
+  scheme_personality_guid : Bytes,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : Bytes,
+  default_ac_index : UInt32,
+) -> UInt32 = "PowerWriteACDefaultIndex"
 
 ///|
 /// Win32 API `PowerWriteACValueIndex` (`POWRPROF.dll`).
@@ -172,7 +244,13 @@ pub extern "C" fn power_write_ac_default_index(root_system_power_key : UInt64, s
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerwriteacvalueindex>
 #cfg(platform="windows")
 #borrow(scheme_guid)
-pub extern "C" fn power_write_ac_value_index(root_power_key : UInt64, scheme_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, ac_value_index : UInt32) -> UInt32 = "PowerWriteACValueIndex"
+pub extern "C" fn power_write_ac_value_index(
+  root_power_key : UInt64,
+  scheme_guid : Bytes,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : UInt64,
+  ac_value_index : UInt32,
+) -> UInt32 = "PowerWriteACValueIndex"
 
 ///|
 /// Win32 API `PowerWriteDCDefaultIndex` (`POWRPROF.dll`).
@@ -184,7 +262,13 @@ pub extern "C" fn power_write_ac_value_index(root_power_key : UInt64, scheme_gui
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritedcdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid)
-pub extern "C" fn power_write_dc_default_index(root_system_power_key : UInt64, scheme_personality_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : Bytes, default_dc_index : UInt32) -> UInt32 = "PowerWriteDCDefaultIndex"
+pub extern "C" fn power_write_dc_default_index(
+  root_system_power_key : UInt64,
+  scheme_personality_guid : Bytes,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : Bytes,
+  default_dc_index : UInt32,
+) -> UInt32 = "PowerWriteDCDefaultIndex"
 
 ///|
 /// Win32 API `PowerWriteDCValueIndex` (`POWRPROF.dll`).
@@ -196,5 +280,10 @@ pub extern "C" fn power_write_dc_default_index(root_system_power_key : UInt64, s
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerwritedcvalueindex>
 #cfg(platform="windows")
 #borrow(scheme_guid)
-pub extern "C" fn power_write_dc_value_index(root_power_key : UInt64, scheme_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, dc_value_index : UInt32) -> UInt32 = "PowerWriteDCValueIndex"
-
+pub extern "C" fn power_write_dc_value_index(
+  root_power_key : UInt64,
+  scheme_guid : Bytes,
+  sub_group_of_power_settings_guid : UInt64,
+  power_setting_guid : UInt64,
+  dc_value_index : UInt32,
+) -> UInt32 = "PowerWriteDCValueIndex"

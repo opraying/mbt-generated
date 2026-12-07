@@ -9,50 +9,61 @@ pub const WIN32_PACKAGE : String = "Minidumpapiset"
 /// `sizeof(MINIDUMP_CALLBACK_INFORMATION)` (x64 bytes).
 /// Contains a pointer to an optional callback function that can be used by the MiniDumpWriteDump function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_callback_information>
-pub const SIZEOF_MINIDUMP_CALLBACK_INFORMATION : Int = 16
+pub const SIZEOF_MINIDUMP_CALLBACK_INFORMATION : Int32 = 16
+
 ///|
 /// `sizeof(MINIDUMP_DIRECTORY)` (x64 bytes).
 /// Contains the information needed to access a specific data stream in a minidump file.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_directory>
-pub const SIZEOF_MINIDUMP_DIRECTORY : Int = 12
+pub const SIZEOF_MINIDUMP_DIRECTORY : Int32 = 12
+
 ///|
 /// `sizeof(MINIDUMP_EXCEPTION_INFORMATION)` (x64 bytes).
 /// Contains the exception information written to the minidump file by the MiniDumpWriteDump function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_exception_information>
-pub const SIZEOF_MINIDUMP_EXCEPTION_INFORMATION : Int = 16
+pub const SIZEOF_MINIDUMP_EXCEPTION_INFORMATION : Int32 = 16
+
 ///|
 /// `sizeof(MINIDUMP_USER_STREAM_INFORMATION)` (x64 bytes).
 /// Contains a list of user data streams used by the MiniDumpWriteDump function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_user_stream_information>
-pub const SIZEOF_MINIDUMP_USER_STREAM_INFORMATION : Int = 12
+pub const SIZEOF_MINIDUMP_USER_STREAM_INFORMATION : Int32 = 12
 
 ///|
 /// `offsetof(MINIDUMP_CALLBACK_INFORMATION, CallbackRoutine)` (x64 bytes).
-pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackRoutine : Int = 0
+pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackRoutine : Int32 = 0
+
 ///|
 /// `offsetof(MINIDUMP_CALLBACK_INFORMATION, CallbackParam)` (x64 bytes).
-pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackParam : Int = 8
+pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackParam : Int32 = 8
+
 ///|
 /// `offsetof(MINIDUMP_DIRECTORY, StreamType)` (x64 bytes).
-pub const OFF_MINIDUMP_DIRECTORY_StreamType : Int = 0
+pub const OFF_MINIDUMP_DIRECTORY_StreamType : Int32 = 0
+
 ///|
 /// `offsetof(MINIDUMP_DIRECTORY, Location)` (x64 bytes).
-pub const OFF_MINIDUMP_DIRECTORY_Location : Int = 4
+pub const OFF_MINIDUMP_DIRECTORY_Location : Int32 = 4
+
 ///|
 /// `offsetof(MINIDUMP_EXCEPTION_INFORMATION, ThreadId)` (x64 bytes).
-pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ThreadId : Int = 0
+pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ThreadId : Int32 = 0
+
 ///|
 /// `offsetof(MINIDUMP_EXCEPTION_INFORMATION, ExceptionPointers)` (x64 bytes).
-pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ExceptionPointers : Int = 4
+pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ExceptionPointers : Int32 = 4
+
 ///|
 /// `offsetof(MINIDUMP_EXCEPTION_INFORMATION, ClientPointers)` (x64 bytes).
-pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ClientPointers : Int = 12
+pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ClientPointers : Int32 = 12
+
 ///|
 /// `offsetof(MINIDUMP_USER_STREAM_INFORMATION, UserStreamCount)` (x64 bytes).
-pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamCount : Int = 0
+pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamCount : Int32 = 0
+
 ///|
 /// `offsetof(MINIDUMP_USER_STREAM_INFORMATION, UserStreamArray)` (x64 bytes).
-pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamArray : Int = 4
+pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamArray : Int32 = 4
 
 ///|
 /// Win32 API `MiniDumpReadDumpStream` (`dbghelp.dll`).
@@ -64,7 +75,13 @@ pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamArray : Int = 4
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpreaddumpstream>
 #cfg(platform="windows")
 #borrow(dir, stream_pointer)
-pub extern "C" fn mini_dump_read_dump_stream_sys(base_of_dump : UInt64, stream_number : UInt32, dir : Bytes, stream_pointer : Bytes, stream_size : UInt64) -> Int32 = "MiniDumpReadDumpStream"
+pub extern "C" fn mini_dump_read_dump_stream_sys(
+  base_of_dump : UInt64,
+  stream_number : UInt32,
+  dir : Bytes,
+  stream_pointer : Bytes,
+  stream_size : UInt64,
+) -> Int32 = "MiniDumpReadDumpStream"
 
 ///|
 /// Win32 API `MiniDumpWriteDump` (`dbghelp.dll`).
@@ -74,12 +91,26 @@ pub extern "C" fn mini_dump_read_dump_stream_sys(base_of_dump : UInt64, stream_n
 /// - `callback_param`: `*MINIDUMP_CALLBACK_INFORMATION` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump>
 #cfg(platform="windows")
-pub extern "C" fn mini_dump_write_dump_sys(h_process : UInt64, process_id : UInt32, h_file : UInt64, dump_type : Int32, exception_param : UInt64, user_stream_param : UInt64, callback_param : UInt64) -> Int32 = "MiniDumpWriteDump"
+pub extern "C" fn mini_dump_write_dump_sys(
+  h_process : UInt64,
+  process_id : UInt32,
+  h_file : UInt64,
+  dump_type : Int32,
+  exception_param : UInt64,
+  user_stream_param : UInt64,
+  callback_param : UInt64,
+) -> Int32 = "MiniDumpWriteDump"
 
 ///|
 #cfg(platform="windows")
 #borrow(dir, stream_pointer)
-extern "C" fn mini_dump_read_dump_stream_out_ffi(base_of_dump : UInt64, stream_number : UInt32, dir : FixedArray[Byte], stream_pointer : FixedArray[Byte], stream_size : UInt64) -> Int32 = "MiniDumpReadDumpStream"
+extern "C" fn mini_dump_read_dump_stream_out_ffi(
+  base_of_dump : UInt64,
+  stream_number : UInt32,
+  dir : FixedArray[Byte],
+  stream_pointer : FixedArray[Byte],
+  stream_size : UInt64,
+) -> Int32 = "MiniDumpReadDumpStream"
 
 ///|
 /// `MiniDumpReadDumpStream` (`dbghelp.dll`), idiomatic form of the raw `mini_dump_read_dump_stream_sys`.
@@ -88,18 +119,41 @@ extern "C" fn mini_dump_read_dump_stream_out_ffi(base_of_dump : UInt64, stream_n
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpreaddumpstream>
 #cfg(platform="windows")
-pub fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32) -> (UInt64, UInt64, UInt32)? {
+pub fn mini_dump_read_dump_stream(
+  base_of_dump : UInt64,
+  stream_number : UInt32,
+) -> (UInt64, UInt64, UInt32)? {
   let dir_out = FixedArray::make(8, b'\x00')
   let stream_pointer_out = FixedArray::make(8, b'\x00')
   let stream_size_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(stream_size_out)
-  let ok = mini_dump_read_dump_stream_out_ffi(base_of_dump, stream_number, dir_out, stream_pointer_out, @Win32Runtime.fixed_bytes_ptr(stream_size_out)) != 0
-  if ok { Some((@Win32Runtime.read_u64_le_fixed(dir_out, 0), @Win32Runtime.read_u64_le_fixed(stream_pointer_out, 0), @Win32Runtime.read_u32_le_fixed(stream_size_out, 0))) } else { None }
+  let ok = mini_dump_read_dump_stream_out_ffi(
+      base_of_dump,
+      stream_number,
+      dir_out,
+      stream_pointer_out,
+      @Win32Runtime.fixed_bytes_ptr(stream_size_out),
+    ) !=
+    0
+  if ok {
+    Some(
+      (
+        @Win32Runtime.read_u64_le_fixed(dir_out, 0),
+        @Win32Runtime.read_u64_le_fixed(stream_pointer_out, 0),
+        @Win32Runtime.read_u32_le_fixed(stream_size_out, 0),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32) -> (UInt64, UInt64, UInt32)? {
+pub fn mini_dump_read_dump_stream(
+  base_of_dump : UInt64,
+  stream_number : UInt32,
+) -> (UInt64, UInt64, UInt32)? {
   ignore(base_of_dump)
   ignore(stream_number)
   None
@@ -112,15 +166,41 @@ pub fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32)
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump>
 #cfg(platform="windows")
-pub fn mini_dump_write_dump(process : @Win32Runtime.OwnedHandle, process_id : UInt32, file : @Win32Runtime.OwnedHandle, dump_type : Int32, exception_param? : UInt64 = 0UL, user_stream_param? : UInt64 = 0UL, callback_param? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn mini_dump_write_dump(
+  process : @Win32Runtime.OwnedHandle,
+  process_id : UInt32,
+  file : @Win32Runtime.OwnedHandle,
+  dump_type : Int32,
+  exception_param~ : UInt64 = 0UL,
+  user_stream_param~ : UInt64 = 0UL,
+  callback_param~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
   defer @Win32Runtime.keep_alive_handle(file)
-  @Win32Runtime.check_win32_bool(mini_dump_write_dump_sys(process.raw(), process_id, file.raw(), dump_type, exception_param, user_stream_param, callback_param))
+  @Win32Runtime.check_win32_bool(
+    mini_dump_write_dump_sys(
+      process.raw(),
+      process_id,
+      file.raw(),
+      dump_type,
+      exception_param,
+      user_stream_param,
+      callback_param,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn mini_dump_write_dump(process : @Win32Runtime.OwnedHandle, process_id : UInt32, file : @Win32Runtime.OwnedHandle, dump_type : Int32, exception_param? : UInt64 = 0UL, user_stream_param? : UInt64 = 0UL, callback_param? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn mini_dump_write_dump(
+  process : @Win32Runtime.OwnedHandle,
+  process_id : UInt32,
+  file : @Win32Runtime.OwnedHandle,
+  dump_type : Int32,
+  exception_param~ : UInt64 = 0UL,
+  user_stream_param~ : UInt64 = 0UL,
+  callback_param~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(process)
   ignore(process_id)
   ignore(file)
@@ -130,4 +210,3 @@ pub fn mini_dump_write_dump(process : @Win32Runtime.OwnedHandle, process_id : UI
   ignore(callback_param)
   @Win32Runtime.raise_not_implemented()
 }
-

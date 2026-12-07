@@ -2,6 +2,8 @@
 // [nogil] GIL-releasing trampolines for opraying/win32/Winuser (see Win32Tools/TRANSLATOR.md).
 #include <moonbit.h>
 #include <stdint.h>
+#include <stddef.h>
+#include <string.h>
 
 #ifdef _WIN32
 // Win32Runtime/runtime.c
@@ -10,11 +12,57 @@ void win32_gil_restore(int32_t token);
 __declspec(dllimport) unsigned long __stdcall GetLastError(void);
 __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 
+// DispatchMessageW (dll: USER32.dll)
+__declspec(dllimport) int64_t __stdcall DispatchMessageW(uint8_t *);
+int64_t win32_nogil_Winuser_DispatchMessageW(uint8_t * a0) {
+  if (a0 == NULL || (size_t)Moonbit_array_length(a0) < 48u) {
+    SetLastError(122u);
+    return (int64_t)0;
+  }
+  uint8_t tmp_0[48];
+  memcpy(tmp_0, a0, 48u);
+  int32_t tok = win32_gil_release();
+  int64_t r = DispatchMessageW(tmp_0);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return r;
+}
+
 // GetMessageW (dll: USER32.dll)
 __declspec(dllimport) int32_t __stdcall GetMessageW(uint8_t *, uint64_t, uint32_t, uint32_t);
 int32_t win32_nogil_Winuser_GetMessageW(uint8_t * a0, uint64_t a1, uint32_t a2, uint32_t a3) {
+  if (a0 == NULL || (size_t)Moonbit_array_length(a0) < 48u) {
+    SetLastError(122u);
+    return -1;
+  }
+  uint8_t tmp_0[48];
+  memset(tmp_0, 0, 48u);
   int32_t tok = win32_gil_release();
-  int32_t r = GetMessageW(a0, a1, a2, a3);
+  int32_t r = GetMessageW(tmp_0, a1, a2, a3);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  memcpy(a0, tmp_0, 48u);
+  SetLastError(err);
+  return r;
+}
+
+// MessageBoxA (dll: USER32.dll)
+__declspec(dllimport) int32_t __stdcall MessageBoxA(uint64_t, uint64_t, uint64_t, uint32_t);
+int32_t win32_nogil_Winuser_MessageBoxA(uint64_t a0, uint64_t a1, uint64_t a2, uint32_t a3) {
+  int32_t tok = win32_gil_release();
+  int32_t r = MessageBoxA(a0, a1, a2, a3);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return r;
+}
+
+// MessageBoxW (dll: USER32.dll)
+__declspec(dllimport) int32_t __stdcall MessageBoxW(uint64_t, uint64_t, uint64_t, uint32_t);
+int32_t win32_nogil_Winuser_MessageBoxW(uint64_t a0, uint64_t a1, uint64_t a2, uint32_t a3) {
+  int32_t tok = win32_gil_release();
+  int32_t r = MessageBoxW(a0, a1, a2, a3);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
   SetLastError(err);
@@ -37,6 +85,39 @@ __declspec(dllimport) uint32_t __stdcall MsgWaitForMultipleObjectsEx(uint32_t, u
 uint32_t win32_nogil_Winuser_MsgWaitForMultipleObjectsEx(uint32_t a0, uint64_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
   int32_t tok = win32_gil_release();
   uint32_t r = MsgWaitForMultipleObjectsEx(a0, a1, a2, a3, a4);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return r;
+}
+
+// SendMessageW (dll: USER32.dll)
+__declspec(dllimport) int64_t __stdcall SendMessageW(uint64_t, uint32_t, uint64_t, int64_t);
+int64_t win32_nogil_Winuser_SendMessageW(uint64_t a0, uint32_t a1, uint64_t a2, int64_t a3) {
+  int32_t tok = win32_gil_release();
+  int64_t r = SendMessageW(a0, a1, a2, a3);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return r;
+}
+
+// TrackPopupMenu (dll: USER32.dll)
+__declspec(dllimport) int32_t __stdcall TrackPopupMenu(uint64_t, uint32_t, int32_t, int32_t, int32_t, uint64_t, uint64_t);
+int32_t win32_nogil_Winuser_TrackPopupMenu(uint64_t a0, uint32_t a1, int32_t a2, int32_t a3, int32_t a4, uint64_t a5, uint64_t a6) {
+  int32_t tok = win32_gil_release();
+  int32_t r = TrackPopupMenu(a0, a1, a2, a3, a4, a5, a6);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return r;
+}
+
+// TrackPopupMenuEx (dll: USER32.dll)
+__declspec(dllimport) int32_t __stdcall TrackPopupMenuEx(uint64_t, uint32_t, int32_t, int32_t, uint64_t, uint64_t);
+int32_t win32_nogil_Winuser_TrackPopupMenuEx(uint64_t a0, uint32_t a1, int32_t a2, int32_t a3, uint64_t a4, uint64_t a5) {
+  int32_t tok = win32_gil_release();
+  int32_t r = TrackPopupMenuEx(a0, a1, a2, a3, a4, a5);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
   SetLastError(err);

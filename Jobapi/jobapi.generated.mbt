@@ -13,5 +13,8 @@ pub const WIN32_PACKAGE : String = "Jobapi"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi/nf-jobapi-isprocessinjob>
 #cfg(platform="windows")
 #borrow(result)
-pub extern "C" fn is_process_in_job(process_handle : UInt64, job_handle : UInt64, result : Bytes) -> Int32 = "IsProcessInJob"
-
+pub extern "C" fn is_process_in_job(
+  process_handle : UInt64,
+  job_handle : UInt64,
+  result : Bytes,
+) -> Int32 = "IsProcessInJob"

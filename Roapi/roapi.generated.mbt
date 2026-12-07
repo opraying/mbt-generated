@@ -18,4 +18,3 @@ pub extern "C" fn ro_initialize(init_type : Int32) -> Int32 = "RoInitialize"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-rouninitialize>
 #cfg(platform="windows")
 pub extern "C" fn ro_uninitialize() -> Unit = "RoUninitialize"
-

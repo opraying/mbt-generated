@@ -9,20 +9,23 @@ pub const WIN32_PACKAGE : String = "Uxtheme"
 /// `sizeof(RECT)` (x64 bytes).
 /// The RECT structure defines a rectangle by the coordinates of its upper-left and lower-right corners.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect>
-pub const SIZEOF_RECT : Int = 16
+pub const SIZEOF_RECT : Int32 = 16
 
 ///|
 /// `offsetof(RECT, left)` (x64 bytes).
-pub const OFF_RECT_left : Int = 0
+pub const OFF_RECT_left : Int32 = 0
+
 ///|
 /// `offsetof(RECT, top)` (x64 bytes).
-pub const OFF_RECT_top : Int = 4
+pub const OFF_RECT_top : Int32 = 4
+
 ///|
 /// `offsetof(RECT, right)` (x64 bytes).
-pub const OFF_RECT_right : Int = 8
+pub const OFF_RECT_right : Int32 = 8
+
 ///|
 /// `offsetof(RECT, bottom)` (x64 bytes).
-pub const OFF_RECT_bottom : Int = 12
+pub const OFF_RECT_bottom : Int32 = 12
 
 ///|
 /// Win32 API `BufferedPaintInit` (`UXTHEME.dll`).
@@ -51,7 +54,11 @@ pub extern "C" fn close_theme_data_sys(h_theme : UInt64) -> Int32 = "CloseThemeD
 /// - `prc`: `*RECT` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-drawthemeparentbackground>
 #cfg(platform="windows")
-pub extern "C" fn draw_theme_parent_background_sys(hwnd : UInt64, hdc : UInt64, prc : UInt64) -> Int32 = "DrawThemeParentBackground"
+pub extern "C" fn draw_theme_parent_background_sys(
+  hwnd : UInt64,
+  hdc : UInt64,
+  prc : UInt64,
+) -> Int32 = "DrawThemeParentBackground"
 
 ///|
 /// Win32 API `EnableTheming` (`UxTheme.dll`).
@@ -74,7 +81,13 @@ pub extern "C" fn get_theme_app_properties() -> UInt32 = "GetThemeAppProperties"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemebool>
 #cfg(platform="windows")
 #borrow(pf_val)
-pub extern "C" fn get_theme_bool_sys(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pf_val : Bytes) -> Int32 = "GetThemeBool"
+pub extern "C" fn get_theme_bool_sys(
+  h_theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+  pf_val : Bytes,
+) -> Int32 = "GetThemeBool"
 
 ///|
 /// Win32 API `GetThemeColor` (`UXTHEME.dll`).
@@ -83,7 +96,13 @@ pub extern "C" fn get_theme_bool_sys(h_theme : UInt64, i_part_id : Int32, i_stat
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemecolor>
 #cfg(platform="windows")
 #borrow(p_color)
-pub extern "C" fn get_theme_color_sys(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, p_color : Bytes) -> Int32 = "GetThemeColor"
+pub extern "C" fn get_theme_color_sys(
+  h_theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+  p_color : Bytes,
+) -> Int32 = "GetThemeColor"
 
 ///|
 /// Win32 API `GetThemeInt` (`UXTHEME.dll`).
@@ -92,21 +111,33 @@ pub extern "C" fn get_theme_color_sys(h_theme : UInt64, i_part_id : Int32, i_sta
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemeint>
 #cfg(platform="windows")
 #borrow(pi_val)
-pub extern "C" fn get_theme_int_sys(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pi_val : Bytes) -> Int32 = "GetThemeInt"
+pub extern "C" fn get_theme_int_sys(
+  h_theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+  pi_val : Bytes,
+) -> Int32 = "GetThemeInt"
 
 ///|
 /// Win32 API `GetThemeSysBool` (`UxTheme.dll`).
 /// Retrieves the Boolean value of a system metric.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemesysbool>
 #cfg(platform="windows")
-pub extern "C" fn get_theme_sys_bool(h_theme : UInt64, i_bool_id : Int32) -> Int32 = "GetThemeSysBool"
+pub extern "C" fn get_theme_sys_bool(
+  h_theme : UInt64,
+  i_bool_id : Int32,
+) -> Int32 = "GetThemeSysBool"
 
 ///|
 /// Win32 API `GetThemeSysColor` (`UxTheme.dll`).
 /// Retrieves the value of a system color.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemesyscolor>
 #cfg(platform="windows")
-pub extern "C" fn get_theme_sys_color(h_theme : UInt64, i_color_id : Int32) -> UInt32 = "GetThemeSysColor"
+pub extern "C" fn get_theme_sys_color(
+  h_theme : UInt64,
+  i_color_id : Int32,
+) -> UInt32 = "GetThemeSysColor"
 
 ///|
 /// Win32 API `GetWindowTheme` (`UXTHEME.dll`).
@@ -134,7 +165,11 @@ pub extern "C" fn is_theme_active() -> Int32 = "IsThemeActive"
 /// Retrieves whether the background specified by the visual style has transparent pieces or alpha-blended pieces.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemebackgroundpartiallytransparent>
 #cfg(platform="windows")
-pub extern "C" fn is_theme_background_partially_transparent(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32) -> Int32 = "IsThemeBackgroundPartiallyTransparent"
+pub extern "C" fn is_theme_background_partially_transparent(
+  h_theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+) -> Int32 = "IsThemeBackgroundPartiallyTransparent"
 
 ///|
 /// Win32 API `IsThemeDialogTextureEnabled` (`UxTheme.dll`).
@@ -148,7 +183,11 @@ pub extern "C" fn is_theme_dialog_texture_enabled(hwnd : UInt64) -> Int32 = "IsT
 /// Retrieves whether a visual style has defined parameters for the specified part and state.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemepartdefined>
 #cfg(platform="windows")
-pub extern "C" fn is_theme_part_defined(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32) -> Int32 = "IsThemePartDefined"
+pub extern "C" fn is_theme_part_defined(
+  h_theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+) -> Int32 = "IsThemePartDefined"
 
 ///|
 /// Win32 API `OpenThemeData` (`UXTHEME.dll`).
@@ -157,7 +196,10 @@ pub extern "C" fn is_theme_part_defined(h_theme : UInt64, i_part_id : Int32, i_s
 /// - `psz_class_list`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedata>
 #cfg(platform="windows")
-pub extern "C" fn open_theme_data_sys(hwnd : UInt64, psz_class_list : UInt64) -> UInt64 = "OpenThemeData"
+pub extern "C" fn open_theme_data_sys(
+  hwnd : UInt64,
+  psz_class_list : UInt64,
+) -> UInt64 = "OpenThemeData"
 
 ///|
 /// Win32 API `OpenThemeDataEx` (`UXTHEME.dll`).
@@ -166,7 +208,11 @@ pub extern "C" fn open_theme_data_sys(hwnd : UInt64, psz_class_list : UInt64) ->
 /// - `psz_class_list`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedataex>
 #cfg(platform="windows")
-pub extern "C" fn open_theme_data_ex_sys(hwnd : UInt64, psz_class_list : UInt64, dw_flags : UInt32) -> UInt64 = "OpenThemeDataEx"
+pub extern "C" fn open_theme_data_ex_sys(
+  hwnd : UInt64,
+  psz_class_list : UInt64,
+  dw_flags : UInt32,
+) -> UInt64 = "OpenThemeDataEx"
 
 ///|
 /// Win32 API `OpenThemeDataForDpi` (`UxTheme.dll`).
@@ -175,7 +221,11 @@ pub extern "C" fn open_theme_data_ex_sys(hwnd : UInt64, psz_class_list : UInt64,
 /// - `psz_class_list`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedatafordpi>
 #cfg(platform="windows")
-pub extern "C" fn open_theme_data_for_dpi_sys(hwnd : UInt64, psz_class_list : UInt64, dpi : UInt32) -> UInt64 = "OpenThemeDataForDpi"
+pub extern "C" fn open_theme_data_for_dpi_sys(
+  hwnd : UInt64,
+  psz_class_list : UInt64,
+  dpi : UInt32,
+) -> UInt64 = "OpenThemeDataForDpi"
 
 ///|
 /// Win32 API `SetThemeAppProperties` (`UxTheme.dll`).
@@ -191,7 +241,11 @@ pub extern "C" fn set_theme_app_properties(dw_flags : UInt32) -> Unit = "SetThem
 /// - `psz_sub_id_list`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-setwindowtheme>
 #cfg(platform="windows")
-pub extern "C" fn set_window_theme_sys(hwnd : UInt64, psz_sub_app_name : UInt64, psz_sub_id_list : UInt64) -> Int32 = "SetWindowTheme"
+pub extern "C" fn set_window_theme_sys(
+  hwnd : UInt64,
+  psz_sub_app_name : UInt64,
+  psz_sub_id_list : UInt64,
+) -> Int32 = "SetWindowTheme"
 
 ///|
 /// `BufferedPaintInit` (`UXTHEME.dll`), idiomatic form of the raw `buffered_paint_init_sys`.
@@ -234,13 +288,17 @@ pub fn buffered_paint_un_init() -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-closethemedata>
 #cfg(platform="windows")
-pub fn close_theme_data(theme : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_theme_data(
+  theme : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(close_theme_data_sys(theme))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_theme_data(theme : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_theme_data(
+  theme : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(theme)
   @Win32Runtime.raise_not_implemented()
 }
@@ -252,13 +310,21 @@ pub fn close_theme_data(theme : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-drawthemeparentbackground>
 #cfg(platform="windows")
-pub fn draw_theme_parent_background(hwnd : UInt64, hdc : UInt64, prc? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn draw_theme_parent_background(
+  hwnd : UInt64,
+  hdc : UInt64,
+  prc~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(draw_theme_parent_background_sys(hwnd, hdc, prc))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn draw_theme_parent_background(hwnd : UInt64, hdc : UInt64, prc? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn draw_theme_parent_background(
+  hwnd : UInt64,
+  hdc : UInt64,
+  prc~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(hwnd)
   ignore(hdc)
   ignore(prc)
@@ -286,7 +352,13 @@ pub fn enable_theming(enable : Bool) -> Unit raise @Win32Runtime.Win32Failure {
 ///|
 #cfg(platform="windows")
 #borrow(pf_val)
-extern "C" fn get_theme_bool_out_ffi(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pf_val : FixedArray[Byte]) -> Int32 = "GetThemeBool"
+extern "C" fn get_theme_bool_out_ffi(
+  h_theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+  pf_val : FixedArray[Byte],
+) -> Int32 = "GetThemeBool"
 
 ///|
 /// `GetThemeBool` (`UxTheme.dll`), idiomatic form of the raw `get_theme_bool_sys`.
@@ -296,15 +368,27 @@ extern "C" fn get_theme_bool_out_ffi(h_theme : UInt64, i_part_id : Int32, i_stat
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemebool>
 #cfg(platform="windows")
-pub fn get_theme_bool(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn get_theme_bool(
+  theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let pf_val_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(get_theme_bool_out_ffi(theme, i_part_id, i_state_id, i_prop_id, pf_val_out))
+  @Win32Runtime.check_hresult(
+    get_theme_bool_out_ffi(theme, i_part_id, i_state_id, i_prop_id, pf_val_out),
+  )
   @Win32Runtime.read_i32_le_fixed(pf_val_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_theme_bool(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn get_theme_bool(
+  theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(theme)
   ignore(i_part_id)
   ignore(i_state_id)
@@ -315,7 +399,13 @@ pub fn get_theme_bool(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_p
 ///|
 #cfg(platform="windows")
 #borrow(p_color)
-extern "C" fn get_theme_color_out_ffi(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, p_color : FixedArray[Byte]) -> Int32 = "GetThemeColor"
+extern "C" fn get_theme_color_out_ffi(
+  h_theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+  p_color : FixedArray[Byte],
+) -> Int32 = "GetThemeColor"
 
 ///|
 /// `GetThemeColor` (`UXTHEME.dll`), idiomatic form of the raw `get_theme_color_sys`.
@@ -325,15 +415,27 @@ extern "C" fn get_theme_color_out_ffi(h_theme : UInt64, i_part_id : Int32, i_sta
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemecolor>
 #cfg(platform="windows")
-pub fn get_theme_color(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_theme_color(
+  theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let color_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(get_theme_color_out_ffi(theme, i_part_id, i_state_id, i_prop_id, color_out))
+  @Win32Runtime.check_hresult(
+    get_theme_color_out_ffi(theme, i_part_id, i_state_id, i_prop_id, color_out),
+  )
   @Win32Runtime.read_u32_le_fixed(color_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_theme_color(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_theme_color(
+  theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(theme)
   ignore(i_part_id)
   ignore(i_state_id)
@@ -344,7 +446,13 @@ pub fn get_theme_color(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_
 ///|
 #cfg(platform="windows")
 #borrow(pi_val)
-extern "C" fn get_theme_int_out_ffi(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pi_val : FixedArray[Byte]) -> Int32 = "GetThemeInt"
+extern "C" fn get_theme_int_out_ffi(
+  h_theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+  pi_val : FixedArray[Byte],
+) -> Int32 = "GetThemeInt"
 
 ///|
 /// `GetThemeInt` (`UXTHEME.dll`), idiomatic form of the raw `get_theme_int_sys`.
@@ -354,15 +462,27 @@ extern "C" fn get_theme_int_out_ffi(h_theme : UInt64, i_part_id : Int32, i_state
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemeint>
 #cfg(platform="windows")
-pub fn get_theme_int(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn get_theme_int(
+  theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let pi_val_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(get_theme_int_out_ffi(theme, i_part_id, i_state_id, i_prop_id, pi_val_out))
+  @Win32Runtime.check_hresult(
+    get_theme_int_out_ffi(theme, i_part_id, i_state_id, i_prop_id, pi_val_out),
+  )
   @Win32Runtime.read_i32_le_fixed(pi_val_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_theme_int(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn get_theme_int(
+  theme : UInt64,
+  i_part_id : Int32,
+  i_state_id : Int32,
+  i_prop_id : Int32,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   ignore(theme)
   ignore(i_part_id)
   ignore(i_state_id)
@@ -376,7 +496,7 @@ pub fn get_theme_int(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_pr
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedata>
 #cfg(platform="windows")
-pub fn open_theme_data(class_list : String, hwnd? : UInt64 = 0UL) -> UInt64 {
+pub fn open_theme_data(class_list : String, hwnd~ : UInt64 = 0UL) -> UInt64 {
   let class_list_w = @Win32Runtime.to_wide_cstr(class_list)
   defer @Win32Runtime.keep_alive(class_list_w)
   open_theme_data_sys(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w))
@@ -384,7 +504,7 @@ pub fn open_theme_data(class_list : String, hwnd? : UInt64 = 0UL) -> UInt64 {
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_theme_data(class_list : String, hwnd? : UInt64 = 0UL) -> UInt64 {
+pub fn open_theme_data(class_list : String, hwnd~ : UInt64 = 0UL) -> UInt64 {
   ignore(hwnd)
   ignore(class_list)
   0UL
@@ -396,7 +516,11 @@ pub fn open_theme_data(class_list : String, hwnd? : UInt64 = 0UL) -> UInt64 {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedataex>
 #cfg(platform="windows")
-pub fn open_theme_data_ex(class_list : String, hwnd? : UInt64 = 0UL, flags? : UInt32 = 0U) -> UInt64 {
+pub fn open_theme_data_ex(
+  class_list : String,
+  hwnd~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> UInt64 {
   let class_list_w = @Win32Runtime.to_wide_cstr(class_list)
   defer @Win32Runtime.keep_alive(class_list_w)
   open_theme_data_ex_sys(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w), flags)
@@ -404,7 +528,11 @@ pub fn open_theme_data_ex(class_list : String, hwnd? : UInt64 = 0UL, flags? : UI
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_theme_data_ex(class_list : String, hwnd? : UInt64 = 0UL, flags? : UInt32 = 0U) -> UInt64 {
+pub fn open_theme_data_ex(
+  class_list : String,
+  hwnd~ : UInt64 = 0UL,
+  flags~ : UInt32 = 0U,
+) -> UInt64 {
   ignore(hwnd)
   ignore(class_list)
   ignore(flags)
@@ -417,15 +545,27 @@ pub fn open_theme_data_ex(class_list : String, hwnd? : UInt64 = 0UL, flags? : UI
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedatafordpi>
 #cfg(platform="windows")
-pub fn open_theme_data_for_dpi(class_list : String, dpi : UInt32, hwnd? : UInt64 = 0UL) -> UInt64 {
+pub fn open_theme_data_for_dpi(
+  class_list : String,
+  dpi : UInt32,
+  hwnd~ : UInt64 = 0UL,
+) -> UInt64 {
   let class_list_w = @Win32Runtime.to_wide_cstr(class_list)
   defer @Win32Runtime.keep_alive(class_list_w)
-  open_theme_data_for_dpi_sys(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w), dpi)
+  open_theme_data_for_dpi_sys(
+    hwnd,
+    @Win32Runtime.wide_cstr_ptr(class_list_w),
+    dpi,
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_theme_data_for_dpi(class_list : String, dpi : UInt32, hwnd? : UInt64 = 0UL) -> UInt64 {
+pub fn open_theme_data_for_dpi(
+  class_list : String,
+  dpi : UInt32,
+  hwnd~ : UInt64 = 0UL,
+) -> UInt64 {
   ignore(hwnd)
   ignore(class_list)
   ignore(dpi)
@@ -439,20 +579,33 @@ pub fn open_theme_data_for_dpi(class_list : String, dpi : UInt32, hwnd? : UInt64
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-setwindowtheme>
 #cfg(platform="windows")
-pub fn set_window_theme(hwnd : UInt64, sub_app_name? : String, sub_id_list? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_window_theme(
+  hwnd : UInt64,
+  sub_app_name? : String,
+  sub_id_list? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let sub_app_name_w = sub_app_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(sub_app_name_w)
   let sub_id_list_w = sub_id_list.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(sub_id_list_w)
-  @Win32Runtime.check_hresult(set_window_theme_sys(hwnd, @Win32Runtime.wide_cstr_ptr_opt(sub_app_name_w), @Win32Runtime.wide_cstr_ptr_opt(sub_id_list_w)))
+  @Win32Runtime.check_hresult(
+    set_window_theme_sys(
+      hwnd,
+      @Win32Runtime.wide_cstr_ptr_opt(sub_app_name_w),
+      @Win32Runtime.wide_cstr_ptr_opt(sub_id_list_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_window_theme(hwnd : UInt64, sub_app_name? : String, sub_id_list? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_window_theme(
+  hwnd : UInt64,
+  sub_app_name? : String,
+  sub_id_list? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(hwnd)
   ignore(sub_app_name)
   ignore(sub_id_list)
   @Win32Runtime.raise_not_implemented()
 }
-

@@ -13,7 +13,11 @@ pub const WIN32_PACKAGE : String = "Lmserver"
 /// - `emulated_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservercomputernameadd>
 #cfg(platform="windows")
-pub extern "C" fn net_server_computer_name_add(server_name : UInt64, emulated_domain_name : UInt64, emulated_server_name : UInt64) -> UInt32 = "NetServerComputerNameAdd"
+pub extern "C" fn net_server_computer_name_add(
+  server_name : UInt64,
+  emulated_domain_name : UInt64,
+  emulated_server_name : UInt64,
+) -> UInt32 = "NetServerComputerNameAdd"
 
 ///|
 /// Win32 API `NetServerComputerNameDel` (`NETAPI32.dll`).
@@ -22,7 +26,10 @@ pub extern "C" fn net_server_computer_name_add(server_name : UInt64, emulated_do
 /// - `emulated_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservercomputernamedel>
 #cfg(platform="windows")
-pub extern "C" fn net_server_computer_name_del(server_name : UInt64, emulated_server_name : UInt64) -> UInt32 = "NetServerComputerNameDel"
+pub extern "C" fn net_server_computer_name_del(
+  server_name : UInt64,
+  emulated_server_name : UInt64,
+) -> UInt32 = "NetServerComputerNameDel"
 
 ///|
 /// Win32 API `NetServerDiskEnum` (`NETAPI32.dll`).
@@ -35,7 +42,15 @@ pub extern "C" fn net_server_computer_name_del(server_name : UInt64, emulated_se
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netserverdiskenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_server_disk_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetServerDiskEnum"
+pub extern "C" fn net_server_disk_enum(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  resume_handle : UInt64,
+) -> UInt32 = "NetServerDiskEnum"
 
 ///|
 /// Win32 API `NetServerEnum` (`NETAPI32.dll`).
@@ -49,7 +64,17 @@ pub extern "C" fn net_server_disk_enum(servername : UInt64, level : UInt32, bufp
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netserverenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_server_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, servertype : UInt32, domain : UInt64, resume_handle : UInt64) -> UInt32 = "NetServerEnum"
+pub extern "C" fn net_server_enum(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  servertype : UInt32,
+  domain : UInt64,
+  resume_handle : UInt64,
+) -> UInt32 = "NetServerEnum"
 
 ///|
 /// Win32 API `NetServerGetInfo` (`NETAPI32.dll`).
@@ -59,7 +84,11 @@ pub extern "C" fn net_server_enum(servername : UInt64, level : UInt32, bufptr : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservergetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
-pub extern "C" fn net_server_get_info(servername : UInt64, level : UInt32, bufptr : Bytes) -> UInt32 = "NetServerGetInfo"
+pub extern "C" fn net_server_get_info(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+) -> UInt32 = "NetServerGetInfo"
 
 ///|
 /// Win32 API `NetServerSetInfo` (`NETAPI32.dll`).
@@ -69,7 +98,12 @@ pub extern "C" fn net_server_get_info(servername : UInt64, level : UInt32, bufpt
 /// - `parm_error`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netserversetinfo>
 #cfg(platform="windows")
-pub extern "C" fn net_server_set_info(servername : UInt64, level : UInt32, buf : UInt64, parm_error : UInt64) -> UInt32 = "NetServerSetInfo"
+pub extern "C" fn net_server_set_info(
+  servername : UInt64,
+  level : UInt32,
+  buf : UInt64,
+  parm_error : UInt64,
+) -> UInt32 = "NetServerSetInfo"
 
 ///|
 /// Win32 API `NetServerTransportAdd` (`NETAPI32.dll`).
@@ -78,7 +112,11 @@ pub extern "C" fn net_server_set_info(servername : UInt64, level : UInt32, buf :
 /// - `bufptr`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservertransportadd>
 #cfg(platform="windows")
-pub extern "C" fn net_server_transport_add(servername : UInt64, level : UInt32, bufptr : UInt64) -> UInt32 = "NetServerTransportAdd"
+pub extern "C" fn net_server_transport_add(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : UInt64,
+) -> UInt32 = "NetServerTransportAdd"
 
 ///|
 /// Win32 API `NetServerTransportAddEx` (`NETAPI32.dll`).
@@ -87,7 +125,11 @@ pub extern "C" fn net_server_transport_add(servername : UInt64, level : UInt32, 
 /// - `bufptr`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservertransportaddex>
 #cfg(platform="windows")
-pub extern "C" fn net_server_transport_add_ex(servername : UInt64, level : UInt32, bufptr : UInt64) -> UInt32 = "NetServerTransportAddEx"
+pub extern "C" fn net_server_transport_add_ex(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : UInt64,
+) -> UInt32 = "NetServerTransportAddEx"
 
 ///|
 /// Win32 API `NetServerTransportDel` (`NETAPI32.dll`).
@@ -96,7 +138,11 @@ pub extern "C" fn net_server_transport_add_ex(servername : UInt64, level : UInt3
 /// - `bufptr`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservertransportdel>
 #cfg(platform="windows")
-pub extern "C" fn net_server_transport_del(servername : UInt64, level : UInt32, bufptr : UInt64) -> UInt32 = "NetServerTransportDel"
+pub extern "C" fn net_server_transport_del(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : UInt64,
+) -> UInt32 = "NetServerTransportDel"
 
 ///|
 /// Win32 API `NetServerTransportEnum` (`NETAPI32.dll`).
@@ -109,12 +155,24 @@ pub extern "C" fn net_server_transport_del(servername : UInt64, level : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservertransportenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
-pub extern "C" fn net_server_transport_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetServerTransportEnum"
+pub extern "C" fn net_server_transport_enum(
+  servername : UInt64,
+  level : UInt32,
+  bufptr : Bytes,
+  prefmaxlen : UInt32,
+  entriesread : Bytes,
+  totalentries : Bytes,
+  resume_handle : UInt64,
+) -> UInt32 = "NetServerTransportEnum"
 
 ///|
 /// Win32 API `SetServiceBits` (`ADVAPI32.dll`).
 /// Registers a service type with the service control manager and the Server service.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-setservicebits>
 #cfg(platform="windows")
-pub extern "C" fn set_service_bits(h_service_status : UInt64, dw_service_bits : UInt32, b_set_bits_on : Int32, b_update_immediately : Int32) -> Int32 = "SetServiceBits"
-
+pub extern "C" fn set_service_bits(
+  h_service_status : UInt64,
+  dw_service_bits : UInt32,
+  b_set_bits_on : Int32,
+  b_update_immediately : Int32,
+) -> Int32 = "SetServiceBits"

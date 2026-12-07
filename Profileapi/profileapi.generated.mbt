@@ -9,7 +9,7 @@ pub const WIN32_PACKAGE : String = "Profileapi"
 /// `sizeof(LARGE_INTEGER)` (x64 bytes).
 /// The LARGE_INTEGER structure represents a 64-bit signed integer value. (LARGE_INTEGER union (winnt.h))
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-large_integer~r1>
-pub const SIZEOF_LARGE_INTEGER : Int = 8
+pub const SIZEOF_LARGE_INTEGER : Int32 = 8
 
 ///|
 /// Win32 API `QueryPerformanceCounter` (`KERNEL32.dll`).
@@ -18,7 +18,9 @@ pub const SIZEOF_LARGE_INTEGER : Int = 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_count)
-pub extern "C" fn query_performance_counter_sys(lp_performance_count : Bytes) -> Int32 = "QueryPerformanceCounter"
+pub extern "C" fn query_performance_counter_sys(
+  lp_performance_count : Bytes,
+) -> Int32 = "QueryPerformanceCounter"
 
 ///|
 /// Win32 API `QueryPerformanceFrequency` (`KERNEL32.dll`).
@@ -27,12 +29,16 @@ pub extern "C" fn query_performance_counter_sys(lp_performance_count : Bytes) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
 #cfg(platform="windows")
 #borrow(lp_frequency)
-pub extern "C" fn query_performance_frequency_sys(lp_frequency : Bytes) -> Int32 = "QueryPerformanceFrequency"
+pub extern "C" fn query_performance_frequency_sys(
+  lp_frequency : Bytes,
+) -> Int32 = "QueryPerformanceFrequency"
 
 ///|
 #cfg(platform="windows")
 #borrow(lp_performance_count)
-extern "C" fn query_performance_counter_out_ffi(lp_performance_count : FixedArray[Byte]) -> Int32 = "QueryPerformanceCounter"
+extern "C" fn query_performance_counter_out_ffi(
+  lp_performance_count : FixedArray[Byte],
+) -> Int32 = "QueryPerformanceCounter"
 
 ///|
 /// `QueryPerformanceCounter` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_counter_sys`.
@@ -44,7 +50,9 @@ extern "C" fn query_performance_counter_out_ffi(lp_performance_count : FixedArra
 #cfg(platform="windows")
 pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
   let performance_count_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_performance_counter_out_ffi(performance_count_out))
+  @Win32Runtime.check_win32_bool(
+    query_performance_counter_out_ffi(performance_count_out),
+  )
   @Win32Runtime.read_u64_le_fixed(performance_count_out, 0).reinterpret_as_int64()
 }
 
@@ -57,7 +65,9 @@ pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
 ///|
 #cfg(platform="windows")
 #borrow(lp_frequency)
-extern "C" fn query_performance_frequency_out_ffi(lp_frequency : FixedArray[Byte]) -> Int32 = "QueryPerformanceFrequency"
+extern "C" fn query_performance_frequency_out_ffi(
+  lp_frequency : FixedArray[Byte],
+) -> Int32 = "QueryPerformanceFrequency"
 
 ///|
 /// `QueryPerformanceFrequency` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_frequency_sys`.
@@ -69,7 +79,9 @@ extern "C" fn query_performance_frequency_out_ffi(lp_frequency : FixedArray[Byte
 #cfg(platform="windows")
 pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure {
   let frequency_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_performance_frequency_out_ffi(frequency_out))
+  @Win32Runtime.check_win32_bool(
+    query_performance_frequency_out_ffi(frequency_out),
+  )
   @Win32Runtime.read_u64_le_fixed(frequency_out, 0).reinterpret_as_int64()
 }
 
@@ -78,4 +90,3 @@ pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure {
 pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_not_implemented()
 }
-

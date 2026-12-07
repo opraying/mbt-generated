@@ -9,63 +9,79 @@ pub const WIN32_PACKAGE : String = "Interlockedapi"
 /// `sizeof(SLIST_ENTRY)` (x64 bytes).
 /// Represents an item in a singly linked list. (SLIST_ENTRY)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-slist_entry>
-pub const SIZEOF_SLIST_ENTRY : Int = 8
+pub const SIZEOF_SLIST_ENTRY : Int32 = 8
+
 ///|
 /// `sizeof(SLIST_HEADER)` (x64 bytes).
-pub const SIZEOF_SLIST_HEADER : Int = 16
+pub const SIZEOF_SLIST_HEADER : Int32 = 16
 
 ///|
 /// `offsetof(SLIST_ENTRY, Next)` (x64 bytes).
-pub const OFF_SLIST_ENTRY_Next : Int = 0
+pub const OFF_SLIST_ENTRY_Next : Int32 = 0
+
 ///|
 /// `offsetof(SLIST_HEADER, Alignment)` (x64 bytes).
-pub const OFF_SLIST_HEADER_Alignment : Int = 0
+pub const OFF_SLIST_HEADER_Alignment : Int32 = 0
+
 ///|
 /// `offsetof(SLIST_HEADER, Anonymous)` (x64 bytes).
-pub const OFF_SLIST_HEADER_Anonymous : Int = 0
+pub const OFF_SLIST_HEADER_Anonymous : Int32 = 0
+
 ///|
 /// `offsetof(SLIST_HEADER, HeaderArm64)` (x64 bytes).
-pub const OFF_SLIST_HEADER_HeaderArm64 : Int = 0
+pub const OFF_SLIST_HEADER_HeaderArm64 : Int32 = 0
+
 ///|
 /// `offsetof(SLIST_HEADER, Region)` (x64 bytes).
-pub const OFF_SLIST_HEADER_Region : Int = 8
+pub const OFF_SLIST_HEADER_Region : Int32 = 8
 
 ///|
 /// `offsetof(SLIST_HEADER, Depth)` backing field (x64 bytes).
-pub const OFF_SLIST_HEADER_Depth : Int = 0
+pub const OFF_SLIST_HEADER_Depth : Int32 = 0
+
 ///|
 /// Bit offset of `SLIST_HEADER.Depth`.
-pub const BITOFF_SLIST_HEADER_Depth : Int = 0
+pub const BITOFF_SLIST_HEADER_Depth : Int32 = 0
+
 ///|
 /// Bit length of `SLIST_HEADER.Depth`.
-pub const BITLEN_SLIST_HEADER_Depth : Int = 16
+pub const BITLEN_SLIST_HEADER_Depth : Int32 = 16
+
 ///|
 /// `offsetof(SLIST_HEADER, Sequence)` backing field (x64 bytes).
-pub const OFF_SLIST_HEADER_Sequence : Int = 0
+pub const OFF_SLIST_HEADER_Sequence : Int32 = 0
+
 ///|
 /// Bit offset of `SLIST_HEADER.Sequence`.
-pub const BITOFF_SLIST_HEADER_Sequence : Int = 16
+pub const BITOFF_SLIST_HEADER_Sequence : Int32 = 16
+
 ///|
 /// Bit length of `SLIST_HEADER.Sequence`.
-pub const BITLEN_SLIST_HEADER_Sequence : Int = 48
+pub const BITLEN_SLIST_HEADER_Sequence : Int32 = 48
+
 ///|
 /// `offsetof(SLIST_HEADER, Reserved)` backing field (x64 bytes).
-pub const OFF_SLIST_HEADER_Reserved : Int = 8
+pub const OFF_SLIST_HEADER_Reserved : Int32 = 8
+
 ///|
 /// Bit offset of `SLIST_HEADER.Reserved`.
-pub const BITOFF_SLIST_HEADER_Reserved : Int = 0
+pub const BITOFF_SLIST_HEADER_Reserved : Int32 = 0
+
 ///|
 /// Bit length of `SLIST_HEADER.Reserved`.
-pub const BITLEN_SLIST_HEADER_Reserved : Int = 4
+pub const BITLEN_SLIST_HEADER_Reserved : Int32 = 4
+
 ///|
 /// `offsetof(SLIST_HEADER, NextEntry)` backing field (x64 bytes).
-pub const OFF_SLIST_HEADER_NextEntry : Int = 8
+pub const OFF_SLIST_HEADER_NextEntry : Int32 = 8
+
 ///|
 /// Bit offset of `SLIST_HEADER.NextEntry`.
-pub const BITOFF_SLIST_HEADER_NextEntry : Int = 4
+pub const BITOFF_SLIST_HEADER_NextEntry : Int32 = 4
+
 ///|
 /// Bit length of `SLIST_HEADER.NextEntry`.
-pub const BITLEN_SLIST_HEADER_NextEntry : Int = 60
+pub const BITLEN_SLIST_HEADER_NextEntry : Int32 = 60
 
 ///|
 /// Win32 API `InitializeSListHead` (`KERNEL32.dll`).
@@ -102,7 +118,10 @@ pub extern "C" fn interlocked_pop_entry_s_list(list_head : Bytes) -> UInt64 = "I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedpushentryslist>
 #cfg(platform="windows")
 #borrow(list_head, list_entry)
-pub extern "C" fn interlocked_push_entry_s_list(list_head : Bytes, list_entry : Bytes) -> UInt64 = "InterlockedPushEntrySList"
+pub extern "C" fn interlocked_push_entry_s_list(
+  list_head : Bytes,
+  list_entry : Bytes,
+) -> UInt64 = "InterlockedPushEntrySList"
 
 ///|
 /// Win32 API `InterlockedPushListSListEx` (`KERNEL32.dll`).
@@ -113,7 +132,12 @@ pub extern "C" fn interlocked_push_entry_s_list(list_head : Bytes, list_entry : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedpushlistslistex>
 #cfg(platform="windows")
 #borrow(list_head, list, list_end)
-pub extern "C" fn interlocked_push_list_s_list_ex(list_head : Bytes, list : Bytes, list_end : Bytes, count : UInt32) -> UInt64 = "InterlockedPushListSListEx"
+pub extern "C" fn interlocked_push_list_s_list_ex(
+  list_head : Bytes,
+  list : Bytes,
+  list_end : Bytes,
+  count : UInt32,
+) -> UInt64 = "InterlockedPushListSListEx"
 
 ///|
 /// Win32 API `QueryDepthSList` (`KERNEL32.dll`).
@@ -168,7 +192,10 @@ pub extern "C" fn rtl_interlocked_pop_entry_s_list(list_head : Bytes) -> UInt64 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedpushentryslist>
 #cfg(platform="windows")
 #borrow(list_head, list_entry)
-pub extern "C" fn rtl_interlocked_push_entry_s_list(list_head : Bytes, list_entry : Bytes) -> UInt64 = "RtlInterlockedPushEntrySList"
+pub extern "C" fn rtl_interlocked_push_entry_s_list(
+  list_head : Bytes,
+  list_entry : Bytes,
+) -> UInt64 = "RtlInterlockedPushEntrySList"
 
 ///|
 /// Win32 API `RtlInterlockedPushListSListEx` (`ntdll.dll`).
@@ -177,7 +204,12 @@ pub extern "C" fn rtl_interlocked_push_entry_s_list(list_head : Bytes, list_entr
 /// - `list_end`: `*SLIST_ENTRY` (buffer)
 #cfg(platform="windows")
 #borrow(list_head, list, list_end)
-pub extern "C" fn rtl_interlocked_push_list_s_list_ex(list_head : Bytes, list : Bytes, list_end : Bytes, count : UInt32) -> UInt64 = "RtlInterlockedPushListSListEx"
+pub extern "C" fn rtl_interlocked_push_list_s_list_ex(
+  list_head : Bytes,
+  list : Bytes,
+  list_end : Bytes,
+  count : UInt32,
+) -> UInt64 = "RtlInterlockedPushListSListEx"
 
 ///|
 /// Win32 API `RtlQueryDepthSList` (`ntdll.dll`).
@@ -187,4 +219,3 @@ pub extern "C" fn rtl_interlocked_push_list_s_list_ex(list_head : Bytes, list : 
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn rtl_query_depth_s_list(list_head : Bytes) -> UInt16 = "RtlQueryDepthSList"
-

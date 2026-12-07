@@ -23,7 +23,15 @@ pub extern "C" fn close_handle_sys(h_object : UInt64) -> Int32 = "CloseHandle"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-duplicatehandle>
 #cfg(platform="windows")
 #borrow(lp_target_handle)
-pub extern "C" fn duplicate_handle(h_source_process_handle : UInt64, h_source_handle : UInt64, h_target_process_handle : UInt64, lp_target_handle : Bytes, dw_desired_access : UInt32, b_inherit_handle : Int32, dw_options : UInt32) -> Int32 = "DuplicateHandle"
+pub extern "C" fn duplicate_handle(
+  h_source_process_handle : UInt64,
+  h_source_handle : UInt64,
+  h_target_process_handle : UInt64,
+  lp_target_handle : Bytes,
+  dw_desired_access : UInt32,
+  b_inherit_handle : Int32,
+  dw_options : UInt32,
+) -> Int32 = "DuplicateHandle"
 
 ///|
 /// Win32 API `GetHandleInformation` (`KERNEL32.dll`).
@@ -32,14 +40,21 @@ pub extern "C" fn duplicate_handle(h_source_process_handle : UInt64, h_source_ha
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-gethandleinformation>
 #cfg(platform="windows")
 #borrow(lpdw_flags)
-pub extern "C" fn get_handle_information(h_object : UInt64, lpdw_flags : Bytes) -> Int32 = "GetHandleInformation"
+pub extern "C" fn get_handle_information(
+  h_object : UInt64,
+  lpdw_flags : Bytes,
+) -> Int32 = "GetHandleInformation"
 
 ///|
 /// Win32 API `SetHandleInformation` (`KERNEL32.dll`).
 /// Sets certain properties of an object handle.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-sethandleinformation>
 #cfg(platform="windows")
-pub extern "C" fn set_handle_information(h_object : UInt64, dw_mask : UInt32, dw_flags : UInt32) -> Int32 = "SetHandleInformation"
+pub extern "C" fn set_handle_information(
+  h_object : UInt64,
+  dw_mask : UInt32,
+  dw_flags : UInt32,
+) -> Int32 = "SetHandleInformation"
 
 ///|
 /// `CloseHandle` (`KERNEL32.dll`), idiomatic form of the raw `close_handle_sys`.
@@ -48,14 +63,17 @@ pub extern "C" fn set_handle_information(h_object : UInt64, dw_mask : UInt32, dw
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-closehandle>
 #cfg(platform="windows")
-pub fn close_handle(object : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_handle(
+  object : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.unwrap_win32(object.close())
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_handle(object : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_handle(
+  object : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(object)
   @Win32Runtime.raise_not_implemented()
 }
-

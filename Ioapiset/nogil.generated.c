@@ -2,6 +2,8 @@
 // [nogil] GIL-releasing trampolines for opraying/win32/Ioapiset (see Win32Tools/TRANSLATOR.md).
 #include <moonbit.h>
 #include <stdint.h>
+#include <stddef.h>
+#include <string.h>
 
 #ifdef _WIN32
 // Win32Runtime/runtime.c
@@ -13,10 +15,31 @@ __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 // GetQueuedCompletionStatus (dll: KERNEL32.dll)
 __declspec(dllimport) int32_t __stdcall GetQueuedCompletionStatus(uint64_t, uint8_t *, uint8_t *, uint8_t *, uint32_t);
 int32_t win32_nogil_Ioapiset_GetQueuedCompletionStatus(uint64_t a0, uint8_t * a1, uint8_t * a2, uint8_t * a3, uint32_t a4) {
+  if (a1 == NULL || (size_t)Moonbit_array_length(a1) < 4u) {
+    SetLastError(122u);
+    return (int32_t)0;
+  }
+  if (a2 == NULL || (size_t)Moonbit_array_length(a2) < 8u) {
+    SetLastError(122u);
+    return (int32_t)0;
+  }
+  if (a3 == NULL || (size_t)Moonbit_array_length(a3) < 8u) {
+    SetLastError(122u);
+    return (int32_t)0;
+  }
+  uint8_t tmp_1[4];
+  memset(tmp_1, 0, 4u);
+  uint8_t tmp_2[8];
+  memset(tmp_2, 0, 8u);
+  uint8_t tmp_3[8];
+  memset(tmp_3, 0, 8u);
   int32_t tok = win32_gil_release();
-  int32_t r = GetQueuedCompletionStatus(a0, a1, a2, a3, a4);
+  int32_t r = GetQueuedCompletionStatus(a0, tmp_1, tmp_2, tmp_3, a4);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
+  memcpy(a1, tmp_1, 4u);
+  memcpy(a2, tmp_2, 8u);
+  memcpy(a3, tmp_3, 8u);
   SetLastError(err);
   return r;
 }
@@ -24,10 +47,23 @@ int32_t win32_nogil_Ioapiset_GetQueuedCompletionStatus(uint64_t a0, uint8_t * a1
 // GetQueuedCompletionStatusEx (dll: KERNEL32.dll)
 __declspec(dllimport) int32_t __stdcall GetQueuedCompletionStatusEx(uint64_t, uint8_t *, uint32_t, uint8_t *, uint32_t, int32_t);
 int32_t win32_nogil_Ioapiset_GetQueuedCompletionStatusEx(uint64_t a0, uint8_t * a1, uint32_t a2, uint8_t * a3, uint32_t a4, int32_t a5) {
+  if (a3 == NULL || (size_t)Moonbit_array_length(a3) < 4u) {
+    SetLastError(122u);
+    return (int32_t)0;
+  }
+  if (a1 != NULL) {
+    moonbit_incref(a1);
+  }
+  uint8_t tmp_3[4];
+  memset(tmp_3, 0, 4u);
   int32_t tok = win32_gil_release();
-  int32_t r = GetQueuedCompletionStatusEx(a0, a1, a2, a3, a4, a5);
+  int32_t r = GetQueuedCompletionStatusEx(a0, a1, a2, tmp_3, a4, a5);
   unsigned long err = GetLastError();
   win32_gil_restore(tok);
+  if (a1 != NULL) {
+    moonbit_decref(a1);
+  }
+  memcpy(a3, tmp_3, 4u);
   SetLastError(err);
   return r;
 }

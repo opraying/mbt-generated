@@ -9,46 +9,57 @@ pub const WIN32_PACKAGE : String = "Memoryapi"
 /// `sizeof(MEMORY_BASIC_INFORMATION)` (x64 bytes).
 /// Contains information about a range of pages in the virtual address space of a process.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-memory_basic_information>
-pub const SIZEOF_MEMORY_BASIC_INFORMATION : Int = 48
+pub const SIZEOF_MEMORY_BASIC_INFORMATION : Int32 = 48
+
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
 /// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
-pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 ///|
 /// `offsetof(MEMORY_BASIC_INFORMATION, BaseAddress)` (x64 bytes).
-pub const OFF_MEMORY_BASIC_INFORMATION_BaseAddress : Int = 0
+pub const OFF_MEMORY_BASIC_INFORMATION_BaseAddress : Int32 = 0
+
 ///|
 /// `offsetof(MEMORY_BASIC_INFORMATION, AllocationBase)` (x64 bytes).
-pub const OFF_MEMORY_BASIC_INFORMATION_AllocationBase : Int = 8
+pub const OFF_MEMORY_BASIC_INFORMATION_AllocationBase : Int32 = 8
+
 ///|
 /// `offsetof(MEMORY_BASIC_INFORMATION, AllocationProtect)` (x64 bytes).
-pub const OFF_MEMORY_BASIC_INFORMATION_AllocationProtect : Int = 16
+pub const OFF_MEMORY_BASIC_INFORMATION_AllocationProtect : Int32 = 16
+
 ///|
 /// `offsetof(MEMORY_BASIC_INFORMATION, PartitionId)` (x64 bytes).
-pub const OFF_MEMORY_BASIC_INFORMATION_PartitionId : Int = 20
+pub const OFF_MEMORY_BASIC_INFORMATION_PartitionId : Int32 = 20
+
 ///|
 /// `offsetof(MEMORY_BASIC_INFORMATION, RegionSize)` (x64 bytes).
-pub const OFF_MEMORY_BASIC_INFORMATION_RegionSize : Int = 24
+pub const OFF_MEMORY_BASIC_INFORMATION_RegionSize : Int32 = 24
+
 ///|
 /// `offsetof(MEMORY_BASIC_INFORMATION, State)` (x64 bytes).
-pub const OFF_MEMORY_BASIC_INFORMATION_State : Int = 32
+pub const OFF_MEMORY_BASIC_INFORMATION_State : Int32 = 32
+
 ///|
 /// `offsetof(MEMORY_BASIC_INFORMATION, Protect)` (x64 bytes).
-pub const OFF_MEMORY_BASIC_INFORMATION_Protect : Int = 36
+pub const OFF_MEMORY_BASIC_INFORMATION_Protect : Int32 = 36
+
 ///|
 /// `offsetof(MEMORY_BASIC_INFORMATION, Type)` (x64 bytes).
-pub const OFF_MEMORY_BASIC_INFORMATION_Type : Int = 40
+pub const OFF_MEMORY_BASIC_INFORMATION_Type : Int32 = 40
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 
 ///|
 /// Win32 API `CreateFileMappingW` (`KERNEL32.dll`).
@@ -57,7 +68,14 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingw>
 #cfg(platform="windows")
-pub extern "C" fn create_file_mapping_w(h_file : UInt64, lp_file_mapping_attributes : UInt64, fl_protect : UInt32, dw_maximum_size_high : UInt32, dw_maximum_size_low : UInt32, lp_name : UInt64) -> UInt64 = "CreateFileMappingW"
+pub extern "C" fn create_file_mapping_w(
+  h_file : UInt64,
+  lp_file_mapping_attributes : UInt64,
+  fl_protect : UInt32,
+  dw_maximum_size_high : UInt32,
+  dw_maximum_size_low : UInt32,
+  lp_name : UInt64,
+) -> UInt64 = "CreateFileMappingW"
 
 ///|
 /// Win32 API `FlushViewOfFile` (`KERNEL32.dll`).
@@ -65,7 +83,10 @@ pub extern "C" fn create_file_mapping_w(h_file : UInt64, lp_file_mapping_attribu
 /// - `lp_base_address`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-flushviewoffile>
 #cfg(platform="windows")
-pub extern "C" fn flush_view_of_file(lp_base_address : UInt64, dw_number_of_bytes_to_flush : UInt64) -> Int32 = "FlushViewOfFile"
+pub extern "C" fn flush_view_of_file(
+  lp_base_address : UInt64,
+  dw_number_of_bytes_to_flush : UInt64,
+) -> Int32 = "FlushViewOfFile"
 
 ///|
 /// Win32 API `GetLargePageMinimum` (`KERNEL32.dll`).
@@ -81,7 +102,9 @@ pub extern "C" fn get_large_page_minimum() -> UInt64 = "GetLargePageMinimum"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getmemoryerrorhandlingcapabilities>
 #cfg(platform="windows")
 #borrow(capabilities)
-pub extern "C" fn get_memory_error_handling_capabilities(capabilities : Bytes) -> Int32 = "GetMemoryErrorHandlingCapabilities"
+pub extern "C" fn get_memory_error_handling_capabilities(
+  capabilities : Bytes,
+) -> Int32 = "GetMemoryErrorHandlingCapabilities"
 
 ///|
 /// Win32 API `GetProcessWorkingSetSize` (`KERNEL32.dll`).
@@ -91,7 +114,11 @@ pub extern "C" fn get_memory_error_handling_capabilities(capabilities : Bytes) -
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getprocessworkingsetsize>
 #cfg(platform="windows")
 #borrow(lp_minimum_working_set_size, lp_maximum_working_set_size)
-pub extern "C" fn get_process_working_set_size(h_process : UInt64, lp_minimum_working_set_size : Bytes, lp_maximum_working_set_size : Bytes) -> Int32 = "GetProcessWorkingSetSize"
+pub extern "C" fn get_process_working_set_size(
+  h_process : UInt64,
+  lp_minimum_working_set_size : Bytes,
+  lp_maximum_working_set_size : Bytes,
+) -> Int32 = "GetProcessWorkingSetSize"
 
 ///|
 /// Win32 API `GetProcessWorkingSetSizeEx` (`KERNEL32.dll`).
@@ -102,7 +129,12 @@ pub extern "C" fn get_process_working_set_size(h_process : UInt64, lp_minimum_wo
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getprocessworkingsetsizeex>
 #cfg(platform="windows")
 #borrow(lp_minimum_working_set_size, lp_maximum_working_set_size, flags)
-pub extern "C" fn get_process_working_set_size_ex(h_process : UInt64, lp_minimum_working_set_size : Bytes, lp_maximum_working_set_size : Bytes, flags : Bytes) -> Int32 = "GetProcessWorkingSetSizeEx"
+pub extern "C" fn get_process_working_set_size_ex(
+  h_process : UInt64,
+  lp_minimum_working_set_size : Bytes,
+  lp_maximum_working_set_size : Bytes,
+  flags : Bytes,
+) -> Int32 = "GetProcessWorkingSetSizeEx"
 
 ///|
 /// Win32 API `GetSystemFileCacheSize` (`KERNEL32.dll`).
@@ -113,14 +145,24 @@ pub extern "C" fn get_process_working_set_size_ex(h_process : UInt64, lp_minimum
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getsystemfilecachesize>
 #cfg(platform="windows")
 #borrow(lp_minimum_file_cache_size, lp_maximum_file_cache_size, lp_flags)
-pub extern "C" fn get_system_file_cache_size(lp_minimum_file_cache_size : Bytes, lp_maximum_file_cache_size : Bytes, lp_flags : Bytes) -> Int32 = "GetSystemFileCacheSize"
+pub extern "C" fn get_system_file_cache_size(
+  lp_minimum_file_cache_size : Bytes,
+  lp_maximum_file_cache_size : Bytes,
+  lp_flags : Bytes,
+) -> Int32 = "GetSystemFileCacheSize"
 
 ///|
 /// Win32 API `MapViewOfFile` (`KERNEL32.dll`).
 /// Maps a view of a file mapping into the address space of a calling process.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile>
 #cfg(platform="windows")
-pub extern "C" fn map_view_of_file(h_file_mapping_object : UInt64, dw_desired_access : UInt32, dw_file_offset_high : UInt32, dw_file_offset_low : UInt32, dw_number_of_bytes_to_map : UInt64) -> UInt64 = "MapViewOfFile"
+pub extern "C" fn map_view_of_file(
+  h_file_mapping_object : UInt64,
+  dw_desired_access : UInt32,
+  dw_file_offset_high : UInt32,
+  dw_file_offset_low : UInt32,
+  dw_number_of_bytes_to_map : UInt64,
+) -> UInt64 = "MapViewOfFile"
 
 ///|
 /// Win32 API `OpenFileMappingW` (`KERNEL32.dll`).
@@ -128,7 +170,11 @@ pub extern "C" fn map_view_of_file(h_file_mapping_object : UInt64, dw_desired_ac
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-openfilemappingw>
 #cfg(platform="windows")
-pub extern "C" fn open_file_mapping_w(dw_desired_access : UInt32, b_inherit_handle : Int32, lp_name : UInt64) -> UInt64 = "OpenFileMappingW"
+pub extern "C" fn open_file_mapping_w(
+  dw_desired_access : UInt32,
+  b_inherit_handle : Int32,
+  lp_name : UInt64,
+) -> UInt64 = "OpenFileMappingW"
 
 ///|
 /// Win32 API `ReadProcessMemory` (`KERNEL32.dll`).
@@ -138,28 +184,47 @@ pub extern "C" fn open_file_mapping_w(dw_desired_access : UInt32, b_inherit_hand
 /// - `lp_number_of_bytes_read`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-readprocessmemory>
 #cfg(platform="windows")
-pub extern "C" fn read_process_memory(h_process : UInt64, lp_base_address : UInt64, lp_buffer : UInt64, n_size : UInt64, lp_number_of_bytes_read : UInt64) -> Int32 = "ReadProcessMemory"
+pub extern "C" fn read_process_memory(
+  h_process : UInt64,
+  lp_base_address : UInt64,
+  lp_buffer : UInt64,
+  n_size : UInt64,
+  lp_number_of_bytes_read : UInt64,
+) -> Int32 = "ReadProcessMemory"
 
 ///|
 /// Win32 API `SetProcessWorkingSetSize` (`KERNEL32.dll`).
 /// Sets the minimum and maximum working set sizes for the specified process. (SetProcessWorkingSetSize)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsize>
 #cfg(platform="windows")
-pub extern "C" fn set_process_working_set_size_sys(h_process : UInt64, dw_minimum_working_set_size : UInt64, dw_maximum_working_set_size : UInt64) -> Int32 = "SetProcessWorkingSetSize"
+pub extern "C" fn set_process_working_set_size_sys(
+  h_process : UInt64,
+  dw_minimum_working_set_size : UInt64,
+  dw_maximum_working_set_size : UInt64,
+) -> Int32 = "SetProcessWorkingSetSize"
 
 ///|
 /// Win32 API `SetProcessWorkingSetSizeEx` (`KERNEL32.dll`).
 /// Sets the minimum and maximum working set sizes for the specified process. (SetProcessWorkingSetSizeEx)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsizeex>
 #cfg(platform="windows")
-pub extern "C" fn set_process_working_set_size_ex(h_process : UInt64, dw_minimum_working_set_size : UInt64, dw_maximum_working_set_size : UInt64, flags : UInt32) -> Int32 = "SetProcessWorkingSetSizeEx"
+pub extern "C" fn set_process_working_set_size_ex(
+  h_process : UInt64,
+  dw_minimum_working_set_size : UInt64,
+  dw_maximum_working_set_size : UInt64,
+  flags : UInt32,
+) -> Int32 = "SetProcessWorkingSetSizeEx"
 
 ///|
 /// Win32 API `SetSystemFileCacheSize` (`KERNEL32.dll`).
 /// Limits the size of the working set for the file system cache.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setsystemfilecachesize>
 #cfg(platform="windows")
-pub extern "C" fn set_system_file_cache_size(minimum_file_cache_size : UInt64, maximum_file_cache_size : UInt64, flags : UInt32) -> Int32 = "SetSystemFileCacheSize"
+pub extern "C" fn set_system_file_cache_size(
+  minimum_file_cache_size : UInt64,
+  maximum_file_cache_size : UInt64,
+  flags : UInt32,
+) -> Int32 = "SetSystemFileCacheSize"
 
 ///|
 /// Win32 API `UnmapViewOfFile` (`KERNEL32.dll`).
@@ -174,7 +239,12 @@ pub extern "C" fn unmap_view_of_file(lp_base_address : UInt64) -> Int32 = "Unmap
 /// - `lp_address`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc>
 #cfg(platform="windows")
-pub extern "C" fn virtual_alloc(lp_address : UInt64, dw_size : UInt64, fl_allocation_type : UInt32, fl_protect : UInt32) -> UInt64 = "VirtualAlloc"
+pub extern "C" fn virtual_alloc(
+  lp_address : UInt64,
+  dw_size : UInt64,
+  fl_allocation_type : UInt32,
+  fl_protect : UInt32,
+) -> UInt64 = "VirtualAlloc"
 
 ///|
 /// Win32 API `VirtualFree` (`KERNEL32.dll`).
@@ -182,7 +252,11 @@ pub extern "C" fn virtual_alloc(lp_address : UInt64, dw_size : UInt64, fl_alloca
 /// - `lp_address`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualfree>
 #cfg(platform="windows")
-pub extern "C" fn virtual_free_sys(lp_address : UInt64, dw_size : UInt64, dw_free_type : UInt32) -> Int32 = "VirtualFree"
+pub extern "C" fn virtual_free_sys(
+  lp_address : UInt64,
+  dw_size : UInt64,
+  dw_free_type : UInt32,
+) -> Int32 = "VirtualFree"
 
 ///|
 /// Win32 API `VirtualLock` (`KERNEL32.dll`).
@@ -190,7 +264,10 @@ pub extern "C" fn virtual_free_sys(lp_address : UInt64, dw_size : UInt64, dw_fre
 /// - `lp_address`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtuallock>
 #cfg(platform="windows")
-pub extern "C" fn virtual_lock_sys(lp_address : UInt64, dw_size : UInt64) -> Int32 = "VirtualLock"
+pub extern "C" fn virtual_lock_sys(
+  lp_address : UInt64,
+  dw_size : UInt64,
+) -> Int32 = "VirtualLock"
 
 ///|
 /// Win32 API `VirtualProtect` (`KERNEL32.dll`).
@@ -200,7 +277,12 @@ pub extern "C" fn virtual_lock_sys(lp_address : UInt64, dw_size : UInt64) -> Int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect>
 #cfg(platform="windows")
 #borrow(lpfl_old_protect)
-pub extern "C" fn virtual_protect(lp_address : UInt64, dw_size : UInt64, fl_new_protect : UInt32, lpfl_old_protect : Bytes) -> Int32 = "VirtualProtect"
+pub extern "C" fn virtual_protect(
+  lp_address : UInt64,
+  dw_size : UInt64,
+  fl_new_protect : UInt32,
+  lpfl_old_protect : Bytes,
+) -> Int32 = "VirtualProtect"
 
 ///|
 /// Win32 API `VirtualQuery` (`KERNEL32.dll`).
@@ -210,7 +292,11 @@ pub extern "C" fn virtual_protect(lp_address : UInt64, dw_size : UInt64, fl_new_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualquery>
 #cfg(platform="windows")
 #borrow(lp_buffer)
-pub extern "C" fn virtual_query(lp_address : UInt64, lp_buffer : Bytes, dw_length : UInt64) -> UInt64 = "VirtualQuery"
+pub extern "C" fn virtual_query(
+  lp_address : UInt64,
+  lp_buffer : Bytes,
+  dw_length : UInt64,
+) -> UInt64 = "VirtualQuery"
 
 ///|
 /// Win32 API `VirtualQueryEx` (`KERNEL32.dll`).
@@ -220,7 +306,12 @@ pub extern "C" fn virtual_query(lp_address : UInt64, lp_buffer : Bytes, dw_lengt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualqueryex>
 #cfg(platform="windows")
 #borrow(lp_buffer)
-pub extern "C" fn virtual_query_ex(h_process : UInt64, lp_address : UInt64, lp_buffer : Bytes, dw_length : UInt64) -> UInt64 = "VirtualQueryEx"
+pub extern "C" fn virtual_query_ex(
+  h_process : UInt64,
+  lp_address : UInt64,
+  lp_buffer : Bytes,
+  dw_length : UInt64,
+) -> UInt64 = "VirtualQueryEx"
 
 ///|
 /// Win32 API `VirtualUnlock` (`KERNEL32.dll`).
@@ -228,7 +319,10 @@ pub extern "C" fn virtual_query_ex(h_process : UInt64, lp_address : UInt64, lp_b
 /// - `lp_address`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualunlock>
 #cfg(platform="windows")
-pub extern "C" fn virtual_unlock(lp_address : UInt64, dw_size : UInt64) -> Int32 = "VirtualUnlock"
+pub extern "C" fn virtual_unlock(
+  lp_address : UInt64,
+  dw_size : UInt64,
+) -> Int32 = "VirtualUnlock"
 
 ///|
 /// Win32 API `WriteProcessMemory` (`KERNEL32.dll`).
@@ -238,7 +332,13 @@ pub extern "C" fn virtual_unlock(lp_address : UInt64, dw_size : UInt64) -> Int32
 /// - `lp_number_of_bytes_written`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-writeprocessmemory>
 #cfg(platform="windows")
-pub extern "C" fn write_process_memory(h_process : UInt64, lp_base_address : UInt64, lp_buffer : UInt64, n_size : UInt64, lp_number_of_bytes_written : UInt64) -> Int32 = "WriteProcessMemory"
+pub extern "C" fn write_process_memory(
+  h_process : UInt64,
+  lp_base_address : UInt64,
+  lp_buffer : UInt64,
+  n_size : UInt64,
+  lp_number_of_bytes_written : UInt64,
+) -> Int32 = "WriteProcessMemory"
 
 ///|
 /// `SetProcessWorkingSetSize` (`KERNEL32.dll`), idiomatic form of the raw `set_process_working_set_size_sys`.
@@ -247,14 +347,28 @@ pub extern "C" fn write_process_memory(h_process : UInt64, lp_base_address : UIn
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsize>
 #cfg(platform="windows")
-pub fn set_process_working_set_size(process : @Win32Runtime.OwnedHandle, minimum_working_set_size : UInt64, maximum_working_set_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_process_working_set_size(
+  process : @Win32Runtime.OwnedHandle,
+  minimum_working_set_size : UInt64,
+  maximum_working_set_size : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
-  @Win32Runtime.check_win32_bool(set_process_working_set_size_sys(process.raw(), minimum_working_set_size, maximum_working_set_size))
+  @Win32Runtime.check_win32_bool(
+    set_process_working_set_size_sys(
+      process.raw(),
+      minimum_working_set_size,
+      maximum_working_set_size,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_process_working_set_size(process : @Win32Runtime.OwnedHandle, minimum_working_set_size : UInt64, maximum_working_set_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_process_working_set_size(
+  process : @Win32Runtime.OwnedHandle,
+  minimum_working_set_size : UInt64,
+  maximum_working_set_size : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(process)
   ignore(minimum_working_set_size)
   ignore(maximum_working_set_size)
@@ -268,13 +382,21 @@ pub fn set_process_working_set_size(process : @Win32Runtime.OwnedHandle, minimum
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualfree>
 #cfg(platform="windows")
-pub fn virtual_free(address : UInt64, size : UInt64, free_type : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn virtual_free(
+  address : UInt64,
+  size : UInt64,
+  free_type : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(virtual_free_sys(address, size, free_type))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn virtual_free(address : UInt64, size : UInt64, free_type : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn virtual_free(
+  address : UInt64,
+  size : UInt64,
+  free_type : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(address)
   ignore(size)
   ignore(free_type)
@@ -288,15 +410,20 @@ pub fn virtual_free(address : UInt64, size : UInt64, free_type : UInt32) -> Unit
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtuallock>
 #cfg(platform="windows")
-pub fn virtual_lock(address : UInt64, size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn virtual_lock(
+  address : UInt64,
+  size : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(virtual_lock_sys(address, size))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn virtual_lock(address : UInt64, size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn virtual_lock(
+  address : UInt64,
+  size : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(address)
   ignore(size)
   @Win32Runtime.raise_not_implemented()
 }
-

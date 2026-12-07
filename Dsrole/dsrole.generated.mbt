@@ -21,5 +21,8 @@ pub extern "C" fn ds_role_free_memory(buffer : UInt64) -> Unit = "DsRoleFreeMemo
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsrole/nf-dsrole-dsrolegetprimarydomaininformation>
 #cfg(platform="windows")
 #borrow(buffer)
-pub extern "C" fn ds_role_get_primary_domain_information(lp_server : UInt64, info_level : Int32, buffer : Bytes) -> UInt32 = "DsRoleGetPrimaryDomainInformation"
-
+pub extern "C" fn ds_role_get_primary_domain_information(
+  lp_server : UInt64,
+  info_level : Int32,
+  buffer : Bytes,
+) -> UInt32 = "DsRoleGetPrimaryDomainInformation"

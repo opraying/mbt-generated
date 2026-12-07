@@ -12,7 +12,11 @@ pub const WIN32_PACKAGE : String = "Ntquery"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-bindifilterfromstorage>
 #cfg(platform="windows")
 #borrow(pp_i_unk)
-pub extern "C" fn bind_i_filter_from_storage(p_stg : UInt64, p_unk_outer : UInt64, pp_i_unk : Bytes) -> Int32 = "BindIFilterFromStorage"
+pub extern "C" fn bind_i_filter_from_storage(
+  p_stg : UInt64,
+  p_unk_outer : UInt64,
+  pp_i_unk : Bytes,
+) -> Int32 = "BindIFilterFromStorage"
 
 ///|
 /// Win32 API `BindIFilterFromStream` (`query.dll`).
@@ -21,7 +25,11 @@ pub extern "C" fn bind_i_filter_from_storage(p_stg : UInt64, p_unk_outer : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-bindifilterfromstream>
 #cfg(platform="windows")
 #borrow(pp_i_unk)
-pub extern "C" fn bind_i_filter_from_stream(p_stm : UInt64, p_unk_outer : UInt64, pp_i_unk : Bytes) -> Int32 = "BindIFilterFromStream"
+pub extern "C" fn bind_i_filter_from_stream(
+  p_stm : UInt64,
+  p_unk_outer : UInt64,
+  pp_i_unk : Bytes,
+) -> Int32 = "BindIFilterFromStream"
 
 ///|
 /// Win32 API `LoadIFilter` (`query.dll`).
@@ -31,7 +39,11 @@ pub extern "C" fn bind_i_filter_from_stream(p_stm : UInt64, p_unk_outer : UInt64
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-loadifilter>
 #cfg(platform="windows")
 #borrow(pp_i_unk)
-pub extern "C" fn load_i_filter(pwcs_path : UInt64, p_unk_outer : UInt64, pp_i_unk : Bytes) -> Int32 = "LoadIFilter"
+pub extern "C" fn load_i_filter(
+  pwcs_path : UInt64,
+  p_unk_outer : UInt64,
+  pp_i_unk : Bytes,
+) -> Int32 = "LoadIFilter"
 
 ///|
 /// Win32 API `LoadIFilterEx` (`query.dll`).
@@ -40,5 +52,9 @@ pub extern "C" fn load_i_filter(pwcs_path : UInt64, p_unk_outer : UInt64, pp_i_u
 /// - `pp_i_unk`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(riid, pp_i_unk)
-pub extern "C" fn load_i_filter_ex(pwcs_path : UInt64, dw_flags : UInt32, riid : Bytes, pp_i_unk : Bytes) -> Int32 = "LoadIFilterEx"
-
+pub extern "C" fn load_i_filter_ex(
+  pwcs_path : UInt64,
+  dw_flags : UInt32,
+  riid : Bytes,
+  pp_i_unk : Bytes,
+) -> Int32 = "LoadIFilterEx"

@@ -9,25 +9,29 @@ pub const WIN32_PACKAGE : String = "Shlobj_core"
 /// `sizeof(ITEMIDLIST)` (x64 bytes).
 /// Contains a list of item identifiers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-itemidlist>
-pub const SIZEOF_ITEMIDLIST : Int = 3
+pub const SIZEOF_ITEMIDLIST : Int32 = 3
+
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
 /// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
-pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 ///|
 /// `offsetof(ITEMIDLIST, mkid)` (x64 bytes).
-pub const OFF_ITEMIDLIST_mkid : Int = 0
+pub const OFF_ITEMIDLIST_mkid : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 
 ///|
 /// Win32 API `ILFree` (`SHELL32.dll`).
@@ -82,7 +86,10 @@ pub extern "C" fn path_is_exe(psz_path : UInt64) -> Int32 = "PathIsExe"
 /// RealDriveType may be altered or unavailable.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-realdrivetype>
 #cfg(platform="windows")
-pub extern "C" fn real_drive_type(i_drive : Int32, f_ok_to_hit_net : Int32) -> Int32 = "RealDriveType"
+pub extern "C" fn real_drive_type(
+  i_drive : Int32,
+  f_ok_to_hit_net : Int32,
+) -> Int32 = "RealDriveType"
 
 ///|
 /// Win32 API `RestartDialog` (`SHELL32.dll`).
@@ -91,7 +98,11 @@ pub extern "C" fn real_drive_type(i_drive : Int32, f_ok_to_hit_net : Int32) -> I
 /// - `psz_prompt`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-restartdialog>
 #cfg(platform="windows")
-pub extern "C" fn restart_dialog(hwnd : UInt64, psz_prompt : UInt64, dw_return : UInt32) -> Int32 = "RestartDialog"
+pub extern "C" fn restart_dialog(
+  hwnd : UInt64,
+  psz_prompt : UInt64,
+  dw_return : UInt32,
+) -> Int32 = "RestartDialog"
 
 ///|
 /// Win32 API `RestartDialogEx` (`SHELL32.dll`).
@@ -100,7 +111,12 @@ pub extern "C" fn restart_dialog(hwnd : UInt64, psz_prompt : UInt64, dw_return :
 /// - `psz_prompt`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-restartdialogex>
 #cfg(platform="windows")
-pub extern "C" fn restart_dialog_ex(hwnd : UInt64, psz_prompt : UInt64, dw_return : UInt32, dw_reason_code : UInt32) -> Int32 = "RestartDialogEx"
+pub extern "C" fn restart_dialog_ex(
+  hwnd : UInt64,
+  psz_prompt : UInt64,
+  dw_return : UInt32,
+  dw_reason_code : UInt32,
+) -> Int32 = "RestartDialogEx"
 
 ///|
 /// Win32 API `SHAlloc` (`SHELL32.dll`).
@@ -116,7 +132,12 @@ pub extern "C" fn sh_alloc(cb : UInt64) -> UInt64 = "SHAlloc"
 /// - `dw_item2`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shchangenotify>
 #cfg(platform="windows")
-pub extern "C" fn sh_change_notify(w_event_id : Int32, u_flags : UInt32, dw_item1 : UInt64, dw_item2 : UInt64) -> Unit = "SHChangeNotify"
+pub extern "C" fn sh_change_notify(
+  w_event_id : Int32,
+  u_flags : UInt32,
+  dw_item1 : UInt64,
+  dw_item2 : UInt64,
+) -> Unit = "SHChangeNotify"
 
 ///|
 /// Win32 API `SHChangeNotifyDeregister` (`SHELL32.dll`).
@@ -132,7 +153,10 @@ pub extern "C" fn sh_change_notify_deregister(ul_id : UInt32) -> Int32 = "SHChan
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectory>
 #cfg(platform="windows")
-pub extern "C" fn sh_create_directory_sys(hwnd : UInt64, psz_path : UInt64) -> Int32 = "SHCreateDirectory"
+pub extern "C" fn sh_create_directory_sys(
+  hwnd : UInt64,
+  psz_path : UInt64,
+) -> Int32 = "SHCreateDirectory"
 
 ///|
 /// Win32 API `SHCreateDirectoryExA` (`SHELL32.dll`).
@@ -142,7 +166,11 @@ pub extern "C" fn sh_create_directory_sys(hwnd : UInt64, psz_path : UInt64) -> I
 /// - `psa`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectoryexa>
 #cfg(platform="windows")
-pub extern "C" fn sh_create_directory_ex_a(hwnd : UInt64, psz_path : UInt64, psa : UInt64) -> Int32 = "SHCreateDirectoryExA"
+pub extern "C" fn sh_create_directory_ex_a(
+  hwnd : UInt64,
+  psz_path : UInt64,
+  psa : UInt64,
+) -> Int32 = "SHCreateDirectoryExA"
 
 ///|
 /// Win32 API `SHCreateDirectoryExW` (`SHELL32.dll`).
@@ -152,7 +180,11 @@ pub extern "C" fn sh_create_directory_ex_a(hwnd : UInt64, psz_path : UInt64, psa
 /// - `psa`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectoryexw>
 #cfg(platform="windows")
-pub extern "C" fn sh_create_directory_ex_w(hwnd : UInt64, psz_path : UInt64, psa : UInt64) -> Int32 = "SHCreateDirectoryExW"
+pub extern "C" fn sh_create_directory_ex_w(
+  hwnd : UInt64,
+  psz_path : UInt64,
+  psa : UInt64,
+) -> Int32 = "SHCreateDirectoryExW"
 
 ///|
 /// Win32 API `SHFlushSFCache` (`SHELL32.dll`).
@@ -177,7 +209,13 @@ pub extern "C" fn sh_free(pv : UInt64) -> Unit = "SHFree"
 /// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpatha>
 #cfg(platform="windows")
-pub extern "C" fn sh_get_folder_path_a(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flags : UInt32, psz_path : UInt64) -> Int32 = "SHGetFolderPathA"
+pub extern "C" fn sh_get_folder_path_a(
+  hwnd : UInt64,
+  csidl : Int32,
+  h_token : UInt64,
+  dw_flags : UInt32,
+  psz_path : UInt64,
+) -> Int32 = "SHGetFolderPathA"
 
 ///|
 /// Win32 API `SHGetFolderPathW` (`SHELL32.dll`).
@@ -187,7 +225,13 @@ pub extern "C" fn sh_get_folder_path_a(hwnd : UInt64, csidl : Int32, h_token : U
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpathw>
 #cfg(platform="windows")
-pub extern "C" fn sh_get_folder_path_w(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flags : UInt32, psz_path : UInt64) -> Int32 = "SHGetFolderPathW"
+pub extern "C" fn sh_get_folder_path_w(
+  hwnd : UInt64,
+  csidl : Int32,
+  h_token : UInt64,
+  dw_flags : UInt32,
+  psz_path : UInt64,
+) -> Int32 = "SHGetFolderPathW"
 
 ///|
 /// Win32 API `SHGetKnownFolderPath` (`SHELL32.dll`).
@@ -198,7 +242,12 @@ pub extern "C" fn sh_get_folder_path_w(hwnd : UInt64, csidl : Int32, h_token : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderpath>
 #cfg(platform="windows")
 #borrow(rfid, ppsz_path)
-pub extern "C" fn sh_get_known_folder_path(rfid : Bytes, dw_flags : UInt32, h_token : UInt64, ppsz_path : Bytes) -> Int32 = "SHGetKnownFolderPath"
+pub extern "C" fn sh_get_known_folder_path(
+  rfid : Bytes,
+  dw_flags : UInt32,
+  h_token : UInt64,
+  ppsz_path : Bytes,
+) -> Int32 = "SHGetKnownFolderPath"
 
 ///|
 /// Win32 API `SHGetSpecialFolderPathA` (`SHELL32.dll`).
@@ -207,7 +256,12 @@ pub extern "C" fn sh_get_known_folder_path(rfid : Bytes, dw_flags : UInt32, h_to
 /// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetspecialfolderpatha>
 #cfg(platform="windows")
-pub extern "C" fn sh_get_special_folder_path_a(hwnd : UInt64, psz_path : UInt64, csidl : Int32, f_create : Int32) -> Int32 = "SHGetSpecialFolderPathA"
+pub extern "C" fn sh_get_special_folder_path_a(
+  hwnd : UInt64,
+  psz_path : UInt64,
+  csidl : Int32,
+  f_create : Int32,
+) -> Int32 = "SHGetSpecialFolderPathA"
 
 ///|
 /// Win32 API `SHGetSpecialFolderPathW` (`SHELL32.dll`).
@@ -216,7 +270,12 @@ pub extern "C" fn sh_get_special_folder_path_a(hwnd : UInt64, psz_path : UInt64,
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetspecialfolderpathw>
 #cfg(platform="windows")
-pub extern "C" fn sh_get_special_folder_path_w(hwnd : UInt64, psz_path : UInt64, csidl : Int32, f_create : Int32) -> Int32 = "SHGetSpecialFolderPathW"
+pub extern "C" fn sh_get_special_folder_path_w(
+  hwnd : UInt64,
+  psz_path : UInt64,
+  csidl : Int32,
+  f_create : Int32,
+) -> Int32 = "SHGetSpecialFolderPathW"
 
 ///|
 /// Win32 API `SHRestricted` (`SHELL32.dll`).
@@ -231,7 +290,7 @@ pub extern "C" fn sh_restricted(rest : Int32) -> UInt32 = "SHRestricted"
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectory>
 #cfg(platform="windows")
-pub fn sh_create_directory(path : String, hwnd? : UInt64 = 0UL) -> Int32 {
+pub fn sh_create_directory(path : String, hwnd~ : UInt64 = 0UL) -> Int32 {
   let path_w = @Win32Runtime.to_wide_cstr(path)
   defer @Win32Runtime.keep_alive(path_w)
   sh_create_directory_sys(hwnd, @Win32Runtime.wide_cstr_ptr(path_w))
@@ -239,7 +298,7 @@ pub fn sh_create_directory(path : String, hwnd? : UInt64 = 0UL) -> Int32 {
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_create_directory(path : String, hwnd? : UInt64 = 0UL) -> Int32 {
+pub fn sh_create_directory(path : String, hwnd~ : UInt64 = 0UL) -> Int32 {
   ignore(hwnd)
   ignore(path)
   0
@@ -251,7 +310,11 @@ pub fn sh_create_directory(path : String, hwnd? : UInt64 = 0UL) -> Int32 {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectoryexw>
 #cfg(platform="windows")
-pub fn sh_create_directory_ex(path : String, hwnd? : UInt64 = 0UL, psa? : UInt64 = 0UL) -> Int32 {
+pub fn sh_create_directory_ex(
+  path : String,
+  hwnd~ : UInt64 = 0UL,
+  psa~ : UInt64 = 0UL,
+) -> Int32 {
   let path_w = @Win32Runtime.to_wide_cstr(path)
   defer @Win32Runtime.keep_alive(path_w)
   sh_create_directory_ex_w(hwnd, @Win32Runtime.wide_cstr_ptr(path_w), psa)
@@ -259,7 +322,11 @@ pub fn sh_create_directory_ex(path : String, hwnd? : UInt64 = 0UL, psa? : UInt64
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_create_directory_ex(path : String, hwnd? : UInt64 = 0UL, psa? : UInt64 = 0UL) -> Int32 {
+pub fn sh_create_directory_ex(
+  path : String,
+  hwnd~ : UInt64 = 0UL,
+  psa~ : UInt64 = 0UL,
+) -> Int32 {
   ignore(hwnd)
   ignore(path)
   ignore(psa)
@@ -273,15 +340,33 @@ pub fn sh_create_directory_ex(path : String, hwnd? : UInt64 = 0UL, psa? : UInt64
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpathw>
 #cfg(platform="windows")
-pub fn sh_get_folder_path(csidl : Int32, path : FixedArray[Byte], token? : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn sh_get_folder_path(
+  csidl : Int32,
+  path : FixedArray[Byte],
+  token? : @Win32Runtime.OwnedHandle,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle_opt(token)
   defer @Win32Runtime.keep_alive_fixed(path)
-  @Win32Runtime.check_hresult(sh_get_folder_path_w(0UL, csidl, @Win32Runtime.owned_handle_raw_opt(token), flags, @Win32Runtime.fixed_bytes_ptr(path)))
+  @Win32Runtime.check_hresult(
+    sh_get_folder_path_w(
+      0UL,
+      csidl,
+      @Win32Runtime.owned_handle_raw_opt(token),
+      flags,
+      @Win32Runtime.fixed_bytes_ptr(path),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_get_folder_path(csidl : Int32, path : FixedArray[Byte], token? : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn sh_get_folder_path(
+  csidl : Int32,
+  path : FixedArray[Byte],
+  token? : @Win32Runtime.OwnedHandle,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(csidl)
   ignore(token)
   ignore(flags)
@@ -295,17 +380,34 @@ pub fn sh_get_folder_path(csidl : Int32, path : FixedArray[Byte], token? : @Win3
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetspecialfolderpathw>
 #cfg(platform="windows")
-pub fn sh_get_special_folder_path(path : FixedArray[Byte], csidl : Int32, create : Bool) -> Bool {
+pub fn sh_get_special_folder_path(
+  path : FixedArray[Byte],
+  csidl : Int32,
+  create : Bool,
+) -> Bool {
   defer @Win32Runtime.keep_alive_fixed(path)
-  sh_get_special_folder_path_w(0UL, @Win32Runtime.fixed_bytes_ptr(path), csidl, if create { 1 } else { 0 }) != 0
+  sh_get_special_folder_path_w(
+    0UL,
+    @Win32Runtime.fixed_bytes_ptr(path),
+    csidl,
+    if create {
+      1
+    } else {
+      0
+    },
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_get_special_folder_path(path : FixedArray[Byte], csidl : Int32, create : Bool) -> Bool {
+pub fn sh_get_special_folder_path(
+  path : FixedArray[Byte],
+  csidl : Int32,
+  create : Bool,
+) -> Bool {
   ignore(path)
   ignore(csidl)
   ignore(create)
   false
 }
-

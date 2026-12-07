@@ -14,5 +14,10 @@ pub const WIN32_PACKAGE : String = "Lmstats"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmstats/nf-lmstats-netstatisticsget>
 #cfg(platform="windows")
 #borrow(buffer)
-pub extern "C" fn net_statistics_get(server_name : UInt64, service : UInt64, level : UInt32, options : UInt32, buffer : Bytes) -> UInt32 = "NetStatisticsGet"
-
+pub extern "C" fn net_statistics_get(
+  server_name : UInt64,
+  service : UInt64,
+  level : UInt32,
+  options : UInt32,
+  buffer : Bytes,
+) -> UInt32 = "NetStatisticsGet"

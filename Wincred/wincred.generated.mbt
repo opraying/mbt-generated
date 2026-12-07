@@ -9,57 +9,72 @@ pub const WIN32_PACKAGE : String = "Wincred"
 /// `sizeof(CREDENTIALW)` (x64 bytes).
 /// The CREDENTIAL structure contains an individual credential. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/ns-wincred-credentialw>
-pub const SIZEOF_CREDENTIALW : Int = 80
+pub const SIZEOF_CREDENTIALW : Int32 = 80
 
 ///|
 /// `offsetof(CREDENTIALW, Flags)` (x64 bytes).
-pub const OFF_CREDENTIALW_Flags : Int = 0
+pub const OFF_CREDENTIALW_Flags : Int32 = 0
+
 ///|
 /// `offsetof(CREDENTIALW, Type)` (x64 bytes).
-pub const OFF_CREDENTIALW_Type : Int = 4
+pub const OFF_CREDENTIALW_Type : Int32 = 4
+
 ///|
 /// `offsetof(CREDENTIALW, TargetName)` (x64 bytes).
-pub const OFF_CREDENTIALW_TargetName : Int = 8
+pub const OFF_CREDENTIALW_TargetName : Int32 = 8
+
 ///|
 /// `offsetof(CREDENTIALW, Comment)` (x64 bytes).
-pub const OFF_CREDENTIALW_Comment : Int = 16
+pub const OFF_CREDENTIALW_Comment : Int32 = 16
+
 ///|
 /// `offsetof(CREDENTIALW, LastWritten)` (x64 bytes).
-pub const OFF_CREDENTIALW_LastWritten : Int = 24
+pub const OFF_CREDENTIALW_LastWritten : Int32 = 24
+
 ///|
 /// `offsetof(CREDENTIALW, CredentialBlobSize)` (x64 bytes).
-pub const OFF_CREDENTIALW_CredentialBlobSize : Int = 32
+pub const OFF_CREDENTIALW_CredentialBlobSize : Int32 = 32
+
 ///|
 /// `offsetof(CREDENTIALW, CredentialBlob)` (x64 bytes).
-pub const OFF_CREDENTIALW_CredentialBlob : Int = 40
+pub const OFF_CREDENTIALW_CredentialBlob : Int32 = 40
+
 ///|
 /// `offsetof(CREDENTIALW, Persist)` (x64 bytes).
-pub const OFF_CREDENTIALW_Persist : Int = 48
+pub const OFF_CREDENTIALW_Persist : Int32 = 48
+
 ///|
 /// `offsetof(CREDENTIALW, AttributeCount)` (x64 bytes).
-pub const OFF_CREDENTIALW_AttributeCount : Int = 52
+pub const OFF_CREDENTIALW_AttributeCount : Int32 = 52
+
 ///|
 /// `offsetof(CREDENTIALW, Attributes)` (x64 bytes).
-pub const OFF_CREDENTIALW_Attributes : Int = 56
+pub const OFF_CREDENTIALW_Attributes : Int32 = 56
+
 ///|
 /// `offsetof(CREDENTIALW, TargetAlias)` (x64 bytes).
-pub const OFF_CREDENTIALW_TargetAlias : Int = 64
+pub const OFF_CREDENTIALW_TargetAlias : Int32 = 64
+
 ///|
 /// `offsetof(CREDENTIALW, UserName)` (x64 bytes).
-pub const OFF_CREDENTIALW_UserName : Int = 72
+pub const OFF_CREDENTIALW_UserName : Int32 = 72
 
 ///|
 /// Win32 constant `CRED_MAX_CREDENTIAL_BLOB_SIZE`.
 pub const CRED_MAX_CREDENTIAL_BLOB_SIZE : UInt32 = 2560U
+
 ///|
 /// Win32 constant `CRED_PERSIST_ENTERPRISE`.
 pub const CRED_PERSIST_ENTERPRISE : UInt32 = 3U
+
 ///|
 /// Win32 constant `CRED_PERSIST_LOCAL_MACHINE`.
 pub const CRED_PERSIST_LOCAL_MACHINE : UInt32 = 2U
+
 ///|
 /// Win32 constant `CRED_PERSIST_SESSION`.
 pub const CRED_PERSIST_SESSION : UInt32 = 1U
+
 ///|
 /// Win32 constant `CRED_TYPE_GENERIC`.
 pub const CRED_TYPE_GENERIC : UInt32 = 1U
@@ -70,7 +85,11 @@ pub const CRED_TYPE_GENERIC : UInt32 = 1U
 /// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-creddeletew>
 #cfg(platform="windows")
-pub extern "C" fn cred_delete_w(target_name : UInt64, type_ : UInt32, flags : UInt32) -> Int32 = "CredDeleteW"
+pub extern "C" fn cred_delete_w(
+  target_name : UInt64,
+  type_ : UInt32,
+  flags : UInt32,
+) -> Int32 = "CredDeleteW"
 
 ///|
 /// Win32 API `CredEnumerateW` (`ADVAPI32.dll`).
@@ -81,7 +100,12 @@ pub extern "C" fn cred_delete_w(target_name : UInt64, type_ : UInt32, flags : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credenumeratew>
 #cfg(platform="windows")
 #borrow(count, credential)
-pub extern "C" fn cred_enumerate_w(filter : UInt64, flags : UInt32, count : Bytes, credential : Bytes) -> Int32 = "CredEnumerateW"
+pub extern "C" fn cred_enumerate_w(
+  filter : UInt64,
+  flags : UInt32,
+  count : Bytes,
+  credential : Bytes,
+) -> Int32 = "CredEnumerateW"
 
 ///|
 /// Win32 API `CredFindBestCredentialW` (`ADVAPI32.dll`).
@@ -91,7 +115,12 @@ pub extern "C" fn cred_enumerate_w(filter : UInt64, flags : UInt32, count : Byte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credfindbestcredentialw>
 #cfg(platform="windows")
 #borrow(credential)
-pub extern "C" fn cred_find_best_credential_w(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : Bytes) -> Int32 = "CredFindBestCredentialW"
+pub extern "C" fn cred_find_best_credential_w(
+  target_name : UInt64,
+  type_ : UInt32,
+  flags : UInt32,
+  credential : Bytes,
+) -> Int32 = "CredFindBestCredentialW"
 
 ///|
 /// Win32 API `CredFree` (`ADVAPI32.dll`).
@@ -108,7 +137,10 @@ pub extern "C" fn cred_free(buffer : UInt64) -> Unit = "CredFree"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credgetsessiontypes>
 #cfg(platform="windows")
 #borrow(maximum_persist)
-pub extern "C" fn cred_get_session_types_sys(maximum_persist_count : UInt32, maximum_persist : Bytes) -> Int32 = "CredGetSessionTypes"
+pub extern "C" fn cred_get_session_types_sys(
+  maximum_persist_count : UInt32,
+  maximum_persist : Bytes,
+) -> Int32 = "CredGetSessionTypes"
 
 ///|
 /// Win32 API `CredIsMarshaledCredentialW` (`ADVAPI32.dll`).
@@ -116,7 +148,9 @@ pub extern "C" fn cred_get_session_types_sys(maximum_persist_count : UInt32, max
 /// - `marshaled_credential`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credismarshaledcredentialw>
 #cfg(platform="windows")
-pub extern "C" fn cred_is_marshaled_credential_w(marshaled_credential : UInt64) -> Int32 = "CredIsMarshaledCredentialW"
+pub extern "C" fn cred_is_marshaled_credential_w(
+  marshaled_credential : UInt64,
+) -> Int32 = "CredIsMarshaledCredentialW"
 
 ///|
 /// Win32 API `CredIsProtectedW` (`ADVAPI32.dll`).
@@ -126,7 +160,10 @@ pub extern "C" fn cred_is_marshaled_credential_w(marshaled_credential : UInt64) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credisprotectedw>
 #cfg(platform="windows")
 #borrow(p_protection_type)
-pub extern "C" fn cred_is_protected_w(psz_protected_credentials : UInt64, p_protection_type : Bytes) -> Int32 = "CredIsProtectedW"
+pub extern "C" fn cred_is_protected_w(
+  psz_protected_credentials : UInt64,
+  p_protection_type : Bytes,
+) -> Int32 = "CredIsProtectedW"
 
 ///|
 /// Win32 API `CredMarshalCredentialW` (`ADVAPI32.dll`).
@@ -136,7 +173,11 @@ pub extern "C" fn cred_is_protected_w(psz_protected_credentials : UInt64, p_prot
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credmarshalcredentialw>
 #cfg(platform="windows")
 #borrow(marshaled_credential)
-pub extern "C" fn cred_marshal_credential_w(cred_type : Int32, credential : UInt64, marshaled_credential : Bytes) -> Int32 = "CredMarshalCredentialW"
+pub extern "C" fn cred_marshal_credential_w(
+  cred_type : Int32,
+  credential : UInt64,
+  marshaled_credential : Bytes,
+) -> Int32 = "CredMarshalCredentialW"
 
 ///|
 /// Win32 API `CredProtectW` (`ADVAPI32.dll`).
@@ -148,7 +189,14 @@ pub extern "C" fn cred_marshal_credential_w(cred_type : Int32, credential : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credprotectw>
 #cfg(platform="windows")
 #borrow(pcch_max_chars)
-pub extern "C" fn cred_protect_w(f_as_self : Int32, psz_credentials : UInt64, cch_credentials : UInt32, psz_protected_credentials : UInt64, pcch_max_chars : Bytes, protection_type : UInt64) -> Int32 = "CredProtectW"
+pub extern "C" fn cred_protect_w(
+  f_as_self : Int32,
+  psz_credentials : UInt64,
+  cch_credentials : UInt32,
+  psz_protected_credentials : UInt64,
+  pcch_max_chars : Bytes,
+  protection_type : UInt64,
+) -> Int32 = "CredProtectW"
 
 ///|
 /// Win32 API `CredReadW` (`ADVAPI32.dll`).
@@ -158,7 +206,12 @@ pub extern "C" fn cred_protect_w(f_as_self : Int32, psz_credentials : UInt64, cc
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credreadw>
 #cfg(platform="windows")
 #borrow(credential)
-pub extern "C" fn cred_read_w(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : Bytes) -> Int32 = "CredReadW"
+pub extern "C" fn cred_read_w(
+  target_name : UInt64,
+  type_ : UInt32,
+  flags : UInt32,
+  credential : Bytes,
+) -> Int32 = "CredReadW"
 
 ///|
 /// Win32 API `CredUnmarshalCredentialW` (`ADVAPI32.dll`).
@@ -169,7 +222,11 @@ pub extern "C" fn cred_read_w(target_name : UInt64, type_ : UInt32, flags : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunmarshalcredentialw>
 #cfg(platform="windows")
 #borrow(cred_type, credential)
-pub extern "C" fn cred_unmarshal_credential_w(marshaled_credential : UInt64, cred_type : Bytes, credential : Bytes) -> Int32 = "CredUnmarshalCredentialW"
+pub extern "C" fn cred_unmarshal_credential_w(
+  marshaled_credential : UInt64,
+  cred_type : Bytes,
+  credential : Bytes,
+) -> Int32 = "CredUnmarshalCredentialW"
 
 ///|
 /// Win32 API `CredUnprotectW` (`ADVAPI32.dll`).
@@ -180,7 +237,13 @@ pub extern "C" fn cred_unmarshal_credential_w(marshaled_credential : UInt64, cre
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunprotectw>
 #cfg(platform="windows")
 #borrow(pcch_max_chars)
-pub extern "C" fn cred_unprotect_w(f_as_self : Int32, psz_protected_credentials : UInt64, cch_protected_credentials : UInt32, psz_credentials : UInt64, pcch_max_chars : Bytes) -> Int32 = "CredUnprotectW"
+pub extern "C" fn cred_unprotect_w(
+  f_as_self : Int32,
+  psz_protected_credentials : UInt64,
+  cch_protected_credentials : UInt32,
+  psz_credentials : UInt64,
+  pcch_max_chars : Bytes,
+) -> Int32 = "CredUnprotectW"
 
 ///|
 /// Win32 API `CredWriteW` (`ADVAPI32.dll`).
@@ -198,15 +261,23 @@ pub extern "C" fn cred_write_w(credential : Bytes, flags : UInt32) -> Int32 = "C
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-creddeletew>
 #cfg(platform="windows")
-pub fn cred_delete(target_name : String, type_ : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cred_delete(
+  target_name : String,
+  type_ : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let target_name_w = @Win32Runtime.to_wide_cstr(target_name)
   defer @Win32Runtime.keep_alive(target_name_w)
-  @Win32Runtime.check_win32_bool(cred_delete_w(@Win32Runtime.wide_cstr_ptr(target_name_w), type_, 0U))
+  @Win32Runtime.check_win32_bool(
+    cred_delete_w(@Win32Runtime.wide_cstr_ptr(target_name_w), type_, 0U),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_delete(target_name : String, type_ : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cred_delete(
+  target_name : String,
+  type_ : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(target_name)
   ignore(type_)
   @Win32Runtime.raise_not_implemented()
@@ -215,7 +286,12 @@ pub fn cred_delete(target_name : String, type_ : UInt32) -> Unit raise @Win32Run
 ///|
 #cfg(platform="windows")
 #borrow(count, credential)
-extern "C" fn cred_enumerate_out_ffi(filter : UInt64, flags : UInt32, count : FixedArray[Byte], credential : FixedArray[Byte]) -> Int32 = "CredEnumerateW"
+extern "C" fn cred_enumerate_out_ffi(
+  filter : UInt64,
+  flags : UInt32,
+  count : FixedArray[Byte],
+  credential : FixedArray[Byte],
+) -> Int32 = "CredEnumerateW"
 
 ///|
 /// `CredEnumerateW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_enumerate_w`.
@@ -225,18 +301,32 @@ extern "C" fn cred_enumerate_out_ffi(filter : UInt64, flags : UInt32, count : Fi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credenumeratew>
 #cfg(platform="windows")
-pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn cred_enumerate(
+  filter? : String,
+) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   let filter_w = filter.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(filter_w)
   let count_out = FixedArray::make(8, b'\x00')
   let credential_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_enumerate_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(filter_w), 0U, count_out, credential_out))
-  (@Win32Runtime.read_u32_le_fixed(count_out, 0), @Win32Runtime.read_u64_le_fixed(credential_out, 0))
+  @Win32Runtime.check_win32_bool(
+    cred_enumerate_out_ffi(
+      @Win32Runtime.wide_cstr_ptr_opt(filter_w),
+      0U,
+      count_out,
+      credential_out,
+    ),
+  )
+  (
+    @Win32Runtime.read_u32_le_fixed(count_out, 0),
+    @Win32Runtime.read_u64_le_fixed(credential_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn cred_enumerate(
+  filter? : String,
+) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   ignore(filter)
   @Win32Runtime.raise_not_implemented()
 }
@@ -244,7 +334,12 @@ pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.
 ///|
 #cfg(platform="windows")
 #borrow(credential)
-extern "C" fn cred_find_best_credential_out_ffi(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : FixedArray[Byte]) -> Int32 = "CredFindBestCredentialW"
+extern "C" fn cred_find_best_credential_out_ffi(
+  target_name : UInt64,
+  type_ : UInt32,
+  flags : UInt32,
+  credential : FixedArray[Byte],
+) -> Int32 = "CredFindBestCredentialW"
 
 ///|
 /// `CredFindBestCredentialW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_find_best_credential_w`.
@@ -254,17 +349,32 @@ extern "C" fn cred_find_best_credential_out_ffi(target_name : UInt64, type_ : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credfindbestcredentialw>
 #cfg(platform="windows")
-pub fn cred_find_best_credential(target_name : String, type_ : UInt32, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn cred_find_best_credential(
+  target_name : String,
+  type_ : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let target_name_w = @Win32Runtime.to_wide_cstr(target_name)
   defer @Win32Runtime.keep_alive(target_name_w)
   let credential_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_find_best_credential_out_ffi(@Win32Runtime.wide_cstr_ptr(target_name_w), type_, flags, credential_out))
+  @Win32Runtime.check_win32_bool(
+    cred_find_best_credential_out_ffi(
+      @Win32Runtime.wide_cstr_ptr(target_name_w),
+      type_,
+      flags,
+      credential_out,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(credential_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_find_best_credential(target_name : String, type_ : UInt32, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn cred_find_best_credential(
+  target_name : String,
+  type_ : UInt32,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(target_name)
   ignore(type_)
   ignore(flags)
@@ -278,13 +388,21 @@ pub fn cred_find_best_credential(target_name : String, type_ : UInt32, flags? : 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credgetsessiontypes>
 #cfg(platform="windows")
-pub fn cred_get_session_types(maximum_persist_count : UInt32, maximum_persist : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(cred_get_session_types_sys(maximum_persist_count, maximum_persist))
+pub fn cred_get_session_types(
+  maximum_persist_count : UInt32,
+  maximum_persist : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    cred_get_session_types_sys(maximum_persist_count, maximum_persist),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_get_session_types(maximum_persist_count : UInt32, maximum_persist : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cred_get_session_types(
+  maximum_persist_count : UInt32,
+  maximum_persist : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(maximum_persist_count)
   ignore(maximum_persist)
   @Win32Runtime.raise_not_implemented()
@@ -293,7 +411,10 @@ pub fn cred_get_session_types(maximum_persist_count : UInt32, maximum_persist : 
 ///|
 #cfg(platform="windows")
 #borrow(p_protection_type)
-extern "C" fn cred_is_protected_out_ffi(psz_protected_credentials : UInt64, p_protection_type : FixedArray[Byte]) -> Int32 = "CredIsProtectedW"
+extern "C" fn cred_is_protected_out_ffi(
+  psz_protected_credentials : UInt64,
+  p_protection_type : FixedArray[Byte],
+) -> Int32 = "CredIsProtectedW"
 
 ///|
 /// `CredIsProtectedW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_is_protected_w`.
@@ -303,17 +424,28 @@ extern "C" fn cred_is_protected_out_ffi(psz_protected_credentials : UInt64, p_pr
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credisprotectedw>
 #cfg(platform="windows")
-pub fn cred_is_protected(protected_credentials : String) -> Int32 raise @Win32Runtime.Win32Failure {
-  let protected_credentials_w = @Win32Runtime.to_wide_cstr(protected_credentials)
+pub fn cred_is_protected(
+  protected_credentials : String,
+) -> Int32 raise @Win32Runtime.Win32Failure {
+  let protected_credentials_w = @Win32Runtime.to_wide_cstr(
+    protected_credentials,
+  )
   defer @Win32Runtime.keep_alive(protected_credentials_w)
   let protection_type_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_is_protected_out_ffi(@Win32Runtime.wide_cstr_ptr(protected_credentials_w), protection_type_out))
+  @Win32Runtime.check_win32_bool(
+    cred_is_protected_out_ffi(
+      @Win32Runtime.wide_cstr_ptr(protected_credentials_w),
+      protection_type_out,
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(protection_type_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_is_protected(protected_credentials : String) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn cred_is_protected(
+  protected_credentials : String,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   ignore(protected_credentials)
   @Win32Runtime.raise_not_implemented()
 }
@@ -321,7 +453,11 @@ pub fn cred_is_protected(protected_credentials : String) -> Int32 raise @Win32Ru
 ///|
 #cfg(platform="windows")
 #borrow(marshaled_credential)
-extern "C" fn cred_marshal_credential_out_ffi(cred_type : Int32, credential : UInt64, marshaled_credential : FixedArray[Byte]) -> Int32 = "CredMarshalCredentialW"
+extern "C" fn cred_marshal_credential_out_ffi(
+  cred_type : Int32,
+  credential : UInt64,
+  marshaled_credential : FixedArray[Byte],
+) -> Int32 = "CredMarshalCredentialW"
 
 ///|
 /// `CredMarshalCredentialW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_marshal_credential_w`.
@@ -331,15 +467,25 @@ extern "C" fn cred_marshal_credential_out_ffi(cred_type : Int32, credential : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credmarshalcredentialw>
 #cfg(platform="windows")
-pub fn cred_marshal_credential(cred_type : Int32, credential : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn cred_marshal_credential(
+  cred_type : Int32,
+  credential : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let marshaled_credential_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_marshal_credential_out_ffi(cred_type, credential, marshaled_credential_out))
+  @Win32Runtime.check_win32_bool(
+    cred_marshal_credential_out_ffi(
+      cred_type, credential, marshaled_credential_out,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(marshaled_credential_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_marshal_credential(cred_type : Int32, credential : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn cred_marshal_credential(
+  cred_type : Int32,
+  credential : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(cred_type)
   ignore(credential)
   @Win32Runtime.raise_not_implemented()
@@ -353,19 +499,44 @@ pub fn cred_marshal_credential(cred_type : Int32, credential : UInt64) -> UInt64
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credprotectw>
 #cfg(platform="windows")
-pub fn cred_protect(as_self : Bool, credentials : String, cch_credentials : UInt32, protected_credentials : FixedArray[Byte], pcch_max_chars : Bytes) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn cred_protect(
+  as_self : Bool,
+  credentials : String,
+  cch_credentials : UInt32,
+  protected_credentials : FixedArray[Byte],
+  pcch_max_chars : Bytes,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let credentials_w = @Win32Runtime.to_wide_cstr(credentials)
   defer @Win32Runtime.keep_alive(credentials_w)
   defer @Win32Runtime.keep_alive_fixed(protected_credentials)
   let protection_type_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(protection_type_out)
-  @Win32Runtime.check_win32_bool(cred_protect_w(if as_self { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr(credentials_w), cch_credentials, @Win32Runtime.fixed_bytes_ptr(protected_credentials), pcch_max_chars, @Win32Runtime.fixed_bytes_ptr(protection_type_out)))
+  @Win32Runtime.check_win32_bool(
+    cred_protect_w(
+      if as_self {
+        1
+      } else {
+        0
+      },
+      @Win32Runtime.wide_cstr_ptr(credentials_w),
+      cch_credentials,
+      @Win32Runtime.fixed_bytes_ptr(protected_credentials),
+      pcch_max_chars,
+      @Win32Runtime.fixed_bytes_ptr(protection_type_out),
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(protection_type_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_protect(as_self : Bool, credentials : String, cch_credentials : UInt32, protected_credentials : FixedArray[Byte], pcch_max_chars : Bytes) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn cred_protect(
+  as_self : Bool,
+  credentials : String,
+  cch_credentials : UInt32,
+  protected_credentials : FixedArray[Byte],
+  pcch_max_chars : Bytes,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   ignore(as_self)
   ignore(credentials)
   ignore(cch_credentials)
@@ -377,7 +548,12 @@ pub fn cred_protect(as_self : Bool, credentials : String, cch_credentials : UInt
 ///|
 #cfg(platform="windows")
 #borrow(credential)
-extern "C" fn cred_read_out_ffi(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : FixedArray[Byte]) -> Int32 = "CredReadW"
+extern "C" fn cred_read_out_ffi(
+  target_name : UInt64,
+  type_ : UInt32,
+  flags : UInt32,
+  credential : FixedArray[Byte],
+) -> Int32 = "CredReadW"
 
 ///|
 /// `CredReadW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_read_w`.
@@ -387,17 +563,30 @@ extern "C" fn cred_read_out_ffi(target_name : UInt64, type_ : UInt32, flags : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credreadw>
 #cfg(platform="windows")
-pub fn cred_read(target_name : String, type_ : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn cred_read(
+  target_name : String,
+  type_ : UInt32,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let target_name_w = @Win32Runtime.to_wide_cstr(target_name)
   defer @Win32Runtime.keep_alive(target_name_w)
   let credential_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_read_out_ffi(@Win32Runtime.wide_cstr_ptr(target_name_w), type_, 0U, credential_out))
+  @Win32Runtime.check_win32_bool(
+    cred_read_out_ffi(
+      @Win32Runtime.wide_cstr_ptr(target_name_w),
+      type_,
+      0U,
+      credential_out,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(credential_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_read(target_name : String, type_ : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn cred_read(
+  target_name : String,
+  type_ : UInt32,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(target_name)
   ignore(type_)
   @Win32Runtime.raise_not_implemented()
@@ -406,7 +595,11 @@ pub fn cred_read(target_name : String, type_ : UInt32) -> UInt64 raise @Win32Run
 ///|
 #cfg(platform="windows")
 #borrow(cred_type, credential)
-extern "C" fn cred_unmarshal_credential_out_ffi(marshaled_credential : UInt64, cred_type : FixedArray[Byte], credential : FixedArray[Byte]) -> Int32 = "CredUnmarshalCredentialW"
+extern "C" fn cred_unmarshal_credential_out_ffi(
+  marshaled_credential : UInt64,
+  cred_type : FixedArray[Byte],
+  credential : FixedArray[Byte],
+) -> Int32 = "CredUnmarshalCredentialW"
 
 ///|
 /// `CredUnmarshalCredentialW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_unmarshal_credential_w`.
@@ -416,18 +609,31 @@ extern "C" fn cred_unmarshal_credential_out_ffi(marshaled_credential : UInt64, c
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunmarshalcredentialw>
 #cfg(platform="windows")
-pub fn cred_unmarshal_credential(marshaled_credential : String) -> (Int32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn cred_unmarshal_credential(
+  marshaled_credential : String,
+) -> (Int32, UInt64) raise @Win32Runtime.Win32Failure {
   let marshaled_credential_w = @Win32Runtime.to_wide_cstr(marshaled_credential)
   defer @Win32Runtime.keep_alive(marshaled_credential_w)
   let cred_type_out = FixedArray::make(8, b'\x00')
   let credential_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_unmarshal_credential_out_ffi(@Win32Runtime.wide_cstr_ptr(marshaled_credential_w), cred_type_out, credential_out))
-  (@Win32Runtime.read_i32_le_fixed(cred_type_out, 0), @Win32Runtime.read_u64_le_fixed(credential_out, 0))
+  @Win32Runtime.check_win32_bool(
+    cred_unmarshal_credential_out_ffi(
+      @Win32Runtime.wide_cstr_ptr(marshaled_credential_w),
+      cred_type_out,
+      credential_out,
+    ),
+  )
+  (
+    @Win32Runtime.read_i32_le_fixed(cred_type_out, 0),
+    @Win32Runtime.read_u64_le_fixed(credential_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_unmarshal_credential(marshaled_credential : String) -> (Int32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn cred_unmarshal_credential(
+  marshaled_credential : String,
+) -> (Int32, UInt64) raise @Win32Runtime.Win32Failure {
   ignore(marshaled_credential)
   @Win32Runtime.raise_not_implemented()
 }
@@ -439,16 +645,42 @@ pub fn cred_unmarshal_credential(marshaled_credential : String) -> (Int32, UInt6
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunprotectw>
 #cfg(platform="windows")
-pub fn cred_unprotect(as_self : Bool, protected_credentials : String, cch_protected_credentials : UInt32, pcch_max_chars : Bytes, credentials? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
-  let protected_credentials_w = @Win32Runtime.to_wide_cstr(protected_credentials)
+pub fn cred_unprotect(
+  as_self : Bool,
+  protected_credentials : String,
+  cch_protected_credentials : UInt32,
+  pcch_max_chars : Bytes,
+  credentials? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let protected_credentials_w = @Win32Runtime.to_wide_cstr(
+    protected_credentials,
+  )
   defer @Win32Runtime.keep_alive(protected_credentials_w)
   defer @Win32Runtime.keep_alive_fixed_opt(credentials)
-  @Win32Runtime.check_win32_bool(cred_unprotect_w(if as_self { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr(protected_credentials_w), cch_protected_credentials, @Win32Runtime.fixed_bytes_ptr_opt(credentials), pcch_max_chars))
+  @Win32Runtime.check_win32_bool(
+    cred_unprotect_w(
+      if as_self {
+        1
+      } else {
+        0
+      },
+      @Win32Runtime.wide_cstr_ptr(protected_credentials_w),
+      cch_protected_credentials,
+      @Win32Runtime.fixed_bytes_ptr_opt(credentials),
+      pcch_max_chars,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_unprotect(as_self : Bool, protected_credentials : String, cch_protected_credentials : UInt32, pcch_max_chars : Bytes, credentials? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cred_unprotect(
+  as_self : Bool,
+  protected_credentials : String,
+  cch_protected_credentials : UInt32,
+  pcch_max_chars : Bytes,
+  credentials? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(as_self)
   ignore(protected_credentials)
   ignore(cch_protected_credentials)
@@ -464,15 +696,20 @@ pub fn cred_unprotect(as_self : Bool, protected_credentials : String, cch_protec
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credwritew>
 #cfg(platform="windows")
-pub fn cred_write(credential : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cred_write(
+  credential : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(cred_write_w(credential, flags))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_write(credential : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cred_write(
+  credential : Bytes,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(credential)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
 }
-

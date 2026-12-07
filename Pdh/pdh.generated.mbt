@@ -9,45 +9,56 @@ pub const WIN32_PACKAGE : String = "Pdh"
 /// `sizeof(PDH_FMT_COUNTERVALUE)` (x64 bytes).
 /// The PDH_FMT_COUNTERVALUE structure contains the computed value of the counter and its status.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_fmt_countervalue>
-pub const SIZEOF_PDH_FMT_COUNTERVALUE : Int = 16
+pub const SIZEOF_PDH_FMT_COUNTERVALUE : Int32 = 16
 
 ///|
 /// `offsetof(PDH_FMT_COUNTERVALUE, CStatus)` (x64 bytes).
-pub const OFF_PDH_FMT_COUNTERVALUE_CStatus : Int = 0
+pub const OFF_PDH_FMT_COUNTERVALUE_CStatus : Int32 = 0
+
 ///|
 /// `offsetof(PDH_FMT_COUNTERVALUE, Anonymous)` (x64 bytes).
-pub const OFF_PDH_FMT_COUNTERVALUE_Anonymous : Int = 8
+pub const OFF_PDH_FMT_COUNTERVALUE_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(PDH_FMT_COUNTERVALUE, AnsiStringValue)` (x64 bytes).
-pub const OFF_PDH_FMT_COUNTERVALUE_AnsiStringValue : Int = 8
+pub const OFF_PDH_FMT_COUNTERVALUE_AnsiStringValue : Int32 = 8
+
 ///|
 /// `offsetof(PDH_FMT_COUNTERVALUE, WideStringValue)` (x64 bytes).
-pub const OFF_PDH_FMT_COUNTERVALUE_WideStringValue : Int = 8
+pub const OFF_PDH_FMT_COUNTERVALUE_WideStringValue : Int32 = 8
+
 ///|
 /// `offsetof(PDH_FMT_COUNTERVALUE, doubleValue)` (x64 bytes).
-pub const OFF_PDH_FMT_COUNTERVALUE_doubleValue : Int = 8
+pub const OFF_PDH_FMT_COUNTERVALUE_doubleValue : Int32 = 8
+
 ///|
 /// `offsetof(PDH_FMT_COUNTERVALUE, largeValue)` (x64 bytes).
-pub const OFF_PDH_FMT_COUNTERVALUE_largeValue : Int = 8
+pub const OFF_PDH_FMT_COUNTERVALUE_largeValue : Int32 = 8
+
 ///|
 /// `offsetof(PDH_FMT_COUNTERVALUE, longValue)` (x64 bytes).
-pub const OFF_PDH_FMT_COUNTERVALUE_longValue : Int = 8
+pub const OFF_PDH_FMT_COUNTERVALUE_longValue : Int32 = 8
 
 ///|
 /// Win32 constant `PDH_CSTATUS_NEW_DATA`.
 pub const PDH_CSTATUS_NEW_DATA : UInt32 = 1U
+
 ///|
 /// Win32 constant `PDH_CSTATUS_VALID_DATA`.
 pub const PDH_CSTATUS_VALID_DATA : UInt32 = 0U
+
 ///|
 /// Win32 constant `PDH_FMT_DOUBLE`.
 pub const PDH_FMT_DOUBLE : UInt32 = 512U
+
 ///|
 /// Win32 constant `PDH_FMT_LARGE`.
 pub const PDH_FMT_LARGE : UInt32 = 1024U
+
 ///|
 /// Win32 constant `PDH_FMT_LONG`.
 pub const PDH_FMT_LONG : UInt32 = 256U
+
 ///|
 /// Win32 constant `PDH_INVALID_DATA`.
 pub const PDH_INVALID_DATA : UInt32 = 3221228486U
@@ -60,7 +71,12 @@ pub const PDH_INVALID_DATA : UInt32 = 3221228486U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddcounterw>
 #cfg(platform="windows")
 #borrow(ph_counter)
-pub extern "C" fn pdh_add_counter_w(h_query : UInt64, sz_full_counter_path : UInt64, dw_user_data : UInt64, ph_counter : Bytes) -> UInt32 = "PdhAddCounterW"
+pub extern "C" fn pdh_add_counter_w(
+  h_query : UInt64,
+  sz_full_counter_path : UInt64,
+  dw_user_data : UInt64,
+  ph_counter : Bytes,
+) -> UInt32 = "PdhAddCounterW"
 
 ///|
 /// Win32 API `PdhAddEnglishCounterW` (`pdh.dll`).
@@ -70,7 +86,12 @@ pub extern "C" fn pdh_add_counter_w(h_query : UInt64, sz_full_counter_path : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddenglishcounterw>
 #cfg(platform="windows")
 #borrow(ph_counter)
-pub extern "C" fn pdh_add_english_counter_w(h_query : UInt64, sz_full_counter_path : UInt64, dw_user_data : UInt64, ph_counter : Bytes) -> UInt32 = "PdhAddEnglishCounterW"
+pub extern "C" fn pdh_add_english_counter_w(
+  h_query : UInt64,
+  sz_full_counter_path : UInt64,
+  dw_user_data : UInt64,
+  ph_counter : Bytes,
+) -> UInt32 = "PdhAddEnglishCounterW"
 
 ///|
 /// Win32 API `PdhCloseQuery` (`pdh.dll`).
@@ -101,7 +122,10 @@ pub extern "C" fn pdh_connect_machine_w(sz_machine_name : UInt64) -> UInt32 = "P
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetcountertimebase>
 #cfg(platform="windows")
 #borrow(p_time_base)
-pub extern "C" fn pdh_get_counter_time_base(h_counter : UInt64, p_time_base : Bytes) -> UInt32 = "PdhGetCounterTimeBase"
+pub extern "C" fn pdh_get_counter_time_base(
+  h_counter : UInt64,
+  p_time_base : Bytes,
+) -> UInt32 = "PdhGetCounterTimeBase"
 
 ///|
 /// Win32 API `PdhGetDllVersion` (`pdh.dll`).
@@ -119,7 +143,12 @@ pub extern "C" fn pdh_get_dll_version(lpdw_version : UInt64) -> UInt32 = "PdhGet
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetformattedcountervalue>
 #cfg(platform="windows")
 #borrow(p_value)
-pub extern "C" fn pdh_get_formatted_counter_value(h_counter : UInt64, dw_format : UInt32, lpdw_type : UInt64, p_value : Bytes) -> UInt32 = "PdhGetFormattedCounterValue"
+pub extern "C" fn pdh_get_formatted_counter_value(
+  h_counter : UInt64,
+  dw_format : UInt32,
+  lpdw_type : UInt64,
+  p_value : Bytes,
+) -> UInt32 = "PdhGetFormattedCounterValue"
 
 ///|
 /// Win32 API `PdhIsRealTimeQuery` (`pdh.dll`).
@@ -137,7 +166,11 @@ pub extern "C" fn pdh_is_real_time_query(h_query : UInt64) -> Int32 = "PdhIsReal
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfindexbynamew>
 #cfg(platform="windows")
 #borrow(pdw_index)
-pub extern "C" fn pdh_lookup_perf_index_by_name_w(sz_machine_name : UInt64, sz_name_buffer : UInt64, pdw_index : Bytes) -> UInt32 = "PdhLookupPerfIndexByNameW"
+pub extern "C" fn pdh_lookup_perf_index_by_name_w(
+  sz_machine_name : UInt64,
+  sz_name_buffer : UInt64,
+  pdw_index : Bytes,
+) -> UInt32 = "PdhLookupPerfIndexByNameW"
 
 ///|
 /// Win32 API `PdhOpenQueryW` (`pdh.dll`).
@@ -147,7 +180,11 @@ pub extern "C" fn pdh_lookup_perf_index_by_name_w(sz_machine_name : UInt64, sz_n
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenqueryw>
 #cfg(platform="windows")
 #borrow(ph_query)
-pub extern "C" fn pdh_open_query_w(sz_data_source : UInt64, dw_user_data : UInt64, ph_query : Bytes) -> UInt32 = "PdhOpenQueryW"
+pub extern "C" fn pdh_open_query_w(
+  sz_data_source : UInt64,
+  dw_user_data : UInt64,
+  ph_query : Bytes,
+) -> UInt32 = "PdhOpenQueryW"
 
 ///|
 /// Win32 API `PdhRemoveCounter` (`pdh.dll`).
@@ -167,7 +204,12 @@ pub extern "C" fn pdh_validate_path_w(sz_full_path_buffer : UInt64) -> UInt32 = 
 ///|
 #cfg(platform="windows")
 #borrow(ph_counter)
-extern "C" fn pdh_add_counter_out_ffi(h_query : UInt64, sz_full_counter_path : UInt64, dw_user_data : UInt64, ph_counter : FixedArray[Byte]) -> UInt32 = "PdhAddCounterW"
+extern "C" fn pdh_add_counter_out_ffi(
+  h_query : UInt64,
+  sz_full_counter_path : UInt64,
+  dw_user_data : UInt64,
+  ph_counter : FixedArray[Byte],
+) -> UInt32 = "PdhAddCounterW"
 
 ///|
 /// `PdhAddCounterW` (`pdh.dll`), idiomatic form of the raw `pdh_add_counter_w`.
@@ -176,17 +218,30 @@ extern "C" fn pdh_add_counter_out_ffi(h_query : UInt64, sz_full_counter_path : U
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddcounterw>
 #cfg(platform="windows")
-pub fn pdh_add_counter(query : UInt64, full_counter_path : String, user_data : UInt64) -> (UInt32, UInt64) {
+pub fn pdh_add_counter(
+  query : UInt64,
+  full_counter_path : String,
+  user_data : UInt64,
+) -> (UInt32, UInt64) {
   let full_counter_path_w = @Win32Runtime.to_wide_cstr(full_counter_path)
   defer @Win32Runtime.keep_alive(full_counter_path_w)
   let ph_counter_out = FixedArray::make(8, b'\x00')
-  let r = pdh_add_counter_out_ffi(query, @Win32Runtime.wide_cstr_ptr(full_counter_path_w), user_data, ph_counter_out)
+  let r = pdh_add_counter_out_ffi(
+    query,
+    @Win32Runtime.wide_cstr_ptr(full_counter_path_w),
+    user_data,
+    ph_counter_out,
+  )
   (r, @Win32Runtime.read_u64_le_fixed(ph_counter_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pdh_add_counter(query : UInt64, full_counter_path : String, user_data : UInt64) -> (UInt32, UInt64) {
+pub fn pdh_add_counter(
+  query : UInt64,
+  full_counter_path : String,
+  user_data : UInt64,
+) -> (UInt32, UInt64) {
   ignore(query)
   ignore(full_counter_path)
   ignore(user_data)
@@ -215,7 +270,11 @@ pub fn pdh_connect_machine(machine_name? : String) -> UInt32 {
 ///|
 #cfg(platform="windows")
 #borrow(pdw_index)
-extern "C" fn pdh_lookup_perf_index_by_name_out_ffi(sz_machine_name : UInt64, sz_name_buffer : UInt64, pdw_index : FixedArray[Byte]) -> UInt32 = "PdhLookupPerfIndexByNameW"
+extern "C" fn pdh_lookup_perf_index_by_name_out_ffi(
+  sz_machine_name : UInt64,
+  sz_name_buffer : UInt64,
+  pdw_index : FixedArray[Byte],
+) -> UInt32 = "PdhLookupPerfIndexByNameW"
 
 ///|
 /// `PdhLookupPerfIndexByNameW` (`pdh.dll`), idiomatic form of the raw `pdh_lookup_perf_index_by_name_w`.
@@ -224,19 +283,29 @@ extern "C" fn pdh_lookup_perf_index_by_name_out_ffi(sz_machine_name : UInt64, sz
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfindexbynamew>
 #cfg(platform="windows")
-pub fn pdh_lookup_perf_index_by_name(name_buffer : String, machine_name? : String) -> (UInt32, UInt32) {
+pub fn pdh_lookup_perf_index_by_name(
+  name_buffer : String,
+  machine_name? : String,
+) -> (UInt32, UInt32) {
   let machine_name_w = machine_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(machine_name_w)
   let name_buffer_w = @Win32Runtime.to_wide_cstr(name_buffer)
   defer @Win32Runtime.keep_alive(name_buffer_w)
   let index_out = FixedArray::make(8, b'\x00')
-  let r = pdh_lookup_perf_index_by_name_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(machine_name_w), @Win32Runtime.wide_cstr_ptr(name_buffer_w), index_out)
+  let r = pdh_lookup_perf_index_by_name_out_ffi(
+    @Win32Runtime.wide_cstr_ptr_opt(machine_name_w),
+    @Win32Runtime.wide_cstr_ptr(name_buffer_w),
+    index_out,
+  )
   (r, @Win32Runtime.read_u32_le_fixed(index_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pdh_lookup_perf_index_by_name(name_buffer : String, machine_name? : String) -> (UInt32, UInt32) {
+pub fn pdh_lookup_perf_index_by_name(
+  name_buffer : String,
+  machine_name? : String,
+) -> (UInt32, UInt32) {
   ignore(machine_name)
   ignore(name_buffer)
   (0U, 0U)
@@ -245,7 +314,11 @@ pub fn pdh_lookup_perf_index_by_name(name_buffer : String, machine_name? : Strin
 ///|
 #cfg(platform="windows")
 #borrow(ph_query)
-extern "C" fn pdh_open_query_out_ffi(sz_data_source : UInt64, dw_user_data : UInt64, ph_query : FixedArray[Byte]) -> UInt32 = "PdhOpenQueryW"
+extern "C" fn pdh_open_query_out_ffi(
+  sz_data_source : UInt64,
+  dw_user_data : UInt64,
+  ph_query : FixedArray[Byte],
+) -> UInt32 = "PdhOpenQueryW"
 
 ///|
 /// `PdhOpenQueryW` (`pdh.dll`), idiomatic form of the raw `pdh_open_query_w`.
@@ -254,17 +327,27 @@ extern "C" fn pdh_open_query_out_ffi(sz_data_source : UInt64, dw_user_data : UIn
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenqueryw>
 #cfg(platform="windows")
-pub fn pdh_open_query(user_data : UInt64, data_source? : String) -> (UInt32, UInt64) {
+pub fn pdh_open_query(
+  user_data : UInt64,
+  data_source? : String,
+) -> (UInt32, UInt64) {
   let data_source_w = data_source.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(data_source_w)
   let ph_query_out = FixedArray::make(8, b'\x00')
-  let r = pdh_open_query_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(data_source_w), user_data, ph_query_out)
+  let r = pdh_open_query_out_ffi(
+    @Win32Runtime.wide_cstr_ptr_opt(data_source_w),
+    user_data,
+    ph_query_out,
+  )
   (r, @Win32Runtime.read_u64_le_fixed(ph_query_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pdh_open_query(user_data : UInt64, data_source? : String) -> (UInt32, UInt64) {
+pub fn pdh_open_query(
+  user_data : UInt64,
+  data_source? : String,
+) -> (UInt32, UInt64) {
   ignore(data_source)
   ignore(user_data)
   (0U, 0UL)
@@ -288,4 +371,3 @@ pub fn pdh_validate_path(full_path_buffer : String) -> UInt32 {
   ignore(full_path_buffer)
   0U
 }
-

@@ -9,46 +9,57 @@ pub const WIN32_PACKAGE : String = "Msdrm"
 /// `sizeof(DRM_ACTSERV_INFO)` (x64 bytes).
 /// The DRM_ACTSERV_INFO structure stores information about the activation server.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/msdrmdefs/ns-msdrmdefs-drm_actserv_info>
-pub const SIZEOF_DRM_ACTSERV_INFO : Int = 24
+pub const SIZEOF_DRM_ACTSERV_INFO : Int32 = 24
+
 ///|
 /// `sizeof(SYSTEMTIME)` (x64 bytes).
 /// Specifies a date and time, using individual members for the month, day, year, weekday, hour, minute, second, and millisecond. The time is either in coordinated universal time (UTC) or local time, depending on the function that is being called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
-pub const SIZEOF_SYSTEMTIME : Int = 16
+pub const SIZEOF_SYSTEMTIME : Int32 = 16
 
 ///|
 /// `offsetof(DRM_ACTSERV_INFO, uVersion)` (x64 bytes).
-pub const OFF_DRM_ACTSERV_INFO_uVersion : Int = 0
+pub const OFF_DRM_ACTSERV_INFO_uVersion : Int32 = 0
+
 ///|
 /// `offsetof(DRM_ACTSERV_INFO, wszPubKey)` (x64 bytes).
-pub const OFF_DRM_ACTSERV_INFO_wszPubKey : Int = 8
+pub const OFF_DRM_ACTSERV_INFO_wszPubKey : Int32 = 8
+
 ///|
 /// `offsetof(DRM_ACTSERV_INFO, wszURL)` (x64 bytes).
-pub const OFF_DRM_ACTSERV_INFO_wszURL : Int = 16
+pub const OFF_DRM_ACTSERV_INFO_wszURL : Int32 = 16
+
 ///|
 /// `offsetof(SYSTEMTIME, wYear)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wYear : Int = 0
+pub const OFF_SYSTEMTIME_wYear : Int32 = 0
+
 ///|
 /// `offsetof(SYSTEMTIME, wMonth)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMonth : Int = 2
+pub const OFF_SYSTEMTIME_wMonth : Int32 = 2
+
 ///|
 /// `offsetof(SYSTEMTIME, wDayOfWeek)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wDayOfWeek : Int = 4
+pub const OFF_SYSTEMTIME_wDayOfWeek : Int32 = 4
+
 ///|
 /// `offsetof(SYSTEMTIME, wDay)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wDay : Int = 6
+pub const OFF_SYSTEMTIME_wDay : Int32 = 6
+
 ///|
 /// `offsetof(SYSTEMTIME, wHour)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wHour : Int = 8
+pub const OFF_SYSTEMTIME_wHour : Int32 = 8
+
 ///|
 /// `offsetof(SYSTEMTIME, wMinute)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMinute : Int = 10
+pub const OFF_SYSTEMTIME_wMinute : Int32 = 10
+
 ///|
 /// `offsetof(SYSTEMTIME, wSecond)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wSecond : Int = 12
+pub const OFF_SYSTEMTIME_wSecond : Int32 = 12
+
 ///|
 /// `offsetof(SYSTEMTIME, wMilliseconds)` (x64 bytes).
-pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
+pub const OFF_SYSTEMTIME_wMilliseconds : Int32 = 14
 
 ///|
 /// Win32 API `DRMCheckSecurity` (`msdrm.dll`).
@@ -102,7 +113,13 @@ pub extern "C" fn drm_close_session(h_session : UInt32) -> Int32 = "DRMCloseSess
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmcreateclientsession>
 #cfg(platform="windows")
 #borrow(ph_client)
-pub extern "C" fn drm_create_client_session(pfn_callback : UInt64, u_callback_version : UInt32, wsz_group_id_provider_type : UInt64, wsz_group_id : UInt64, ph_client : Bytes) -> Int32 = "DRMCreateClientSession"
+pub extern "C" fn drm_create_client_session(
+  pfn_callback : UInt64,
+  u_callback_version : UInt32,
+  wsz_group_id_provider_type : UInt64,
+  wsz_group_id : UInt64,
+  ph_client : Bytes,
+) -> Int32 = "DRMCreateClientSession"
 
 ///|
 /// Win32 API `DRMCreateLicenseStorageSession` (`msdrm.dll`).
@@ -112,7 +129,14 @@ pub extern "C" fn drm_create_client_session(pfn_callback : UInt64, u_callback_ve
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmcreatelicensestoragesession>
 #cfg(platform="windows")
 #borrow(ph_license_storage)
-pub extern "C" fn drm_create_license_storage_session(h_env : UInt32, h_default_library : UInt32, h_client : UInt32, u_flags : UInt32, wsz_issuance_license : UInt64, ph_license_storage : Bytes) -> Int32 = "DRMCreateLicenseStorageSession"
+pub extern "C" fn drm_create_license_storage_session(
+  h_env : UInt32,
+  h_default_library : UInt32,
+  h_client : UInt32,
+  u_flags : UInt32,
+  wsz_issuance_license : UInt64,
+  ph_license_storage : Bytes,
+) -> Int32 = "DRMCreateLicenseStorageSession"
 
 ///|
 /// Win32 API `DRMDuplicateEnvironmentHandle` (`msdrm.dll`).
@@ -121,7 +145,10 @@ pub extern "C" fn drm_create_license_storage_session(h_env : UInt32, h_default_l
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmduplicateenvironmenthandle>
 #cfg(platform="windows")
 #borrow(ph_copy)
-pub extern "C" fn drm_duplicate_environment_handle(h_to_copy : UInt32, ph_copy : Bytes) -> Int32 = "DRMDuplicateEnvironmentHandle"
+pub extern "C" fn drm_duplicate_environment_handle(
+  h_to_copy : UInt32,
+  ph_copy : Bytes,
+) -> Int32 = "DRMDuplicateEnvironmentHandle"
 
 ///|
 /// Win32 API `DRMDuplicateHandle` (`msdrm.dll`).
@@ -130,7 +157,10 @@ pub extern "C" fn drm_duplicate_environment_handle(h_to_copy : UInt32, ph_copy :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmduplicatehandle>
 #cfg(platform="windows")
 #borrow(ph_copy)
-pub extern "C" fn drm_duplicate_handle(h_to_copy : UInt32, ph_copy : Bytes) -> Int32 = "DRMDuplicateHandle"
+pub extern "C" fn drm_duplicate_handle(
+  h_to_copy : UInt32,
+  ph_copy : Bytes,
+) -> Int32 = "DRMDuplicateHandle"
 
 ///|
 /// Win32 API `DRMDuplicateSession` (`msdrm.dll`).
@@ -139,7 +169,10 @@ pub extern "C" fn drm_duplicate_handle(h_to_copy : UInt32, ph_copy : Bytes) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmduplicatesession>
 #cfg(platform="windows")
 #borrow(ph_session_out)
-pub extern "C" fn drm_duplicate_session(h_session_in : UInt32, ph_session_out : Bytes) -> Int32 = "DRMDuplicateSession"
+pub extern "C" fn drm_duplicate_session(
+  h_session_in : UInt32,
+  ph_session_out : Bytes,
+) -> Int32 = "DRMDuplicateSession"
 
 ///|
 /// Win32 API `DRMGetSecurityProvider` (`msdrm.dll`).
@@ -151,7 +184,13 @@ pub extern "C" fn drm_duplicate_session(h_session_in : UInt32, ph_session_out : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmgetsecurityprovider>
 #cfg(platform="windows")
 #borrow(pu_type_len, pu_path_len)
-pub extern "C" fn drm_get_security_provider(u_flags : UInt32, pu_type_len : Bytes, wsz_type : UInt64, pu_path_len : Bytes, wsz_path : UInt64) -> Int32 = "DRMGetSecurityProvider"
+pub extern "C" fn drm_get_security_provider(
+  u_flags : UInt32,
+  pu_type_len : Bytes,
+  wsz_type : UInt64,
+  pu_path_len : Bytes,
+  wsz_path : UInt64,
+) -> Int32 = "DRMGetSecurityProvider"
 
 ///|
 /// Win32 API `DRMGetTime` (`msdrm.dll`).
@@ -160,7 +199,11 @@ pub extern "C" fn drm_get_security_provider(u_flags : UInt32, pu_type_len : Byte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmgettime>
 #cfg(platform="windows")
 #borrow(po_time_object)
-pub extern "C" fn drm_get_time(h_env : UInt32, e_timer_id_type : Int32, po_time_object : Bytes) -> Int32 = "DRMGetTime"
+pub extern "C" fn drm_get_time(
+  h_env : UInt32,
+  e_timer_id_type : Int32,
+  po_time_object : Bytes,
+) -> Int32 = "DRMGetTime"
 
 ///|
 /// Win32 API `DRMGetUnboundLicenseObjectCount` (`msdrm.dll`).
@@ -170,7 +213,11 @@ pub extern "C" fn drm_get_time(h_env : UInt32, e_timer_id_type : Int32, po_time_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmgetunboundlicenseobjectcount>
 #cfg(platform="windows")
 #borrow(pc_sub_objects)
-pub extern "C" fn drm_get_unbound_license_object_count(h_query_root : UInt32, wsz_sub_object_type : UInt64, pc_sub_objects : Bytes) -> Int32 = "DRMGetUnboundLicenseObjectCount"
+pub extern "C" fn drm_get_unbound_license_object_count(
+  h_query_root : UInt32,
+  wsz_sub_object_type : UInt64,
+  pc_sub_objects : Bytes,
+) -> Int32 = "DRMGetUnboundLicenseObjectCount"
 
 ///|
 /// Win32 API `DRMIsActivated` (`msdrm.dll`).
@@ -179,7 +226,11 @@ pub extern "C" fn drm_get_unbound_license_object_count(h_query_root : UInt32, ws
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmisactivated>
 #cfg(platform="windows")
 #borrow(p_act_serv_info)
-pub extern "C" fn drm_is_activated(h_client : UInt32, u_flags : UInt32, p_act_serv_info : Bytes) -> Int32 = "DRMIsActivated"
+pub extern "C" fn drm_is_activated(
+  h_client : UInt32,
+  u_flags : UInt32,
+  p_act_serv_info : Bytes,
+) -> Int32 = "DRMIsActivated"
 
 ///|
 /// Win32 API `DRMSetGlobalOptions` (`msdrm.dll`).
@@ -187,5 +238,8 @@ pub extern "C" fn drm_is_activated(h_client : UInt32, u_flags : UInt32, p_act_se
 /// - `pvdata`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmsetglobaloptions>
 #cfg(platform="windows")
-pub extern "C" fn drm_set_global_options(e_global_options : Int32, pvdata : UInt64, dwlen : UInt32) -> Int32 = "DRMSetGlobalOptions"
-
+pub extern "C" fn drm_set_global_options(
+  e_global_options : Int32,
+  pvdata : UInt64,
+  dwlen : UInt32,
+) -> Int32 = "DRMSetGlobalOptions"

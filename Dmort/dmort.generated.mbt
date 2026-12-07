@@ -9,35 +9,43 @@ pub const WIN32_PACKAGE : String = "Dmort"
 /// `sizeof(DMO_MEDIA_TYPE)` (x64 bytes).
 /// The DMO_MEDIA_TYPE structure describes the format of the data used by a stream in a Microsoft DirectX Media Object (DMO).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mediaobj/ns-mediaobj-dmo_media_type>
-pub const SIZEOF_DMO_MEDIA_TYPE : Int = 88
+pub const SIZEOF_DMO_MEDIA_TYPE : Int32 = 88
 
 ///|
 /// `offsetof(DMO_MEDIA_TYPE, majortype)` (x64 bytes).
-pub const OFF_DMO_MEDIA_TYPE_majortype : Int = 0
+pub const OFF_DMO_MEDIA_TYPE_majortype : Int32 = 0
+
 ///|
 /// `offsetof(DMO_MEDIA_TYPE, subtype)` (x64 bytes).
-pub const OFF_DMO_MEDIA_TYPE_subtype : Int = 16
+pub const OFF_DMO_MEDIA_TYPE_subtype : Int32 = 16
+
 ///|
 /// `offsetof(DMO_MEDIA_TYPE, bFixedSizeSamples)` (x64 bytes).
-pub const OFF_DMO_MEDIA_TYPE_bFixedSizeSamples : Int = 32
+pub const OFF_DMO_MEDIA_TYPE_bFixedSizeSamples : Int32 = 32
+
 ///|
 /// `offsetof(DMO_MEDIA_TYPE, bTemporalCompression)` (x64 bytes).
-pub const OFF_DMO_MEDIA_TYPE_bTemporalCompression : Int = 36
+pub const OFF_DMO_MEDIA_TYPE_bTemporalCompression : Int32 = 36
+
 ///|
 /// `offsetof(DMO_MEDIA_TYPE, lSampleSize)` (x64 bytes).
-pub const OFF_DMO_MEDIA_TYPE_lSampleSize : Int = 40
+pub const OFF_DMO_MEDIA_TYPE_lSampleSize : Int32 = 40
+
 ///|
 /// `offsetof(DMO_MEDIA_TYPE, formattype)` (x64 bytes).
-pub const OFF_DMO_MEDIA_TYPE_formattype : Int = 44
+pub const OFF_DMO_MEDIA_TYPE_formattype : Int32 = 44
+
 ///|
 /// `offsetof(DMO_MEDIA_TYPE, pUnk)` (x64 bytes).
-pub const OFF_DMO_MEDIA_TYPE_pUnk : Int = 64
+pub const OFF_DMO_MEDIA_TYPE_pUnk : Int32 = 64
+
 ///|
 /// `offsetof(DMO_MEDIA_TYPE, cbFormat)` (x64 bytes).
-pub const OFF_DMO_MEDIA_TYPE_cbFormat : Int = 72
+pub const OFF_DMO_MEDIA_TYPE_cbFormat : Int32 = 72
+
 ///|
 /// `offsetof(DMO_MEDIA_TYPE, pbFormat)` (x64 bytes).
-pub const OFF_DMO_MEDIA_TYPE_pbFormat : Int = 80
+pub const OFF_DMO_MEDIA_TYPE_pbFormat : Int32 = 80
 
 ///|
 /// Win32 API `MoCopyMediaType` (`msdmo.dll`).
@@ -47,7 +55,10 @@ pub const OFF_DMO_MEDIA_TYPE_pbFormat : Int = 80
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmort/nf-dmort-mocopymediatype>
 #cfg(platform="windows")
 #borrow(pmt_dest, pmt_src)
-pub extern "C" fn mo_copy_media_type(pmt_dest : Bytes, pmt_src : Bytes) -> Int32 = "MoCopyMediaType"
+pub extern "C" fn mo_copy_media_type(
+  pmt_dest : Bytes,
+  pmt_src : Bytes,
+) -> Int32 = "MoCopyMediaType"
 
 ///|
 /// Win32 API `MoCreateMediaType` (`msdmo.dll`).
@@ -56,7 +67,10 @@ pub extern "C" fn mo_copy_media_type(pmt_dest : Bytes, pmt_src : Bytes) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmort/nf-dmort-mocreatemediatype>
 #cfg(platform="windows")
 #borrow(ppmt)
-pub extern "C" fn mo_create_media_type(ppmt : Bytes, cb_format : UInt32) -> Int32 = "MoCreateMediaType"
+pub extern "C" fn mo_create_media_type(
+  ppmt : Bytes,
+  cb_format : UInt32,
+) -> Int32 = "MoCreateMediaType"
 
 ///|
 /// Win32 API `MoDeleteMediaType` (`msdmo.dll`).
@@ -75,7 +89,10 @@ pub extern "C" fn mo_delete_media_type(pmt : Bytes) -> Int32 = "MoDeleteMediaTyp
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmort/nf-dmort-moduplicatemediatype>
 #cfg(platform="windows")
 #borrow(ppmt_dest, pmt_src)
-pub extern "C" fn mo_duplicate_media_type(ppmt_dest : Bytes, pmt_src : Bytes) -> Int32 = "MoDuplicateMediaType"
+pub extern "C" fn mo_duplicate_media_type(
+  ppmt_dest : Bytes,
+  pmt_src : Bytes,
+) -> Int32 = "MoDuplicateMediaType"
 
 ///|
 /// Win32 API `MoFreeMediaType` (`msdmo.dll`).
@@ -94,4 +111,3 @@ pub extern "C" fn mo_free_media_type(pmt : Bytes) -> Int32 = "MoFreeMediaType"
 #cfg(platform="windows")
 #borrow(pmt)
 pub extern "C" fn mo_init_media_type(pmt : Bytes, cb_format : UInt32) -> Int32 = "MoInitMediaType"
-

@@ -9,134 +9,173 @@ pub const WIN32_PACKAGE : String = "Winldap"
 /// `sizeof(LDAP)` (x64 bytes).
 /// Represents an LDAP session.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winldap/ns-winldap-ldap>
-pub const SIZEOF_LDAP : Int = 192
+pub const SIZEOF_LDAP : Int32 = 192
+
 ///|
 /// `sizeof(LDAPMessage)` (x64 bytes).
 /// Used by an LDAP function to return results and error data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winldap/ns-winldap-ldapmessage>
-pub const SIZEOF_LDAPMessage : Int = 72
+pub const SIZEOF_LDAPMessage : Int32 = 72
 
 ///|
 /// `offsetof(LDAP, ld_sb)` (x64 bytes).
-pub const OFF_LDAP_ld_sb : Int = 0
+pub const OFF_LDAP_ld_sb : Int32 = 0
+
 ///|
 /// `offsetof(LDAP, sb_sd)` (x64 bytes).
-pub const OFF_LDAP_sb_sd : Int = 0
+pub const OFF_LDAP_sb_sd : Int32 = 0
+
 ///|
 /// `offsetof(LDAP, Reserved1)` (x64 bytes).
-pub const OFF_LDAP_Reserved1 : Int = 8
+pub const OFF_LDAP_Reserved1 : Int32 = 8
+
 ///|
 /// `offsetof(LDAP, sb_naddr)` (x64 bytes).
-pub const OFF_LDAP_sb_naddr : Int = 56
+pub const OFF_LDAP_sb_naddr : Int32 = 56
+
 ///|
 /// `offsetof(LDAP, Reserved2)` (x64 bytes).
-pub const OFF_LDAP_Reserved2 : Int = 64
+pub const OFF_LDAP_Reserved2 : Int32 = 64
+
 ///|
 /// `offsetof(LDAP, ld_host)` (x64 bytes).
-pub const OFF_LDAP_ld_host : Int = 88
+pub const OFF_LDAP_ld_host : Int32 = 88
+
 ///|
 /// `offsetof(LDAP, ld_version)` (x64 bytes).
-pub const OFF_LDAP_ld_version : Int = 96
+pub const OFF_LDAP_ld_version : Int32 = 96
+
 ///|
 /// `offsetof(LDAP, ld_lberoptions)` (x64 bytes).
-pub const OFF_LDAP_ld_lberoptions : Int = 100
+pub const OFF_LDAP_ld_lberoptions : Int32 = 100
+
 ///|
 /// `offsetof(LDAP, ld_deref)` (x64 bytes).
-pub const OFF_LDAP_ld_deref : Int = 104
+pub const OFF_LDAP_ld_deref : Int32 = 104
+
 ///|
 /// `offsetof(LDAP, ld_timelimit)` (x64 bytes).
-pub const OFF_LDAP_ld_timelimit : Int = 108
+pub const OFF_LDAP_ld_timelimit : Int32 = 108
+
 ///|
 /// `offsetof(LDAP, ld_sizelimit)` (x64 bytes).
-pub const OFF_LDAP_ld_sizelimit : Int = 112
+pub const OFF_LDAP_ld_sizelimit : Int32 = 112
+
 ///|
 /// `offsetof(LDAP, ld_errno)` (x64 bytes).
-pub const OFF_LDAP_ld_errno : Int = 116
+pub const OFF_LDAP_ld_errno : Int32 = 116
+
 ///|
 /// `offsetof(LDAP, ld_matched)` (x64 bytes).
-pub const OFF_LDAP_ld_matched : Int = 120
+pub const OFF_LDAP_ld_matched : Int32 = 120
+
 ///|
 /// `offsetof(LDAP, ld_error)` (x64 bytes).
-pub const OFF_LDAP_ld_error : Int = 128
+pub const OFF_LDAP_ld_error : Int32 = 128
+
 ///|
 /// `offsetof(LDAP, ld_msgid)` (x64 bytes).
-pub const OFF_LDAP_ld_msgid : Int = 136
+pub const OFF_LDAP_ld_msgid : Int32 = 136
+
 ///|
 /// `offsetof(LDAP, Reserved3)` (x64 bytes).
-pub const OFF_LDAP_Reserved3 : Int = 140
+pub const OFF_LDAP_Reserved3 : Int32 = 140
+
 ///|
 /// `offsetof(LDAP, ld_cldaptries)` (x64 bytes).
-pub const OFF_LDAP_ld_cldaptries : Int = 168
+pub const OFF_LDAP_ld_cldaptries : Int32 = 168
+
 ///|
 /// `offsetof(LDAP, ld_cldaptimeout)` (x64 bytes).
-pub const OFF_LDAP_ld_cldaptimeout : Int = 172
+pub const OFF_LDAP_ld_cldaptimeout : Int32 = 172
+
 ///|
 /// `offsetof(LDAP, ld_refhoplimit)` (x64 bytes).
-pub const OFF_LDAP_ld_refhoplimit : Int = 176
+pub const OFF_LDAP_ld_refhoplimit : Int32 = 176
+
 ///|
 /// `offsetof(LDAP, ld_options)` (x64 bytes).
-pub const OFF_LDAP_ld_options : Int = 180
+pub const OFF_LDAP_ld_options : Int32 = 180
+
 ///|
 /// `offsetof(LDAP, ld_anonymousmaxvalrange)` (x64 bytes).
-pub const OFF_LDAP_ld_anonymousmaxvalrange : Int = 184
+pub const OFF_LDAP_ld_anonymousmaxvalrange : Int32 = 184
+
 ///|
 /// `offsetof(LDAPMessage, lm_msgid)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_msgid : Int = 0
+pub const OFF_LDAPMessage_lm_msgid : Int32 = 0
+
 ///|
 /// `offsetof(LDAPMessage, lm_msgtype)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_msgtype : Int = 4
+pub const OFF_LDAPMessage_lm_msgtype : Int32 = 4
+
 ///|
 /// `offsetof(LDAPMessage, lm_ber)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_ber : Int = 8
+pub const OFF_LDAPMessage_lm_ber : Int32 = 8
+
 ///|
 /// `offsetof(LDAPMessage, lm_chain)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_chain : Int = 16
+pub const OFF_LDAPMessage_lm_chain : Int32 = 16
+
 ///|
 /// `offsetof(LDAPMessage, lm_next)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_next : Int = 24
+pub const OFF_LDAPMessage_lm_next : Int32 = 24
+
 ///|
 /// `offsetof(LDAPMessage, lm_time)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_time : Int = 32
+pub const OFF_LDAPMessage_lm_time : Int32 = 32
+
 ///|
 /// `offsetof(LDAPMessage, Connection)` (x64 bytes).
-pub const OFF_LDAPMessage_Connection : Int = 40
+pub const OFF_LDAPMessage_Connection : Int32 = 40
+
 ///|
 /// `offsetof(LDAPMessage, Request)` (x64 bytes).
-pub const OFF_LDAPMessage_Request : Int = 48
+pub const OFF_LDAPMessage_Request : Int32 = 48
+
 ///|
 /// `offsetof(LDAPMessage, lm_returncode)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_returncode : Int = 56
+pub const OFF_LDAPMessage_lm_returncode : Int32 = 56
+
 ///|
 /// `offsetof(LDAPMessage, lm_referral)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_referral : Int = 60
+pub const OFF_LDAPMessage_lm_referral : Int32 = 60
+
 ///|
 /// `offsetof(LDAPMessage, lm_chased)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_chased : Int = 62
+pub const OFF_LDAPMessage_lm_chased : Int32 = 62
+
 ///|
 /// `offsetof(LDAPMessage, lm_eom)` (x64 bytes).
-pub const OFF_LDAPMessage_lm_eom : Int = 63
+pub const OFF_LDAPMessage_lm_eom : Int32 = 63
+
 ///|
 /// `offsetof(LDAPMessage, ConnectionReferenced)` (x64 bytes).
-pub const OFF_LDAPMessage_ConnectionReferenced : Int = 64
+pub const OFF_LDAPMessage_ConnectionReferenced : Int32 = 64
 
 ///|
 /// Fixed inline array length of `LDAP.Reserved1`.
-pub const LEN_LDAP_Reserved1 : Int = 41
+pub const LEN_LDAP_Reserved1 : Int32 = 41
+
 ///|
 /// Element byte size of `LDAP.Reserved1`.
-pub const ELEM_SIZE_LDAP_Reserved1 : Int = 1
+pub const ELEM_SIZE_LDAP_Reserved1 : Int32 = 1
+
 ///|
 /// Fixed inline array length of `LDAP.Reserved2`.
-pub const LEN_LDAP_Reserved2 : Int = 24
+pub const LEN_LDAP_Reserved2 : Int32 = 24
+
 ///|
 /// Element byte size of `LDAP.Reserved2`.
-pub const ELEM_SIZE_LDAP_Reserved2 : Int = 1
+pub const ELEM_SIZE_LDAP_Reserved2 : Int32 = 1
+
 ///|
 /// Fixed inline array length of `LDAP.Reserved3`.
-pub const LEN_LDAP_Reserved3 : Int = 25
+pub const LEN_LDAP_Reserved3 : Int32 = 25
+
 ///|
 /// Element byte size of `LDAP.Reserved3`.
-pub const ELEM_SIZE_LDAP_Reserved3 : Int = 1
+pub const ELEM_SIZE_LDAP_Reserved3 : Int32 = 1
 
 ///|
 /// Win32 API `LdapGetLastError` (`WLDAP32.dll`).
@@ -234,4 +273,3 @@ pub extern "C" fn ldap_unbind(ld : Bytes) -> UInt32 = "ldap_unbind"
 #cfg(platform="windows")
 #borrow(ld)
 pub extern "C" fn ldap_unbind_s(ld : Bytes) -> UInt32 = "ldap_unbind_s"
-

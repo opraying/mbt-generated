@@ -12,7 +12,12 @@ pub const WIN32_PACKAGE : String = "Winver"
 /// - `lp_data`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoa>
 #cfg(platform="windows")
-pub extern "C" fn get_file_version_info_a(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoA"
+pub extern "C" fn get_file_version_info_a(
+  lptstr_filename : UInt64,
+  dw_handle : UInt32,
+  dw_len : UInt32,
+  lp_data : UInt64,
+) -> Int32 = "GetFileVersionInfoA"
 
 ///|
 /// Win32 API `GetFileVersionInfoExA` (`VERSION.dll`).
@@ -21,7 +26,13 @@ pub extern "C" fn get_file_version_info_a(lptstr_filename : UInt64, dw_handle : 
 /// - `lp_data`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoexa>
 #cfg(platform="windows")
-pub extern "C" fn get_file_version_info_ex_a(dw_flags : UInt32, lpwstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoExA"
+pub extern "C" fn get_file_version_info_ex_a(
+  dw_flags : UInt32,
+  lpwstr_filename : UInt64,
+  dw_handle : UInt32,
+  dw_len : UInt32,
+  lp_data : UInt64,
+) -> Int32 = "GetFileVersionInfoExA"
 
 ///|
 /// Win32 API `GetFileVersionInfoExW` (`VERSION.dll`).
@@ -30,7 +41,13 @@ pub extern "C" fn get_file_version_info_ex_a(dw_flags : UInt32, lpwstr_filename 
 /// - `lp_data`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoexw>
 #cfg(platform="windows")
-pub extern "C" fn get_file_version_info_ex_w(dw_flags : UInt32, lpwstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoExW"
+pub extern "C" fn get_file_version_info_ex_w(
+  dw_flags : UInt32,
+  lpwstr_filename : UInt64,
+  dw_handle : UInt32,
+  dw_len : UInt32,
+  lp_data : UInt64,
+) -> Int32 = "GetFileVersionInfoExW"
 
 ///|
 /// Win32 API `GetFileVersionInfoSizeA` (`VERSION.dll`).
@@ -39,7 +56,10 @@ pub extern "C" fn get_file_version_info_ex_w(dw_flags : UInt32, lpwstr_filename 
 /// - `lpdw_handle`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizea>
 #cfg(platform="windows")
-pub extern "C" fn get_file_version_info_size_a(lptstr_filename : UInt64, lpdw_handle : UInt64) -> UInt32 = "GetFileVersionInfoSizeA"
+pub extern "C" fn get_file_version_info_size_a(
+  lptstr_filename : UInt64,
+  lpdw_handle : UInt64,
+) -> UInt32 = "GetFileVersionInfoSizeA"
 
 ///|
 /// Win32 API `GetFileVersionInfoSizeExA` (`VERSION.dll`).
@@ -49,7 +69,11 @@ pub extern "C" fn get_file_version_info_size_a(lptstr_filename : UInt64, lpdw_ha
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizeexa>
 #cfg(platform="windows")
 #borrow(lpdw_handle)
-pub extern "C" fn get_file_version_info_size_ex_a(dw_flags : UInt32, lpwstr_filename : UInt64, lpdw_handle : Bytes) -> UInt32 = "GetFileVersionInfoSizeExA"
+pub extern "C" fn get_file_version_info_size_ex_a(
+  dw_flags : UInt32,
+  lpwstr_filename : UInt64,
+  lpdw_handle : Bytes,
+) -> UInt32 = "GetFileVersionInfoSizeExA"
 
 ///|
 /// Win32 API `GetFileVersionInfoSizeExW` (`VERSION.dll`).
@@ -59,7 +83,11 @@ pub extern "C" fn get_file_version_info_size_ex_a(dw_flags : UInt32, lpwstr_file
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizeexw>
 #cfg(platform="windows")
 #borrow(lpdw_handle)
-pub extern "C" fn get_file_version_info_size_ex_w(dw_flags : UInt32, lpwstr_filename : UInt64, lpdw_handle : Bytes) -> UInt32 = "GetFileVersionInfoSizeExW"
+pub extern "C" fn get_file_version_info_size_ex_w(
+  dw_flags : UInt32,
+  lpwstr_filename : UInt64,
+  lpdw_handle : Bytes,
+) -> UInt32 = "GetFileVersionInfoSizeExW"
 
 ///|
 /// Win32 API `GetFileVersionInfoSizeW` (`VERSION.dll`).
@@ -68,7 +96,10 @@ pub extern "C" fn get_file_version_info_size_ex_w(dw_flags : UInt32, lpwstr_file
 /// - `lpdw_handle`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizew>
 #cfg(platform="windows")
-pub extern "C" fn get_file_version_info_size_w(lptstr_filename : UInt64, lpdw_handle : UInt64) -> UInt32 = "GetFileVersionInfoSizeW"
+pub extern "C" fn get_file_version_info_size_w(
+  lptstr_filename : UInt64,
+  lpdw_handle : UInt64,
+) -> UInt32 = "GetFileVersionInfoSizeW"
 
 ///|
 /// Win32 API `GetFileVersionInfoW` (`VERSION.dll`).
@@ -77,7 +108,12 @@ pub extern "C" fn get_file_version_info_size_w(lptstr_filename : UInt64, lpdw_ha
 /// - `lp_data`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfow>
 #cfg(platform="windows")
-pub extern "C" fn get_file_version_info_w(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoW"
+pub extern "C" fn get_file_version_info_w(
+  lptstr_filename : UInt64,
+  dw_handle : UInt32,
+  dw_len : UInt32,
+  lp_data : UInt64,
+) -> Int32 = "GetFileVersionInfoW"
 
 ///|
 /// Win32 API `VerFindFileA` (`VERSION.dll`).
@@ -92,7 +128,16 @@ pub extern "C" fn get_file_version_info_w(lptstr_filename : UInt64, dw_handle : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verfindfilea>
 #cfg(platform="windows")
 #borrow(pu_cur_dir_len, pu_dest_dir_len)
-pub extern "C" fn ver_find_file_a(u_flags : UInt32, sz_file_name : UInt64, sz_win_dir : UInt64, sz_app_dir : UInt64, sz_cur_dir : UInt64, pu_cur_dir_len : Bytes, sz_dest_dir : UInt64, pu_dest_dir_len : Bytes) -> UInt32 = "VerFindFileA"
+pub extern "C" fn ver_find_file_a(
+  u_flags : UInt32,
+  sz_file_name : UInt64,
+  sz_win_dir : UInt64,
+  sz_app_dir : UInt64,
+  sz_cur_dir : UInt64,
+  pu_cur_dir_len : Bytes,
+  sz_dest_dir : UInt64,
+  pu_dest_dir_len : Bytes,
+) -> UInt32 = "VerFindFileA"
 
 ///|
 /// Win32 API `VerFindFileW` (`VERSION.dll`).
@@ -107,7 +152,16 @@ pub extern "C" fn ver_find_file_a(u_flags : UInt32, sz_file_name : UInt64, sz_wi
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verfindfilew>
 #cfg(platform="windows")
 #borrow(pu_cur_dir_len, pu_dest_dir_len)
-pub extern "C" fn ver_find_file_w(u_flags : UInt32, sz_file_name : UInt64, sz_win_dir : UInt64, sz_app_dir : UInt64, sz_cur_dir : UInt64, pu_cur_dir_len : Bytes, sz_dest_dir : UInt64, pu_dest_dir_len : Bytes) -> UInt32 = "VerFindFileW"
+pub extern "C" fn ver_find_file_w(
+  u_flags : UInt32,
+  sz_file_name : UInt64,
+  sz_win_dir : UInt64,
+  sz_app_dir : UInt64,
+  sz_cur_dir : UInt64,
+  pu_cur_dir_len : Bytes,
+  sz_dest_dir : UInt64,
+  pu_dest_dir_len : Bytes,
+) -> UInt32 = "VerFindFileW"
 
 ///|
 /// Win32 API `VerInstallFileA` (`VERSION.dll`).
@@ -122,7 +176,16 @@ pub extern "C" fn ver_find_file_w(u_flags : UInt32, sz_file_name : UInt64, sz_wi
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verinstallfilea>
 #cfg(platform="windows")
 #borrow(pu_tmp_file_len)
-pub extern "C" fn ver_install_file_a(u_flags : UInt32, sz_src_file_name : UInt64, sz_dest_file_name : UInt64, sz_src_dir : UInt64, sz_dest_dir : UInt64, sz_cur_dir : UInt64, sz_tmp_file : UInt64, pu_tmp_file_len : Bytes) -> UInt32 = "VerInstallFileA"
+pub extern "C" fn ver_install_file_a(
+  u_flags : UInt32,
+  sz_src_file_name : UInt64,
+  sz_dest_file_name : UInt64,
+  sz_src_dir : UInt64,
+  sz_dest_dir : UInt64,
+  sz_cur_dir : UInt64,
+  sz_tmp_file : UInt64,
+  pu_tmp_file_len : Bytes,
+) -> UInt32 = "VerInstallFileA"
 
 ///|
 /// Win32 API `VerInstallFileW` (`VERSION.dll`).
@@ -137,7 +200,16 @@ pub extern "C" fn ver_install_file_a(u_flags : UInt32, sz_src_file_name : UInt64
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verinstallfilew>
 #cfg(platform="windows")
 #borrow(pu_tmp_file_len)
-pub extern "C" fn ver_install_file_w(u_flags : UInt32, sz_src_file_name : UInt64, sz_dest_file_name : UInt64, sz_src_dir : UInt64, sz_dest_dir : UInt64, sz_cur_dir : UInt64, sz_tmp_file : UInt64, pu_tmp_file_len : Bytes) -> UInt32 = "VerInstallFileW"
+pub extern "C" fn ver_install_file_w(
+  u_flags : UInt32,
+  sz_src_file_name : UInt64,
+  sz_dest_file_name : UInt64,
+  sz_src_dir : UInt64,
+  sz_dest_dir : UInt64,
+  sz_cur_dir : UInt64,
+  sz_tmp_file : UInt64,
+  pu_tmp_file_len : Bytes,
+) -> UInt32 = "VerInstallFileW"
 
 ///|
 /// Win32 API `VerLanguageNameA` (`KERNEL32.dll`).
@@ -145,7 +217,11 @@ pub extern "C" fn ver_install_file_w(u_flags : UInt32, sz_src_file_name : UInt64
 /// - `sz_lang`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verlanguagenamea>
 #cfg(platform="windows")
-pub extern "C" fn ver_language_name_a(w_lang : UInt32, sz_lang : UInt64, cch_lang : UInt32) -> UInt32 = "VerLanguageNameA"
+pub extern "C" fn ver_language_name_a(
+  w_lang : UInt32,
+  sz_lang : UInt64,
+  cch_lang : UInt32,
+) -> UInt32 = "VerLanguageNameA"
 
 ///|
 /// Win32 API `VerLanguageNameW` (`KERNEL32.dll`).
@@ -153,7 +229,11 @@ pub extern "C" fn ver_language_name_a(w_lang : UInt32, sz_lang : UInt64, cch_lan
 /// - `sz_lang`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verlanguagenamew>
 #cfg(platform="windows")
-pub extern "C" fn ver_language_name_w(w_lang : UInt32, sz_lang : UInt64, cch_lang : UInt32) -> UInt32 = "VerLanguageNameW"
+pub extern "C" fn ver_language_name_w(
+  w_lang : UInt32,
+  sz_lang : UInt64,
+  cch_lang : UInt32,
+) -> UInt32 = "VerLanguageNameW"
 
 ///|
 /// Win32 API `VerQueryValueA` (`VERSION.dll`).
@@ -165,7 +245,12 @@ pub extern "C" fn ver_language_name_w(w_lang : UInt32, sz_lang : UInt64, cch_lan
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verqueryvaluea>
 #cfg(platform="windows")
 #borrow(lplp_buffer, pu_len)
-pub extern "C" fn ver_query_value_a(p_block : UInt64, lp_sub_block : UInt64, lplp_buffer : Bytes, pu_len : Bytes) -> Int32 = "VerQueryValueA"
+pub extern "C" fn ver_query_value_a(
+  p_block : UInt64,
+  lp_sub_block : UInt64,
+  lplp_buffer : Bytes,
+  pu_len : Bytes,
+) -> Int32 = "VerQueryValueA"
 
 ///|
 /// Win32 API `VerQueryValueW` (`VERSION.dll`).
@@ -177,7 +262,12 @@ pub extern "C" fn ver_query_value_a(p_block : UInt64, lp_sub_block : UInt64, lpl
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verqueryvaluew>
 #cfg(platform="windows")
 #borrow(lplp_buffer, pu_len)
-pub extern "C" fn ver_query_value_w(p_block : UInt64, lp_sub_block : UInt64, lplp_buffer : Bytes, pu_len : Bytes) -> Int32 = "VerQueryValueW"
+pub extern "C" fn ver_query_value_w(
+  p_block : UInt64,
+  lp_sub_block : UInt64,
+  lplp_buffer : Bytes,
+  pu_len : Bytes,
+) -> Int32 = "VerQueryValueW"
 
 ///|
 /// `GetFileVersionInfoExW` (`VERSION.dll`), idiomatic form of the raw `get_file_version_info_ex_w`.
@@ -186,16 +276,34 @@ pub extern "C" fn ver_query_value_w(p_block : UInt64, lp_sub_block : UInt64, lpl
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoexw>
 #cfg(platform="windows")
-pub fn get_file_version_info_ex(filename : String, len : UInt32, data : FixedArray[Byte], flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_file_version_info_ex(
+  filename : String,
+  len : UInt32,
+  data : FixedArray[Byte],
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let filename_w = @Win32Runtime.to_wide_cstr(filename)
   defer @Win32Runtime.keep_alive(filename_w)
   defer @Win32Runtime.keep_alive_fixed(data)
-  @Win32Runtime.check_win32_bool(get_file_version_info_ex_w(flags, @Win32Runtime.wide_cstr_ptr(filename_w), 0U, len, @Win32Runtime.fixed_bytes_ptr(data)))
+  @Win32Runtime.check_win32_bool(
+    get_file_version_info_ex_w(
+      flags,
+      @Win32Runtime.wide_cstr_ptr(filename_w),
+      0U,
+      len,
+      @Win32Runtime.fixed_bytes_ptr(data),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_version_info_ex(filename : String, len : UInt32, data : FixedArray[Byte], flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_file_version_info_ex(
+  filename : String,
+  len : UInt32,
+  data : FixedArray[Byte],
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(filename)
   ignore(len)
@@ -206,7 +314,11 @@ pub fn get_file_version_info_ex(filename : String, len : UInt32, data : FixedArr
 ///|
 #cfg(platform="windows")
 #borrow(lpdw_handle)
-extern "C" fn get_file_version_info_size_ex_out_ffi(dw_flags : UInt32, lpwstr_filename : UInt64, lpdw_handle : FixedArray[Byte]) -> UInt32 = "GetFileVersionInfoSizeExW"
+extern "C" fn get_file_version_info_size_ex_out_ffi(
+  dw_flags : UInt32,
+  lpwstr_filename : UInt64,
+  lpdw_handle : FixedArray[Byte],
+) -> UInt32 = "GetFileVersionInfoSizeExW"
 
 ///|
 /// `GetFileVersionInfoSizeExW` (`VERSION.dll`), idiomatic form of the raw `get_file_version_info_size_ex_w`.
@@ -215,17 +327,27 @@ extern "C" fn get_file_version_info_size_ex_out_ffi(dw_flags : UInt32, lpwstr_fi
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizeexw>
 #cfg(platform="windows")
-pub fn get_file_version_info_size_ex(filename : String, flags? : UInt32 = 0U) -> (UInt32, UInt32) {
+pub fn get_file_version_info_size_ex(
+  filename : String,
+  flags~ : UInt32 = 0U,
+) -> (UInt32, UInt32) {
   let filename_w = @Win32Runtime.to_wide_cstr(filename)
   defer @Win32Runtime.keep_alive(filename_w)
   let lpdw_handle_out = FixedArray::make(8, b'\x00')
-  let r = get_file_version_info_size_ex_out_ffi(flags, @Win32Runtime.wide_cstr_ptr(filename_w), lpdw_handle_out)
+  let r = get_file_version_info_size_ex_out_ffi(
+    flags,
+    @Win32Runtime.wide_cstr_ptr(filename_w),
+    lpdw_handle_out,
+  )
   (r, @Win32Runtime.read_u32_le_fixed(lpdw_handle_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_version_info_size_ex(filename : String, flags? : UInt32 = 0U) -> (UInt32, UInt32) {
+pub fn get_file_version_info_size_ex(
+  filename : String,
+  flags~ : UInt32 = 0U,
+) -> (UInt32, UInt32) {
   ignore(flags)
   ignore(filename)
   (0U, 0U)
@@ -243,7 +365,10 @@ pub fn get_file_version_info_size(lptstr_filename : String) -> (UInt32, UInt32) 
   defer @Win32Runtime.keep_alive(lptstr_filename_w)
   let lpdw_handle_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(lpdw_handle_out)
-  let r = get_file_version_info_size_w(@Win32Runtime.wide_cstr_ptr(lptstr_filename_w), @Win32Runtime.fixed_bytes_ptr(lpdw_handle_out))
+  let r = get_file_version_info_size_w(
+    @Win32Runtime.wide_cstr_ptr(lptstr_filename_w),
+    @Win32Runtime.fixed_bytes_ptr(lpdw_handle_out),
+  )
   (r, @Win32Runtime.read_u32_le_fixed(lpdw_handle_out, 0))
 }
 
@@ -261,16 +386,31 @@ pub fn get_file_version_info_size(lptstr_filename : String) -> (UInt32, UInt32) 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfow>
 #cfg(platform="windows")
-pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_file_version_info(
+  lptstr_filename : String,
+  len : UInt32,
+  data : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   let lptstr_filename_w = @Win32Runtime.to_wide_cstr(lptstr_filename)
   defer @Win32Runtime.keep_alive(lptstr_filename_w)
   defer @Win32Runtime.keep_alive_fixed(data)
-  @Win32Runtime.check_win32_bool(get_file_version_info_w(@Win32Runtime.wide_cstr_ptr(lptstr_filename_w), 0U, len, @Win32Runtime.fixed_bytes_ptr(data)))
+  @Win32Runtime.check_win32_bool(
+    get_file_version_info_w(
+      @Win32Runtime.wide_cstr_ptr(lptstr_filename_w),
+      0U,
+      len,
+      @Win32Runtime.fixed_bytes_ptr(data),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_file_version_info(
+  lptstr_filename : String,
+  len : UInt32,
+  data : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(lptstr_filename)
   ignore(len)
   ignore(data)
@@ -280,7 +420,12 @@ pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : Fixe
 ///|
 #cfg(platform="windows")
 #borrow(lplp_buffer, pu_len)
-extern "C" fn ver_query_value_out_ffi(p_block : UInt64, lp_sub_block : UInt64, lplp_buffer : FixedArray[Byte], pu_len : FixedArray[Byte]) -> Int32 = "VerQueryValueW"
+extern "C" fn ver_query_value_out_ffi(
+  p_block : UInt64,
+  lp_sub_block : UInt64,
+  lplp_buffer : FixedArray[Byte],
+  pu_len : FixedArray[Byte],
+) -> Int32 = "VerQueryValueW"
 
 ///|
 /// `VerQueryValueW` (`VERSION.dll`), idiomatic form of the raw `ver_query_value_w`.
@@ -294,8 +439,23 @@ pub fn ver_query_value(block : UInt64, sub_block : String) -> (UInt64, UInt32)? 
   defer @Win32Runtime.keep_alive(sub_block_w)
   let lplp_buffer_out = FixedArray::make(8, b'\x00')
   let pu_len_out = FixedArray::make(8, b'\x00')
-  let ok = ver_query_value_out_ffi(block, @Win32Runtime.wide_cstr_ptr(sub_block_w), lplp_buffer_out, pu_len_out) != 0
-  if ok { Some((@Win32Runtime.read_u64_le_fixed(lplp_buffer_out, 0), @Win32Runtime.read_u32_le_fixed(pu_len_out, 0))) } else { None }
+  let ok = ver_query_value_out_ffi(
+      block,
+      @Win32Runtime.wide_cstr_ptr(sub_block_w),
+      lplp_buffer_out,
+      pu_len_out,
+    ) !=
+    0
+  if ok {
+    Some(
+      (
+        @Win32Runtime.read_u64_le_fixed(lplp_buffer_out, 0),
+        @Win32Runtime.read_u32_le_fixed(pu_len_out, 0),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
@@ -305,4 +465,3 @@ pub fn ver_query_value(block : UInt64, sub_block : String) -> (UInt64, UInt32)? 
   ignore(sub_block)
   None
 }
-

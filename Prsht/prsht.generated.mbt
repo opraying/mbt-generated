@@ -9,321 +9,429 @@ pub const WIN32_PACKAGE : String = "Prsht"
 /// `sizeof(PROPSHEETHEADERA_V2)` (x64 bytes).
 /// The PROPSHEETHEADERA_V2 (ANSI) structure defines the frame and pages of a property sheet.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/prsht/ns-prsht-propsheetheadera_v2>
-pub const SIZEOF_PROPSHEETHEADERA_V2 : Int = 96
+pub const SIZEOF_PROPSHEETHEADERA_V2 : Int32 = 96
+
 ///|
 /// `sizeof(PROPSHEETHEADERW_V2)` (x64 bytes).
 /// The PROPSHEETHEADERW_V2 (Unicode) structure defines the frame and pages of a property sheet.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/prsht/ns-prsht-propsheetheaderw_v2>
-pub const SIZEOF_PROPSHEETHEADERW_V2 : Int = 96
+pub const SIZEOF_PROPSHEETHEADERW_V2 : Int32 = 96
+
 ///|
 /// `sizeof(PROPSHEETPAGEA)` (x64 bytes).
-pub const SIZEOF_PROPSHEETPAGEA : Int = 104
+pub const SIZEOF_PROPSHEETPAGEA : Int32 = 104
+
 ///|
 /// `sizeof(PROPSHEETPAGEW)` (x64 bytes).
-pub const SIZEOF_PROPSHEETPAGEW : Int = 104
+pub const SIZEOF_PROPSHEETPAGEW : Int32 = 104
+
 ///|
 /// `sizeof(PROPSHEETUI_INFO)` (x64 bytes).
-pub const SIZEOF_PROPSHEETUI_INFO : Int = 48
+pub const SIZEOF_PROPSHEETUI_INFO : Int32 = 48
 
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, dwSize)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_dwSize : Int = 0
+pub const OFF_PROPSHEETHEADERA_V2_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, dwFlags)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_dwFlags : Int = 4
+pub const OFF_PROPSHEETHEADERA_V2_dwFlags : Int32 = 4
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, hwndParent)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_hwndParent : Int = 8
+pub const OFF_PROPSHEETHEADERA_V2_hwndParent : Int32 = 8
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, hInstance)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_hInstance : Int = 16
+pub const OFF_PROPSHEETHEADERA_V2_hInstance : Int32 = 16
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous1)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_Anonymous1 : Int = 24
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous1 : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, hIcon)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_hIcon : Int = 24
+pub const OFF_PROPSHEETHEADERA_V2_hIcon : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, pszIcon)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_pszIcon : Int = 24
+pub const OFF_PROPSHEETHEADERA_V2_pszIcon : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, pszCaption)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_pszCaption : Int = 32
+pub const OFF_PROPSHEETHEADERA_V2_pszCaption : Int32 = 32
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, nPages)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_nPages : Int = 40
+pub const OFF_PROPSHEETHEADERA_V2_nPages : Int32 = 40
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous2)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_Anonymous2 : Int = 48
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous2 : Int32 = 48
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, nStartPage)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_nStartPage : Int = 48
+pub const OFF_PROPSHEETHEADERA_V2_nStartPage : Int32 = 48
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, pStartPage)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_pStartPage : Int = 48
+pub const OFF_PROPSHEETHEADERA_V2_pStartPage : Int32 = 48
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous3)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_Anonymous3 : Int = 56
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous3 : Int32 = 56
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, phpage)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_phpage : Int = 56
+pub const OFF_PROPSHEETHEADERA_V2_phpage : Int32 = 56
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, ppsp)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_ppsp : Int = 56
+pub const OFF_PROPSHEETHEADERA_V2_ppsp : Int32 = 56
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, pfnCallback)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_pfnCallback : Int = 64
+pub const OFF_PROPSHEETHEADERA_V2_pfnCallback : Int32 = 64
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous4)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_Anonymous4 : Int = 72
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous4 : Int32 = 72
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, hbmWatermark)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_hbmWatermark : Int = 72
+pub const OFF_PROPSHEETHEADERA_V2_hbmWatermark : Int32 = 72
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, pszbmWatermark)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_pszbmWatermark : Int = 72
+pub const OFF_PROPSHEETHEADERA_V2_pszbmWatermark : Int32 = 72
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, hplWatermark)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_hplWatermark : Int = 80
+pub const OFF_PROPSHEETHEADERA_V2_hplWatermark : Int32 = 80
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous5)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_Anonymous5 : Int = 88
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous5 : Int32 = 88
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, hbmHeader)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_hbmHeader : Int = 88
+pub const OFF_PROPSHEETHEADERA_V2_hbmHeader : Int32 = 88
+
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, pszbmHeader)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERA_V2_pszbmHeader : Int = 88
+pub const OFF_PROPSHEETHEADERA_V2_pszbmHeader : Int32 = 88
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, dwSize)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_dwSize : Int = 0
+pub const OFF_PROPSHEETHEADERW_V2_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, dwFlags)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_dwFlags : Int = 4
+pub const OFF_PROPSHEETHEADERW_V2_dwFlags : Int32 = 4
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, hwndParent)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_hwndParent : Int = 8
+pub const OFF_PROPSHEETHEADERW_V2_hwndParent : Int32 = 8
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, hInstance)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_hInstance : Int = 16
+pub const OFF_PROPSHEETHEADERW_V2_hInstance : Int32 = 16
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous1)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_Anonymous1 : Int = 24
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous1 : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, hIcon)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_hIcon : Int = 24
+pub const OFF_PROPSHEETHEADERW_V2_hIcon : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, pszIcon)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_pszIcon : Int = 24
+pub const OFF_PROPSHEETHEADERW_V2_pszIcon : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, pszCaption)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_pszCaption : Int = 32
+pub const OFF_PROPSHEETHEADERW_V2_pszCaption : Int32 = 32
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, nPages)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_nPages : Int = 40
+pub const OFF_PROPSHEETHEADERW_V2_nPages : Int32 = 40
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous2)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_Anonymous2 : Int = 48
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous2 : Int32 = 48
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, nStartPage)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_nStartPage : Int = 48
+pub const OFF_PROPSHEETHEADERW_V2_nStartPage : Int32 = 48
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, pStartPage)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_pStartPage : Int = 48
+pub const OFF_PROPSHEETHEADERW_V2_pStartPage : Int32 = 48
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous3)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_Anonymous3 : Int = 56
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous3 : Int32 = 56
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, phpage)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_phpage : Int = 56
+pub const OFF_PROPSHEETHEADERW_V2_phpage : Int32 = 56
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, ppsp)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_ppsp : Int = 56
+pub const OFF_PROPSHEETHEADERW_V2_ppsp : Int32 = 56
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, pfnCallback)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_pfnCallback : Int = 64
+pub const OFF_PROPSHEETHEADERW_V2_pfnCallback : Int32 = 64
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous4)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_Anonymous4 : Int = 72
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous4 : Int32 = 72
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, hbmWatermark)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_hbmWatermark : Int = 72
+pub const OFF_PROPSHEETHEADERW_V2_hbmWatermark : Int32 = 72
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, pszbmWatermark)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_pszbmWatermark : Int = 72
+pub const OFF_PROPSHEETHEADERW_V2_pszbmWatermark : Int32 = 72
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, hplWatermark)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_hplWatermark : Int = 80
+pub const OFF_PROPSHEETHEADERW_V2_hplWatermark : Int32 = 80
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous5)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_Anonymous5 : Int = 88
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous5 : Int32 = 88
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, hbmHeader)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_hbmHeader : Int = 88
+pub const OFF_PROPSHEETHEADERW_V2_hbmHeader : Int32 = 88
+
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, pszbmHeader)` (x64 bytes).
-pub const OFF_PROPSHEETHEADERW_V2_pszbmHeader : Int = 88
+pub const OFF_PROPSHEETHEADERW_V2_pszbmHeader : Int32 = 88
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, dwSize)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_dwSize : Int = 0
+pub const OFF_PROPSHEETPAGEA_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, dwFlags)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_dwFlags : Int = 4
+pub const OFF_PROPSHEETPAGEA_dwFlags : Int32 = 4
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, hInstance)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_hInstance : Int = 8
+pub const OFF_PROPSHEETPAGEA_hInstance : Int32 = 8
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, Anonymous1)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_Anonymous1 : Int = 16
+pub const OFF_PROPSHEETPAGEA_Anonymous1 : Int32 = 16
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pResource)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pResource : Int = 16
+pub const OFF_PROPSHEETPAGEA_pResource : Int32 = 16
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pszTemplate)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pszTemplate : Int = 16
+pub const OFF_PROPSHEETPAGEA_pszTemplate : Int32 = 16
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, Anonymous2)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_Anonymous2 : Int = 24
+pub const OFF_PROPSHEETPAGEA_Anonymous2 : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, hIcon)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_hIcon : Int = 24
+pub const OFF_PROPSHEETPAGEA_hIcon : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pszIcon)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pszIcon : Int = 24
+pub const OFF_PROPSHEETPAGEA_pszIcon : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pszTitle)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pszTitle : Int = 32
+pub const OFF_PROPSHEETPAGEA_pszTitle : Int32 = 32
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pfnDlgProc)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pfnDlgProc : Int = 40
+pub const OFF_PROPSHEETPAGEA_pfnDlgProc : Int32 = 40
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, lParam)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_lParam : Int = 48
+pub const OFF_PROPSHEETPAGEA_lParam : Int32 = 48
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pfnCallback)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pfnCallback : Int = 56
+pub const OFF_PROPSHEETPAGEA_pfnCallback : Int32 = 56
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pcRefParent)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pcRefParent : Int = 64
+pub const OFF_PROPSHEETPAGEA_pcRefParent : Int32 = 64
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pszHeaderTitle)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pszHeaderTitle : Int = 72
+pub const OFF_PROPSHEETPAGEA_pszHeaderTitle : Int32 = 72
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pszHeaderSubTitle)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pszHeaderSubTitle : Int = 80
+pub const OFF_PROPSHEETPAGEA_pszHeaderSubTitle : Int32 = 80
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, hActCtx)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_hActCtx : Int = 88
+pub const OFF_PROPSHEETPAGEA_hActCtx : Int32 = 88
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, Anonymous3)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_Anonymous3 : Int = 96
+pub const OFF_PROPSHEETPAGEA_Anonymous3 : Int32 = 96
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, hbmHeader)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_hbmHeader : Int = 96
+pub const OFF_PROPSHEETPAGEA_hbmHeader : Int32 = 96
+
 ///|
 /// `offsetof(PROPSHEETPAGEA, pszbmHeader)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEA_pszbmHeader : Int = 96
+pub const OFF_PROPSHEETPAGEA_pszbmHeader : Int32 = 96
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, dwSize)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_dwSize : Int = 0
+pub const OFF_PROPSHEETPAGEW_dwSize : Int32 = 0
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, dwFlags)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_dwFlags : Int = 4
+pub const OFF_PROPSHEETPAGEW_dwFlags : Int32 = 4
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, hInstance)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_hInstance : Int = 8
+pub const OFF_PROPSHEETPAGEW_hInstance : Int32 = 8
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, Anonymous1)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_Anonymous1 : Int = 16
+pub const OFF_PROPSHEETPAGEW_Anonymous1 : Int32 = 16
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pResource)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pResource : Int = 16
+pub const OFF_PROPSHEETPAGEW_pResource : Int32 = 16
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pszTemplate)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pszTemplate : Int = 16
+pub const OFF_PROPSHEETPAGEW_pszTemplate : Int32 = 16
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, Anonymous2)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_Anonymous2 : Int = 24
+pub const OFF_PROPSHEETPAGEW_Anonymous2 : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, hIcon)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_hIcon : Int = 24
+pub const OFF_PROPSHEETPAGEW_hIcon : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pszIcon)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pszIcon : Int = 24
+pub const OFF_PROPSHEETPAGEW_pszIcon : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pszTitle)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pszTitle : Int = 32
+pub const OFF_PROPSHEETPAGEW_pszTitle : Int32 = 32
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pfnDlgProc)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pfnDlgProc : Int = 40
+pub const OFF_PROPSHEETPAGEW_pfnDlgProc : Int32 = 40
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, lParam)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_lParam : Int = 48
+pub const OFF_PROPSHEETPAGEW_lParam : Int32 = 48
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pfnCallback)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pfnCallback : Int = 56
+pub const OFF_PROPSHEETPAGEW_pfnCallback : Int32 = 56
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pcRefParent)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pcRefParent : Int = 64
+pub const OFF_PROPSHEETPAGEW_pcRefParent : Int32 = 64
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pszHeaderTitle)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pszHeaderTitle : Int = 72
+pub const OFF_PROPSHEETPAGEW_pszHeaderTitle : Int32 = 72
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pszHeaderSubTitle)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pszHeaderSubTitle : Int = 80
+pub const OFF_PROPSHEETPAGEW_pszHeaderSubTitle : Int32 = 80
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, hActCtx)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_hActCtx : Int = 88
+pub const OFF_PROPSHEETPAGEW_hActCtx : Int32 = 88
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, Anonymous3)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_Anonymous3 : Int = 96
+pub const OFF_PROPSHEETPAGEW_Anonymous3 : Int32 = 96
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, hbmHeader)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_hbmHeader : Int = 96
+pub const OFF_PROPSHEETPAGEW_hbmHeader : Int32 = 96
+
 ///|
 /// `offsetof(PROPSHEETPAGEW, pszbmHeader)` (x64 bytes).
-pub const OFF_PROPSHEETPAGEW_pszbmHeader : Int = 96
+pub const OFF_PROPSHEETPAGEW_pszbmHeader : Int32 = 96
+
 ///|
 /// `offsetof(PROPSHEETUI_INFO, cbSize)` (x64 bytes).
-pub const OFF_PROPSHEETUI_INFO_cbSize : Int = 0
+pub const OFF_PROPSHEETUI_INFO_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(PROPSHEETUI_INFO, Version)` (x64 bytes).
-pub const OFF_PROPSHEETUI_INFO_Version : Int = 2
+pub const OFF_PROPSHEETUI_INFO_Version : Int32 = 2
+
 ///|
 /// `offsetof(PROPSHEETUI_INFO, Flags)` (x64 bytes).
-pub const OFF_PROPSHEETUI_INFO_Flags : Int = 4
+pub const OFF_PROPSHEETUI_INFO_Flags : Int32 = 4
+
 ///|
 /// `offsetof(PROPSHEETUI_INFO, Reason)` (x64 bytes).
-pub const OFF_PROPSHEETUI_INFO_Reason : Int = 6
+pub const OFF_PROPSHEETUI_INFO_Reason : Int32 = 6
+
 ///|
 /// `offsetof(PROPSHEETUI_INFO, hComPropSheet)` (x64 bytes).
-pub const OFF_PROPSHEETUI_INFO_hComPropSheet : Int = 8
+pub const OFF_PROPSHEETUI_INFO_hComPropSheet : Int32 = 8
+
 ///|
 /// `offsetof(PROPSHEETUI_INFO, pfnComPropSheet)` (x64 bytes).
-pub const OFF_PROPSHEETUI_INFO_pfnComPropSheet : Int = 16
+pub const OFF_PROPSHEETUI_INFO_pfnComPropSheet : Int32 = 16
+
 ///|
 /// `offsetof(PROPSHEETUI_INFO, lParamInit)` (x64 bytes).
-pub const OFF_PROPSHEETUI_INFO_lParamInit : Int = 24
+pub const OFF_PROPSHEETUI_INFO_lParamInit : Int32 = 24
+
 ///|
 /// `offsetof(PROPSHEETUI_INFO, UserData)` (x64 bytes).
-pub const OFF_PROPSHEETUI_INFO_UserData : Int = 32
+pub const OFF_PROPSHEETUI_INFO_UserData : Int32 = 32
+
 ///|
 /// `offsetof(PROPSHEETUI_INFO, Result)` (x64 bytes).
-pub const OFF_PROPSHEETUI_INFO_Result : Int = 40
+pub const OFF_PROPSHEETUI_INFO_Result : Int32 = 40
 
 ///|
 /// Win32 API `CommonPropertySheetUIA` (`COMPSTUI.dll`).
 /// - `pfn_prop_sheet_ui`: callback `PFNPROPSHEETUI` (code address)
 /// - `p_result`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn common_property_sheet_uia(h_wnd_owner : UInt64, pfn_prop_sheet_ui : UInt64, l_param : Int64, p_result : UInt64) -> Int32 = "CommonPropertySheetUIA"
+pub extern "C" fn common_property_sheet_uia(
+  h_wnd_owner : UInt64,
+  pfn_prop_sheet_ui : UInt64,
+  l_param : Int64,
+  p_result : UInt64,
+) -> Int32 = "CommonPropertySheetUIA"
 
 ///|
 /// Win32 API `CommonPropertySheetUIW` (`COMPSTUI.dll`).
 /// - `pfn_prop_sheet_ui`: callback `PFNPROPSHEETUI` (code address)
 /// - `p_result`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn common_property_sheet_uiw(h_wnd_owner : UInt64, pfn_prop_sheet_ui : UInt64, l_param : Int64, p_result : UInt64) -> Int32 = "CommonPropertySheetUIW"
+pub extern "C" fn common_property_sheet_uiw(
+  h_wnd_owner : UInt64,
+  pfn_prop_sheet_ui : UInt64,
+  l_param : Int64,
+  p_result : UInt64,
+) -> Int32 = "CommonPropertySheetUIW"
 
 ///|
 /// Win32 API `CreateBrowserPropSheetExt` (``).
@@ -332,7 +440,10 @@ pub extern "C" fn common_property_sheet_uiw(h_wnd_owner : UInt64, pfn_prop_sheet
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shdeprecated/nf-shdeprecated-ibrowserservice2-createbrowserpropsheetext>
 #cfg(platform="windows")
 #borrow(riid, ppv)
-pub extern "C" fn create_browser_prop_sheet_ext_sys(riid : Bytes, ppv : Bytes) -> Int32 = "CreateBrowserPropSheetExt"
+pub extern "C" fn create_browser_prop_sheet_ext_sys(
+  riid : Bytes,
+  ppv : Bytes,
+) -> Int32 = "CreateBrowserPropSheetExt"
 
 ///|
 /// Win32 API `CreatePropertySheetPageA` (`COMCTL32.dll`).
@@ -341,7 +452,9 @@ pub extern "C" fn create_browser_prop_sheet_ext_sys(riid : Bytes, ppv : Bytes) -
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prsht/nf-prsht-createpropertysheetpagea>
 #cfg(platform="windows")
 #borrow(const_prop_sheet_page_pointer)
-pub extern "C" fn create_property_sheet_page_a(const_prop_sheet_page_pointer : Bytes) -> UInt64 = "CreatePropertySheetPageA"
+pub extern "C" fn create_property_sheet_page_a(
+  const_prop_sheet_page_pointer : Bytes,
+) -> UInt64 = "CreatePropertySheetPageA"
 
 ///|
 /// Win32 API `CreatePropertySheetPageW` (`COMCTL32.dll`).
@@ -350,13 +463,18 @@ pub extern "C" fn create_property_sheet_page_a(const_prop_sheet_page_pointer : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prsht/nf-prsht-createpropertysheetpagew>
 #cfg(platform="windows")
 #borrow(const_prop_sheet_page_pointer)
-pub extern "C" fn create_property_sheet_page_w(const_prop_sheet_page_pointer : Bytes) -> UInt64 = "CreatePropertySheetPageW"
+pub extern "C" fn create_property_sheet_page_w(
+  const_prop_sheet_page_pointer : Bytes,
+) -> UInt64 = "CreatePropertySheetPageW"
 
 ///|
 /// Win32 API `CreatePropertySheetPages` (``).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cluadmex/nf-cluadmex-iweextendpropertysheet-createpropertysheetpages>
 #cfg(platform="windows")
-pub extern "C" fn create_property_sheet_pages(pi_data : UInt64, pi_callback : UInt64) -> Int32 = "CreatePropertySheetPages"
+pub extern "C" fn create_property_sheet_pages(
+  pi_data : UInt64,
+  pi_callback : UInt64,
+) -> Int32 = "CreatePropertySheetPages"
 
 ///|
 /// Win32 API `DestroyPropertySheetPage` (`COMCTL32.dll`).
@@ -370,14 +488,20 @@ pub extern "C" fn destroy_property_sheet_page(param0 : UInt64) -> Int32 = "Destr
 /// - `p_psui_info`: `*PROPSHEETUI_INFO` (buffer)
 #cfg(platform="windows")
 #borrow(p_psui_info)
-pub extern "C" fn device_property_sheets(p_psui_info : Bytes, l_param : Int64) -> Int32 = "DevicePropertySheets"
+pub extern "C" fn device_property_sheets(
+  p_psui_info : Bytes,
+  l_param : Int64,
+) -> Int32 = "DevicePropertySheets"
 
 ///|
 /// Win32 API `DocumentPropertySheets` (``).
 /// - `p_psui_info`: `*PROPSHEETUI_INFO` (buffer)
 #cfg(platform="windows")
 #borrow(p_psui_info)
-pub extern "C" fn document_property_sheets(p_psui_info : Bytes, l_param : Int64) -> Int32 = "DocumentPropertySheets"
+pub extern "C" fn document_property_sheets(
+  p_psui_info : Bytes,
+  l_param : Int64,
+) -> Int32 = "DocumentPropertySheets"
 
 ///|
 /// Win32 API `PropertySheetA` (`COMCTL32.dll`).
@@ -403,7 +527,11 @@ pub extern "C" fn property_sheet_w(param0 : Bytes) -> Int64 = "PropertySheetW"
 /// - `lpfn_add_page`: callback `LPFNSVADDPROPSHEETPAGE` (code address)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shaddfrompropsheetextarray>
 #cfg(platform="windows")
-pub extern "C" fn sh_add_from_prop_sheet_ext_array(hpsxa : UInt64, lpfn_add_page : UInt64, l_param : Int64) -> UInt32 = "SHAddFromPropSheetExtArray"
+pub extern "C" fn sh_add_from_prop_sheet_ext_array(
+  hpsxa : UInt64,
+  lpfn_add_page : UInt64,
+  l_param : Int64,
+) -> UInt32 = "SHAddFromPropSheetExtArray"
 
 ///|
 /// Win32 API `SHCreatePropSheetExtArray` (`SHELL32.dll`).
@@ -411,7 +539,11 @@ pub extern "C" fn sh_add_from_prop_sheet_ext_array(hpsxa : UInt64, lpfn_add_page
 /// - `psz_sub_key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shcreatepropsheetextarray>
 #cfg(platform="windows")
-pub extern "C" fn sh_create_prop_sheet_ext_array(h_key : UInt64, psz_sub_key : UInt64, max_iface : UInt32) -> UInt64 = "SHCreatePropSheetExtArray"
+pub extern "C" fn sh_create_prop_sheet_ext_array(
+  h_key : UInt64,
+  psz_sub_key : UInt64,
+  max_iface : UInt32,
+) -> UInt64 = "SHCreatePropSheetExtArray"
 
 ///|
 /// Win32 API `SHDestroyPropSheetExtArray` (`SHELL32.dll`).
@@ -429,7 +561,15 @@ pub extern "C" fn sh_destroy_prop_sheet_ext_array(hpsxa : UInt64) -> Unit = "SHD
 /// - `p_start_page`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shopenpropsheetw>
 #cfg(platform="windows")
-pub extern "C" fn sh_open_prop_sheet_w(psz_caption : UInt64, ahkeys : UInt64, ckeys : UInt32, pclsid_default : UInt64, pdtobj : UInt64, psb : UInt64, p_start_page : UInt64) -> Int32 = "SHOpenPropSheetW"
+pub extern "C" fn sh_open_prop_sheet_w(
+  psz_caption : UInt64,
+  ahkeys : UInt64,
+  ckeys : UInt32,
+  pclsid_default : UInt64,
+  pdtobj : UInt64,
+  psb : UInt64,
+  p_start_page : UInt64,
+) -> Int32 = "SHOpenPropSheetW"
 
 ///|
 /// Win32 API `SHReplaceFromPropSheetExtArray` (`SHELL32.dll`).
@@ -437,12 +577,20 @@ pub extern "C" fn sh_open_prop_sheet_w(psz_caption : UInt64, ahkeys : UInt64, ck
 /// - `lpfn_replace_with`: callback `LPFNSVADDPROPSHEETPAGE` (code address)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shreplacefrompropsheetextarray>
 #cfg(platform="windows")
-pub extern "C" fn sh_replace_from_prop_sheet_ext_array(hpsxa : UInt64, u_page_id : UInt32, lpfn_replace_with : UInt64, l_param : Int64) -> UInt32 = "SHReplaceFromPropSheetExtArray"
+pub extern "C" fn sh_replace_from_prop_sheet_ext_array(
+  hpsxa : UInt64,
+  u_page_id : UInt32,
+  lpfn_replace_with : UInt64,
+  l_param : Int64,
+) -> UInt32 = "SHReplaceFromPropSheetExtArray"
 
 ///|
 #cfg(platform="windows")
 #borrow(riid, ppv)
-extern "C" fn create_browser_prop_sheet_ext_out_ffi(riid : Bytes, ppv : FixedArray[Byte]) -> Int32 = "CreateBrowserPropSheetExt"
+extern "C" fn create_browser_prop_sheet_ext_out_ffi(
+  riid : Bytes,
+  ppv : FixedArray[Byte],
+) -> Int32 = "CreateBrowserPropSheetExt"
 
 ///|
 /// `CreateBrowserPropSheetExt` (``), idiomatic form of the raw `create_browser_prop_sheet_ext_sys`.
@@ -451,16 +599,21 @@ extern "C" fn create_browser_prop_sheet_ext_out_ffi(riid : Bytes, ppv : FixedArr
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shdeprecated/nf-shdeprecated-ibrowserservice2-createbrowserpropsheetext>
 #cfg(platform="windows")
-pub fn create_browser_prop_sheet_ext(riid : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_browser_prop_sheet_ext(
+  riid : Bytes,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ppv_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(create_browser_prop_sheet_ext_out_ffi(riid, ppv_out))
+  @Win32Runtime.check_hresult(
+    create_browser_prop_sheet_ext_out_ffi(riid, ppv_out),
+  )
   @Win32Runtime.read_u64_le_fixed(ppv_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_browser_prop_sheet_ext(riid : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_browser_prop_sheet_ext(
+  riid : Bytes,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(riid)
   @Win32Runtime.raise_not_implemented()
 }
-

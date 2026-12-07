@@ -12,7 +12,12 @@ pub const WIN32_PACKAGE : String = "Wininet"
 /// - `lpsz_headers`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpaddrequestheadersw>
 #cfg(platform="windows")
-pub extern "C" fn http_add_request_headers_w(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_modifiers : UInt32) -> Int32 = "HttpAddRequestHeadersW"
+pub extern "C" fn http_add_request_headers_w(
+  h_request : UInt64,
+  lpsz_headers : UInt64,
+  dw_headers_length : UInt32,
+  dw_modifiers : UInt32,
+) -> Int32 = "HttpAddRequestHeadersW"
 
 ///|
 /// Win32 API `HttpOpenRequestA` (`WININET.dll`).
@@ -25,7 +30,16 @@ pub extern "C" fn http_add_request_headers_w(h_request : UInt64, lpsz_headers : 
 /// - `lplpsz_accept_types`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpopenrequesta>
 #cfg(platform="windows")
-pub extern "C" fn http_open_request_a(h_connect : UInt64, lpsz_verb : UInt64, lpsz_object_name : UInt64, lpsz_version : UInt64, lpsz_referrer : UInt64, lplpsz_accept_types : UInt64, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "HttpOpenRequestA"
+pub extern "C" fn http_open_request_a(
+  h_connect : UInt64,
+  lpsz_verb : UInt64,
+  lpsz_object_name : UInt64,
+  lpsz_version : UInt64,
+  lpsz_referrer : UInt64,
+  lplpsz_accept_types : UInt64,
+  dw_flags : UInt32,
+  dw_context : UInt64,
+) -> UInt64 = "HttpOpenRequestA"
 
 ///|
 /// Win32 API `HttpOpenRequestW` (`WININET.dll`).
@@ -38,7 +52,16 @@ pub extern "C" fn http_open_request_a(h_connect : UInt64, lpsz_verb : UInt64, lp
 /// - `lplpsz_accept_types`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpopenrequestw>
 #cfg(platform="windows")
-pub extern "C" fn http_open_request_w(h_connect : UInt64, lpsz_verb : UInt64, lpsz_object_name : UInt64, lpsz_version : UInt64, lpsz_referrer : UInt64, lplpsz_accept_types : UInt64, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "HttpOpenRequestW"
+pub extern "C" fn http_open_request_w(
+  h_connect : UInt64,
+  lpsz_verb : UInt64,
+  lpsz_object_name : UInt64,
+  lpsz_version : UInt64,
+  lpsz_referrer : UInt64,
+  lplpsz_accept_types : UInt64,
+  dw_flags : UInt32,
+  dw_context : UInt64,
+) -> UInt64 = "HttpOpenRequestW"
 
 ///|
 /// Win32 API `HttpQueryInfoA` (`WININET.dll`).
@@ -50,7 +73,13 @@ pub extern "C" fn http_open_request_w(h_connect : UInt64, lpsz_verb : UInt64, lp
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpqueryinfoa>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
-pub extern "C" fn http_query_info_a(h_request : UInt64, dw_info_level : UInt32, lp_buffer : UInt64, lpdw_buffer_length : Bytes, lpdw_index : UInt64) -> Int32 = "HttpQueryInfoA"
+pub extern "C" fn http_query_info_a(
+  h_request : UInt64,
+  dw_info_level : UInt32,
+  lp_buffer : UInt64,
+  lpdw_buffer_length : Bytes,
+  lpdw_index : UInt64,
+) -> Int32 = "HttpQueryInfoA"
 
 ///|
 /// Win32 API `HttpQueryInfoW` (`WININET.dll`).
@@ -62,7 +91,13 @@ pub extern "C" fn http_query_info_a(h_request : UInt64, dw_info_level : UInt32, 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpqueryinfow>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
-pub extern "C" fn http_query_info_w(h_request : UInt64, dw_info_level : UInt32, lp_buffer : UInt64, lpdw_buffer_length : Bytes, lpdw_index : UInt64) -> Int32 = "HttpQueryInfoW"
+pub extern "C" fn http_query_info_w(
+  h_request : UInt64,
+  dw_info_level : UInt32,
+  lp_buffer : UInt64,
+  lpdw_buffer_length : Bytes,
+  lpdw_index : UInt64,
+) -> Int32 = "HttpQueryInfoW"
 
 ///|
 /// Win32 API `HttpSendRequestA` (`WININET.dll`).
@@ -72,7 +107,13 @@ pub extern "C" fn http_query_info_w(h_request : UInt64, dw_info_level : UInt32, 
 /// - `lp_optional`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpsendrequesta>
 #cfg(platform="windows")
-pub extern "C" fn http_send_request_a(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, lp_optional : UInt64, dw_optional_length : UInt32) -> Int32 = "HttpSendRequestA"
+pub extern "C" fn http_send_request_a(
+  h_request : UInt64,
+  lpsz_headers : UInt64,
+  dw_headers_length : UInt32,
+  lp_optional : UInt64,
+  dw_optional_length : UInt32,
+) -> Int32 = "HttpSendRequestA"
 
 ///|
 /// Win32 API `HttpSendRequestW` (`WININET.dll`).
@@ -82,7 +123,13 @@ pub extern "C" fn http_send_request_a(h_request : UInt64, lpsz_headers : UInt64,
 /// - `lp_optional`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpsendrequestw>
 #cfg(platform="windows")
-pub extern "C" fn http_send_request_w(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, lp_optional : UInt64, dw_optional_length : UInt32) -> Int32 = "HttpSendRequestW"
+pub extern "C" fn http_send_request_w(
+  h_request : UInt64,
+  lpsz_headers : UInt64,
+  dw_headers_length : UInt32,
+  lp_optional : UInt64,
+  dw_optional_length : UInt32,
+) -> Int32 = "HttpSendRequestW"
 
 ///|
 /// Win32 API `InternetCheckConnectionA` (`WININET.dll`).
@@ -90,7 +137,11 @@ pub extern "C" fn http_send_request_w(h_request : UInt64, lpsz_headers : UInt64,
 /// - `lpsz_url`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetcheckconnectiona>
 #cfg(platform="windows")
-pub extern "C" fn internet_check_connection_a(lpsz_url : UInt64, dw_flags : UInt32, dw_reserved : UInt32) -> Int32 = "InternetCheckConnectionA"
+pub extern "C" fn internet_check_connection_a(
+  lpsz_url : UInt64,
+  dw_flags : UInt32,
+  dw_reserved : UInt32,
+) -> Int32 = "InternetCheckConnectionA"
 
 ///|
 /// Win32 API `InternetCheckConnectionW` (`WININET.dll`).
@@ -98,7 +149,11 @@ pub extern "C" fn internet_check_connection_a(lpsz_url : UInt64, dw_flags : UInt
 /// - `lpsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetcheckconnectionw>
 #cfg(platform="windows")
-pub extern "C" fn internet_check_connection_w(lpsz_url : UInt64, dw_flags : UInt32, dw_reserved : UInt32) -> Int32 = "InternetCheckConnectionW"
+pub extern "C" fn internet_check_connection_w(
+  lpsz_url : UInt64,
+  dw_flags : UInt32,
+  dw_reserved : UInt32,
+) -> Int32 = "InternetCheckConnectionW"
 
 ///|
 /// Win32 API `InternetCloseHandle` (`WININET.dll`).
@@ -117,7 +172,16 @@ pub extern "C" fn internet_close_handle_sys(h_internet : UInt64) -> Int32 = "Int
 /// - `lpsz_password`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetconnecta>
 #cfg(platform="windows")
-pub extern "C" fn internet_connect_a(h_internet : UInt64, lpsz_server_name : UInt64, n_server_port : UInt16, lpsz_user_name : UInt64, lpsz_password : UInt64, dw_service : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetConnectA"
+pub extern "C" fn internet_connect_a(
+  h_internet : UInt64,
+  lpsz_server_name : UInt64,
+  n_server_port : UInt16,
+  lpsz_user_name : UInt64,
+  lpsz_password : UInt64,
+  dw_service : UInt32,
+  dw_flags : UInt32,
+  dw_context : UInt64,
+) -> UInt64 = "InternetConnectA"
 
 ///|
 /// Win32 API `InternetConnectW` (`WININET.dll`).
@@ -128,7 +192,16 @@ pub extern "C" fn internet_connect_a(h_internet : UInt64, lpsz_server_name : UIn
 /// - `lpsz_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetconnectw>
 #cfg(platform="windows")
-pub extern "C" fn internet_connect_w(h_internet : UInt64, lpsz_server_name : UInt64, n_server_port : UInt16, lpsz_user_name : UInt64, lpsz_password : UInt64, dw_service : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetConnectW"
+pub extern "C" fn internet_connect_w(
+  h_internet : UInt64,
+  lpsz_server_name : UInt64,
+  n_server_port : UInt16,
+  lpsz_user_name : UInt64,
+  lpsz_password : UInt64,
+  dw_service : UInt32,
+  dw_flags : UInt32,
+  dw_context : UInt64,
+) -> UInt64 = "InternetConnectW"
 
 ///|
 /// Win32 API `InternetGetConnectedState` (`WININET.dll`).
@@ -137,7 +210,10 @@ pub extern "C" fn internet_connect_w(h_internet : UInt64, lpsz_server_name : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetgetconnectedstate>
 #cfg(platform="windows")
 #borrow(lpdw_flags)
-pub extern "C" fn internet_get_connected_state(lpdw_flags : Bytes, dw_reserved : UInt32) -> Int32 = "InternetGetConnectedState"
+pub extern "C" fn internet_get_connected_state(
+  lpdw_flags : Bytes,
+  dw_reserved : UInt32,
+) -> Int32 = "InternetGetConnectedState"
 
 ///|
 /// Win32 API `InternetGetCookieW` (`WININET.dll`).
@@ -149,7 +225,12 @@ pub extern "C" fn internet_get_connected_state(lpdw_flags : Bytes, dw_reserved :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetgetcookiew>
 #cfg(platform="windows")
 #borrow(lpdw_size)
-pub extern "C" fn internet_get_cookie_w(lpsz_url : UInt64, lpsz_cookie_name : UInt64, lpsz_cookie_data : UInt64, lpdw_size : Bytes) -> Int32 = "InternetGetCookieW"
+pub extern "C" fn internet_get_cookie_w(
+  lpsz_url : UInt64,
+  lpsz_cookie_name : UInt64,
+  lpsz_cookie_data : UInt64,
+  lpdw_size : Bytes,
+) -> Int32 = "InternetGetCookieW"
 
 ///|
 /// Win32 API `InternetGetLastResponseInfoA` (`WININET.dll`).
@@ -160,7 +241,11 @@ pub extern "C" fn internet_get_cookie_w(lpsz_url : UInt64, lpsz_cookie_name : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetgetlastresponseinfoa>
 #cfg(platform="windows")
 #borrow(lpdw_error, lpdw_buffer_length)
-pub extern "C" fn internet_get_last_response_info_a(lpdw_error : Bytes, lpsz_buffer : UInt64, lpdw_buffer_length : Bytes) -> Int32 = "InternetGetLastResponseInfoA"
+pub extern "C" fn internet_get_last_response_info_a(
+  lpdw_error : Bytes,
+  lpsz_buffer : UInt64,
+  lpdw_buffer_length : Bytes,
+) -> Int32 = "InternetGetLastResponseInfoA"
 
 ///|
 /// Win32 API `InternetOpenA` (`WININET.dll`).
@@ -170,7 +255,13 @@ pub extern "C" fn internet_get_last_response_info_a(lpdw_error : Bytes, lpsz_buf
 /// - `lpsz_proxy_bypass`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopena>
 #cfg(platform="windows")
-pub extern "C" fn internet_open_a(lpsz_agent : UInt64, dw_access_type : UInt32, lpsz_proxy : UInt64, lpsz_proxy_bypass : UInt64, dw_flags : UInt32) -> UInt64 = "InternetOpenA"
+pub extern "C" fn internet_open_a(
+  lpsz_agent : UInt64,
+  dw_access_type : UInt32,
+  lpsz_proxy : UInt64,
+  lpsz_proxy_bypass : UInt64,
+  dw_flags : UInt32,
+) -> UInt64 = "InternetOpenA"
 
 ///|
 /// Win32 API `InternetOpenUrlA` (`WININET.dll`).
@@ -180,7 +271,14 @@ pub extern "C" fn internet_open_a(lpsz_agent : UInt64, dw_access_type : UInt32, 
 /// - `lpsz_headers`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenurla>
 #cfg(platform="windows")
-pub extern "C" fn internet_open_url_a(h_internet : UInt64, lpsz_url : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetOpenUrlA"
+pub extern "C" fn internet_open_url_a(
+  h_internet : UInt64,
+  lpsz_url : UInt64,
+  lpsz_headers : UInt64,
+  dw_headers_length : UInt32,
+  dw_flags : UInt32,
+  dw_context : UInt64,
+) -> UInt64 = "InternetOpenUrlA"
 
 ///|
 /// Win32 API `InternetOpenUrlW` (`WININET.dll`).
@@ -190,7 +288,14 @@ pub extern "C" fn internet_open_url_a(h_internet : UInt64, lpsz_url : UInt64, lp
 /// - `lpsz_headers`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenurlw>
 #cfg(platform="windows")
-pub extern "C" fn internet_open_url_w(h_internet : UInt64, lpsz_url : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetOpenUrlW"
+pub extern "C" fn internet_open_url_w(
+  h_internet : UInt64,
+  lpsz_url : UInt64,
+  lpsz_headers : UInt64,
+  dw_headers_length : UInt32,
+  dw_flags : UInt32,
+  dw_context : UInt64,
+) -> UInt64 = "InternetOpenUrlW"
 
 ///|
 /// Win32 API `InternetOpenW` (`WININET.dll`).
@@ -200,7 +305,13 @@ pub extern "C" fn internet_open_url_w(h_internet : UInt64, lpsz_url : UInt64, lp
 /// - `lpsz_proxy_bypass`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenw>
 #cfg(platform="windows")
-pub extern "C" fn internet_open_w(lpsz_agent : UInt64, dw_access_type : UInt32, lpsz_proxy : UInt64, lpsz_proxy_bypass : UInt64, dw_flags : UInt32) -> UInt64 = "InternetOpenW"
+pub extern "C" fn internet_open_w(
+  lpsz_agent : UInt64,
+  dw_access_type : UInt32,
+  lpsz_proxy : UInt64,
+  lpsz_proxy_bypass : UInt64,
+  dw_flags : UInt32,
+) -> UInt64 = "InternetOpenW"
 
 ///|
 /// Win32 API `InternetQueryDataAvailable` (`WININET.dll`).
@@ -209,7 +320,12 @@ pub extern "C" fn internet_open_w(lpsz_agent : UInt64, dw_access_type : UInt32, 
 /// - `lpdw_number_of_bytes_available`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetquerydataavailable>
 #cfg(platform="windows")
-pub extern "C" fn internet_query_data_available(h_file : UInt64, lpdw_number_of_bytes_available : UInt64, dw_flags : UInt32, dw_context : UInt64) -> Int32 = "InternetQueryDataAvailable"
+pub extern "C" fn internet_query_data_available(
+  h_file : UInt64,
+  lpdw_number_of_bytes_available : UInt64,
+  dw_flags : UInt32,
+  dw_context : UInt64,
+) -> Int32 = "InternetQueryDataAvailable"
 
 ///|
 /// Win32 API `InternetQueryOptionA` (`WININET.dll`).
@@ -220,7 +336,12 @@ pub extern "C" fn internet_query_data_available(h_file : UInt64, lpdw_number_of_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptiona>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
-pub extern "C" fn internet_query_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, lpdw_buffer_length : Bytes) -> Int32 = "InternetQueryOptionA"
+pub extern "C" fn internet_query_option_a(
+  h_internet : UInt64,
+  dw_option : UInt32,
+  lp_buffer : UInt64,
+  lpdw_buffer_length : Bytes,
+) -> Int32 = "InternetQueryOptionA"
 
 ///|
 /// Win32 API `InternetQueryOptionW` (`WININET.dll`).
@@ -231,7 +352,12 @@ pub extern "C" fn internet_query_option_a(h_internet : UInt64, dw_option : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptionw>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
-pub extern "C" fn internet_query_option_w(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, lpdw_buffer_length : Bytes) -> Int32 = "InternetQueryOptionW"
+pub extern "C" fn internet_query_option_w(
+  h_internet : UInt64,
+  dw_option : UInt32,
+  lp_buffer : UInt64,
+  lpdw_buffer_length : Bytes,
+) -> Int32 = "InternetQueryOptionW"
 
 ///|
 /// Win32 API `InternetReadFile` (`WININET.dll`).
@@ -242,7 +368,12 @@ pub extern "C" fn internet_query_option_w(h_internet : UInt64, dw_option : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetreadfile>
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_read)
-pub extern "C" fn internet_read_file_sys(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read : UInt32, lpdw_number_of_bytes_read : Bytes) -> Int32 = "InternetReadFile"
+pub extern "C" fn internet_read_file_sys(
+  h_file : UInt64,
+  lp_buffer : UInt64,
+  dw_number_of_bytes_to_read : UInt32,
+  lpdw_number_of_bytes_read : Bytes,
+) -> Int32 = "InternetReadFile"
 
 ///|
 /// Win32 API `InternetSetCookieW` (`WININET.dll`).
@@ -252,7 +383,11 @@ pub extern "C" fn internet_read_file_sys(h_file : UInt64, lp_buffer : UInt64, dw
 /// - `lpsz_cookie_data`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetcookiew>
 #cfg(platform="windows")
-pub extern "C" fn internet_set_cookie_w(lpsz_url : UInt64, lpsz_cookie_name : UInt64, lpsz_cookie_data : UInt64) -> Int32 = "InternetSetCookieW"
+pub extern "C" fn internet_set_cookie_w(
+  lpsz_url : UInt64,
+  lpsz_cookie_name : UInt64,
+  lpsz_cookie_data : UInt64,
+) -> Int32 = "InternetSetCookieW"
 
 ///|
 /// Win32 API `InternetSetOptionA` (`WININET.dll`).
@@ -261,7 +396,12 @@ pub extern "C" fn internet_set_cookie_w(lpsz_url : UInt64, lpsz_cookie_name : UI
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetoptiona>
 #cfg(platform="windows")
-pub extern "C" fn internet_set_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, dw_buffer_length : UInt32) -> Int32 = "InternetSetOptionA"
+pub extern "C" fn internet_set_option_a(
+  h_internet : UInt64,
+  dw_option : UInt32,
+  lp_buffer : UInt64,
+  dw_buffer_length : UInt32,
+) -> Int32 = "InternetSetOptionA"
 
 ///|
 /// Win32 API `InternetSetOptionW` (`WININET.dll`).
@@ -270,7 +410,12 @@ pub extern "C" fn internet_set_option_a(h_internet : UInt64, dw_option : UInt32,
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetoptionw>
 #cfg(platform="windows")
-pub extern "C" fn internet_set_option_w(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, dw_buffer_length : UInt32) -> Int32 = "InternetSetOptionW"
+pub extern "C" fn internet_set_option_w(
+  h_internet : UInt64,
+  dw_option : UInt32,
+  lp_buffer : UInt64,
+  dw_buffer_length : UInt32,
+) -> Int32 = "InternetSetOptionW"
 
 ///|
 /// Win32 API `InternetWriteFile` (`WININET.dll`).
@@ -281,7 +426,12 @@ pub extern "C" fn internet_set_option_w(h_internet : UInt64, dw_option : UInt32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetwritefile>
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_written)
-pub extern "C" fn internet_write_file(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_write : UInt32, lpdw_number_of_bytes_written : Bytes) -> Int32 = "InternetWriteFile"
+pub extern "C" fn internet_write_file(
+  h_file : UInt64,
+  lp_buffer : UInt64,
+  dw_number_of_bytes_to_write : UInt32,
+  lpdw_number_of_bytes_written : Bytes,
+) -> Int32 = "InternetWriteFile"
 
 ///|
 /// `InternetCheckConnectionW` (`WININET.dll`), idiomatic form of the raw `internet_check_connection_w`.
@@ -290,15 +440,29 @@ pub extern "C" fn internet_write_file(h_file : UInt64, lp_buffer : UInt64, dw_nu
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetcheckconnectionw>
 #cfg(platform="windows")
-pub fn internet_check_connection(url : String, reserved : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn internet_check_connection(
+  url : String,
+  reserved : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let url_w = @Win32Runtime.to_wide_cstr(url)
   defer @Win32Runtime.keep_alive(url_w)
-  @Win32Runtime.check_win32_bool(internet_check_connection_w(@Win32Runtime.wide_cstr_ptr(url_w), flags, reserved))
+  @Win32Runtime.check_win32_bool(
+    internet_check_connection_w(
+      @Win32Runtime.wide_cstr_ptr(url_w),
+      flags,
+      reserved,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_check_connection(url : String, reserved : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn internet_check_connection(
+  url : String,
+  reserved : UInt32,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(url)
   ignore(flags)
   ignore(reserved)
@@ -312,13 +476,17 @@ pub fn internet_check_connection(url : String, reserved : UInt32, flags? : UInt3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetclosehandle>
 #cfg(platform="windows")
-pub fn internet_close_handle(internet : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn internet_close_handle(
+  internet : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(internet_close_handle_sys(internet))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_close_handle(internet : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn internet_close_handle(
+  internet : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(internet)
   @Win32Runtime.raise_not_implemented()
 }
@@ -330,19 +498,48 @@ pub fn internet_close_handle(internet : UInt64) -> Unit raise @Win32Runtime.Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetconnectw>
 #cfg(platform="windows")
-pub fn internet_connect(internet : UInt64, server_name : String, server_port : UInt16, service : UInt32, context : UInt64, user_name? : String, password? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn internet_connect(
+  internet : UInt64,
+  server_name : String,
+  server_port : UInt16,
+  service : UInt32,
+  context : UInt64,
+  user_name? : String,
+  password? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let server_name_w = @Win32Runtime.to_wide_cstr(server_name)
   defer @Win32Runtime.keep_alive(server_name_w)
   let user_name_w = user_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(user_name_w)
   let password_w = password.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(password_w)
-  @Win32Runtime.check_win32_handle(internet_connect_w(internet, @Win32Runtime.wide_cstr_ptr(server_name_w), server_port, @Win32Runtime.wide_cstr_ptr_opt(user_name_w), @Win32Runtime.wide_cstr_ptr_opt(password_w), service, flags, context))
+  @Win32Runtime.check_win32_handle(
+    internet_connect_w(
+      internet,
+      @Win32Runtime.wide_cstr_ptr(server_name_w),
+      server_port,
+      @Win32Runtime.wide_cstr_ptr_opt(user_name_w),
+      @Win32Runtime.wide_cstr_ptr_opt(password_w),
+      service,
+      flags,
+      context,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_connect(internet : UInt64, server_name : String, server_port : UInt16, service : UInt32, context : UInt64, user_name? : String, password? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn internet_connect(
+  internet : UInt64,
+  server_name : String,
+  server_port : UInt16,
+  service : UInt32,
+  context : UInt64,
+  user_name? : String,
+  password? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(internet)
   ignore(server_name)
   ignore(server_port)
@@ -361,17 +558,40 @@ pub fn internet_connect(internet : UInt64, server_name : String, server_port : U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenurlw>
 #cfg(platform="windows")
-pub fn internet_open_url(internet : UInt64, url : String, headers_length : UInt32, context : UInt64, headers? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn internet_open_url(
+  internet : UInt64,
+  url : String,
+  headers_length : UInt32,
+  context : UInt64,
+  headers? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let url_w = @Win32Runtime.to_wide_cstr(url)
   defer @Win32Runtime.keep_alive(url_w)
   let headers_w = headers.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(headers_w)
-  @Win32Runtime.check_win32_handle(internet_open_url_w(internet, @Win32Runtime.wide_cstr_ptr(url_w), @Win32Runtime.wide_cstr_ptr_opt(headers_w), headers_length, flags, context))
+  @Win32Runtime.check_win32_handle(
+    internet_open_url_w(
+      internet,
+      @Win32Runtime.wide_cstr_ptr(url_w),
+      @Win32Runtime.wide_cstr_ptr_opt(headers_w),
+      headers_length,
+      flags,
+      context,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_open_url(internet : UInt64, url : String, headers_length : UInt32, context : UInt64, headers? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn internet_open_url(
+  internet : UInt64,
+  url : String,
+  headers_length : UInt32,
+  context : UInt64,
+  headers? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(internet)
   ignore(url)
   ignore(headers)
@@ -388,19 +608,39 @@ pub fn internet_open_url(internet : UInt64, url : String, headers_length : UInt3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenw>
 #cfg(platform="windows")
-pub fn internet_open(access_type : UInt32, agent? : String, proxy? : String, proxy_bypass? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn internet_open(
+  access_type : UInt32,
+  agent? : String,
+  proxy? : String,
+  proxy_bypass? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let agent_w = agent.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(agent_w)
   let proxy_w = proxy.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(proxy_w)
   let proxy_bypass_w = proxy_bypass.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(proxy_bypass_w)
-  @Win32Runtime.check_win32_handle(internet_open_w(@Win32Runtime.wide_cstr_ptr_opt(agent_w), access_type, @Win32Runtime.wide_cstr_ptr_opt(proxy_w), @Win32Runtime.wide_cstr_ptr_opt(proxy_bypass_w), flags))
+  @Win32Runtime.check_win32_handle(
+    internet_open_w(
+      @Win32Runtime.wide_cstr_ptr_opt(agent_w),
+      access_type,
+      @Win32Runtime.wide_cstr_ptr_opt(proxy_w),
+      @Win32Runtime.wide_cstr_ptr_opt(proxy_bypass_w),
+      flags,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_open(access_type : UInt32, agent? : String, proxy? : String, proxy_bypass? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn internet_open(
+  access_type : UInt32,
+  agent? : String,
+  proxy? : String,
+  proxy_bypass? : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(agent)
   ignore(access_type)
   ignore(proxy)
@@ -416,14 +656,31 @@ pub fn internet_open(access_type : UInt32, agent? : String, proxy? : String, pro
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptionw>
 #cfg(platform="windows")
-pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, internet? : UInt64 = 0UL, buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn internet_query_option(
+  option : UInt32,
+  lpdw_buffer_length : Bytes,
+  internet~ : UInt64 = 0UL,
+  buffer? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(buffer)
-  @Win32Runtime.check_win32_bool(internet_query_option_w(internet, option, @Win32Runtime.fixed_bytes_ptr_opt(buffer), lpdw_buffer_length))
+  @Win32Runtime.check_win32_bool(
+    internet_query_option_w(
+      internet,
+      option,
+      @Win32Runtime.fixed_bytes_ptr_opt(buffer),
+      lpdw_buffer_length,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, internet? : UInt64 = 0UL, buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn internet_query_option(
+  option : UInt32,
+  lpdw_buffer_length : Bytes,
+  internet~ : UInt64 = 0UL,
+  buffer? : FixedArray[Byte],
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(internet)
   ignore(option)
   ignore(buffer)
@@ -434,7 +691,12 @@ pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, intern
 ///|
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_read)
-extern "C" fn internet_read_file_out_ffi(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read : UInt32, lpdw_number_of_bytes_read : FixedArray[Byte]) -> Int32 = "InternetReadFile"
+extern "C" fn internet_read_file_out_ffi(
+  h_file : UInt64,
+  lp_buffer : UInt64,
+  dw_number_of_bytes_to_read : UInt32,
+  lpdw_number_of_bytes_read : FixedArray[Byte],
+) -> Int32 = "InternetReadFile"
 
 ///|
 /// `InternetReadFile` (`WININET.dll`), idiomatic form of the raw `internet_read_file_sys`.
@@ -444,16 +706,31 @@ extern "C" fn internet_read_file_out_ffi(h_file : UInt64, lp_buffer : UInt64, dw
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetreadfile>
 #cfg(platform="windows")
-pub fn internet_read_file(file : UInt64, buffer : FixedArray[Byte], number_of_bytes_to_read : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn internet_read_file(
+  file : UInt64,
+  buffer : FixedArray[Byte],
+  number_of_bytes_to_read : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(buffer)
   let lpdw_number_of_bytes_read_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(internet_read_file_out_ffi(file, @Win32Runtime.fixed_bytes_ptr(buffer), number_of_bytes_to_read, lpdw_number_of_bytes_read_out))
+  @Win32Runtime.check_win32_bool(
+    internet_read_file_out_ffi(
+      file,
+      @Win32Runtime.fixed_bytes_ptr(buffer),
+      number_of_bytes_to_read,
+      lpdw_number_of_bytes_read_out,
+    ),
+  )
   @Win32Runtime.read_u32_le_fixed(lpdw_number_of_bytes_read_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_read_file(file : UInt64, buffer : FixedArray[Byte], number_of_bytes_to_read : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn internet_read_file(
+  file : UInt64,
+  buffer : FixedArray[Byte],
+  number_of_bytes_to_read : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(file)
   ignore(buffer)
   ignore(number_of_bytes_to_read)
@@ -467,17 +744,28 @@ pub fn internet_read_file(file : UInt64, buffer : FixedArray[Byte], number_of_by
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetoptionw>
 #cfg(platform="windows")
-pub fn internet_set_option(option : UInt32, buffer_length : UInt32, internet? : UInt64 = 0UL, buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(internet_set_option_w(internet, option, buffer, buffer_length))
+pub fn internet_set_option(
+  option : UInt32,
+  buffer_length : UInt32,
+  internet~ : UInt64 = 0UL,
+  buffer~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    internet_set_option_w(internet, option, buffer, buffer_length),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_set_option(option : UInt32, buffer_length : UInt32, internet? : UInt64 = 0UL, buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn internet_set_option(
+  option : UInt32,
+  buffer_length : UInt32,
+  internet~ : UInt64 = 0UL,
+  buffer~ : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(internet)
   ignore(option)
   ignore(buffer)
   ignore(buffer_length)
   @Win32Runtime.raise_not_implemented()
 }
-

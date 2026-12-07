@@ -9,37 +9,45 @@ pub const WIN32_PACKAGE : String = "Setupapi"
 /// `sizeof(INFCONTEXT)` (x64 bytes).
 /// The INFCONTEXT structure stores context information that functions such as SetupGetLineText use to navigate INF files.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-infcontext>
-pub const SIZEOF_INFCONTEXT : Int = 24
+pub const SIZEOF_INFCONTEXT : Int32 = 24
+
 ///|
 /// `sizeof(SP_DEVINFO_DATA)` (x64 bytes).
 /// An SP_DEVINFO_DATA structure defines a device instance that is a member of a device information set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-sp_devinfo_data>
-pub const SIZEOF_SP_DEVINFO_DATA : Int = 32
+pub const SIZEOF_SP_DEVINFO_DATA : Int32 = 32
 
 ///|
 /// `offsetof(INFCONTEXT, Inf)` (x64 bytes).
-pub const OFF_INFCONTEXT_Inf : Int = 0
+pub const OFF_INFCONTEXT_Inf : Int32 = 0
+
 ///|
 /// `offsetof(INFCONTEXT, CurrentInf)` (x64 bytes).
-pub const OFF_INFCONTEXT_CurrentInf : Int = 8
+pub const OFF_INFCONTEXT_CurrentInf : Int32 = 8
+
 ///|
 /// `offsetof(INFCONTEXT, Section)` (x64 bytes).
-pub const OFF_INFCONTEXT_Section : Int = 16
+pub const OFF_INFCONTEXT_Section : Int32 = 16
+
 ///|
 /// `offsetof(INFCONTEXT, Line)` (x64 bytes).
-pub const OFF_INFCONTEXT_Line : Int = 20
+pub const OFF_INFCONTEXT_Line : Int32 = 20
+
 ///|
 /// `offsetof(SP_DEVINFO_DATA, cbSize)` (x64 bytes).
-pub const OFF_SP_DEVINFO_DATA_cbSize : Int = 0
+pub const OFF_SP_DEVINFO_DATA_cbSize : Int32 = 0
+
 ///|
 /// `offsetof(SP_DEVINFO_DATA, ClassGuid)` (x64 bytes).
-pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int = 4
+pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int32 = 4
+
 ///|
 /// `offsetof(SP_DEVINFO_DATA, DevInst)` (x64 bytes).
-pub const OFF_SP_DEVINFO_DATA_DevInst : Int = 20
+pub const OFF_SP_DEVINFO_DATA_DevInst : Int32 = 20
+
 ///|
 /// `offsetof(SP_DEVINFO_DATA, Reserved)` (x64 bytes).
-pub const OFF_SP_DEVINFO_DATA_Reserved : Int = 24
+pub const OFF_SP_DEVINFO_DATA_Reserved : Int32 = 24
 
 ///|
 /// Win32 API `SetupCancelTemporarySourceList` (`SETUPAPI.dll`).
@@ -81,7 +89,16 @@ pub extern "C" fn setup_close_log() -> Unit = "SetupCloseLog"
 /// - `destination_inf_file_name_component`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcopyoeminfw>
 #cfg(platform="windows")
-pub extern "C" fn setup_copy_oem_inf_w(source_inf_file_name : UInt64, oem_source_media_location : UInt64, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name : UInt64, destination_inf_file_name_size : UInt32, required_size : UInt64, destination_inf_file_name_component : UInt64) -> Int32 = "SetupCopyOEMInfW"
+pub extern "C" fn setup_copy_oem_inf_w(
+  source_inf_file_name : UInt64,
+  oem_source_media_location : UInt64,
+  oem_source_media_type : UInt32,
+  copy_style : UInt32,
+  destination_inf_file_name : UInt64,
+  destination_inf_file_name_size : UInt32,
+  required_size : UInt64,
+  destination_inf_file_name_component : UInt64,
+) -> Int32 = "SetupCopyOEMInfW"
 
 ///|
 /// Win32 API `SetupDestroyDiskSpaceList` (`SETUPAPI.dll`).
@@ -89,7 +106,9 @@ pub extern "C" fn setup_copy_oem_inf_w(source_inf_file_name : UInt64, oem_source
 /// - `disk_space`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdestroydiskspacelist>
 #cfg(platform="windows")
-pub extern "C" fn setup_destroy_disk_space_list_sys(disk_space : UInt64) -> Int32 = "SetupDestroyDiskSpaceList"
+pub extern "C" fn setup_destroy_disk_space_list_sys(
+  disk_space : UInt64,
+) -> Int32 = "SetupDestroyDiskSpaceList"
 
 ///|
 /// Win32 API `SetupDiCreateDeviceInfoList` (`SETUPAPI.dll`).
@@ -98,7 +117,10 @@ pub extern "C" fn setup_destroy_disk_space_list_sys(disk_space : UInt64) -> Int3
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdicreatedeviceinfolist>
 #cfg(platform="windows")
-pub extern "C" fn setup_di_create_device_info_list_sys(class_guid : UInt64, hwnd_parent : UInt64) -> UInt64 = "SetupDiCreateDeviceInfoList"
+pub extern "C" fn setup_di_create_device_info_list_sys(
+  class_guid : UInt64,
+  hwnd_parent : UInt64,
+) -> UInt64 = "SetupDiCreateDeviceInfoList"
 
 ///|
 /// Win32 API `SetupDiDeleteDeviceInfo` (`SETUPAPI.dll`).
@@ -107,14 +129,19 @@ pub extern "C" fn setup_di_create_device_info_list_sys(class_guid : UInt64, hwnd
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdideletedeviceinfo>
 #cfg(platform="windows")
 #borrow(device_info_data)
-pub extern "C" fn setup_di_delete_device_info_sys(device_info_set : UInt64, device_info_data : Bytes) -> Int32 = "SetupDiDeleteDeviceInfo"
+pub extern "C" fn setup_di_delete_device_info_sys(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+) -> Int32 = "SetupDiDeleteDeviceInfo"
 
 ///|
 /// Win32 API `SetupDiDestroyDeviceInfoList` (`SETUPAPI.dll`).
 /// The SetupDiDestroyDeviceInfoList function deletes a device information set and frees all associated memory.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdidestroydeviceinfolist>
 #cfg(platform="windows")
-pub extern "C" fn setup_di_destroy_device_info_list_sys(device_info_set : UInt64) -> Int32 = "SetupDiDestroyDeviceInfoList"
+pub extern "C" fn setup_di_destroy_device_info_list_sys(
+  device_info_set : UInt64,
+) -> Int32 = "SetupDiDestroyDeviceInfoList"
 
 ///|
 /// Win32 API `SetupFindFirstLineW` (`SETUPAPI.dll`).
@@ -126,7 +153,12 @@ pub extern "C" fn setup_di_destroy_device_info_list_sys(device_info_set : UInt64
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindfirstlinew>
 #cfg(platform="windows")
 #borrow(context)
-pub extern "C" fn setup_find_first_line_w(inf_handle : UInt64, section : UInt64, key : UInt64, context : Bytes) -> Int32 = "SetupFindFirstLineW"
+pub extern "C" fn setup_find_first_line_w(
+  inf_handle : UInt64,
+  section : UInt64,
+  key : UInt64,
+  context : Bytes,
+) -> Int32 = "SetupFindFirstLineW"
 
 ///|
 /// Win32 API `SetupFindNextLine` (`SETUPAPI.dll`).
@@ -136,7 +168,10 @@ pub extern "C" fn setup_find_first_line_w(inf_handle : UInt64, section : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindnextline>
 #cfg(platform="windows")
 #borrow(context_in, context_out)
-pub extern "C" fn setup_find_next_line_sys(context_in : Bytes, context_out : Bytes) -> Int32 = "SetupFindNextLine"
+pub extern "C" fn setup_find_next_line_sys(
+  context_in : Bytes,
+  context_out : Bytes,
+) -> Int32 = "SetupFindNextLine"
 
 ///|
 /// Win32 API `SetupGetFieldCount` (`SETUPAPI.dll`).
@@ -154,7 +189,10 @@ pub extern "C" fn setup_get_field_count(context : Bytes) -> UInt32 = "SetupGetFi
 /// - `section`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupgetlinecountw>
 #cfg(platform="windows")
-pub extern "C" fn setup_get_line_count_w(inf_handle : UInt64, section : UInt64) -> Int32 = "SetupGetLineCountW"
+pub extern "C" fn setup_get_line_count_w(
+  inf_handle : UInt64,
+  section : UInt64,
+) -> Int32 = "SetupGetLineCountW"
 
 ///|
 /// Win32 API `SetupGetThreadLogToken` (`SETUPAPI.dll`).
@@ -169,7 +207,10 @@ pub extern "C" fn setup_get_thread_log_token() -> UInt64 = "SetupGetThreadLogTok
 /// - `message_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setuplogerrorw>
 #cfg(platform="windows")
-pub extern "C" fn setup_log_error_w(message_string : UInt64, severity : UInt32) -> Int32 = "SetupLogErrorW"
+pub extern "C" fn setup_log_error_w(
+  message_string : UInt64,
+  severity : UInt32,
+) -> Int32 = "SetupLogErrorW"
 
 ///|
 /// Win32 API `SetupOpenFileQueue` (`SETUPAPI.dll`).
@@ -186,7 +227,12 @@ pub extern "C" fn setup_open_file_queue() -> UInt64 = "SetupOpenFileQueue"
 /// - `error_line`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopeninffilea>
 #cfg(platform="windows")
-pub extern "C" fn setup_open_inf_file_a(file_name : UInt64, inf_class : UInt64, inf_style : UInt32, error_line : UInt64) -> UInt64 = "SetupOpenInfFileA"
+pub extern "C" fn setup_open_inf_file_a(
+  file_name : UInt64,
+  inf_class : UInt64,
+  inf_style : UInt32,
+  error_line : UInt64,
+) -> UInt64 = "SetupOpenInfFileA"
 
 ///|
 /// Win32 API `SetupOpenInfFileW` (`SETUPAPI.dll`).
@@ -196,7 +242,12 @@ pub extern "C" fn setup_open_inf_file_a(file_name : UInt64, inf_class : UInt64, 
 /// - `error_line`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopeninffilew>
 #cfg(platform="windows")
-pub extern "C" fn setup_open_inf_file_w(file_name : UInt64, inf_class : UInt64, inf_style : UInt32, error_line : UInt64) -> UInt64 = "SetupOpenInfFileW"
+pub extern "C" fn setup_open_inf_file_w(
+  file_name : UInt64,
+  inf_class : UInt64,
+  inf_style : UInt32,
+  error_line : UInt64,
+) -> UInt64 = "SetupOpenInfFileW"
 
 ///|
 /// Win32 API `SetupOpenLog` (`SETUPAPI.dll`).
@@ -218,7 +269,9 @@ pub extern "C" fn setup_set_thread_log_token(log_token : UInt64) -> Unit = "Setu
 /// - `file_log_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupterminatefilelog>
 #cfg(platform="windows")
-pub extern "C" fn setup_terminate_file_log_sys(file_log_handle : UInt64) -> Int32 = "SetupTerminateFileLog"
+pub extern "C" fn setup_terminate_file_log_sys(
+  file_log_handle : UInt64,
+) -> Int32 = "SetupTerminateFileLog"
 
 ///|
 /// Win32 API `SetupUninstallOEMInfW` (`SETUPAPI.dll`).
@@ -227,7 +280,11 @@ pub extern "C" fn setup_terminate_file_log_sys(file_log_handle : UInt64) -> Int3
 /// - `reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupuninstalloeminfw>
 #cfg(platform="windows")
-pub extern "C" fn setup_uninstall_oem_inf_w(inf_file_name : UInt64, flags : UInt32, reserved : UInt64) -> Int32 = "SetupUninstallOEMInfW"
+pub extern "C" fn setup_uninstall_oem_inf_w(
+  inf_file_name : UInt64,
+  flags : UInt32,
+  reserved : UInt64,
+) -> Int32 = "SetupUninstallOEMInfW"
 
 ///|
 /// `SetupCancelTemporarySourceList` (`SETUPAPI.dll`), idiomatic form of the raw `setup_cancel_temporary_source_list_sys`.
@@ -254,23 +311,53 @@ pub fn setup_cancel_temporary_source_list() -> Unit raise @Win32Runtime.Win32Fai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcopyoeminfw>
 #cfg(platform="windows")
-pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32, oem_source_media_location? : String, destination_inf_file_name? : FixedArray[Byte]) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn setup_copy_oem_inf(
+  source_inf_file_name : String,
+  oem_source_media_type : UInt32,
+  copy_style : UInt32,
+  destination_inf_file_name_size : UInt32,
+  oem_source_media_location? : String,
+  destination_inf_file_name? : FixedArray[Byte],
+) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   let source_inf_file_name_w = @Win32Runtime.to_wide_cstr(source_inf_file_name)
   defer @Win32Runtime.keep_alive(source_inf_file_name_w)
-  let oem_source_media_location_w = oem_source_media_location.map(@Win32Runtime.to_wide_cstr)
+  let oem_source_media_location_w = oem_source_media_location.map(
+    @Win32Runtime.to_wide_cstr,
+  )
   defer @Win32Runtime.keep_alive_opt(oem_source_media_location_w)
   defer @Win32Runtime.keep_alive_fixed_opt(destination_inf_file_name)
   let required_size_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(required_size_out)
   let destination_inf_file_name_component_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(destination_inf_file_name_component_out)
-  @Win32Runtime.check_win32_bool(setup_copy_oem_inf_w(@Win32Runtime.wide_cstr_ptr(source_inf_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(oem_source_media_location_w), oem_source_media_type, copy_style, @Win32Runtime.fixed_bytes_ptr_opt(destination_inf_file_name), destination_inf_file_name_size, @Win32Runtime.fixed_bytes_ptr(required_size_out), @Win32Runtime.fixed_bytes_ptr(destination_inf_file_name_component_out)))
-  (@Win32Runtime.read_u32_le_fixed(required_size_out, 0), @Win32Runtime.read_u64_le_fixed(destination_inf_file_name_component_out, 0))
+  @Win32Runtime.check_win32_bool(
+    setup_copy_oem_inf_w(
+      @Win32Runtime.wide_cstr_ptr(source_inf_file_name_w),
+      @Win32Runtime.wide_cstr_ptr_opt(oem_source_media_location_w),
+      oem_source_media_type,
+      copy_style,
+      @Win32Runtime.fixed_bytes_ptr_opt(destination_inf_file_name),
+      destination_inf_file_name_size,
+      @Win32Runtime.fixed_bytes_ptr(required_size_out),
+      @Win32Runtime.fixed_bytes_ptr(destination_inf_file_name_component_out),
+    ),
+  )
+  (
+    @Win32Runtime.read_u32_le_fixed(required_size_out, 0),
+    @Win32Runtime.read_u64_le_fixed(destination_inf_file_name_component_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32, oem_source_media_location? : String, destination_inf_file_name? : FixedArray[Byte]) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn setup_copy_oem_inf(
+  source_inf_file_name : String,
+  oem_source_media_type : UInt32,
+  copy_style : UInt32,
+  destination_inf_file_name_size : UInt32,
+  oem_source_media_location? : String,
+  destination_inf_file_name? : FixedArray[Byte],
+) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   ignore(source_inf_file_name)
   ignore(oem_source_media_location)
   ignore(oem_source_media_type)
@@ -287,13 +374,17 @@ pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdestroydiskspacelist>
 #cfg(platform="windows")
-pub fn setup_destroy_disk_space_list(disk_space : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_destroy_disk_space_list(
+  disk_space : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(setup_destroy_disk_space_list_sys(disk_space))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_destroy_disk_space_list(disk_space : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_destroy_disk_space_list(
+  disk_space : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(disk_space)
   @Win32Runtime.raise_not_implemented()
 }
@@ -305,13 +396,21 @@ pub fn setup_destroy_disk_space_list(disk_space : UInt64) -> Unit raise @Win32Ru
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdicreatedeviceinfolist>
 #cfg(platform="windows")
-pub fn setup_di_create_device_info_list(class_guid? : UInt64 = 0UL, hwnd_parent? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_handle(setup_di_create_device_info_list_sys(class_guid, hwnd_parent))
+pub fn setup_di_create_device_info_list(
+  class_guid~ : UInt64 = 0UL,
+  hwnd_parent~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(
+    setup_di_create_device_info_list_sys(class_guid, hwnd_parent),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_di_create_device_info_list(class_guid? : UInt64 = 0UL, hwnd_parent? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn setup_di_create_device_info_list(
+  class_guid~ : UInt64 = 0UL,
+  hwnd_parent~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(class_guid)
   ignore(hwnd_parent)
   @Win32Runtime.raise_not_implemented()
@@ -324,13 +423,21 @@ pub fn setup_di_create_device_info_list(class_guid? : UInt64 = 0UL, hwnd_parent?
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdideletedeviceinfo>
 #cfg(platform="windows")
-pub fn setup_di_delete_device_info(device_info_set : UInt64, device_info_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(setup_di_delete_device_info_sys(device_info_set, device_info_data))
+pub fn setup_di_delete_device_info(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    setup_di_delete_device_info_sys(device_info_set, device_info_data),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_di_delete_device_info(device_info_set : UInt64, device_info_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_di_delete_device_info(
+  device_info_set : UInt64,
+  device_info_data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(device_info_set)
   ignore(device_info_data)
   @Win32Runtime.raise_not_implemented()
@@ -343,13 +450,19 @@ pub fn setup_di_delete_device_info(device_info_set : UInt64, device_info_data : 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdidestroydeviceinfolist>
 #cfg(platform="windows")
-pub fn setup_di_destroy_device_info_list(device_info_set : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(setup_di_destroy_device_info_list_sys(device_info_set))
+pub fn setup_di_destroy_device_info_list(
+  device_info_set : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    setup_di_destroy_device_info_list_sys(device_info_set),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_di_destroy_device_info_list(device_info_set : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_di_destroy_device_info_list(
+  device_info_set : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(device_info_set)
   @Win32Runtime.raise_not_implemented()
 }
@@ -361,17 +474,34 @@ pub fn setup_di_destroy_device_info_list(device_info_set : UInt64) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindfirstlinew>
 #cfg(platform="windows")
-pub fn setup_find_first_line(inf_handle : UInt64, section : String, context : Bytes, key? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_find_first_line(
+  inf_handle : UInt64,
+  section : String,
+  context : Bytes,
+  key? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let section_w = @Win32Runtime.to_wide_cstr(section)
   defer @Win32Runtime.keep_alive(section_w)
   let key_w = key.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(key_w)
-  @Win32Runtime.check_win32_bool(setup_find_first_line_w(inf_handle, @Win32Runtime.wide_cstr_ptr(section_w), @Win32Runtime.wide_cstr_ptr_opt(key_w), context))
+  @Win32Runtime.check_win32_bool(
+    setup_find_first_line_w(
+      inf_handle,
+      @Win32Runtime.wide_cstr_ptr(section_w),
+      @Win32Runtime.wide_cstr_ptr_opt(key_w),
+      context,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_find_first_line(inf_handle : UInt64, section : String, context : Bytes, key? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_find_first_line(
+  inf_handle : UInt64,
+  section : String,
+  context : Bytes,
+  key? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(inf_handle)
   ignore(section)
   ignore(key)
@@ -386,13 +516,21 @@ pub fn setup_find_first_line(inf_handle : UInt64, section : String, context : By
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindnextline>
 #cfg(platform="windows")
-pub fn setup_find_next_line(context_in : Bytes, context_out : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(setup_find_next_line_sys(context_in, context_out))
+pub fn setup_find_next_line(
+  context_in : Bytes,
+  context_out : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    setup_find_next_line_sys(context_in, context_out),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_find_next_line(context_in : Bytes, context_out : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_find_next_line(
+  context_in : Bytes,
+  context_out : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(context_in)
   ignore(context_out)
   @Win32Runtime.raise_not_implemented()
@@ -405,15 +543,23 @@ pub fn setup_find_next_line(context_in : Bytes, context_out : Bytes) -> Unit rai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setuplogerrorw>
 #cfg(platform="windows")
-pub fn setup_log_error(message_string : String, severity : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_log_error(
+  message_string : String,
+  severity : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let message_string_w = @Win32Runtime.to_wide_cstr(message_string)
   defer @Win32Runtime.keep_alive(message_string_w)
-  @Win32Runtime.check_win32_bool(setup_log_error_w(@Win32Runtime.wide_cstr_ptr(message_string_w), severity))
+  @Win32Runtime.check_win32_bool(
+    setup_log_error_w(@Win32Runtime.wide_cstr_ptr(message_string_w), severity),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_log_error(message_string : String, severity : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_log_error(
+  message_string : String,
+  severity : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(message_string)
   ignore(severity)
   @Win32Runtime.raise_not_implemented()
@@ -427,20 +573,35 @@ pub fn setup_log_error(message_string : String, severity : UInt32) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopeninffilew>
 #cfg(platform="windows")
-pub fn setup_open_inf_file(file_name : String, inf_style : UInt32, inf_class? : String) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn setup_open_inf_file(
+  file_name : String,
+  inf_style : UInt32,
+  inf_class? : String,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
   let inf_class_w = inf_class.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(inf_class_w)
   let error_line_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(error_line_out)
-  let r = @Win32Runtime.check_win32_handle(setup_open_inf_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w), @Win32Runtime.wide_cstr_ptr_opt(inf_class_w), inf_style, @Win32Runtime.fixed_bytes_ptr(error_line_out)))
+  let r = @Win32Runtime.check_win32_handle(
+    setup_open_inf_file_w(
+      @Win32Runtime.wide_cstr_ptr(file_name_w),
+      @Win32Runtime.wide_cstr_ptr_opt(inf_class_w),
+      inf_style,
+      @Win32Runtime.fixed_bytes_ptr(error_line_out),
+    ),
+  )
   (r, @Win32Runtime.read_u32_le_fixed(error_line_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_open_inf_file(file_name : String, inf_style : UInt32, inf_class? : String) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn setup_open_inf_file(
+  file_name : String,
+  inf_style : UInt32,
+  inf_class? : String,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(file_name)
   ignore(inf_class)
   ignore(inf_style)
@@ -472,13 +633,17 @@ pub fn setup_open_log(erase : Bool) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupterminatefilelog>
 #cfg(platform="windows")
-pub fn setup_terminate_file_log(file_log_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_terminate_file_log(
+  file_log_handle : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(setup_terminate_file_log_sys(file_log_handle))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_terminate_file_log(file_log_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_terminate_file_log(
+  file_log_handle : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(file_log_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -489,17 +654,27 @@ pub fn setup_terminate_file_log(file_log_handle : UInt64) -> Unit raise @Win32Ru
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupuninstalloeminfw>
 #cfg(platform="windows")
-pub fn setup_uninstall_oem_inf(inf_file_name : String, flags? : UInt32 = 0U) -> Bool {
+pub fn setup_uninstall_oem_inf(
+  inf_file_name : String,
+  flags~ : UInt32 = 0U,
+) -> Bool {
   let inf_file_name_w = @Win32Runtime.to_wide_cstr(inf_file_name)
   defer @Win32Runtime.keep_alive(inf_file_name_w)
-  setup_uninstall_oem_inf_w(@Win32Runtime.wide_cstr_ptr(inf_file_name_w), flags, 0UL) != 0
+  setup_uninstall_oem_inf_w(
+    @Win32Runtime.wide_cstr_ptr(inf_file_name_w),
+    flags,
+    0UL,
+  ) !=
+  0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_uninstall_oem_inf(inf_file_name : String, flags? : UInt32 = 0U) -> Bool {
+pub fn setup_uninstall_oem_inf(
+  inf_file_name : String,
+  flags~ : UInt32 = 0U,
+) -> Bool {
   ignore(inf_file_name)
   ignore(flags)
   false
 }
-

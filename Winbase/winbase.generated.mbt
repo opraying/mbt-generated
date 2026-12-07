@@ -55,7 +55,11 @@ pub extern "C" fn get_active_processor_group_count() -> UInt16 = "GetActiveProce
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getatomnamew>
 #cfg(platform="windows")
-pub extern "C" fn get_atom_name_w(n_atom : UInt16, lp_buffer : UInt64, n_size : Int32) -> UInt32 = "GetAtomNameW"
+pub extern "C" fn get_atom_name_w(
+  n_atom : UInt16,
+  lp_buffer : UInt64,
+  n_size : Int32,
+) -> UInt32 = "GetAtomNameW"
 
 ///|
 /// Win32 API `GetEnabledXStateFeatures` (`KERNEL32.dll`).
@@ -93,7 +97,10 @@ pub extern "C" fn get_system_dep_policy() -> Int32 = "GetSystemDEPPolicy"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getusernamew>
 #cfg(platform="windows")
 #borrow(pcb_buffer)
-pub extern "C" fn get_user_name_w(lp_buffer : UInt64, pcb_buffer : Bytes) -> Int32 = "GetUserNameW"
+pub extern "C" fn get_user_name_w(
+  lp_buffer : UInt64,
+  pcb_buffer : Bytes,
+) -> Int32 = "GetUserNameW"
 
 ///|
 /// Win32 API `GlobalAddAtomW` (`KERNEL32.dll`).
@@ -145,7 +152,11 @@ pub extern "C" fn local_free(h_mem : UInt64) -> UInt64 = "LocalFree"
 /// Multiplies two 32-bit values and then divides the 64-bit result by a third 32-bit value.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-muldiv>
 #cfg(platform="windows")
-pub extern "C" fn mul_div(n_number : Int32, n_numerator : Int32, n_denominator : Int32) -> Int32 = "MulDiv"
+pub extern "C" fn mul_div(
+  n_number : Int32,
+  n_numerator : Int32,
+  n_denominator : Int32,
+) -> Int32 = "MulDiv"
 
 ///|
 /// Win32 API `PulseEvent` (`KERNEL32.dll`).
@@ -162,7 +173,12 @@ pub extern "C" fn pulse_event_sys(h_event : UInt64) -> Int32 = "PulseEvent"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-queryfullprocessimagenamew>
 #cfg(platform="windows")
 #borrow(lpdw_size)
-pub extern "C" fn query_full_process_image_name_w(h_process : UInt64, dw_flags : UInt32, lp_exe_name : UInt64, lpdw_size : Bytes) -> Int32 = "QueryFullProcessImageNameW"
+pub extern "C" fn query_full_process_image_name_w(
+  h_process : UInt64,
+  dw_flags : UInt32,
+  lp_exe_name : UInt64,
+  lpdw_size : Bytes,
+) -> Int32 = "QueryFullProcessImageNameW"
 
 ///|
 /// Win32 API `SetHandleCount` (`KERNEL32.dll`).
@@ -278,15 +294,18 @@ pub fn global_find_atom(string? : String) -> UInt16 {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-pulseevent>
 #cfg(platform="windows")
-pub fn pulse_event(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn pulse_event(
+  event : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(event)
   @Win32Runtime.check_win32_bool(pulse_event_sys(event.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pulse_event(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn pulse_event(
+  event : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(event)
   @Win32Runtime.raise_not_implemented()
 }
-

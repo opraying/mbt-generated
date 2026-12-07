@@ -9,72 +9,91 @@ pub const WIN32_PACKAGE : String = "Nb30"
 /// `sizeof(NCB)` (x64 bytes).
 /// The NCB structure represents a network control block.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-ncb>
-pub const SIZEOF_NCB : Int = 96
+pub const SIZEOF_NCB : Int32 = 96
 
 ///|
 /// `offsetof(NCB, ncb_command)` (x64 bytes).
-pub const OFF_NCB_ncb_command : Int = 0
+pub const OFF_NCB_ncb_command : Int32 = 0
+
 ///|
 /// `offsetof(NCB, ncb_retcode)` (x64 bytes).
-pub const OFF_NCB_ncb_retcode : Int = 1
+pub const OFF_NCB_ncb_retcode : Int32 = 1
+
 ///|
 /// `offsetof(NCB, ncb_lsn)` (x64 bytes).
-pub const OFF_NCB_ncb_lsn : Int = 2
+pub const OFF_NCB_ncb_lsn : Int32 = 2
+
 ///|
 /// `offsetof(NCB, ncb_num)` (x64 bytes).
-pub const OFF_NCB_ncb_num : Int = 3
+pub const OFF_NCB_ncb_num : Int32 = 3
+
 ///|
 /// `offsetof(NCB, ncb_buffer)` (x64 bytes).
-pub const OFF_NCB_ncb_buffer : Int = 8
+pub const OFF_NCB_ncb_buffer : Int32 = 8
+
 ///|
 /// `offsetof(NCB, ncb_length)` (x64 bytes).
-pub const OFF_NCB_ncb_length : Int = 16
+pub const OFF_NCB_ncb_length : Int32 = 16
+
 ///|
 /// `offsetof(NCB, ncb_callname)` (x64 bytes).
-pub const OFF_NCB_ncb_callname : Int = 18
+pub const OFF_NCB_ncb_callname : Int32 = 18
+
 ///|
 /// `offsetof(NCB, ncb_name)` (x64 bytes).
-pub const OFF_NCB_ncb_name : Int = 34
+pub const OFF_NCB_ncb_name : Int32 = 34
+
 ///|
 /// `offsetof(NCB, ncb_rto)` (x64 bytes).
-pub const OFF_NCB_ncb_rto : Int = 50
+pub const OFF_NCB_ncb_rto : Int32 = 50
+
 ///|
 /// `offsetof(NCB, ncb_sto)` (x64 bytes).
-pub const OFF_NCB_ncb_sto : Int = 51
+pub const OFF_NCB_ncb_sto : Int32 = 51
+
 ///|
 /// `offsetof(NCB, ncb_post)` (x64 bytes).
-pub const OFF_NCB_ncb_post : Int = 56
+pub const OFF_NCB_ncb_post : Int32 = 56
+
 ///|
 /// `offsetof(NCB, ncb_lana_num)` (x64 bytes).
-pub const OFF_NCB_ncb_lana_num : Int = 64
+pub const OFF_NCB_ncb_lana_num : Int32 = 64
+
 ///|
 /// `offsetof(NCB, ncb_cmd_cplt)` (x64 bytes).
-pub const OFF_NCB_ncb_cmd_cplt : Int = 65
+pub const OFF_NCB_ncb_cmd_cplt : Int32 = 65
+
 ///|
 /// `offsetof(NCB, ncb_reserve)` (x64 bytes).
-pub const OFF_NCB_ncb_reserve : Int = 66
+pub const OFF_NCB_ncb_reserve : Int32 = 66
+
 ///|
 /// `offsetof(NCB, ncb_event)` (x64 bytes).
-pub const OFF_NCB_ncb_event : Int = 88
+pub const OFF_NCB_ncb_event : Int32 = 88
 
 ///|
 /// Fixed inline array length of `NCB.ncb_callname`.
-pub const LEN_NCB_ncb_callname : Int = 16
+pub const LEN_NCB_ncb_callname : Int32 = 16
+
 ///|
 /// Element byte size of `NCB.ncb_callname`.
-pub const ELEM_SIZE_NCB_ncb_callname : Int = 1
+pub const ELEM_SIZE_NCB_ncb_callname : Int32 = 1
+
 ///|
 /// Fixed inline array length of `NCB.ncb_name`.
-pub const LEN_NCB_ncb_name : Int = 16
+pub const LEN_NCB_ncb_name : Int32 = 16
+
 ///|
 /// Element byte size of `NCB.ncb_name`.
-pub const ELEM_SIZE_NCB_ncb_name : Int = 1
+pub const ELEM_SIZE_NCB_ncb_name : Int32 = 1
+
 ///|
 /// Fixed inline array length of `NCB.ncb_reserve`.
-pub const LEN_NCB_ncb_reserve : Int = 18
+pub const LEN_NCB_ncb_reserve : Int32 = 18
+
 ///|
 /// Element byte size of `NCB.ncb_reserve`.
-pub const ELEM_SIZE_NCB_ncb_reserve : Int = 1
+pub const ELEM_SIZE_NCB_ncb_reserve : Int32 = 1
 
 ///|
 /// Win32 API `Netbios` (`NETAPI32.dll`).
@@ -84,4 +103,3 @@ pub const ELEM_SIZE_NCB_ncb_reserve : Int = 1
 #cfg(platform="windows")
 #borrow(pncb)
 pub extern "C" fn netbios(pncb : Bytes) -> Byte = "Netbios"
-

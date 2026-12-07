@@ -9,81 +9,103 @@ pub const WIN32_PACKAGE : String = "Mmiscapi"
 /// `sizeof(MMCKINFO)` (x64 bytes).
 /// The MMCKINFO structure contains information about a chunk in a RIFF file.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/ns-mmiscapi-mmckinfo>
-pub const SIZEOF_MMCKINFO : Int = 20
+pub const SIZEOF_MMCKINFO : Int32 = 20
+
 ///|
 /// `sizeof(MMIOINFO)` (x64 bytes).
-pub const SIZEOF_MMIOINFO : Int = 100
+pub const SIZEOF_MMIOINFO : Int32 = 100
 
 ///|
 /// `offsetof(MMCKINFO, ckid)` (x64 bytes).
-pub const OFF_MMCKINFO_ckid : Int = 0
+pub const OFF_MMCKINFO_ckid : Int32 = 0
+
 ///|
 /// `offsetof(MMCKINFO, cksize)` (x64 bytes).
-pub const OFF_MMCKINFO_cksize : Int = 4
+pub const OFF_MMCKINFO_cksize : Int32 = 4
+
 ///|
 /// `offsetof(MMCKINFO, fccType)` (x64 bytes).
-pub const OFF_MMCKINFO_fccType : Int = 8
+pub const OFF_MMCKINFO_fccType : Int32 = 8
+
 ///|
 /// `offsetof(MMCKINFO, dwDataOffset)` (x64 bytes).
-pub const OFF_MMCKINFO_dwDataOffset : Int = 12
+pub const OFF_MMCKINFO_dwDataOffset : Int32 = 12
+
 ///|
 /// `offsetof(MMCKINFO, dwFlags)` (x64 bytes).
-pub const OFF_MMCKINFO_dwFlags : Int = 16
+pub const OFF_MMCKINFO_dwFlags : Int32 = 16
+
 ///|
 /// `offsetof(MMIOINFO, dwFlags)` (x64 bytes).
-pub const OFF_MMIOINFO_dwFlags : Int = 0
+pub const OFF_MMIOINFO_dwFlags : Int32 = 0
+
 ///|
 /// `offsetof(MMIOINFO, fccIOProc)` (x64 bytes).
-pub const OFF_MMIOINFO_fccIOProc : Int = 4
+pub const OFF_MMIOINFO_fccIOProc : Int32 = 4
+
 ///|
 /// `offsetof(MMIOINFO, pIOProc)` (x64 bytes).
-pub const OFF_MMIOINFO_pIOProc : Int = 8
+pub const OFF_MMIOINFO_pIOProc : Int32 = 8
+
 ///|
 /// `offsetof(MMIOINFO, wErrorRet)` (x64 bytes).
-pub const OFF_MMIOINFO_wErrorRet : Int = 16
+pub const OFF_MMIOINFO_wErrorRet : Int32 = 16
+
 ///|
 /// `offsetof(MMIOINFO, htask)` (x64 bytes).
-pub const OFF_MMIOINFO_htask : Int = 20
+pub const OFF_MMIOINFO_htask : Int32 = 20
+
 ///|
 /// `offsetof(MMIOINFO, cchBuffer)` (x64 bytes).
-pub const OFF_MMIOINFO_cchBuffer : Int = 28
+pub const OFF_MMIOINFO_cchBuffer : Int32 = 28
+
 ///|
 /// `offsetof(MMIOINFO, pchBuffer)` (x64 bytes).
-pub const OFF_MMIOINFO_pchBuffer : Int = 32
+pub const OFF_MMIOINFO_pchBuffer : Int32 = 32
+
 ///|
 /// `offsetof(MMIOINFO, pchNext)` (x64 bytes).
-pub const OFF_MMIOINFO_pchNext : Int = 40
+pub const OFF_MMIOINFO_pchNext : Int32 = 40
+
 ///|
 /// `offsetof(MMIOINFO, pchEndRead)` (x64 bytes).
-pub const OFF_MMIOINFO_pchEndRead : Int = 48
+pub const OFF_MMIOINFO_pchEndRead : Int32 = 48
+
 ///|
 /// `offsetof(MMIOINFO, pchEndWrite)` (x64 bytes).
-pub const OFF_MMIOINFO_pchEndWrite : Int = 56
+pub const OFF_MMIOINFO_pchEndWrite : Int32 = 56
+
 ///|
 /// `offsetof(MMIOINFO, lBufOffset)` (x64 bytes).
-pub const OFF_MMIOINFO_lBufOffset : Int = 64
+pub const OFF_MMIOINFO_lBufOffset : Int32 = 64
+
 ///|
 /// `offsetof(MMIOINFO, lDiskOffset)` (x64 bytes).
-pub const OFF_MMIOINFO_lDiskOffset : Int = 68
+pub const OFF_MMIOINFO_lDiskOffset : Int32 = 68
+
 ///|
 /// `offsetof(MMIOINFO, adwInfo)` (x64 bytes).
-pub const OFF_MMIOINFO_adwInfo : Int = 72
+pub const OFF_MMIOINFO_adwInfo : Int32 = 72
+
 ///|
 /// `offsetof(MMIOINFO, dwReserved1)` (x64 bytes).
-pub const OFF_MMIOINFO_dwReserved1 : Int = 84
+pub const OFF_MMIOINFO_dwReserved1 : Int32 = 84
+
 ///|
 /// `offsetof(MMIOINFO, dwReserved2)` (x64 bytes).
-pub const OFF_MMIOINFO_dwReserved2 : Int = 88
+pub const OFF_MMIOINFO_dwReserved2 : Int32 = 88
+
 ///|
 /// `offsetof(MMIOINFO, hmmio)` (x64 bytes).
-pub const OFF_MMIOINFO_hmmio : Int = 92
+pub const OFF_MMIOINFO_hmmio : Int32 = 92
 
 ///|
 /// Fixed inline array length of `MMIOINFO.adwInfo`.
-pub const LEN_MMIOINFO_adwInfo : Int = 3
+pub const LEN_MMIOINFO_adwInfo : Int32 = 3
+
 ///|
 /// Element byte size of `MMIOINFO.adwInfo`.
-pub const ELEM_SIZE_MMIOINFO_adwInfo : Int = 4
+pub const ELEM_SIZE_MMIOINFO_adwInfo : Int32 = 4
 
 ///|
 /// Win32 API `mmioAscend` (`WINMM.dll`).
@@ -92,7 +114,11 @@ pub const ELEM_SIZE_MMIOINFO_adwInfo : Int = 4
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioascend>
 #cfg(platform="windows")
 #borrow(pmmcki)
-pub extern "C" fn mmio_ascend(hmmio : UInt64, pmmcki : Bytes, fu_ascend : UInt32) -> UInt32 = "mmioAscend"
+pub extern "C" fn mmio_ascend(
+  hmmio : UInt64,
+  pmmcki : Bytes,
+  fu_ascend : UInt32,
+) -> UInt32 = "mmioAscend"
 
 ///|
 /// Win32 API `mmioClose` (`WINMM.dll`).
@@ -108,7 +134,11 @@ pub extern "C" fn mmio_close(hmmio : UInt64, fu_close : UInt32) -> UInt32 = "mmi
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiocreatechunk>
 #cfg(platform="windows")
 #borrow(pmmcki)
-pub extern "C" fn mmio_create_chunk(hmmio : UInt64, pmmcki : Bytes, fu_create : UInt32) -> UInt32 = "mmioCreateChunk"
+pub extern "C" fn mmio_create_chunk(
+  hmmio : UInt64,
+  pmmcki : Bytes,
+  fu_create : UInt32,
+) -> UInt32 = "mmioCreateChunk"
 
 ///|
 /// Win32 API `mmioDescend` (`WINMM.dll`).
@@ -118,7 +148,12 @@ pub extern "C" fn mmio_create_chunk(hmmio : UInt64, pmmcki : Bytes, fu_create : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiodescend>
 #cfg(platform="windows")
 #borrow(pmmcki)
-pub extern "C" fn mmio_descend(hmmio : UInt64, pmmcki : Bytes, pmmcki_parent : UInt64, fu_descend : UInt32) -> UInt32 = "mmioDescend"
+pub extern "C" fn mmio_descend(
+  hmmio : UInt64,
+  pmmcki : Bytes,
+  pmmcki_parent : UInt64,
+  fu_descend : UInt32,
+) -> UInt32 = "mmioDescend"
 
 ///|
 /// Win32 API `mmioFlush` (`WINMM.dll`).
@@ -134,7 +169,11 @@ pub extern "C" fn mmio_flush(hmmio : UInt64, fu_flush : UInt32) -> UInt32 = "mmi
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiogetinfo>
 #cfg(platform="windows")
 #borrow(pmmioinfo)
-pub extern "C" fn mmio_get_info(hmmio : UInt64, pmmioinfo : Bytes, fu_info : UInt32) -> UInt32 = "mmioGetInfo"
+pub extern "C" fn mmio_get_info(
+  hmmio : UInt64,
+  pmmioinfo : Bytes,
+  fu_info : UInt32,
+) -> UInt32 = "mmioGetInfo"
 
 ///|
 /// Win32 API `mmioOpenA` (`WINMM.dll`).
@@ -143,7 +182,11 @@ pub extern "C" fn mmio_get_info(hmmio : UInt64, pmmioinfo : Bytes, fu_info : UIn
 /// - `pmmioinfo`: `*MMIOINFO` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioopena>
 #cfg(platform="windows")
-pub extern "C" fn mmio_open_a(psz_file_name : UInt64, pmmioinfo : UInt64, fdw_open : UInt32) -> UInt64 = "mmioOpenA"
+pub extern "C" fn mmio_open_a(
+  psz_file_name : UInt64,
+  pmmioinfo : UInt64,
+  fdw_open : UInt32,
+) -> UInt64 = "mmioOpenA"
 
 ///|
 /// Win32 API `mmioOpenW` (`WINMM.dll`).
@@ -152,7 +195,11 @@ pub extern "C" fn mmio_open_a(psz_file_name : UInt64, pmmioinfo : UInt64, fdw_op
 /// - `pmmioinfo`: `*MMIOINFO` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioopenw>
 #cfg(platform="windows")
-pub extern "C" fn mmio_open_w(psz_file_name : UInt64, pmmioinfo : UInt64, fdw_open : UInt32) -> UInt64 = "mmioOpenW"
+pub extern "C" fn mmio_open_w(
+  psz_file_name : UInt64,
+  pmmioinfo : UInt64,
+  fdw_open : UInt32,
+) -> UInt64 = "mmioOpenW"
 
 ///|
 /// Win32 API `mmioRead` (`WINMM.dll`).
@@ -170,7 +217,12 @@ pub extern "C" fn mmio_read(hmmio : UInt64, pch : UInt64, cch : Int32) -> Int32 
 /// - `pmmioinfo`: `*MMIOINFO` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiorenamea>
 #cfg(platform="windows")
-pub extern "C" fn mmio_rename_a(psz_file_name : UInt64, psz_new_file_name : UInt64, pmmioinfo : UInt64, fdw_rename : UInt32) -> UInt32 = "mmioRenameA"
+pub extern "C" fn mmio_rename_a(
+  psz_file_name : UInt64,
+  psz_new_file_name : UInt64,
+  pmmioinfo : UInt64,
+  fdw_rename : UInt32,
+) -> UInt32 = "mmioRenameA"
 
 ///|
 /// Win32 API `mmioRenameW` (`WINMM.dll`).
@@ -180,14 +232,23 @@ pub extern "C" fn mmio_rename_a(psz_file_name : UInt64, psz_new_file_name : UInt
 /// - `pmmioinfo`: `*MMIOINFO` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiorenamew>
 #cfg(platform="windows")
-pub extern "C" fn mmio_rename_w(psz_file_name : UInt64, psz_new_file_name : UInt64, pmmioinfo : UInt64, fdw_rename : UInt32) -> UInt32 = "mmioRenameW"
+pub extern "C" fn mmio_rename_w(
+  psz_file_name : UInt64,
+  psz_new_file_name : UInt64,
+  pmmioinfo : UInt64,
+  fdw_rename : UInt32,
+) -> UInt32 = "mmioRenameW"
 
 ///|
 /// Win32 API `mmioSeek` (`WINMM.dll`).
 /// The mmioSeek function changes the current file position in a file opened by using the mmioOpen function.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioseek>
 #cfg(platform="windows")
-pub extern "C" fn mmio_seek(hmmio : UInt64, l_offset : Int32, i_origin : Int32) -> Int32 = "mmioSeek"
+pub extern "C" fn mmio_seek(
+  hmmio : UInt64,
+  l_offset : Int32,
+  i_origin : Int32,
+) -> Int32 = "mmioSeek"
 
 ///|
 /// Win32 API `mmioSetInfo` (`WINMM.dll`).
@@ -196,7 +257,11 @@ pub extern "C" fn mmio_seek(hmmio : UInt64, l_offset : Int32, i_origin : Int32) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiosetinfo>
 #cfg(platform="windows")
 #borrow(pmmioinfo)
-pub extern "C" fn mmio_set_info(hmmio : UInt64, pmmioinfo : Bytes, fu_info : UInt32) -> UInt32 = "mmioSetInfo"
+pub extern "C" fn mmio_set_info(
+  hmmio : UInt64,
+  pmmioinfo : Bytes,
+  fu_info : UInt32,
+) -> UInt32 = "mmioSetInfo"
 
 ///|
 /// Win32 API `mmioStringToFOURCCA` (`WINMM.dll`).
@@ -204,7 +269,10 @@ pub extern "C" fn mmio_set_info(hmmio : UInt64, pmmioinfo : Bytes, fu_info : UIn
 /// - `sz`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiostringtofourcca>
 #cfg(platform="windows")
-pub extern "C" fn mmio_string_to_fourcca(sz : UInt64, u_flags : UInt32) -> UInt32 = "mmioStringToFOURCCA"
+pub extern "C" fn mmio_string_to_fourcca(
+  sz : UInt64,
+  u_flags : UInt32,
+) -> UInt32 = "mmioStringToFOURCCA"
 
 ///|
 /// Win32 API `mmioStringToFOURCCW` (`WINMM.dll`).
@@ -212,7 +280,10 @@ pub extern "C" fn mmio_string_to_fourcca(sz : UInt64, u_flags : UInt32) -> UInt3
 /// - `sz`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiostringtofourccw>
 #cfg(platform="windows")
-pub extern "C" fn mmio_string_to_fourccw(sz : UInt64, u_flags : UInt32) -> UInt32 = "mmioStringToFOURCCW"
+pub extern "C" fn mmio_string_to_fourccw(
+  sz : UInt64,
+  u_flags : UInt32,
+) -> UInt32 = "mmioStringToFOURCCW"
 
 ///|
 /// Win32 API `mmioWrite` (`WINMM.dll`).
@@ -220,7 +291,11 @@ pub extern "C" fn mmio_string_to_fourccw(sz : UInt64, u_flags : UInt32) -> UInt3
 /// - `pch`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiowrite>
 #cfg(platform="windows")
-pub extern "C" fn mmio_write(hmmio : UInt64, pch : UInt64, cch : Int32) -> Int32 = "mmioWrite"
+pub extern "C" fn mmio_write(
+  hmmio : UInt64,
+  pch : UInt64,
+  cch : Int32,
+) -> Int32 = "mmioWrite"
 
 ///|
 /// Win32 API `sndOpenSound` (`api-ms-win-mm-misc-l1-1-1.dll`).
@@ -231,5 +306,9 @@ pub extern "C" fn mmio_write(hmmio : UInt64, pch : UInt64, cch : Int32) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-sndopensound>
 #cfg(platform="windows")
 #borrow(file_handle)
-pub extern "C" fn snd_open_sound(event_name : UInt64, app_name : UInt64, flags : Int32, file_handle : Bytes) -> Int32 = "sndOpenSound"
-
+pub extern "C" fn snd_open_sound(
+  event_name : UInt64,
+  app_name : UInt64,
+  flags : Int32,
+  file_handle : Bytes,
+) -> Int32 = "sndOpenSound"

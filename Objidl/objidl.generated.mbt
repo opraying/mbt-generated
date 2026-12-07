@@ -9,17 +9,8 @@ pub const WIN32_PACKAGE : String = "Objidl"
 /// `IID_IPersistFile` = `{0000010b-0000-0000-c000-000000000046}`.
 pub fn iid_i_persist_file() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x0000010BU,
-    0x0000,
-    0x0000,
-    b'\xC0',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x00',
-    b'\x46',
+    0x0000010BU, 0x0000, 0x0000, b'\xC0', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00',
+    b'\x00', b'\x46',
   )
 }
 
@@ -70,17 +61,19 @@ pub fn IPersistFile::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IPersistFile`.
-pub fn IPersistFile::query(obj : @Win32Runtime.ComPtr) -> IPersistFile raise @Win32Runtime.Win32Failure {
+pub fn IPersistFile::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IPersistFile raise @Win32Runtime.Win32Failure {
   IPersistFile(obj.query_interface(IPersistFile::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IPersistFile with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IPersistFile with fn com_iid(_) {
   IPersistFile::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IPersistFile with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IPersistFile with fn com_from_ptr(p) {
   IPersistFile::from_com_ptr(p)
 }
 
@@ -89,54 +82,67 @@ pub impl @Win32Runtime.ComInterface for IPersistFile with com_from_ptr(p) {
 pub extend IPersistFile with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IPersistFile with iid() {
+pub impl @Win32Runtime.IsComInterface for IPersistFile with fn iid() {
   IPersistFile::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IPersistFile with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IPersistFile with fn from_com_ptr(p) {
   IPersistFile::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IPersistFile with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IPersistFile with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IPersistFile with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IPersistFile with fn as_com_ptr(self) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IPersistFile::query_interface(self : IPersistFile, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPersistFile::query_interface(
+  self : IPersistFile,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IPersistFile::cast(self : IPersistFile) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IPersistFile::cast(
+  self : IPersistFile,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IPersistFile::query_as(self : IPersistFile) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IPersistFile::query_as(
+  self : IPersistFile,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IPersistFile::cast_as(self : IPersistFile) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IPersistFile::cast_as(
+  self : IPersistFile,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IPersistFile::QueryInterface`
-pub fn IPersistFile::query_interface_v0(self : IPersistFile, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IPersistFile::query_interface_v0(
+  self : IPersistFile,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -150,13 +156,19 @@ pub fn IPersistFile::add_ref(self : IPersistFile) -> UInt32 {
 
 ///|
 /// vtable[3]: `IPersistFile::GetClassID`
-pub fn IPersistFile::get_class_id(self : IPersistFile, p_class_id : UInt64) -> Int32 {
+pub fn IPersistFile::get_class_id(
+  self : IPersistFile,
+  p_class_id : UInt64,
+) -> Int32 {
   self.0.call1(3, p_class_id)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IPersistFile::GetClassID`.
-pub fn IPersistFile::get_class_id_checked(self : IPersistFile, p_class_id : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IPersistFile::get_class_id_checked(
+  self : IPersistFile,
+  p_class_id : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_class_id(p_class_id))
 }
 
@@ -170,7 +182,9 @@ pub fn IPersistFile::is_dirty(self : IPersistFile) -> Int32 {
 
 ///|
 /// Checked `HRESULT` wrapper for `IPersistFile::IsDirty`.
-pub fn IPersistFile::is_dirty_checked(self : IPersistFile) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IPersistFile::is_dirty_checked(
+  self : IPersistFile,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.is_dirty())
 }
 
@@ -178,64 +192,104 @@ pub fn IPersistFile::is_dirty_checked(self : IPersistFile) -> Unit raise @Win32R
 /// vtable[5]: `IPersistFile::Load`
 /// Opens the specified file and initializes an object from the file contents.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-load>
-pub fn IPersistFile::load(self : IPersistFile, psz_file_name : UInt64, dw_mode : UInt32) -> Int32 {
+pub fn IPersistFile::load(
+  self : IPersistFile,
+  psz_file_name : UInt64,
+  dw_mode : UInt32,
+) -> Int32 {
   self.0.call2(5, psz_file_name, dw_mode.to_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IPersistFile::Load`.
-pub fn IPersistFile::load_checked(self : IPersistFile, psz_file_name : String, dw_mode : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IPersistFile::load_checked(
+  self : IPersistFile,
+  psz_file_name : String,
+  dw_mode : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(psz_file_name)
   defer @Win32Runtime.keep_alive(w_str_0)
-  @Win32Runtime.check_hresult(self.load(@Win32Runtime.wide_cstr_ptr(w_str_0), dw_mode))
+  @Win32Runtime.check_hresult(
+    self.load(@Win32Runtime.wide_cstr_ptr(w_str_0), dw_mode),
+  )
 }
 
 ///|
 /// vtable[6]: `IPersistFile::Save`
 /// Saves a copy of the object to the specified file.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-save>
-pub fn IPersistFile::save(self : IPersistFile, psz_file_name : UInt64, f_remember : Int32) -> Int32 {
+pub fn IPersistFile::save(
+  self : IPersistFile,
+  psz_file_name : UInt64,
+  f_remember : Int32,
+) -> Int32 {
   self.0.call2(6, psz_file_name, f_remember.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IPersistFile::Save`.
-pub fn IPersistFile::save_checked(self : IPersistFile, psz_file_name : String, f_remember : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IPersistFile::save_checked(
+  self : IPersistFile,
+  psz_file_name : String,
+  f_remember : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(psz_file_name)
   defer @Win32Runtime.keep_alive(w_str_0)
-  @Win32Runtime.check_hresult(self.save(@Win32Runtime.wide_cstr_ptr(w_str_0), if f_remember { 1 } else { 0 }))
+  @Win32Runtime.check_hresult(
+    self.save(
+      @Win32Runtime.wide_cstr_ptr(w_str_0),
+      if f_remember {
+        1
+      } else {
+        0
+      },
+    ),
+  )
 }
 
 ///|
 /// vtable[7]: `IPersistFile::SaveCompleted`
 /// Notifies the object that it can write to its file.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-savecompleted>
-pub fn IPersistFile::save_completed(self : IPersistFile, psz_file_name : UInt64) -> Int32 {
+pub fn IPersistFile::save_completed(
+  self : IPersistFile,
+  psz_file_name : UInt64,
+) -> Int32 {
   self.0.call1(7, psz_file_name)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IPersistFile::SaveCompleted`.
-pub fn IPersistFile::save_completed_checked(self : IPersistFile, psz_file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IPersistFile::save_completed_checked(
+  self : IPersistFile,
+  psz_file_name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(psz_file_name)
   defer @Win32Runtime.keep_alive(w_str_0)
-  @Win32Runtime.check_hresult(self.save_completed(@Win32Runtime.wide_cstr_ptr(w_str_0)))
+  @Win32Runtime.check_hresult(
+    self.save_completed(@Win32Runtime.wide_cstr_ptr(w_str_0)),
+  )
 }
 
 ///|
 /// vtable[8]: `IPersistFile::GetCurFile`
 /// Retrieves the current name of the file associated with the object. If there is no current working file, this method retrieves the default save prompt for the object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-getcurfile>
-pub fn IPersistFile::get_cur_file(self : IPersistFile, ppsz_file_name : UInt64) -> Int32 {
+pub fn IPersistFile::get_cur_file(
+  self : IPersistFile,
+  ppsz_file_name : UInt64,
+) -> Int32 {
   self.0.call1(8, ppsz_file_name)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IPersistFile::GetCurFile`.
-pub fn IPersistFile::get_cur_file_checked(self : IPersistFile, ppsz_file_name : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IPersistFile::get_cur_file_checked(
+  self : IPersistFile,
+  ppsz_file_name : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_cur_file(ppsz_file_name))
 }
 
 ///|
 pub extend IPersistFile with @Win32Runtime.AsComPtr::{tap}
-

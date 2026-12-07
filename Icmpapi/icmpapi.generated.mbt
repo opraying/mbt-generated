@@ -9,47 +9,59 @@ pub const WIN32_PACKAGE : String = "Icmpapi"
 /// `sizeof(IP_OPTION_INFORMATION)` (x64 bytes).
 /// Describes the options to be included in the header of an IP packet.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ipexport/ns-ipexport-ip_option_information>
-pub const SIZEOF_IP_OPTION_INFORMATION : Int = 16
+pub const SIZEOF_IP_OPTION_INFORMATION : Int32 = 16
+
 ///|
 /// `sizeof(SOCKADDR_IN6)` (x64 bytes).
-pub const SIZEOF_SOCKADDR_IN6 : Int = 28
+pub const SIZEOF_SOCKADDR_IN6 : Int32 = 28
 
 ///|
 /// `offsetof(IP_OPTION_INFORMATION, Ttl)` (x64 bytes).
-pub const OFF_IP_OPTION_INFORMATION_Ttl : Int = 0
+pub const OFF_IP_OPTION_INFORMATION_Ttl : Int32 = 0
+
 ///|
 /// `offsetof(IP_OPTION_INFORMATION, Tos)` (x64 bytes).
-pub const OFF_IP_OPTION_INFORMATION_Tos : Int = 1
+pub const OFF_IP_OPTION_INFORMATION_Tos : Int32 = 1
+
 ///|
 /// `offsetof(IP_OPTION_INFORMATION, Flags)` (x64 bytes).
-pub const OFF_IP_OPTION_INFORMATION_Flags : Int = 2
+pub const OFF_IP_OPTION_INFORMATION_Flags : Int32 = 2
+
 ///|
 /// `offsetof(IP_OPTION_INFORMATION, OptionsSize)` (x64 bytes).
-pub const OFF_IP_OPTION_INFORMATION_OptionsSize : Int = 3
+pub const OFF_IP_OPTION_INFORMATION_OptionsSize : Int32 = 3
+
 ///|
 /// `offsetof(IP_OPTION_INFORMATION, OptionsData)` (x64 bytes).
-pub const OFF_IP_OPTION_INFORMATION_OptionsData : Int = 8
+pub const OFF_IP_OPTION_INFORMATION_OptionsData : Int32 = 8
+
 ///|
 /// `offsetof(SOCKADDR_IN6, sin6_family)` (x64 bytes).
-pub const OFF_SOCKADDR_IN6_sin6_family : Int = 0
+pub const OFF_SOCKADDR_IN6_sin6_family : Int32 = 0
+
 ///|
 /// `offsetof(SOCKADDR_IN6, sin6_port)` (x64 bytes).
-pub const OFF_SOCKADDR_IN6_sin6_port : Int = 2
+pub const OFF_SOCKADDR_IN6_sin6_port : Int32 = 2
+
 ///|
 /// `offsetof(SOCKADDR_IN6, sin6_flowinfo)` (x64 bytes).
-pub const OFF_SOCKADDR_IN6_sin6_flowinfo : Int = 4
+pub const OFF_SOCKADDR_IN6_sin6_flowinfo : Int32 = 4
+
 ///|
 /// `offsetof(SOCKADDR_IN6, sin6_addr)` (x64 bytes).
-pub const OFF_SOCKADDR_IN6_sin6_addr : Int = 8
+pub const OFF_SOCKADDR_IN6_sin6_addr : Int32 = 8
+
 ///|
 /// `offsetof(SOCKADDR_IN6, Anonymous)` (x64 bytes).
-pub const OFF_SOCKADDR_IN6_Anonymous : Int = 24
+pub const OFF_SOCKADDR_IN6_Anonymous : Int32 = 24
+
 ///|
 /// `offsetof(SOCKADDR_IN6, sin6_scope_id)` (x64 bytes).
-pub const OFF_SOCKADDR_IN6_sin6_scope_id : Int = 24
+pub const OFF_SOCKADDR_IN6_sin6_scope_id : Int32 = 24
+
 ///|
 /// `offsetof(SOCKADDR_IN6, sin6_scope_struct)` (x64 bytes).
-pub const OFF_SOCKADDR_IN6_sin6_scope_struct : Int = 24
+pub const OFF_SOCKADDR_IN6_sin6_scope_struct : Int32 = 24
 
 ///|
 /// Win32 API `Icmp6CreateFile` (`IPHLPAPI.dll`).
@@ -64,7 +76,10 @@ pub extern "C" fn icmp6_create_file_sys() -> UInt64 = "Icmp6CreateFile"
 /// - `reply_buffer`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6parsereplies>
 #cfg(platform="windows")
-pub extern "C" fn icmp6_parse_replies(reply_buffer : UInt64, reply_size : UInt32) -> UInt32 = "Icmp6ParseReplies"
+pub extern "C" fn icmp6_parse_replies(
+  reply_buffer : UInt64,
+  reply_size : UInt32,
+) -> UInt32 = "Icmp6ParseReplies"
 
 ///|
 /// Win32 API `Icmp6SendEcho2` (`IPHLPAPI.dll`).
@@ -80,7 +95,20 @@ pub extern "C" fn icmp6_parse_replies(reply_buffer : UInt64, reply_size : UInt32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6sendecho2>
 #cfg(platform="windows")
 #borrow(source_address, destination_address)
-pub extern "C" fn icmp6_send_echo2(icmp_handle : UInt64, event : UInt64, apc_routine : UInt64, apc_context : UInt64, source_address : Bytes, destination_address : Bytes, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "Icmp6SendEcho2"
+pub extern "C" fn icmp6_send_echo2(
+  icmp_handle : UInt64,
+  event : UInt64,
+  apc_routine : UInt64,
+  apc_context : UInt64,
+  source_address : Bytes,
+  destination_address : Bytes,
+  request_data : UInt64,
+  request_size : UInt16,
+  request_options : UInt64,
+  reply_buffer : UInt64,
+  reply_size : UInt32,
+  timeout : UInt32,
+) -> UInt32 = "Icmp6SendEcho2"
 
 ///|
 /// Win32 API `IcmpCloseHandle` (`IPHLPAPI.dll`).
@@ -102,7 +130,10 @@ pub extern "C" fn icmp_create_file_sys() -> UInt64 = "IcmpCreateFile"
 /// - `reply_buffer`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpparsereplies>
 #cfg(platform="windows")
-pub extern "C" fn icmp_parse_replies(reply_buffer : UInt64, reply_size : UInt32) -> UInt32 = "IcmpParseReplies"
+pub extern "C" fn icmp_parse_replies(
+  reply_buffer : UInt64,
+  reply_size : UInt32,
+) -> UInt32 = "IcmpParseReplies"
 
 ///|
 /// Win32 API `IcmpSendEcho` (`IPHLPAPI.dll`).
@@ -112,7 +143,16 @@ pub extern "C" fn icmp_parse_replies(reply_buffer : UInt64, reply_size : UInt32)
 /// - `reply_buffer`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho>
 #cfg(platform="windows")
-pub extern "C" fn icmp_send_echo(icmp_handle : UInt64, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho"
+pub extern "C" fn icmp_send_echo(
+  icmp_handle : UInt64,
+  destination_address : UInt32,
+  request_data : UInt64,
+  request_size : UInt16,
+  request_options : UInt64,
+  reply_buffer : UInt64,
+  reply_size : UInt32,
+  timeout : UInt32,
+) -> UInt32 = "IcmpSendEcho"
 
 ///|
 /// Win32 API `IcmpSendEcho2` (`IPHLPAPI.dll`).
@@ -125,7 +165,19 @@ pub extern "C" fn icmp_send_echo(icmp_handle : UInt64, destination_address : UIn
 /// - `reply_buffer`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho2>
 #cfg(platform="windows")
-pub extern "C" fn icmp_send_echo2(icmp_handle : UInt64, event : UInt64, apc_routine : UInt64, apc_context : UInt64, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho2"
+pub extern "C" fn icmp_send_echo2(
+  icmp_handle : UInt64,
+  event : UInt64,
+  apc_routine : UInt64,
+  apc_context : UInt64,
+  destination_address : UInt32,
+  request_data : UInt64,
+  request_size : UInt16,
+  request_options : UInt64,
+  reply_buffer : UInt64,
+  reply_size : UInt32,
+  timeout : UInt32,
+) -> UInt32 = "IcmpSendEcho2"
 
 ///|
 /// Win32 API `IcmpSendEcho2Ex` (`IPHLPAPI.dll`).
@@ -138,7 +190,20 @@ pub extern "C" fn icmp_send_echo2(icmp_handle : UInt64, event : UInt64, apc_rout
 /// - `reply_buffer`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho2ex>
 #cfg(platform="windows")
-pub extern "C" fn icmp_send_echo2_ex(icmp_handle : UInt64, event : UInt64, apc_routine : UInt64, apc_context : UInt64, source_address : UInt32, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho2Ex"
+pub extern "C" fn icmp_send_echo2_ex(
+  icmp_handle : UInt64,
+  event : UInt64,
+  apc_routine : UInt64,
+  apc_context : UInt64,
+  source_address : UInt32,
+  destination_address : UInt32,
+  request_data : UInt64,
+  request_size : UInt16,
+  request_options : UInt64,
+  reply_buffer : UInt64,
+  reply_size : UInt32,
+  timeout : UInt32,
+) -> UInt32 = "IcmpSendEcho2Ex"
 
 ///|
 /// `Icmp6CreateFile` (`IPHLPAPI.dll`), idiomatic form of the raw `icmp6_create_file_sys`.
@@ -164,14 +229,18 @@ pub fn icmp6_create_file() -> UInt64 raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpclosehandle>
 #cfg(platform="windows")
-pub fn icmp_close_handle(icmp_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn icmp_close_handle(
+  icmp_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(icmp_handle)
   @Win32Runtime.check_win32_bool(icmp_close_handle_sys(icmp_handle.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn icmp_close_handle(icmp_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn icmp_close_handle(
+  icmp_handle : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(icmp_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -192,4 +261,3 @@ pub fn icmp_create_file() -> UInt64 raise @Win32Runtime.Win32Failure {
 pub fn icmp_create_file() -> UInt64 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_not_implemented()
 }
-

@@ -13,7 +13,11 @@ pub const WIN32_PACKAGE : String = "Lmremutl"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmremutl/nf-lmremutl-netremotecomputersupports>
 #cfg(platform="windows")
 #borrow(options_supported)
-pub extern "C" fn net_remote_computer_supports(unc_server_name : UInt64, options_wanted : UInt32, options_supported : Bytes) -> UInt32 = "NetRemoteComputerSupports"
+pub extern "C" fn net_remote_computer_supports(
+  unc_server_name : UInt64,
+  options_wanted : UInt32,
+  options_supported : Bytes,
+) -> UInt32 = "NetRemoteComputerSupports"
 
 ///|
 /// Win32 API `NetRemoteTOD` (`NETAPI32.dll`).
@@ -23,5 +27,7 @@ pub extern "C" fn net_remote_computer_supports(unc_server_name : UInt64, options
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmremutl/nf-lmremutl-netremotetod>
 #cfg(platform="windows")
 #borrow(buffer_ptr)
-pub extern "C" fn net_remote_tod(unc_server_name : UInt64, buffer_ptr : Bytes) -> UInt32 = "NetRemoteTOD"
-
+pub extern "C" fn net_remote_tod(
+  unc_server_name : UInt64,
+  buffer_ptr : Bytes,
+) -> UInt32 = "NetRemoteTOD"

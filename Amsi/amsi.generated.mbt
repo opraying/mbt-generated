@@ -10,7 +10,10 @@ pub const WIN32_PACKAGE : String = "Amsi"
 /// Close a session that was opened by AmsiOpenSession.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiclosesession>
 #cfg(platform="windows")
-pub extern "C" fn amsi_close_session(amsi_context : UInt64, amsi_session : UInt64) -> Unit = "AmsiCloseSession"
+pub extern "C" fn amsi_close_session(
+  amsi_context : UInt64,
+  amsi_session : UInt64,
+) -> Unit = "AmsiCloseSession"
 
 ///|
 /// Win32 API `AmsiInitialize` (`Amsi.dll`).
@@ -20,7 +23,10 @@ pub extern "C" fn amsi_close_session(amsi_context : UInt64, amsi_session : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiinitialize>
 #cfg(platform="windows")
 #borrow(amsi_context)
-pub extern "C" fn amsi_initialize_sys(app_name : UInt64, amsi_context : Bytes) -> Int32 = "AmsiInitialize"
+pub extern "C" fn amsi_initialize_sys(
+  app_name : UInt64,
+  amsi_context : Bytes,
+) -> Int32 = "AmsiInitialize"
 
 ///|
 /// Win32 API `AmsiNotifyOperation` (`Amsi.dll`).
@@ -31,7 +37,13 @@ pub extern "C" fn amsi_initialize_sys(app_name : UInt64, amsi_context : Bytes) -
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsinotifyoperation>
 #cfg(platform="windows")
 #borrow(result)
-pub extern "C" fn amsi_notify_operation_sys(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name : UInt64, result : Bytes) -> Int32 = "AmsiNotifyOperation"
+pub extern "C" fn amsi_notify_operation_sys(
+  amsi_context : UInt64,
+  buffer : UInt64,
+  length : UInt32,
+  content_name : UInt64,
+  result : Bytes,
+) -> Int32 = "AmsiNotifyOperation"
 
 ///|
 /// Win32 API `AmsiOpenSession` (`Amsi.dll`).
@@ -40,7 +52,10 @@ pub extern "C" fn amsi_notify_operation_sys(amsi_context : UInt64, buffer : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiopensession>
 #cfg(platform="windows")
 #borrow(amsi_session)
-pub extern "C" fn amsi_open_session_sys(amsi_context : UInt64, amsi_session : Bytes) -> Int32 = "AmsiOpenSession"
+pub extern "C" fn amsi_open_session_sys(
+  amsi_context : UInt64,
+  amsi_session : Bytes,
+) -> Int32 = "AmsiOpenSession"
 
 ///|
 /// Win32 API `AmsiScanBuffer` (`Amsi.dll`).
@@ -52,7 +67,14 @@ pub extern "C" fn amsi_open_session_sys(amsi_context : UInt64, amsi_session : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiscanbuffer>
 #cfg(platform="windows")
 #borrow(result)
-pub extern "C" fn amsi_scan_buffer_sys(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name : UInt64, amsi_session : UInt64, result : Bytes) -> Int32 = "AmsiScanBuffer"
+pub extern "C" fn amsi_scan_buffer_sys(
+  amsi_context : UInt64,
+  buffer : UInt64,
+  length : UInt32,
+  content_name : UInt64,
+  amsi_session : UInt64,
+  result : Bytes,
+) -> Int32 = "AmsiScanBuffer"
 
 ///|
 /// Win32 API `AmsiScanString` (`Amsi.dll`).
@@ -64,7 +86,13 @@ pub extern "C" fn amsi_scan_buffer_sys(amsi_context : UInt64, buffer : UInt64, l
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiscanstring>
 #cfg(platform="windows")
 #borrow(result)
-pub extern "C" fn amsi_scan_string_sys(amsi_context : UInt64, string : UInt64, content_name : UInt64, amsi_session : UInt64, result : Bytes) -> Int32 = "AmsiScanString"
+pub extern "C" fn amsi_scan_string_sys(
+  amsi_context : UInt64,
+  string : UInt64,
+  content_name : UInt64,
+  amsi_session : UInt64,
+  result : Bytes,
+) -> Int32 = "AmsiScanString"
 
 ///|
 /// Win32 API `AmsiUninitialize` (`Amsi.dll`).
@@ -76,7 +104,10 @@ pub extern "C" fn amsi_uninitialize(amsi_context : UInt64) -> Unit = "AmsiUninit
 ///|
 #cfg(platform="windows")
 #borrow(amsi_context)
-extern "C" fn amsi_initialize_out_ffi(app_name : UInt64, amsi_context : FixedArray[Byte]) -> Int32 = "AmsiInitialize"
+extern "C" fn amsi_initialize_out_ffi(
+  app_name : UInt64,
+  amsi_context : FixedArray[Byte],
+) -> Int32 = "AmsiInitialize"
 
 ///|
 /// `AmsiInitialize` (`Amsi.dll`), idiomatic form of the raw `amsi_initialize_sys`.
@@ -86,17 +117,26 @@ extern "C" fn amsi_initialize_out_ffi(app_name : UInt64, amsi_context : FixedArr
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiinitialize>
 #cfg(platform="windows")
-pub fn amsi_initialize(app_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn amsi_initialize(
+  app_name : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let app_name_w = @Win32Runtime.to_wide_cstr(app_name)
   defer @Win32Runtime.keep_alive(app_name_w)
   let amsi_context_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_initialize_out_ffi(@Win32Runtime.wide_cstr_ptr(app_name_w), amsi_context_out))
+  @Win32Runtime.check_hresult(
+    amsi_initialize_out_ffi(
+      @Win32Runtime.wide_cstr_ptr(app_name_w),
+      amsi_context_out,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(amsi_context_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn amsi_initialize(app_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn amsi_initialize(
+  app_name : String,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(app_name)
   @Win32Runtime.raise_not_implemented()
 }
@@ -104,7 +144,13 @@ pub fn amsi_initialize(app_name : String) -> UInt64 raise @Win32Runtime.Win32Fai
 ///|
 #cfg(platform="windows")
 #borrow(result)
-extern "C" fn amsi_notify_operation_out_ffi(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name : UInt64, result : FixedArray[Byte]) -> Int32 = "AmsiNotifyOperation"
+extern "C" fn amsi_notify_operation_out_ffi(
+  amsi_context : UInt64,
+  buffer : UInt64,
+  length : UInt32,
+  content_name : UInt64,
+  result : FixedArray[Byte],
+) -> Int32 = "AmsiNotifyOperation"
 
 ///|
 /// `AmsiNotifyOperation` (`Amsi.dll`), idiomatic form of the raw `amsi_notify_operation_sys`.
@@ -114,17 +160,35 @@ extern "C" fn amsi_notify_operation_out_ffi(amsi_context : UInt64, buffer : UInt
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsinotifyoperation>
 #cfg(platform="windows")
-pub fn amsi_notify_operation(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name? : String) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn amsi_notify_operation(
+  amsi_context : UInt64,
+  buffer : UInt64,
+  length : UInt32,
+  content_name? : String,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let content_name_w = content_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(content_name_w)
   let result_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_notify_operation_out_ffi(amsi_context, buffer, length, @Win32Runtime.wide_cstr_ptr_opt(content_name_w), result_out))
+  @Win32Runtime.check_hresult(
+    amsi_notify_operation_out_ffi(
+      amsi_context,
+      buffer,
+      length,
+      @Win32Runtime.wide_cstr_ptr_opt(content_name_w),
+      result_out,
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(result_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn amsi_notify_operation(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name? : String) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn amsi_notify_operation(
+  amsi_context : UInt64,
+  buffer : UInt64,
+  length : UInt32,
+  content_name? : String,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   ignore(amsi_context)
   ignore(buffer)
   ignore(length)
@@ -135,7 +199,10 @@ pub fn amsi_notify_operation(amsi_context : UInt64, buffer : UInt64, length : UI
 ///|
 #cfg(platform="windows")
 #borrow(amsi_session)
-extern "C" fn amsi_open_session_out_ffi(amsi_context : UInt64, amsi_session : FixedArray[Byte]) -> Int32 = "AmsiOpenSession"
+extern "C" fn amsi_open_session_out_ffi(
+  amsi_context : UInt64,
+  amsi_session : FixedArray[Byte],
+) -> Int32 = "AmsiOpenSession"
 
 ///|
 /// `AmsiOpenSession` (`Amsi.dll`), idiomatic form of the raw `amsi_open_session_sys`.
@@ -145,15 +212,21 @@ extern "C" fn amsi_open_session_out_ffi(amsi_context : UInt64, amsi_session : Fi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiopensession>
 #cfg(platform="windows")
-pub fn amsi_open_session(amsi_context : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn amsi_open_session(
+  amsi_context : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let amsi_session_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_open_session_out_ffi(amsi_context, amsi_session_out))
+  @Win32Runtime.check_hresult(
+    amsi_open_session_out_ffi(amsi_context, amsi_session_out),
+  )
   @Win32Runtime.read_u64_le_fixed(amsi_session_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn amsi_open_session(amsi_context : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn amsi_open_session(
+  amsi_context : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(amsi_context)
   @Win32Runtime.raise_not_implemented()
 }
@@ -161,7 +234,14 @@ pub fn amsi_open_session(amsi_context : UInt64) -> UInt64 raise @Win32Runtime.Wi
 ///|
 #cfg(platform="windows")
 #borrow(result)
-extern "C" fn amsi_scan_buffer_out_ffi(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name : UInt64, amsi_session : UInt64, result : FixedArray[Byte]) -> Int32 = "AmsiScanBuffer"
+extern "C" fn amsi_scan_buffer_out_ffi(
+  amsi_context : UInt64,
+  buffer : UInt64,
+  length : UInt32,
+  content_name : UInt64,
+  amsi_session : UInt64,
+  result : FixedArray[Byte],
+) -> Int32 = "AmsiScanBuffer"
 
 ///|
 /// `AmsiScanBuffer` (`Amsi.dll`), idiomatic form of the raw `amsi_scan_buffer_sys`.
@@ -171,17 +251,38 @@ extern "C" fn amsi_scan_buffer_out_ffi(amsi_context : UInt64, buffer : UInt64, l
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiscanbuffer>
 #cfg(platform="windows")
-pub fn amsi_scan_buffer(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name? : String, amsi_session? : UInt64 = 0UL) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn amsi_scan_buffer(
+  amsi_context : UInt64,
+  buffer : UInt64,
+  length : UInt32,
+  content_name? : String,
+  amsi_session~ : UInt64 = 0UL,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let content_name_w = content_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(content_name_w)
   let result_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_scan_buffer_out_ffi(amsi_context, buffer, length, @Win32Runtime.wide_cstr_ptr_opt(content_name_w), amsi_session, result_out))
+  @Win32Runtime.check_hresult(
+    amsi_scan_buffer_out_ffi(
+      amsi_context,
+      buffer,
+      length,
+      @Win32Runtime.wide_cstr_ptr_opt(content_name_w),
+      amsi_session,
+      result_out,
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(result_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn amsi_scan_buffer(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name? : String, amsi_session? : UInt64 = 0UL) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn amsi_scan_buffer(
+  amsi_context : UInt64,
+  buffer : UInt64,
+  length : UInt32,
+  content_name? : String,
+  amsi_session~ : UInt64 = 0UL,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   ignore(amsi_context)
   ignore(buffer)
   ignore(length)
@@ -193,7 +294,13 @@ pub fn amsi_scan_buffer(amsi_context : UInt64, buffer : UInt64, length : UInt32,
 ///|
 #cfg(platform="windows")
 #borrow(result)
-extern "C" fn amsi_scan_string_out_ffi(amsi_context : UInt64, string : UInt64, content_name : UInt64, amsi_session : UInt64, result : FixedArray[Byte]) -> Int32 = "AmsiScanString"
+extern "C" fn amsi_scan_string_out_ffi(
+  amsi_context : UInt64,
+  string : UInt64,
+  content_name : UInt64,
+  amsi_session : UInt64,
+  result : FixedArray[Byte],
+) -> Int32 = "AmsiScanString"
 
 ///|
 /// `AmsiScanString` (`Amsi.dll`), idiomatic form of the raw `amsi_scan_string_sys`.
@@ -203,23 +310,40 @@ extern "C" fn amsi_scan_string_out_ffi(amsi_context : UInt64, string : UInt64, c
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiscanstring>
 #cfg(platform="windows")
-pub fn amsi_scan_string(amsi_context : UInt64, string : String, content_name? : String, amsi_session? : UInt64 = 0UL) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn amsi_scan_string(
+  amsi_context : UInt64,
+  string : String,
+  content_name? : String,
+  amsi_session~ : UInt64 = 0UL,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let string_w = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(string_w)
   let content_name_w = content_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(content_name_w)
   let result_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_scan_string_out_ffi(amsi_context, @Win32Runtime.wide_cstr_ptr(string_w), @Win32Runtime.wide_cstr_ptr_opt(content_name_w), amsi_session, result_out))
+  @Win32Runtime.check_hresult(
+    amsi_scan_string_out_ffi(
+      amsi_context,
+      @Win32Runtime.wide_cstr_ptr(string_w),
+      @Win32Runtime.wide_cstr_ptr_opt(content_name_w),
+      amsi_session,
+      result_out,
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(result_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn amsi_scan_string(amsi_context : UInt64, string : String, content_name? : String, amsi_session? : UInt64 = 0UL) -> Int32 raise @Win32Runtime.Win32Failure {
+pub fn amsi_scan_string(
+  amsi_context : UInt64,
+  string : String,
+  content_name? : String,
+  amsi_session~ : UInt64 = 0UL,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   ignore(amsi_context)
   ignore(string)
   ignore(content_name)
   ignore(amsi_session)
   @Win32Runtime.raise_not_implemented()
 }
-

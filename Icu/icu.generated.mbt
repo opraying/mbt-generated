@@ -127,4 +127,3 @@ pub extern "C" fn u_totitle(c : Int32) -> Int32 = "u_totitle"
 /// Win32 API `u_toupper` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_toupper(c : Int32) -> Int32 = "u_toupper"
-

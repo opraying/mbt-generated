@@ -9,17 +9,19 @@ pub const WIN32_PACKAGE : String = "Namespaceapi"
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
 /// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
-pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
-pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 
 ///|
 /// Win32 API `AddIntegrityLabelToBoundaryDescriptor` (`KERNEL32.dll`).
@@ -28,7 +30,10 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addintegritylabeltoboundarydescriptor>
 #cfg(platform="windows")
 #borrow(boundary_descriptor)
-pub extern "C" fn add_integrity_label_to_boundary_descriptor_sys(boundary_descriptor : Bytes, integrity_label : UInt64) -> Int32 = "AddIntegrityLabelToBoundaryDescriptor"
+pub extern "C" fn add_integrity_label_to_boundary_descriptor_sys(
+  boundary_descriptor : Bytes,
+  integrity_label : UInt64,
+) -> Int32 = "AddIntegrityLabelToBoundaryDescriptor"
 
 ///|
 /// Win32 API `AddSIDToBoundaryDescriptor` (`KERNEL32.dll`).
@@ -37,14 +42,20 @@ pub extern "C" fn add_integrity_label_to_boundary_descriptor_sys(boundary_descri
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-addsidtoboundarydescriptor>
 #cfg(platform="windows")
 #borrow(boundary_descriptor)
-pub extern "C" fn add_sid_to_boundary_descriptor_sys(boundary_descriptor : Bytes, required_sid : UInt64) -> Int32 = "AddSIDToBoundaryDescriptor"
+pub extern "C" fn add_sid_to_boundary_descriptor_sys(
+  boundary_descriptor : Bytes,
+  required_sid : UInt64,
+) -> Int32 = "AddSIDToBoundaryDescriptor"
 
 ///|
 /// Win32 API `ClosePrivateNamespace` (`KERNEL32.dll`).
 /// Closes an open namespace handle.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-closeprivatenamespace>
 #cfg(platform="windows")
-pub extern "C" fn close_private_namespace_sys(handle : UInt64, flags : UInt32) -> Byte = "ClosePrivateNamespace"
+pub extern "C" fn close_private_namespace_sys(
+  handle : UInt64,
+  flags : UInt32,
+) -> Byte = "ClosePrivateNamespace"
 
 ///|
 /// Win32 API `CreateBoundaryDescriptorA` (`KERNEL32.dll`).
@@ -52,7 +63,10 @@ pub extern "C" fn close_private_namespace_sys(handle : UInt64, flags : UInt32) -
 /// - `name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createboundarydescriptora>
 #cfg(platform="windows")
-pub extern "C" fn create_boundary_descriptor_a(name : UInt64, flags : UInt32) -> UInt64 = "CreateBoundaryDescriptorA"
+pub extern "C" fn create_boundary_descriptor_a(
+  name : UInt64,
+  flags : UInt32,
+) -> UInt64 = "CreateBoundaryDescriptorA"
 
 ///|
 /// Win32 API `CreateBoundaryDescriptorW` (`KERNEL32.dll`).
@@ -60,7 +74,10 @@ pub extern "C" fn create_boundary_descriptor_a(name : UInt64, flags : UInt32) ->
 /// - `name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-createboundarydescriptorw>
 #cfg(platform="windows")
-pub extern "C" fn create_boundary_descriptor_w(name : UInt64, flags : UInt32) -> UInt64 = "CreateBoundaryDescriptorW"
+pub extern "C" fn create_boundary_descriptor_w(
+  name : UInt64,
+  flags : UInt32,
+) -> UInt64 = "CreateBoundaryDescriptorW"
 
 ///|
 /// Win32 API `CreatePrivateNamespaceA` (`KERNEL32.dll`).
@@ -70,7 +87,11 @@ pub extern "C" fn create_boundary_descriptor_w(name : UInt64, flags : UInt32) ->
 /// - `lp_alias_prefix`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createprivatenamespacea>
 #cfg(platform="windows")
-pub extern "C" fn create_private_namespace_a(lp_private_namespace_attributes : UInt64, lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "CreatePrivateNamespaceA"
+pub extern "C" fn create_private_namespace_a(
+  lp_private_namespace_attributes : UInt64,
+  lp_boundary_descriptor : UInt64,
+  lp_alias_prefix : UInt64,
+) -> UInt64 = "CreatePrivateNamespaceA"
 
 ///|
 /// Win32 API `CreatePrivateNamespaceW` (`KERNEL32.dll`).
@@ -80,14 +101,20 @@ pub extern "C" fn create_private_namespace_a(lp_private_namespace_attributes : U
 /// - `lp_alias_prefix`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-createprivatenamespacew>
 #cfg(platform="windows")
-pub extern "C" fn create_private_namespace_w(lp_private_namespace_attributes : UInt64, lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "CreatePrivateNamespaceW"
+pub extern "C" fn create_private_namespace_w(
+  lp_private_namespace_attributes : UInt64,
+  lp_boundary_descriptor : UInt64,
+  lp_alias_prefix : UInt64,
+) -> UInt64 = "CreatePrivateNamespaceW"
 
 ///|
 /// Win32 API `DeleteBoundaryDescriptor` (`KERNEL32.dll`).
 /// Deletes the specified boundary descriptor.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-deleteboundarydescriptor>
 #cfg(platform="windows")
-pub extern "C" fn delete_boundary_descriptor(boundary_descriptor : UInt64) -> Unit = "DeleteBoundaryDescriptor"
+pub extern "C" fn delete_boundary_descriptor(
+  boundary_descriptor : UInt64,
+) -> Unit = "DeleteBoundaryDescriptor"
 
 ///|
 /// Win32 API `IEGetUserPrivateNamespaceName` (`urlmon.dll`).
@@ -101,7 +128,10 @@ pub extern "C" fn ie_get_user_private_namespace_name() -> UInt64 = "IEGetUserPri
 /// - `lp_alias_prefix`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-openprivatenamespacea>
 #cfg(platform="windows")
-pub extern "C" fn open_private_namespace_a(lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "OpenPrivateNamespaceA"
+pub extern "C" fn open_private_namespace_a(
+  lp_boundary_descriptor : UInt64,
+  lp_alias_prefix : UInt64,
+) -> UInt64 = "OpenPrivateNamespaceA"
 
 ///|
 /// Win32 API `OpenPrivateNamespaceW` (`KERNEL32.dll`).
@@ -110,7 +140,10 @@ pub extern "C" fn open_private_namespace_a(lp_boundary_descriptor : UInt64, lp_a
 /// - `lp_alias_prefix`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-openprivatenamespacew>
 #cfg(platform="windows")
-pub extern "C" fn open_private_namespace_w(lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "OpenPrivateNamespaceW"
+pub extern "C" fn open_private_namespace_w(
+  lp_boundary_descriptor : UInt64,
+  lp_alias_prefix : UInt64,
+) -> UInt64 = "OpenPrivateNamespaceW"
 
 ///|
 /// `AddIntegrityLabelToBoundaryDescriptor` (`KERNEL32.dll`), idiomatic form of the raw `add_integrity_label_to_boundary_descriptor_sys`.
@@ -119,13 +152,23 @@ pub extern "C" fn open_private_namespace_w(lp_boundary_descriptor : UInt64, lp_a
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addintegritylabeltoboundarydescriptor>
 #cfg(platform="windows")
-pub fn add_integrity_label_to_boundary_descriptor(boundary_descriptor : Bytes, integrity_label : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(add_integrity_label_to_boundary_descriptor_sys(boundary_descriptor, integrity_label))
+pub fn add_integrity_label_to_boundary_descriptor(
+  boundary_descriptor : Bytes,
+  integrity_label : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    add_integrity_label_to_boundary_descriptor_sys(
+      boundary_descriptor, integrity_label,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn add_integrity_label_to_boundary_descriptor(boundary_descriptor : Bytes, integrity_label : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn add_integrity_label_to_boundary_descriptor(
+  boundary_descriptor : Bytes,
+  integrity_label : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(boundary_descriptor)
   ignore(integrity_label)
   @Win32Runtime.raise_not_implemented()
@@ -138,13 +181,21 @@ pub fn add_integrity_label_to_boundary_descriptor(boundary_descriptor : Bytes, i
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-addsidtoboundarydescriptor>
 #cfg(platform="windows")
-pub fn add_sid_to_boundary_descriptor(boundary_descriptor : Bytes, required_sid : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(add_sid_to_boundary_descriptor_sys(boundary_descriptor, required_sid))
+pub fn add_sid_to_boundary_descriptor(
+  boundary_descriptor : Bytes,
+  required_sid : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    add_sid_to_boundary_descriptor_sys(boundary_descriptor, required_sid),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn add_sid_to_boundary_descriptor(boundary_descriptor : Bytes, required_sid : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn add_sid_to_boundary_descriptor(
+  boundary_descriptor : Bytes,
+  required_sid : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(boundary_descriptor)
   ignore(required_sid)
   @Win32Runtime.raise_not_implemented()
@@ -157,14 +208,22 @@ pub fn add_sid_to_boundary_descriptor(boundary_descriptor : Bytes, required_sid 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-closeprivatenamespace>
 #cfg(platform="windows")
-pub fn close_private_namespace(handle : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_private_namespace(
+  handle : @Win32Runtime.OwnedHandle,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(handle)
-  @Win32Runtime.check_win32_bool(close_private_namespace_sys(handle.raw(), flags).to_int())
+  @Win32Runtime.check_win32_bool(
+    close_private_namespace_sys(handle.raw(), flags).to_int(),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_private_namespace(handle : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_private_namespace(
+  handle : @Win32Runtime.OwnedHandle,
+  flags~ : UInt32 = 0U,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(handle)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
@@ -176,7 +235,10 @@ pub fn close_private_namespace(handle : @Win32Runtime.OwnedHandle, flags? : UInt
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-createboundarydescriptorw>
 #cfg(platform="windows")
-pub fn create_boundary_descriptor(name : String, flags? : UInt32 = 0U) -> UInt64 {
+pub fn create_boundary_descriptor(
+  name : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 {
   let name_w = @Win32Runtime.to_wide_cstr(name)
   defer @Win32Runtime.keep_alive(name_w)
   create_boundary_descriptor_w(@Win32Runtime.wide_cstr_ptr(name_w), flags)
@@ -184,7 +246,10 @@ pub fn create_boundary_descriptor(name : String, flags? : UInt32 = 0U) -> UInt64
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_boundary_descriptor(name : String, flags? : UInt32 = 0U) -> UInt64 {
+pub fn create_boundary_descriptor(
+  name : String,
+  flags~ : UInt32 = 0U,
+) -> UInt64 {
   ignore(name)
   ignore(flags)
   0UL
@@ -196,15 +261,27 @@ pub fn create_boundary_descriptor(name : String, flags? : UInt32 = 0U) -> UInt64
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-createprivatenamespacew>
 #cfg(platform="windows")
-pub fn create_private_namespace(boundary_descriptor : UInt64, alias_prefix : String, private_namespace_attributes? : UInt64 = 0UL) -> UInt64 {
+pub fn create_private_namespace(
+  boundary_descriptor : UInt64,
+  alias_prefix : String,
+  private_namespace_attributes~ : UInt64 = 0UL,
+) -> UInt64 {
   let alias_prefix_w = @Win32Runtime.to_wide_cstr(alias_prefix)
   defer @Win32Runtime.keep_alive(alias_prefix_w)
-  create_private_namespace_w(private_namespace_attributes, boundary_descriptor, @Win32Runtime.wide_cstr_ptr(alias_prefix_w))
+  create_private_namespace_w(
+    private_namespace_attributes,
+    boundary_descriptor,
+    @Win32Runtime.wide_cstr_ptr(alias_prefix_w),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_private_namespace(boundary_descriptor : UInt64, alias_prefix : String, private_namespace_attributes? : UInt64 = 0UL) -> UInt64 {
+pub fn create_private_namespace(
+  boundary_descriptor : UInt64,
+  alias_prefix : String,
+  private_namespace_attributes~ : UInt64 = 0UL,
+) -> UInt64 {
   ignore(private_namespace_attributes)
   ignore(boundary_descriptor)
   ignore(alias_prefix)
@@ -217,17 +294,25 @@ pub fn create_private_namespace(boundary_descriptor : UInt64, alias_prefix : Str
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-openprivatenamespacew>
 #cfg(platform="windows")
-pub fn open_private_namespace(boundary_descriptor : UInt64, alias_prefix : String) -> UInt64 {
+pub fn open_private_namespace(
+  boundary_descriptor : UInt64,
+  alias_prefix : String,
+) -> UInt64 {
   let alias_prefix_w = @Win32Runtime.to_wide_cstr(alias_prefix)
   defer @Win32Runtime.keep_alive(alias_prefix_w)
-  open_private_namespace_w(boundary_descriptor, @Win32Runtime.wide_cstr_ptr(alias_prefix_w))
+  open_private_namespace_w(
+    boundary_descriptor,
+    @Win32Runtime.wide_cstr_ptr(alias_prefix_w),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_private_namespace(boundary_descriptor : UInt64, alias_prefix : String) -> UInt64 {
+pub fn open_private_namespace(
+  boundary_descriptor : UInt64,
+  alias_prefix : String,
+) -> UInt64 {
   ignore(boundary_descriptor)
   ignore(alias_prefix)
   0UL
 }
-

@@ -13,7 +13,12 @@ pub const WIN32_PACKAGE : String = "Shellscalingapi"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getdpiformonitor>
 #cfg(platform="windows")
 #borrow(dpi_x, dpi_y)
-pub extern "C" fn get_dpi_for_monitor(hmonitor : UInt64, dpi_type : Int32, dpi_x : Bytes, dpi_y : Bytes) -> Int32 = "GetDpiForMonitor"
+pub extern "C" fn get_dpi_for_monitor(
+  hmonitor : UInt64,
+  dpi_type : Int32,
+  dpi_x : Bytes,
+  dpi_y : Bytes,
+) -> Int32 = "GetDpiForMonitor"
 
 ///|
 /// Win32 API `GetDpiForShellUIComponent` (`api-ms-win-shcore-scaling-l1-1-2.dll`).
@@ -44,7 +49,10 @@ pub extern "C" fn get_dpi_for_window(hwnd : UInt64) -> UInt32 = "GetDpiForWindow
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getprocessdpiawareness>
 #cfg(platform="windows")
 #borrow(value)
-pub extern "C" fn get_process_dpi_awareness(hprocess : UInt64, value : Bytes) -> Int32 = "GetProcessDpiAwareness"
+pub extern "C" fn get_process_dpi_awareness(
+  hprocess : UInt64,
+  value : Bytes,
+) -> Int32 = "GetProcessDpiAwareness"
 
 ///|
 /// Win32 API `GetScaleFactorForDevice` (`api-ms-win-shcore-scaling-l1-1-0.dll`).
@@ -60,7 +68,10 @@ pub extern "C" fn get_scale_factor_for_device(device_type : Int32) -> Int32 = "G
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getscalefactorformonitor>
 #cfg(platform="windows")
 #borrow(p_scale)
-pub extern "C" fn get_scale_factor_for_monitor(h_mon : UInt64, p_scale : Bytes) -> Int32 = "GetScaleFactorForMonitor"
+pub extern "C" fn get_scale_factor_for_monitor(
+  h_mon : UInt64,
+  p_scale : Bytes,
+) -> Int32 = "GetScaleFactorForMonitor"
 
 ///|
 /// Win32 API `GetSystemDpiForProcess` (`USER32.dll`).
@@ -83,7 +94,10 @@ pub extern "C" fn get_thread_dpi_awareness_context() -> UInt64 = "GetThreadDpiAw
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-registerscalechangeevent>
 #cfg(platform="windows")
 #borrow(pdw_cookie)
-pub extern "C" fn register_scale_change_event(h_event : UInt64, pdw_cookie : Bytes) -> Int32 = "RegisterScaleChangeEvent"
+pub extern "C" fn register_scale_change_event(
+  h_event : UInt64,
+  pdw_cookie : Bytes,
+) -> Int32 = "RegisterScaleChangeEvent"
 
 ///|
 /// Win32 API `RegisterScaleChangeNotifications` (`api-ms-win-shcore-scaling-l1-1-0.dll`).
@@ -92,14 +106,22 @@ pub extern "C" fn register_scale_change_event(h_event : UInt64, pdw_cookie : Byt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-registerscalechangenotifications>
 #cfg(platform="windows")
 #borrow(pdw_cookie)
-pub extern "C" fn register_scale_change_notifications(display_device : Int32, hwnd_notify : UInt64, u_msg_notify : UInt32, pdw_cookie : Bytes) -> Int32 = "RegisterScaleChangeNotifications"
+pub extern "C" fn register_scale_change_notifications(
+  display_device : Int32,
+  hwnd_notify : UInt64,
+  u_msg_notify : UInt32,
+  pdw_cookie : Bytes,
+) -> Int32 = "RegisterScaleChangeNotifications"
 
 ///|
 /// Win32 API `RevokeScaleChangeNotifications` (`api-ms-win-shcore-scaling-l1-1-0.dll`).
 /// Revokes the registration of a window, preventing it from receiving callbacks when scaling information changes.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-revokescalechangenotifications>
 #cfg(platform="windows")
-pub extern "C" fn revoke_scale_change_notifications(display_device : Int32, dw_cookie : UInt32) -> Int32 = "RevokeScaleChangeNotifications"
+pub extern "C" fn revoke_scale_change_notifications(
+  display_device : Int32,
+  dw_cookie : UInt32,
+) -> Int32 = "RevokeScaleChangeNotifications"
 
 ///|
 /// Win32 API `SetProcessDpiAwarenessContext` (`USER32.dll`).
@@ -113,7 +135,9 @@ pub extern "C" fn set_process_dpi_awareness_context(value : UInt64) -> Int32 = "
 /// Set the DPI awareness for the current thread to the provided value.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setthreaddpiawarenesscontext>
 #cfg(platform="windows")
-pub extern "C" fn set_thread_dpi_awareness_context(dpi_context : UInt64) -> UInt64 = "SetThreadDpiAwarenessContext"
+pub extern "C" fn set_thread_dpi_awareness_context(
+  dpi_context : UInt64,
+) -> UInt64 = "SetThreadDpiAwarenessContext"
 
 ///|
 /// Win32 API `UnregisterScaleChangeEvent` (`api-ms-win-shcore-scaling-l1-1-1.dll`).
@@ -121,4 +145,3 @@ pub extern "C" fn set_thread_dpi_awareness_context(dpi_context : UInt64) -> UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-unregisterscalechangeevent>
 #cfg(platform="windows")
 pub extern "C" fn unregister_scale_change_event(dw_cookie : UInt64) -> Int32 = "UnregisterScaleChangeEvent"
-

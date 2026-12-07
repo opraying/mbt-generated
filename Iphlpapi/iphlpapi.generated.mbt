@@ -13,14 +13,24 @@ pub const WIN32_PACKAGE : String = "Iphlpapi"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-addipaddress>
 #cfg(platform="windows")
 #borrow(nte_context, nte_instance)
-pub extern "C" fn add_ip_address(address : UInt32, ip_mask : UInt32, if_index : UInt32, nte_context : Bytes, nte_instance : Bytes) -> UInt32 = "AddIPAddress"
+pub extern "C" fn add_ip_address(
+  address : UInt32,
+  ip_mask : UInt32,
+  if_index : UInt32,
+  nte_context : Bytes,
+  nte_instance : Bytes,
+) -> UInt32 = "AddIPAddress"
 
 ///|
 /// Win32 API `CreateProxyArpEntry` (`IPHLPAPI.dll`).
 /// The CreateProxyArpEnry function creates a Proxy Address Resolution Protocol (PARP) entry on the local computer for the specified IPv4 address.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-createproxyarpentry>
 #cfg(platform="windows")
-pub extern "C" fn create_proxy_arp_entry(dw_address : UInt32, dw_mask : UInt32, dw_if_index : UInt32) -> UInt32 = "CreateProxyArpEntry"
+pub extern "C" fn create_proxy_arp_entry(
+  dw_address : UInt32,
+  dw_mask : UInt32,
+  dw_if_index : UInt32,
+) -> UInt32 = "CreateProxyArpEntry"
 
 ///|
 /// Win32 API `DeleteIPAddress` (`IPHLPAPI.dll`).
@@ -34,7 +44,11 @@ pub extern "C" fn delete_ip_address(nte_context : UInt32) -> UInt32 = "DeleteIPA
 /// The DeleteProxyArpEntry function deletes the PARP entry on the local computer specified by the dwAddress and dwIfIndex parameters.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-deleteproxyarpentry>
 #cfg(platform="windows")
-pub extern "C" fn delete_proxy_arp_entry(dw_address : UInt32, dw_mask : UInt32, dw_if_index : UInt32) -> UInt32 = "DeleteProxyArpEntry"
+pub extern "C" fn delete_proxy_arp_entry(
+  dw_address : UInt32,
+  dw_mask : UInt32,
+  dw_if_index : UInt32,
+) -> UInt32 = "DeleteProxyArpEntry"
 
 ///|
 /// Win32 API `FlushIpNetTable` (`IPHLPAPI.dll`).
@@ -50,7 +64,10 @@ pub extern "C" fn flush_ip_net_table(dw_if_index : UInt32) -> UInt32 = "FlushIpN
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getbestinterface>
 #cfg(platform="windows")
 #borrow(pdw_best_if_index)
-pub extern "C" fn get_best_interface(dw_dest_addr : UInt32, pdw_best_if_index : Bytes) -> UInt32 = "GetBestInterface"
+pub extern "C" fn get_best_interface(
+  dw_dest_addr : UInt32,
+  pdw_best_if_index : Bytes,
+) -> UInt32 = "GetBestInterface"
 
 ///|
 /// Win32 API `GetFriendlyIfIndex` (`IPHLPAPI.dll`).
@@ -76,7 +93,12 @@ pub extern "C" fn get_number_of_interfaces(pdw_num_if : Bytes) -> UInt32 = "GetN
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getrttandhopcount>
 #cfg(platform="windows")
 #borrow(hop_count, rtt)
-pub extern "C" fn get_rtt_and_hop_count_sys(dest_ip_address : UInt32, hop_count : Bytes, max_hops : UInt32, rtt : Bytes) -> Int32 = "GetRTTAndHopCount"
+pub extern "C" fn get_rtt_and_hop_count_sys(
+  dest_ip_address : UInt32,
+  hop_count : Bytes,
+  max_hops : UInt32,
+  rtt : Bytes,
+) -> Int32 = "GetRTTAndHopCount"
 
 ///|
 /// Win32 API `SendARP` (`IPHLPAPI.dll`).
@@ -86,7 +108,12 @@ pub extern "C" fn get_rtt_and_hop_count_sys(dest_ip_address : UInt32, hop_count 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-sendarp>
 #cfg(platform="windows")
 #borrow(phy_addr_len)
-pub extern "C" fn send_arp(dest_ip : UInt32, src_ip : UInt32, p_mac_addr : UInt64, phy_addr_len : Bytes) -> UInt32 = "SendARP"
+pub extern "C" fn send_arp(
+  dest_ip : UInt32,
+  src_ip : UInt32,
+  p_mac_addr : UInt64,
+  phy_addr_len : Bytes,
+) -> UInt32 = "SendARP"
 
 ///|
 /// Win32 API `SetIpTTL` (`IPHLPAPI.dll`).
@@ -98,7 +125,12 @@ pub extern "C" fn set_ip_ttl(n_ttl : UInt32) -> UInt32 = "SetIpTTL"
 ///|
 #cfg(platform="windows")
 #borrow(hop_count, rtt)
-extern "C" fn get_rtt_and_hop_count_out_ffi(dest_ip_address : UInt32, hop_count : FixedArray[Byte], max_hops : UInt32, rtt : FixedArray[Byte]) -> Int32 = "GetRTTAndHopCount"
+extern "C" fn get_rtt_and_hop_count_out_ffi(
+  dest_ip_address : UInt32,
+  hop_count : FixedArray[Byte],
+  max_hops : UInt32,
+  rtt : FixedArray[Byte],
+) -> Int32 = "GetRTTAndHopCount"
 
 ///|
 /// `GetRTTAndHopCount` (`IPHLPAPI.dll`), idiomatic form of the raw `get_rtt_and_hop_count_sys`.
@@ -108,18 +140,30 @@ extern "C" fn get_rtt_and_hop_count_out_ffi(dest_ip_address : UInt32, hop_count 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getrttandhopcount>
 #cfg(platform="windows")
-pub fn get_rtt_and_hop_count(dest_ip_address : UInt32, max_hops : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn get_rtt_and_hop_count(
+  dest_ip_address : UInt32,
+  max_hops : UInt32,
+) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   let hop_count_out = FixedArray::make(8, b'\x00')
   let rtt_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_rtt_and_hop_count_out_ffi(dest_ip_address, hop_count_out, max_hops, rtt_out))
-  (@Win32Runtime.read_u32_le_fixed(hop_count_out, 0), @Win32Runtime.read_u32_le_fixed(rtt_out, 0))
+  @Win32Runtime.check_win32_bool(
+    get_rtt_and_hop_count_out_ffi(
+      dest_ip_address, hop_count_out, max_hops, rtt_out,
+    ),
+  )
+  (
+    @Win32Runtime.read_u32_le_fixed(hop_count_out, 0),
+    @Win32Runtime.read_u32_le_fixed(rtt_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_rtt_and_hop_count(dest_ip_address : UInt32, max_hops : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn get_rtt_and_hop_count(
+  dest_ip_address : UInt32,
+  max_hops : UInt32,
+) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(dest_ip_address)
   ignore(max_hops)
   @Win32Runtime.raise_not_implemented()
 }
-

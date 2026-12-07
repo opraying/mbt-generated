@@ -12,7 +12,11 @@ pub const WIN32_PACKAGE : String = "Processenv"
 /// - `lp_dst`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsa>
 #cfg(platform="windows")
-pub extern "C" fn expand_environment_strings_a(lp_src : UInt64, lp_dst : UInt64, n_size : UInt32) -> UInt32 = "ExpandEnvironmentStringsA"
+pub extern "C" fn expand_environment_strings_a(
+  lp_src : UInt64,
+  lp_dst : UInt64,
+  n_size : UInt32,
+) -> UInt32 = "ExpandEnvironmentStringsA"
 
 ///|
 /// Win32 API `ExpandEnvironmentStringsW` (`KERNEL32.dll`).
@@ -21,7 +25,11 @@ pub extern "C" fn expand_environment_strings_a(lp_src : UInt64, lp_dst : UInt64,
 /// - `lp_dst`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsw>
 #cfg(platform="windows")
-pub extern "C" fn expand_environment_strings_w(lp_src : UInt64, lp_dst : UInt64, n_size : UInt32) -> UInt32 = "ExpandEnvironmentStringsW"
+pub extern "C" fn expand_environment_strings_w(
+  lp_src : UInt64,
+  lp_dst : UInt64,
+  n_size : UInt32,
+) -> UInt32 = "ExpandEnvironmentStringsW"
 
 ///|
 /// Win32 API `FreeEnvironmentStringsA` (`KERNEL32.dll`).
@@ -59,7 +67,10 @@ pub extern "C" fn get_command_line_w() -> UInt64 = "GetCommandLineW"
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcurrentdirectory>
 #cfg(platform="windows")
-pub extern "C" fn get_current_directory_a(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetCurrentDirectoryA"
+pub extern "C" fn get_current_directory_a(
+  n_buffer_length : UInt32,
+  lp_buffer : UInt64,
+) -> UInt32 = "GetCurrentDirectoryA"
 
 ///|
 /// Win32 API `GetCurrentDirectoryW` (`KERNEL32.dll`).
@@ -67,7 +78,10 @@ pub extern "C" fn get_current_directory_a(n_buffer_length : UInt32, lp_buffer : 
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcurrentdirectory>
 #cfg(platform="windows")
-pub extern "C" fn get_current_directory_w(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetCurrentDirectoryW"
+pub extern "C" fn get_current_directory_w(
+  n_buffer_length : UInt32,
+  lp_buffer : UInt64,
+) -> UInt32 = "GetCurrentDirectoryW"
 
 ///|
 /// Win32 API `GetEnvironmentStrings` (`KERNEL32.dll`).
@@ -90,7 +104,11 @@ pub extern "C" fn get_environment_strings_w() -> UInt64 = "GetEnvironmentStrings
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentvariablea>
 #cfg(platform="windows")
-pub extern "C" fn get_environment_variable_a(lp_name : UInt64, lp_buffer : UInt64, n_size : UInt32) -> UInt32 = "GetEnvironmentVariableA"
+pub extern "C" fn get_environment_variable_a(
+  lp_name : UInt64,
+  lp_buffer : UInt64,
+  n_size : UInt32,
+) -> UInt32 = "GetEnvironmentVariableA"
 
 ///|
 /// Win32 API `GetEnvironmentVariableW` (`KERNEL32.dll`).
@@ -99,7 +117,11 @@ pub extern "C" fn get_environment_variable_a(lp_name : UInt64, lp_buffer : UInt6
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentvariablew>
 #cfg(platform="windows")
-pub extern "C" fn get_environment_variable_w(lp_name : UInt64, lp_buffer : UInt64, n_size : UInt32) -> UInt32 = "GetEnvironmentVariableW"
+pub extern "C" fn get_environment_variable_w(
+  lp_name : UInt64,
+  lp_buffer : UInt64,
+  n_size : UInt32,
+) -> UInt32 = "GetEnvironmentVariableW"
 
 ///|
 /// Win32 API `GetStdHandle` (`KERNEL32.dll`).
@@ -114,7 +136,9 @@ pub extern "C" fn get_std_handle_sys(n_std_handle : UInt32) -> UInt64 = "GetStdH
 /// - `exe_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-needcurrentdirectoryforexepatha>
 #cfg(platform="windows")
-pub extern "C" fn need_current_directory_for_exe_path_a(exe_name : UInt64) -> Int32 = "NeedCurrentDirectoryForExePathA"
+pub extern "C" fn need_current_directory_for_exe_path_a(
+  exe_name : UInt64,
+) -> Int32 = "NeedCurrentDirectoryForExePathA"
 
 ///|
 /// Win32 API `NeedCurrentDirectoryForExePathW` (`KERNEL32.dll`).
@@ -122,7 +146,9 @@ pub extern "C" fn need_current_directory_for_exe_path_a(exe_name : UInt64) -> In
 /// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-needcurrentdirectoryforexepathw>
 #cfg(platform="windows")
-pub extern "C" fn need_current_directory_for_exe_path_w(exe_name : UInt64) -> Int32 = "NeedCurrentDirectoryForExePathW"
+pub extern "C" fn need_current_directory_for_exe_path_w(
+  exe_name : UInt64,
+) -> Int32 = "NeedCurrentDirectoryForExePathW"
 
 ///|
 /// Win32 API `SearchPathA` (`KERNEL32.dll`).
@@ -134,7 +160,14 @@ pub extern "C" fn need_current_directory_for_exe_path_w(exe_name : UInt64) -> In
 /// - `lp_file_part`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-searchpatha>
 #cfg(platform="windows")
-pub extern "C" fn search_path_a(lp_path : UInt64, lp_file_name : UInt64, lp_extension : UInt64, n_buffer_length : UInt32, lp_buffer : UInt64, lp_file_part : UInt64) -> UInt32 = "SearchPathA"
+pub extern "C" fn search_path_a(
+  lp_path : UInt64,
+  lp_file_name : UInt64,
+  lp_extension : UInt64,
+  n_buffer_length : UInt32,
+  lp_buffer : UInt64,
+  lp_file_part : UInt64,
+) -> UInt32 = "SearchPathA"
 
 ///|
 /// Win32 API `SearchPathW` (`KERNEL32.dll`).
@@ -146,7 +179,14 @@ pub extern "C" fn search_path_a(lp_path : UInt64, lp_file_name : UInt64, lp_exte
 /// - `lp_file_part`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-searchpathw>
 #cfg(platform="windows")
-pub extern "C" fn search_path_w(lp_path : UInt64, lp_file_name : UInt64, lp_extension : UInt64, n_buffer_length : UInt32, lp_buffer : UInt64, lp_file_part : UInt64) -> UInt32 = "SearchPathW"
+pub extern "C" fn search_path_w(
+  lp_path : UInt64,
+  lp_file_name : UInt64,
+  lp_extension : UInt64,
+  n_buffer_length : UInt32,
+  lp_buffer : UInt64,
+  lp_file_part : UInt64,
+) -> UInt32 = "SearchPathW"
 
 ///|
 /// Win32 API `SetCurrentDirectoryA` (`KERNEL32.dll`).
@@ -171,7 +211,10 @@ pub extern "C" fn set_current_directory_w(lp_path_name : UInt64) -> Int32 = "Set
 /// - `lp_value`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablea>
 #cfg(platform="windows")
-pub extern "C" fn set_environment_variable_a(lp_name : UInt64, lp_value : UInt64) -> Int32 = "SetEnvironmentVariableA"
+pub extern "C" fn set_environment_variable_a(
+  lp_name : UInt64,
+  lp_value : UInt64,
+) -> Int32 = "SetEnvironmentVariableA"
 
 ///|
 /// Win32 API `SetEnvironmentVariableW` (`KERNEL32.dll`).
@@ -180,14 +223,20 @@ pub extern "C" fn set_environment_variable_a(lp_name : UInt64, lp_value : UInt64
 /// - `lp_value`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablew>
 #cfg(platform="windows")
-pub extern "C" fn set_environment_variable_w(lp_name : UInt64, lp_value : UInt64) -> Int32 = "SetEnvironmentVariableW"
+pub extern "C" fn set_environment_variable_w(
+  lp_name : UInt64,
+  lp_value : UInt64,
+) -> Int32 = "SetEnvironmentVariableW"
 
 ///|
 /// Win32 API `SetStdHandle` (`KERNEL32.dll`).
 /// Sets the handle for the specified standard device (standard input, standard output, or standard error).
 /// - Docs: <https://learn.microsoft.com/windows/console/setstdhandle>
 #cfg(platform="windows")
-pub extern "C" fn set_std_handle_sys(n_std_handle : UInt32, h_handle : UInt64) -> Int32 = "SetStdHandle"
+pub extern "C" fn set_std_handle_sys(
+  n_std_handle : UInt32,
+  h_handle : UInt64,
+) -> Int32 = "SetStdHandle"
 
 ///|
 /// Win32 API `SetStdHandleEx` (`KERNEL32.dll`).
@@ -195,7 +244,11 @@ pub extern "C" fn set_std_handle_sys(n_std_handle : UInt32, h_handle : UInt64) -
 /// - `ph_prev_value`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setstdhandleex>
 #cfg(platform="windows")
-pub extern "C" fn set_std_handle_ex(n_std_handle : UInt32, h_handle : UInt64, ph_prev_value : UInt64) -> Int32 = "SetStdHandleEx"
+pub extern "C" fn set_std_handle_ex(
+  n_std_handle : UInt32,
+  h_handle : UInt64,
+  ph_prev_value : UInt64,
+) -> Int32 = "SetStdHandleEx"
 
 ///|
 /// `GetStdHandle` (`KERNEL32.dll`), idiomatic form of the raw `get_std_handle_sys`.
@@ -204,13 +257,17 @@ pub extern "C" fn set_std_handle_ex(n_std_handle : UInt32, h_handle : UInt64, ph
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/getstdhandle>
 #cfg(platform="windows")
-pub fn get_std_handle(std_handle : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn get_std_handle(
+  std_handle : UInt32,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_handle(get_std_handle_sys(std_handle))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_std_handle(std_handle : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn get_std_handle(
+  std_handle : UInt32,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(std_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -241,17 +298,28 @@ pub fn set_current_directory(path_name : String) -> Bool {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablew>
 #cfg(platform="windows")
-pub fn set_environment_variable(name : String, value? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_environment_variable(
+  name : String,
+  value? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let name_w = @Win32Runtime.to_wide_cstr(name)
   defer @Win32Runtime.keep_alive(name_w)
   let value_w = value.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(value_w)
-  @Win32Runtime.check_win32_bool(set_environment_variable_w(@Win32Runtime.wide_cstr_ptr(name_w), @Win32Runtime.wide_cstr_ptr_opt(value_w)))
+  @Win32Runtime.check_win32_bool(
+    set_environment_variable_w(
+      @Win32Runtime.wide_cstr_ptr(name_w),
+      @Win32Runtime.wide_cstr_ptr_opt(value_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_environment_variable(name : String, value? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_environment_variable(
+  name : String,
+  value? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(name)
   ignore(value)
   @Win32Runtime.raise_not_implemented()
@@ -264,15 +332,20 @@ pub fn set_environment_variable(name : String, value? : String) -> Unit raise @W
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setstdhandle>
 #cfg(platform="windows")
-pub fn set_std_handle(std_handle : UInt32, handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_std_handle(
+  std_handle : UInt32,
+  handle : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(set_std_handle_sys(std_handle, handle))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_std_handle(std_handle : UInt32, handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_std_handle(
+  std_handle : UInt32,
+  handle : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(std_handle)
   ignore(handle)
   @Win32Runtime.raise_not_implemented()
 }
-

@@ -27,7 +27,11 @@ pub extern "C" fn msi_database_commit(h_database : UInt32) -> UInt32 = "MsiDatab
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msidatabasegetprimarykeysw>
 #cfg(platform="windows")
 #borrow(ph_record)
-pub extern "C" fn msi_database_get_primary_keys_w(h_database : UInt32, sz_table_name : UInt64, ph_record : Bytes) -> UInt32 = "MsiDatabaseGetPrimaryKeysW"
+pub extern "C" fn msi_database_get_primary_keys_w(
+  h_database : UInt32,
+  sz_table_name : UInt64,
+  ph_record : Bytes,
+) -> UInt32 = "MsiDatabaseGetPrimaryKeysW"
 
 ///|
 /// Win32 API `MsiDatabaseIsTablePersistentW` (`msi.dll`).
@@ -35,7 +39,10 @@ pub extern "C" fn msi_database_get_primary_keys_w(h_database : UInt32, sz_table_
 /// - `sz_table_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msidatabaseistablepersistentw>
 #cfg(platform="windows")
-pub extern "C" fn msi_database_is_table_persistent_w(h_database : UInt32, sz_table_name : UInt64) -> Int32 = "MsiDatabaseIsTablePersistentW"
+pub extern "C" fn msi_database_is_table_persistent_w(
+  h_database : UInt32,
+  sz_table_name : UInt64,
+) -> Int32 = "MsiDatabaseIsTablePersistentW"
 
 ///|
 /// Win32 API `MsiDatabaseOpenViewW` (`msi.dll`).
@@ -45,7 +52,11 @@ pub extern "C" fn msi_database_is_table_persistent_w(h_database : UInt32, sz_tab
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msidatabaseopenvieww>
 #cfg(platform="windows")
 #borrow(ph_view)
-pub extern "C" fn msi_database_open_view_w(h_database : UInt32, sz_query : UInt64, ph_view : Bytes) -> UInt32 = "MsiDatabaseOpenViewW"
+pub extern "C" fn msi_database_open_view_w(
+  h_database : UInt32,
+  sz_query : UInt64,
+  ph_view : Bytes,
+) -> UInt32 = "MsiDatabaseOpenViewW"
 
 ///|
 /// Win32 API `MsiDoActionW` (`msi.dll`).
@@ -53,7 +64,10 @@ pub extern "C" fn msi_database_open_view_w(h_database : UInt32, sz_query : UInt6
 /// - `sz_action`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msidoactionw>
 #cfg(platform="windows")
-pub extern "C" fn msi_do_action_w(h_install : UInt32, sz_action : UInt64) -> UInt32 = "MsiDoActionW"
+pub extern "C" fn msi_do_action_w(
+  h_install : UInt32,
+  sz_action : UInt64,
+) -> UInt32 = "MsiDoActionW"
 
 ///|
 /// Win32 API `MsiEvaluateConditionW` (`msi.dll`).
@@ -61,7 +75,10 @@ pub extern "C" fn msi_do_action_w(h_install : UInt32, sz_action : UInt64) -> UIn
 /// - `sz_condition`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msievaluateconditionw>
 #cfg(platform="windows")
-pub extern "C" fn msi_evaluate_condition_w(h_install : UInt32, sz_condition : UInt64) -> Int32 = "MsiEvaluateConditionW"
+pub extern "C" fn msi_evaluate_condition_w(
+  h_install : UInt32,
+  sz_condition : UInt64,
+) -> Int32 = "MsiEvaluateConditionW"
 
 ///|
 /// Win32 API `MsiFormatRecordW` (`msi.dll`).
@@ -70,7 +87,12 @@ pub extern "C" fn msi_evaluate_condition_w(h_install : UInt32, sz_condition : UI
 /// - `pcch_result_buf`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiformatrecordw>
 #cfg(platform="windows")
-pub extern "C" fn msi_format_record_w(h_install : UInt32, h_record : UInt32, sz_result_buf : UInt64, pcch_result_buf : UInt64) -> UInt32 = "MsiFormatRecordW"
+pub extern "C" fn msi_format_record_w(
+  h_install : UInt32,
+  h_record : UInt32,
+  sz_result_buf : UInt64,
+  pcch_result_buf : UInt64,
+) -> UInt32 = "MsiFormatRecordW"
 
 ///|
 /// Win32 API `MsiGetActiveDatabase` (`msi.dll`).
@@ -84,7 +106,11 @@ pub extern "C" fn msi_get_active_database(h_install : UInt32) -> UInt32 = "MsiGe
 /// The MsiProcessMessage function sends an error record to the installer for processing.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiprocessmessage>
 #cfg(platform="windows")
-pub extern "C" fn msi_process_message(h_install : UInt32, e_message_type : Int32, h_record : UInt32) -> Int32 = "MsiProcessMessage"
+pub extern "C" fn msi_process_message(
+  h_install : UInt32,
+  e_message_type : Int32,
+  h_record : UInt32,
+) -> Int32 = "MsiProcessMessage"
 
 ///|
 /// Win32 API `MsiRecordClearData` (`msi.dll`).
@@ -105,7 +131,10 @@ pub extern "C" fn msi_record_get_field_count(h_record : UInt32) -> UInt32 = "Msi
 /// The MsiRecordGetInteger function returns the integer value from a record field.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordgetinteger>
 #cfg(platform="windows")
-pub extern "C" fn msi_record_get_integer(h_record : UInt32, i_field : UInt32) -> Int32 = "MsiRecordGetInteger"
+pub extern "C" fn msi_record_get_integer(
+  h_record : UInt32,
+  i_field : UInt32,
+) -> Int32 = "MsiRecordGetInteger"
 
 ///|
 /// Win32 API `MsiRecordGetStringW` (`msi.dll`).
@@ -114,21 +143,33 @@ pub extern "C" fn msi_record_get_integer(h_record : UInt32, i_field : UInt32) ->
 /// - `pcch_value_buf`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordgetstringw>
 #cfg(platform="windows")
-pub extern "C" fn msi_record_get_string_w(h_record : UInt32, i_field : UInt32, sz_value_buf : UInt64, pcch_value_buf : UInt64) -> UInt32 = "MsiRecordGetStringW"
+pub extern "C" fn msi_record_get_string_w(
+  h_record : UInt32,
+  i_field : UInt32,
+  sz_value_buf : UInt64,
+  pcch_value_buf : UInt64,
+) -> UInt32 = "MsiRecordGetStringW"
 
 ///|
 /// Win32 API `MsiRecordIsNull` (`msi.dll`).
 /// Reports a null record field.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordisnull>
 #cfg(platform="windows")
-pub extern "C" fn msi_record_is_null(h_record : UInt32, i_field : UInt32) -> Int32 = "MsiRecordIsNull"
+pub extern "C" fn msi_record_is_null(
+  h_record : UInt32,
+  i_field : UInt32,
+) -> Int32 = "MsiRecordIsNull"
 
 ///|
 /// Win32 API `MsiRecordSetInteger` (`msi.dll`).
 /// Sets a record field to an integer field.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordsetinteger>
 #cfg(platform="windows")
-pub extern "C" fn msi_record_set_integer(h_record : UInt32, i_field : UInt32, i_value : Int32) -> UInt32 = "MsiRecordSetInteger"
+pub extern "C" fn msi_record_set_integer(
+  h_record : UInt32,
+  i_field : UInt32,
+  i_value : Int32,
+) -> UInt32 = "MsiRecordSetInteger"
 
 ///|
 /// Win32 API `MsiRecordSetStringW` (`msi.dll`).
@@ -136,7 +177,11 @@ pub extern "C" fn msi_record_set_integer(h_record : UInt32, i_field : UInt32, i_
 /// - `sz_value`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordsetstringw>
 #cfg(platform="windows")
-pub extern "C" fn msi_record_set_string_w(h_record : UInt32, i_field : UInt32, sz_value : UInt64) -> UInt32 = "MsiRecordSetStringW"
+pub extern "C" fn msi_record_set_string_w(
+  h_record : UInt32,
+  i_field : UInt32,
+  sz_value : UInt64,
+) -> UInt32 = "MsiRecordSetStringW"
 
 ///|
 /// Win32 API `MsiViewClose` (`msi.dll`).
@@ -150,7 +195,10 @@ pub extern "C" fn msi_view_close(h_view : UInt32) -> UInt32 = "MsiViewClose"
 /// The MsiViewExecute function executes a SQL view query and supplies any required parameters.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiviewexecute>
 #cfg(platform="windows")
-pub extern "C" fn msi_view_execute(h_view : UInt32, h_record : UInt32) -> UInt32 = "MsiViewExecute"
+pub extern "C" fn msi_view_execute(
+  h_view : UInt32,
+  h_record : UInt32,
+) -> UInt32 = "MsiViewExecute"
 
 ///|
 /// Win32 API `MsiViewFetch` (`msi.dll`).
@@ -168,5 +216,8 @@ pub extern "C" fn msi_view_fetch(h_view : UInt32, ph_record : Bytes) -> UInt32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiviewgetcolumninfo>
 #cfg(platform="windows")
 #borrow(ph_record)
-pub extern "C" fn msi_view_get_column_info(h_view : UInt32, e_column_info : Int32, ph_record : Bytes) -> UInt32 = "MsiViewGetColumnInfo"
-
+pub extern "C" fn msi_view_get_column_info(
+  h_view : UInt32,
+  e_column_info : Int32,
+  ph_record : Bytes,
+) -> UInt32 = "MsiViewGetColumnInfo"

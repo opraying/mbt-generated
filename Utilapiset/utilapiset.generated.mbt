@@ -24,7 +24,11 @@ pub extern "C" fn decode_pointer(ptr : UInt64) -> UInt64 = "DecodePointer"
 /// - `decoded_ptr`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(decoded_ptr)
-pub extern "C" fn decode_remote_pointer_sys(process_handle : UInt64, ptr : UInt64, decoded_ptr : Bytes) -> Int32 = "DecodeRemotePointer"
+pub extern "C" fn decode_remote_pointer_sys(
+  process_handle : UInt64,
+  ptr : UInt64,
+  decoded_ptr : Bytes,
+) -> Int32 = "DecodeRemotePointer"
 
 ///|
 /// Win32 API `DecodeSystemPointer` (`KERNEL32.dll`).
@@ -44,7 +48,11 @@ pub extern "C" fn encode_pointer(ptr : UInt64) -> UInt64 = "EncodePointer"
 /// - `encoded_ptr`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(encoded_ptr)
-pub extern "C" fn encode_remote_pointer_sys(process_handle : UInt64, ptr : UInt64, encoded_ptr : Bytes) -> Int32 = "EncodeRemotePointer"
+pub extern "C" fn encode_remote_pointer_sys(
+  process_handle : UInt64,
+  ptr : UInt64,
+  encoded_ptr : Bytes,
+) -> Int32 = "EncodeRemotePointer"
 
 ///|
 /// Win32 API `EncodeSystemPointer` (`KERNEL32.dll`).
@@ -74,7 +82,10 @@ pub extern "C" fn is_bad_read_ptr(lp : UInt64, ucb : UInt64) -> Int32 = "IsBadRe
 /// - `lpsz`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadstringptra>
 #cfg(platform="windows")
-pub extern "C" fn is_bad_string_ptr_a(lpsz : UInt64, ucch_max : UInt64) -> Int32 = "IsBadStringPtrA"
+pub extern "C" fn is_bad_string_ptr_a(
+  lpsz : UInt64,
+  ucch_max : UInt64,
+) -> Int32 = "IsBadStringPtrA"
 
 ///|
 /// Win32 API `IsBadStringPtrW` (`KERNEL32.dll`).
@@ -82,7 +93,10 @@ pub extern "C" fn is_bad_string_ptr_a(lpsz : UInt64, ucch_max : UInt64) -> Int32
 /// - `lpsz`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadstringptrw>
 #cfg(platform="windows")
-pub extern "C" fn is_bad_string_ptr_w(lpsz : UInt64, ucch_max : UInt64) -> Int32 = "IsBadStringPtrW"
+pub extern "C" fn is_bad_string_ptr_w(
+  lpsz : UInt64,
+  ucch_max : UInt64,
+) -> Int32 = "IsBadStringPtrW"
 
 ///|
 /// Win32 API `IsBadWritePtr` (`KERNEL32.dll`).
@@ -99,13 +113,19 @@ pub extern "C" fn is_bad_write_ptr(lp : UInt64, ucb : UInt64) -> Int32 = "IsBadW
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/utilapiset/nf-utilapiset-beep>
 #cfg(platform="windows")
-pub fn beep(freq : UInt32, duration : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn beep(
+  freq : UInt32,
+  duration : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(beep_sys(freq, duration))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn beep(freq : UInt32, duration : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn beep(
+  freq : UInt32,
+  duration : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(freq)
   ignore(duration)
   @Win32Runtime.raise_not_implemented()
@@ -114,7 +134,11 @@ pub fn beep(freq : UInt32, duration : UInt32) -> Unit raise @Win32Runtime.Win32F
 ///|
 #cfg(platform="windows")
 #borrow(decoded_ptr)
-extern "C" fn decode_remote_pointer_out_ffi(process_handle : UInt64, ptr : UInt64, decoded_ptr : FixedArray[Byte]) -> Int32 = "DecodeRemotePointer"
+extern "C" fn decode_remote_pointer_out_ffi(
+  process_handle : UInt64,
+  ptr : UInt64,
+  decoded_ptr : FixedArray[Byte],
+) -> Int32 = "DecodeRemotePointer"
 
 ///|
 /// `DecodeRemotePointer` (`api-ms-win-core-util-l1-1-1.dll`), idiomatic form of the raw `decode_remote_pointer_sys`.
@@ -122,16 +146,24 @@ extern "C" fn decode_remote_pointer_out_ffi(process_handle : UInt64, ptr : UInt6
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn decode_remote_pointer(process_handle : @Win32Runtime.OwnedHandle, ptr? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn decode_remote_pointer(
+  process_handle : @Win32Runtime.OwnedHandle,
+  ptr~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process_handle)
   let decoded_ptr_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(decode_remote_pointer_out_ffi(process_handle.raw(), ptr, decoded_ptr_out))
+  @Win32Runtime.check_hresult(
+    decode_remote_pointer_out_ffi(process_handle.raw(), ptr, decoded_ptr_out),
+  )
   @Win32Runtime.read_u64_le_fixed(decoded_ptr_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn decode_remote_pointer(process_handle : @Win32Runtime.OwnedHandle, ptr? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn decode_remote_pointer(
+  process_handle : @Win32Runtime.OwnedHandle,
+  ptr~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(process_handle)
   ignore(ptr)
   @Win32Runtime.raise_not_implemented()
@@ -140,7 +172,11 @@ pub fn decode_remote_pointer(process_handle : @Win32Runtime.OwnedHandle, ptr? : 
 ///|
 #cfg(platform="windows")
 #borrow(encoded_ptr)
-extern "C" fn encode_remote_pointer_out_ffi(process_handle : UInt64, ptr : UInt64, encoded_ptr : FixedArray[Byte]) -> Int32 = "EncodeRemotePointer"
+extern "C" fn encode_remote_pointer_out_ffi(
+  process_handle : UInt64,
+  ptr : UInt64,
+  encoded_ptr : FixedArray[Byte],
+) -> Int32 = "EncodeRemotePointer"
 
 ///|
 /// `EncodeRemotePointer` (`api-ms-win-core-util-l1-1-1.dll`), idiomatic form of the raw `encode_remote_pointer_sys`.
@@ -148,18 +184,25 @@ extern "C" fn encode_remote_pointer_out_ffi(process_handle : UInt64, ptr : UInt6
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn encode_remote_pointer(process_handle : @Win32Runtime.OwnedHandle, ptr? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn encode_remote_pointer(
+  process_handle : @Win32Runtime.OwnedHandle,
+  ptr~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process_handle)
   let encoded_ptr_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_hresult(encode_remote_pointer_out_ffi(process_handle.raw(), ptr, encoded_ptr_out))
+  @Win32Runtime.check_hresult(
+    encode_remote_pointer_out_ffi(process_handle.raw(), ptr, encoded_ptr_out),
+  )
   @Win32Runtime.read_u64_le_fixed(encoded_ptr_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn encode_remote_pointer(process_handle : @Win32Runtime.OwnedHandle, ptr? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn encode_remote_pointer(
+  process_handle : @Win32Runtime.OwnedHandle,
+  ptr~ : UInt64 = 0UL,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(process_handle)
   ignore(ptr)
   @Win32Runtime.raise_not_implemented()
 }
-

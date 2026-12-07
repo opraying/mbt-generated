@@ -9,110 +9,141 @@ pub const WIN32_PACKAGE : String = "Enclaveapi"
 /// `sizeof(ENCLAVE_IDENTITY)` (x64 bytes).
 /// Describes the identity of the primary module of an enclave.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-enclave_identity>
-pub const SIZEOF_ENCLAVE_IDENTITY : Int = 152
+pub const SIZEOF_ENCLAVE_IDENTITY : Int32 = 152
+
 ///|
 /// `sizeof(ENCLAVE_INFORMATION)` (x64 bytes).
 /// Contains information about the currently executing enclave.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-enclave_information>
-pub const SIZEOF_ENCLAVE_INFORMATION : Int = 176
+pub const SIZEOF_ENCLAVE_INFORMATION : Int32 = 176
+
 ///|
 /// `sizeof(TRUSTLET_BINDING_DATA)` (x64 bytes).
-pub const SIZEOF_TRUSTLET_BINDING_DATA : Int = 56
+pub const SIZEOF_TRUSTLET_BINDING_DATA : Int32 = 56
 
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, OwnerId)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_OwnerId : Int = 0
+pub const OFF_ENCLAVE_IDENTITY_OwnerId : Int32 = 0
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, UniqueId)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_UniqueId : Int = 32
+pub const OFF_ENCLAVE_IDENTITY_UniqueId : Int32 = 32
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, AuthorId)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_AuthorId : Int = 64
+pub const OFF_ENCLAVE_IDENTITY_AuthorId : Int32 = 64
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, FamilyId)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_FamilyId : Int = 96
+pub const OFF_ENCLAVE_IDENTITY_FamilyId : Int32 = 96
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, ImageId)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_ImageId : Int = 112
+pub const OFF_ENCLAVE_IDENTITY_ImageId : Int32 = 112
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, EnclaveSvn)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_EnclaveSvn : Int = 128
+pub const OFF_ENCLAVE_IDENTITY_EnclaveSvn : Int32 = 128
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, SecureKernelSvn)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_SecureKernelSvn : Int = 132
+pub const OFF_ENCLAVE_IDENTITY_SecureKernelSvn : Int32 = 132
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, PlatformSvn)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_PlatformSvn : Int = 136
+pub const OFF_ENCLAVE_IDENTITY_PlatformSvn : Int32 = 136
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, Flags)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_Flags : Int = 140
+pub const OFF_ENCLAVE_IDENTITY_Flags : Int32 = 140
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, SigningLevel)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_SigningLevel : Int = 144
+pub const OFF_ENCLAVE_IDENTITY_SigningLevel : Int32 = 144
+
 ///|
 /// `offsetof(ENCLAVE_IDENTITY, EnclaveType)` (x64 bytes).
-pub const OFF_ENCLAVE_IDENTITY_EnclaveType : Int = 148
+pub const OFF_ENCLAVE_IDENTITY_EnclaveType : Int32 = 148
+
 ///|
 /// `offsetof(ENCLAVE_INFORMATION, EnclaveType)` (x64 bytes).
-pub const OFF_ENCLAVE_INFORMATION_EnclaveType : Int = 0
+pub const OFF_ENCLAVE_INFORMATION_EnclaveType : Int32 = 0
+
 ///|
 /// `offsetof(ENCLAVE_INFORMATION, Reserved)` (x64 bytes).
-pub const OFF_ENCLAVE_INFORMATION_Reserved : Int = 4
+pub const OFF_ENCLAVE_INFORMATION_Reserved : Int32 = 4
+
 ///|
 /// `offsetof(ENCLAVE_INFORMATION, BaseAddress)` (x64 bytes).
-pub const OFF_ENCLAVE_INFORMATION_BaseAddress : Int = 8
+pub const OFF_ENCLAVE_INFORMATION_BaseAddress : Int32 = 8
+
 ///|
 /// `offsetof(ENCLAVE_INFORMATION, Size)` (x64 bytes).
-pub const OFF_ENCLAVE_INFORMATION_Size : Int = 16
+pub const OFF_ENCLAVE_INFORMATION_Size : Int32 = 16
+
 ///|
 /// `offsetof(ENCLAVE_INFORMATION, Identity)` (x64 bytes).
-pub const OFF_ENCLAVE_INFORMATION_Identity : Int = 24
+pub const OFF_ENCLAVE_INFORMATION_Identity : Int32 = 24
+
 ///|
 /// `offsetof(TRUSTLET_BINDING_DATA, TrustletIdentity)` (x64 bytes).
-pub const OFF_TRUSTLET_BINDING_DATA_TrustletIdentity : Int = 0
+pub const OFF_TRUSTLET_BINDING_DATA_TrustletIdentity : Int32 = 0
+
 ///|
 /// `offsetof(TRUSTLET_BINDING_DATA, TrustletSessionId)` (x64 bytes).
-pub const OFF_TRUSTLET_BINDING_DATA_TrustletSessionId : Int = 8
+pub const OFF_TRUSTLET_BINDING_DATA_TrustletSessionId : Int32 = 8
+
 ///|
 /// `offsetof(TRUSTLET_BINDING_DATA, TrustletSvn)` (x64 bytes).
-pub const OFF_TRUSTLET_BINDING_DATA_TrustletSvn : Int = 40
+pub const OFF_TRUSTLET_BINDING_DATA_TrustletSvn : Int32 = 40
+
 ///|
 /// `offsetof(TRUSTLET_BINDING_DATA, Reserved1)` (x64 bytes).
-pub const OFF_TRUSTLET_BINDING_DATA_Reserved1 : Int = 44
+pub const OFF_TRUSTLET_BINDING_DATA_Reserved1 : Int32 = 44
+
 ///|
 /// `offsetof(TRUSTLET_BINDING_DATA, Reserved2)` (x64 bytes).
-pub const OFF_TRUSTLET_BINDING_DATA_Reserved2 : Int = 48
+pub const OFF_TRUSTLET_BINDING_DATA_Reserved2 : Int32 = 48
 
 ///|
 /// Fixed inline array length of `ENCLAVE_IDENTITY.AuthorId`.
-pub const LEN_ENCLAVE_IDENTITY_AuthorId : Int = 32
+pub const LEN_ENCLAVE_IDENTITY_AuthorId : Int32 = 32
+
 ///|
 /// Element byte size of `ENCLAVE_IDENTITY.AuthorId`.
-pub const ELEM_SIZE_ENCLAVE_IDENTITY_AuthorId : Int = 1
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_AuthorId : Int32 = 1
+
 ///|
 /// Fixed inline array length of `ENCLAVE_IDENTITY.FamilyId`.
-pub const LEN_ENCLAVE_IDENTITY_FamilyId : Int = 16
+pub const LEN_ENCLAVE_IDENTITY_FamilyId : Int32 = 16
+
 ///|
 /// Element byte size of `ENCLAVE_IDENTITY.FamilyId`.
-pub const ELEM_SIZE_ENCLAVE_IDENTITY_FamilyId : Int = 1
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_FamilyId : Int32 = 1
+
 ///|
 /// Fixed inline array length of `ENCLAVE_IDENTITY.ImageId`.
-pub const LEN_ENCLAVE_IDENTITY_ImageId : Int = 16
+pub const LEN_ENCLAVE_IDENTITY_ImageId : Int32 = 16
+
 ///|
 /// Element byte size of `ENCLAVE_IDENTITY.ImageId`.
-pub const ELEM_SIZE_ENCLAVE_IDENTITY_ImageId : Int = 1
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_ImageId : Int32 = 1
+
 ///|
 /// Fixed inline array length of `ENCLAVE_IDENTITY.OwnerId`.
-pub const LEN_ENCLAVE_IDENTITY_OwnerId : Int = 32
+pub const LEN_ENCLAVE_IDENTITY_OwnerId : Int32 = 32
+
 ///|
 /// Element byte size of `ENCLAVE_IDENTITY.OwnerId`.
-pub const ELEM_SIZE_ENCLAVE_IDENTITY_OwnerId : Int = 1
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_OwnerId : Int32 = 1
+
 ///|
 /// Fixed inline array length of `ENCLAVE_IDENTITY.UniqueId`.
-pub const LEN_ENCLAVE_IDENTITY_UniqueId : Int = 32
+pub const LEN_ENCLAVE_IDENTITY_UniqueId : Int32 = 32
+
 ///|
 /// Element byte size of `ENCLAVE_IDENTITY.UniqueId`.
-pub const ELEM_SIZE_ENCLAVE_IDENTITY_UniqueId : Int = 1
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_UniqueId : Int32 = 1
 
 ///|
 /// Win32 API `CallEnclave` (`vertdll.dll`).
@@ -122,7 +153,12 @@ pub const ELEM_SIZE_ENCLAVE_IDENTITY_UniqueId : Int = 1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-callenclave>
 #cfg(platform="windows")
 #borrow(lp_return_value)
-pub extern "C" fn call_enclave_sys(lp_routine : Int64, lp_parameter : UInt64, f_wait_for_thread : Int32, lp_return_value : Bytes) -> Int32 = "CallEnclave"
+pub extern "C" fn call_enclave_sys(
+  lp_routine : Int64,
+  lp_parameter : UInt64,
+  f_wait_for_thread : Int32,
+  lp_return_value : Bytes,
+) -> Int32 = "CallEnclave"
 
 ///|
 /// Win32 API `CreateEnclave` (`KERNEL32.dll`).
@@ -132,7 +168,16 @@ pub extern "C" fn call_enclave_sys(lp_routine : Int64, lp_parameter : UInt64, f_
 /// - `lp_enclave_error`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-createenclave>
 #cfg(platform="windows")
-pub extern "C" fn create_enclave(h_process : UInt64, lp_address : UInt64, dw_size : UInt64, dw_initial_commitment : UInt64, fl_enclave_type : UInt32, lp_enclave_information : UInt64, dw_info_length : UInt32, lp_enclave_error : UInt64) -> UInt64 = "CreateEnclave"
+pub extern "C" fn create_enclave(
+  h_process : UInt64,
+  lp_address : UInt64,
+  dw_size : UInt64,
+  dw_initial_commitment : UInt64,
+  fl_enclave_type : UInt32,
+  lp_enclave_information : UInt64,
+  dw_info_length : UInt32,
+  lp_enclave_error : UInt64,
+) -> UInt64 = "CreateEnclave"
 
 ///|
 /// Win32 API `DeleteEnclave` (`api-ms-win-core-enclave-l1-1-1.dll`).
@@ -147,14 +192,22 @@ pub extern "C" fn delete_enclave_sys(lp_address : UInt64) -> Int32 = "DeleteEncl
 /// - `enclave_address`: ptr (addr; 0=NULL)
 /// - `unsecure_address`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn enclave_copy_into_enclave_sys(enclave_address : UInt64, unsecure_address : UInt64, number_of_bytes : UInt64) -> Int32 = "EnclaveCopyIntoEnclave"
+pub extern "C" fn enclave_copy_into_enclave_sys(
+  enclave_address : UInt64,
+  unsecure_address : UInt64,
+  number_of_bytes : UInt64,
+) -> Int32 = "EnclaveCopyIntoEnclave"
 
 ///|
 /// Win32 API `EnclaveCopyOutOfEnclave` (`vertdll.dll`).
 /// - `unsecure_address`: ptr (addr; 0=NULL)
 /// - `enclave_address`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn enclave_copy_out_of_enclave_sys(unsecure_address : UInt64, enclave_address : UInt64, number_of_bytes : UInt64) -> Int32 = "EnclaveCopyOutOfEnclave"
+pub extern "C" fn enclave_copy_out_of_enclave_sys(
+  unsecure_address : UInt64,
+  enclave_address : UInt64,
+  number_of_bytes : UInt64,
+) -> Int32 = "EnclaveCopyOutOfEnclave"
 
 ///|
 /// Win32 API `EnclaveEncryptDataForTrustlet` (`vertdll.dll`).
@@ -164,7 +217,14 @@ pub extern "C" fn enclave_copy_out_of_enclave_sys(unsecure_address : UInt64, enc
 /// - `encrypted_data_size`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(trustlet_binding_data, encrypted_data_size)
-pub extern "C" fn enclave_encrypt_data_for_trustlet(data_to_encrypt : UInt64, data_to_encrypt_size : UInt32, trustlet_binding_data : Bytes, encrypted_data : UInt64, buffer_size : UInt32, encrypted_data_size : Bytes) -> Int32 = "EnclaveEncryptDataForTrustlet"
+pub extern "C" fn enclave_encrypt_data_for_trustlet(
+  data_to_encrypt : UInt64,
+  data_to_encrypt_size : UInt32,
+  trustlet_binding_data : Bytes,
+  encrypted_data : UInt64,
+  buffer_size : UInt32,
+  encrypted_data_size : Bytes,
+) -> Int32 = "EnclaveEncryptDataForTrustlet"
 
 ///|
 /// Win32 API `EnclaveGetAttestationReport` (`vertdll.dll`).
@@ -175,7 +235,12 @@ pub extern "C" fn enclave_encrypt_data_for_trustlet(data_to_encrypt : UInt64, da
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetattestationreport>
 #cfg(platform="windows")
 #borrow(output_size)
-pub extern "C" fn enclave_get_attestation_report(enclave_data : UInt64, report : UInt64, buffer_size : UInt32, output_size : Bytes) -> Int32 = "EnclaveGetAttestationReport"
+pub extern "C" fn enclave_get_attestation_report(
+  enclave_data : UInt64,
+  report : UInt64,
+  buffer_size : UInt32,
+  output_size : Bytes,
+) -> Int32 = "EnclaveGetAttestationReport"
 
 ///|
 /// Win32 API `EnclaveGetEnclaveInformation` (`vertdll.dll`).
@@ -184,13 +249,19 @@ pub extern "C" fn enclave_get_attestation_report(enclave_data : UInt64, report :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetenclaveinformation>
 #cfg(platform="windows")
 #borrow(enclave_information)
-pub extern "C" fn enclave_get_enclave_information_sys(information_size : UInt32, enclave_information : Bytes) -> Int32 = "EnclaveGetEnclaveInformation"
+pub extern "C" fn enclave_get_enclave_information_sys(
+  information_size : UInt32,
+  enclave_information : Bytes,
+) -> Int32 = "EnclaveGetEnclaveInformation"
 
 ///|
 /// Win32 API `EnclaveRestrictContainingProcessAccess` (`vertdll.dll`).
 /// - `previously_restricted`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn enclave_restrict_containing_process_access_sys(restrict_access : Int32, previously_restricted : UInt64) -> Int32 = "EnclaveRestrictContainingProcessAccess"
+pub extern "C" fn enclave_restrict_containing_process_access_sys(
+  restrict_access : Int32,
+  previously_restricted : UInt64,
+) -> Int32 = "EnclaveRestrictContainingProcessAccess"
 
 ///|
 /// Win32 API `EnclaveSealData` (`vertdll.dll`).
@@ -201,7 +272,15 @@ pub extern "C" fn enclave_restrict_containing_process_access_sys(restrict_access
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavesealdata>
 #cfg(platform="windows")
 #borrow(protected_blob_size)
-pub extern "C" fn enclave_seal_data(data_to_encrypt : UInt64, data_to_encrypt_size : UInt32, identity_policy : Int32, runtime_policy : UInt32, protected_blob : UInt64, buffer_size : UInt32, protected_blob_size : Bytes) -> Int32 = "EnclaveSealData"
+pub extern "C" fn enclave_seal_data(
+  data_to_encrypt : UInt64,
+  data_to_encrypt_size : UInt32,
+  identity_policy : Int32,
+  runtime_policy : UInt32,
+  protected_blob : UInt64,
+  buffer_size : UInt32,
+  protected_blob_size : Bytes,
+) -> Int32 = "EnclaveSealData"
 
 ///|
 /// Win32 API `EnclaveUnsealData` (`vertdll.dll`).
@@ -214,7 +293,15 @@ pub extern "C" fn enclave_seal_data(data_to_encrypt : UInt64, data_to_encrypt_si
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclaveunsealdata>
 #cfg(platform="windows")
 #borrow(decrypted_data_size)
-pub extern "C" fn enclave_unseal_data(protected_blob : UInt64, protected_blob_size : UInt32, decrypted_data : UInt64, buffer_size : UInt32, decrypted_data_size : Bytes, sealing_identity : UInt64, unsealing_flags : UInt64) -> Int32 = "EnclaveUnsealData"
+pub extern "C" fn enclave_unseal_data(
+  protected_blob : UInt64,
+  protected_blob_size : UInt32,
+  decrypted_data : UInt64,
+  buffer_size : UInt32,
+  decrypted_data_size : Bytes,
+  sealing_identity : UInt64,
+  unsealing_flags : UInt64,
+) -> Int32 = "EnclaveUnsealData"
 
 ///|
 /// Win32 API `EnclaveVerifyAttestationReport` (`vertdll.dll`).
@@ -222,7 +309,11 @@ pub extern "C" fn enclave_unseal_data(protected_blob : UInt64, protected_blob_si
 /// - `report`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclaveverifyattestationreport>
 #cfg(platform="windows")
-pub extern "C" fn enclave_verify_attestation_report(enclave_type : UInt32, report : UInt64, report_size : UInt32) -> Int32 = "EnclaveVerifyAttestationReport"
+pub extern "C" fn enclave_verify_attestation_report(
+  enclave_type : UInt32,
+  report : UInt64,
+  report_size : UInt32,
+) -> Int32 = "EnclaveVerifyAttestationReport"
 
 ///|
 /// Win32 API `InitializeEnclave` (`KERNEL32.dll`).
@@ -232,7 +323,13 @@ pub extern "C" fn enclave_verify_attestation_report(enclave_type : UInt32, repor
 /// - `lp_enclave_error`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-initializeenclave>
 #cfg(platform="windows")
-pub extern "C" fn initialize_enclave_sys(h_process : UInt64, lp_address : UInt64, lp_enclave_information : UInt64, dw_info_length : UInt32, lp_enclave_error : UInt64) -> Int32 = "InitializeEnclave"
+pub extern "C" fn initialize_enclave_sys(
+  h_process : UInt64,
+  lp_address : UInt64,
+  lp_enclave_information : UInt64,
+  dw_info_length : UInt32,
+  lp_enclave_error : UInt64,
+) -> Int32 = "InitializeEnclave"
 
 ///|
 /// Win32 API `IsEnclaveTypeSupported` (`KERNEL32.dll`).
@@ -252,7 +349,17 @@ pub extern "C" fn is_enclave_type_supported(fl_enclave_type : UInt32) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclavedata>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_written)
-pub extern "C" fn load_enclave_data_sys(h_process : UInt64, lp_address : UInt64, lp_buffer : UInt64, n_size : UInt64, fl_protect : UInt32, lp_page_information : UInt64, dw_info_length : UInt32, lp_number_of_bytes_written : Bytes, lp_enclave_error : UInt64) -> Int32 = "LoadEnclaveData"
+pub extern "C" fn load_enclave_data_sys(
+  h_process : UInt64,
+  lp_address : UInt64,
+  lp_buffer : UInt64,
+  n_size : UInt64,
+  fl_protect : UInt32,
+  lp_page_information : UInt64,
+  dw_info_length : UInt32,
+  lp_number_of_bytes_written : Bytes,
+  lp_enclave_error : UInt64,
+) -> Int32 = "LoadEnclaveData"
 
 ///|
 /// Win32 API `LoadEnclaveImageA` (`api-ms-win-core-enclave-l1-1-1.dll`).
@@ -261,7 +368,10 @@ pub extern "C" fn load_enclave_data_sys(h_process : UInt64, lp_address : UInt64,
 /// - `lp_image_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagea>
 #cfg(platform="windows")
-pub extern "C" fn load_enclave_image_a(lp_enclave_address : UInt64, lp_image_name : UInt64) -> Int32 = "LoadEnclaveImageA"
+pub extern "C" fn load_enclave_image_a(
+  lp_enclave_address : UInt64,
+  lp_image_name : UInt64,
+) -> Int32 = "LoadEnclaveImageA"
 
 ///|
 /// Win32 API `LoadEnclaveImageW` (`api-ms-win-core-enclave-l1-1-1.dll`).
@@ -270,7 +380,10 @@ pub extern "C" fn load_enclave_image_a(lp_enclave_address : UInt64, lp_image_nam
 /// - `lp_image_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagew>
 #cfg(platform="windows")
-pub extern "C" fn load_enclave_image_w(lp_enclave_address : UInt64, lp_image_name : UInt64) -> Int32 = "LoadEnclaveImageW"
+pub extern "C" fn load_enclave_image_w(
+  lp_enclave_address : UInt64,
+  lp_image_name : UInt64,
+) -> Int32 = "LoadEnclaveImageW"
 
 ///|
 /// Win32 API `TerminateEnclave` (`vertdll.dll`).
@@ -278,12 +391,20 @@ pub extern "C" fn load_enclave_image_w(lp_enclave_address : UInt64, lp_image_nam
 /// - `lp_address`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-terminateenclave>
 #cfg(platform="windows")
-pub extern "C" fn terminate_enclave_sys(lp_address : UInt64, f_wait : Int32) -> Int32 = "TerminateEnclave"
+pub extern "C" fn terminate_enclave_sys(
+  lp_address : UInt64,
+  f_wait : Int32,
+) -> Int32 = "TerminateEnclave"
 
 ///|
 #cfg(platform="windows")
 #borrow(lp_return_value)
-extern "C" fn call_enclave_out_ffi(lp_routine : Int64, lp_parameter : UInt64, f_wait_for_thread : Int32, lp_return_value : FixedArray[Byte]) -> Int32 = "CallEnclave"
+extern "C" fn call_enclave_out_ffi(
+  lp_routine : Int64,
+  lp_parameter : UInt64,
+  f_wait_for_thread : Int32,
+  lp_return_value : FixedArray[Byte],
+) -> Int32 = "CallEnclave"
 
 ///|
 /// `CallEnclave` (`vertdll.dll`), idiomatic form of the raw `call_enclave_sys`.
@@ -293,15 +414,34 @@ extern "C" fn call_enclave_out_ffi(lp_routine : Int64, lp_parameter : UInt64, f_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-callenclave>
 #cfg(platform="windows")
-pub fn call_enclave(routine : Int64, parameter : UInt64, wait_for_thread : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn call_enclave(
+  routine : Int64,
+  parameter : UInt64,
+  wait_for_thread : Bool,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   let return_value_out = FixedArray::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(call_enclave_out_ffi(routine, parameter, if wait_for_thread { 1 } else { 0 }, return_value_out))
+  @Win32Runtime.check_win32_bool(
+    call_enclave_out_ffi(
+      routine,
+      parameter,
+      if wait_for_thread {
+        1
+      } else {
+        0
+      },
+      return_value_out,
+    ),
+  )
   @Win32Runtime.read_u64_le_fixed(return_value_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn call_enclave(routine : Int64, parameter : UInt64, wait_for_thread : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn call_enclave(
+  routine : Int64,
+  parameter : UInt64,
+  wait_for_thread : Bool,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(routine)
   ignore(parameter)
   ignore(wait_for_thread)
@@ -315,13 +455,17 @@ pub fn call_enclave(routine : Int64, parameter : UInt64, wait_for_thread : Bool)
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-deleteenclave>
 #cfg(platform="windows")
-pub fn delete_enclave(address : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_enclave(
+  address : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(delete_enclave_sys(address))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn delete_enclave(address : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_enclave(
+  address : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(address)
   @Win32Runtime.raise_not_implemented()
 }
@@ -331,14 +475,28 @@ pub fn delete_enclave(address : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn enclave_copy_into_enclave(enclave_address : FixedArray[Byte], unsecure_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn enclave_copy_into_enclave(
+  enclave_address : FixedArray[Byte],
+  unsecure_address : UInt64,
+  number_of_bytes : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(enclave_address)
-  @Win32Runtime.check_hresult(enclave_copy_into_enclave_sys(@Win32Runtime.fixed_bytes_ptr(enclave_address), unsecure_address, number_of_bytes))
+  @Win32Runtime.check_hresult(
+    enclave_copy_into_enclave_sys(
+      @Win32Runtime.fixed_bytes_ptr(enclave_address),
+      unsecure_address,
+      number_of_bytes,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn enclave_copy_into_enclave(enclave_address : FixedArray[Byte], unsecure_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn enclave_copy_into_enclave(
+  enclave_address : FixedArray[Byte],
+  unsecure_address : UInt64,
+  number_of_bytes : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enclave_address)
   ignore(unsecure_address)
   ignore(number_of_bytes)
@@ -350,14 +508,28 @@ pub fn enclave_copy_into_enclave(enclave_address : FixedArray[Byte], unsecure_ad
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn enclave_copy_out_of_enclave(unsecure_address : FixedArray[Byte], enclave_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn enclave_copy_out_of_enclave(
+  unsecure_address : FixedArray[Byte],
+  enclave_address : UInt64,
+  number_of_bytes : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(unsecure_address)
-  @Win32Runtime.check_hresult(enclave_copy_out_of_enclave_sys(@Win32Runtime.fixed_bytes_ptr(unsecure_address), enclave_address, number_of_bytes))
+  @Win32Runtime.check_hresult(
+    enclave_copy_out_of_enclave_sys(
+      @Win32Runtime.fixed_bytes_ptr(unsecure_address),
+      enclave_address,
+      number_of_bytes,
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn enclave_copy_out_of_enclave(unsecure_address : FixedArray[Byte], enclave_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn enclave_copy_out_of_enclave(
+  unsecure_address : FixedArray[Byte],
+  enclave_address : UInt64,
+  number_of_bytes : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(unsecure_address)
   ignore(enclave_address)
   ignore(number_of_bytes)
@@ -371,13 +543,21 @@ pub fn enclave_copy_out_of_enclave(unsecure_address : FixedArray[Byte], enclave_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetenclaveinformation>
 #cfg(platform="windows")
-pub fn enclave_get_enclave_information(information_size : UInt32, enclave_information : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(enclave_get_enclave_information_sys(information_size, enclave_information))
+pub fn enclave_get_enclave_information(
+  information_size : UInt32,
+  enclave_information : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    enclave_get_enclave_information_sys(information_size, enclave_information),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn enclave_get_enclave_information(information_size : UInt32, enclave_information : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn enclave_get_enclave_information(
+  information_size : UInt32,
+  enclave_information : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(information_size)
   ignore(enclave_information)
   @Win32Runtime.raise_not_implemented()
@@ -389,16 +569,29 @@ pub fn enclave_get_enclave_information(information_size : UInt32, enclave_inform
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn enclave_restrict_containing_process_access(restrict_access : Bool) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn enclave_restrict_containing_process_access(
+  restrict_access : Bool,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let previously_restricted_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(previously_restricted_out)
-  @Win32Runtime.check_hresult(enclave_restrict_containing_process_access_sys(if restrict_access { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(previously_restricted_out)))
+  @Win32Runtime.check_hresult(
+    enclave_restrict_containing_process_access_sys(
+      if restrict_access {
+        1
+      } else {
+        0
+      },
+      @Win32Runtime.fixed_bytes_ptr(previously_restricted_out),
+    ),
+  )
   @Win32Runtime.read_i32_le_fixed(previously_restricted_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn enclave_restrict_containing_process_access(restrict_access : Bool) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn enclave_restrict_containing_process_access(
+  restrict_access : Bool,
+) -> Bool raise @Win32Runtime.Win32Failure {
   ignore(restrict_access)
   @Win32Runtime.raise_not_implemented()
 }
@@ -411,17 +604,35 @@ pub fn enclave_restrict_containing_process_access(restrict_access : Bool) -> Boo
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-initializeenclave>
 #cfg(platform="windows")
-pub fn initialize_enclave(process : @Win32Runtime.OwnedHandle, address : UInt64, enclave_information : UInt64, info_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn initialize_enclave(
+  process : @Win32Runtime.OwnedHandle,
+  address : UInt64,
+  enclave_information : UInt64,
+  info_length : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
   let enclave_error_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(enclave_error_out)
-  @Win32Runtime.check_win32_bool(initialize_enclave_sys(process.raw(), address, enclave_information, info_length, @Win32Runtime.fixed_bytes_ptr(enclave_error_out)))
+  @Win32Runtime.check_win32_bool(
+    initialize_enclave_sys(
+      process.raw(),
+      address,
+      enclave_information,
+      info_length,
+      @Win32Runtime.fixed_bytes_ptr(enclave_error_out),
+    ),
+  )
   @Win32Runtime.read_u32_le_fixed(enclave_error_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn initialize_enclave(process : @Win32Runtime.OwnedHandle, address : UInt64, enclave_information : UInt64, info_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn initialize_enclave(
+  process : @Win32Runtime.OwnedHandle,
+  address : UInt64,
+  enclave_information : UInt64,
+  info_length : UInt32,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(process)
   ignore(address)
   ignore(enclave_information)
@@ -432,7 +643,17 @@ pub fn initialize_enclave(process : @Win32Runtime.OwnedHandle, address : UInt64,
 ///|
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_written)
-extern "C" fn load_enclave_data_out_ffi(h_process : UInt64, lp_address : UInt64, lp_buffer : UInt64, n_size : UInt64, fl_protect : UInt32, lp_page_information : UInt64, dw_info_length : UInt32, lp_number_of_bytes_written : FixedArray[Byte], lp_enclave_error : UInt64) -> Int32 = "LoadEnclaveData"
+extern "C" fn load_enclave_data_out_ffi(
+  h_process : UInt64,
+  lp_address : UInt64,
+  lp_buffer : UInt64,
+  n_size : UInt64,
+  fl_protect : UInt32,
+  lp_page_information : UInt64,
+  dw_info_length : UInt32,
+  lp_number_of_bytes_written : FixedArray[Byte],
+  lp_enclave_error : UInt64,
+) -> Int32 = "LoadEnclaveData"
 
 ///|
 /// `LoadEnclaveData` (`KERNEL32.dll`), idiomatic form of the raw `load_enclave_data_sys`.
@@ -442,18 +663,49 @@ extern "C" fn load_enclave_data_out_ffi(h_process : UInt64, lp_address : UInt64,
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclavedata>
 #cfg(platform="windows")
-pub fn load_enclave_data(process : @Win32Runtime.OwnedHandle, address : UInt64, buffer : UInt64, size : UInt64, fl_protect : UInt32, page_information : UInt64, info_length : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn load_enclave_data(
+  process : @Win32Runtime.OwnedHandle,
+  address : UInt64,
+  buffer : UInt64,
+  size : UInt64,
+  fl_protect : UInt32,
+  page_information : UInt64,
+  info_length : UInt32,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
   let number_of_bytes_written_out = FixedArray::make(8, b'\x00')
   let enclave_error_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(enclave_error_out)
-  @Win32Runtime.check_win32_bool(load_enclave_data_out_ffi(process.raw(), address, buffer, size, fl_protect, page_information, info_length, number_of_bytes_written_out, @Win32Runtime.fixed_bytes_ptr(enclave_error_out)))
-  (@Win32Runtime.read_u64_le_fixed(number_of_bytes_written_out, 0), @Win32Runtime.read_u32_le_fixed(enclave_error_out, 0))
+  @Win32Runtime.check_win32_bool(
+    load_enclave_data_out_ffi(
+      process.raw(),
+      address,
+      buffer,
+      size,
+      fl_protect,
+      page_information,
+      info_length,
+      number_of_bytes_written_out,
+      @Win32Runtime.fixed_bytes_ptr(enclave_error_out),
+    ),
+  )
+  (
+    @Win32Runtime.read_u64_le_fixed(number_of_bytes_written_out, 0),
+    @Win32Runtime.read_u32_le_fixed(enclave_error_out, 0),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn load_enclave_data(process : @Win32Runtime.OwnedHandle, address : UInt64, buffer : UInt64, size : UInt64, fl_protect : UInt32, page_information : UInt64, info_length : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn load_enclave_data(
+  process : @Win32Runtime.OwnedHandle,
+  address : UInt64,
+  buffer : UInt64,
+  size : UInt64,
+  fl_protect : UInt32,
+  page_information : UInt64,
+  info_length : UInt32,
+) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(process)
   ignore(address)
   ignore(buffer)
@@ -471,15 +723,26 @@ pub fn load_enclave_data(process : @Win32Runtime.OwnedHandle, address : UInt64, 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagew>
 #cfg(platform="windows")
-pub fn load_enclave_image(enclave_address : UInt64, image_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn load_enclave_image(
+  enclave_address : UInt64,
+  image_name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let image_name_w = @Win32Runtime.to_wide_cstr(image_name)
   defer @Win32Runtime.keep_alive(image_name_w)
-  @Win32Runtime.check_win32_bool(load_enclave_image_w(enclave_address, @Win32Runtime.wide_cstr_ptr(image_name_w)))
+  @Win32Runtime.check_win32_bool(
+    load_enclave_image_w(
+      enclave_address,
+      @Win32Runtime.wide_cstr_ptr(image_name_w),
+    ),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn load_enclave_image(enclave_address : UInt64, image_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn load_enclave_image(
+  enclave_address : UInt64,
+  image_name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enclave_address)
   ignore(image_name)
   @Win32Runtime.raise_not_implemented()
@@ -492,15 +755,22 @@ pub fn load_enclave_image(enclave_address : UInt64, image_name : String) -> Unit
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-terminateenclave>
 #cfg(platform="windows")
-pub fn terminate_enclave(address : UInt64, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(terminate_enclave_sys(address, if wait { 1 } else { 0 }))
+pub fn terminate_enclave(
+  address : UInt64,
+  wait : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(
+    terminate_enclave_sys(address, if wait { 1 } else { 0 }),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn terminate_enclave(address : UInt64, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn terminate_enclave(
+  address : UInt64,
+  wait : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(address)
   ignore(wait)
   @Win32Runtime.raise_not_implemented()
 }
-

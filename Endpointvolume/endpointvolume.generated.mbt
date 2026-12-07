@@ -9,17 +9,8 @@ pub const WIN32_PACKAGE : String = "Endpointvolume"
 /// `IID_IAudioEndpointVolume` = `{5cdf2c82-841e-4546-9722-0cf74078229a}`.
 pub fn iid_i_audio_endpoint_volume() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
-    0x5CDF2C82U,
-    0x841E,
-    0x4546,
-    b'\x97',
-    b'\x22',
-    b'\x0C',
-    b'\xF7',
-    b'\x40',
-    b'\x78',
-    b'\x22',
-    b'\x9A',
+    0x5CDF2C82U, 0x841E, 0x4546, b'\x97', b'\x22', b'\x0C', b'\xF7', b'\x40', b'\x78',
+    b'\x22', b'\x9A',
   )
 }
 
@@ -31,7 +22,9 @@ pub struct IAudioEndpointVolume(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IAudioEndpointVolume` (no QueryInterface).
-pub fn IAudioEndpointVolume::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAudioEndpointVolume {
+pub fn IAudioEndpointVolume::from_com_ptr(
+  ptr : @Win32Runtime.ComPtr,
+) -> IAudioEndpointVolume {
   IAudioEndpointVolume(ptr)
 }
 
@@ -46,7 +39,9 @@ pub fn IAudioEndpointVolume::from_raw(raw : UInt64) -> IAudioEndpointVolume? {
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
-pub fn IAudioEndpointVolume::as_com_ptr(self : IAudioEndpointVolume) -> @Win32Runtime.ComPtr {
+pub fn IAudioEndpointVolume::as_com_ptr(
+  self : IAudioEndpointVolume,
+) -> @Win32Runtime.ComPtr {
   self.0
 }
 
@@ -70,73 +65,99 @@ pub fn IAudioEndpointVolume::iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `QueryInterface` `obj` for `IAudioEndpointVolume`.
-pub fn IAudioEndpointVolume::query(obj : @Win32Runtime.ComPtr) -> IAudioEndpointVolume raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::query(
+  obj : @Win32Runtime.ComPtr,
+) -> IAudioEndpointVolume raise @Win32Runtime.Win32Failure {
   IAudioEndpointVolume(obj.query_interface(IAudioEndpointVolume::iid()))
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IAudioEndpointVolume with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for IAudioEndpointVolume with fn com_iid(_) {
   IAudioEndpointVolume::iid()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for IAudioEndpointVolume with com_from_ptr(p) {
+pub impl @Win32Runtime.ComInterface for IAudioEndpointVolume with fn com_from_ptr(
+  p,
+) {
   IAudioEndpointVolume::from_com_ptr(p)
 }
 
 ///|
 #deprecated("use IAudioEndpointVolume::iid / IAudioEndpointVolume::from_com_ptr")
-pub extend IAudioEndpointVolume with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend IAudioEndpointVolume with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume with iid() {
+pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume with fn iid() {
   IAudioEndpointVolume::iid()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume with from_com_ptr(p) {
+pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume with fn from_com_ptr(
+  p,
+) {
   IAudioEndpointVolume::from_com_ptr(p)
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for IAudioEndpointVolume with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for IAudioEndpointVolume with fn as_com_ptr(
+  self,
+) {
   self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
-pub fn IAudioEndpointVolume::query_interface(self : IAudioEndpointVolume, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::query_interface(
+  self : IAudioEndpointVolume,
+  iid : @Win32Runtime.Guid,
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
-pub fn[T : @Win32Runtime.ComInterface] IAudioEndpointVolume::cast(self : IAudioEndpointVolume) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.ComInterface] IAudioEndpointVolume::cast(
+  self : IAudioEndpointVolume,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
-pub fn[T : @Win32Runtime.IsComInterface] IAudioEndpointVolume::query_as(self : IAudioEndpointVolume) -> T raise @Win32Runtime.Win32Failure {
+pub fn[T : @Win32Runtime.IsComInterface] IAudioEndpointVolume::query_as(
+  self : IAudioEndpointVolume,
+) -> T raise @Win32Runtime.Win32Failure {
   self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
-pub fn[T : @Win32Runtime.IsComInterface] IAudioEndpointVolume::cast_as(self : IAudioEndpointVolume) -> T? {
-  try Some(self.0.query_interface_as()) catch {
+pub fn[T : @Win32Runtime.IsComInterface] IAudioEndpointVolume::cast_as(
+  self : IAudioEndpointVolume,
+) -> T? {
+  Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
 
 ///|
 /// vtable[0]: `IAudioEndpointVolume::QueryInterface`
-pub fn IAudioEndpointVolume::query_interface_v0(self : IAudioEndpointVolume, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::query_interface_v0(
+  self : IAudioEndpointVolume,
+  riid : UInt64,
+  ppv_object : UInt64,
+) -> Int32 {
   self.0.call2(0, riid, ppv_object)
 }
 
@@ -152,13 +173,19 @@ pub fn IAudioEndpointVolume::add_ref(self : IAudioEndpointVolume) -> UInt32 {
 /// vtable[3]: `IAudioEndpointVolume::RegisterControlChangeNotify`
 /// The RegisterControlChangeNotify method registers a client's notification callback interface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-registercontrolchangenotify>
-pub fn IAudioEndpointVolume::register_control_change_notify(self : IAudioEndpointVolume, p_notify : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::register_control_change_notify(
+  self : IAudioEndpointVolume,
+  p_notify : UInt64,
+) -> Int32 {
   self.0.call1(3, p_notify)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::RegisterControlChangeNotify`.
-pub fn IAudioEndpointVolume::register_control_change_notify_checked(self : IAudioEndpointVolume, p_notify : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::register_control_change_notify_checked(
+  self : IAudioEndpointVolume,
+  p_notify : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.register_control_change_notify(p_notify))
 }
 
@@ -166,13 +193,19 @@ pub fn IAudioEndpointVolume::register_control_change_notify_checked(self : IAudi
 /// vtable[4]: `IAudioEndpointVolume::UnregisterControlChangeNotify`
 /// The UnregisterControlChangeNotify method deletes the registration of a client's notification callback interface that the client registered in a previous call to the IAudioEndpointVolume::RegisterControlChangeNotify method.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-unregistercontrolchangenotify>
-pub fn IAudioEndpointVolume::unregister_control_change_notify(self : IAudioEndpointVolume, p_notify : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::unregister_control_change_notify(
+  self : IAudioEndpointVolume,
+  p_notify : UInt64,
+) -> Int32 {
   self.0.call1(4, p_notify)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::UnregisterControlChangeNotify`.
-pub fn IAudioEndpointVolume::unregister_control_change_notify_checked(self : IAudioEndpointVolume, p_notify : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::unregister_control_change_notify_checked(
+  self : IAudioEndpointVolume,
+  p_notify : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.unregister_control_change_notify(p_notify))
 }
 
@@ -180,13 +213,18 @@ pub fn IAudioEndpointVolume::unregister_control_change_notify_checked(self : IAu
 /// vtable[5]: `IAudioEndpointVolume::GetChannelCount`
 /// The GetChannelCount method gets a count of the channels in the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-getchannelcount>
-pub fn IAudioEndpointVolume::get_channel_count(self : IAudioEndpointVolume, pn_channel_count : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::get_channel_count(
+  self : IAudioEndpointVolume,
+  pn_channel_count : UInt64,
+) -> Int32 {
   self.0.call1(5, pn_channel_count)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetChannelCount`.
-pub fn IAudioEndpointVolume::get_channel_count_checked(self : IAudioEndpointVolume) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::get_channel_count_checked(
+  self : IAudioEndpointVolume,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_channel_count(w_out_0))
@@ -197,41 +235,88 @@ pub fn IAudioEndpointVolume::get_channel_count_checked(self : IAudioEndpointVolu
 /// vtable[6]: `IAudioEndpointVolume::SetMasterVolumeLevel`
 /// The SetMasterVolumeLevel method sets the master volume level, in decibels, of the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-setmastervolumelevel>
-pub fn IAudioEndpointVolume::set_master_volume_level(self : IAudioEndpointVolume, f_level_db : Float, pguid_event_context : UInt64) -> Int32 {
-  self.0.callf_i64(6, @Win32Runtime.f32_arg(f_level_db), pguid_event_context, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+pub fn IAudioEndpointVolume::set_master_volume_level(
+  self : IAudioEndpointVolume,
+  f_level_db : Float,
+  pguid_event_context : UInt64,
+) -> Int32 {
+  self.0
+  .callf_i64(
+    6,
+    @Win32Runtime.f32_arg(f_level_db),
+    pguid_event_context,
+    0UL,
+    0UL,
+    0UL,
+    0UL,
+    1,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::SetMasterVolumeLevel`.
-pub fn IAudioEndpointVolume::set_master_volume_level_checked(self : IAudioEndpointVolume, f_level_db : Float, pguid_event_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_master_volume_level(f_level_db, pguid_event_context))
+pub fn IAudioEndpointVolume::set_master_volume_level_checked(
+  self : IAudioEndpointVolume,
+  f_level_db : Float,
+  pguid_event_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_master_volume_level(f_level_db, pguid_event_context),
+  )
 }
 
 ///|
 /// vtable[7]: `IAudioEndpointVolume::SetMasterVolumeLevelScalar`
 /// The SetMasterVolumeLevelScalar method sets the master volume level of the audio stream that enters or leaves the audio endpoint device. The volume level is expressed as a normalized, audio-tapered value in the range from 0.0 to 1.0.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-setmastervolumelevelscalar>
-pub fn IAudioEndpointVolume::set_master_volume_level_scalar(self : IAudioEndpointVolume, f_level : Float, pguid_event_context : UInt64) -> Int32 {
-  self.0.callf_i64(7, @Win32Runtime.f32_arg(f_level), pguid_event_context, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+pub fn IAudioEndpointVolume::set_master_volume_level_scalar(
+  self : IAudioEndpointVolume,
+  f_level : Float,
+  pguid_event_context : UInt64,
+) -> Int32 {
+  self.0
+  .callf_i64(
+    7,
+    @Win32Runtime.f32_arg(f_level),
+    pguid_event_context,
+    0UL,
+    0UL,
+    0UL,
+    0UL,
+    1,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::SetMasterVolumeLevelScalar`.
-pub fn IAudioEndpointVolume::set_master_volume_level_scalar_checked(self : IAudioEndpointVolume, f_level : Float, pguid_event_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_master_volume_level_scalar(f_level, pguid_event_context))
+pub fn IAudioEndpointVolume::set_master_volume_level_scalar_checked(
+  self : IAudioEndpointVolume,
+  f_level : Float,
+  pguid_event_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_master_volume_level_scalar(f_level, pguid_event_context),
+  )
 }
 
 ///|
 /// vtable[8]: `IAudioEndpointVolume::GetMasterVolumeLevel`
 /// The GetMasterVolumeLevel method gets the master volume level, in decibels, of the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-getmastervolumelevel>
-pub fn IAudioEndpointVolume::get_master_volume_level(self : IAudioEndpointVolume, pf_level_db : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::get_master_volume_level(
+  self : IAudioEndpointVolume,
+  pf_level_db : UInt64,
+) -> Int32 {
   self.0.call1(8, pf_level_db)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetMasterVolumeLevel`.
-pub fn IAudioEndpointVolume::get_master_volume_level_checked(self : IAudioEndpointVolume) -> Float raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::get_master_volume_level_checked(
+  self : IAudioEndpointVolume,
+) -> Float raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_master_volume_level(w_out_0))
@@ -242,13 +327,18 @@ pub fn IAudioEndpointVolume::get_master_volume_level_checked(self : IAudioEndpoi
 /// vtable[9]: `IAudioEndpointVolume::GetMasterVolumeLevelScalar`
 /// The GetMasterVolumeLevelScalar method gets the master volume level of the audio stream that enters or leaves the audio endpoint device. The volume level is expressed as a normalized, audio-tapered value in the range from 0.0 to 1.0.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-getmastervolumelevelscalar>
-pub fn IAudioEndpointVolume::get_master_volume_level_scalar(self : IAudioEndpointVolume, pf_level : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::get_master_volume_level_scalar(
+  self : IAudioEndpointVolume,
+  pf_level : UInt64,
+) -> Int32 {
   self.0.call1(9, pf_level)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetMasterVolumeLevelScalar`.
-pub fn IAudioEndpointVolume::get_master_volume_level_scalar_checked(self : IAudioEndpointVolume) -> Float raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::get_master_volume_level_scalar_checked(
+  self : IAudioEndpointVolume,
+) -> Float raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_master_volume_level_scalar(w_out_0))
@@ -259,41 +349,96 @@ pub fn IAudioEndpointVolume::get_master_volume_level_scalar_checked(self : IAudi
 /// vtable[10]: `IAudioEndpointVolume::SetChannelVolumeLevel`
 /// The SetChannelVolumeLevel method sets the volume level, in decibels, of the specified channel of the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-setchannelvolumelevel>
-pub fn IAudioEndpointVolume::set_channel_volume_level(self : IAudioEndpointVolume, n_channel : UInt32, f_level_db : Float, pguid_event_context : UInt64) -> Int32 {
-  self.0.callf_i64(10, n_channel.to_uint64(), @Win32Runtime.f32_arg(f_level_db), pguid_event_context, 0UL, 0UL, 0UL, 2).to_int()
+pub fn IAudioEndpointVolume::set_channel_volume_level(
+  self : IAudioEndpointVolume,
+  n_channel : UInt32,
+  f_level_db : Float,
+  pguid_event_context : UInt64,
+) -> Int32 {
+  self.0
+  .callf_i64(
+    10,
+    n_channel.to_uint64(),
+    @Win32Runtime.f32_arg(f_level_db),
+    pguid_event_context,
+    0UL,
+    0UL,
+    0UL,
+    2,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::SetChannelVolumeLevel`.
-pub fn IAudioEndpointVolume::set_channel_volume_level_checked(self : IAudioEndpointVolume, n_channel : UInt32, f_level_db : Float, pguid_event_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_channel_volume_level(n_channel, f_level_db, pguid_event_context))
+pub fn IAudioEndpointVolume::set_channel_volume_level_checked(
+  self : IAudioEndpointVolume,
+  n_channel : UInt32,
+  f_level_db : Float,
+  pguid_event_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_channel_volume_level(n_channel, f_level_db, pguid_event_context),
+  )
 }
 
 ///|
 /// vtable[11]: `IAudioEndpointVolume::SetChannelVolumeLevelScalar`
 /// The SetChannelVolumeLevelScalar method sets the normalized, audio-tapered volume level of the specified channel in the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-setchannelvolumelevelscalar>
-pub fn IAudioEndpointVolume::set_channel_volume_level_scalar(self : IAudioEndpointVolume, n_channel : UInt32, f_level : Float, pguid_event_context : UInt64) -> Int32 {
-  self.0.callf_i64(11, n_channel.to_uint64(), @Win32Runtime.f32_arg(f_level), pguid_event_context, 0UL, 0UL, 0UL, 2).to_int()
+pub fn IAudioEndpointVolume::set_channel_volume_level_scalar(
+  self : IAudioEndpointVolume,
+  n_channel : UInt32,
+  f_level : Float,
+  pguid_event_context : UInt64,
+) -> Int32 {
+  self.0
+  .callf_i64(
+    11,
+    n_channel.to_uint64(),
+    @Win32Runtime.f32_arg(f_level),
+    pguid_event_context,
+    0UL,
+    0UL,
+    0UL,
+    2,
+  )
+  .to_int()
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::SetChannelVolumeLevelScalar`.
-pub fn IAudioEndpointVolume::set_channel_volume_level_scalar_checked(self : IAudioEndpointVolume, n_channel : UInt32, f_level : Float, pguid_event_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_channel_volume_level_scalar(n_channel, f_level, pguid_event_context))
+pub fn IAudioEndpointVolume::set_channel_volume_level_scalar_checked(
+  self : IAudioEndpointVolume,
+  n_channel : UInt32,
+  f_level : Float,
+  pguid_event_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_channel_volume_level_scalar(
+      n_channel, f_level, pguid_event_context,
+    ),
+  )
 }
 
 ///|
 /// vtable[12]: `IAudioEndpointVolume::GetChannelVolumeLevel`
 /// The GetChannelVolumeLevel method gets the volume level, in decibels, of the specified channel in the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-getchannelvolumelevel>
-pub fn IAudioEndpointVolume::get_channel_volume_level(self : IAudioEndpointVolume, n_channel : UInt32, pf_level_db : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::get_channel_volume_level(
+  self : IAudioEndpointVolume,
+  n_channel : UInt32,
+  pf_level_db : UInt64,
+) -> Int32 {
   self.0.call2(12, n_channel.to_uint64(), pf_level_db)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetChannelVolumeLevel`.
-pub fn IAudioEndpointVolume::get_channel_volume_level_checked(self : IAudioEndpointVolume, n_channel : UInt32) -> Float raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::get_channel_volume_level_checked(
+  self : IAudioEndpointVolume,
+  n_channel : UInt32,
+) -> Float raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_channel_volume_level(n_channel, w_out_0))
@@ -304,16 +449,25 @@ pub fn IAudioEndpointVolume::get_channel_volume_level_checked(self : IAudioEndpo
 /// vtable[13]: `IAudioEndpointVolume::GetChannelVolumeLevelScalar`
 /// The GetChannelVolumeLevelScalar method gets the normalized, audio-tapered volume level of the specified channel of the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-getchannelvolumelevelscalar>
-pub fn IAudioEndpointVolume::get_channel_volume_level_scalar(self : IAudioEndpointVolume, n_channel : UInt32, pf_level : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::get_channel_volume_level_scalar(
+  self : IAudioEndpointVolume,
+  n_channel : UInt32,
+  pf_level : UInt64,
+) -> Int32 {
   self.0.call2(13, n_channel.to_uint64(), pf_level)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetChannelVolumeLevelScalar`.
-pub fn IAudioEndpointVolume::get_channel_volume_level_scalar_checked(self : IAudioEndpointVolume, n_channel : UInt32) -> Float raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::get_channel_volume_level_scalar_checked(
+  self : IAudioEndpointVolume,
+  n_channel : UInt32,
+) -> Float raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
-  @Win32Runtime.check_hresult(self.get_channel_volume_level_scalar(n_channel, w_out_0))
+  @Win32Runtime.check_hresult(
+    self.get_channel_volume_level_scalar(n_channel, w_out_0),
+  )
   @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
@@ -321,63 +475,97 @@ pub fn IAudioEndpointVolume::get_channel_volume_level_scalar_checked(self : IAud
 /// vtable[14]: `IAudioEndpointVolume::SetMute`
 /// The SetMute method sets the muting state of the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-setmute>
-pub fn IAudioEndpointVolume::set_mute(self : IAudioEndpointVolume, b_mute : Int32, pguid_event_context : UInt64) -> Int32 {
-  self.0.call2(14, b_mute.to_int64().reinterpret_as_uint64(), pguid_event_context)
+pub fn IAudioEndpointVolume::set_mute(
+  self : IAudioEndpointVolume,
+  b_mute : Int32,
+  pguid_event_context : UInt64,
+) -> Int32 {
+  self.0.call2(
+    14,
+    b_mute.to_int64().reinterpret_as_uint64(),
+    pguid_event_context,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::SetMute`.
-pub fn IAudioEndpointVolume::set_mute_checked(self : IAudioEndpointVolume, b_mute : Bool, pguid_event_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_mute(if b_mute { 1 } else { 0 }, pguid_event_context))
+pub fn IAudioEndpointVolume::set_mute_checked(
+  self : IAudioEndpointVolume,
+  b_mute : Bool,
+  pguid_event_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(
+    self.set_mute(if b_mute { 1 } else { 0 }, pguid_event_context),
+  )
 }
 
 ///|
 /// vtable[15]: `IAudioEndpointVolume::GetMute`
 /// The GetMute method gets the muting state of the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-getmute>
-pub fn IAudioEndpointVolume::get_mute(self : IAudioEndpointVolume, pb_mute : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::get_mute(
+  self : IAudioEndpointVolume,
+  pb_mute : UInt64,
+) -> Int32 {
   self.0.call1(15, pb_mute)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetMute`.
-pub fn IAudioEndpointVolume::get_mute_checked(self : IAudioEndpointVolume) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::get_mute_checked(
+  self : IAudioEndpointVolume,
+) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.get_mute(w_out_0))
-  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
+  @Win32Runtime.com_out_slot_read_i32(w_out_0) != 0
 }
 
 ///|
 /// vtable[16]: `IAudioEndpointVolume::GetVolumeStepInfo`
 /// The GetVolumeStepInfo method gets information about the current step in the volume range.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-getvolumestepinfo>
-pub fn IAudioEndpointVolume::get_volume_step_info(self : IAudioEndpointVolume, pn_step : UInt64, pn_step_count : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::get_volume_step_info(
+  self : IAudioEndpointVolume,
+  pn_step : UInt64,
+  pn_step_count : UInt64,
+) -> Int32 {
   self.0.call2(16, pn_step, pn_step_count)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetVolumeStepInfo`.
-pub fn IAudioEndpointVolume::get_volume_step_info_checked(self : IAudioEndpointVolume) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::get_volume_step_info_checked(
+  self : IAudioEndpointVolume,
+) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_1)
   @Win32Runtime.check_hresult(self.get_volume_step_info(w_out_0, w_out_1))
-  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
+  (
+    @Win32Runtime.com_out_slot_read_u32(w_out_0),
+    @Win32Runtime.com_out_slot_read_u32(w_out_1),
+  )
 }
 
 ///|
 /// vtable[17]: `IAudioEndpointVolume::VolumeStepUp`
 /// The VolumeStepUp method increments, by one step, the volume level of the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-volumestepup>
-pub fn IAudioEndpointVolume::volume_step_up(self : IAudioEndpointVolume, pguid_event_context : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::volume_step_up(
+  self : IAudioEndpointVolume,
+  pguid_event_context : UInt64,
+) -> Int32 {
   self.0.call1(17, pguid_event_context)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::VolumeStepUp`.
-pub fn IAudioEndpointVolume::volume_step_up_checked(self : IAudioEndpointVolume, pguid_event_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::volume_step_up_checked(
+  self : IAudioEndpointVolume,
+  pguid_event_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.volume_step_up(pguid_event_context))
 }
 
@@ -385,13 +573,19 @@ pub fn IAudioEndpointVolume::volume_step_up_checked(self : IAudioEndpointVolume,
 /// vtable[18]: `IAudioEndpointVolume::VolumeStepDown`
 /// The VolumeStepDown method decrements, by one step, the volume level of the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-volumestepdown>
-pub fn IAudioEndpointVolume::volume_step_down(self : IAudioEndpointVolume, pguid_event_context : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::volume_step_down(
+  self : IAudioEndpointVolume,
+  pguid_event_context : UInt64,
+) -> Int32 {
   self.0.call1(18, pguid_event_context)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::VolumeStepDown`.
-pub fn IAudioEndpointVolume::volume_step_down_checked(self : IAudioEndpointVolume, pguid_event_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::volume_step_down_checked(
+  self : IAudioEndpointVolume,
+  pguid_event_context : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.volume_step_down(pguid_event_context))
 }
 
@@ -399,13 +593,18 @@ pub fn IAudioEndpointVolume::volume_step_down_checked(self : IAudioEndpointVolum
 /// vtable[19]: `IAudioEndpointVolume::QueryHardwareSupport`
 /// The QueryHardwareSupport method queries the audio endpoint device for its hardware-supported functions. (IAudioEndpointVolume.QueryHardwareSupport)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-queryhardwaresupport>
-pub fn IAudioEndpointVolume::query_hardware_support(self : IAudioEndpointVolume, pdw_hardware_support_mask : UInt64) -> Int32 {
+pub fn IAudioEndpointVolume::query_hardware_support(
+  self : IAudioEndpointVolume,
+  pdw_hardware_support_mask : UInt64,
+) -> Int32 {
   self.0.call1(19, pdw_hardware_support_mask)
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::QueryHardwareSupport`.
-pub fn IAudioEndpointVolume::query_hardware_support_checked(self : IAudioEndpointVolume) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::query_hardware_support_checked(
+  self : IAudioEndpointVolume,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.query_hardware_support(w_out_0))
@@ -416,13 +615,22 @@ pub fn IAudioEndpointVolume::query_hardware_support_checked(self : IAudioEndpoin
 /// vtable[20]: `IAudioEndpointVolume::GetVolumeRange`
 /// The GetVolumeRange method gets the volume range, in decibels, of the audio stream that enters or leaves the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nf-endpointvolume-iaudioendpointvolume-getvolumerange>
-pub fn IAudioEndpointVolume::get_volume_range(self : IAudioEndpointVolume, pfl_volume_mind_b : UInt64, pfl_volume_maxd_b : UInt64, pfl_volume_incrementd_b : UInt64) -> Int32 {
-  self.0.call3(20, pfl_volume_mind_b, pfl_volume_maxd_b, pfl_volume_incrementd_b)
+pub fn IAudioEndpointVolume::get_volume_range(
+  self : IAudioEndpointVolume,
+  pfl_volume_mind_b : UInt64,
+  pfl_volume_maxd_b : UInt64,
+  pfl_volume_incrementd_b : UInt64,
+) -> Int32 {
+  self.0.call3(
+    20, pfl_volume_mind_b, pfl_volume_maxd_b, pfl_volume_incrementd_b,
+  )
 }
 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetVolumeRange`.
-pub fn IAudioEndpointVolume::get_volume_range_checked(self : IAudioEndpointVolume) -> (Float, Float, Float) raise @Win32Runtime.Win32Failure {
+pub fn IAudioEndpointVolume::get_volume_range_checked(
+  self : IAudioEndpointVolume,
+) -> (Float, Float, Float) raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = @Win32Runtime.com_out_slot_alloc()
@@ -430,9 +638,12 @@ pub fn IAudioEndpointVolume::get_volume_range_checked(self : IAudioEndpointVolum
   let w_out_2 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_2)
   @Win32Runtime.check_hresult(self.get_volume_range(w_out_0, w_out_1, w_out_2))
-  (@Win32Runtime.com_out_slot_read_f32(w_out_0), @Win32Runtime.com_out_slot_read_f32(w_out_1), @Win32Runtime.com_out_slot_read_f32(w_out_2))
+  (
+    @Win32Runtime.com_out_slot_read_f32(w_out_0),
+    @Win32Runtime.com_out_slot_read_f32(w_out_1),
+    @Win32Runtime.com_out_slot_read_f32(w_out_2),
+  )
 }
 
 ///|
 pub extend IAudioEndpointVolume with @Win32Runtime.AsComPtr::{tap}
-

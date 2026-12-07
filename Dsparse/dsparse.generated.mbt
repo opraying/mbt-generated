@@ -16,7 +16,17 @@ pub const WIN32_PACKAGE : String = "Dsparse"
 /// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_instance_port`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn ds_crack_spn2w(psz_spn : UInt64, c_spn : UInt32, pc_service_class : UInt64, service_class : UInt64, pc_service_name : UInt64, service_name : UInt64, pc_instance_name : UInt64, instance_name : UInt64, p_instance_port : UInt64) -> UInt32 = "DsCrackSpn2W"
+pub extern "C" fn ds_crack_spn2w(
+  psz_spn : UInt64,
+  c_spn : UInt32,
+  pc_service_class : UInt64,
+  service_class : UInt64,
+  pc_service_name : UInt64,
+  service_name : UInt64,
+  pc_instance_name : UInt64,
+  instance_name : UInt64,
+  p_instance_port : UInt64,
+) -> UInt32 = "DsCrackSpn2W"
 
 ///|
 /// Win32 API `DsCrackSpn3W` (`DSPARSE.dll`).
@@ -32,7 +42,19 @@ pub extern "C" fn ds_crack_spn2w(psz_spn : UInt64, c_spn : UInt32, pc_service_cl
 /// - `realm_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(pc_host_name, pc_instance_name, pc_domain_name, pc_realm_name)
-pub extern "C" fn ds_crack_spn3w(psz_spn : UInt64, c_spn : UInt32, pc_host_name : Bytes, host_name : UInt64, pc_instance_name : Bytes, instance_name : UInt64, p_port_number : UInt64, pc_domain_name : Bytes, domain_name : UInt64, pc_realm_name : Bytes, realm_name : UInt64) -> UInt32 = "DsCrackSpn3W"
+pub extern "C" fn ds_crack_spn3w(
+  psz_spn : UInt64,
+  c_spn : UInt32,
+  pc_host_name : Bytes,
+  host_name : UInt64,
+  pc_instance_name : Bytes,
+  instance_name : UInt64,
+  p_port_number : UInt64,
+  pc_domain_name : Bytes,
+  domain_name : UInt64,
+  pc_realm_name : Bytes,
+  realm_name : UInt64,
+) -> UInt32 = "DsCrackSpn3W"
 
 ///|
 /// Win32 API `DsCrackSpn4W` (`DSPARSE.dll`).
@@ -49,7 +71,20 @@ pub extern "C" fn ds_crack_spn3w(psz_spn : UInt64, c_spn : UInt32, pc_host_name 
 /// - `realm_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(pc_host_name, pc_instance_name, pc_port_name, pc_domain_name, pc_realm_name)
-pub extern "C" fn ds_crack_spn4w(psz_spn : UInt64, c_spn : UInt32, pc_host_name : Bytes, host_name : UInt64, pc_instance_name : Bytes, instance_name : UInt64, pc_port_name : Bytes, port_name : UInt64, pc_domain_name : Bytes, domain_name : UInt64, pc_realm_name : Bytes, realm_name : UInt64) -> UInt32 = "DsCrackSpn4W"
+pub extern "C" fn ds_crack_spn4w(
+  psz_spn : UInt64,
+  c_spn : UInt32,
+  pc_host_name : Bytes,
+  host_name : UInt64,
+  pc_instance_name : Bytes,
+  instance_name : UInt64,
+  pc_port_name : Bytes,
+  port_name : UInt64,
+  pc_domain_name : Bytes,
+  domain_name : UInt64,
+  pc_realm_name : Bytes,
+  realm_name : UInt64,
+) -> UInt32 = "DsCrackSpn4W"
 
 ///|
 /// Win32 API `DsCrackSpnW` (`DSPARSE.dll`).
@@ -64,7 +99,16 @@ pub extern "C" fn ds_crack_spn4w(psz_spn : UInt64, c_spn : UInt32, pc_host_name 
 /// - `p_instance_port`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dscrackspnw>
 #cfg(platform="windows")
-pub extern "C" fn ds_crack_spn_w(psz_spn : UInt64, pc_service_class : UInt64, service_class : UInt64, pc_service_name : UInt64, service_name : UInt64, pc_instance_name : UInt64, instance_name : UInt64, p_instance_port : UInt64) -> UInt32 = "DsCrackSpnW"
+pub extern "C" fn ds_crack_spn_w(
+  psz_spn : UInt64,
+  pc_service_class : UInt64,
+  service_class : UInt64,
+  pc_service_name : UInt64,
+  service_name : UInt64,
+  pc_instance_name : UInt64,
+  instance_name : UInt64,
+  p_instance_port : UInt64,
+) -> UInt32 = "DsCrackSpnW"
 
 ///|
 /// Win32 API `DsCrackUnquotedMangledRdnW` (`DSPARSE.dll`).
@@ -74,7 +118,12 @@ pub extern "C" fn ds_crack_spn_w(psz_spn : UInt64, pc_service_class : UInt64, se
 /// - `pe_ds_mangle_for`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dscrackunquotedmangledrdnw>
 #cfg(platform="windows")
-pub extern "C" fn ds_crack_unquoted_mangled_rdn_w(psz_rdn : UInt64, cch_rdn : UInt32, p_guid : UInt64, pe_ds_mangle_for : UInt64) -> Int32 = "DsCrackUnquotedMangledRdnW"
+pub extern "C" fn ds_crack_unquoted_mangled_rdn_w(
+  psz_rdn : UInt64,
+  cch_rdn : UInt32,
+  p_guid : UInt64,
+  pe_ds_mangle_for : UInt64,
+) -> Int32 = "DsCrackUnquotedMangledRdnW"
 
 ///|
 /// Win32 API `DsGetRdnW` (`DSPARSE.dll`).
@@ -88,7 +137,14 @@ pub extern "C" fn ds_crack_unquoted_mangled_rdn_w(psz_rdn : UInt64, cch_rdn : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsgetrdnw>
 #cfg(platform="windows")
 #borrow(pp_dn, pc_dn, pp_key, pc_key, pp_val, pc_val)
-pub extern "C" fn ds_get_rdn_w(pp_dn : Bytes, pc_dn : Bytes, pp_key : Bytes, pc_key : Bytes, pp_val : Bytes, pc_val : Bytes) -> UInt32 = "DsGetRdnW"
+pub extern "C" fn ds_get_rdn_w(
+  pp_dn : Bytes,
+  pc_dn : Bytes,
+  pp_key : Bytes,
+  pc_key : Bytes,
+  pp_val : Bytes,
+  pc_val : Bytes,
+) -> UInt32 = "DsGetRdnW"
 
 ///|
 /// Win32 API `DsIsMangledDnW` (`DSPARSE.dll`).
@@ -96,7 +152,10 @@ pub extern "C" fn ds_get_rdn_w(pp_dn : Bytes, pc_dn : Bytes, pp_key : Bytes, pc_
 /// - `psz_dn`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsismangleddnw>
 #cfg(platform="windows")
-pub extern "C" fn ds_is_mangled_dn_w(psz_dn : UInt64, e_ds_mangle_for : Int32) -> Int32 = "DsIsMangledDnW"
+pub extern "C" fn ds_is_mangled_dn_w(
+  psz_dn : UInt64,
+  e_ds_mangle_for : Int32,
+) -> Int32 = "DsIsMangledDnW"
 
 ///|
 /// Win32 API `DsIsMangledRdnValueW` (`DSPARSE.dll`).
@@ -104,7 +163,11 @@ pub extern "C" fn ds_is_mangled_dn_w(psz_dn : UInt64, e_ds_mangle_for : Int32) -
 /// - `psz_rdn`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsismangledrdnvaluew>
 #cfg(platform="windows")
-pub extern "C" fn ds_is_mangled_rdn_value_w(psz_rdn : UInt64, c_rdn : UInt32, e_ds_mangle_for_desired : Int32) -> Int32 = "DsIsMangledRdnValueW"
+pub extern "C" fn ds_is_mangled_rdn_value_w(
+  psz_rdn : UInt64,
+  c_rdn : UInt32,
+  e_ds_mangle_for_desired : Int32,
+) -> Int32 = "DsIsMangledRdnValueW"
 
 ///|
 /// Win32 API `DsMakeSpnW` (`DSPARSE.dll`).
@@ -118,7 +181,15 @@ pub extern "C" fn ds_is_mangled_rdn_value_w(psz_rdn : UInt64, c_rdn : UInt32, e_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsmakespnw>
 #cfg(platform="windows")
 #borrow(pc_spn_length)
-pub extern "C" fn ds_make_spn_w(service_class : UInt64, service_name : UInt64, instance_name : UInt64, instance_port : UInt16, referrer : UInt64, pc_spn_length : Bytes, psz_spn : UInt64) -> UInt32 = "DsMakeSpnW"
+pub extern "C" fn ds_make_spn_w(
+  service_class : UInt64,
+  service_name : UInt64,
+  instance_name : UInt64,
+  instance_port : UInt16,
+  referrer : UInt64,
+  pc_spn_length : Bytes,
+  psz_spn : UInt64,
+) -> UInt32 = "DsMakeSpnW"
 
 ///|
 /// Win32 API `DsQuoteRdnValueW` (`DSPARSE.dll`).
@@ -129,7 +200,12 @@ pub extern "C" fn ds_make_spn_w(service_class : UInt64, service_name : UInt64, i
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsquoterdnvaluew>
 #cfg(platform="windows")
 #borrow(pc_quoted_rdn_value_length)
-pub extern "C" fn ds_quote_rdn_value_w(c_unquoted_rdn_value_length : UInt32, ps_unquoted_rdn_value : UInt64, pc_quoted_rdn_value_length : Bytes, ps_quoted_rdn_value : UInt64) -> UInt32 = "DsQuoteRdnValueW"
+pub extern "C" fn ds_quote_rdn_value_w(
+  c_unquoted_rdn_value_length : UInt32,
+  ps_unquoted_rdn_value : UInt64,
+  pc_quoted_rdn_value_length : Bytes,
+  ps_quoted_rdn_value : UInt64,
+) -> UInt32 = "DsQuoteRdnValueW"
 
 ///|
 /// Win32 API `DsUnquoteRdnValueW` (`DSPARSE.dll`).
@@ -140,7 +216,12 @@ pub extern "C" fn ds_quote_rdn_value_w(c_unquoted_rdn_value_length : UInt32, ps_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsunquoterdnvaluew>
 #cfg(platform="windows")
 #borrow(pc_unquoted_rdn_value_length)
-pub extern "C" fn ds_unquote_rdn_value_w(c_quoted_rdn_value_length : UInt32, ps_quoted_rdn_value : UInt64, pc_unquoted_rdn_value_length : Bytes, ps_unquoted_rdn_value : UInt64) -> UInt32 = "DsUnquoteRdnValueW"
+pub extern "C" fn ds_unquote_rdn_value_w(
+  c_quoted_rdn_value_length : UInt32,
+  ps_quoted_rdn_value : UInt64,
+  pc_unquoted_rdn_value_length : Bytes,
+  ps_unquoted_rdn_value : UInt64,
+) -> UInt32 = "DsUnquoteRdnValueW"
 
 ///|
 /// `DsCrackUnquotedMangledRdnW` (`DSPARSE.dll`), idiomatic form of the raw `ds_crack_unquoted_mangled_rdn_w`.
@@ -149,18 +230,36 @@ pub extern "C" fn ds_unquote_rdn_value_w(c_quoted_rdn_value_length : UInt32, ps_
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dscrackunquotedmangledrdnw>
 #cfg(platform="windows")
-pub fn ds_crack_unquoted_mangled_rdn(rdn : String, cch_rdn : UInt32, guid? : UInt64 = 0UL) -> Int32? {
+pub fn ds_crack_unquoted_mangled_rdn(
+  rdn : String,
+  cch_rdn : UInt32,
+  guid~ : UInt64 = 0UL,
+) -> Int32? {
   let rdn_w = @Win32Runtime.to_wide_cstr(rdn)
   defer @Win32Runtime.keep_alive(rdn_w)
   let pe_ds_mangle_for_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(pe_ds_mangle_for_out)
-  let ok = ds_crack_unquoted_mangled_rdn_w(@Win32Runtime.wide_cstr_ptr(rdn_w), cch_rdn, guid, @Win32Runtime.fixed_bytes_ptr(pe_ds_mangle_for_out)) != 0
-  if ok { Some(@Win32Runtime.read_i32_le_fixed(pe_ds_mangle_for_out, 0)) } else { None }
+  let ok = ds_crack_unquoted_mangled_rdn_w(
+      @Win32Runtime.wide_cstr_ptr(rdn_w),
+      cch_rdn,
+      guid,
+      @Win32Runtime.fixed_bytes_ptr(pe_ds_mangle_for_out),
+    ) !=
+    0
+  if ok {
+    Some(@Win32Runtime.read_i32_le_fixed(pe_ds_mangle_for_out, 0))
+  } else {
+    None
+  }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_crack_unquoted_mangled_rdn(rdn : String, cch_rdn : UInt32, guid? : UInt64 = 0UL) -> Int32? {
+pub fn ds_crack_unquoted_mangled_rdn(
+  rdn : String,
+  cch_rdn : UInt32,
+  guid~ : UInt64 = 0UL,
+) -> Int32? {
   ignore(rdn)
   ignore(cch_rdn)
   ignore(guid)
@@ -173,7 +272,15 @@ pub fn ds_crack_unquoted_mangled_rdn(rdn : String, cch_rdn : UInt32, guid? : UIn
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsmakespnw>
 #cfg(platform="windows")
-pub fn ds_make_spn(service_class : String, service_name : String, instance_port : UInt16, spn_length : Bytes, instance_name? : String, referrer? : String, spn? : FixedArray[Byte]) -> UInt32 {
+pub fn ds_make_spn(
+  service_class : String,
+  service_name : String,
+  instance_port : UInt16,
+  spn_length : Bytes,
+  instance_name? : String,
+  referrer? : String,
+  spn? : FixedArray[Byte],
+) -> UInt32 {
   let service_class_w = @Win32Runtime.to_wide_cstr(service_class)
   defer @Win32Runtime.keep_alive(service_class_w)
   let service_name_w = @Win32Runtime.to_wide_cstr(service_name)
@@ -183,12 +290,28 @@ pub fn ds_make_spn(service_class : String, service_name : String, instance_port 
   let referrer_w = referrer.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(referrer_w)
   defer @Win32Runtime.keep_alive_fixed_opt(spn)
-  ds_make_spn_w(@Win32Runtime.wide_cstr_ptr(service_class_w), @Win32Runtime.wide_cstr_ptr(service_name_w), @Win32Runtime.wide_cstr_ptr_opt(instance_name_w), instance_port, @Win32Runtime.wide_cstr_ptr_opt(referrer_w), spn_length, @Win32Runtime.fixed_bytes_ptr_opt(spn))
+  ds_make_spn_w(
+    @Win32Runtime.wide_cstr_ptr(service_class_w),
+    @Win32Runtime.wide_cstr_ptr(service_name_w),
+    @Win32Runtime.wide_cstr_ptr_opt(instance_name_w),
+    instance_port,
+    @Win32Runtime.wide_cstr_ptr_opt(referrer_w),
+    spn_length,
+    @Win32Runtime.fixed_bytes_ptr_opt(spn),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_make_spn(service_class : String, service_name : String, instance_port : UInt16, spn_length : Bytes, instance_name? : String, referrer? : String, spn? : FixedArray[Byte]) -> UInt32 {
+pub fn ds_make_spn(
+  service_class : String,
+  service_name : String,
+  instance_port : UInt16,
+  spn_length : Bytes,
+  instance_name? : String,
+  referrer? : String,
+  spn? : FixedArray[Byte],
+) -> UInt32 {
   ignore(service_class)
   ignore(service_name)
   ignore(instance_name)
@@ -205,16 +328,33 @@ pub fn ds_make_spn(service_class : String, service_name : String, instance_port 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsquoterdnvaluew>
 #cfg(platform="windows")
-pub fn ds_quote_rdn_value(c_unquoted_rdn_value_length : UInt32, ps_unquoted_rdn_value : String, quoted_rdn_value_length : Bytes, ps_quoted_rdn_value : FixedArray[Byte]) -> UInt32 {
-  let ps_unquoted_rdn_value_w = @Win32Runtime.to_wide_cstr(ps_unquoted_rdn_value)
+pub fn ds_quote_rdn_value(
+  c_unquoted_rdn_value_length : UInt32,
+  ps_unquoted_rdn_value : String,
+  quoted_rdn_value_length : Bytes,
+  ps_quoted_rdn_value : FixedArray[Byte],
+) -> UInt32 {
+  let ps_unquoted_rdn_value_w = @Win32Runtime.to_wide_cstr(
+    ps_unquoted_rdn_value,
+  )
   defer @Win32Runtime.keep_alive(ps_unquoted_rdn_value_w)
   defer @Win32Runtime.keep_alive_fixed(ps_quoted_rdn_value)
-  ds_quote_rdn_value_w(c_unquoted_rdn_value_length, @Win32Runtime.wide_cstr_ptr(ps_unquoted_rdn_value_w), quoted_rdn_value_length, @Win32Runtime.fixed_bytes_ptr(ps_quoted_rdn_value))
+  ds_quote_rdn_value_w(
+    c_unquoted_rdn_value_length,
+    @Win32Runtime.wide_cstr_ptr(ps_unquoted_rdn_value_w),
+    quoted_rdn_value_length,
+    @Win32Runtime.fixed_bytes_ptr(ps_quoted_rdn_value),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_quote_rdn_value(c_unquoted_rdn_value_length : UInt32, ps_unquoted_rdn_value : String, quoted_rdn_value_length : Bytes, ps_quoted_rdn_value : FixedArray[Byte]) -> UInt32 {
+pub fn ds_quote_rdn_value(
+  c_unquoted_rdn_value_length : UInt32,
+  ps_unquoted_rdn_value : String,
+  quoted_rdn_value_length : Bytes,
+  ps_quoted_rdn_value : FixedArray[Byte],
+) -> UInt32 {
   ignore(c_unquoted_rdn_value_length)
   ignore(ps_unquoted_rdn_value)
   ignore(quoted_rdn_value_length)
@@ -228,20 +368,34 @@ pub fn ds_quote_rdn_value(c_unquoted_rdn_value_length : UInt32, ps_unquoted_rdn_
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsunquoterdnvaluew>
 #cfg(platform="windows")
-pub fn ds_unquote_rdn_value(c_quoted_rdn_value_length : UInt32, ps_quoted_rdn_value : String, unquoted_rdn_value_length : Bytes, ps_unquoted_rdn_value : FixedArray[Byte]) -> UInt32 {
+pub fn ds_unquote_rdn_value(
+  c_quoted_rdn_value_length : UInt32,
+  ps_quoted_rdn_value : String,
+  unquoted_rdn_value_length : Bytes,
+  ps_unquoted_rdn_value : FixedArray[Byte],
+) -> UInt32 {
   let ps_quoted_rdn_value_w = @Win32Runtime.to_wide_cstr(ps_quoted_rdn_value)
   defer @Win32Runtime.keep_alive(ps_quoted_rdn_value_w)
   defer @Win32Runtime.keep_alive_fixed(ps_unquoted_rdn_value)
-  ds_unquote_rdn_value_w(c_quoted_rdn_value_length, @Win32Runtime.wide_cstr_ptr(ps_quoted_rdn_value_w), unquoted_rdn_value_length, @Win32Runtime.fixed_bytes_ptr(ps_unquoted_rdn_value))
+  ds_unquote_rdn_value_w(
+    c_quoted_rdn_value_length,
+    @Win32Runtime.wide_cstr_ptr(ps_quoted_rdn_value_w),
+    unquoted_rdn_value_length,
+    @Win32Runtime.fixed_bytes_ptr(ps_unquoted_rdn_value),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_unquote_rdn_value(c_quoted_rdn_value_length : UInt32, ps_quoted_rdn_value : String, unquoted_rdn_value_length : Bytes, ps_unquoted_rdn_value : FixedArray[Byte]) -> UInt32 {
+pub fn ds_unquote_rdn_value(
+  c_quoted_rdn_value_length : UInt32,
+  ps_quoted_rdn_value : String,
+  unquoted_rdn_value_length : Bytes,
+  ps_unquoted_rdn_value : FixedArray[Byte],
+) -> UInt32 {
   ignore(c_quoted_rdn_value_length)
   ignore(ps_quoted_rdn_value)
   ignore(unquoted_rdn_value_length)
   ignore(ps_unquoted_rdn_value)
   0U
 }
-
