@@ -1,87 +1,134 @@
+///|
 /// This exception is thrown by an inflater on error conditions.
 /// Docs: <https://developer.android.com/reference/android/view/InflateException>
 /// java: android.view.InflateException
 pub struct InflateException(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for InflateException with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for InflateException with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for InflateException with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for InflateException with fn from_jobject(obj) {
   InflateException(obj)
 }
 
-pub impl @JniRuntime.JavaObject for InflateException with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for InflateException with fn static_class_name() {
   Some(b"android/view/InflateException")
 }
 
-pub impl Eq for InflateException with equal(self, other) {
+///|
+pub impl Eq for InflateException with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for InflateException with hash_combine(self, hasher) {
+///|
+pub impl Hash for InflateException with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for InflateException with output(self, logger) {
+///|
+pub impl Show for InflateException with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend InflateException with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend InflateException with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend InflateException with Eq::{equal, not_equal}
 
+///|
 pub extend InflateException with Hash::{hash_combine, hash}
 
+///|
 pub extend InflateException with Show::{output, to_string}
 
-pub impl @debug.Debug for InflateException with to_repr(self) {
-  @debug.Repr::opaque_("InflateException", @debug.Repr::literal(self.0.to_string()))
+///|
+pub impl @debug.Debug for InflateException with fn to_repr(self) {
+  @debug.Repr::opaque_(
+    "InflateException",
+    @debug.Repr::literal(self.0.to_string()),
+  )
 }
 
+///|
 pub extend InflateException with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsInflateException {
-  as_inflate_exception(Self) -> InflateException
+  fn as_inflate_exception(Self) -> InflateException
 }
 
-pub impl IsInflateException for InflateException with as_inflate_exception(self) {
+///|
+pub impl IsInflateException for InflateException with fn as_inflate_exception(
+  self,
+) {
   self
 }
 
+///|
 pub extend InflateException with IsInflateException::{as_inflate_exception}
 
-pub impl @JavaIo.IsSerializable for InflateException with as_serializable(self) {
+///|
+pub impl @JavaIo.IsSerializable for InflateException with fn as_serializable(
+  self,
+) {
   @JavaIo.Serializable::from_jobject(self.0)
 }
 
+///|
 pub extend InflateException with @JavaIo.IsSerializable::{as_serializable}
 
-pub impl @JavaLang.IsException for InflateException with as_exception(self) {
+///|
+pub impl @JavaLang.IsException for InflateException with fn as_exception(self) {
   @JavaLang.Exception::from_jobject(self.0)
 }
 
+///|
 pub extend InflateException with @JavaLang.IsException::{as_exception}
 
-pub impl @JavaLang.IsObject for InflateException with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for InflateException with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend InflateException with @JavaLang.IsObject::{as_object}
 
-pub impl @JavaLang.IsRuntimeException for InflateException with as_runtime_exception(self) {
+///|
+pub impl @JavaLang.IsRuntimeException for InflateException with fn as_runtime_exception(
+  self,
+) {
   @JavaLang.RuntimeException::from_jobject(self.0)
 }
 
-pub extend InflateException with @JavaLang.IsRuntimeException::{as_runtime_exception}
+///|
+pub extend InflateException with @JavaLang.IsRuntimeException::{
+  as_runtime_exception,
+}
 
-pub impl @JavaLang.IsThrowable for InflateException with as_throwable(self) {
+///|
+pub impl @JavaLang.IsThrowable for InflateException with fn as_throwable(self) {
   @JavaLang.Throwable::from_jobject(self.0)
 }
 
+///|
 pub extend InflateException with @JavaLang.IsThrowable::{as_throwable}
 
-let m_inflate_exception__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/InflateException", b"<init>", b"()V", false)
+///|
+let m_inflate_exception__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/view/InflateException", b"<init>", b"()V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/view/InflateException#InflateException()>
 pub fn InflateException::new() -> InflateException {
   let made = m_inflate_exception__new.invoke_new_0()
@@ -94,9 +141,16 @@ pub fn InflateException::new() -> InflateException {
   }
 }
 
-let m_inflate_exception__new_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/InflateException", b"<init>", b"(Ljava/lang/String;)V", false)
+///|
+let m_inflate_exception__new_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/view/InflateException", b"<init>", b"(Ljava/lang/String;)V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/view/InflateException#InflateException(java.lang.String)>
-pub fn InflateException::new_string(detail_message : String) -> InflateException {
+pub fn InflateException::new_string(
+  detail_message : String,
+) -> InflateException {
   let args = m_inflate_exception__new_string.borrow_args(1)
   args.set_string(0, detail_message)
   let made = m_inflate_exception__new_string.invoke_new(args)
@@ -111,9 +165,18 @@ pub fn InflateException::new_string(detail_message : String) -> InflateException
   }
 }
 
-let m_inflate_exception__new_string_throwable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/InflateException", b"<init>", b"(Ljava/lang/String;Ljava/lang/Throwable;)V", false)
+///|
+let m_inflate_exception__new_string_throwable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/view/InflateException", b"<init>", b"(Ljava/lang/String;Ljava/lang/Throwable;)V",
+  false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/view/InflateException#InflateException(java.lang.String,%20java.lang.Throwable)>
-pub fn[T : @JavaLang.IsThrowable] InflateException::new_string_throwable(detail_message : String, throwable : T) -> InflateException {
+pub fn[T : @JavaLang.IsThrowable] InflateException::new_string_throwable(
+  detail_message : String,
+  throwable : T,
+) -> InflateException {
   let args = m_inflate_exception__new_string_throwable.borrow_args(2)
   args.set_string(0, detail_message)
   let held1 = throwable.as_throwable().as_jobject()
@@ -131,10 +194,19 @@ pub fn[T : @JavaLang.IsThrowable] InflateException::new_string_throwable(detail_
   }
 }
 
-let m_inflate_exception__new_throwable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/InflateException", b"<init>", b"(Ljava/lang/Throwable;)V", false)
+///|
+let m_inflate_exception__new_throwable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/view/InflateException", b"<init>", b"(Ljava/lang/Throwable;)V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/view/InflateException#InflateException(java.lang.Throwable)>
-pub fn[T : @JavaLang.IsThrowable] InflateException::new_throwable(throwable : T) -> InflateException {
-  let made = m_inflate_exception__new_throwable.invoke_new_obj(throwable.as_throwable().as_jobject())
+pub fn[T : @JavaLang.IsThrowable] InflateException::new_throwable(
+  throwable : T,
+) -> InflateException {
+  let made = m_inflate_exception__new_throwable.invoke_new_obj(
+    throwable.as_throwable().as_jobject(),
+  )
   match made {
     Some(obj) => InflateException::from_jobject(obj)
     None => {
@@ -144,73 +216,101 @@ pub fn[T : @JavaLang.IsThrowable] InflateException::new_throwable(throwable : T)
   }
 }
 
-pub fn[T : @JniRuntime.JavaObject] InflateException::cast(obj : T) -> InflateException? {
+///|
+pub fn[T : @JniRuntime.JavaObject] InflateException::cast(
+  obj : T,
+) -> InflateException? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
 /// Returns the detail message string of this throwable.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getMessage()>
 pub fn InflateException::message(self : InflateException) -> String? {
   self.as_throwable().message()
 }
 
+///|
 /// Creates a localized description of this throwable.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getLocalizedMessage()>
 pub fn InflateException::localized_message(self : InflateException) -> String? {
   self.as_throwable().localized_message()
 }
 
+///|
 /// Returns the cause of this throwable or `null` if the cause is nonexistent or unknown.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getCause()>
 pub fn InflateException::cause(self : InflateException) -> @JavaLang.Throwable? {
   self.as_throwable().cause()
 }
 
+///|
 /// Initializes the cause of this throwable to the specified value.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#initCause(java.lang.Throwable)>
-pub fn[T : @JavaLang.IsThrowable] InflateException::init_cause(self : InflateException, cause : T?) -> @JavaLang.Throwable {
+pub fn[T : @JavaLang.IsThrowable] InflateException::init_cause(
+  self : InflateException,
+  cause : T?,
+) -> @JavaLang.Throwable {
   self.as_throwable().init_cause(cause)
 }
 
+///|
 /// Returns a short description of this throwable.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#toString()>
 pub fn InflateException::to_string_(self : InflateException) -> String {
   self.as_throwable().to_string_()
 }
 
+///|
 /// Prints this throwable and its backtrace to the standard error stream.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#printStackTrace()>
 pub fn InflateException::print_stack_trace(self : InflateException) -> Unit {
   self.as_throwable().print_stack_trace()
 }
 
+///|
 /// Fills in the execution stack trace.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#fillInStackTrace()>
-pub fn InflateException::fill_in_stack_trace(self : InflateException) -> @JavaLang.Throwable {
+pub fn InflateException::fill_in_stack_trace(
+  self : InflateException,
+) -> @JavaLang.Throwable {
   self.as_throwable().fill_in_stack_trace()
 }
 
+///|
 /// Provides programmatic access to the stack trace information printed by `#printStackTrace()`.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getStackTrace()>
-pub fn InflateException::stack_trace(self : InflateException) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement] {
+pub fn InflateException::stack_trace(
+  self : InflateException,
+) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement] {
   self.as_throwable().stack_trace()
 }
 
+///|
 /// Sets the stack trace elements that will be returned by `#getStackTrace()` and printed by `#printStackTrace()` and related methods.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#setStackTrace(java.lang.StackTraceElement[])>
-pub fn InflateException::set_stack_trace(self : InflateException, stack_trace : @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit {
+pub fn InflateException::set_stack_trace(
+  self : InflateException,
+  stack_trace : @JniRuntime.JObjectArray[@JavaLang.StackTraceElement],
+) -> Unit {
   self.as_throwable().set_stack_trace(stack_trace)
 }
 
+///|
 /// Appends the specified exception to the exceptions that were suppressed in order to deliver this exception.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#addSuppressed(java.lang.Throwable)>
-pub fn[T : @JavaLang.IsThrowable] InflateException::add_suppressed(self : InflateException, exception : T) -> Unit {
+pub fn[T : @JavaLang.IsThrowable] InflateException::add_suppressed(
+  self : InflateException,
+  exception : T,
+) -> Unit {
   self.as_throwable().add_suppressed(exception)
 }
 
+///|
 /// Returns an array containing all of the exceptions that were suppressed, typically by the `try`-with-resources statement, in order to deliver this exception.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getSuppressed()>
-pub fn InflateException::suppressed(self : InflateException) -> @JniRuntime.JObjectArray[@JavaLang.Throwable] {
+pub fn InflateException::suppressed(
+  self : InflateException,
+) -> @JniRuntime.JObjectArray[@JavaLang.Throwable] {
   self.as_throwable().suppressed()
 }
-

@@ -1,69 +1,102 @@
+///|
 /// Generic interface for receiving a callback result from someone.
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver>
 /// java: android.os.ResultReceiver
 pub struct ResultReceiver(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for ResultReceiver with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for ResultReceiver with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for ResultReceiver with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for ResultReceiver with fn from_jobject(obj) {
   ResultReceiver(obj)
 }
 
-pub impl @JniRuntime.JavaObject for ResultReceiver with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for ResultReceiver with fn static_class_name() {
   Some(b"android/os/ResultReceiver")
 }
 
-pub impl Eq for ResultReceiver with equal(self, other) {
+///|
+pub impl Eq for ResultReceiver with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for ResultReceiver with hash_combine(self, hasher) {
+///|
+pub impl Hash for ResultReceiver with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for ResultReceiver with output(self, logger) {
+///|
+pub impl Show for ResultReceiver with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend ResultReceiver with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend ResultReceiver with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend ResultReceiver with Eq::{equal, not_equal}
 
+///|
 pub extend ResultReceiver with Hash::{hash_combine, hash}
 
+///|
 pub extend ResultReceiver with Show::{output, to_string}
 
-pub impl @debug.Debug for ResultReceiver with to_repr(self) {
-  @debug.Repr::opaque_("ResultReceiver", @debug.Repr::literal(self.0.to_string()))
+///|
+pub impl @debug.Debug for ResultReceiver with fn to_repr(self) {
+  @debug.Repr::opaque_(
+    "ResultReceiver",
+    @debug.Repr::literal(self.0.to_string()),
+  )
 }
 
+///|
 pub extend ResultReceiver with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsResultReceiver {
-  as_result_receiver(Self) -> ResultReceiver
+  fn as_result_receiver(Self) -> ResultReceiver
 }
 
-pub impl IsResultReceiver for ResultReceiver with as_result_receiver(self) {
+///|
+pub impl IsResultReceiver for ResultReceiver with fn as_result_receiver(self) {
   self
 }
 
+///|
 pub extend ResultReceiver with IsResultReceiver::{as_result_receiver}
 
-pub impl IsParcelable for ResultReceiver with as_parcelable(self) {
+///|
+pub impl IsParcelable for ResultReceiver with fn as_parcelable(self) {
   Parcelable::from_jobject(self.0)
 }
 
+///|
 pub extend ResultReceiver with IsParcelable::{as_parcelable}
 
-pub impl @JavaLang.IsObject for ResultReceiver with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for ResultReceiver with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend ResultReceiver with @JavaLang.IsObject::{as_object}
 
-let f_result_receiver__creator : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"android/os/ResultReceiver", b"CREATOR", b"Landroid/os/Parcelable$Creator;", true)
+///|
+let f_result_receiver__creator : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(
+  b"android/os/ResultReceiver", b"CREATOR", b"Landroid/os/Parcelable$Creator;", true,
+)
+
+///|
 /// signature: Landroid/os/Parcelable$Creator<Landroid/os/ResultReceiver;>;
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver#CREATOR>
 pub fn ResultReceiver::get_creator() -> Parcelable_Creator[@JniRuntime.JObject] {
@@ -76,18 +109,30 @@ pub fn ResultReceiver::get_creator() -> Parcelable_Creator[@JniRuntime.JObject] 
   }
 }
 
-let m_result_receiver__describe_contents : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/ResultReceiver", b"describeContents", b"()I", false)
+///|
+let m_result_receiver__describe_contents : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/os/ResultReceiver", b"describeContents", b"()I", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver#describeContents()>
-pub fn ResultReceiver::describe_contents(self : ResultReceiver) -> Int {
+pub fn ResultReceiver::describe_contents(self : ResultReceiver) -> Int32 {
   let value = m_result_receiver__describe_contents.invoke_i32_0(self.0)
   value
 }
 
-let m_result_receiver__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/ResultReceiver", b"<init>", b"(Landroid/os/Handler;)V", false)
+///|
+let m_result_receiver__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/os/ResultReceiver", b"<init>", b"(Landroid/os/Handler;)V", false,
+)
+
+///|
 /// Create a new ResultReceive to receive results.
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver#ResultReceiver(android.os.Handler)>
 pub fn[T : IsHandler] ResultReceiver::new(handler : T) -> ResultReceiver {
-  let made = m_result_receiver__new.invoke_new_obj(handler.as_handler().as_jobject())
+  let made = m_result_receiver__new.invoke_new_obj(
+    handler.as_handler().as_jobject(),
+  )
   match made {
     Some(obj) => ResultReceiver::from_jobject(obj)
     None => {
@@ -97,27 +142,68 @@ pub fn[T : IsHandler] ResultReceiver::new(handler : T) -> ResultReceiver {
   }
 }
 
-let m_result_receiver__on_receive_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/ResultReceiver", b"onReceiveResult", b"(ILandroid/os/Bundle;)V", false)
+///|
+let m_result_receiver__on_receive_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/os/ResultReceiver", b"onReceiveResult", b"(ILandroid/os/Bundle;)V", false,
+)
+
+///|
 /// Override to receive results delivered to this object.
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver#onReceiveResult(int,%20android.os.Bundle)>
-pub fn[T : IsBundle] ResultReceiver::on_receive_result(self : ResultReceiver, result_code : Int, result_data : T) -> Unit {
-  m_result_receiver__on_receive_result.invoke_void_i32_obj(self.0, result_code, result_data.as_bundle().as_jobject())
+pub fn[T : IsBundle] ResultReceiver::on_receive_result(
+  self : ResultReceiver,
+  result_code : Int32,
+  result_data : T,
+) -> Unit {
+  m_result_receiver__on_receive_result.invoke_void_i32_obj(
+    self.0,
+    result_code,
+    result_data.as_bundle().as_jobject(),
+  )
 }
 
-let m_result_receiver__send : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/ResultReceiver", b"send", b"(ILandroid/os/Bundle;)V", false)
+///|
+let m_result_receiver__send : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/os/ResultReceiver", b"send", b"(ILandroid/os/Bundle;)V", false,
+)
+
+///|
 /// Deliver a result to this receiver.
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver#send(int,%20android.os.Bundle)>
-pub fn[T : IsBundle] ResultReceiver::send(self : ResultReceiver, result_code : Int, result_data : T) -> Unit {
-  m_result_receiver__send.invoke_void_i32_obj(self.0, result_code, result_data.as_bundle().as_jobject())
+pub fn[T : IsBundle] ResultReceiver::send(
+  self : ResultReceiver,
+  result_code : Int32,
+  result_data : T,
+) -> Unit {
+  m_result_receiver__send.invoke_void_i32_obj(
+    self.0,
+    result_code,
+    result_data.as_bundle().as_jobject(),
+  )
 }
 
-let m_result_receiver__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/ResultReceiver", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
+///|
+let m_result_receiver__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/os/ResultReceiver", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver#writeToParcel(android.os.Parcel,%20int)>
-pub fn[T : IsParcel] ResultReceiver::write_to_parcel(self : ResultReceiver, out : T, flags : Int) -> Unit {
-  m_result_receiver__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
+pub fn[T : IsParcel] ResultReceiver::write_to_parcel(
+  self : ResultReceiver,
+  out : T,
+  flags : Int32,
+) -> Unit {
+  m_result_receiver__write_to_parcel.invoke_void_obj_i32(
+    self.0,
+    out.as_parcel().as_jobject(),
+    flags,
+  )
 }
 
-pub fn[T : @JniRuntime.JavaObject] ResultReceiver::cast(obj : T) -> ResultReceiver? {
+///|
+pub fn[T : @JniRuntime.JavaObject] ResultReceiver::cast(
+  obj : T,
+) -> ResultReceiver? {
   @JniRuntime.cast(obj.as_jobject())
 }
-

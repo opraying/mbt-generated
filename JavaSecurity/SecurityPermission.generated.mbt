@@ -1,82 +1,129 @@
+///|
 /// Docs: <https://developer.android.com/reference/java/security/SecurityPermission>
 /// java: java.security.SecurityPermission
 pub struct SecurityPermission(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for SecurityPermission with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for SecurityPermission with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for SecurityPermission with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for SecurityPermission with fn from_jobject(obj) {
   SecurityPermission(obj)
 }
 
-pub impl @JniRuntime.JavaObject for SecurityPermission with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for SecurityPermission with fn static_class_name() {
   Some(b"java/security/SecurityPermission")
 }
 
-pub impl Eq for SecurityPermission with equal(self, other) {
+///|
+pub impl Eq for SecurityPermission with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for SecurityPermission with hash_combine(self, hasher) {
+///|
+pub impl Hash for SecurityPermission with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for SecurityPermission with output(self, logger) {
+///|
+pub impl Show for SecurityPermission with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend SecurityPermission with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend SecurityPermission with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend SecurityPermission with Eq::{equal, not_equal}
 
+///|
 pub extend SecurityPermission with Hash::{hash_combine, hash}
 
+///|
 pub extend SecurityPermission with Show::{output, to_string}
 
-pub impl @debug.Debug for SecurityPermission with to_repr(self) {
-  @debug.Repr::opaque_("SecurityPermission", @debug.Repr::literal(self.0.to_string()))
+///|
+pub impl @debug.Debug for SecurityPermission with fn to_repr(self) {
+  @debug.Repr::opaque_(
+    "SecurityPermission",
+    @debug.Repr::literal(self.0.to_string()),
+  )
 }
 
+///|
 pub extend SecurityPermission with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsSecurityPermission {
-  as_security_permission(Self) -> SecurityPermission
+  fn as_security_permission(Self) -> SecurityPermission
 }
 
-pub impl IsSecurityPermission for SecurityPermission with as_security_permission(self) {
+///|
+pub impl IsSecurityPermission for SecurityPermission with fn as_security_permission(
+  self,
+) {
   self
 }
 
-pub extend SecurityPermission with IsSecurityPermission::{as_security_permission}
+///|
+pub extend SecurityPermission with IsSecurityPermission::{
+  as_security_permission,
+}
 
-pub fn SecurityPermission::as_serializable(self : SecurityPermission) -> @JniRuntime.JObject {
+///|
+pub fn SecurityPermission::as_serializable(
+  self : SecurityPermission,
+) -> @JniRuntime.JObject {
   self.0
 }
 
-pub fn SecurityPermission::as_object(self : SecurityPermission) -> @JniRuntime.JObject {
+///|
+pub fn SecurityPermission::as_object(
+  self : SecurityPermission,
+) -> @JniRuntime.JObject {
   self.0
 }
 
-pub impl IsBasicPermission for SecurityPermission with as_basic_permission(self) {
+///|
+pub impl IsBasicPermission for SecurityPermission with fn as_basic_permission(
+  self,
+) {
   BasicPermission::from_jobject(self.0)
 }
 
+///|
 pub extend SecurityPermission with IsBasicPermission::{as_basic_permission}
 
-pub impl IsGuard for SecurityPermission with as_guard(self) {
+///|
+pub impl IsGuard for SecurityPermission with fn as_guard(self) {
   Guard::from_jobject(self.0)
 }
 
+///|
 pub extend SecurityPermission with IsGuard::{as_guard}
 
-pub impl IsPermission for SecurityPermission with as_permission(self) {
+///|
+pub impl IsPermission for SecurityPermission with fn as_permission(self) {
   Permission::from_jobject(self.0)
 }
 
+///|
 pub extend SecurityPermission with IsPermission::{as_permission}
 
-let m_security_permission__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/SecurityPermission", b"<init>", b"(Ljava/lang/String;)V", false)
+///|
+let m_security_permission__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/security/SecurityPermission", b"<init>", b"(Ljava/lang/String;)V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/java/security/SecurityPermission#SecurityPermission(java.lang.String)>
 pub fn SecurityPermission::new(name : String) -> SecurityPermission {
   let args = m_security_permission__new.borrow_args(1)
@@ -93,9 +140,18 @@ pub fn SecurityPermission::new(name : String) -> SecurityPermission {
   }
 }
 
-let m_security_permission__new_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/SecurityPermission", b"<init>", b"(Ljava/lang/String;Ljava/lang/String;)V", false)
+///|
+let m_security_permission__new_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/security/SecurityPermission", b"<init>", b"(Ljava/lang/String;Ljava/lang/String;)V",
+  false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/java/security/SecurityPermission#SecurityPermission(java.lang.String,%20java.lang.String)>
-pub fn SecurityPermission::new_string(name : String, actions : String) -> SecurityPermission {
+pub fn SecurityPermission::new_string(
+  name : String,
+  actions : String,
+) -> SecurityPermission {
   let args = m_security_permission__new_string.borrow_args(2)
   args.set_string(0, name)
   args.set_string(1, actions)
@@ -111,32 +167,47 @@ pub fn SecurityPermission::new_string(name : String, actions : String) -> Securi
   }
 }
 
-pub fn[T : @JniRuntime.JavaObject] SecurityPermission::cast(obj : T) -> SecurityPermission? {
+///|
+pub fn[T : @JniRuntime.JavaObject] SecurityPermission::cast(
+  obj : T,
+) -> SecurityPermission? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
 /// Docs: <https://developer.android.com/reference/java/security/BasicPermission#implies(java.security.Permission)>
-pub fn[T : IsPermission] SecurityPermission::implies(self : SecurityPermission, p : T) -> Bool {
+pub fn[T : IsPermission] SecurityPermission::implies(
+  self : SecurityPermission,
+  p : T,
+) -> Bool {
   self.as_basic_permission().implies(p)
 }
 
+///|
 /// Docs: <https://developer.android.com/reference/java/security/BasicPermission#getActions()>
 pub fn SecurityPermission::actions(self : SecurityPermission) -> String? {
   self.as_basic_permission().actions()
 }
 
+///|
 /// Docs: <https://developer.android.com/reference/java/security/Permission#checkGuard(java.lang.Object)>
-pub fn SecurityPermission::check_guard(self : SecurityPermission, object : @JniRuntime.JObject) -> Unit {
+pub fn SecurityPermission::check_guard(
+  self : SecurityPermission,
+  object : @JniRuntime.JObject,
+) -> Unit {
   self.as_permission().check_guard(object)
 }
 
+///|
 /// Docs: <https://developer.android.com/reference/java/security/Permission#getName()>
 pub fn SecurityPermission::name(self : SecurityPermission) -> String? {
   self.as_permission().name()
 }
 
+///|
 /// Docs: <https://developer.android.com/reference/java/security/Permission#newPermissionCollection()>
-pub fn SecurityPermission::new_permission_collection(self : SecurityPermission) -> PermissionCollection? {
+pub fn SecurityPermission::new_permission_collection(
+  self : SecurityPermission,
+) -> PermissionCollection? {
   self.as_permission().new_permission_collection()
 }
-

@@ -1,66 +1,100 @@
+///|
 /// Builders for actions that can be performed when a user interacts with layout elements.
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/ActionBuilders>
 /// java: androidx.wear.tiles.ActionBuilders
 pub struct ActionBuilders(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for ActionBuilders with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for ActionBuilders with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for ActionBuilders with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for ActionBuilders with fn from_jobject(obj) {
   ActionBuilders(obj)
 }
 
-pub impl @JniRuntime.JavaObject for ActionBuilders with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for ActionBuilders with fn static_class_name() {
   Some(b"androidx/wear/tiles/ActionBuilders")
 }
 
-pub impl Eq for ActionBuilders with equal(self, other) {
+///|
+pub impl Eq for ActionBuilders with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for ActionBuilders with hash_combine(self, hasher) {
+///|
+pub impl Hash for ActionBuilders with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for ActionBuilders with output(self, logger) {
+///|
+pub impl Show for ActionBuilders with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend ActionBuilders with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend ActionBuilders with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend ActionBuilders with Eq::{equal, not_equal}
 
+///|
 pub extend ActionBuilders with Hash::{hash_combine, hash}
 
+///|
 pub extend ActionBuilders with Show::{output, to_string}
 
-pub impl @debug.Debug for ActionBuilders with to_repr(self) {
-  @debug.Repr::opaque_("ActionBuilders", @debug.Repr::literal(self.0.to_string()))
+///|
+pub impl @debug.Debug for ActionBuilders with fn to_repr(self) {
+  @debug.Repr::opaque_(
+    "ActionBuilders",
+    @debug.Repr::literal(self.0.to_string()),
+  )
 }
 
+///|
 pub extend ActionBuilders with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsActionBuilders {
-  as_action_builders(Self) -> ActionBuilders
+  fn as_action_builders(Self) -> ActionBuilders
 }
 
-pub impl IsActionBuilders for ActionBuilders with as_action_builders(self) {
+///|
+pub impl IsActionBuilders for ActionBuilders with fn as_action_builders(self) {
   self
 }
 
+///|
 pub extend ActionBuilders with IsActionBuilders::{as_action_builders}
 
-pub impl @JavaLang.IsObject for ActionBuilders with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for ActionBuilders with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend ActionBuilders with @JavaLang.IsObject::{as_object}
 
-let m_action_builders__boolean_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/ActionBuilders", b"booleanExtra", b"(Z)Landroidx/wear/tiles/ActionBuilders$AndroidBooleanExtra;", true)
+///|
+let m_action_builders__boolean_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/tiles/ActionBuilders", b"booleanExtra", b"(Z)Landroidx/wear/tiles/ActionBuilders$AndroidBooleanExtra;",
+  true,
+)
+
+///|
 /// Shortcut for building an `AndroidBooleanExtra`.
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/ActionBuilders#booleanExtra(boolean)>
-pub fn ActionBuilders::boolean_extra(value : Bool) -> ActionBuilders_AndroidBooleanExtra {
+pub fn ActionBuilders::boolean_extra(
+  value : Bool,
+) -> ActionBuilders_AndroidBooleanExtra {
   let args = m_action_builders__boolean_extra.borrow_args(1)
   args.set_bool(0, value)
   let value = m_action_builders__boolean_extra.invoke_static_obj(args)
@@ -68,16 +102,26 @@ pub fn ActionBuilders::boolean_extra(value : Bool) -> ActionBuilders_AndroidBool
   match value {
     None => {
       @JniRuntime.abort_null()
-      ActionBuilders_AndroidBooleanExtra::from_jobject(@JniRuntime.null_object())
+      ActionBuilders_AndroidBooleanExtra::from_jobject(
+        @JniRuntime.null_object(),
+      )
     }
     Some(obj) => ActionBuilders_AndroidBooleanExtra::from_jobject(obj)
   }
 }
 
-let m_action_builders__double_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/ActionBuilders", b"doubleExtra", b"(D)Landroidx/wear/tiles/ActionBuilders$AndroidDoubleExtra;", true)
+///|
+let m_action_builders__double_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/tiles/ActionBuilders", b"doubleExtra", b"(D)Landroidx/wear/tiles/ActionBuilders$AndroidDoubleExtra;",
+  true,
+)
+
+///|
 /// Shortcut for building an `AndroidDoubleExtra`.
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/ActionBuilders#doubleExtra(double)>
-pub fn ActionBuilders::double_extra(value : Double) -> ActionBuilders_AndroidDoubleExtra {
+pub fn ActionBuilders::double_extra(
+  value : Double,
+) -> ActionBuilders_AndroidDoubleExtra {
   let args = m_action_builders__double_extra.borrow_args(1)
   args.set_f64(0, value)
   let value = m_action_builders__double_extra.invoke_static_obj(args)
@@ -91,10 +135,18 @@ pub fn ActionBuilders::double_extra(value : Double) -> ActionBuilders_AndroidDou
   }
 }
 
-let m_action_builders__int_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/ActionBuilders", b"intExtra", b"(I)Landroidx/wear/tiles/ActionBuilders$AndroidIntExtra;", true)
+///|
+let m_action_builders__int_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/tiles/ActionBuilders", b"intExtra", b"(I)Landroidx/wear/tiles/ActionBuilders$AndroidIntExtra;",
+  true,
+)
+
+///|
 /// Shortcut for building an `AndroidIntExtra`.
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/ActionBuilders#intExtra(int)>
-pub fn ActionBuilders::int_extra(value : Int) -> ActionBuilders_AndroidIntExtra {
+pub fn ActionBuilders::int_extra(
+  value : Int32,
+) -> ActionBuilders_AndroidIntExtra {
   let value = m_action_builders__int_extra.invoke_static_obj_i32(value)
   match value {
     None => {
@@ -105,10 +157,18 @@ pub fn ActionBuilders::int_extra(value : Int) -> ActionBuilders_AndroidIntExtra 
   }
 }
 
-let m_action_builders__long_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/ActionBuilders", b"longExtra", b"(J)Landroidx/wear/tiles/ActionBuilders$AndroidLongExtra;", true)
+///|
+let m_action_builders__long_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/tiles/ActionBuilders", b"longExtra", b"(J)Landroidx/wear/tiles/ActionBuilders$AndroidLongExtra;",
+  true,
+)
+
+///|
 /// Shortcut for building an `AndroidLongExtra`.
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/ActionBuilders#longExtra(long)>
-pub fn ActionBuilders::long_extra(value : Int64) -> ActionBuilders_AndroidLongExtra {
+pub fn ActionBuilders::long_extra(
+  value : Int64,
+) -> ActionBuilders_AndroidLongExtra {
   let args = m_action_builders__long_extra.borrow_args(1)
   args.set_i64(0, value)
   let value = m_action_builders__long_extra.invoke_static_obj(args)
@@ -122,10 +182,18 @@ pub fn ActionBuilders::long_extra(value : Int64) -> ActionBuilders_AndroidLongEx
   }
 }
 
-let m_action_builders__string_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/ActionBuilders", b"stringExtra", b"(Ljava/lang/String;)Landroidx/wear/tiles/ActionBuilders$AndroidStringExtra;", true)
+///|
+let m_action_builders__string_extra : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/tiles/ActionBuilders", b"stringExtra", b"(Ljava/lang/String;)Landroidx/wear/tiles/ActionBuilders$AndroidStringExtra;",
+  true,
+)
+
+///|
 /// Shortcut for building an `AndroidStringExtra`.
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/ActionBuilders#stringExtra(java.lang.String)>
-pub fn ActionBuilders::string_extra(value : String) -> ActionBuilders_AndroidStringExtra {
+pub fn ActionBuilders::string_extra(
+  value : String,
+) -> ActionBuilders_AndroidStringExtra {
   let args = m_action_builders__string_extra.borrow_args(1)
   args.set_string(0, value)
   let value = m_action_builders__string_extra.invoke_static_obj(args)
@@ -140,7 +208,9 @@ pub fn ActionBuilders::string_extra(value : String) -> ActionBuilders_AndroidStr
   }
 }
 
-pub fn[T : @JniRuntime.JavaObject] ActionBuilders::cast(obj : T) -> ActionBuilders? {
+///|
+pub fn[T : @JniRuntime.JavaObject] ActionBuilders::cast(
+  obj : T,
+) -> ActionBuilders? {
   @JniRuntime.cast(obj.as_jobject())
 }
-

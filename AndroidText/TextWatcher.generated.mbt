@@ -1,79 +1,128 @@
+///|
 /// When an object of this type is attached to an Editable, its methods will be called when the text is changed.
 /// Docs: <https://developer.android.com/reference/android/text/TextWatcher>
 /// java: android.text.TextWatcher
 pub struct TextWatcher(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for TextWatcher with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for TextWatcher with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for TextWatcher with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for TextWatcher with fn from_jobject(obj) {
   TextWatcher(obj)
 }
 
-pub impl @JniRuntime.JavaObject for TextWatcher with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for TextWatcher with fn static_class_name() {
   Some(b"android/text/TextWatcher")
 }
 
-pub impl Eq for TextWatcher with equal(self, other) {
+///|
+pub impl Eq for TextWatcher with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for TextWatcher with hash_combine(self, hasher) {
+///|
+pub impl Hash for TextWatcher with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for TextWatcher with output(self, logger) {
+///|
+pub impl Show for TextWatcher with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend TextWatcher with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend TextWatcher with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend TextWatcher with Eq::{equal, not_equal}
 
+///|
 pub extend TextWatcher with Hash::{hash_combine, hash}
 
+///|
 pub extend TextWatcher with Show::{output, to_string}
 
-pub impl @debug.Debug for TextWatcher with to_repr(self) {
+///|
+pub impl @debug.Debug for TextWatcher with fn to_repr(self) {
   @debug.Repr::opaque_("TextWatcher", @debug.Repr::literal(self.0.to_string()))
 }
 
+///|
 pub extend TextWatcher with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsTextWatcher {
-  as_text_watcher(Self) -> TextWatcher
+  fn as_text_watcher(Self) -> TextWatcher
 }
 
-pub impl IsTextWatcher for TextWatcher with as_text_watcher(self) {
+///|
+pub impl IsTextWatcher for TextWatcher with fn as_text_watcher(self) {
   self
 }
 
+///|
 pub extend TextWatcher with IsTextWatcher::{as_text_watcher}
 
-pub impl IsNoCopySpan for TextWatcher with as_no_copy_span(self) {
+///|
+pub impl IsNoCopySpan for TextWatcher with fn as_no_copy_span(self) {
   NoCopySpan::from_jobject(self.0)
 }
 
+///|
 pub extend TextWatcher with IsNoCopySpan::{as_no_copy_span}
 
-pub impl @JavaLang.IsObject for TextWatcher with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for TextWatcher with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend TextWatcher with @JavaLang.IsObject::{as_object}
 
-let m_text_watcher__after_text_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/TextWatcher", b"afterTextChanged", b"(Landroid/text/Editable;)V", false)
+///|
+let m_text_watcher__after_text_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/text/TextWatcher", b"afterTextChanged", b"(Landroid/text/Editable;)V",
+  false,
+)
+
+///|
 /// This method is called to notify you that, somewhere within s, the text has been changed.
 /// Docs: <https://developer.android.com/reference/android/text/TextWatcher#afterTextChanged(android.text.Editable)>
-pub fn[T : IsEditable] TextWatcher::after_text_changed(self : TextWatcher, s : T) -> Unit {
-  m_text_watcher__after_text_changed.invoke_void_obj(self.0, s.as_editable().as_jobject())
+pub fn[T : IsEditable] TextWatcher::after_text_changed(
+  self : TextWatcher,
+  s : T,
+) -> Unit {
+  m_text_watcher__after_text_changed.invoke_void_obj(
+    self.0,
+    s.as_editable().as_jobject(),
+  )
 }
 
-let m_text_watcher__before_text_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/TextWatcher", b"beforeTextChanged", b"(Ljava/lang/CharSequence;III)V", false)
+///|
+let m_text_watcher__before_text_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/text/TextWatcher", b"beforeTextChanged", b"(Ljava/lang/CharSequence;III)V",
+  false,
+)
+
+///|
 /// This method is called to notify you that, within s, the count characters beginning at start are about to be replaced by new text with length after.
 /// Docs: <https://developer.android.com/reference/android/text/TextWatcher#beforeTextChanged(java.lang.CharSequence,%20int,%20int,%20int)>
-pub fn[T : @JavaLang.ToCharSequence] TextWatcher::before_text_changed(self : TextWatcher, s : T, start : Int, count : Int, after : Int) -> Unit {
+pub fn[T : @JavaLang.ToCharSequence] TextWatcher::before_text_changed(
+  self : TextWatcher,
+  s : T,
+  start : Int32,
+  count : Int32,
+  after : Int32,
+) -> Unit {
   let args = m_text_watcher__before_text_changed.borrow_args(4)
   let held0 = s.to_char_sequence()
   args.set_obj(0, held0)
@@ -85,10 +134,22 @@ pub fn[T : @JavaLang.ToCharSequence] TextWatcher::before_text_changed(self : Tex
   @JniRuntime.keepalive(held0)
 }
 
-let m_text_watcher__on_text_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/TextWatcher", b"onTextChanged", b"(Ljava/lang/CharSequence;III)V", false)
+///|
+let m_text_watcher__on_text_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/text/TextWatcher", b"onTextChanged", b"(Ljava/lang/CharSequence;III)V",
+  false,
+)
+
+///|
 /// This method is called to notify you that, within s, the count characters beginning at start have just replaced old text that had length before.
 /// Docs: <https://developer.android.com/reference/android/text/TextWatcher#onTextChanged(java.lang.CharSequence,%20int,%20int,%20int)>
-pub fn[T : @JavaLang.ToCharSequence] TextWatcher::on_text_changed(self : TextWatcher, s : T, start : Int, before : Int, count : Int) -> Unit {
+pub fn[T : @JavaLang.ToCharSequence] TextWatcher::on_text_changed(
+  self : TextWatcher,
+  s : T,
+  start : Int32,
+  before : Int32,
+  count : Int32,
+) -> Unit {
   let args = m_text_watcher__on_text_changed.borrow_args(4)
   let held0 = s.to_char_sequence()
   args.set_obj(0, held0)
@@ -100,15 +161,24 @@ pub fn[T : @JavaLang.ToCharSequence] TextWatcher::on_text_changed(self : TextWat
   @JniRuntime.keepalive(held0)
 }
 
+///|
 pub fn[T : @JniRuntime.JavaObject] TextWatcher::cast(obj : T) -> TextWatcher? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
 ///|
 /// Proxy implementing `android.text.TextWatcher`.
-pub fn TextWatcher::implement(before_text_changed? : (@JavaLang.CharSequence?, Int, Int, Int) -> Unit raise?, on_text_changed? : (@JavaLang.CharSequence?, Int, Int, Int) -> Unit raise?, after_text_changed? : (Editable?) -> Unit raise?) -> TextWatcher raise @JniRuntime.JniError {
-  let __proxy = @JniRuntime.implement_sig([b"android/text/TextWatcher"], (__sig, __args) => {
-    if __sig == "beforeTextChanged(Ljava/lang/CharSequence;III)V" && __args.length() >= 4 {
+pub fn TextWatcher::implement(
+  before_text_changed? : (@JavaLang.CharSequence?, Int32, Int32, Int32) -> Unit raise?,
+  on_text_changed? : (@JavaLang.CharSequence?, Int32, Int32, Int32) -> Unit raise?,
+  after_text_changed? : (Editable?) -> Unit raise?,
+) -> TextWatcher raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/TextWatcher"], (
+    __sig,
+    __args,
+  ) => {
+    if __sig == "beforeTextChanged(Ljava/lang/CharSequence;III)V" &&
+      __args.length() >= 4 {
       match before_text_changed {
         None => None
         Some(__cb) => {
@@ -123,7 +193,8 @@ pub fn TextWatcher::implement(before_text_changed? : (@JavaLang.CharSequence?, I
           None
         }
       }
-    } else if __sig == "onTextChanged(Ljava/lang/CharSequence;III)V" && __args.length() >= 4 {
+    } else if __sig == "onTextChanged(Ljava/lang/CharSequence;III)V" &&
+      __args.length() >= 4 {
       match on_text_changed {
         None => None
         Some(__cb) => {
@@ -138,7 +209,8 @@ pub fn TextWatcher::implement(before_text_changed? : (@JavaLang.CharSequence?, I
           None
         }
       }
-    } else if __sig == "afterTextChanged(Landroid/text/Editable;)V" && __args.length() >= 1 {
+    } else if __sig == "afterTextChanged(Landroid/text/Editable;)V" &&
+      __args.length() >= 1 {
       match after_text_changed {
         None => None
         Some(__cb) => {
@@ -157,14 +229,29 @@ pub fn TextWatcher::implement(before_text_changed? : (@JavaLang.CharSequence?, I
   TextWatcher::from_jobject(__proxy)
 }
 
+///|
 /// MoonBit side of `mbt.sub.android.text.TextWatcher`, a generated Java class implementing this type.
 /// Each method gets the Java object first. A `raise` becomes a
 /// `RuntimeException` in Java. Methods marked `= _` default to nothing (when
 /// void auto-super runs first) or call `super_<method>`.
 pub(open) trait TextWatcherImpl {
-  before_text_changed(Self, TextWatcher, @JavaLang.CharSequence?, Int, Int, Int) -> Unit raise
-  on_text_changed(Self, TextWatcher, @JavaLang.CharSequence?, Int, Int, Int) -> Unit raise
-  after_text_changed(Self, TextWatcher, Editable?) -> Unit raise
+  fn before_text_changed(
+    Self,
+    TextWatcher,
+    @JavaLang.CharSequence?,
+    Int32,
+    Int32,
+    Int32,
+  ) -> Unit raise
+  fn on_text_changed(
+    Self,
+    TextWatcher,
+    @JavaLang.CharSequence?,
+    Int32,
+    Int32,
+    Int32,
+  ) -> Unit raise
+  fn after_text_changed(Self, TextWatcher, Editable?) -> Unit raise
 }
 
 ///|
@@ -217,12 +304,12 @@ fn dispatch_text_watcher_impl_fast(
   obj : @JniRuntime.JObject,
   key : String,
   obj0 : @JniRuntime.JObject?,
-  a0 : Int,
-  a1 : Int,
-  a2 : Int,
-  a3 : Int,
-  a4 : Int,
-) -> Int raise {
+  a0 : Int32,
+  a1 : Int32,
+  a2 : Int32,
+  a3 : Int32,
+  a4 : Int32,
+) -> Int32 raise {
   ignore(obj0)
   ignore(a0)
   ignore(a1)
@@ -243,14 +330,25 @@ fn dispatch_text_watcher_impl_fast(
   }
 }
 
-let m_text_watcher_impl_new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"mbt/sub/android/text/TextWatcher", b"<init>", b"(J)V", false)
+///|
+let m_text_watcher_impl_new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"mbt/sub/android/text/TextWatcher", b"<init>", b"(J)V", false,
+)
+
+///|
 /// A new `mbt.sub.android.text.TextWatcher` whose overridden methods call `target`.
 /// The Java object owns `target`: it is released after the object is
 /// collected. Keep a `JWeak`, not the object itself, inside `target`.
-pub fn TextWatcher::from_impl(target : &TextWatcherImpl) -> TextWatcher raise @JniRuntime.JniError {
+pub fn TextWatcher::from_impl(
+  target : &TextWatcherImpl,
+) -> TextWatcher raise @JniRuntime.JniError {
   let handle = @JniRuntime.pin_override_fast(
     (obj, key, args) => dispatch_text_watcher_impl(target, obj, key, args),
-    (obj, key, obj0, a0, a1, a2, a3, a4) => dispatch_text_watcher_impl_fast(target, obj, key, obj0, a0, a1, a2, a3, a4),
+    (obj, key, obj0, a0, a1, a2, a3, a4) => {
+      dispatch_text_watcher_impl_fast(
+        target, obj, key, obj0, a0, a1, a2, a3, a4,
+      )
+    },
   )
   let args = @JniRuntime.Args::make(1)
   args.set_i64(0, handle)
@@ -265,35 +363,49 @@ pub fn TextWatcher::from_impl(target : &TextWatcherImpl) -> TextWatcher raise @J
   }
 }
 
+///|
 /// Java code that creates `mbt.sub.android.text.TextWatcher` itself (WorkManager, FragmentManager,
 /// a manifest entry) gets its MoonBit side from `make`. One factory per class:
 /// raises `JniError` (`IllegalStateException`) when one is registered already;
 /// use `TextWatcher::replace_impl_factory` to swap it.
-pub fn TextWatcher::register_impl_factory(make : (TextWatcher) -> &TextWatcherImpl raise) -> Unit raise @JniRuntime.JniError {
+pub fn TextWatcher::register_impl_factory(
+  make : (TextWatcher) -> &TextWatcherImpl raise,
+) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.register_override_factory("mbt/sub/android/text/TextWatcher", obj => {
     let target = make(TextWatcher::from_jobject(obj))
     @JniRuntime.pin_override_fast(
       (stub, key, args) => dispatch_text_watcher_impl(target, stub, key, args),
-      (stub, key, obj0, a0, a1, a2, a3, a4) => dispatch_text_watcher_impl_fast(target, stub, key, obj0, a0, a1, a2, a3, a4),
+      (stub, key, obj0, a0, a1, a2, a3, a4) => {
+        dispatch_text_watcher_impl_fast(
+          target, stub, key, obj0, a0, a1, a2, a3, a4,
+        )
+      },
     )
   })
 }
 
+///|
 /// Installs `make` as the factory of `mbt.sub.android.text.TextWatcher`, replacing an earlier one
 /// (or registering the first). A Java constructor already running the old
 /// factory finishes with it; the old factory is released after.
-pub fn TextWatcher::replace_impl_factory(make : (TextWatcher) -> &TextWatcherImpl raise) -> Unit raise @JniRuntime.JniError {
+pub fn TextWatcher::replace_impl_factory(
+  make : (TextWatcher) -> &TextWatcherImpl raise,
+) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.replace_override_factory("mbt/sub/android/text/TextWatcher", obj => {
     let target = make(TextWatcher::from_jobject(obj))
     @JniRuntime.pin_override_fast(
       (stub, key, args) => dispatch_text_watcher_impl(target, stub, key, args),
-      (stub, key, obj0, a0, a1, a2, a3, a4) => dispatch_text_watcher_impl_fast(target, stub, key, obj0, a0, a1, a2, a3, a4),
+      (stub, key, obj0, a0, a1, a2, a3, a4) => {
+        dispatch_text_watcher_impl_fast(
+          target, stub, key, obj0, a0, a1, a2, a3, a4,
+        )
+      },
     )
   })
 }
 
+///|
 /// `mbt.sub.android.text.TextWatcher`, for `Class` arguments and manifests.
 pub fn TextWatcher::impl_class_name() -> String {
   "mbt.sub.android.text.TextWatcher"
 }
-

@@ -1,71 +1,114 @@
+///|
 /// Docs: <https://developer.android.com/reference/android/graphics/PathDashPathEffect>
 /// java: android.graphics.PathDashPathEffect
 pub struct PathDashPathEffect(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for PathDashPathEffect with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for PathDashPathEffect with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for PathDashPathEffect with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for PathDashPathEffect with fn from_jobject(obj) {
   PathDashPathEffect(obj)
 }
 
-pub impl @JniRuntime.JavaObject for PathDashPathEffect with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for PathDashPathEffect with fn static_class_name() {
   Some(b"android/graphics/PathDashPathEffect")
 }
 
-pub impl Eq for PathDashPathEffect with equal(self, other) {
+///|
+pub impl Eq for PathDashPathEffect with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for PathDashPathEffect with hash_combine(self, hasher) {
+///|
+pub impl Hash for PathDashPathEffect with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for PathDashPathEffect with output(self, logger) {
+///|
+pub impl Show for PathDashPathEffect with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend PathDashPathEffect with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend PathDashPathEffect with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend PathDashPathEffect with Eq::{equal, not_equal}
 
+///|
 pub extend PathDashPathEffect with Hash::{hash_combine, hash}
 
+///|
 pub extend PathDashPathEffect with Show::{output, to_string}
 
-pub impl @debug.Debug for PathDashPathEffect with to_repr(self) {
-  @debug.Repr::opaque_("PathDashPathEffect", @debug.Repr::literal(self.0.to_string()))
+///|
+pub impl @debug.Debug for PathDashPathEffect with fn to_repr(self) {
+  @debug.Repr::opaque_(
+    "PathDashPathEffect",
+    @debug.Repr::literal(self.0.to_string()),
+  )
 }
 
+///|
 pub extend PathDashPathEffect with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsPathDashPathEffect {
-  as_path_dash_path_effect(Self) -> PathDashPathEffect
+  fn as_path_dash_path_effect(Self) -> PathDashPathEffect
 }
 
-pub impl IsPathDashPathEffect for PathDashPathEffect with as_path_dash_path_effect(self) {
+///|
+pub impl IsPathDashPathEffect for PathDashPathEffect with fn as_path_dash_path_effect(
+  self,
+) {
   self
 }
 
-pub extend PathDashPathEffect with IsPathDashPathEffect::{as_path_dash_path_effect}
+///|
+pub extend PathDashPathEffect with IsPathDashPathEffect::{
+  as_path_dash_path_effect,
+}
 
-pub impl IsPathEffect for PathDashPathEffect with as_path_effect(self) {
+///|
+pub impl IsPathEffect for PathDashPathEffect with fn as_path_effect(self) {
   PathEffect::from_jobject(self.0)
 }
 
+///|
 pub extend PathDashPathEffect with IsPathEffect::{as_path_effect}
 
-pub impl @JavaLang.IsObject for PathDashPathEffect with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for PathDashPathEffect with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend PathDashPathEffect with @JavaLang.IsObject::{as_object}
 
-let m_path_dash_path_effect__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/PathDashPathEffect", b"<init>", b"(Landroid/graphics/Path;FFLandroid/graphics/PathDashPathEffect$Style;)V", false)
+///|
+let m_path_dash_path_effect__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/PathDashPathEffect", b"<init>", b"(Landroid/graphics/Path;FFLandroid/graphics/PathDashPathEffect$Style;)V",
+  false,
+)
+
+///|
 /// Dash the drawn path by stamping it with the specified shape.
 /// Docs: <https://developer.android.com/reference/android/graphics/PathDashPathEffect#PathDashPathEffect(android.graphics.Path,%20float,%20float,%20android.graphics.PathDashPathEffect.Style)>
-pub fn[T0 : IsPath, T3 : IsPathDashPathEffect_Style] PathDashPathEffect::new(shape : T0, advance : Float, phase : Float, style : T3) -> PathDashPathEffect {
+pub fn[T0 : IsPath, T3 : IsPathDashPathEffect_Style] PathDashPathEffect::new(
+  shape : T0,
+  advance : Float,
+  phase : Float,
+  style : T3,
+) -> PathDashPathEffect {
   let args = m_path_dash_path_effect__new.borrow_args(4)
   let held0 = shape.as_path().as_jobject()
   args.set_obj(0, held0)
@@ -86,12 +129,17 @@ pub fn[T0 : IsPath, T3 : IsPathDashPathEffect_Style] PathDashPathEffect::new(sha
   }
 }
 
-pub fn[T : @JniRuntime.JavaObject] PathDashPathEffect::cast(obj : T) -> PathDashPathEffect? {
+///|
+pub fn[T : @JniRuntime.JavaObject] PathDashPathEffect::cast(
+  obj : T,
+) -> PathDashPathEffect? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
 /// Docs: <https://developer.android.com/reference/android/graphics/PathEffect#finalize()>
-pub fn PathDashPathEffect::finalize(self : PathDashPathEffect) -> Unit raise @JniRuntime.JniError {
+pub fn PathDashPathEffect::finalize(
+  self : PathDashPathEffect,
+) -> Unit raise @JniRuntime.JniError {
   self.as_path_effect().finalize()
 }
-

@@ -1,72 +1,140 @@
+///|
 /// signature: Landroidx/activity/result/contract/ActivityResultContract<[Ljava/lang/String;Landroid/net/Uri;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenDocument>
 /// java: androidx.activity.result.contract.ActivityResultContracts$OpenDocument
 pub struct ActivityResultContracts_OpenDocument(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for ActivityResultContracts_OpenDocument with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_OpenDocument with fn as_jobject(
+  self,
+) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for ActivityResultContracts_OpenDocument with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_OpenDocument with fn from_jobject(
+  obj,
+) {
   ActivityResultContracts_OpenDocument(obj)
 }
 
-pub impl @JniRuntime.JavaObject for ActivityResultContracts_OpenDocument with static_class_name() {
-  Some(b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument")
+///|
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_OpenDocument with fn static_class_name() {
+  Some(
+    b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument",
+  )
 }
 
-pub impl Eq for ActivityResultContracts_OpenDocument with equal(self, other) {
+///|
+pub impl Eq for ActivityResultContracts_OpenDocument with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for ActivityResultContracts_OpenDocument with hash_combine(self, hasher) {
+///|
+pub impl Hash for ActivityResultContracts_OpenDocument with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for ActivityResultContracts_OpenDocument with output(self, logger) {
+///|
+pub impl Show for ActivityResultContracts_OpenDocument with fn output(
+  self,
+  logger,
+) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend ActivityResultContracts_OpenDocument with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend ActivityResultContracts_OpenDocument with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend ActivityResultContracts_OpenDocument with Eq::{equal, not_equal}
 
+///|
 pub extend ActivityResultContracts_OpenDocument with Hash::{hash_combine, hash}
 
+///|
 pub extend ActivityResultContracts_OpenDocument with Show::{output, to_string}
 
-pub impl @debug.Debug for ActivityResultContracts_OpenDocument with to_repr(self) {
-  @debug.Repr::opaque_("ActivityResultContracts_OpenDocument", @debug.Repr::literal(self.0.to_string()))
+///|
+pub impl @debug.Debug for ActivityResultContracts_OpenDocument with fn to_repr(
+  self,
+) {
+  @debug.Repr::opaque_(
+    "ActivityResultContracts_OpenDocument",
+    @debug.Repr::literal(self.0.to_string()),
+  )
 }
 
+///|
 pub extend ActivityResultContracts_OpenDocument with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsActivityResultContracts_OpenDocument {
-  as_activity_result_contracts_open_document(Self) -> ActivityResultContracts_OpenDocument
+  fn as_activity_result_contracts_open_document(Self) -> ActivityResultContracts_OpenDocument
 }
 
-pub impl IsActivityResultContracts_OpenDocument for ActivityResultContracts_OpenDocument with as_activity_result_contracts_open_document(self) {
+///|
+pub impl IsActivityResultContracts_OpenDocument for ActivityResultContracts_OpenDocument with fn as_activity_result_contracts_open_document(
+  self,
+) {
   self
 }
 
-pub extend ActivityResultContracts_OpenDocument with IsActivityResultContracts_OpenDocument::{as_activity_result_contracts_open_document}
+///|
+pub extend ActivityResultContracts_OpenDocument with IsActivityResultContracts_OpenDocument::{
+  as_activity_result_contracts_open_document,
+}
 
-pub impl IsActivityResultContract for ActivityResultContracts_OpenDocument with as_activity_result_contract(self) {
+///|
+pub impl IsActivityResultContract for ActivityResultContracts_OpenDocument with fn as_activity_result_contract(
+  self,
+) {
   ActivityResultContract::from_jobject(self.0)
 }
 
-pub extend ActivityResultContracts_OpenDocument with IsActivityResultContract::{as_activity_result_contract}
+///|
+pub extend ActivityResultContracts_OpenDocument with IsActivityResultContract::{
+  as_activity_result_contract,
+}
 
-pub impl @JavaLang.IsObject for ActivityResultContracts_OpenDocument with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for ActivityResultContracts_OpenDocument with fn as_object(
+  self,
+) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
-pub extend ActivityResultContracts_OpenDocument with @JavaLang.IsObject::{as_object}
+///|
+pub extend ActivityResultContracts_OpenDocument with @JavaLang.IsObject::{
+  as_object,
+}
 
-let m_activity_result_contracts_open_document__create_intent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument", b"createIntent", b"(Landroid/content/Context;[Ljava/lang/String;)Landroid/content/Intent;", false)
+///|
+let m_activity_result_contracts_open_document__create_intent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument", b"createIntent",
+  b"(Landroid/content/Context;[Ljava/lang/String;)Landroid/content/Intent;", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenDocument#createIntent(android.content.Context,%20java.lang.String[])>
-pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenDocument::create_intent(self : ActivityResultContracts_OpenDocument, context : T, input : @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidContent.Intent {
-  let value = m_activity_result_contracts_open_document__create_intent.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenDocument::create_intent(
+  self : ActivityResultContracts_OpenDocument,
+  context : T,
+  input : @JniRuntime.JObjectArray[@JavaLang.JString],
+) -> @AndroidContent.Intent {
+  let value = m_activity_result_contracts_open_document__create_intent.invoke_obj_obj_obj(
+    self.0,
+    context.as_context().as_jobject(),
+    input.as_jobject(),
+  )
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -76,18 +144,40 @@ pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenDocument::crea
   }
 }
 
-let m_activity_result_contracts_open_document__get_synchronous_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument", b"getSynchronousResult", b"(Landroid/content/Context;[Ljava/lang/String;)Landroidx/activity/result/contract/ActivityResultContract$SynchronousResult;", false)
+///|
+let m_activity_result_contracts_open_document__get_synchronous_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument", b"getSynchronousResult",
+  b"(Landroid/content/Context;[Ljava/lang/String;)Landroidx/activity/result/contract/ActivityResultContract$SynchronousResult;",
+  false,
+)
+
+///|
 /// signature: (Landroid/content/Context;[Ljava/lang/String;)Landroidx/activity/result/contract/ActivityResultContract$SynchronousResult<Landroid/net/Uri;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenDocument#getSynchronousResult(android.content.Context,%20java.lang.String[])>
-pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenDocument::get_synchronous_result(self : ActivityResultContracts_OpenDocument, context : T, input : @JniRuntime.JObjectArray[@JavaLang.JString]) -> ActivityResultContract_SynchronousResult[@AndroidNet.Uri]? {
-  let value = m_activity_result_contracts_open_document__get_synchronous_result.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenDocument::get_synchronous_result(
+  self : ActivityResultContracts_OpenDocument,
+  context : T,
+  input : @JniRuntime.JObjectArray[@JavaLang.JString],
+) -> ActivityResultContract_SynchronousResult[@AndroidNet.Uri]? {
+  let value = m_activity_result_contracts_open_document__get_synchronous_result.invoke_obj_obj_obj(
+    self.0,
+    context.as_context().as_jobject(),
+    input.as_jobject(),
+  )
   match value {
     None => None
-    Some(obj) => Some(ActivityResultContract_SynchronousResult::from_jobject(obj))
+    Some(obj) =>
+      Some(ActivityResultContract_SynchronousResult::from_jobject(obj))
   }
 }
 
-let m_activity_result_contracts_open_document__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument", b"<init>", b"()V", false)
+///|
+let m_activity_result_contracts_open_document__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument", b"<init>",
+  b"()V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenDocument#OpenDocument()>
 pub fn ActivityResultContracts_OpenDocument::new() -> ActivityResultContracts_OpenDocument {
   let made = m_activity_result_contracts_open_document__new.invoke_new_0()
@@ -95,26 +185,44 @@ pub fn ActivityResultContracts_OpenDocument::new() -> ActivityResultContracts_Op
     Some(obj) => ActivityResultContracts_OpenDocument::from_jobject(obj)
     None => {
       @JniRuntime.abort_null()
-      ActivityResultContracts_OpenDocument::from_jobject(@JniRuntime.null_object())
+      ActivityResultContracts_OpenDocument::from_jobject(
+        @JniRuntime.null_object(),
+      )
     }
   }
 }
 
-let m_activity_result_contracts_open_document__parse_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument", b"parseResult", b"(ILandroid/content/Intent;)Landroid/net/Uri;", false)
+///|
+let m_activity_result_contracts_open_document__parse_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/activity/result/contract/ActivityResultContracts$OpenDocument", b"parseResult",
+  b"(ILandroid/content/Intent;)Landroid/net/Uri;", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenDocument#parseResult(int,%20android.content.Intent)>
-pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_OpenDocument::parse_result(self : ActivityResultContracts_OpenDocument, result_code : Int, intent : T?) -> @AndroidNet.Uri? {
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_OpenDocument::parse_result(
+  self : ActivityResultContracts_OpenDocument,
+  result_code : Int32,
+  intent : T?,
+) -> @AndroidNet.Uri? {
   let held1 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  let value = m_activity_result_contracts_open_document__parse_result.invoke_obj_i32_obj(self.0, result_code, held1)
+  let value = m_activity_result_contracts_open_document__parse_result.invoke_obj_i32_obj(
+    self.0,
+    result_code,
+    held1,
+  )
   match value {
     None => None
     Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))
   }
 }
 
-pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_OpenDocument::cast(obj : T) -> ActivityResultContracts_OpenDocument? {
+///|
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_OpenDocument::cast(
+  obj : T,
+) -> ActivityResultContracts_OpenDocument? {
   @JniRuntime.cast(obj.as_jobject())
 }
-

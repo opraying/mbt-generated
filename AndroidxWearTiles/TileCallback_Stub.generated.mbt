@@ -1,88 +1,134 @@
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/TileCallback.Stub>
 /// java: androidx.wear.tiles.TileCallback$Stub
 pub struct TileCallback_Stub(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for TileCallback_Stub with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for TileCallback_Stub with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for TileCallback_Stub with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for TileCallback_Stub with fn from_jobject(obj) {
   TileCallback_Stub(obj)
 }
 
-pub impl @JniRuntime.JavaObject for TileCallback_Stub with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for TileCallback_Stub with fn static_class_name() {
   Some(b"androidx/wear/tiles/TileCallback$Stub")
 }
 
-pub impl Eq for TileCallback_Stub with equal(self, other) {
+///|
+pub impl Eq for TileCallback_Stub with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for TileCallback_Stub with hash_combine(self, hasher) {
+///|
+pub impl Hash for TileCallback_Stub with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for TileCallback_Stub with output(self, logger) {
+///|
+pub impl Show for TileCallback_Stub with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend TileCallback_Stub with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend TileCallback_Stub with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend TileCallback_Stub with Eq::{equal, not_equal}
 
+///|
 pub extend TileCallback_Stub with Hash::{hash_combine, hash}
 
+///|
 pub extend TileCallback_Stub with Show::{output, to_string}
 
-pub impl @debug.Debug for TileCallback_Stub with to_repr(self) {
-  @debug.Repr::opaque_("TileCallback_Stub", @debug.Repr::literal(self.0.to_string()))
+///|
+pub impl @debug.Debug for TileCallback_Stub with fn to_repr(self) {
+  @debug.Repr::opaque_(
+    "TileCallback_Stub",
+    @debug.Repr::literal(self.0.to_string()),
+  )
 }
 
+///|
 pub extend TileCallback_Stub with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsTileCallback_Stub {
-  as_tile_callback_stub(Self) -> TileCallback_Stub
+  fn as_tile_callback_stub(Self) -> TileCallback_Stub
 }
 
-pub impl IsTileCallback_Stub for TileCallback_Stub with as_tile_callback_stub(self) {
+///|
+pub impl IsTileCallback_Stub for TileCallback_Stub with fn as_tile_callback_stub(
+  self,
+) {
   self
 }
 
+///|
 pub extend TileCallback_Stub with IsTileCallback_Stub::{as_tile_callback_stub}
 
-pub impl @AndroidOs.IsBinder for TileCallback_Stub with as_binder(self) {
+///|
+pub impl @AndroidOs.IsBinder for TileCallback_Stub with fn as_binder(self) {
   @AndroidOs.Binder::from_jobject(self.0)
 }
 
+///|
 pub extend TileCallback_Stub with @AndroidOs.IsBinder::{as_binder}
 
-pub impl @AndroidOs.IsIBinder for TileCallback_Stub with as_i_binder(self) {
+///|
+pub impl @AndroidOs.IsIBinder for TileCallback_Stub with fn as_i_binder(self) {
   @AndroidOs.IBinder::from_jobject(self.0)
 }
 
+///|
 pub extend TileCallback_Stub with @AndroidOs.IsIBinder::{as_i_binder}
 
-pub impl @AndroidOs.IsIInterface for TileCallback_Stub with as_i_interface(self) {
+///|
+pub impl @AndroidOs.IsIInterface for TileCallback_Stub with fn as_i_interface(
+  self,
+) {
   @AndroidOs.IInterface::from_jobject(self.0)
 }
 
+///|
 pub extend TileCallback_Stub with @AndroidOs.IsIInterface::{as_i_interface}
 
-pub impl IsTileCallback for TileCallback_Stub with as_tile_callback(self) {
+///|
+pub impl IsTileCallback for TileCallback_Stub with fn as_tile_callback(self) {
   TileCallback::from_jobject(self.0)
 }
 
+///|
 pub extend TileCallback_Stub with IsTileCallback::{as_tile_callback}
 
-pub impl @JavaLang.IsObject for TileCallback_Stub with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for TileCallback_Stub with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend TileCallback_Stub with @JavaLang.IsObject::{as_object}
 
-let m_tile_callback_stub__as_ibinder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/TileCallback$Stub", b"asBinder", b"()Landroid/os/IBinder;", false)
+///|
+let m_tile_callback_stub__as_ibinder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/tiles/TileCallback$Stub", b"asBinder", b"()Landroid/os/IBinder;",
+  false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/TileCallback.Stub#asBinder()>
-pub fn TileCallback_Stub::as_ibinder(self : TileCallback_Stub) -> @AndroidOs.IBinder? {
+pub fn TileCallback_Stub::as_ibinder(
+  self : TileCallback_Stub,
+) -> @AndroidOs.IBinder? {
   let value = m_tile_callback_stub__as_ibinder.invoke_obj_0(self.0)
   match value {
     None => None
@@ -90,17 +136,32 @@ pub fn TileCallback_Stub::as_ibinder(self : TileCallback_Stub) -> @AndroidOs.IBi
   }
 }
 
-let m_tile_callback_stub__as_interface : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/TileCallback$Stub", b"asInterface", b"(Landroid/os/IBinder;)Landroidx/wear/tiles/TileCallback;", true)
+///|
+let m_tile_callback_stub__as_interface : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/tiles/TileCallback$Stub", b"asInterface", b"(Landroid/os/IBinder;)Landroidx/wear/tiles/TileCallback;",
+  true,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/TileCallback.Stub#asInterface(android.os.IBinder)>
-pub fn[T : @AndroidOs.IsIBinder] TileCallback_Stub::as_interface(obj : T) -> TileCallback? {
-  let value = m_tile_callback_stub__as_interface.invoke_static_obj_obj(obj.as_i_binder().as_jobject())
+pub fn[T : @AndroidOs.IsIBinder] TileCallback_Stub::as_interface(
+  obj : T,
+) -> TileCallback? {
+  let value = m_tile_callback_stub__as_interface.invoke_static_obj_obj(
+    obj.as_i_binder().as_jobject(),
+  )
   match value {
     None => None
     Some(obj) => Some(TileCallback::from_jobject(obj))
   }
 }
 
-let m_tile_callback_stub__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/TileCallback$Stub", b"<init>", b"()V", false)
+///|
+let m_tile_callback_stub__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/tiles/TileCallback$Stub", b"<init>", b"()V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/TileCallback.Stub#Stub()>
 pub fn TileCallback_Stub::new() -> TileCallback_Stub {
   let made = m_tile_callback_stub__new.invoke_new_0()
@@ -113,9 +174,21 @@ pub fn TileCallback_Stub::new() -> TileCallback_Stub {
   }
 }
 
-let m_tile_callback_stub__on_transact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/TileCallback$Stub", b"onTransact", b"(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z", false)
+///|
+let m_tile_callback_stub__on_transact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/tiles/TileCallback$Stub", b"onTransact", b"(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+  false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/TileCallback.Stub#onTransact(int,%20android.os.Parcel,%20android.os.Parcel,%20int)>
-pub fn[T1 : @AndroidOs.IsParcel, T2 : @AndroidOs.IsParcel] TileCallback_Stub::on_transact(self : TileCallback_Stub, code : Int, data : T1, reply : T2, flags : Int) -> Bool raise @JniRuntime.JniError {
+pub fn[T1 : @AndroidOs.IsParcel, T2 : @AndroidOs.IsParcel] TileCallback_Stub::on_transact(
+  self : TileCallback_Stub,
+  code : Int32,
+  data : T1,
+  reply : T2,
+  flags : Int32,
+) -> Bool raise @JniRuntime.JniError {
   let args = m_tile_callback_stub__on_transact.borrow_args(4)
   args.set_i32(0, code)
   let held1 = data.as_parcel().as_jobject()
@@ -131,78 +204,131 @@ pub fn[T1 : @AndroidOs.IsParcel, T2 : @AndroidOs.IsParcel] TileCallback_Stub::on
   value
 }
 
-pub fn[T : @JniRuntime.JavaObject] TileCallback_Stub::cast(obj : T) -> TileCallback_Stub? {
+///|
+pub fn[T : @JniRuntime.JavaObject] TileCallback_Stub::cast(
+  obj : T,
+) -> TileCallback_Stub? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
 /// Convenience method for associating a specific interface with the Binder.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#attachInterface(android.os.IInterface,%20java.lang.String)>
-pub fn[T : @AndroidOs.IsIInterface] TileCallback_Stub::attach_interface(self : TileCallback_Stub, owner : T?, descriptor : String?) -> Unit {
+pub fn[T : @AndroidOs.IsIInterface] TileCallback_Stub::attach_interface(
+  self : TileCallback_Stub,
+  owner : T?,
+  descriptor : String?,
+) -> Unit {
   self.as_binder().attach_interface(owner, descriptor)
 }
 
+///|
 /// Default implementation returns an empty interface name.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#getInterfaceDescriptor()>
-pub fn TileCallback_Stub::interface_descriptor(self : TileCallback_Stub) -> String? {
+pub fn TileCallback_Stub::interface_descriptor(
+  self : TileCallback_Stub,
+) -> String? {
   self.as_binder().interface_descriptor()
 }
 
+///|
 /// Default implementation always returns true -- if you got here, the object is alive.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#pingBinder()>
 pub fn TileCallback_Stub::ping_binder(self : TileCallback_Stub) -> Bool {
   self.as_binder().ping_binder()
 }
 
+///|
 /// Note that if you're calling on a local binder, this always returns true because your process is alive if you're calling it.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#isBinderAlive()>
 pub fn TileCallback_Stub::is_binder_alive(self : TileCallback_Stub) -> Bool {
   self.as_binder().is_binder_alive()
 }
 
+///|
 /// Use information supplied to `#attachInterface attachInterface()` to return the associated `IInterface` if it matches the requested descriptor.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#queryLocalInterface(java.lang.String)>
-pub fn TileCallback_Stub::query_local_interface(self : TileCallback_Stub, descriptor : String) -> @AndroidOs.IInterface? {
+pub fn TileCallback_Stub::query_local_interface(
+  self : TileCallback_Stub,
+  descriptor : String,
+) -> @AndroidOs.IInterface? {
   self.as_binder().query_local_interface(descriptor)
 }
 
+///|
 /// Implemented to call the more convenient version `#dump(FileDescriptor, PrintWriter, String[])`.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#dump(java.io.FileDescriptor,%20java.lang.String[])>
-pub fn[T : @JavaIo.IsFileDescriptor] TileCallback_Stub::dump_array_string(self : TileCallback_Stub, fd : T, args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit {
+pub fn[T : @JavaIo.IsFileDescriptor] TileCallback_Stub::dump_array_string(
+  self : TileCallback_Stub,
+  fd : T,
+  args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?,
+) -> Unit {
   self.as_binder().dump_array_string(fd, args_)
 }
 
+///|
 /// Like `#dump(FileDescriptor, String[])`, but ensures the target executes asynchronously.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#dumpAsync(java.io.FileDescriptor,%20java.lang.String[])>
-pub fn[T : @JavaIo.IsFileDescriptor] TileCallback_Stub::dump_async(self : TileCallback_Stub, fd : T, args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit {
+pub fn[T : @JavaIo.IsFileDescriptor] TileCallback_Stub::dump_async(
+  self : TileCallback_Stub,
+  fd : T,
+  args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?,
+) -> Unit {
   self.as_binder().dump_async(fd, args_)
 }
 
+///|
 /// Print the object's state into the given stream.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#dump(java.io.FileDescriptor,%20java.io.PrintWriter,%20java.lang.String[])>
-pub fn[T0 : @JavaIo.IsFileDescriptor, T1 : @JavaIo.IsPrintWriter] TileCallback_Stub::dump(self : TileCallback_Stub, fd : T0, fout : T1, args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit {
+pub fn[T0 : @JavaIo.IsFileDescriptor, T1 : @JavaIo.IsPrintWriter] TileCallback_Stub::dump(
+  self : TileCallback_Stub,
+  fd : T0,
+  fout : T1,
+  args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?,
+) -> Unit {
   self.as_binder().dump(fd, fout, args_)
 }
 
+///|
 /// Default implementation rewinds the parcels and calls onTransact.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#transact(int,%20android.os.Parcel,%20android.os.Parcel,%20int)>
-pub fn[T1 : @AndroidOs.IsParcel, T2 : @AndroidOs.IsParcel] TileCallback_Stub::transact(self : TileCallback_Stub, code : Int, data : T1, reply : T2?, flags : Int) -> Bool raise @JniRuntime.JniError {
+pub fn[T1 : @AndroidOs.IsParcel, T2 : @AndroidOs.IsParcel] TileCallback_Stub::transact(
+  self : TileCallback_Stub,
+  code : Int32,
+  data : T1,
+  reply : T2?,
+  flags : Int32,
+) -> Bool raise @JniRuntime.JniError {
   self.as_binder().transact(code, data, reply, flags)
 }
 
+///|
 /// Local implementation is a no-op.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#linkToDeath(android.os.IBinder.DeathRecipient,%20int)>
-pub fn[T : @AndroidOs.IsIBinder_DeathRecipient] TileCallback_Stub::link_to_death(self : TileCallback_Stub, recipient : T, flags : Int) -> Unit {
+pub fn[T : @AndroidOs.IsIBinder_DeathRecipient] TileCallback_Stub::link_to_death(
+  self : TileCallback_Stub,
+  recipient : T,
+  flags : Int32,
+) -> Unit {
   self.as_binder().link_to_death(recipient, flags)
 }
 
+///|
 /// Local implementation is a no-op.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#unlinkToDeath(android.os.IBinder.DeathRecipient,%20int)>
-pub fn[T : @AndroidOs.IsIBinder_DeathRecipient] TileCallback_Stub::unlink_to_death(self : TileCallback_Stub, recipient : T, flags : Int) -> Bool {
+pub fn[T : @AndroidOs.IsIBinder_DeathRecipient] TileCallback_Stub::unlink_to_death(
+  self : TileCallback_Stub,
+  recipient : T,
+  flags : Int32,
+) -> Bool {
   self.as_binder().unlink_to_death(recipient, flags)
 }
 
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/tiles/TileCallback#updateTileData(androidx.wear.tiles.TileData)>
-pub fn[T : IsTileData] TileCallback_Stub::update_tile_data(self : TileCallback_Stub, tileData : T) -> Unit raise @JniRuntime.JniError {
+pub fn[T : IsTileData] TileCallback_Stub::update_tile_data(
+  self : TileCallback_Stub,
+  tileData : T,
+) -> Unit raise @JniRuntime.JniError {
   self.as_tile_callback().update_tile_data(tileData)
 }
-

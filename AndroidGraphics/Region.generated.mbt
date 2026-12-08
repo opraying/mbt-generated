@@ -1,71 +1,103 @@
+///|
 /// Docs: <https://developer.android.com/reference/android/graphics/Region>
 /// java: android.graphics.Region
 pub struct Region(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for Region with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for Region with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for Region with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for Region with fn from_jobject(obj) {
   Region(obj)
 }
 
-pub impl @JniRuntime.JavaObject for Region with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for Region with fn static_class_name() {
   Some(b"android/graphics/Region")
 }
 
-pub impl Eq for Region with equal(self, other) {
+///|
+pub impl Eq for Region with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for Region with hash_combine(self, hasher) {
+///|
+pub impl Hash for Region with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for Region with output(self, logger) {
+///|
+pub impl Show for Region with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend Region with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend Region with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend Region with Eq::{equal, not_equal}
 
+///|
 pub extend Region with Hash::{hash_combine, hash}
 
+///|
 pub extend Region with Show::{output, to_string}
 
-pub impl @debug.Debug for Region with to_repr(self) {
+///|
+pub impl @debug.Debug for Region with fn to_repr(self) {
   @debug.Repr::opaque_("Region", @debug.Repr::literal(self.0.to_string()))
 }
 
+///|
 pub extend Region with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsRegion {
-  as_region(Self) -> Region
+  fn as_region(Self) -> Region
 }
 
-pub impl IsRegion for Region with as_region(self) {
+///|
+pub impl IsRegion for Region with fn as_region(self) {
   self
 }
 
+///|
 pub extend Region with IsRegion::{as_region}
 
-pub impl @AndroidOs.IsParcelable for Region with as_parcelable(self) {
+///|
+pub impl @AndroidOs.IsParcelable for Region with fn as_parcelable(self) {
   @AndroidOs.Parcelable::from_jobject(self.0)
 }
 
+///|
 pub extend Region with @AndroidOs.IsParcelable::{as_parcelable}
 
-pub impl @JavaLang.IsObject for Region with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for Region with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend Region with @JavaLang.IsObject::{as_object}
 
-let f_region__creator : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"android/graphics/Region", b"CREATOR", b"Landroid/os/Parcelable$Creator;", true)
+///|
+let f_region__creator : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(
+  b"android/graphics/Region", b"CREATOR", b"Landroid/os/Parcelable$Creator;", true,
+)
+
+///|
 /// signature: Landroid/os/Parcelable$Creator<Landroid/graphics/Region;>;
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#CREATOR>
-pub fn Region::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] {
+pub fn Region::get_creator() -> @AndroidOs.Parcelable_Creator[
+  @JniRuntime.JObject,
+] {
   match f_region__creator.get_static_obj() {
     None => {
       @JniRuntime.abort_null()
@@ -75,7 +107,12 @@ pub fn Region::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObjec
   }
 }
 
-let m_region__boundary_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"getBoundaryPath", b"()Landroid/graphics/Path;", false)
+///|
+let m_region__boundary_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"getBoundaryPath", b"()Landroid/graphics/Path;", false,
+)
+
+///|
 /// Return the boundary of the region as a new Path.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#getBoundaryPath()>
 pub fn Region::boundary_path(self : Region) -> Path {
@@ -89,7 +126,12 @@ pub fn Region::boundary_path(self : Region) -> Path {
   }
 }
 
-let m_region__bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"getBounds", b"()Landroid/graphics/Rect;", false)
+///|
+let m_region__bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"getBounds", b"()Landroid/graphics/Rect;", false,
+)
+
+///|
 /// Return a new Rect set to the bounds of the region.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#getBounds()>
 pub fn Region::bounds(self : Region) -> Rect {
@@ -103,10 +145,15 @@ pub fn Region::bounds(self : Region) -> Rect {
   }
 }
 
-let m_region__contains : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"contains", b"(II)Z", false)
+///|
+let m_region__contains : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"contains", b"(II)Z", false,
+)
+
+///|
 /// Return true if the region contains the specified point
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#contains(int,%20int)>
-pub fn Region::contains(self : Region, x : Int, y : Int) -> Bool {
+pub fn Region::contains(self : Region, x : Int32, y : Int32) -> Bool {
   let args = m_region__contains.borrow_args(2)
   args.set_i32(0, x)
   args.set_i32(1, y)
@@ -115,44 +162,84 @@ pub fn Region::contains(self : Region, x : Int, y : Int) -> Bool {
   value
 }
 
-let m_region__describe_contents : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"describeContents", b"()I", false)
+///|
+let m_region__describe_contents : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"describeContents", b"()I", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#describeContents()>
-pub fn Region::describe_contents(self : Region) -> Int {
+pub fn Region::describe_contents(self : Region) -> Int32 {
   let value = m_region__describe_contents.invoke_i32_0(self.0)
   value
 }
 
-let m_region__equals : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"equals", b"(Ljava/lang/Object;)Z", false)
+///|
+let m_region__equals : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"equals", b"(Ljava/lang/Object;)Z", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#equals(java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] Region::equals(self : Region, obj : T) -> Bool {
-  let value = m_region__equals.invoke_bool_obj(self.0, obj.as_object().as_jobject())
+  let value = m_region__equals.invoke_bool_obj(
+    self.0,
+    obj.as_object().as_jobject(),
+  )
   value
 }
 
-let m_region__finalize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"finalize", b"()V", false)
+///|
+let m_region__finalize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"finalize", b"()V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#finalize()>
 pub fn Region::finalize(self : Region) -> Unit raise @JniRuntime.JniError {
   m_region__finalize.invoke_void_0(self.0)
   @JniRuntime.check_jni()
 }
 
-let m_region__get_boundary_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"getBoundaryPath", b"(Landroid/graphics/Path;)Z", false)
+///|
+let m_region__get_boundary_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"getBoundaryPath", b"(Landroid/graphics/Path;)Z",
+  false,
+)
+
+///|
 /// Set the path to the boundary of the region.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#getBoundaryPath(android.graphics.Path)>
 pub fn[T : IsPath] Region::get_boundary_path(self : Region, path : T) -> Bool {
-  let value = m_region__get_boundary_path.invoke_bool_obj(self.0, path.as_path().as_jobject())
+  let value = m_region__get_boundary_path.invoke_bool_obj(
+    self.0,
+    path.as_path().as_jobject(),
+  )
   value
 }
 
-let m_region__get_bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"getBounds", b"(Landroid/graphics/Rect;)Z", false)
+///|
+let m_region__get_bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"getBounds", b"(Landroid/graphics/Rect;)Z", false,
+)
+
+///|
 /// Set the Rect to the bounds of the region.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#getBounds(android.graphics.Rect)>
 pub fn[T : IsRect] Region::get_bounds(self : Region, r : T) -> Bool {
-  let value = m_region__get_bounds.invoke_bool_obj(self.0, r.as_rect().as_jobject())
+  let value = m_region__get_bounds.invoke_bool_obj(
+    self.0,
+    r.as_rect().as_jobject(),
+  )
   value
 }
 
-let m_region__is_complex : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"isComplex", b"()Z", false)
+///|
+let m_region__is_complex : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"isComplex", b"()Z", false,
+)
+
+///|
 /// Return true if the region contains more than one rectangle
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#isComplex()>
 pub fn Region::is_complex(self : Region) -> Bool {
@@ -160,7 +247,12 @@ pub fn Region::is_complex(self : Region) -> Bool {
   value
 }
 
-let m_region__is_empty : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"isEmpty", b"()Z", false)
+///|
+let m_region__is_empty : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"isEmpty", b"()Z", false,
+)
+
+///|
 /// Return true if this region is empty
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#isEmpty()>
 pub fn Region::is_empty(self : Region) -> Bool {
@@ -168,7 +260,12 @@ pub fn Region::is_empty(self : Region) -> Bool {
   value
 }
 
-let m_region__is_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"isRect", b"()Z", false)
+///|
+let m_region__is_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"isRect", b"()Z", false,
+)
+
+///|
 /// Return true if the region contains a single rectangle
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#isRect()>
 pub fn Region::is_rect(self : Region) -> Bool {
@@ -176,7 +273,12 @@ pub fn Region::is_rect(self : Region) -> Bool {
   value
 }
 
-let m_region__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"<init>", b"()V", false)
+///|
+let m_region__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"<init>", b"()V", false,
+)
+
+///|
 /// Create an empty region
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#Region()>
 pub fn Region::new() -> Region {
@@ -190,10 +292,20 @@ pub fn Region::new() -> Region {
   }
 }
 
-let m_region__new_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"<init>", b"(IIII)V", false)
+///|
+let m_region__new_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"<init>", b"(IIII)V", false,
+)
+
+///|
 /// Return a region set to the specified rectangle
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#Region(int,%20int,%20int,%20int)>
-pub fn Region::new_int_int_int_int(left : Int, top : Int, right : Int, bottom : Int) -> Region {
+pub fn Region::new_int_int_int_int(
+  left : Int32,
+  top : Int32,
+  right : Int32,
+  bottom : Int32,
+) -> Region {
   let args = m_region__new_int_int_int_int.borrow_args(4)
   args.set_i32(0, left)
   args.set_i32(1, top)
@@ -210,7 +322,12 @@ pub fn Region::new_int_int_int_int(left : Int, top : Int, right : Int, bottom : 
   }
 }
 
-let m_region__new_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"<init>", b"(Landroid/graphics/Rect;)V", false)
+///|
+let m_region__new_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"<init>", b"(Landroid/graphics/Rect;)V", false,
+)
+
+///|
 /// Return a region set to the specified rectangle
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#Region(android.graphics.Rect)>
 pub fn[T : IsRect] Region::new_rect(r : T) -> Region {
@@ -224,11 +341,18 @@ pub fn[T : IsRect] Region::new_rect(r : T) -> Region {
   }
 }
 
-let m_region__new_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"<init>", b"(Landroid/graphics/Region;)V", false)
+///|
+let m_region__new_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"<init>", b"(Landroid/graphics/Region;)V", false,
+)
+
+///|
 /// Return a copy of the specified region
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#Region(android.graphics.Region)>
 pub fn[T : IsRegion] Region::new_region(region : T) -> Region {
-  let made = m_region__new_region.invoke_new_obj(region.as_region().as_jobject())
+  let made = m_region__new_region.invoke_new_obj(
+    region.as_region().as_jobject(),
+  )
   match made {
     Some(obj) => Region::from_jobject(obj)
     None => {
@@ -238,10 +362,20 @@ pub fn[T : IsRegion] Region::new_region(region : T) -> Region {
   }
 }
 
-let m_region__op : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"op", b"(Landroid/graphics/Rect;Landroid/graphics/Region$Op;)Z", false)
+///|
+let m_region__op : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"op", b"(Landroid/graphics/Rect;Landroid/graphics/Region$Op;)Z",
+  false,
+)
+
+///|
 /// Perform the specified Op on this region and the specified rect.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#op(android.graphics.Rect,%20android.graphics.Region.Op)>
-pub fn[T0 : IsRect, T1 : IsRegion_Op] Region::op(self : Region, r : T0, op : T1) -> Bool {
+pub fn[T0 : IsRect, T1 : IsRegion_Op] Region::op(
+  self : Region,
+  r : T0,
+  op : T1,
+) -> Bool {
   let args = m_region__op.borrow_args(2)
   let held0 = r.as_rect().as_jobject()
   args.set_obj(0, held0)
@@ -254,10 +388,22 @@ pub fn[T0 : IsRect, T1 : IsRegion_Op] Region::op(self : Region, r : T0, op : T1)
   value
 }
 
-let m_region__op_int_int_int_int_op : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"op", b"(IIIILandroid/graphics/Region$Op;)Z", false)
+///|
+let m_region__op_int_int_int_int_op : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"op", b"(IIIILandroid/graphics/Region$Op;)Z", false,
+)
+
+///|
 /// Perform the specified Op on this region and the specified rect.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#op(int,%20int,%20int,%20int,%20android.graphics.Region.Op)>
-pub fn[T : IsRegion_Op] Region::op_int_int_int_int_op(self : Region, left : Int, top : Int, right : Int, bottom : Int, op : T) -> Bool {
+pub fn[T : IsRegion_Op] Region::op_int_int_int_int_op(
+  self : Region,
+  left : Int32,
+  top : Int32,
+  right : Int32,
+  bottom : Int32,
+  op : T,
+) -> Bool {
   let args = m_region__op_int_int_int_int_op.borrow_args(5)
   args.set_i32(0, left)
   args.set_i32(1, top)
@@ -271,10 +417,21 @@ pub fn[T : IsRegion_Op] Region::op_int_int_int_int_op(self : Region, left : Int,
   value
 }
 
-let m_region__op_region_op : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"op", b"(Landroid/graphics/Rect;Landroid/graphics/Region;Landroid/graphics/Region$Op;)Z", false)
+///|
+let m_region__op_region_op : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"op", b"(Landroid/graphics/Rect;Landroid/graphics/Region;Landroid/graphics/Region$Op;)Z",
+  false,
+)
+
+///|
 /// Set this region to the result of performing the Op on the specified rect and region.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#op(android.graphics.Rect,%20android.graphics.Region,%20android.graphics.Region.Op)>
-pub fn[T0 : IsRect, T1 : IsRegion, T2 : IsRegion_Op] Region::op_region_op(self : Region, rect : T0, region : T1, op : T2) -> Bool {
+pub fn[T0 : IsRect, T1 : IsRegion, T2 : IsRegion_Op] Region::op_region_op(
+  self : Region,
+  rect : T0,
+  region : T1,
+  op : T2,
+) -> Bool {
   let args = m_region__op_region_op.borrow_args(3)
   let held0 = rect.as_rect().as_jobject()
   args.set_obj(0, held0)
@@ -290,10 +447,20 @@ pub fn[T0 : IsRect, T1 : IsRegion, T2 : IsRegion_Op] Region::op_region_op(self :
   value
 }
 
-let m_region__op_region_op_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"op", b"(Landroid/graphics/Region;Landroid/graphics/Region$Op;)Z", false)
+///|
+let m_region__op_region_op_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"op", b"(Landroid/graphics/Region;Landroid/graphics/Region$Op;)Z",
+  false,
+)
+
+///|
 /// Perform the specified Op on this region and the specified region.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#op(android.graphics.Region,%20android.graphics.Region.Op)>
-pub fn[T0 : IsRegion, T1 : IsRegion_Op] Region::op_region_op_bool(self : Region, region : T0, op : T1) -> Bool {
+pub fn[T0 : IsRegion, T1 : IsRegion_Op] Region::op_region_op_bool(
+  self : Region,
+  region : T0,
+  op : T1,
+) -> Bool {
   let args = m_region__op_region_op_bool.borrow_args(2)
   let held0 = region.as_region().as_jobject()
   args.set_obj(0, held0)
@@ -306,10 +473,21 @@ pub fn[T0 : IsRegion, T1 : IsRegion_Op] Region::op_region_op_bool(self : Region,
   value
 }
 
-let m_region__op_region_region_op : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"op", b"(Landroid/graphics/Region;Landroid/graphics/Region;Landroid/graphics/Region$Op;)Z", false)
+///|
+let m_region__op_region_region_op : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"op", b"(Landroid/graphics/Region;Landroid/graphics/Region;Landroid/graphics/Region$Op;)Z",
+  false,
+)
+
+///|
 /// Set this region to the result of performing the Op on the specified regions.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#op(android.graphics.Region,%20android.graphics.Region,%20android.graphics.Region.Op)>
-pub fn[T0 : IsRegion, T1 : IsRegion, T2 : IsRegion_Op] Region::op_region_region_op(self : Region, region1 : T0, region2 : T1, op : T2) -> Bool {
+pub fn[T0 : IsRegion, T1 : IsRegion, T2 : IsRegion_Op] Region::op_region_region_op(
+  self : Region,
+  region1 : T0,
+  region2 : T1,
+  op : T2,
+) -> Bool {
   let args = m_region__op_region_region_op.borrow_args(3)
   let held0 = region1.as_region().as_jobject()
   args.set_obj(0, held0)
@@ -325,18 +503,37 @@ pub fn[T0 : IsRegion, T1 : IsRegion, T2 : IsRegion_Op] Region::op_region_region_
   value
 }
 
-let m_region__quick_contains : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"quickContains", b"(Landroid/graphics/Rect;)Z", false)
+///|
+let m_region__quick_contains : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"quickContains", b"(Landroid/graphics/Rect;)Z", false,
+)
+
+///|
 /// Return true if the region is a single rectangle (not complex) and it contains the specified rectangle.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#quickContains(android.graphics.Rect)>
 pub fn[T : IsRect] Region::quick_contains(self : Region, r : T) -> Bool {
-  let value = m_region__quick_contains.invoke_bool_obj(self.0, r.as_rect().as_jobject())
+  let value = m_region__quick_contains.invoke_bool_obj(
+    self.0,
+    r.as_rect().as_jobject(),
+  )
   value
 }
 
-let m_region__quick_contains_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"quickContains", b"(IIII)Z", false)
+///|
+let m_region__quick_contains_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"quickContains", b"(IIII)Z", false,
+)
+
+///|
 /// Return true if the region is a single rectangle (not complex) and it contains the specified rectangle.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#quickContains(int,%20int,%20int,%20int)>
-pub fn Region::quick_contains_int_int_int_int(self : Region, left : Int, top : Int, right : Int, bottom : Int) -> Bool {
+pub fn Region::quick_contains_int_int_int_int(
+  self : Region,
+  left : Int32,
+  top : Int32,
+  right : Int32,
+  bottom : Int32,
+) -> Bool {
   let args = m_region__quick_contains_int_int_int_int.borrow_args(4)
   args.set_i32(0, left)
   args.set_i32(1, top)
@@ -347,18 +544,37 @@ pub fn Region::quick_contains_int_int_int_int(self : Region, left : Int, top : I
   value
 }
 
-let m_region__quick_reject : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"quickReject", b"(Landroid/graphics/Rect;)Z", false)
+///|
+let m_region__quick_reject : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"quickReject", b"(Landroid/graphics/Rect;)Z", false,
+)
+
+///|
 /// Return true if the region is empty, or if the specified rectangle does not intersect the region.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#quickReject(android.graphics.Rect)>
 pub fn[T : IsRect] Region::quick_reject(self : Region, r : T) -> Bool {
-  let value = m_region__quick_reject.invoke_bool_obj(self.0, r.as_rect().as_jobject())
+  let value = m_region__quick_reject.invoke_bool_obj(
+    self.0,
+    r.as_rect().as_jobject(),
+  )
   value
 }
 
-let m_region__quick_reject_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"quickReject", b"(IIII)Z", false)
+///|
+let m_region__quick_reject_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"quickReject", b"(IIII)Z", false,
+)
+
+///|
 /// Return true if the region is empty, or if the specified rectangle does not intersect the region.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#quickReject(int,%20int,%20int,%20int)>
-pub fn Region::quick_reject_int_int_int_int(self : Region, left : Int, top : Int, right : Int, bottom : Int) -> Bool {
+pub fn Region::quick_reject_int_int_int_int(
+  self : Region,
+  left : Int32,
+  top : Int32,
+  right : Int32,
+  bottom : Int32,
+) -> Bool {
   let args = m_region__quick_reject_int_int_int_int.borrow_args(4)
   args.set_i32(0, left)
   args.set_i32(1, top)
@@ -369,15 +585,31 @@ pub fn Region::quick_reject_int_int_int_int(self : Region, left : Int, top : Int
   value
 }
 
-let m_region__quick_reject_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"quickReject", b"(Landroid/graphics/Region;)Z", false)
+///|
+let m_region__quick_reject_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"quickReject", b"(Landroid/graphics/Region;)Z", false,
+)
+
+///|
 /// Return true if the region is empty, or if the specified region does not intersect the region.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#quickReject(android.graphics.Region)>
-pub fn[T : IsRegion] Region::quick_reject_region(self : Region, rgn : T) -> Bool {
-  let value = m_region__quick_reject_region.invoke_bool_obj(self.0, rgn.as_region().as_jobject())
+pub fn[T : IsRegion] Region::quick_reject_region(
+  self : Region,
+  rgn : T,
+) -> Bool {
+  let value = m_region__quick_reject_region.invoke_bool_obj(
+    self.0,
+    rgn.as_region().as_jobject(),
+  )
   value
 }
 
-let m_region__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"set", b"(Landroid/graphics/Rect;)Z", false)
+///|
+let m_region__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"set", b"(Landroid/graphics/Rect;)Z", false,
+)
+
+///|
 /// Set the region to the specified rectangle
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#set(android.graphics.Rect)>
 pub fn[T : IsRect] Region::set(self : Region, r : T) -> Bool {
@@ -385,17 +617,33 @@ pub fn[T : IsRect] Region::set(self : Region, r : T) -> Bool {
   value
 }
 
-let m_region__set_empty : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"setEmpty", b"()V", false)
+///|
+let m_region__set_empty : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"setEmpty", b"()V", false,
+)
+
+///|
 /// Set the region to the empty region
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#setEmpty()>
 pub fn Region::set_empty(self : Region) -> Unit {
   m_region__set_empty.invoke_void_0(self.0)
 }
 
-let m_region__set_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"set", b"(IIII)Z", false)
+///|
+let m_region__set_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"set", b"(IIII)Z", false,
+)
+
+///|
 /// Set the region to the specified rectangle
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#set(int,%20int,%20int,%20int)>
-pub fn Region::set_int_int_int_int(self : Region, left : Int, top : Int, right : Int, bottom : Int) -> Bool {
+pub fn Region::set_int_int_int_int(
+  self : Region,
+  left : Int32,
+  top : Int32,
+  right : Int32,
+  bottom : Int32,
+) -> Bool {
   let args = m_region__set_int_int_int_int.borrow_args(4)
   args.set_i32(0, left)
   args.set_i32(1, top)
@@ -406,10 +654,20 @@ pub fn Region::set_int_int_int_int(self : Region, left : Int, top : Int, right :
   value
 }
 
-let m_region__set_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"setPath", b"(Landroid/graphics/Path;Landroid/graphics/Region;)Z", false)
+///|
+let m_region__set_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"setPath", b"(Landroid/graphics/Path;Landroid/graphics/Region;)Z",
+  false,
+)
+
+///|
 /// Set the region to the area described by the path and clip.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#setPath(android.graphics.Path,%20android.graphics.Region)>
-pub fn[T0 : IsPath, T1 : IsRegion] Region::set_path(self : Region, path : T0, clip : T1) -> Bool {
+pub fn[T0 : IsPath, T1 : IsRegion] Region::set_path(
+  self : Region,
+  path : T0,
+  clip : T1,
+) -> Bool {
   let args = m_region__set_path.borrow_args(2)
   let held0 = path.as_path().as_jobject()
   args.set_obj(0, held0)
@@ -422,32 +680,60 @@ pub fn[T0 : IsPath, T1 : IsRegion] Region::set_path(self : Region, path : T0, cl
   value
 }
 
-let m_region__set_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"set", b"(Landroid/graphics/Region;)Z", false)
+///|
+let m_region__set_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"set", b"(Landroid/graphics/Region;)Z", false,
+)
+
+///|
 /// Set the region to the specified region.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#set(android.graphics.Region)>
 pub fn[T : IsRegion] Region::set_region(self : Region, region : T) -> Bool {
-  let value = m_region__set_region.invoke_bool_obj(self.0, region.as_region().as_jobject())
+  let value = m_region__set_region.invoke_bool_obj(
+    self.0,
+    region.as_region().as_jobject(),
+  )
   value
 }
 
-let m_region__to_string_ : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"toString", b"()Ljava/lang/String;", false)
+///|
+let m_region__to_string_ : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"toString", b"()Ljava/lang/String;", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#toString()>
 pub fn Region::to_string_(self : Region) -> String? {
   let value = m_region__to_string_.invoke_string_0(self.0)
   value
 }
 
-let m_region__translate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"translate", b"(II)V", false)
+///|
+let m_region__translate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"translate", b"(II)V", false,
+)
+
+///|
 /// Translate the region by [dx, dy].
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#translate(int,%20int)>
-pub fn Region::translate(self : Region, dx : Int, dy : Int) -> Unit {
+pub fn Region::translate(self : Region, dx : Int32, dy : Int32) -> Unit {
   m_region__translate.invoke_void_i32_i32(self.0, dx, dy)
 }
 
-let m_region__translate_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"translate", b"(IILandroid/graphics/Region;)V", false)
+///|
+let m_region__translate_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"translate", b"(IILandroid/graphics/Region;)V", false,
+)
+
+///|
 /// Set the dst region to the result of translating this region by [dx, dy].
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#translate(int,%20int,%20android.graphics.Region)>
-pub fn[T : IsRegion] Region::translate_region(self : Region, dx : Int, dy : Int, dst : T) -> Unit {
+pub fn[T : IsRegion] Region::translate_region(
+  self : Region,
+  dx : Int32,
+  dy : Int32,
+  dst : T,
+) -> Unit {
   let args = m_region__translate_region.borrow_args(3)
   args.set_i32(0, dx)
   args.set_i32(1, dy)
@@ -458,21 +744,39 @@ pub fn[T : IsRegion] Region::translate_region(self : Region, dx : Int, dy : Int,
   @JniRuntime.keepalive(held2)
 }
 
-let m_region__union : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"union", b"(Landroid/graphics/Rect;)Z", false)
+///|
+let m_region__union : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"union", b"(Landroid/graphics/Rect;)Z", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#union(android.graphics.Rect)>
 pub fn[T : IsRect] Region::union(self : Region, r : T) -> Bool {
   let value = m_region__union.invoke_bool_obj(self.0, r.as_rect().as_jobject())
   value
 }
 
-let m_region__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
+///|
+let m_region__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/graphics/Region", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false,
+)
+
+///|
 /// Write the region and its pixels to the parcel.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#writeToParcel(android.os.Parcel,%20int)>
-pub fn[T : @AndroidOs.IsParcel] Region::write_to_parcel(self : Region, p : T, flags : Int) -> Unit {
-  m_region__write_to_parcel.invoke_void_obj_i32(self.0, p.as_parcel().as_jobject(), flags)
+pub fn[T : @AndroidOs.IsParcel] Region::write_to_parcel(
+  self : Region,
+  p : T,
+  flags : Int32,
+) -> Unit {
+  m_region__write_to_parcel.invoke_void_obj_i32(
+    self.0,
+    p.as_parcel().as_jobject(),
+    flags,
+  )
 }
 
+///|
 pub fn[T : @JniRuntime.JavaObject] Region::cast(obj : T) -> Region? {
   @JniRuntime.cast(obj.as_jobject())
 }
-

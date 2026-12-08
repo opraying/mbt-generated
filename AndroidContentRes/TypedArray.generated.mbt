@@ -1,77 +1,114 @@
+///|
 /// Container for an array of values that were retrieved with `Resources.Theme#obtainStyledAttributes(AttributeSet, int[], int, int)` or `Resources#obtainAttributes`.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray>
 /// java: android.content.res.TypedArray
 pub struct TypedArray(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for TypedArray with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for TypedArray with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for TypedArray with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for TypedArray with fn from_jobject(obj) {
   TypedArray(obj)
 }
 
-pub impl @JniRuntime.JavaObject for TypedArray with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for TypedArray with fn static_class_name() {
   Some(b"android/content/res/TypedArray")
 }
 
-pub impl Eq for TypedArray with equal(self, other) {
+///|
+pub impl Eq for TypedArray with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for TypedArray with hash_combine(self, hasher) {
+///|
+pub impl Hash for TypedArray with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for TypedArray with output(self, logger) {
+///|
+pub impl Show for TypedArray with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend TypedArray with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend TypedArray with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend TypedArray with Eq::{equal, not_equal}
 
+///|
 pub extend TypedArray with Hash::{hash_combine, hash}
 
+///|
 pub extend TypedArray with Show::{output, to_string}
 
-pub impl @debug.Debug for TypedArray with to_repr(self) {
+///|
+pub impl @debug.Debug for TypedArray with fn to_repr(self) {
   @debug.Repr::opaque_("TypedArray", @debug.Repr::literal(self.0.to_string()))
 }
 
+///|
 pub extend TypedArray with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsTypedArray {
-  as_typed_array(Self) -> TypedArray
+  fn as_typed_array(Self) -> TypedArray
 }
 
-pub impl IsTypedArray for TypedArray with as_typed_array(self) {
+///|
+pub impl IsTypedArray for TypedArray with fn as_typed_array(self) {
   self
 }
 
+///|
 pub extend TypedArray with IsTypedArray::{as_typed_array}
 
-pub impl @JavaLang.IsAutoCloseable for TypedArray with as_auto_closeable(self) {
+///|
+pub impl @JavaLang.IsAutoCloseable for TypedArray with fn as_auto_closeable(
+  self,
+) {
   @JavaLang.AutoCloseable::from_jobject(self.0)
 }
 
+///|
 pub extend TypedArray with @JavaLang.IsAutoCloseable::{as_auto_closeable}
 
-pub impl @JavaLang.IsObject for TypedArray with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for TypedArray with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend TypedArray with @JavaLang.IsObject::{as_object}
 
-let m_typed_array__changing_configurations : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getChangingConfigurations", b"()I", false)
+///|
+let m_typed_array__changing_configurations : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getChangingConfigurations", b"()I", false,
+)
+
+///|
 /// Return a mask of the configuration parameters for which the values in this typed array may change.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getChangingConfigurations()>
-pub fn TypedArray::changing_configurations(self : TypedArray) -> Int {
+pub fn TypedArray::changing_configurations(self : TypedArray) -> Int32 {
   let value = m_typed_array__changing_configurations.invoke_i32_0(self.0)
   value
 }
 
-let m_typed_array__close : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"close", b"()V", false)
+///|
+let m_typed_array__close : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"close", b"()V", false,
+)
+
+///|
 /// Recycles the TypedArray, to be re-used by a later caller.
 /// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#close()>
@@ -79,14 +116,25 @@ pub fn TypedArray::close(self : TypedArray) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
   m_typed_array__close.invoke_void_0(self.0)
 }
+
+///|
 pub fn TypedArray::close_available() -> Bool {
   @JniRuntime.api_available(31)
 }
 
-let m_typed_array__get_boolean : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getBoolean", b"(IZ)Z", false)
+///|
+let m_typed_array__get_boolean : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getBoolean", b"(IZ)Z", false,
+)
+
+///|
 /// Retrieve the boolean value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getBoolean(int,%20boolean)>
-pub fn TypedArray::get_boolean(self : TypedArray, index : Int, def_value : Bool) -> Bool {
+pub fn TypedArray::get_boolean(
+  self : TypedArray,
+  index : Int32,
+  def_value : Bool,
+) -> Bool {
   let args = m_typed_array__get_boolean.borrow_args(2)
   args.set_i32(0, index)
   args.set_bool(1, def_value)
@@ -95,18 +143,40 @@ pub fn TypedArray::get_boolean(self : TypedArray, index : Int, def_value : Bool)
   value
 }
 
-let m_typed_array__get_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getColor", b"(II)I", false)
+///|
+let m_typed_array__get_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getColor", b"(II)I", false,
+)
+
+///|
 /// Retrieve the color value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getColor(int,%20int)>
-pub fn TypedArray::get_color(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let value = m_typed_array__get_color.invoke_i32_i32_i32(self.0, index, def_value)
+pub fn TypedArray::get_color(
+  self : TypedArray,
+  index : Int32,
+  def_value : Int32,
+) -> Int32 {
+  let value = m_typed_array__get_color.invoke_i32_i32_i32(
+    self.0,
+    index,
+    def_value,
+  )
   value
 }
 
-let m_typed_array__get_color_state_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getColorStateList", b"(I)Landroid/content/res/ColorStateList;", false)
+///|
+let m_typed_array__get_color_state_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getColorStateList", b"(I)Landroid/content/res/ColorStateList;",
+  false,
+)
+
+///|
 /// Retrieve the ColorStateList for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getColorStateList(int)>
-pub fn TypedArray::get_color_state_list(self : TypedArray, index : Int) -> ColorStateList? {
+pub fn TypedArray::get_color_state_list(
+  self : TypedArray,
+  index : Int32,
+) -> ColorStateList? {
   let value = m_typed_array__get_color_state_list.invoke_obj_i32(self.0, index)
   match value {
     None => None
@@ -114,10 +184,19 @@ pub fn TypedArray::get_color_state_list(self : TypedArray, index : Int) -> Color
   }
 }
 
-let m_typed_array__get_dimension : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getDimension", b"(IF)F", false)
+///|
+let m_typed_array__get_dimension : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getDimension", b"(IF)F", false,
+)
+
+///|
 /// Retrieve a dimensional unit attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getDimension(int,%20float)>
-pub fn TypedArray::get_dimension(self : TypedArray, index : Int, def_value : Float) -> Float {
+pub fn TypedArray::get_dimension(
+  self : TypedArray,
+  index : Int32,
+  def_value : Float,
+) -> Float {
   let args = m_typed_array__get_dimension.borrow_args(2)
   args.set_i32(0, index)
   args.set_f32(1, def_value)
@@ -126,26 +205,61 @@ pub fn TypedArray::get_dimension(self : TypedArray, index : Int, def_value : Flo
   value
 }
 
-let m_typed_array__get_dimension_pixel_offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getDimensionPixelOffset", b"(II)I", false)
+///|
+let m_typed_array__get_dimension_pixel_offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getDimensionPixelOffset", b"(II)I", false,
+)
+
+///|
 /// Retrieve a dimensional unit attribute at index for use as an offset in raw pixels.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getDimensionPixelOffset(int,%20int)>
-pub fn TypedArray::get_dimension_pixel_offset(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let value = m_typed_array__get_dimension_pixel_offset.invoke_i32_i32_i32(self.0, index, def_value)
+pub fn TypedArray::get_dimension_pixel_offset(
+  self : TypedArray,
+  index : Int32,
+  def_value : Int32,
+) -> Int32 {
+  let value = m_typed_array__get_dimension_pixel_offset.invoke_i32_i32_i32(
+    self.0,
+    index,
+    def_value,
+  )
   value
 }
 
-let m_typed_array__get_dimension_pixel_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getDimensionPixelSize", b"(II)I", false)
+///|
+let m_typed_array__get_dimension_pixel_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getDimensionPixelSize", b"(II)I", false,
+)
+
+///|
 /// Retrieve a dimensional unit attribute at index for use as a size in raw pixels.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getDimensionPixelSize(int,%20int)>
-pub fn TypedArray::get_dimension_pixel_size(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let value = m_typed_array__get_dimension_pixel_size.invoke_i32_i32_i32(self.0, index, def_value)
+pub fn TypedArray::get_dimension_pixel_size(
+  self : TypedArray,
+  index : Int32,
+  def_value : Int32,
+) -> Int32 {
+  let value = m_typed_array__get_dimension_pixel_size.invoke_i32_i32_i32(
+    self.0,
+    index,
+    def_value,
+  )
   value
 }
 
-let m_typed_array__get_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getDrawable", b"(I)Landroid/graphics/drawable/Drawable;", false)
+///|
+let m_typed_array__get_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getDrawable", b"(I)Landroid/graphics/drawable/Drawable;",
+  false,
+)
+
+///|
 /// Retrieve the Drawable for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getDrawable(int)>
-pub fn TypedArray::get_drawable(self : TypedArray, index : Int) -> @JniRuntime.JObject? {
+pub fn TypedArray::get_drawable(
+  self : TypedArray,
+  index : Int32,
+) -> @JniRuntime.JObject? {
   let value = m_typed_array__get_drawable.invoke_obj_i32(self.0, index)
   match value {
     None => None
@@ -153,10 +267,19 @@ pub fn TypedArray::get_drawable(self : TypedArray, index : Int) -> @JniRuntime.J
   }
 }
 
-let m_typed_array__get_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getFloat", b"(IF)F", false)
+///|
+let m_typed_array__get_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getFloat", b"(IF)F", false,
+)
+
+///|
 /// Retrieve the float value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getFloat(int,%20float)>
-pub fn TypedArray::get_float(self : TypedArray, index : Int, def_value : Float) -> Float {
+pub fn TypedArray::get_float(
+  self : TypedArray,
+  index : Int32,
+  def_value : Float,
+) -> Float {
   let args = m_typed_array__get_float.borrow_args(2)
   args.set_i32(0, index)
   args.set_f32(1, def_value)
@@ -165,10 +288,19 @@ pub fn TypedArray::get_float(self : TypedArray, index : Int, def_value : Float) 
   value
 }
 
-let m_typed_array__get_font : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getFont", b"(I)Landroid/graphics/Typeface;", false)
+///|
+let m_typed_array__get_font : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getFont", b"(I)Landroid/graphics/Typeface;",
+  false,
+)
+
+///|
 /// Retrieve the Typeface for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getFont(int)>
-pub fn TypedArray::get_font(self : TypedArray, index : Int) -> @JniRuntime.JObject? {
+pub fn TypedArray::get_font(
+  self : TypedArray,
+  index : Int32,
+) -> @JniRuntime.JObject? {
   let value = m_typed_array__get_font.invoke_obj_i32(self.0, index)
   match value {
     None => None
@@ -176,10 +308,21 @@ pub fn TypedArray::get_font(self : TypedArray, index : Int) -> @JniRuntime.JObje
   }
 }
 
-let m_typed_array__get_fraction : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getFraction", b"(IIIF)F", false)
+///|
+let m_typed_array__get_fraction : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getFraction", b"(IIIF)F", false,
+)
+
+///|
 /// Retrieves a fractional unit attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getFraction(int,%20int,%20int,%20float)>
-pub fn TypedArray::get_fraction(self : TypedArray, index : Int, base : Int, pbase : Int, def_value : Float) -> Float {
+pub fn TypedArray::get_fraction(
+  self : TypedArray,
+  index : Int32,
+  base : Int32,
+  pbase : Int32,
+  def_value : Float,
+) -> Float {
   let args = m_typed_array__get_fraction.borrow_args(4)
   args.set_i32(0, index)
   args.set_i32(1, base)
@@ -190,34 +333,75 @@ pub fn TypedArray::get_fraction(self : TypedArray, index : Int, base : Int, pbas
   value
 }
 
-let m_typed_array__get_index : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getIndex", b"(I)I", false)
+///|
+let m_typed_array__get_index : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getIndex", b"(I)I", false,
+)
+
+///|
 /// Returns an index in the array that has data.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getIndex(int)>
-pub fn TypedArray::get_index(self : TypedArray, at : Int) -> Int {
+pub fn TypedArray::get_index(self : TypedArray, at : Int32) -> Int32 {
   let value = m_typed_array__get_index.invoke_i32_i32(self.0, at)
   value
 }
 
-let m_typed_array__get_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getInt", b"(II)I", false)
+///|
+let m_typed_array__get_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getInt", b"(II)I", false,
+)
+
+///|
 /// Retrieve the integer value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getInt(int,%20int)>
-pub fn TypedArray::get_int(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let value = m_typed_array__get_int.invoke_i32_i32_i32(self.0, index, def_value)
+pub fn TypedArray::get_int(
+  self : TypedArray,
+  index : Int32,
+  def_value : Int32,
+) -> Int32 {
+  let value = m_typed_array__get_int.invoke_i32_i32_i32(
+    self.0,
+    index,
+    def_value,
+  )
   value
 }
 
-let m_typed_array__get_integer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getInteger", b"(II)I", false)
+///|
+let m_typed_array__get_integer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getInteger", b"(II)I", false,
+)
+
+///|
 /// Retrieve the integer value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getInteger(int,%20int)>
-pub fn TypedArray::get_integer(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let value = m_typed_array__get_integer.invoke_i32_i32_i32(self.0, index, def_value)
+pub fn TypedArray::get_integer(
+  self : TypedArray,
+  index : Int32,
+  def_value : Int32,
+) -> Int32 {
+  let value = m_typed_array__get_integer.invoke_i32_i32_i32(
+    self.0,
+    index,
+    def_value,
+  )
   value
 }
 
-let m_typed_array__get_layout_dimension : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getLayoutDimension", b"(ILjava/lang/String;)I", false)
+///|
+let m_typed_array__get_layout_dimension : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getLayoutDimension", b"(ILjava/lang/String;)I",
+  false,
+)
+
+///|
 /// Special version of `#getDimensionPixelSize` for retrieving `android.view.ViewGroup`'s layout_width and layout_height attributes.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getLayoutDimension(int,%20java.lang.String)>
-pub fn TypedArray::get_layout_dimension(self : TypedArray, index : Int, name : String) -> Int {
+pub fn TypedArray::get_layout_dimension(
+  self : TypedArray,
+  index : Int32,
+  name : String,
+) -> Int32 {
   let args = m_typed_array__get_layout_dimension.borrow_args(2)
   args.set_i32(0, index)
   args.set_string(1, name)
@@ -227,55 +411,122 @@ pub fn TypedArray::get_layout_dimension(self : TypedArray, index : Int, name : S
   value
 }
 
-let m_typed_array__get_layout_dimension_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getLayoutDimension", b"(II)I", false)
+///|
+let m_typed_array__get_layout_dimension_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getLayoutDimension", b"(II)I", false,
+)
+
+///|
 /// Special version of `#getDimensionPixelSize` for retrieving `android.view.ViewGroup`'s layout_width and layout_height attributes.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getLayoutDimension(int,%20int)>
-pub fn TypedArray::get_layout_dimension_int(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let value = m_typed_array__get_layout_dimension_int.invoke_i32_i32_i32(self.0, index, def_value)
+pub fn TypedArray::get_layout_dimension_int(
+  self : TypedArray,
+  index : Int32,
+  def_value : Int32,
+) -> Int32 {
+  let value = m_typed_array__get_layout_dimension_int.invoke_i32_i32_i32(
+    self.0,
+    index,
+    def_value,
+  )
   value
 }
 
-let m_typed_array__get_non_resource_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getNonResourceString", b"(I)Ljava/lang/String;", false)
+///|
+let m_typed_array__get_non_resource_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getNonResourceString", b"(I)Ljava/lang/String;",
+  false,
+)
+
+///|
 /// Retrieves the string value for the attribute at index, but only if that string comes from an immediate value in an XML file.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getNonResourceString(int)>
-pub fn TypedArray::get_non_resource_string(self : TypedArray, index : Int) -> String? {
-  let value = m_typed_array__get_non_resource_string.invoke_string_i32(self.0, index)
+pub fn TypedArray::get_non_resource_string(
+  self : TypedArray,
+  index : Int32,
+) -> String? {
+  let value = m_typed_array__get_non_resource_string.invoke_string_i32(
+    self.0,
+    index,
+  )
   value
 }
 
-let m_typed_array__get_resource_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getResourceId", b"(II)I", false)
+///|
+let m_typed_array__get_resource_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getResourceId", b"(II)I", false,
+)
+
+///|
 /// Retrieves the resource identifier for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getResourceId(int,%20int)>
-pub fn TypedArray::get_resource_id(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let value = m_typed_array__get_resource_id.invoke_i32_i32_i32(self.0, index, def_value)
+pub fn TypedArray::get_resource_id(
+  self : TypedArray,
+  index : Int32,
+  def_value : Int32,
+) -> Int32 {
+  let value = m_typed_array__get_resource_id.invoke_i32_i32_i32(
+    self.0,
+    index,
+    def_value,
+  )
   value
 }
 
-let m_typed_array__get_source_resource_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getSourceResourceId", b"(II)I", false)
+///|
+let m_typed_array__get_source_resource_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getSourceResourceId", b"(II)I", false,
+)
+
+///|
 /// Returns the resource ID of the style or layout against which the specified attribute was resolved, otherwise returns defValue.
 /// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getSourceResourceId(int,%20int)>
-pub fn TypedArray::get_source_resource_id(self : TypedArray, index : Int, default_value : Int) -> Int raise @JniRuntime.JniError {
+pub fn TypedArray::get_source_resource_id(
+  self : TypedArray,
+  index : Int32,
+  default_value : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let value = m_typed_array__get_source_resource_id.invoke_i32_i32_i32(self.0, index, default_value)
+  let value = m_typed_array__get_source_resource_id.invoke_i32_i32_i32(
+    self.0,
+    index,
+    default_value,
+  )
   value
 }
+
+///|
 pub fn TypedArray::get_source_resource_id_available() -> Bool {
   @JniRuntime.api_available(29)
 }
 
-let m_typed_array__get_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getString", b"(I)Ljava/lang/String;", false)
+///|
+let m_typed_array__get_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getString", b"(I)Ljava/lang/String;", false,
+)
+
+///|
 /// Retrieves the string value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getString(int)>
-pub fn TypedArray::get_string(self : TypedArray, index : Int) -> String? {
+pub fn TypedArray::get_string(self : TypedArray, index : Int32) -> String? {
   let value = m_typed_array__get_string.invoke_string_i32(self.0, index)
   value
 }
 
-let m_typed_array__get_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getText", b"(I)Ljava/lang/CharSequence;", false)
+///|
+let m_typed_array__get_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getText", b"(I)Ljava/lang/CharSequence;",
+  false,
+)
+
+///|
 /// Retrieves the styled string value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getText(int)>
-pub fn TypedArray::get_text(self : TypedArray, index : Int) -> @JavaLang.CharSequence? {
+pub fn TypedArray::get_text(
+  self : TypedArray,
+  index : Int32,
+) -> @JavaLang.CharSequence? {
   let value = m_typed_array__get_text.invoke_obj_i32(self.0, index)
   match value {
     None => None
@@ -283,10 +534,19 @@ pub fn TypedArray::get_text(self : TypedArray, index : Int) -> @JavaLang.CharSeq
   }
 }
 
-let m_typed_array__get_text_array : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getTextArray", b"(I)[Ljava/lang/CharSequence;", false)
+///|
+let m_typed_array__get_text_array : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getTextArray", b"(I)[Ljava/lang/CharSequence;",
+  false,
+)
+
+///|
 /// Retrieve the CharSequence[] for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getTextArray(int)>
-pub fn TypedArray::get_text_array(self : TypedArray, index : Int) -> @JniRuntime.JObjectArray[@JavaLang.CharSequence]? {
+pub fn TypedArray::get_text_array(
+  self : TypedArray,
+  index : Int32,
+) -> @JniRuntime.JObjectArray[@JavaLang.CharSequence]? {
   let value = m_typed_array__get_text_array.invoke_obj_i32(self.0, index)
   match value {
     None => None
@@ -294,18 +554,33 @@ pub fn TypedArray::get_text_array(self : TypedArray, index : Int) -> @JniRuntime
   }
 }
 
-let m_typed_array__get_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getType", b"(I)I", false)
+///|
+let m_typed_array__get_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getType", b"(I)I", false,
+)
+
+///|
 /// Returns the type of attribute at the specified index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getType(int)>
-pub fn TypedArray::get_type(self : TypedArray, index : Int) -> Int {
+pub fn TypedArray::get_type(self : TypedArray, index : Int32) -> Int32 {
   let value = m_typed_array__get_type.invoke_i32_i32(self.0, index)
   value
 }
 
-let m_typed_array__get_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getValue", b"(ILandroid/util/TypedValue;)Z", false)
+///|
+let m_typed_array__get_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getValue", b"(ILandroid/util/TypedValue;)Z",
+  false,
+)
+
+///|
 /// Retrieve the raw TypedValue for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getValue(int,%20android.util.TypedValue)>
-pub fn[T : @AndroidUtil.IsTypedValue] TypedArray::get_value(self : TypedArray, index : Int, out_value : T) -> Bool {
+pub fn[T : @AndroidUtil.IsTypedValue] TypedArray::get_value(
+  self : TypedArray,
+  index : Int32,
+  out_value : T,
+) -> Bool {
   let args = m_typed_array__get_value.borrow_args(2)
   args.set_i32(0, index)
   let held1 = out_value.as_typed_value().as_jobject()
@@ -316,42 +591,71 @@ pub fn[T : @AndroidUtil.IsTypedValue] TypedArray::get_value(self : TypedArray, i
   value
 }
 
-let m_typed_array__has_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"hasValue", b"(I)Z", false)
+///|
+let m_typed_array__has_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"hasValue", b"(I)Z", false,
+)
+
+///|
 /// Determines whether there is an attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#hasValue(int)>
-pub fn TypedArray::has_value(self : TypedArray, index : Int) -> Bool {
+pub fn TypedArray::has_value(self : TypedArray, index : Int32) -> Bool {
   let value = m_typed_array__has_value.invoke_bool_i32(self.0, index)
   value
 }
 
-let m_typed_array__has_value_or_empty : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"hasValueOrEmpty", b"(I)Z", false)
+///|
+let m_typed_array__has_value_or_empty : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"hasValueOrEmpty", b"(I)Z", false,
+)
+
+///|
 /// Determines whether there is an attribute at index, returning `true` if the attribute was explicitly set to `@empty` and `false` only if the attribute was undefined.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#hasValueOrEmpty(int)>
-pub fn TypedArray::has_value_or_empty(self : TypedArray, index : Int) -> Bool {
+pub fn TypedArray::has_value_or_empty(self : TypedArray, index : Int32) -> Bool {
   let value = m_typed_array__has_value_or_empty.invoke_bool_i32(self.0, index)
   value
 }
 
-let m_typed_array__index_count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getIndexCount", b"()I", false)
+///|
+let m_typed_array__index_count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getIndexCount", b"()I", false,
+)
+
+///|
 /// Returns the number of indices in the array that actually have data.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getIndexCount()>
-pub fn TypedArray::index_count(self : TypedArray) -> Int {
+pub fn TypedArray::index_count(self : TypedArray) -> Int32 {
   let value = m_typed_array__index_count.invoke_i32_0(self.0)
   value
 }
 
-let m_typed_array__length : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"length", b"()I", false)
+///|
+let m_typed_array__length : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"length", b"()I", false,
+)
+
+///|
 /// Returns the number of values in this array.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#length()>
-pub fn TypedArray::length(self : TypedArray) -> Int {
+pub fn TypedArray::length(self : TypedArray) -> Int32 {
   let value = m_typed_array__length.invoke_i32_0(self.0)
   value
 }
 
-let m_typed_array__peek_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"peekValue", b"(I)Landroid/util/TypedValue;", false)
+///|
+let m_typed_array__peek_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"peekValue", b"(I)Landroid/util/TypedValue;",
+  false,
+)
+
+///|
 /// Retrieve the raw TypedValue for the attribute at index and return a temporary object holding its data.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#peekValue(int)>
-pub fn TypedArray::peek_value(self : TypedArray, index : Int) -> @AndroidUtil.TypedValue? {
+pub fn TypedArray::peek_value(
+  self : TypedArray,
+  index : Int32,
+) -> @AndroidUtil.TypedValue? {
   let value = m_typed_array__peek_value.invoke_obj_i32(self.0, index)
   match value {
     None => None
@@ -359,7 +663,13 @@ pub fn TypedArray::peek_value(self : TypedArray, index : Int) -> @AndroidUtil.Ty
   }
 }
 
-let m_typed_array__position_description : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getPositionDescription", b"()Ljava/lang/String;", false)
+///|
+let m_typed_array__position_description : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getPositionDescription", b"()Ljava/lang/String;",
+  false,
+)
+
+///|
 /// Returns a message about the parser state suitable for printing error messages.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getPositionDescription()>
 pub fn TypedArray::position_description(self : TypedArray) -> String? {
@@ -367,14 +677,25 @@ pub fn TypedArray::position_description(self : TypedArray) -> String? {
   value
 }
 
-let m_typed_array__recycle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"recycle", b"()V", false)
+///|
+let m_typed_array__recycle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"recycle", b"()V", false,
+)
+
+///|
 /// Recycles the TypedArray, to be re-used by a later caller.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#recycle()>
 pub fn TypedArray::recycle(self : TypedArray) -> Unit {
   m_typed_array__recycle.invoke_void_0(self.0)
 }
 
-let m_typed_array__resources : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"getResources", b"()Landroid/content/res/Resources;", false)
+///|
+let m_typed_array__resources : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"getResources", b"()Landroid/content/res/Resources;",
+  false,
+)
+
+///|
 /// Returns the Resources object this array was loaded from.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getResources()>
 pub fn TypedArray::resources(self : TypedArray) -> Resources? {
@@ -385,14 +706,19 @@ pub fn TypedArray::resources(self : TypedArray) -> Resources? {
   }
 }
 
-let m_typed_array__to_string_ : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/TypedArray", b"toString", b"()Ljava/lang/String;", false)
+///|
+let m_typed_array__to_string_ : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/content/res/TypedArray", b"toString", b"()Ljava/lang/String;", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#toString()>
 pub fn TypedArray::to_string_(self : TypedArray) -> String? {
   let value = m_typed_array__to_string_.invoke_string_0(self.0)
   value
 }
 
+///|
 pub fn[T : @JniRuntime.JavaObject] TypedArray::cast(obj : T) -> TypedArray? {
   @JniRuntime.cast(obj.as_jobject())
 }
-

@@ -1,64 +1,115 @@
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/watchface/style/UserStyleFlavor.Companion>
 /// java: androidx.wear.watchface.style.UserStyleFlavor$Companion
 pub struct UserStyleFlavor_Companion(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for UserStyleFlavor_Companion with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for UserStyleFlavor_Companion with fn as_jobject(
+  self,
+) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for UserStyleFlavor_Companion with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for UserStyleFlavor_Companion with fn from_jobject(
+  obj,
+) {
   UserStyleFlavor_Companion(obj)
 }
 
-pub impl @JniRuntime.JavaObject for UserStyleFlavor_Companion with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for UserStyleFlavor_Companion with fn static_class_name() {
   Some(b"androidx/wear/watchface/style/UserStyleFlavor$Companion")
 }
 
-pub impl Eq for UserStyleFlavor_Companion with equal(self, other) {
+///|
+pub impl Eq for UserStyleFlavor_Companion with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for UserStyleFlavor_Companion with hash_combine(self, hasher) {
+///|
+pub impl Hash for UserStyleFlavor_Companion with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for UserStyleFlavor_Companion with output(self, logger) {
+///|
+pub impl Show for UserStyleFlavor_Companion with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend UserStyleFlavor_Companion with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend UserStyleFlavor_Companion with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend UserStyleFlavor_Companion with Eq::{equal, not_equal}
 
+///|
 pub extend UserStyleFlavor_Companion with Hash::{hash_combine, hash}
 
+///|
 pub extend UserStyleFlavor_Companion with Show::{output, to_string}
 
-pub impl @debug.Debug for UserStyleFlavor_Companion with to_repr(self) {
-  @debug.Repr::opaque_("UserStyleFlavor_Companion", @debug.Repr::literal(self.0.to_string()))
+///|
+pub impl @debug.Debug for UserStyleFlavor_Companion with fn to_repr(self) {
+  @debug.Repr::opaque_(
+    "UserStyleFlavor_Companion",
+    @debug.Repr::literal(self.0.to_string()),
+  )
 }
 
+///|
 pub extend UserStyleFlavor_Companion with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsUserStyleFlavor_Companion {
-  as_user_style_flavor_companion(Self) -> UserStyleFlavor_Companion
+  fn as_user_style_flavor_companion(Self) -> UserStyleFlavor_Companion
 }
 
-pub impl IsUserStyleFlavor_Companion for UserStyleFlavor_Companion with as_user_style_flavor_companion(self) {
+///|
+pub impl IsUserStyleFlavor_Companion for UserStyleFlavor_Companion with fn as_user_style_flavor_companion(
+  self,
+) {
   self
 }
 
-pub extend UserStyleFlavor_Companion with IsUserStyleFlavor_Companion::{as_user_style_flavor_companion}
+///|
+pub extend UserStyleFlavor_Companion with IsUserStyleFlavor_Companion::{
+  as_user_style_flavor_companion,
+}
 
-pub impl @JavaLang.IsObject for UserStyleFlavor_Companion with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for UserStyleFlavor_Companion with fn as_object(
+  self,
+) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend UserStyleFlavor_Companion with @JavaLang.IsObject::{as_object}
 
-let m_user_style_flavor_companion__inflate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/watchface/style/UserStyleFlavor$Companion", b"inflate", b"(Landroid/content/res/Resources;Landroid/content/res/XmlResourceParser;Landroidx/wear/watchface/style/UserStyleSchema;)Landroidx/wear/watchface/style/UserStyleFlavor;", false)
+///|
+let m_user_style_flavor_companion__inflate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/watchface/style/UserStyleFlavor$Companion", b"inflate", b"(Landroid/content/res/Resources;Landroid/content/res/XmlResourceParser;Landroidx/wear/watchface/style/UserStyleSchema;)Landroidx/wear/watchface/style/UserStyleFlavor;",
+  false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/watchface/style/UserStyleFlavor.Companion#inflate(android.content.res.Resources,%20android.content.res.XmlResourceParser,%20androidx.wear.watchface.style.UserStyleSchema)>
-pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser, T2 : IsUserStyleSchema] UserStyleFlavor_Companion::inflate(self : UserStyleFlavor_Companion, resources : T0, parser : T1, schema : T2) -> UserStyleFlavor raise @JniRuntime.JniError {
+pub fn[
+  T0 : @AndroidContentRes.IsResources,
+  T1 : @AndroidContentRes.IsXmlResourceParser,
+  T2 : IsUserStyleSchema,
+] UserStyleFlavor_Companion::inflate(
+  self : UserStyleFlavor_Companion,
+  resources : T0,
+  parser : T1,
+  schema : T2,
+) -> UserStyleFlavor raise @JniRuntime.JniError {
   let args = m_user_style_flavor_companion__inflate.borrow_args(3)
   let held0 = resources.as_resources().as_jobject()
   args.set_obj(0, held0)
@@ -81,7 +132,9 @@ pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourc
   }
 }
 
-pub fn[T : @JniRuntime.JavaObject] UserStyleFlavor_Companion::cast(obj : T) -> UserStyleFlavor_Companion? {
+///|
+pub fn[T : @JniRuntime.JavaObject] UserStyleFlavor_Companion::cast(
+  obj : T,
+) -> UserStyleFlavor_Companion? {
   @JniRuntime.cast(obj.as_jobject())
 }
-

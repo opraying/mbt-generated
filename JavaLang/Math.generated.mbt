@@ -1,75 +1,113 @@
+///|
 /// The class `Math` contains methods for performing basic numeric operations such as the elementary exponential, logarithm, square root, and trigonometric functions.
 /// Docs: <https://developer.android.com/reference/java/lang/Math>
 /// java: java.lang.Math
 pub struct Math(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for Math with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for Math with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for Math with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for Math with fn from_jobject(obj) {
   Math(obj)
 }
 
-pub impl @JniRuntime.JavaObject for Math with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for Math with fn static_class_name() {
   Some(b"java/lang/Math")
 }
 
-pub impl Eq for Math with equal(self, other) {
+///|
+pub impl Eq for Math with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for Math with hash_combine(self, hasher) {
+///|
+pub impl Hash for Math with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for Math with output(self, logger) {
+///|
+pub impl Show for Math with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend Math with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend Math with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend Math with Eq::{equal, not_equal}
 
+///|
 pub extend Math with Hash::{hash_combine, hash}
 
+///|
 pub extend Math with Show::{output, to_string}
 
-pub impl @debug.Debug for Math with to_repr(self) {
+///|
+pub impl @debug.Debug for Math with fn to_repr(self) {
   @debug.Repr::opaque_("Math", @debug.Repr::literal(self.0.to_string()))
 }
 
+///|
 pub extend Math with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsMath {
-  as_math(Self) -> Math
+  fn as_math(Self) -> Math
 }
 
-pub impl IsMath for Math with as_math(self) {
+///|
+pub impl IsMath for Math with fn as_math(self) {
   self
 }
 
+///|
 pub extend Math with IsMath::{as_math}
 
-pub impl IsObject for Math with as_object(self) {
+///|
+pub impl IsObject for Math with fn as_object(self) {
   Object::from_jobject(self.0)
 }
 
+///|
 pub extend Math with IsObject::{as_object}
 
-let f_math__e : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"java/lang/Math", b"E", b"D", true)
+///|
+let f_math__e : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(
+  b"java/lang/Math", b"E", b"D", true,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/java/lang/Math#E>
 pub fn Math::get_e() -> Double {
   f_math__e.get_static_f64()
 }
 
-let f_math__pi : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"java/lang/Math", b"PI", b"D", true)
+///|
+let f_math__pi : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(
+  b"java/lang/Math", b"PI", b"D", true,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/java/lang/Math#PI>
 pub fn Math::get_pi() -> Double {
   f_math__pi.get_static_f64()
 }
 
-let f_math__tau : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"java/lang/Math", b"TAU", b"D", true)
+///|
+let f_math__tau : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(
+  b"java/lang/Math", b"TAU", b"D", true,
+)
+
+///|
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#TAU>
 pub fn Math::get_tau() -> Double raise @JniRuntime.JniError {
@@ -77,11 +115,17 @@ pub fn Math::get_tau() -> Double raise @JniRuntime.JniError {
   f_math__tau.get_static_f64()
 }
 
+///|
 pub fn Math::tau_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__abs : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"abs", b"(D)D", true)
+///|
+let m_math__abs : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"abs", b"(D)D", true,
+)
+
+///|
 /// Returns the absolute value of a `double` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#abs(double)>
 pub fn Math::abs(a : Double) -> Double {
@@ -92,11 +136,16 @@ pub fn Math::abs(a : Double) -> Double {
   value
 }
 
-let m_math__abs_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"absExact", b"(I)I", true)
+///|
+let m_math__abs_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"absExact", b"(I)I", true,
+)
+
+///|
 /// Returns the mathematical absolute value of an `int` value if it is exactly representable as an `int`, throwing `ArithmeticException` if the result overflows the positive `int` range.
 /// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#absExact(int)>
-pub fn Math::abs_exact(a : Int) -> Int raise @JniRuntime.JniError {
+pub fn Math::abs_exact(a : Int32) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
   let args = m_math__abs_exact.borrow_args(1)
   args.set_i32(0, a)
@@ -104,11 +153,18 @@ pub fn Math::abs_exact(a : Int) -> Int raise @JniRuntime.JniError {
   m_math__abs_exact.release_args()
   value
 }
+
+///|
 pub fn Math::abs_exact_available() -> Bool {
   @JniRuntime.api_available(34)
 }
 
-let m_math__abs_exact_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"absExact", b"(J)J", true)
+///|
+let m_math__abs_exact_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"absExact", b"(J)J", true,
+)
+
+///|
 /// Returns the mathematical absolute value of an `long` value if it is exactly representable as an `long`, throwing `ArithmeticException` if the result overflows the positive `long` range.
 /// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#absExact(long)>
@@ -120,11 +176,18 @@ pub fn Math::abs_exact_long(a : Int64) -> Int64 raise @JniRuntime.JniError {
   m_math__abs_exact_long.release_args()
   value
 }
+
+///|
 pub fn Math::abs_exact_long_available() -> Bool {
   @JniRuntime.api_available(34)
 }
 
-let m_math__abs_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"abs", b"(F)F", true)
+///|
+let m_math__abs_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"abs", b"(F)F", true,
+)
+
+///|
 /// Returns the absolute value of a `float` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#abs(float)>
 pub fn Math::abs_float(a : Float) -> Float {
@@ -135,10 +198,15 @@ pub fn Math::abs_float(a : Float) -> Float {
   value
 }
 
-let m_math__abs_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"abs", b"(I)I", true)
+///|
+let m_math__abs_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"abs", b"(I)I", true,
+)
+
+///|
 /// Returns the absolute value of an `int` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#abs(int)>
-pub fn Math::abs_int(a : Int) -> Int {
+pub fn Math::abs_int(a : Int32) -> Int32 {
   let args = m_math__abs_int.borrow_args(1)
   args.set_i32(0, a)
   let value = m_math__abs_int.invoke_static_i32(args)
@@ -146,7 +214,12 @@ pub fn Math::abs_int(a : Int) -> Int {
   value
 }
 
-let m_math__abs_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"abs", b"(J)J", true)
+///|
+let m_math__abs_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"abs", b"(J)J", true,
+)
+
+///|
 /// Returns the absolute value of a `long` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#abs(long)>
 pub fn Math::abs_long(a : Int64) -> Int64 {
@@ -157,7 +230,12 @@ pub fn Math::abs_long(a : Int64) -> Int64 {
   value
 }
 
-let m_math__acos : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"acos", b"(D)D", true)
+///|
+let m_math__acos : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"acos", b"(D)D", true,
+)
+
+///|
 /// Returns the arc cosine of a value; the returned angle is in the range 0.0 through pi.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#acos(double)>
 pub fn Math::acos(a : Double) -> Double {
@@ -168,10 +246,15 @@ pub fn Math::acos(a : Double) -> Double {
   value
 }
 
-let m_math__add_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"addExact", b"(II)I", true)
+///|
+let m_math__add_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"addExact", b"(II)I", true,
+)
+
+///|
 /// Returns the sum of its arguments, throwing an exception if the result overflows an `int`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#addExact(int,%20int)>
-pub fn Math::add_exact(x : Int, y : Int) -> Int {
+pub fn Math::add_exact(x : Int32, y : Int32) -> Int32 {
   let args = m_math__add_exact.borrow_args(2)
   args.set_i32(0, x)
   args.set_i32(1, y)
@@ -180,7 +263,12 @@ pub fn Math::add_exact(x : Int, y : Int) -> Int {
   value
 }
 
-let m_math__add_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"addExact", b"(JJ)J", true)
+///|
+let m_math__add_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"addExact", b"(JJ)J", true,
+)
+
+///|
 /// Returns the sum of its arguments, throwing an exception if the result overflows a `long`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#addExact(long,%20long)>
 pub fn Math::add_exact_long_long(x : Int64, y : Int64) -> Int64 {
@@ -192,7 +280,12 @@ pub fn Math::add_exact_long_long(x : Int64, y : Int64) -> Int64 {
   value
 }
 
-let m_math__asin : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"asin", b"(D)D", true)
+///|
+let m_math__asin : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"asin", b"(D)D", true,
+)
+
+///|
 /// Returns the arc sine of a value; the returned angle is in the range -pi/2 through pi/2.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#asin(double)>
 pub fn Math::asin(a : Double) -> Double {
@@ -203,7 +296,12 @@ pub fn Math::asin(a : Double) -> Double {
   value
 }
 
-let m_math__atan : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"atan", b"(D)D", true)
+///|
+let m_math__atan : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"atan", b"(D)D", true,
+)
+
+///|
 /// Returns the arc tangent of a value; the returned angle is in the range -pi/2 through pi/2.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#atan(double)>
 pub fn Math::atan(a : Double) -> Double {
@@ -214,7 +312,12 @@ pub fn Math::atan(a : Double) -> Double {
   value
 }
 
-let m_math__atan2 : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"atan2", b"(DD)D", true)
+///|
+let m_math__atan2 : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"atan2", b"(DD)D", true,
+)
+
+///|
 /// Returns the angle theta from the conversion of rectangular coordinates (`x`,&nbsp;`y`) to polar coordinates (r,&nbsp;theta).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#atan2(double,%20double)>
 pub fn Math::atan2(y : Double, x : Double) -> Double {
@@ -226,7 +329,12 @@ pub fn Math::atan2(y : Double, x : Double) -> Double {
   value
 }
 
-let m_math__cbrt : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"cbrt", b"(D)D", true)
+///|
+let m_math__cbrt : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"cbrt", b"(D)D", true,
+)
+
+///|
 /// Returns the cube root of a `double` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#cbrt(double)>
 pub fn Math::cbrt(a : Double) -> Double {
@@ -237,7 +345,12 @@ pub fn Math::cbrt(a : Double) -> Double {
   value
 }
 
-let m_math__ceil : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ceil", b"(D)D", true)
+///|
+let m_math__ceil : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ceil", b"(D)D", true,
+)
+
+///|
 /// Returns the smallest (closest to negative infinity) `double` value that is greater than or equal to the argument and is equal to a mathematical integer.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ceil(double)>
 pub fn Math::ceil(a : Double) -> Double {
@@ -248,11 +361,16 @@ pub fn Math::ceil(a : Double) -> Double {
   value
 }
 
-let m_math__ceil_div : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ceilDiv", b"(II)I", true)
+///|
+let m_math__ceil_div : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ceilDiv", b"(II)I", true,
+)
+
+///|
 /// Returns the smallest (closest to negative infinity) `int` value that is greater than or equal to the algebraic quotient.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ceilDiv(int,%20int)>
-pub fn Math::ceil_div(x : Int, y : Int) -> Int raise @JniRuntime.JniError {
+pub fn Math::ceil_div(x : Int32, y : Int32) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__ceil_div.borrow_args(2)
   args.set_i32(0, x)
@@ -261,15 +379,25 @@ pub fn Math::ceil_div(x : Int, y : Int) -> Int raise @JniRuntime.JniError {
   m_math__ceil_div.release_args()
   value
 }
+
+///|
 pub fn Math::ceil_div_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__ceil_div_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ceilDivExact", b"(II)I", true)
+///|
+let m_math__ceil_div_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ceilDivExact", b"(II)I", true,
+)
+
+///|
 /// Returns the smallest (closest to negative infinity) `int` value that is greater than or equal to the algebraic quotient.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ceilDivExact(int,%20int)>
-pub fn Math::ceil_div_exact(x : Int, y : Int) -> Int raise @JniRuntime.JniError {
+pub fn Math::ceil_div_exact(
+  x : Int32,
+  y : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__ceil_div_exact.borrow_args(2)
   args.set_i32(0, x)
@@ -278,15 +406,25 @@ pub fn Math::ceil_div_exact(x : Int, y : Int) -> Int raise @JniRuntime.JniError 
   m_math__ceil_div_exact.release_args()
   value
 }
+
+///|
 pub fn Math::ceil_div_exact_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__ceil_div_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ceilDivExact", b"(JJ)J", true)
+///|
+let m_math__ceil_div_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ceilDivExact", b"(JJ)J", true,
+)
+
+///|
 /// Returns the smallest (closest to negative infinity) `long` value that is greater than or equal to the algebraic quotient.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ceilDivExact(long,%20long)>
-pub fn Math::ceil_div_exact_long_long(x : Int64, y : Int64) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::ceil_div_exact_long_long(
+  x : Int64,
+  y : Int64,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__ceil_div_exact_long_long.borrow_args(2)
   args.set_i64(0, x)
@@ -295,15 +433,25 @@ pub fn Math::ceil_div_exact_long_long(x : Int64, y : Int64) -> Int64 raise @JniR
   m_math__ceil_div_exact_long_long.release_args()
   value
 }
+
+///|
 pub fn Math::ceil_div_exact_long_long_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__ceil_div_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ceilDiv", b"(JI)J", true)
+///|
+let m_math__ceil_div_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ceilDiv", b"(JI)J", true,
+)
+
+///|
 /// Returns the smallest (closest to negative infinity) `long` value that is greater than or equal to the algebraic quotient.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ceilDiv(long,%20int)>
-pub fn Math::ceil_div_long_int(x : Int64, y : Int) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::ceil_div_long_int(
+  x : Int64,
+  y : Int32,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__ceil_div_long_int.borrow_args(2)
   args.set_i64(0, x)
@@ -312,15 +460,25 @@ pub fn Math::ceil_div_long_int(x : Int64, y : Int) -> Int64 raise @JniRuntime.Jn
   m_math__ceil_div_long_int.release_args()
   value
 }
+
+///|
 pub fn Math::ceil_div_long_int_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__ceil_div_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ceilDiv", b"(JJ)J", true)
+///|
+let m_math__ceil_div_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ceilDiv", b"(JJ)J", true,
+)
+
+///|
 /// Returns the smallest (closest to negative infinity) `long` value that is greater than or equal to the algebraic quotient.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ceilDiv(long,%20long)>
-pub fn Math::ceil_div_long_long(x : Int64, y : Int64) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::ceil_div_long_long(
+  x : Int64,
+  y : Int64,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__ceil_div_long_long.borrow_args(2)
   args.set_i64(0, x)
@@ -329,15 +487,22 @@ pub fn Math::ceil_div_long_long(x : Int64, y : Int64) -> Int64 raise @JniRuntime
   m_math__ceil_div_long_long.release_args()
   value
 }
+
+///|
 pub fn Math::ceil_div_long_long_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__ceil_mod : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ceilMod", b"(II)I", true)
+///|
+let m_math__ceil_mod : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ceilMod", b"(II)I", true,
+)
+
+///|
 /// Returns the ceiling modulus of the `int` arguments.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ceilMod(int,%20int)>
-pub fn Math::ceil_mod(x : Int, y : Int) -> Int raise @JniRuntime.JniError {
+pub fn Math::ceil_mod(x : Int32, y : Int32) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__ceil_mod.borrow_args(2)
   args.set_i32(0, x)
@@ -346,15 +511,25 @@ pub fn Math::ceil_mod(x : Int, y : Int) -> Int raise @JniRuntime.JniError {
   m_math__ceil_mod.release_args()
   value
 }
+
+///|
 pub fn Math::ceil_mod_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__ceil_mod_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ceilMod", b"(JI)I", true)
+///|
+let m_math__ceil_mod_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ceilMod", b"(JI)I", true,
+)
+
+///|
 /// Returns the ceiling modulus of the `long` and `int` arguments.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ceilMod(long,%20int)>
-pub fn Math::ceil_mod_long_int(x : Int64, y : Int) -> Int raise @JniRuntime.JniError {
+pub fn Math::ceil_mod_long_int(
+  x : Int64,
+  y : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__ceil_mod_long_int.borrow_args(2)
   args.set_i64(0, x)
@@ -363,15 +538,25 @@ pub fn Math::ceil_mod_long_int(x : Int64, y : Int) -> Int raise @JniRuntime.JniE
   m_math__ceil_mod_long_int.release_args()
   value
 }
+
+///|
 pub fn Math::ceil_mod_long_int_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__ceil_mod_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ceilMod", b"(JJ)J", true)
+///|
+let m_math__ceil_mod_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ceilMod", b"(JJ)J", true,
+)
+
+///|
 /// Returns the ceiling modulus of the `long` arguments.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ceilMod(long,%20long)>
-pub fn Math::ceil_mod_long_long(x : Int64, y : Int64) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::ceil_mod_long_long(
+  x : Int64,
+  y : Int64,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__ceil_mod_long_long.borrow_args(2)
   args.set_i64(0, x)
@@ -380,15 +565,26 @@ pub fn Math::ceil_mod_long_long(x : Int64, y : Int64) -> Int64 raise @JniRuntime
   m_math__ceil_mod_long_long.release_args()
   value
 }
+
+///|
 pub fn Math::ceil_mod_long_long_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__clamp : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"clamp", b"(DDD)D", true)
+///|
+let m_math__clamp : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"clamp", b"(DDD)D", true,
+)
+
+///|
 /// Clamps the value to fit between min and max.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#clamp(double,%20double,%20double)>
-pub fn Math::clamp(value : Double, min : Double, max : Double) -> Double raise @JniRuntime.JniError {
+pub fn Math::clamp(
+  value : Double,
+  min : Double,
+  max : Double,
+) -> Double raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__clamp.borrow_args(3)
   args.set_f64(0, value)
@@ -398,15 +594,26 @@ pub fn Math::clamp(value : Double, min : Double, max : Double) -> Double raise @
   m_math__clamp.release_args()
   value
 }
+
+///|
 pub fn Math::clamp_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__clamp_float_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"clamp", b"(FFF)F", true)
+///|
+let m_math__clamp_float_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"clamp", b"(FFF)F", true,
+)
+
+///|
 /// Clamps the value to fit between min and max.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#clamp(float,%20float,%20float)>
-pub fn Math::clamp_float_float_float(value : Float, min : Float, max : Float) -> Float raise @JniRuntime.JniError {
+pub fn Math::clamp_float_float_float(
+  value : Float,
+  min : Float,
+  max : Float,
+) -> Float raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__clamp_float_float_float.borrow_args(3)
   args.set_f32(0, value)
@@ -416,15 +623,26 @@ pub fn Math::clamp_float_float_float(value : Float, min : Float, max : Float) ->
   m_math__clamp_float_float_float.release_args()
   value
 }
+
+///|
 pub fn Math::clamp_float_float_float_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__clamp_long_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"clamp", b"(JII)I", true)
+///|
+let m_math__clamp_long_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"clamp", b"(JII)I", true,
+)
+
+///|
 /// Clamps the value to fit between min and max.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#clamp(long,%20int,%20int)>
-pub fn Math::clamp_long_int_int(value : Int64, min : Int, max : Int) -> Int raise @JniRuntime.JniError {
+pub fn Math::clamp_long_int_int(
+  value : Int64,
+  min : Int32,
+  max : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__clamp_long_int_int.borrow_args(3)
   args.set_i64(0, value)
@@ -434,15 +652,26 @@ pub fn Math::clamp_long_int_int(value : Int64, min : Int, max : Int) -> Int rais
   m_math__clamp_long_int_int.release_args()
   value
 }
+
+///|
 pub fn Math::clamp_long_int_int_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__clamp_long_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"clamp", b"(JJJ)J", true)
+///|
+let m_math__clamp_long_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"clamp", b"(JJJ)J", true,
+)
+
+///|
 /// Clamps the value to fit between min and max.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#clamp(long,%20long,%20long)>
-pub fn Math::clamp_long_long_long(value : Int64, min : Int64, max : Int64) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::clamp_long_long_long(
+  value : Int64,
+  min : Int64,
+  max : Int64,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__clamp_long_long_long.borrow_args(3)
   args.set_i64(0, value)
@@ -452,11 +681,18 @@ pub fn Math::clamp_long_long_long(value : Int64, min : Int64, max : Int64) -> In
   m_math__clamp_long_long_long.release_args()
   value
 }
+
+///|
 pub fn Math::clamp_long_long_long_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__copy_sign : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"copySign", b"(DD)D", true)
+///|
+let m_math__copy_sign : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"copySign", b"(DD)D", true,
+)
+
+///|
 /// Returns the first floating-point argument with the sign of the second floating-point argument.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#copySign(double,%20double)>
 pub fn Math::copy_sign(magnitude : Double, sign : Double) -> Double {
@@ -468,7 +704,12 @@ pub fn Math::copy_sign(magnitude : Double, sign : Double) -> Double {
   value
 }
 
-let m_math__copy_sign_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"copySign", b"(FF)F", true)
+///|
+let m_math__copy_sign_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"copySign", b"(FF)F", true,
+)
+
+///|
 /// Returns the first floating-point argument with the sign of the second floating-point argument.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#copySign(float,%20float)>
 pub fn Math::copy_sign_float_float(magnitude : Float, sign : Float) -> Float {
@@ -480,7 +721,12 @@ pub fn Math::copy_sign_float_float(magnitude : Float, sign : Float) -> Float {
   value
 }
 
-let m_math__cos : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"cos", b"(D)D", true)
+///|
+let m_math__cos : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"cos", b"(D)D", true,
+)
+
+///|
 /// Returns the trigonometric cosine of an angle.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#cos(double)>
 pub fn Math::cos(a : Double) -> Double {
@@ -491,7 +737,12 @@ pub fn Math::cos(a : Double) -> Double {
   value
 }
 
-let m_math__cosh : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"cosh", b"(D)D", true)
+///|
+let m_math__cosh : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"cosh", b"(D)D", true,
+)
+
+///|
 /// Returns the hyperbolic cosine of a `double` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#cosh(double)>
 pub fn Math::cosh(x : Double) -> Double {
@@ -502,10 +753,15 @@ pub fn Math::cosh(x : Double) -> Double {
   value
 }
 
-let m_math__decrement_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"decrementExact", b"(I)I", true)
+///|
+let m_math__decrement_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"decrementExact", b"(I)I", true,
+)
+
+///|
 /// Returns the argument decremented by one, throwing an exception if the result overflows an `int`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#decrementExact(int)>
-pub fn Math::decrement_exact(a : Int) -> Int {
+pub fn Math::decrement_exact(a : Int32) -> Int32 {
   let args = m_math__decrement_exact.borrow_args(1)
   args.set_i32(0, a)
   let value = m_math__decrement_exact.invoke_static_i32(args)
@@ -513,7 +769,12 @@ pub fn Math::decrement_exact(a : Int) -> Int {
   value
 }
 
-let m_math__decrement_exact_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"decrementExact", b"(J)J", true)
+///|
+let m_math__decrement_exact_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"decrementExact", b"(J)J", true,
+)
+
+///|
 /// Returns the argument decremented by one, throwing an exception if the result overflows a `long`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#decrementExact(long)>
 pub fn Math::decrement_exact_long(a : Int64) -> Int64 {
@@ -524,11 +785,19 @@ pub fn Math::decrement_exact_long(a : Int64) -> Int64 {
   value
 }
 
-let m_math__divide_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"divideExact", b"(II)I", true)
+///|
+let m_math__divide_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"divideExact", b"(II)I", true,
+)
+
+///|
 /// Returns the quotient of the arguments, throwing an exception if the result overflows an `int`.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#divideExact(int,%20int)>
-pub fn Math::divide_exact(x : Int, y : Int) -> Int raise @JniRuntime.JniError {
+pub fn Math::divide_exact(
+  x : Int32,
+  y : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__divide_exact.borrow_args(2)
   args.set_i32(0, x)
@@ -537,15 +806,25 @@ pub fn Math::divide_exact(x : Int, y : Int) -> Int raise @JniRuntime.JniError {
   m_math__divide_exact.release_args()
   value
 }
+
+///|
 pub fn Math::divide_exact_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__divide_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"divideExact", b"(JJ)J", true)
+///|
+let m_math__divide_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"divideExact", b"(JJ)J", true,
+)
+
+///|
 /// Returns the quotient of the arguments, throwing an exception if the result overflows a `long`.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#divideExact(long,%20long)>
-pub fn Math::divide_exact_long_long(x : Int64, y : Int64) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::divide_exact_long_long(
+  x : Int64,
+  y : Int64,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__divide_exact_long_long.borrow_args(2)
   args.set_i64(0, x)
@@ -554,11 +833,18 @@ pub fn Math::divide_exact_long_long(x : Int64, y : Int64) -> Int64 raise @JniRun
   m_math__divide_exact_long_long.release_args()
   value
 }
+
+///|
 pub fn Math::divide_exact_long_long_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__exp : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"exp", b"(D)D", true)
+///|
+let m_math__exp : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"exp", b"(D)D", true,
+)
+
+///|
 /// Returns Euler's number e raised to the power of a `double` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#exp(double)>
 pub fn Math::exp(a : Double) -> Double {
@@ -569,7 +855,12 @@ pub fn Math::exp(a : Double) -> Double {
   value
 }
 
-let m_math__expm1 : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"expm1", b"(D)D", true)
+///|
+let m_math__expm1 : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"expm1", b"(D)D", true,
+)
+
+///|
 /// Returns ex&nbsp;-1. Note that for values of x near 0, the exact sum of `expm1(x)`&nbsp;+&nbsp;1 is much closer to the true result of ex than `exp(x)`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#expm1(double)>
 pub fn Math::expm1(x : Double) -> Double {
@@ -580,7 +871,12 @@ pub fn Math::expm1(x : Double) -> Double {
   value
 }
 
-let m_math__floor : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"floor", b"(D)D", true)
+///|
+let m_math__floor : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"floor", b"(D)D", true,
+)
+
+///|
 /// Returns the largest (closest to positive infinity) `double` value that is less than or equal to the argument and is equal to a mathematical integer.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#floor(double)>
 pub fn Math::floor(a : Double) -> Double {
@@ -591,10 +887,15 @@ pub fn Math::floor(a : Double) -> Double {
   value
 }
 
-let m_math__floor_div : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"floorDiv", b"(II)I", true)
+///|
+let m_math__floor_div : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"floorDiv", b"(II)I", true,
+)
+
+///|
 /// Returns the largest (closest to positive infinity) `int` value that is less than or equal to the algebraic quotient.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#floorDiv(int,%20int)>
-pub fn Math::floor_div(x : Int, y : Int) -> Int {
+pub fn Math::floor_div(x : Int32, y : Int32) -> Int32 {
   let args = m_math__floor_div.borrow_args(2)
   args.set_i32(0, x)
   args.set_i32(1, y)
@@ -603,11 +904,19 @@ pub fn Math::floor_div(x : Int, y : Int) -> Int {
   value
 }
 
-let m_math__floor_div_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"floorDivExact", b"(II)I", true)
+///|
+let m_math__floor_div_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"floorDivExact", b"(II)I", true,
+)
+
+///|
 /// Returns the largest (closest to positive infinity) `int` value that is less than or equal to the algebraic quotient.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#floorDivExact(int,%20int)>
-pub fn Math::floor_div_exact(x : Int, y : Int) -> Int raise @JniRuntime.JniError {
+pub fn Math::floor_div_exact(
+  x : Int32,
+  y : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__floor_div_exact.borrow_args(2)
   args.set_i32(0, x)
@@ -616,15 +925,25 @@ pub fn Math::floor_div_exact(x : Int, y : Int) -> Int raise @JniRuntime.JniError
   m_math__floor_div_exact.release_args()
   value
 }
+
+///|
 pub fn Math::floor_div_exact_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__floor_div_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"floorDivExact", b"(JJ)J", true)
+///|
+let m_math__floor_div_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"floorDivExact", b"(JJ)J", true,
+)
+
+///|
 /// Returns the largest (closest to positive infinity) `long` value that is less than or equal to the algebraic quotient.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#floorDivExact(long,%20long)>
-pub fn Math::floor_div_exact_long_long(x : Int64, y : Int64) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::floor_div_exact_long_long(
+  x : Int64,
+  y : Int64,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__floor_div_exact_long_long.borrow_args(2)
   args.set_i64(0, x)
@@ -633,15 +952,25 @@ pub fn Math::floor_div_exact_long_long(x : Int64, y : Int64) -> Int64 raise @Jni
   m_math__floor_div_exact_long_long.release_args()
   value
 }
+
+///|
 pub fn Math::floor_div_exact_long_long_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
-let m_math__floor_div_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"floorDiv", b"(JI)J", true)
+///|
+let m_math__floor_div_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"floorDiv", b"(JI)J", true,
+)
+
+///|
 /// Returns the largest (closest to positive infinity) `long` value that is less than or equal to the algebraic quotient.
 /// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#floorDiv(long,%20int)>
-pub fn Math::floor_div_long_int(x : Int64, y : Int) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::floor_div_long_int(
+  x : Int64,
+  y : Int32,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
   let args = m_math__floor_div_long_int.borrow_args(2)
   args.set_i64(0, x)
@@ -650,11 +979,18 @@ pub fn Math::floor_div_long_int(x : Int64, y : Int) -> Int64 raise @JniRuntime.J
   m_math__floor_div_long_int.release_args()
   value
 }
+
+///|
 pub fn Math::floor_div_long_int_available() -> Bool {
   @JniRuntime.api_available(31)
 }
 
-let m_math__floor_div_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"floorDiv", b"(JJ)J", true)
+///|
+let m_math__floor_div_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"floorDiv", b"(JJ)J", true,
+)
+
+///|
 /// Returns the largest (closest to positive infinity) `long` value that is less than or equal to the algebraic quotient.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#floorDiv(long,%20long)>
 pub fn Math::floor_div_long_long(x : Int64, y : Int64) -> Int64 {
@@ -666,10 +1002,15 @@ pub fn Math::floor_div_long_long(x : Int64, y : Int64) -> Int64 {
   value
 }
 
-let m_math__floor_mod : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"floorMod", b"(II)I", true)
+///|
+let m_math__floor_mod : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"floorMod", b"(II)I", true,
+)
+
+///|
 /// Returns the floor modulus of the `int` arguments.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#floorMod(int,%20int)>
-pub fn Math::floor_mod(x : Int, y : Int) -> Int {
+pub fn Math::floor_mod(x : Int32, y : Int32) -> Int32 {
   let args = m_math__floor_mod.borrow_args(2)
   args.set_i32(0, x)
   args.set_i32(1, y)
@@ -678,11 +1019,19 @@ pub fn Math::floor_mod(x : Int, y : Int) -> Int {
   value
 }
 
-let m_math__floor_mod_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"floorMod", b"(JI)I", true)
+///|
+let m_math__floor_mod_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"floorMod", b"(JI)I", true,
+)
+
+///|
 /// Returns the floor modulus of the `long` and `int` arguments.
 /// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#floorMod(long,%20int)>
-pub fn Math::floor_mod_long_int(x : Int64, y : Int) -> Int raise @JniRuntime.JniError {
+pub fn Math::floor_mod_long_int(
+  x : Int64,
+  y : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
   let args = m_math__floor_mod_long_int.borrow_args(2)
   args.set_i64(0, x)
@@ -691,11 +1040,18 @@ pub fn Math::floor_mod_long_int(x : Int64, y : Int) -> Int raise @JniRuntime.Jni
   m_math__floor_mod_long_int.release_args()
   value
 }
+
+///|
 pub fn Math::floor_mod_long_int_available() -> Bool {
   @JniRuntime.api_available(31)
 }
 
-let m_math__floor_mod_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"floorMod", b"(JJ)J", true)
+///|
+let m_math__floor_mod_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"floorMod", b"(JJ)J", true,
+)
+
+///|
 /// Returns the floor modulus of the `long` arguments.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#floorMod(long,%20long)>
 pub fn Math::floor_mod_long_long(x : Int64, y : Int64) -> Int64 {
@@ -707,11 +1063,20 @@ pub fn Math::floor_mod_long_long(x : Int64, y : Int64) -> Int64 {
   value
 }
 
-let m_math__fma : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"fma", b"(DDD)D", true)
+///|
+let m_math__fma : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"fma", b"(DDD)D", true,
+)
+
+///|
 /// Returns the fused multiply add of the three arguments; that is, returns the exact product of the first two arguments summed with the third argument and then rounded once to the nearest `double`.
 /// Since: Android 33 (API 33) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#fma(double,%20double,%20double)>
-pub fn Math::fma(a : Double, b : Double, c : Double) -> Double raise @JniRuntime.JniError {
+pub fn Math::fma(
+  a : Double,
+  b : Double,
+  c : Double,
+) -> Double raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
   let args = m_math__fma.borrow_args(3)
   args.set_f64(0, a)
@@ -721,15 +1086,26 @@ pub fn Math::fma(a : Double, b : Double, c : Double) -> Double raise @JniRuntime
   m_math__fma.release_args()
   value
 }
+
+///|
 pub fn Math::fma_available() -> Bool {
   @JniRuntime.api_available(33)
 }
 
-let m_math__fma_float_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"fma", b"(FFF)F", true)
+///|
+let m_math__fma_float_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"fma", b"(FFF)F", true,
+)
+
+///|
 /// Returns the fused multiply add of the three arguments; that is, returns the exact product of the first two arguments summed with the third argument and then rounded once to the nearest `float`.
 /// Since: Android 33 (API 33) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#fma(float,%20float,%20float)>
-pub fn Math::fma_float_float_float(a : Float, b : Float, c : Float) -> Float raise @JniRuntime.JniError {
+pub fn Math::fma_float_float_float(
+  a : Float,
+  b : Float,
+  c : Float,
+) -> Float raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
   let args = m_math__fma_float_float_float.borrow_args(3)
   args.set_f32(0, a)
@@ -739,14 +1115,21 @@ pub fn Math::fma_float_float_float(a : Float, b : Float, c : Float) -> Float rai
   m_math__fma_float_float_float.release_args()
   value
 }
+
+///|
 pub fn Math::fma_float_float_float_available() -> Bool {
   @JniRuntime.api_available(33)
 }
 
-let m_math__get_exponent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"getExponent", b"(D)I", true)
+///|
+let m_math__get_exponent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"getExponent", b"(D)I", true,
+)
+
+///|
 /// Returns the unbiased exponent used in the representation of a `double`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#getExponent(double)>
-pub fn Math::get_exponent(d : Double) -> Int {
+pub fn Math::get_exponent(d : Double) -> Int32 {
   let args = m_math__get_exponent.borrow_args(1)
   args.set_f64(0, d)
   let value = m_math__get_exponent.invoke_static_i32(args)
@@ -754,10 +1137,15 @@ pub fn Math::get_exponent(d : Double) -> Int {
   value
 }
 
-let m_math__get_exponent_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"getExponent", b"(F)I", true)
+///|
+let m_math__get_exponent_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"getExponent", b"(F)I", true,
+)
+
+///|
 /// Returns the unbiased exponent used in the representation of a `float`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#getExponent(float)>
-pub fn Math::get_exponent_float(f : Float) -> Int {
+pub fn Math::get_exponent_float(f : Float) -> Int32 {
   let args = m_math__get_exponent_float.borrow_args(1)
   args.set_f32(0, f)
   let value = m_math__get_exponent_float.invoke_static_i32(args)
@@ -765,7 +1153,12 @@ pub fn Math::get_exponent_float(f : Float) -> Int {
   value
 }
 
-let m_math__hypot : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"hypot", b"(DD)D", true)
+///|
+let m_math__hypot : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"hypot", b"(DD)D", true,
+)
+
+///|
 /// Returns sqrt(x2&nbsp;+y2) without intermediate overflow or underflow.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#hypot(double,%20double)>
 pub fn Math::hypot(x : Double, y : Double) -> Double {
@@ -777,7 +1170,12 @@ pub fn Math::hypot(x : Double, y : Double) -> Double {
   value
 }
 
-let m_math__iee_eremainder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"IEEEremainder", b"(DD)D", true)
+///|
+let m_math__iee_eremainder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"IEEEremainder", b"(DD)D", true,
+)
+
+///|
 /// Computes the remainder operation on two arguments as prescribed by the IEEE 754 standard.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#IEEEremainder(double,%20double)>
 pub fn Math::iee_eremainder(f1 : Double, f2 : Double) -> Double {
@@ -789,10 +1187,15 @@ pub fn Math::iee_eremainder(f1 : Double, f2 : Double) -> Double {
   value
 }
 
-let m_math__increment_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"incrementExact", b"(I)I", true)
+///|
+let m_math__increment_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"incrementExact", b"(I)I", true,
+)
+
+///|
 /// Returns the argument incremented by one, throwing an exception if the result overflows an `int`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#incrementExact(int)>
-pub fn Math::increment_exact(a : Int) -> Int {
+pub fn Math::increment_exact(a : Int32) -> Int32 {
   let args = m_math__increment_exact.borrow_args(1)
   args.set_i32(0, a)
   let value = m_math__increment_exact.invoke_static_i32(args)
@@ -800,7 +1203,12 @@ pub fn Math::increment_exact(a : Int) -> Int {
   value
 }
 
-let m_math__increment_exact_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"incrementExact", b"(J)J", true)
+///|
+let m_math__increment_exact_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"incrementExact", b"(J)J", true,
+)
+
+///|
 /// Returns the argument incremented by one, throwing an exception if the result overflows a `long`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#incrementExact(long)>
 pub fn Math::increment_exact_long(a : Int64) -> Int64 {
@@ -811,7 +1219,12 @@ pub fn Math::increment_exact_long(a : Int64) -> Int64 {
   value
 }
 
-let m_math__log : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"log", b"(D)D", true)
+///|
+let m_math__log : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"log", b"(D)D", true,
+)
+
+///|
 /// Returns the natural logarithm (base e) of a `double` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#log(double)>
 pub fn Math::log(a : Double) -> Double {
@@ -822,7 +1235,12 @@ pub fn Math::log(a : Double) -> Double {
   value
 }
 
-let m_math__log10 : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"log10", b"(D)D", true)
+///|
+let m_math__log10 : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"log10", b"(D)D", true,
+)
+
+///|
 /// Returns the base 10 logarithm of a `double` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#log10(double)>
 pub fn Math::log10(a : Double) -> Double {
@@ -833,7 +1251,12 @@ pub fn Math::log10(a : Double) -> Double {
   value
 }
 
-let m_math__log1p : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"log1p", b"(D)D", true)
+///|
+let m_math__log1p : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"log1p", b"(D)D", true,
+)
+
+///|
 /// Returns the natural logarithm of the sum of the argument and 1.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#log1p(double)>
 pub fn Math::log1p(x : Double) -> Double {
@@ -844,7 +1267,12 @@ pub fn Math::log1p(x : Double) -> Double {
   value
 }
 
-let m_math__max : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"max", b"(DD)D", true)
+///|
+let m_math__max : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"max", b"(DD)D", true,
+)
+
+///|
 /// Returns the greater of two `double` values.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#max(double,%20double)>
 pub fn Math::max(a : Double, b : Double) -> Double {
@@ -856,7 +1284,12 @@ pub fn Math::max(a : Double, b : Double) -> Double {
   value
 }
 
-let m_math__max_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"max", b"(FF)F", true)
+///|
+let m_math__max_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"max", b"(FF)F", true,
+)
+
+///|
 /// Returns the greater of two `float` values.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#max(float,%20float)>
 pub fn Math::max_float_float(a : Float, b : Float) -> Float {
@@ -868,10 +1301,15 @@ pub fn Math::max_float_float(a : Float, b : Float) -> Float {
   value
 }
 
-let m_math__max_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"max", b"(II)I", true)
+///|
+let m_math__max_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"max", b"(II)I", true,
+)
+
+///|
 /// Returns the greater of two `int` values.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#max(int,%20int)>
-pub fn Math::max_int_int(a : Int, b : Int) -> Int {
+pub fn Math::max_int_int(a : Int32, b : Int32) -> Int32 {
   let args = m_math__max_int_int.borrow_args(2)
   args.set_i32(0, a)
   args.set_i32(1, b)
@@ -880,7 +1318,12 @@ pub fn Math::max_int_int(a : Int, b : Int) -> Int {
   value
 }
 
-let m_math__max_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"max", b"(JJ)J", true)
+///|
+let m_math__max_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"max", b"(JJ)J", true,
+)
+
+///|
 /// Returns the greater of two `long` values.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#max(long,%20long)>
 pub fn Math::max_long_long(a : Int64, b : Int64) -> Int64 {
@@ -892,7 +1335,12 @@ pub fn Math::max_long_long(a : Int64, b : Int64) -> Int64 {
   value
 }
 
-let m_math__min : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"min", b"(DD)D", true)
+///|
+let m_math__min : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"min", b"(DD)D", true,
+)
+
+///|
 /// Returns the smaller of two `double` values.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#min(double,%20double)>
 pub fn Math::min(a : Double, b : Double) -> Double {
@@ -904,7 +1352,12 @@ pub fn Math::min(a : Double, b : Double) -> Double {
   value
 }
 
-let m_math__min_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"min", b"(FF)F", true)
+///|
+let m_math__min_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"min", b"(FF)F", true,
+)
+
+///|
 /// Returns the smaller of two `float` values.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#min(float,%20float)>
 pub fn Math::min_float_float(a : Float, b : Float) -> Float {
@@ -916,10 +1369,15 @@ pub fn Math::min_float_float(a : Float, b : Float) -> Float {
   value
 }
 
-let m_math__min_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"min", b"(II)I", true)
+///|
+let m_math__min_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"min", b"(II)I", true,
+)
+
+///|
 /// Returns the smaller of two `int` values.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#min(int,%20int)>
-pub fn Math::min_int_int(a : Int, b : Int) -> Int {
+pub fn Math::min_int_int(a : Int32, b : Int32) -> Int32 {
   let args = m_math__min_int_int.borrow_args(2)
   args.set_i32(0, a)
   args.set_i32(1, b)
@@ -928,7 +1386,12 @@ pub fn Math::min_int_int(a : Int, b : Int) -> Int {
   value
 }
 
-let m_math__min_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"min", b"(JJ)J", true)
+///|
+let m_math__min_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"min", b"(JJ)J", true,
+)
+
+///|
 /// Returns the smaller of two `long` values.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#min(long,%20long)>
 pub fn Math::min_long_long(a : Int64, b : Int64) -> Int64 {
@@ -940,10 +1403,15 @@ pub fn Math::min_long_long(a : Int64, b : Int64) -> Int64 {
   value
 }
 
-let m_math__multiply_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"multiplyExact", b"(II)I", true)
+///|
+let m_math__multiply_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"multiplyExact", b"(II)I", true,
+)
+
+///|
 /// Returns the product of the arguments, throwing an exception if the result overflows an `int`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#multiplyExact(int,%20int)>
-pub fn Math::multiply_exact(x : Int, y : Int) -> Int {
+pub fn Math::multiply_exact(x : Int32, y : Int32) -> Int32 {
   let args = m_math__multiply_exact.borrow_args(2)
   args.set_i32(0, x)
   args.set_i32(1, y)
@@ -952,11 +1420,19 @@ pub fn Math::multiply_exact(x : Int, y : Int) -> Int {
   value
 }
 
-let m_math__multiply_exact_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"multiplyExact", b"(JI)J", true)
+///|
+let m_math__multiply_exact_long_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"multiplyExact", b"(JI)J", true,
+)
+
+///|
 /// Returns the product of the arguments, throwing an exception if the result overflows a `long`.
 /// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#multiplyExact(long,%20int)>
-pub fn Math::multiply_exact_long_int(x : Int64, y : Int) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::multiply_exact_long_int(
+  x : Int64,
+  y : Int32,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
   let args = m_math__multiply_exact_long_int.borrow_args(2)
   args.set_i64(0, x)
@@ -965,11 +1441,18 @@ pub fn Math::multiply_exact_long_int(x : Int64, y : Int) -> Int64 raise @JniRunt
   m_math__multiply_exact_long_int.release_args()
   value
 }
+
+///|
 pub fn Math::multiply_exact_long_int_available() -> Bool {
   @JniRuntime.api_available(31)
 }
 
-let m_math__multiply_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"multiplyExact", b"(JJ)J", true)
+///|
+let m_math__multiply_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"multiplyExact", b"(JJ)J", true,
+)
+
+///|
 /// Returns the product of the arguments, throwing an exception if the result overflows a `long`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#multiplyExact(long,%20long)>
 pub fn Math::multiply_exact_long_long(x : Int64, y : Int64) -> Int64 {
@@ -981,11 +1464,19 @@ pub fn Math::multiply_exact_long_long(x : Int64, y : Int64) -> Int64 {
   value
 }
 
-let m_math__multiply_full : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"multiplyFull", b"(II)J", true)
+///|
+let m_math__multiply_full : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"multiplyFull", b"(II)J", true,
+)
+
+///|
 /// Returns the exact mathematical product of the arguments.
 /// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#multiplyFull(int,%20int)>
-pub fn Math::multiply_full(x : Int, y : Int) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::multiply_full(
+  x : Int32,
+  y : Int32,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
   let args = m_math__multiply_full.borrow_args(2)
   args.set_i32(0, x)
@@ -994,15 +1485,25 @@ pub fn Math::multiply_full(x : Int, y : Int) -> Int64 raise @JniRuntime.JniError
   m_math__multiply_full.release_args()
   value
 }
+
+///|
 pub fn Math::multiply_full_available() -> Bool {
   @JniRuntime.api_available(31)
 }
 
-let m_math__multiply_high : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"multiplyHigh", b"(JJ)J", true)
+///|
+let m_math__multiply_high : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"multiplyHigh", b"(JJ)J", true,
+)
+
+///|
 /// Returns as a `long` the most significant 64 bits of the 128-bit product of two 64-bit factors.
 /// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#multiplyHigh(long,%20long)>
-pub fn Math::multiply_high(x : Int64, y : Int64) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::multiply_high(
+  x : Int64,
+  y : Int64,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
   let args = m_math__multiply_high.borrow_args(2)
   args.set_i64(0, x)
@@ -1011,14 +1512,21 @@ pub fn Math::multiply_high(x : Int64, y : Int64) -> Int64 raise @JniRuntime.JniE
   m_math__multiply_high.release_args()
   value
 }
+
+///|
 pub fn Math::multiply_high_available() -> Bool {
   @JniRuntime.api_available(31)
 }
 
-let m_math__negate_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"negateExact", b"(I)I", true)
+///|
+let m_math__negate_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"negateExact", b"(I)I", true,
+)
+
+///|
 /// Returns the negation of the argument, throwing an exception if the result overflows an `int`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#negateExact(int)>
-pub fn Math::negate_exact(a : Int) -> Int {
+pub fn Math::negate_exact(a : Int32) -> Int32 {
   let args = m_math__negate_exact.borrow_args(1)
   args.set_i32(0, a)
   let value = m_math__negate_exact.invoke_static_i32(args)
@@ -1026,7 +1534,12 @@ pub fn Math::negate_exact(a : Int) -> Int {
   value
 }
 
-let m_math__negate_exact_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"negateExact", b"(J)J", true)
+///|
+let m_math__negate_exact_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"negateExact", b"(J)J", true,
+)
+
+///|
 /// Returns the negation of the argument, throwing an exception if the result overflows a `long`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#negateExact(long)>
 pub fn Math::negate_exact_long(a : Int64) -> Int64 {
@@ -1037,7 +1550,12 @@ pub fn Math::negate_exact_long(a : Int64) -> Int64 {
   value
 }
 
-let m_math__next_after : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"nextAfter", b"(DD)D", true)
+///|
+let m_math__next_after : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"nextAfter", b"(DD)D", true,
+)
+
+///|
 /// Returns the floating-point number adjacent to the first argument in the direction of the second argument.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#nextAfter(double,%20double)>
 pub fn Math::next_after(start : Double, direction : Double) -> Double {
@@ -1049,10 +1567,18 @@ pub fn Math::next_after(start : Double, direction : Double) -> Double {
   value
 }
 
-let m_math__next_after_float_double : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"nextAfter", b"(FD)F", true)
+///|
+let m_math__next_after_float_double : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"nextAfter", b"(FD)F", true,
+)
+
+///|
 /// Returns the floating-point number adjacent to the first argument in the direction of the second argument.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#nextAfter(float,%20double)>
-pub fn Math::next_after_float_double(start : Float, direction : Double) -> Float {
+pub fn Math::next_after_float_double(
+  start : Float,
+  direction : Double,
+) -> Float {
   let args = m_math__next_after_float_double.borrow_args(2)
   args.set_f32(0, start)
   args.set_f64(1, direction)
@@ -1061,7 +1587,12 @@ pub fn Math::next_after_float_double(start : Float, direction : Double) -> Float
   value
 }
 
-let m_math__next_down : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"nextDown", b"(D)D", true)
+///|
+let m_math__next_down : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"nextDown", b"(D)D", true,
+)
+
+///|
 /// Returns the floating-point value adjacent to `d` in the direction of negative infinity.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#nextDown(double)>
 pub fn Math::next_down(d : Double) -> Double {
@@ -1072,7 +1603,12 @@ pub fn Math::next_down(d : Double) -> Double {
   value
 }
 
-let m_math__next_down_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"nextDown", b"(F)F", true)
+///|
+let m_math__next_down_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"nextDown", b"(F)F", true,
+)
+
+///|
 /// Returns the floating-point value adjacent to `f` in the direction of negative infinity.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#nextDown(float)>
 pub fn Math::next_down_float(f : Float) -> Float {
@@ -1083,7 +1619,12 @@ pub fn Math::next_down_float(f : Float) -> Float {
   value
 }
 
-let m_math__next_up : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"nextUp", b"(D)D", true)
+///|
+let m_math__next_up : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"nextUp", b"(D)D", true,
+)
+
+///|
 /// Returns the floating-point value adjacent to `d` in the direction of positive infinity.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#nextUp(double)>
 pub fn Math::next_up(d : Double) -> Double {
@@ -1094,7 +1635,12 @@ pub fn Math::next_up(d : Double) -> Double {
   value
 }
 
-let m_math__next_up_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"nextUp", b"(F)F", true)
+///|
+let m_math__next_up_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"nextUp", b"(F)F", true,
+)
+
+///|
 /// Returns the floating-point value adjacent to `f` in the direction of positive infinity.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#nextUp(float)>
 pub fn Math::next_up_float(f : Float) -> Float {
@@ -1105,7 +1651,12 @@ pub fn Math::next_up_float(f : Float) -> Float {
   value
 }
 
-let m_math__pow : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"pow", b"(DD)D", true)
+///|
+let m_math__pow : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"pow", b"(DD)D", true,
+)
+
+///|
 /// Returns the value of the first argument raised to the power of the second argument.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#pow(double,%20double)>
 pub fn Math::pow(a : Double, b : Double) -> Double {
@@ -1117,7 +1668,12 @@ pub fn Math::pow(a : Double, b : Double) -> Double {
   value
 }
 
-let m_math__random : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"random", b"()D", true)
+///|
+let m_math__random : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"random", b"()D", true,
+)
+
+///|
 /// Returns a `double` value with a positive sign, greater than or equal to `0.0` and less than `1.0`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#random()>
 pub fn Math::random() -> Double {
@@ -1125,7 +1681,12 @@ pub fn Math::random() -> Double {
   value
 }
 
-let m_math__rint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"rint", b"(D)D", true)
+///|
+let m_math__rint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"rint", b"(D)D", true,
+)
+
+///|
 /// Returns the `double` value that is closest in value to the argument and is equal to a mathematical integer.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#rint(double)>
 pub fn Math::rint(a : Double) -> Double {
@@ -1136,7 +1697,12 @@ pub fn Math::rint(a : Double) -> Double {
   value
 }
 
-let m_math__round : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"round", b"(D)J", true)
+///|
+let m_math__round : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"round", b"(D)J", true,
+)
+
+///|
 /// Returns the closest `long` to the argument, with ties rounding to positive infinity.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#round(double)>
 pub fn Math::round(a : Double) -> Int64 {
@@ -1147,10 +1713,15 @@ pub fn Math::round(a : Double) -> Int64 {
   value
 }
 
-let m_math__round_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"round", b"(F)I", true)
+///|
+let m_math__round_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"round", b"(F)I", true,
+)
+
+///|
 /// Returns the closest `int` to the argument, with ties rounding to positive infinity.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#round(float)>
-pub fn Math::round_float(a : Float) -> Int {
+pub fn Math::round_float(a : Float) -> Int32 {
   let args = m_math__round_float.borrow_args(1)
   args.set_f32(0, a)
   let value = m_math__round_float.invoke_static_i32(args)
@@ -1158,10 +1729,15 @@ pub fn Math::round_float(a : Float) -> Int {
   value
 }
 
-let m_math__scalb : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"scalb", b"(DI)D", true)
+///|
+let m_math__scalb : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"scalb", b"(DI)D", true,
+)
+
+///|
 /// Returns `d` &times; 2`scaleFactor` rounded as if performed by a single correctly rounded floating-point multiply.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#scalb(double,%20int)>
-pub fn Math::scalb(d : Double, scale_factor : Int) -> Double {
+pub fn Math::scalb(d : Double, scale_factor : Int32) -> Double {
   let args = m_math__scalb.borrow_args(2)
   args.set_f64(0, d)
   args.set_i32(1, scale_factor)
@@ -1170,10 +1746,15 @@ pub fn Math::scalb(d : Double, scale_factor : Int) -> Double {
   value
 }
 
-let m_math__scalb_float_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"scalb", b"(FI)F", true)
+///|
+let m_math__scalb_float_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"scalb", b"(FI)F", true,
+)
+
+///|
 /// Returns `f` &times; 2`scaleFactor` rounded as if performed by a single correctly rounded floating-point multiply.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#scalb(float,%20int)>
-pub fn Math::scalb_float_int(f : Float, scale_factor : Int) -> Float {
+pub fn Math::scalb_float_int(f : Float, scale_factor : Int32) -> Float {
   let args = m_math__scalb_float_int.borrow_args(2)
   args.set_f32(0, f)
   args.set_i32(1, scale_factor)
@@ -1182,7 +1763,12 @@ pub fn Math::scalb_float_int(f : Float, scale_factor : Int) -> Float {
   value
 }
 
-let m_math__signum : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"signum", b"(D)D", true)
+///|
+let m_math__signum : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"signum", b"(D)D", true,
+)
+
+///|
 /// Returns the signum function of the argument; zero if the argument is zero, 1.0 if the argument is greater than zero, -1.0 if the argument is less than zero.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#signum(double)>
 pub fn Math::signum(d : Double) -> Double {
@@ -1193,7 +1779,12 @@ pub fn Math::signum(d : Double) -> Double {
   value
 }
 
-let m_math__signum_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"signum", b"(F)F", true)
+///|
+let m_math__signum_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"signum", b"(F)F", true,
+)
+
+///|
 /// Returns the signum function of the argument; zero if the argument is zero, 1.0f if the argument is greater than zero, -1.0f if the argument is less than zero.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#signum(float)>
 pub fn Math::signum_float(f : Float) -> Float {
@@ -1204,7 +1795,12 @@ pub fn Math::signum_float(f : Float) -> Float {
   value
 }
 
-let m_math__sin : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"sin", b"(D)D", true)
+///|
+let m_math__sin : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"sin", b"(D)D", true,
+)
+
+///|
 /// Returns the trigonometric sine of an angle.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#sin(double)>
 pub fn Math::sin(a : Double) -> Double {
@@ -1215,7 +1811,12 @@ pub fn Math::sin(a : Double) -> Double {
   value
 }
 
-let m_math__sinh : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"sinh", b"(D)D", true)
+///|
+let m_math__sinh : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"sinh", b"(D)D", true,
+)
+
+///|
 /// Returns the hyperbolic sine of a `double` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#sinh(double)>
 pub fn Math::sinh(x : Double) -> Double {
@@ -1226,7 +1827,12 @@ pub fn Math::sinh(x : Double) -> Double {
   value
 }
 
-let m_math__sqrt : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"sqrt", b"(D)D", true)
+///|
+let m_math__sqrt : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"sqrt", b"(D)D", true,
+)
+
+///|
 /// Returns the correctly rounded positive square root of a `double` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#sqrt(double)>
 pub fn Math::sqrt(a : Double) -> Double {
@@ -1237,10 +1843,15 @@ pub fn Math::sqrt(a : Double) -> Double {
   value
 }
 
-let m_math__subtract_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"subtractExact", b"(II)I", true)
+///|
+let m_math__subtract_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"subtractExact", b"(II)I", true,
+)
+
+///|
 /// Returns the difference of the arguments, throwing an exception if the result overflows an `int`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#subtractExact(int,%20int)>
-pub fn Math::subtract_exact(x : Int, y : Int) -> Int {
+pub fn Math::subtract_exact(x : Int32, y : Int32) -> Int32 {
   let args = m_math__subtract_exact.borrow_args(2)
   args.set_i32(0, x)
   args.set_i32(1, y)
@@ -1249,7 +1860,12 @@ pub fn Math::subtract_exact(x : Int, y : Int) -> Int {
   value
 }
 
-let m_math__subtract_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"subtractExact", b"(JJ)J", true)
+///|
+let m_math__subtract_exact_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"subtractExact", b"(JJ)J", true,
+)
+
+///|
 /// Returns the difference of the arguments, throwing an exception if the result overflows a `long`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#subtractExact(long,%20long)>
 pub fn Math::subtract_exact_long_long(x : Int64, y : Int64) -> Int64 {
@@ -1261,7 +1877,12 @@ pub fn Math::subtract_exact_long_long(x : Int64, y : Int64) -> Int64 {
   value
 }
 
-let m_math__tan : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"tan", b"(D)D", true)
+///|
+let m_math__tan : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"tan", b"(D)D", true,
+)
+
+///|
 /// Returns the trigonometric tangent of an angle.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#tan(double)>
 pub fn Math::tan(a : Double) -> Double {
@@ -1272,7 +1893,12 @@ pub fn Math::tan(a : Double) -> Double {
   value
 }
 
-let m_math__tanh : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"tanh", b"(D)D", true)
+///|
+let m_math__tanh : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"tanh", b"(D)D", true,
+)
+
+///|
 /// Returns the hyperbolic tangent of a `double` value.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#tanh(double)>
 pub fn Math::tanh(x : Double) -> Double {
@@ -1283,7 +1909,12 @@ pub fn Math::tanh(x : Double) -> Double {
   value
 }
 
-let m_math__to_degrees : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"toDegrees", b"(D)D", true)
+///|
+let m_math__to_degrees : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"toDegrees", b"(D)D", true,
+)
+
+///|
 /// Converts an angle measured in radians to an approximately equivalent angle measured in degrees.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#toDegrees(double)>
 pub fn Math::to_degrees(angrad : Double) -> Double {
@@ -1294,10 +1925,15 @@ pub fn Math::to_degrees(angrad : Double) -> Double {
   value
 }
 
-let m_math__to_int_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"toIntExact", b"(J)I", true)
+///|
+let m_math__to_int_exact : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"toIntExact", b"(J)I", true,
+)
+
+///|
 /// Returns the value of the `long` argument, throwing an exception if the value overflows an `int`.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#toIntExact(long)>
-pub fn Math::to_int_exact(value : Int64) -> Int {
+pub fn Math::to_int_exact(value : Int64) -> Int32 {
   let args = m_math__to_int_exact.borrow_args(1)
   args.set_i64(0, value)
   let value = m_math__to_int_exact.invoke_static_i32(args)
@@ -1305,7 +1941,12 @@ pub fn Math::to_int_exact(value : Int64) -> Int {
   value
 }
 
-let m_math__to_radians : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"toRadians", b"(D)D", true)
+///|
+let m_math__to_radians : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"toRadians", b"(D)D", true,
+)
+
+///|
 /// Converts an angle measured in degrees to an approximately equivalent angle measured in radians.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#toRadians(double)>
 pub fn Math::to_radians(angdeg : Double) -> Double {
@@ -1316,7 +1957,12 @@ pub fn Math::to_radians(angdeg : Double) -> Double {
   value
 }
 
-let m_math__ulp : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ulp", b"(D)D", true)
+///|
+let m_math__ulp : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ulp", b"(D)D", true,
+)
+
+///|
 /// Returns the size of an ulp of the argument.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ulp(double)>
 pub fn Math::ulp(d : Double) -> Double {
@@ -1327,7 +1973,12 @@ pub fn Math::ulp(d : Double) -> Double {
   value
 }
 
-let m_math__ulp_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"ulp", b"(F)F", true)
+///|
+let m_math__ulp_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"ulp", b"(F)F", true,
+)
+
+///|
 /// Returns the size of an ulp of the argument.
 /// Docs: <https://developer.android.com/reference/java/lang/Math#ulp(float)>
 pub fn Math::ulp_float(f : Float) -> Float {
@@ -1338,11 +1989,19 @@ pub fn Math::ulp_float(f : Float) -> Float {
   value
 }
 
-let m_math__unsigned_multiply_high : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Math", b"unsignedMultiplyHigh", b"(JJ)J", true)
+///|
+let m_math__unsigned_multiply_high : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/lang/Math", b"unsignedMultiplyHigh", b"(JJ)J", true,
+)
+
+///|
 /// Returns as a `long` the most significant 64 bits of the unsigned 128-bit product of two unsigned 64-bit factors.
 /// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
 /// Docs: <https://developer.android.com/reference/java/lang/Math#unsignedMultiplyHigh(long,%20long)>
-pub fn Math::unsigned_multiply_high(x : Int64, y : Int64) -> Int64 raise @JniRuntime.JniError {
+pub fn Math::unsigned_multiply_high(
+  x : Int64,
+  y : Int64,
+) -> Int64 raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
   let args = m_math__unsigned_multiply_high.borrow_args(2)
   args.set_i64(0, x)
@@ -1351,11 +2010,13 @@ pub fn Math::unsigned_multiply_high(x : Int64, y : Int64) -> Int64 raise @JniRun
   m_math__unsigned_multiply_high.release_args()
   value
 }
+
+///|
 pub fn Math::unsigned_multiply_high_available() -> Bool {
   @JniRuntime.api_available(35)
 }
 
+///|
 pub fn[T : @JniRuntime.JavaObject] Math::cast(obj : T) -> Math? {
   @JniRuntime.cast(obj.as_jobject())
 }
-

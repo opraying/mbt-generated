@@ -1,81 +1,116 @@
+///|
 /// signature: Ljava/lang/Enum<Landroidx/wear/watchface/DrawMode;>;
 /// Docs: <https://developer.android.com/reference/androidx/wear/watchface/DrawMode>
 /// java: androidx.wear.watchface.DrawMode
 pub struct DrawMode(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for DrawMode with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for DrawMode with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for DrawMode with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for DrawMode with fn from_jobject(obj) {
   DrawMode(obj)
 }
 
-pub impl @JniRuntime.JavaObject for DrawMode with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for DrawMode with fn static_class_name() {
   Some(b"androidx/wear/watchface/DrawMode")
 }
 
-pub impl Eq for DrawMode with equal(self, other) {
+///|
+pub impl Eq for DrawMode with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for DrawMode with hash_combine(self, hasher) {
+///|
+pub impl Hash for DrawMode with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for DrawMode with output(self, logger) {
+///|
+pub impl Show for DrawMode with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend DrawMode with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend DrawMode with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend DrawMode with Eq::{equal, not_equal}
 
+///|
 pub extend DrawMode with Hash::{hash_combine, hash}
 
+///|
 pub extend DrawMode with Show::{output, to_string}
 
-pub impl @debug.Debug for DrawMode with to_repr(self) {
+///|
+pub impl @debug.Debug for DrawMode with fn to_repr(self) {
   @debug.Repr::opaque_("DrawMode", @debug.Repr::literal(self.0.to_string()))
 }
 
+///|
 pub extend DrawMode with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsDrawMode {
-  as_draw_mode(Self) -> DrawMode
+  fn as_draw_mode(Self) -> DrawMode
 }
 
-pub impl IsDrawMode for DrawMode with as_draw_mode(self) {
+///|
+pub impl IsDrawMode for DrawMode with fn as_draw_mode(self) {
   self
 }
 
+///|
 pub extend DrawMode with IsDrawMode::{as_draw_mode}
 
-pub impl @JavaIo.IsSerializable for DrawMode with as_serializable(self) {
+///|
+pub impl @JavaIo.IsSerializable for DrawMode with fn as_serializable(self) {
   @JavaIo.Serializable::from_jobject(self.0)
 }
 
+///|
 pub extend DrawMode with @JavaIo.IsSerializable::{as_serializable}
 
-pub impl @JavaLang.IsComparable for DrawMode with as_comparable(self) {
+///|
+pub impl @JavaLang.IsComparable for DrawMode with fn as_comparable(self) {
   @JavaLang.Comparable::from_jobject(self.0)
 }
 
+///|
 pub extend DrawMode with @JavaLang.IsComparable::{as_comparable}
 
-pub impl @JavaLang.IsEnum for DrawMode with as_enum(self) {
+///|
+pub impl @JavaLang.IsEnum for DrawMode with fn as_enum(self) {
   @JavaLang.Enum::from_jobject(self.0)
 }
 
+///|
 pub extend DrawMode with @JavaLang.IsEnum::{as_enum}
 
-pub impl @JavaLang.IsObject for DrawMode with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for DrawMode with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend DrawMode with @JavaLang.IsObject::{as_object}
 
-let f_draw_mode__ambient : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"androidx/wear/watchface/DrawMode", b"AMBIENT", b"Landroidx/wear/watchface/DrawMode;", true)
+///|
+let f_draw_mode__ambient : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(
+  b"androidx/wear/watchface/DrawMode", b"AMBIENT", b"Landroidx/wear/watchface/DrawMode;",
+  true,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/watchface/DrawMode#AMBIENT>
 pub fn DrawMode::get_ambient() -> DrawMode {
   match f_draw_mode__ambient.get_static_obj() {
@@ -87,7 +122,13 @@ pub fn DrawMode::get_ambient() -> DrawMode {
   }
 }
 
-let f_draw_mode__interactive : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"androidx/wear/watchface/DrawMode", b"INTERACTIVE", b"Landroidx/wear/watchface/DrawMode;", true)
+///|
+let f_draw_mode__interactive : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(
+  b"androidx/wear/watchface/DrawMode", b"INTERACTIVE", b"Landroidx/wear/watchface/DrawMode;",
+  true,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/watchface/DrawMode#INTERACTIVE>
 pub fn DrawMode::get_interactive() -> DrawMode {
   match f_draw_mode__interactive.get_static_obj() {
@@ -99,7 +140,13 @@ pub fn DrawMode::get_interactive() -> DrawMode {
   }
 }
 
-let f_draw_mode__low_battery_interactive : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"androidx/wear/watchface/DrawMode", b"LOW_BATTERY_INTERACTIVE", b"Landroidx/wear/watchface/DrawMode;", true)
+///|
+let f_draw_mode__low_battery_interactive : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(
+  b"androidx/wear/watchface/DrawMode", b"LOW_BATTERY_INTERACTIVE", b"Landroidx/wear/watchface/DrawMode;",
+  true,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/watchface/DrawMode#LOW_BATTERY_INTERACTIVE>
 pub fn DrawMode::get_low_battery_interactive() -> DrawMode {
   match f_draw_mode__low_battery_interactive.get_static_obj() {
@@ -111,7 +158,13 @@ pub fn DrawMode::get_low_battery_interactive() -> DrawMode {
   }
 }
 
-let f_draw_mode__mute : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"androidx/wear/watchface/DrawMode", b"MUTE", b"Landroidx/wear/watchface/DrawMode;", true)
+///|
+let f_draw_mode__mute : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(
+  b"androidx/wear/watchface/DrawMode", b"MUTE", b"Landroidx/wear/watchface/DrawMode;",
+  true,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/watchface/DrawMode#MUTE>
 pub fn DrawMode::get_mute() -> DrawMode {
   match f_draw_mode__mute.get_static_obj() {
@@ -123,7 +176,13 @@ pub fn DrawMode::get_mute() -> DrawMode {
   }
 }
 
-let m_draw_mode__value_of : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/watchface/DrawMode", b"valueOf", b"(Ljava/lang/String;)Landroidx/wear/watchface/DrawMode;", true)
+///|
+let m_draw_mode__value_of : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/watchface/DrawMode", b"valueOf", b"(Ljava/lang/String;)Landroidx/wear/watchface/DrawMode;",
+  true,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/watchface/DrawMode#valueOf(java.lang.String)>
 pub fn DrawMode::value_of(name : String) -> DrawMode? {
   let args = m_draw_mode__value_of.borrow_args(1)
@@ -137,7 +196,13 @@ pub fn DrawMode::value_of(name : String) -> DrawMode? {
   }
 }
 
-let m_draw_mode__values : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/watchface/DrawMode", b"values", b"()[Landroidx/wear/watchface/DrawMode;", true)
+///|
+let m_draw_mode__values : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"androidx/wear/watchface/DrawMode", b"values", b"()[Landroidx/wear/watchface/DrawMode;",
+  true,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/androidx/wear/watchface/DrawMode#values()>
 pub fn DrawMode::values() -> @JniRuntime.JObjectArray[DrawMode]? {
   let value = m_draw_mode__values.invoke_static_obj_0()
@@ -147,10 +212,12 @@ pub fn DrawMode::values() -> @JniRuntime.JObjectArray[DrawMode]? {
   }
 }
 
+///|
 pub fn[T : @JniRuntime.JavaObject] DrawMode::cast(obj : T) -> DrawMode? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
 /// Returns the name of this enum constant, exactly as declared in its enum declaration.
 /// Docs: <https://developer.android.com/reference/java/lang/Enum#name()>
 pub fn DrawMode::name(self : DrawMode) -> String {
@@ -158,13 +225,15 @@ pub fn DrawMode::name(self : DrawMode) -> String {
   super_.name()
 }
 
+///|
 /// Returns the ordinal of this enumeration constant (its position in its enum declaration, where the initial constant is assigned an ordinal of zero).
 /// Docs: <https://developer.android.com/reference/java/lang/Enum#ordinal()>
-pub fn DrawMode::ordinal(self : DrawMode) -> Int {
+pub fn DrawMode::ordinal(self : DrawMode) -> Int32 {
   let super_ : @JavaLang.Enum[DrawMode] = @JavaLang.Enum::from_jobject(self.0)
   super_.ordinal()
 }
 
+///|
 /// Returns the name of this enum constant, as contained in the declaration.
 /// Docs: <https://developer.android.com/reference/java/lang/Enum#toString()>
 pub fn DrawMode::to_string_(self : DrawMode) -> String {
@@ -172,35 +241,45 @@ pub fn DrawMode::to_string_(self : DrawMode) -> String {
   super_.to_string_()
 }
 
+///|
 /// Returns true if the specified object is equal to this enum constant.
 /// Docs: <https://developer.android.com/reference/java/lang/Enum#equals(java.lang.Object)>
-pub fn[T : @JavaLang.IsObject] DrawMode::equals(self : DrawMode, other : T?) -> Bool {
+pub fn[T : @JavaLang.IsObject] DrawMode::equals(
+  self : DrawMode,
+  other : T?,
+) -> Bool {
   let super_ : @JavaLang.Enum[DrawMode] = @JavaLang.Enum::from_jobject(self.0)
   super_.equals(other)
 }
 
+///|
 /// Returns a hash code for this enum constant.
 /// Docs: <https://developer.android.com/reference/java/lang/Enum#hashCode()>
-pub fn DrawMode::hash_code(self : DrawMode) -> Int {
+pub fn DrawMode::hash_code(self : DrawMode) -> Int32 {
   let super_ : @JavaLang.Enum[DrawMode] = @JavaLang.Enum::from_jobject(self.0)
   super_.hash_code()
 }
 
+///|
 /// Throws CloneNotSupportedException.
 /// Docs: <https://developer.android.com/reference/java/lang/Enum#clone()>
-pub fn DrawMode::clone(self : DrawMode) -> @JavaLang.Object raise @JniRuntime.JniError {
+pub fn DrawMode::clone(
+  self : DrawMode,
+) -> @JavaLang.Object raise @JniRuntime.JniError {
   let super_ : @JavaLang.Enum[DrawMode] = @JavaLang.Enum::from_jobject(self.0)
   super_.clone()
 }
 
+///|
 /// Compares this enum with the specified object for order.
 /// signature: (TE;)I
 /// Docs: <https://developer.android.com/reference/java/lang/Enum#compareTo(java.lang.Enum)>
-pub fn[T : IsDrawMode] DrawMode::compare_to(self : DrawMode, o : T) -> Int {
+pub fn[T : IsDrawMode] DrawMode::compare_to(self : DrawMode, o : T) -> Int32 {
   let super_ : @JavaLang.Enum[DrawMode] = @JavaLang.Enum::from_jobject(self.0)
   super_.compare_to(o.as_draw_mode())
 }
 
+///|
 /// Returns the Class object corresponding to this enum constant's enum type.
 /// signature: ()Ljava/lang/Class<TE;>;
 /// Docs: <https://developer.android.com/reference/java/lang/Enum#getDeclaringClass()>
@@ -209,10 +288,10 @@ pub fn DrawMode::declaring_class(self : DrawMode) -> @JavaLang.Class[DrawMode] {
   super_.declaring_class()
 }
 
+///|
 /// enum classes cannot have finalize methods.
 /// Docs: <https://developer.android.com/reference/java/lang/Enum#finalize()>
 pub fn DrawMode::finalize(self : DrawMode) -> Unit {
   let super_ : @JavaLang.Enum[DrawMode] = @JavaLang.Enum::from_jobject(self.0)
   super_.finalize()
 }
-

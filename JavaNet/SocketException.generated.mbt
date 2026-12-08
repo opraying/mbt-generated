@@ -1,86 +1,127 @@
+///|
 /// Docs: <https://developer.android.com/reference/java/net/SocketException>
 /// java: java.net.SocketException
 pub struct SocketException(@JniRuntime.JObject)
 
-pub impl @JniRuntime.JavaObject for SocketException with as_jobject(self) {
+///|
+pub impl @JniRuntime.JavaObject for SocketException with fn as_jobject(self) {
   self.0
 }
 
-pub impl @JniRuntime.JavaObject for SocketException with from_jobject(obj) {
+///|
+pub impl @JniRuntime.JavaObject for SocketException with fn from_jobject(obj) {
   SocketException(obj)
 }
 
-pub impl @JniRuntime.JavaObject for SocketException with static_class_name() {
+///|
+pub impl @JniRuntime.JavaObject for SocketException with fn static_class_name() {
   Some(b"java/net/SocketException")
 }
 
-pub impl Eq for SocketException with equal(self, other) {
+///|
+pub impl Eq for SocketException with fn equal(self, other) {
   self.0 == other.0
 }
 
-pub impl Hash for SocketException with hash_combine(self, hasher) {
+///|
+pub impl Hash for SocketException with fn hash_combine(self, hasher) {
   hasher.combine_int(self.0.hash())
 }
 
-pub impl Show for SocketException with output(self, logger) {
+///|
+pub impl Show for SocketException with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
-pub extend SocketException with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+///|
+pub extend SocketException with @JniRuntime.JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
+///|
 pub extend SocketException with Eq::{equal, not_equal}
 
+///|
 pub extend SocketException with Hash::{hash_combine, hash}
 
+///|
 pub extend SocketException with Show::{output, to_string}
 
-pub impl @debug.Debug for SocketException with to_repr(self) {
-  @debug.Repr::opaque_("SocketException", @debug.Repr::literal(self.0.to_string()))
+///|
+pub impl @debug.Debug for SocketException with fn to_repr(self) {
+  @debug.Repr::opaque_(
+    "SocketException",
+    @debug.Repr::literal(self.0.to_string()),
+  )
 }
 
+///|
 pub extend SocketException with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsSocketException {
-  as_socket_exception(Self) -> SocketException
+  fn as_socket_exception(Self) -> SocketException
 }
 
-pub impl IsSocketException for SocketException with as_socket_exception(self) {
+///|
+pub impl IsSocketException for SocketException with fn as_socket_exception(self) {
   self
 }
 
+///|
 pub extend SocketException with IsSocketException::{as_socket_exception}
 
-pub impl @JavaIo.IsIOException for SocketException with as_io_exception(self) {
+///|
+pub impl @JavaIo.IsIOException for SocketException with fn as_io_exception(self) {
   @JavaIo.IOException::from_jobject(self.0)
 }
 
+///|
 pub extend SocketException with @JavaIo.IsIOException::{as_io_exception}
 
-pub impl @JavaIo.IsSerializable for SocketException with as_serializable(self) {
+///|
+pub impl @JavaIo.IsSerializable for SocketException with fn as_serializable(
+  self,
+) {
   @JavaIo.Serializable::from_jobject(self.0)
 }
 
+///|
 pub extend SocketException with @JavaIo.IsSerializable::{as_serializable}
 
-pub impl @JavaLang.IsException for SocketException with as_exception(self) {
+///|
+pub impl @JavaLang.IsException for SocketException with fn as_exception(self) {
   @JavaLang.Exception::from_jobject(self.0)
 }
 
+///|
 pub extend SocketException with @JavaLang.IsException::{as_exception}
 
-pub impl @JavaLang.IsObject for SocketException with as_object(self) {
+///|
+pub impl @JavaLang.IsObject for SocketException with fn as_object(self) {
   @JavaLang.Object::from_jobject(self.0)
 }
 
+///|
 pub extend SocketException with @JavaLang.IsObject::{as_object}
 
-pub impl @JavaLang.IsThrowable for SocketException with as_throwable(self) {
+///|
+pub impl @JavaLang.IsThrowable for SocketException with fn as_throwable(self) {
   @JavaLang.Throwable::from_jobject(self.0)
 }
 
+///|
 pub extend SocketException with @JavaLang.IsThrowable::{as_throwable}
 
-let m_socket_exception__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/SocketException", b"<init>", b"()V", false)
+///|
+let m_socket_exception__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/net/SocketException", b"<init>", b"()V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/java/net/SocketException#SocketException()>
 pub fn SocketException::new() -> SocketException {
   let made = m_socket_exception__new.invoke_new_0()
@@ -93,7 +134,12 @@ pub fn SocketException::new() -> SocketException {
   }
 }
 
-let m_socket_exception__new_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/SocketException", b"<init>", b"(Ljava/lang/String;)V", false)
+///|
+let m_socket_exception__new_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"java/net/SocketException", b"<init>", b"(Ljava/lang/String;)V", false,
+)
+
+///|
 /// Docs: <https://developer.android.com/reference/java/net/SocketException#SocketException(java.lang.String)>
 pub fn SocketException::new_string(msg : String) -> SocketException {
   let args = m_socket_exception__new_string.borrow_args(1)
@@ -110,73 +156,101 @@ pub fn SocketException::new_string(msg : String) -> SocketException {
   }
 }
 
-pub fn[T : @JniRuntime.JavaObject] SocketException::cast(obj : T) -> SocketException? {
+///|
+pub fn[T : @JniRuntime.JavaObject] SocketException::cast(
+  obj : T,
+) -> SocketException? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
 /// Returns the detail message string of this throwable.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getMessage()>
 pub fn SocketException::message(self : SocketException) -> String? {
   self.as_throwable().message()
 }
 
+///|
 /// Creates a localized description of this throwable.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getLocalizedMessage()>
 pub fn SocketException::localized_message(self : SocketException) -> String? {
   self.as_throwable().localized_message()
 }
 
+///|
 /// Returns the cause of this throwable or `null` if the cause is nonexistent or unknown.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getCause()>
 pub fn SocketException::cause(self : SocketException) -> @JavaLang.Throwable? {
   self.as_throwable().cause()
 }
 
+///|
 /// Initializes the cause of this throwable to the specified value.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#initCause(java.lang.Throwable)>
-pub fn[T : @JavaLang.IsThrowable] SocketException::init_cause(self : SocketException, cause : T?) -> @JavaLang.Throwable {
+pub fn[T : @JavaLang.IsThrowable] SocketException::init_cause(
+  self : SocketException,
+  cause : T?,
+) -> @JavaLang.Throwable {
   self.as_throwable().init_cause(cause)
 }
 
+///|
 /// Returns a short description of this throwable.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#toString()>
 pub fn SocketException::to_string_(self : SocketException) -> String {
   self.as_throwable().to_string_()
 }
 
+///|
 /// Prints this throwable and its backtrace to the standard error stream.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#printStackTrace()>
 pub fn SocketException::print_stack_trace(self : SocketException) -> Unit {
   self.as_throwable().print_stack_trace()
 }
 
+///|
 /// Fills in the execution stack trace.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#fillInStackTrace()>
-pub fn SocketException::fill_in_stack_trace(self : SocketException) -> @JavaLang.Throwable {
+pub fn SocketException::fill_in_stack_trace(
+  self : SocketException,
+) -> @JavaLang.Throwable {
   self.as_throwable().fill_in_stack_trace()
 }
 
+///|
 /// Provides programmatic access to the stack trace information printed by `#printStackTrace()`.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getStackTrace()>
-pub fn SocketException::stack_trace(self : SocketException) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement] {
+pub fn SocketException::stack_trace(
+  self : SocketException,
+) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement] {
   self.as_throwable().stack_trace()
 }
 
+///|
 /// Sets the stack trace elements that will be returned by `#getStackTrace()` and printed by `#printStackTrace()` and related methods.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#setStackTrace(java.lang.StackTraceElement[])>
-pub fn SocketException::set_stack_trace(self : SocketException, stack_trace : @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit {
+pub fn SocketException::set_stack_trace(
+  self : SocketException,
+  stack_trace : @JniRuntime.JObjectArray[@JavaLang.StackTraceElement],
+) -> Unit {
   self.as_throwable().set_stack_trace(stack_trace)
 }
 
+///|
 /// Appends the specified exception to the exceptions that were suppressed in order to deliver this exception.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#addSuppressed(java.lang.Throwable)>
-pub fn[T : @JavaLang.IsThrowable] SocketException::add_suppressed(self : SocketException, exception : T) -> Unit {
+pub fn[T : @JavaLang.IsThrowable] SocketException::add_suppressed(
+  self : SocketException,
+  exception : T,
+) -> Unit {
   self.as_throwable().add_suppressed(exception)
 }
 
+///|
 /// Returns an array containing all of the exceptions that were suppressed, typically by the `try`-with-resources statement, in order to deliver this exception.
 /// Docs: <https://developer.android.com/reference/java/lang/Throwable#getSuppressed()>
-pub fn SocketException::suppressed(self : SocketException) -> @JniRuntime.JObjectArray[@JavaLang.Throwable] {
+pub fn SocketException::suppressed(
+  self : SocketException,
+) -> @JniRuntime.JObjectArray[@JavaLang.Throwable] {
   self.as_throwable().suppressed()
 }
-
