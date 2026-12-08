@@ -207,9 +207,9 @@ static void *objc2_wk_ATSFontFamilyIteratorCreate;
 #define ATSFontFamilyIteratorCreate ((int32_t (*)(int32_t i_context, void *i_filter, void *i_ref_con, int32_t i_options, void **io_iterator))objc2_weak_symbol(&objc2_wk_ATSFontFamilyIteratorCreate, "ATSFontFamilyIteratorCreate", (void *)objc2_na_ATSFontFamilyIteratorCreate))
 ///|
 /* ATSFontFamilyIteratorRelease: not on every platform; resolved at run time. */
-static int32_t objc2_na_ATSFontFamilyIteratorRelease(void **io_iterator) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_ATSFontFamilyIteratorRelease(void *io_iterator) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_ATSFontFamilyIteratorRelease;
-#define ATSFontFamilyIteratorRelease ((int32_t (*)(void **io_iterator))objc2_weak_symbol(&objc2_wk_ATSFontFamilyIteratorRelease, "ATSFontFamilyIteratorRelease", (void *)objc2_na_ATSFontFamilyIteratorRelease))
+#define ATSFontFamilyIteratorRelease ((int32_t (*)(void *io_iterator))objc2_weak_symbol(&objc2_wk_ATSFontFamilyIteratorRelease, "ATSFontFamilyIteratorRelease", (void *)objc2_na_ATSFontFamilyIteratorRelease))
 ///|
 /* ATSFontFamilyIteratorReset: not on every platform; resolved at run time. */
 static int32_t objc2_na_ATSFontFamilyIteratorReset(int32_t i_context, void *i_filter, void *i_ref_con, int32_t i_options, void **io_iterator) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -247,9 +247,9 @@ static void *objc2_wk_ATSFontIteratorCreate;
 #define ATSFontIteratorCreate ((int32_t (*)(int32_t i_context, void *i_filter, void *i_ref_con, int32_t i_options, void **io_iterator))objc2_weak_symbol(&objc2_wk_ATSFontIteratorCreate, "ATSFontIteratorCreate", (void *)objc2_na_ATSFontIteratorCreate))
 ///|
 /* ATSFontIteratorRelease: not on every platform; resolved at run time. */
-static int32_t objc2_na_ATSFontIteratorRelease(void **io_iterator) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_ATSFontIteratorRelease(void *io_iterator) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_ATSFontIteratorRelease;
-#define ATSFontIteratorRelease ((int32_t (*)(void **io_iterator))objc2_weak_symbol(&objc2_wk_ATSFontIteratorRelease, "ATSFontIteratorRelease", (void *)objc2_na_ATSFontIteratorRelease))
+#define ATSFontIteratorRelease ((int32_t (*)(void *io_iterator))objc2_weak_symbol(&objc2_wk_ATSFontIteratorRelease, "ATSFontIteratorRelease", (void *)objc2_na_ATSFontIteratorRelease))
 ///|
 /* ATSFontIteratorReset: not on every platform; resolved at run time. */
 static int32_t objc2_na_ATSFontIteratorReset(int32_t i_context, void *i_filter, void *i_ref_con, int32_t i_options, void **io_iterator) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -2123,14 +2123,8 @@ void *objc2_ATSFontFamilyIteratorCreate(int32_t i_context, void *i_filter, void 
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_ATSFontFamilyIteratorRelease(void) {
-  void *io_iterator = 0;
-  int32_t os_status = ATSFontFamilyIteratorRelease(&io_iterator);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return io_iterator;
+int32_t objc2_ATSFontFamilyIteratorRelease(void *io_iterator) {
+  return ATSFontFamilyIteratorRelease((void *)&io_iterator);
 }
 
 ///|
@@ -2195,14 +2189,8 @@ void *objc2_ATSFontIteratorCreate(int32_t i_context, void *i_filter, void *i_ref
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_ATSFontIteratorRelease(void) {
-  void *io_iterator = 0;
-  int32_t os_status = ATSFontIteratorRelease(&io_iterator);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return io_iterator;
+int32_t objc2_ATSFontIteratorRelease(void *io_iterator) {
+  return ATSFontIteratorRelease((void *)&io_iterator);
 }
 
 ///|

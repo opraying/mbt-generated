@@ -2,6 +2,7 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 pub const FF_INFINITE : Int64 = 4294967295L
 
 ///|
@@ -83,203 +84,206 @@ pub const FFERR_EFFECTTYPENOTSUPPORTED : Int64 = 2147746566L
 pub const FFERR_DEVICERELEASED : Int64 = 2147746567L
 
 ///|
-pub const FFEFF_CARTESIAN : UInt = 16U
+pub const FFEFF_CARTESIAN : UInt32 = 16U
 
 ///|
-pub const FFEFF_POLAR : UInt = 32U
+pub const FFEFF_POLAR : UInt32 = 32U
 
 ///|
-pub const FFEFF_SPHERICAL : UInt = 64U
+pub const FFEFF_SPHERICAL : UInt32 = 64U
 
 ///|
-pub const FFEP_DURATION : UInt = 1U
+pub const FFEP_DURATION : UInt32 = 1U
 
 ///|
-pub const FFEP_SAMPLEPERIOD : UInt = 2U
+pub const FFEP_SAMPLEPERIOD : UInt32 = 2U
 
 ///|
-pub const FFEP_GAIN : UInt = 4U
+pub const FFEP_GAIN : UInt32 = 4U
 
 ///|
-pub const FFEP_TRIGGERBUTTON : UInt = 8U
+pub const FFEP_TRIGGERBUTTON : UInt32 = 8U
 
 ///|
-pub const FFEP_TRIGGERREPEATINTERVAL : UInt = 16U
+pub const FFEP_TRIGGERREPEATINTERVAL : UInt32 = 16U
 
 ///|
-pub const FFEP_AXES : UInt = 32U
+pub const FFEP_AXES : UInt32 = 32U
 
 ///|
-pub const FFEP_DIRECTION : UInt = 64U
+pub const FFEP_DIRECTION : UInt32 = 64U
 
 ///|
-pub const FFEP_ENVELOPE : UInt = 128U
+pub const FFEP_ENVELOPE : UInt32 = 128U
 
 ///|
-pub const FFEP_TYPESPECIFICPARAMS : UInt = 256U
+pub const FFEP_TYPESPECIFICPARAMS : UInt32 = 256U
 
 ///|
-pub const FFEP_STARTDELAY : UInt = 512U
+pub const FFEP_STARTDELAY : UInt32 = 512U
 
 ///|
-pub const FFEP_ALLPARAMS : UInt = 1023U
+pub const FFEP_ALLPARAMS : UInt32 = 1023U
 
 ///|
-pub const FFEP_START : UInt = 536870912U
+pub const FFEP_START : UInt32 = 536870912U
 
 ///|
-pub const FFEP_NORESTART : UInt = 1073741824U
+pub const FFEP_NORESTART : UInt32 = 1073741824U
 
 ///|
-pub const FFEP_NODOWNLOAD : UInt = 2147483648U
+pub const FFEP_NODOWNLOAD : UInt32 = 2147483648U
 
 ///|
-pub const FFEB_NOTRIGGER : UInt = 4294967295U
+pub const FFEB_NOTRIGGER : UInt32 = 4294967295U
 
 ///|
-pub const FFES_SOLO : UInt = 1U
+pub const FFES_SOLO : UInt32 = 1U
 
 ///|
-pub const FFES_NODOWNLOAD : UInt = 2147483648U
+pub const FFES_NODOWNLOAD : UInt32 = 2147483648U
 
 ///|
-pub const FFEGES_NOTPLAYING : UInt = 0U
+pub const FFEGES_NOTPLAYING : UInt32 = 0U
 
 ///|
-pub const FFEGES_PLAYING : UInt = 1U
+pub const FFEGES_PLAYING : UInt32 = 1U
 
 ///|
-pub const FFEGES_EMULATED : UInt = 2U
+pub const FFEGES_EMULATED : UInt32 = 2U
 
 ///|
-pub const FFSFFC_RESET : UInt = 1U
+pub const FFSFFC_RESET : UInt32 = 1U
 
 ///|
-pub const FFSFFC_STOPALL : UInt = 2U
+pub const FFSFFC_STOPALL : UInt32 = 2U
 
 ///|
-pub const FFSFFC_PAUSE : UInt = 4U
+pub const FFSFFC_PAUSE : UInt32 = 4U
 
 ///|
-pub const FFSFFC_CONTINUE : UInt = 8U
+pub const FFSFFC_CONTINUE : UInt32 = 8U
 
 ///|
-pub const FFSFFC_SETACTUATORSON : UInt = 16U
+pub const FFSFFC_SETACTUATORSON : UInt32 = 16U
 
 ///|
-pub const FFSFFC_SETACTUATORSOFF : UInt = 32U
+pub const FFSFFC_SETACTUATORSOFF : UInt32 = 32U
 
 ///|
-pub const FFGFFS_EMPTY : UInt = 1U
+pub const FFGFFS_EMPTY : UInt32 = 1U
 
 ///|
-pub const FFGFFS_STOPPED : UInt = 2U
+pub const FFGFFS_STOPPED : UInt32 = 2U
 
 ///|
-pub const FFGFFS_PAUSED : UInt = 4U
+pub const FFGFFS_PAUSED : UInt32 = 4U
 
 ///|
-pub const FFGFFS_ACTUATORSON : UInt = 16U
+pub const FFGFFS_ACTUATORSON : UInt32 = 16U
 
 ///|
-pub const FFGFFS_ACTUATORSOFF : UInt = 32U
+pub const FFGFFS_ACTUATORSOFF : UInt32 = 32U
 
 ///|
-pub const FFGFFS_POWERON : UInt = 64U
+pub const FFGFFS_POWERON : UInt32 = 64U
 
 ///|
-pub const FFGFFS_POWEROFF : UInt = 128U
+pub const FFGFFS_POWEROFF : UInt32 = 128U
 
 ///|
-pub const FFGFFS_SAFETYSWITCHON : UInt = 256U
+pub const FFGFFS_SAFETYSWITCHON : UInt32 = 256U
 
 ///|
-pub const FFGFFS_SAFETYSWITCHOFF : UInt = 512U
+pub const FFGFFS_SAFETYSWITCHOFF : UInt32 = 512U
 
 ///|
-pub const FFGFFS_USERFFSWITCHON : UInt = 1024U
+pub const FFGFFS_USERFFSWITCHON : UInt32 = 1024U
 
 ///|
-pub const FFGFFS_USERFFSWITCHOFF : UInt = 2048U
+pub const FFGFFS_USERFFSWITCHOFF : UInt32 = 2048U
 
 ///|
-pub const FFGFFS_DEVICELOST : UInt = 2147483648U
+pub const FFGFFS_DEVICELOST : UInt32 = 2147483648U
 
 ///|
-pub const FFPROP_FFGAIN : UInt = 1U
+pub const FFPROP_FFGAIN : UInt32 = 1U
 
 ///|
-pub const FFPROP_AUTOCENTER : UInt = 3U
+pub const FFPROP_AUTOCENTER : UInt32 = 3U
 
 ///|
-pub const FFSCL_EXCLUSIVE : UInt = 1U
+pub const FFSCL_EXCLUSIVE : UInt32 = 1U
 
 ///|
-pub const FFSCL_NONEXCLUSIVE : UInt = 2U
+pub const FFSCL_NONEXCLUSIVE : UInt32 = 2U
 
 ///|
-pub const FFSCL_FOREGROUND : UInt = 4U
+pub const FFSCL_FOREGROUND : UInt32 = 4U
 
 ///|
-pub const FFSCL_BACKGROUND : UInt = 8U
+pub const FFSCL_BACKGROUND : UInt32 = 8U
 
 ///|
-pub const FFCAP_ET_CONSTANTFORCE : UInt = 1U
+pub const FFCAP_ET_CONSTANTFORCE : UInt32 = 1U
 
 ///|
-pub const FFCAP_ET_RAMPFORCE : UInt = 2U
+pub const FFCAP_ET_RAMPFORCE : UInt32 = 2U
 
 ///|
-pub const FFCAP_ET_SQUARE : UInt = 4U
+pub const FFCAP_ET_SQUARE : UInt32 = 4U
 
 ///|
-pub const FFCAP_ET_SINE : UInt = 8U
+pub const FFCAP_ET_SINE : UInt32 = 8U
 
 ///|
-pub const FFCAP_ET_TRIANGLE : UInt = 16U
+pub const FFCAP_ET_TRIANGLE : UInt32 = 16U
 
 ///|
-pub const FFCAP_ET_SAWTOOTHUP : UInt = 32U
+pub const FFCAP_ET_SAWTOOTHUP : UInt32 = 32U
 
 ///|
-pub const FFCAP_ET_SAWTOOTHDOWN : UInt = 64U
+pub const FFCAP_ET_SAWTOOTHDOWN : UInt32 = 64U
 
 ///|
-pub const FFCAP_ET_SPRING : UInt = 128U
+pub const FFCAP_ET_SPRING : UInt32 = 128U
 
 ///|
-pub const FFCAP_ET_DAMPER : UInt = 256U
+pub const FFCAP_ET_DAMPER : UInt32 = 256U
 
 ///|
-pub const FFCAP_ET_INERTIA : UInt = 512U
+pub const FFCAP_ET_INERTIA : UInt32 = 512U
 
 ///|
-pub const FFCAP_ET_FRICTION : UInt = 1024U
+pub const FFCAP_ET_FRICTION : UInt32 = 1024U
 
 ///|
-pub const FFCAP_ET_CUSTOMFORCE : UInt = 2048U
+pub const FFCAP_ET_CUSTOMFORCE : UInt32 = 2048U
 
 ///|
-pub const FFCAP_ST_KINESTHETIC : UInt = 1U
+pub const FFCAP_ST_KINESTHETIC : UInt32 = 1U
 
 ///|
-pub const FFCAP_ST_VIBRATION : UInt = 2U
+pub const FFCAP_ST_VIBRATION : UInt32 = 2U
 
 ///|
-pub let kFFAPIMajorRev : UInt = 1U
+pub let kFFAPIMajorRev : UInt32 = 1U
 
 ///|
-pub let kFFAPIMinorAndBugRev : UInt = 0U
+pub let kFFAPIMinorAndBugRev : UInt32 = 0U
 
 ///|
-pub let kFFAPIStage : UInt = 128U
+pub let kFFAPIStage : UInt32 = 128U
 
 ///|
-pub let kFFAPINonRelRev : UInt = 0U
+pub let kFFAPINonRelRev : UInt32 = 0U
 
 ///|
-extern "C" fn objc2_ffi_ff_create_device(hid_device : Int32) -> FFDeviceObjectReference = "objc2_FFCreateDevice"
+extern "C" fn objc2_ffi_ff_create_device(
+  hid_device : Int32,
+) -> FFDeviceObjectReference = "objc2_FFCreateDevice"
 
+///|
 /// Creates a new API device object from an OS object in preparation to use the device for force feedback.
 ///
 /// Parameters:
@@ -304,7 +308,9 @@ extern "C" fn objc2_ffi_ff_create_device(hid_device : Int32) -> FFDeviceObjectRe
 /// <br>
 ///
 /// When you are finished with the device, FFReleaseDevice must be called on the reference received in this function to dispose of the API device object.
-pub fn ff_create_device(hid_device : UInt) -> FFDeviceObjectReference raise @Objc2Runtime.CocoaError {
+pub fn ff_create_device(
+  hid_device : UInt32,
+) -> FFDeviceObjectReference raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ff_create_device", b"FFCreateDevice")
   objc2_ffi_ff_create_device(hid_device.reinterpret_as_int())
 }
@@ -329,11 +335,14 @@ pub fn ff_create_device(hid_device : UInt) -> FFDeviceObjectReference raise @Obj
 ///
 /// <br>
 #borrow(device_reference)
-pub extern "C" fn ff_release_device(device_reference : FFDeviceObjectReference) -> Int32 = "objc2_FFReleaseDevice"
+pub extern "C" fn ff_release_device(
+  device_reference : FFDeviceObjectReference,
+) -> Int32 = "objc2_FFReleaseDevice"
 
 ///|
 extern "C" fn objc2_ffi_ff_is_force_feedback(hid_device : Int32) -> Int32 = "objc2_FFIsForceFeedback"
 
+///|
 /// Used to determine if a particular device provided by HID Manager is a force feedback device.
 ///
 /// Parameters:
@@ -342,7 +351,9 @@ extern "C" fn objc2_ffi_ff_is_force_feedback(hid_device : Int32) -> Int32 = "obj
 /// Returns: If the method succeeds, and the device supports FF, the return value is FF_OK. If the method succeeds, and the device does not support FF, the return value is FFERR_NOINTERFACE. If the method fails, the return value is FFERR_INVALIDPARAM
 ///
 /// When you are finished with the device, FFReleaseDevice must be called on the reference received in this function to dispose of the API device object.
-pub fn ff_is_force_feedback(hid_device : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn ff_is_force_feedback(
+  hid_device : UInt32,
+) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ff_is_force_feedback", b"FFIsForceFeedback")
   objc2_ffi_ff_is_force_feedback(hid_device.reinterpret_as_int())
 }
@@ -389,7 +400,11 @@ pub fn ff_is_force_feedback(hid_device : UInt) -> Int32 raise @Objc2Runtime.Coco
 /// - `pEffectDefinition`: Pointer to FFEFFECT structure that provides parameters for the created effect. This parameter is optional. If it is NULL, the effect object is created without parameters. The application must then call the FFEffectSetParameters function to set the parameters of the effect before it can download the effect.
 /// …
 #borrow(device_reference, uuid_ref, p_effect_definition)
-pub extern "C" fn ff_device_create_effect(device_reference : FFDeviceObjectReference, uuid_ref : @CoreFoundation.CFUUID, p_effect_definition : @Objc2Runtime.Ptr) -> FFEffectObjectReference = "objc2_FFDeviceCreateEffect"
+pub extern "C" fn ff_device_create_effect(
+  device_reference : FFDeviceObjectReference,
+  uuid_ref : @CoreFoundation.CFUUID,
+  p_effect_definition : @Objc2Runtime.Ptr,
+) -> FFEffectObjectReference = "objc2_FFDeviceCreateEffect"
 
 ///|
 /// Disposes of an API effect object created with FFDeviceCreateEffect.
@@ -415,7 +430,10 @@ pub extern "C" fn ff_device_create_effect(device_reference : FFDeviceObjectRefer
 ///
 /// <br>
 #borrow(device_reference, effect_reference)
-pub extern "C" fn ff_device_release_effect(device_reference : FFDeviceObjectReference, effect_reference : FFEffectObjectReference) -> Int32 = "objc2_FFDeviceReleaseEffect"
+pub extern "C" fn ff_device_release_effect(
+  device_reference : FFDeviceObjectReference,
+  effect_reference : FFEffectObjectReference,
+) -> Int32 = "objc2_FFDeviceReleaseEffect"
 
 ///|
 /// Sends a hardware-specific command to the device.
@@ -437,12 +455,19 @@ pub extern "C" fn ff_device_release_effect(device_reference : FFDeviceObjectRefe
 ///
 /// Because each driver implements different escapes, it is the application's responsibility to ensure that it is sending the escape to the correct driver.
 #borrow(device_reference, p_ff_effect_escape)
-pub extern "C" fn ff_device_escape(device_reference : FFDeviceObjectReference, p_ff_effect_escape : @Objc2Runtime.Ptr) -> Int32 = "objc2_FFDeviceEscape"
+pub extern "C" fn ff_device_escape(
+  device_reference : FFDeviceObjectReference,
+  p_ff_effect_escape : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_FFDeviceEscape"
 
 ///|
 #borrow(device_reference, p_ff_state)
-extern "C" fn objc2_ffi_ff_device_get_force_feedback_state(device_reference : FFDeviceObjectReference, p_ff_state : Bytes) -> Int32 = "objc2_FFDeviceGetForceFeedbackState"
+extern "C" fn objc2_ffi_ff_device_get_force_feedback_state(
+  device_reference : FFDeviceObjectReference,
+  p_ff_state : Bytes,
+) -> Int32 = "objc2_FFDeviceGetForceFeedbackState"
 
+///|
 /// Retrieves the state of the device's force feedback system.
 ///
 /// Parameters:
@@ -484,17 +509,28 @@ extern "C" fn objc2_ffi_ff_device_get_force_feedback_state(device_reference : FF
 ///
 /// <br>
 /// …
-pub fn ff_device_get_force_feedback_state(device_reference : FFDeviceObjectReference, p_ff_state : Ref[UInt]) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ff_device_get_force_feedback_state", b"FFDeviceGetForceFeedbackState")
+pub fn ff_device_get_force_feedback_state(
+  device_reference : FFDeviceObjectReference,
+  p_ff_state : Ref[UInt32],
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ff_device_get_force_feedback_state", b"FFDeviceGetForceFeedbackState",
+  )
   let objc2_p_ff_state_buf = @Objc2Runtime.ref_u32_buf(p_ff_state)
   defer @Objc2Runtime.ref_u32_back(objc2_p_ff_state_buf, p_ff_state)
-  objc2_ffi_ff_device_get_force_feedback_state(device_reference, objc2_p_ff_state_buf)
+  objc2_ffi_ff_device_get_force_feedback_state(
+    device_reference, objc2_p_ff_state_buf,
+  )
 }
 
 ///|
 #borrow(device_reference)
-extern "C" fn objc2_ffi_ff_device_send_force_feedback_command(device_reference : FFDeviceObjectReference, flags : Int32) -> Int32 = "objc2_FFDeviceSendForceFeedbackCommand"
+extern "C" fn objc2_ffi_ff_device_send_force_feedback_command(
+  device_reference : FFDeviceObjectReference,
+  flags : Int32,
+) -> Int32 = "objc2_FFDeviceSendForceFeedbackCommand"
 
+///|
 /// Sends a command to the device's force feedback system.
 ///
 /// Parameters:
@@ -536,15 +572,28 @@ extern "C" fn objc2_ffi_ff_device_send_force_feedback_command(device_reference :
 ///
 /// <br>
 /// …
-pub fn ff_device_send_force_feedback_command(device_reference : FFDeviceObjectReference, flags : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ff_device_send_force_feedback_command", b"FFDeviceSendForceFeedbackCommand")
-  objc2_ffi_ff_device_send_force_feedback_command(device_reference, flags.reinterpret_as_int())
+pub fn ff_device_send_force_feedback_command(
+  device_reference : FFDeviceObjectReference,
+  flags : UInt32,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ff_device_send_force_feedback_command", b"FFDeviceSendForceFeedbackCommand",
+  )
+  objc2_ffi_ff_device_send_force_feedback_command(
+    device_reference,
+    flags.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(device_reference, p_value)
-extern "C" fn objc2_ffi_ff_device_set_force_feedback_property(device_reference : FFDeviceObjectReference, property : Int32, p_value : Bytes) -> Int32 = "objc2_FFDeviceSetForceFeedbackProperty"
+extern "C" fn objc2_ffi_ff_device_set_force_feedback_property(
+  device_reference : FFDeviceObjectReference,
+  property : Int32,
+  p_value : Bytes,
+) -> Int32 = "objc2_FFDeviceSetForceFeedbackProperty"
 
+///|
 /// Retrieves the device's force feedback capabilities.
 ///
 /// Parameters:
@@ -585,15 +634,31 @@ extern "C" fn objc2_ffi_ff_device_set_force_feedback_property(device_reference :
 ///
 /// <br>  FFERR_INVALIDPARAM
 /// …
-pub fn ff_device_set_force_feedback_property(device_reference : FFDeviceObjectReference, property : UInt, p_value : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ff_device_set_force_feedback_property", b"FFDeviceSetForceFeedbackProperty")
-  objc2_ffi_ff_device_set_force_feedback_property(device_reference, property.reinterpret_as_int(), p_value)
+pub fn ff_device_set_force_feedback_property(
+  device_reference : FFDeviceObjectReference,
+  property : UInt32,
+  p_value : Bytes,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ff_device_set_force_feedback_property", b"FFDeviceSetForceFeedbackProperty",
+  )
+  objc2_ffi_ff_device_set_force_feedback_property(
+    device_reference,
+    property.reinterpret_as_int(),
+    p_value,
+  )
 }
 
 ///|
 #borrow(device_reference, p_value)
-extern "C" fn objc2_ffi_ff_device_get_force_feedback_property(device_reference : FFDeviceObjectReference, property : Int32, p_value : Bytes, value_size : Int64) -> Int32 = "objc2_FFDeviceGetForceFeedbackProperty"
+extern "C" fn objc2_ffi_ff_device_get_force_feedback_property(
+  device_reference : FFDeviceObjectReference,
+  property : Int32,
+  p_value : Bytes,
+  value_size : Int64,
+) -> Int32 = "objc2_FFDeviceGetForceFeedbackProperty"
 
+///|
 /// Gets properties that define the device behavior.
 ///
 /// Parameters:
@@ -623,19 +688,46 @@ extern "C" fn objc2_ffi_ff_device_get_force_feedback_property(device_reference :
 /// <br>  FFERR_INVALIDPARAM
 ///
 /// <br>
-pub fn ff_device_get_force_feedback_property(device_reference : FFDeviceObjectReference, property : UInt, p_value : Bytes, value_size : UInt64) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ff_device_get_force_feedback_property", b"FFDeviceGetForceFeedbackProperty")
-  objc2_ffi_ff_device_get_force_feedback_property(device_reference, property.reinterpret_as_int(), p_value, value_size.reinterpret_as_int64())
+pub fn ff_device_get_force_feedback_property(
+  device_reference : FFDeviceObjectReference,
+  property : UInt32,
+  p_value : Bytes,
+  value_size : UInt64,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ff_device_get_force_feedback_property", b"FFDeviceGetForceFeedbackProperty",
+  )
+  objc2_ffi_ff_device_get_force_feedback_property(
+    device_reference,
+    property.reinterpret_as_int(),
+    p_value,
+    value_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(device_reference, task_identifier)
-extern "C" fn objc2_ffi_ff_device_set_cooperative_level(device_reference : FFDeviceObjectReference, task_identifier : @Objc2Runtime.Ptr, flags : Int32) -> Int32 = "objc2_FFDeviceSetCooperativeLevel"
+extern "C" fn objc2_ffi_ff_device_set_cooperative_level(
+  device_reference : FFDeviceObjectReference,
+  task_identifier : @Objc2Runtime.Ptr,
+  flags : Int32,
+) -> Int32 = "objc2_FFDeviceSetCooperativeLevel"
 
+///|
 /// Function is unimplemented in version 1.0 of this API
-pub fn ff_device_set_cooperative_level(device_reference : FFDeviceObjectReference, task_identifier : @Objc2Runtime.Ptr, flags : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ff_device_set_cooperative_level", b"FFDeviceSetCooperativeLevel")
-  objc2_ffi_ff_device_set_cooperative_level(device_reference, task_identifier, flags.reinterpret_as_int())
+pub fn ff_device_set_cooperative_level(
+  device_reference : FFDeviceObjectReference,
+  task_identifier : @Objc2Runtime.Ptr,
+  flags : UInt32,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ff_device_set_cooperative_level", b"FFDeviceSetCooperativeLevel",
+  )
+  objc2_ffi_ff_device_set_cooperative_level(
+    device_reference,
+    task_identifier,
+    flags.reinterpret_as_int(),
+  )
 }
 
 ///|
@@ -654,7 +746,10 @@ pub fn ff_device_set_cooperative_level(device_reference : FFDeviceObjectReferenc
 ///
 /// <br>
 #borrow(device_reference, p_ff_capabilities)
-pub extern "C" fn ff_device_get_force_feedback_capabilities(device_reference : FFDeviceObjectReference, p_ff_capabilities : @Objc2Runtime.Ptr) -> Int32 = "objc2_FFDeviceGetForceFeedbackCapabilities"
+pub extern "C" fn ff_device_get_force_feedback_capabilities(
+  device_reference : FFDeviceObjectReference,
+  p_ff_capabilities : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_FFDeviceGetForceFeedbackCapabilities"
 
 ///|
 /// Places the effect on the device. If the effect is already on the device, the existing effect is updated to match the values set by the FFEffectSetParameters method.
@@ -686,7 +781,9 @@ pub extern "C" fn ff_device_get_force_feedback_capabilities(device_reference : F
 ///
 /// It is valid to update an effect while it is playing. The semantics of such an operation are explained in the reference for FFEffectSetParameters.
 #borrow(effect_reference)
-pub extern "C" fn ff_effect_download(effect_reference : FFEffectObjectReference) -> Int32 = "objc2_FFEffectDownload"
+pub extern "C" fn ff_effect_download(
+  effect_reference : FFEffectObjectReference,
+) -> Int32 = "objc2_FFEffectDownload"
 
 ///|
 /// Sends a hardware-specific command to the driver.
@@ -714,7 +811,10 @@ pub extern "C" fn ff_effect_download(effect_reference : FFEffectObjectReference)
 ///
 /// Because each driver implements different escapes, it is the application's responsibility to ensure that it is sending the escape to the correct driver.
 #borrow(effect_reference, p_ff_effect_escape)
-pub extern "C" fn ff_effect_escape(effect_reference : FFEffectObjectReference, p_ff_effect_escape : @Objc2Runtime.Ptr) -> Int32 = "objc2_FFEffectEscape"
+pub extern "C" fn ff_effect_escape(
+  effect_reference : FFEffectObjectReference,
+  p_ff_effect_escape : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_FFEffectEscape"
 
 ///|
 /// Sends a hardware-specific command to the driver.
@@ -748,12 +848,20 @@ pub extern "C" fn ff_effect_escape(effect_reference : FFEffectObjectReference, p
 ///
 /// <br>
 #borrow(effect_reference, p_flags)
-pub extern "C" fn ff_effect_get_effect_status(effect_reference : FFEffectObjectReference, p_flags : Bytes) -> Int32 = "objc2_FFEffectGetEffectStatus"
+pub extern "C" fn ff_effect_get_effect_status(
+  effect_reference : FFEffectObjectReference,
+  p_flags : Bytes,
+) -> Int32 = "objc2_FFEffectGetEffectStatus"
 
 ///|
 #borrow(effect_reference, p_ff_effect)
-extern "C" fn objc2_ffi_ff_effect_get_parameters(effect_reference : FFEffectObjectReference, p_ff_effect : @Objc2Runtime.Ptr, flags : Int32) -> Int32 = "objc2_FFEffectGetParameters"
+extern "C" fn objc2_ffi_ff_effect_get_parameters(
+  effect_reference : FFEffectObjectReference,
+  p_ff_effect : @Objc2Runtime.Ptr,
+  flags : Int32,
+) -> Int32 = "objc2_FFEffectGetParameters"
 
+///|
 /// Retrieves information about an effect.
 ///
 /// Parameters:
@@ -795,15 +903,30 @@ extern "C" fn objc2_ffi_ff_effect_get_parameters(effect_reference : FFEffectObje
 ///
 /// <br>  The lpEnvelope member points to a FFENVELOPE structure that should receive data. If the effect does not have an envelope associated with it, the lpEnvelope member is set to NULL.
 /// …
-pub fn ff_effect_get_parameters(effect_reference : FFEffectObjectReference, p_ff_effect : @Objc2Runtime.Ptr, flags : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ff_effect_get_parameters", b"FFEffectGetParameters")
-  objc2_ffi_ff_effect_get_parameters(effect_reference, p_ff_effect, flags.reinterpret_as_int())
+pub fn ff_effect_get_parameters(
+  effect_reference : FFEffectObjectReference,
+  p_ff_effect : @Objc2Runtime.Ptr,
+  flags : UInt32,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ff_effect_get_parameters", b"FFEffectGetParameters",
+  )
+  objc2_ffi_ff_effect_get_parameters(
+    effect_reference,
+    p_ff_effect,
+    flags.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(effect_reference, p_ff_effect)
-extern "C" fn objc2_ffi_ff_effect_set_parameters(effect_reference : FFEffectObjectReference, p_ff_effect : @Objc2Runtime.Ptr, flags : Int32) -> Int32 = "objc2_FFEffectSetParameters"
+extern "C" fn objc2_ffi_ff_effect_set_parameters(
+  effect_reference : FFEffectObjectReference,
+  p_ff_effect : @Objc2Runtime.Ptr,
+  flags : Int32,
+) -> Int32 = "objc2_FFEffectSetParameters"
 
+///|
 /// Sets the characteristics of an effect.
 ///
 /// Parameters:
@@ -845,15 +968,30 @@ extern "C" fn objc2_ffi_ff_effect_set_parameters(effect_reference : FFEffectObje
 ///
 /// <br>
 /// …
-pub fn ff_effect_set_parameters(effect_reference : FFEffectObjectReference, p_ff_effect : @Objc2Runtime.Ptr, flags : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ff_effect_set_parameters", b"FFEffectSetParameters")
-  objc2_ffi_ff_effect_set_parameters(effect_reference, p_ff_effect, flags.reinterpret_as_int())
+pub fn ff_effect_set_parameters(
+  effect_reference : FFEffectObjectReference,
+  p_ff_effect : @Objc2Runtime.Ptr,
+  flags : UInt32,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ff_effect_set_parameters", b"FFEffectSetParameters",
+  )
+  objc2_ffi_ff_effect_set_parameters(
+    effect_reference,
+    p_ff_effect,
+    flags.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(effect_reference)
-extern "C" fn objc2_ffi_ff_effect_start(effect_reference : FFEffectObjectReference, iterations : Int32, flags : Int32) -> Int32 = "objc2_FFEffectStart"
+extern "C" fn objc2_ffi_ff_effect_start(
+  effect_reference : FFEffectObjectReference,
+  iterations : Int32,
+  flags : Int32,
+) -> Int32 = "objc2_FFEffectStart"
 
+///|
 /// Begins playing an effect. If the effect is already playing, it is restarted from the beginning. If the effect has not been downloaded or has been modified since its last download, it is downloaded before being started. This default behavior can be suppressed by passing the FFES_NODOWNLOAD flag.
 ///
 /// Parameters:
@@ -894,9 +1032,17 @@ extern "C" fn objc2_ffi_ff_effect_start(effect_reference : FFEffectObjectReferen
 ///
 /// <br>  FFERR_INTERNAL
 /// …
-pub fn ff_effect_start(effect_reference : FFEffectObjectReference, iterations : UInt, flags : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn ff_effect_start(
+  effect_reference : FFEffectObjectReference,
+  iterations : UInt32,
+  flags : UInt32,
+) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ff_effect_start", b"FFEffectStart")
-  objc2_ffi_ff_effect_start(effect_reference, iterations.reinterpret_as_int(), flags.reinterpret_as_int())
+  objc2_ffi_ff_effect_start(
+    effect_reference,
+    iterations.reinterpret_as_int(),
+    flags.reinterpret_as_int(),
+  )
 }
 
 ///|
@@ -921,7 +1067,9 @@ pub fn ff_effect_start(effect_reference : FFEffectObjectReference, iterations : 
 ///
 /// <br>
 #borrow(effect_reference)
-pub extern "C" fn ff_effect_stop(effect_reference : FFEffectObjectReference) -> Int32 = "objc2_FFEffectStop"
+pub extern "C" fn ff_effect_stop(
+  effect_reference : FFEffectObjectReference,
+) -> Int32 = "objc2_FFEffectStop"
 
 ///|
 /// Removes the effect from the device. If the effect is playing, it is automatically stopped before it is unloaded.
@@ -945,7 +1093,9 @@ pub extern "C" fn ff_effect_stop(effect_reference : FFEffectObjectReference) -> 
 ///
 /// <br>
 #borrow(effect_reference)
-pub extern "C" fn ff_effect_unload(effect_reference : FFEffectObjectReference) -> Int32 = "objc2_FFEffectUnload"
+pub extern "C" fn ff_effect_unload(
+  effect_reference : FFEffectObjectReference,
+) -> Int32 = "objc2_FFEffectUnload"
 
 ///|
 /// Whether `ff_create_device` is available on the running OS.

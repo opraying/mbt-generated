@@ -3599,9 +3599,9 @@ static void *objc2_wk_UCCompareText;
 #define UCCompareText ((int32_t (*)(void *collator_ref, void *text1_ptr, int64_t text1_length, void *text2_ptr, int64_t text2_length, void *equivalent, void *order))objc2_weak_symbol(&objc2_wk_UCCompareText, "UCCompareText", (void *)objc2_na_UCCompareText))
 ///|
 /* UCDisposeCollator: not on every platform; resolved at run time. */
-static int32_t objc2_na_UCDisposeCollator(void **collator_ref) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_UCDisposeCollator(void *collator_ref) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_UCDisposeCollator;
-#define UCDisposeCollator ((int32_t (*)(void **collator_ref))objc2_weak_symbol(&objc2_wk_UCDisposeCollator, "UCDisposeCollator", (void *)objc2_na_UCDisposeCollator))
+#define UCDisposeCollator ((int32_t (*)(void *collator_ref))objc2_weak_symbol(&objc2_wk_UCDisposeCollator, "UCDisposeCollator", (void *)objc2_na_UCDisposeCollator))
 ///|
 /* UCCompareTextDefault: not on every platform; resolved at run time. */
 static int32_t objc2_na_UCCompareTextDefault(int32_t options, void *text1_ptr, int64_t text1_length, void *text2_ptr, int64_t text2_length, void *equivalent, void *order) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -3624,9 +3624,9 @@ static void *objc2_wk_UCFindTextBreak;
 #define UCFindTextBreak ((int32_t (*)(void *break_ref, int32_t break_type, int32_t options, void *text_ptr, int64_t text_length, int64_t start_offset, void *break_offset))objc2_weak_symbol(&objc2_wk_UCFindTextBreak, "UCFindTextBreak", (void *)objc2_na_UCFindTextBreak))
 ///|
 /* UCDisposeTextBreakLocator: not on every platform; resolved at run time. */
-static int32_t objc2_na_UCDisposeTextBreakLocator(void **break_ref) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_UCDisposeTextBreakLocator(void *break_ref) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_UCDisposeTextBreakLocator;
-#define UCDisposeTextBreakLocator ((int32_t (*)(void **break_ref))objc2_weak_symbol(&objc2_wk_UCDisposeTextBreakLocator, "UCDisposeTextBreakLocator", (void *)objc2_na_UCDisposeTextBreakLocator))
+#define UCDisposeTextBreakLocator ((int32_t (*)(void *break_ref))objc2_weak_symbol(&objc2_wk_UCDisposeTextBreakLocator, "UCDisposeTextBreakLocator", (void *)objc2_na_UCDisposeTextBreakLocator))
 ///|
 /* UCTypeSelectCreateSelector: not on every platform; resolved at run time. */
 static int32_t objc2_na_UCTypeSelectCreateSelector(void *locale, int32_t op_variant, int32_t options, void **new_selector) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -3639,9 +3639,9 @@ static void *objc2_wk_UCTypeSelectFlushSelectorData;
 #define UCTypeSelectFlushSelectorData ((int32_t (*)(void *ref_))objc2_weak_symbol(&objc2_wk_UCTypeSelectFlushSelectorData, "UCTypeSelectFlushSelectorData", (void *)objc2_na_UCTypeSelectFlushSelectorData))
 ///|
 /* UCTypeSelectReleaseSelector: not on every platform; resolved at run time. */
-static int32_t objc2_na_UCTypeSelectReleaseSelector(void **ref_) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_UCTypeSelectReleaseSelector(void *ref_) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_UCTypeSelectReleaseSelector;
-#define UCTypeSelectReleaseSelector ((int32_t (*)(void **ref_))objc2_weak_symbol(&objc2_wk_UCTypeSelectReleaseSelector, "UCTypeSelectReleaseSelector", (void *)objc2_na_UCTypeSelectReleaseSelector))
+#define UCTypeSelectReleaseSelector ((int32_t (*)(void *ref_))objc2_weak_symbol(&objc2_wk_UCTypeSelectReleaseSelector, "UCTypeSelectReleaseSelector", (void *)objc2_na_UCTypeSelectReleaseSelector))
 ///|
 /* UCTypeSelectWouldResetBuffer: not on every platform; resolved at run time. */
 static int32_t objc2_na_UCTypeSelectWouldResetBuffer(void *in_ref, void *in_text, double in_event_time) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -3959,19 +3959,19 @@ static void *objc2_wk_ChangeUnicodeToTextInfo;
 #define ChangeUnicodeToTextInfo ((int32_t (*)(void *io_unicode_to_text_info, void *i_unicode_mapping))objc2_weak_symbol(&objc2_wk_ChangeUnicodeToTextInfo, "ChangeUnicodeToTextInfo", (void *)objc2_na_ChangeUnicodeToTextInfo))
 ///|
 /* DisposeTextToUnicodeInfo: not on every platform; resolved at run time. */
-static int32_t objc2_na_DisposeTextToUnicodeInfo(void **io_text_to_unicode_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_DisposeTextToUnicodeInfo(void *io_text_to_unicode_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_DisposeTextToUnicodeInfo;
-#define DisposeTextToUnicodeInfo ((int32_t (*)(void **io_text_to_unicode_info))objc2_weak_symbol(&objc2_wk_DisposeTextToUnicodeInfo, "DisposeTextToUnicodeInfo", (void *)objc2_na_DisposeTextToUnicodeInfo))
+#define DisposeTextToUnicodeInfo ((int32_t (*)(void *io_text_to_unicode_info))objc2_weak_symbol(&objc2_wk_DisposeTextToUnicodeInfo, "DisposeTextToUnicodeInfo", (void *)objc2_na_DisposeTextToUnicodeInfo))
 ///|
 /* DisposeUnicodeToTextInfo: not on every platform; resolved at run time. */
-static int32_t objc2_na_DisposeUnicodeToTextInfo(void **io_unicode_to_text_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_DisposeUnicodeToTextInfo(void *io_unicode_to_text_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_DisposeUnicodeToTextInfo;
-#define DisposeUnicodeToTextInfo ((int32_t (*)(void **io_unicode_to_text_info))objc2_weak_symbol(&objc2_wk_DisposeUnicodeToTextInfo, "DisposeUnicodeToTextInfo", (void *)objc2_na_DisposeUnicodeToTextInfo))
+#define DisposeUnicodeToTextInfo ((int32_t (*)(void *io_unicode_to_text_info))objc2_weak_symbol(&objc2_wk_DisposeUnicodeToTextInfo, "DisposeUnicodeToTextInfo", (void *)objc2_na_DisposeUnicodeToTextInfo))
 ///|
 /* DisposeUnicodeToTextRunInfo: not on every platform; resolved at run time. */
-static int32_t objc2_na_DisposeUnicodeToTextRunInfo(void **io_unicode_to_text_run_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_DisposeUnicodeToTextRunInfo(void *io_unicode_to_text_run_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_DisposeUnicodeToTextRunInfo;
-#define DisposeUnicodeToTextRunInfo ((int32_t (*)(void **io_unicode_to_text_run_info))objc2_weak_symbol(&objc2_wk_DisposeUnicodeToTextRunInfo, "DisposeUnicodeToTextRunInfo", (void *)objc2_na_DisposeUnicodeToTextRunInfo))
+#define DisposeUnicodeToTextRunInfo ((int32_t (*)(void *io_unicode_to_text_run_info))objc2_weak_symbol(&objc2_wk_DisposeUnicodeToTextRunInfo, "DisposeUnicodeToTextRunInfo", (void *)objc2_na_DisposeUnicodeToTextRunInfo))
 ///|
 /* ConvertFromTextToUnicode: not on every platform; resolved at run time. */
 static int32_t objc2_na_ConvertFromTextToUnicode(void *i_text_to_unicode_info, int64_t i_source_len, void *i_source_str, int32_t i_control_flags, int64_t i_offset_count, void *i_offset_array, void *o_offset_count, void *o_offset_array, int64_t i_output_buf_len, void *o_source_read, void *o_unicode_len, void *o_unicode_str) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -5459,9 +5459,9 @@ static void *objc2_wk_KCMakeAliasFromKCRef;
 #define KCMakeAliasFromKCRef ((int32_t (*)(void *keychain, void **keychain_alias))objc2_weak_symbol(&objc2_wk_KCMakeAliasFromKCRef, "KCMakeAliasFromKCRef", (void *)objc2_na_KCMakeAliasFromKCRef))
 ///|
 /* KCReleaseKeychain: not on every platform; resolved at run time. */
-static int32_t objc2_na_KCReleaseKeychain(void **keychain) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_KCReleaseKeychain(void *keychain) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_KCReleaseKeychain;
-#define KCReleaseKeychain ((int32_t (*)(void **keychain))objc2_weak_symbol(&objc2_wk_KCReleaseKeychain, "KCReleaseKeychain", (void *)objc2_na_KCReleaseKeychain))
+#define KCReleaseKeychain ((int32_t (*)(void *keychain))objc2_weak_symbol(&objc2_wk_KCReleaseKeychain, "KCReleaseKeychain", (void *)objc2_na_KCReleaseKeychain))
 ///|
 /* KCGetDefaultKeychain: not on every platform; resolved at run time. */
 static int32_t objc2_na_KCGetDefaultKeychain(void **keychain) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -5569,9 +5569,9 @@ static void *objc2_wk_KCUpdateItem;
 #define KCUpdateItem ((int32_t (*)(void *item))objc2_weak_symbol(&objc2_wk_KCUpdateItem, "KCUpdateItem", (void *)objc2_na_KCUpdateItem))
 ///|
 /* KCReleaseItem: not on every platform; resolved at run time. */
-static int32_t objc2_na_KCReleaseItem(void **item) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_KCReleaseItem(void *item) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_KCReleaseItem;
-#define KCReleaseItem ((int32_t (*)(void **item))objc2_weak_symbol(&objc2_wk_KCReleaseItem, "KCReleaseItem", (void *)objc2_na_KCReleaseItem))
+#define KCReleaseItem ((int32_t (*)(void *item))objc2_weak_symbol(&objc2_wk_KCReleaseItem, "KCReleaseItem", (void *)objc2_na_KCReleaseItem))
 ///|
 /* KCCopyItem: not on every platform; resolved at run time. */
 static int32_t objc2_na_KCCopyItem(void *item, void *dest_keychain, void **copy) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -5589,9 +5589,9 @@ static void *objc2_wk_KCFindNextItem;
 #define KCFindNextItem ((int32_t (*)(void *search, void **item))objc2_weak_symbol(&objc2_wk_KCFindNextItem, "KCFindNextItem", (void *)objc2_na_KCFindNextItem))
 ///|
 /* KCReleaseSearch: not on every platform; resolved at run time. */
-static int32_t objc2_na_KCReleaseSearch(void **search) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_KCReleaseSearch(void *search) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_KCReleaseSearch;
-#define KCReleaseSearch ((int32_t (*)(void **search))objc2_weak_symbol(&objc2_wk_KCReleaseSearch, "KCReleaseSearch", (void *)objc2_na_KCReleaseSearch))
+#define KCReleaseSearch ((int32_t (*)(void *search))objc2_weak_symbol(&objc2_wk_KCReleaseSearch, "KCReleaseSearch", (void *)objc2_na_KCReleaseSearch))
 ///|
 /* KCDeleteItem: not on every platform; resolved at run time. */
 static int32_t objc2_na_KCDeleteItem(void *item) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -11804,14 +11804,8 @@ int32_t objc2_UCCompareText(void *collator_ref, void *text1_ptr, int64_t text1_l
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_UCDisposeCollator(void) {
-  void *collator_ref = 0;
-  int32_t os_status = UCDisposeCollator(&collator_ref);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return collator_ref;
+int32_t objc2_UCDisposeCollator(void *collator_ref) {
+  return UCDisposeCollator((void *)&collator_ref);
 }
 
 ///|
@@ -11846,14 +11840,8 @@ int32_t objc2_UCFindTextBreak(void *break_ref, int32_t break_type, int32_t optio
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_UCDisposeTextBreakLocator(void) {
-  void *break_ref = 0;
-  int32_t os_status = UCDisposeTextBreakLocator(&break_ref);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return break_ref;
+int32_t objc2_UCDisposeTextBreakLocator(void *break_ref) {
+  return UCDisposeTextBreakLocator((void *)&break_ref);
 }
 
 ///|
@@ -11876,14 +11864,8 @@ int32_t objc2_UCTypeSelectFlushSelectorData(void *ref_) {
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_UCTypeSelectReleaseSelector(void) {
-  void *ref_ = 0;
-  int32_t os_status = UCTypeSelectReleaseSelector(&ref_);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return ref_;
+int32_t objc2_UCTypeSelectReleaseSelector(void *ref_) {
+  return UCTypeSelectReleaseSelector((void *)&ref_);
 }
 
 ///|
@@ -12377,38 +12359,20 @@ int32_t objc2_ChangeUnicodeToTextInfo(void *io_unicode_to_text_info, void *i_uni
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_DisposeTextToUnicodeInfo(void) {
-  void *io_text_to_unicode_info = 0;
-  int32_t os_status = DisposeTextToUnicodeInfo(&io_text_to_unicode_info);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return io_text_to_unicode_info;
+int32_t objc2_DisposeTextToUnicodeInfo(void *io_text_to_unicode_info) {
+  return DisposeTextToUnicodeInfo((void *)&io_text_to_unicode_info);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_DisposeUnicodeToTextInfo(void) {
-  void *io_unicode_to_text_info = 0;
-  int32_t os_status = DisposeUnicodeToTextInfo(&io_unicode_to_text_info);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return io_unicode_to_text_info;
+int32_t objc2_DisposeUnicodeToTextInfo(void *io_unicode_to_text_info) {
+  return DisposeUnicodeToTextInfo((void *)&io_unicode_to_text_info);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_DisposeUnicodeToTextRunInfo(void) {
-  void *io_unicode_to_text_run_info = 0;
-  int32_t os_status = DisposeUnicodeToTextRunInfo(&io_unicode_to_text_run_info);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return io_unicode_to_text_run_info;
+int32_t objc2_DisposeUnicodeToTextRunInfo(void *io_unicode_to_text_run_info) {
+  return DisposeUnicodeToTextRunInfo((void *)&io_unicode_to_text_run_info);
 }
 
 ///|
@@ -14331,14 +14295,8 @@ void *objc2_KCMakeAliasFromKCRef(void *keychain) {
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_KCReleaseKeychain(void) {
-  void *keychain = 0;
-  int32_t os_status = KCReleaseKeychain(&keychain);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return keychain;
+int32_t objc2_KCReleaseKeychain(void *keychain) {
+  return KCReleaseKeychain((void *)&keychain);
 }
 
 ///|
@@ -14517,14 +14475,8 @@ int32_t objc2_KCUpdateItem(void *item) {
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_KCReleaseItem(void) {
-  void *item = 0;
-  int32_t os_status = KCReleaseItem(&item);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return item;
+int32_t objc2_KCReleaseItem(void *item) {
+  return KCReleaseItem((void *)&item);
 }
 
 ///|
@@ -14568,14 +14520,8 @@ void *objc2_KCFindNextItem(void *search) {
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_KCReleaseSearch(void) {
-  void *search = 0;
-  int32_t os_status = KCReleaseSearch(&search);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return search;
+int32_t objc2_KCReleaseSearch(void *search) {
+  return KCReleaseSearch((void *)&search);
 }
 
 ///|

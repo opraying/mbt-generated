@@ -7065,25 +7065,14 @@ pub fn ats_font_family_iterator_create(i_context : ATSFontContext, i_filter : @O
 
 ///|
 /// Docs: https://developer.apple.com/documentation/applicationservices/1563681-atsfontfamilyiteratorrelease
-extern "C" fn objc2_st_ats_font_family_iterator_release() -> ATSFontFamilyIterator = "objc2_ATSFontFamilyIteratorRelease"
+#borrow(io_iterator)
+pub extern "C" fn ats_font_family_iterator_release_status(io_iterator : ATSFontFamilyIterator) -> Int32 = "objc2_ATSFontFamilyIteratorRelease"
 
 ///|
-/// Raw form of `ats_font_family_iterator_release`: the `OSStatus` (0 = success) and the result.
-pub fn ats_font_family_iterator_release_status() -> (Int, ATSFontFamilyIterator) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ats_font_family_iterator_release_status", b"ATSFontFamilyIteratorRelease")
-  let objc2_v = objc2_st_ats_font_family_iterator_release()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Docs: https://developer.apple.com/documentation/applicationservices/1563681-atsfontfamilyiteratorrelease
-///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ats_font_family_iterator_release_status` returns the raw code.
-pub fn ats_font_family_iterator_release() -> ATSFontFamilyIterator raise {
+pub fn ats_font_family_iterator_release(io_iterator : ATSFontFamilyIterator) -> Unit raise {
   @Objc2Runtime.require_symbol("ats_font_family_iterator_release", b"ATSFontFamilyIteratorRelease")
-  let (objc2_s, objc2_v) = ats_font_family_iterator_release_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, ats_font_family_iterator_release_status(io_iterator))
 }
 
 ///|
@@ -7224,25 +7213,14 @@ pub fn ats_font_iterator_create(i_context : ATSFontContext, i_filter : @Objc2Run
 
 ///|
 /// Docs: https://developer.apple.com/documentation/applicationservices/1563661-atsfontiteratorrelease
-extern "C" fn objc2_st_ats_font_iterator_release() -> ATSFontIterator = "objc2_ATSFontIteratorRelease"
+#borrow(io_iterator)
+pub extern "C" fn ats_font_iterator_release_status(io_iterator : ATSFontIterator) -> Int32 = "objc2_ATSFontIteratorRelease"
 
 ///|
-/// Raw form of `ats_font_iterator_release`: the `OSStatus` (0 = success) and the result.
-pub fn ats_font_iterator_release_status() -> (Int, ATSFontIterator) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ats_font_iterator_release_status", b"ATSFontIteratorRelease")
-  let objc2_v = objc2_st_ats_font_iterator_release()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Docs: https://developer.apple.com/documentation/applicationservices/1563661-atsfontiteratorrelease
-///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ats_font_iterator_release_status` returns the raw code.
-pub fn ats_font_iterator_release() -> ATSFontIterator raise {
+pub fn ats_font_iterator_release(io_iterator : ATSFontIterator) -> Unit raise {
   @Objc2Runtime.require_symbol("ats_font_iterator_release", b"ATSFontIteratorRelease")
-  let (objc2_s, objc2_v) = ats_font_iterator_release_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, ats_font_iterator_release_status(io_iterator))
 }
 
 ///|
@@ -16215,12 +16193,6 @@ pub fn ats_font_family_iterator_create_available() -> Bool {
 }
 
 ///|
-/// Whether `ats_font_family_iterator_release_status` is available on the running OS.
-pub fn ats_font_family_iterator_release_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ATSFontFamilyIteratorRelease")
-}
-
-///|
 /// Whether `ats_font_family_iterator_release` is available on the running OS.
 pub fn ats_font_family_iterator_release_available() -> Bool {
   @Objc2Runtime.symbol_available(b"ATSFontFamilyIteratorRelease")
@@ -16290,12 +16262,6 @@ pub fn ats_font_iterator_create_status_available() -> Bool {
 /// Whether `ats_font_iterator_create` is available on the running OS.
 pub fn ats_font_iterator_create_available() -> Bool {
   @Objc2Runtime.symbol_available(b"ATSFontIteratorCreate")
-}
-
-///|
-/// Whether `ats_font_iterator_release_status` is available on the running OS.
-pub fn ats_font_iterator_release_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ATSFontIteratorRelease")
 }
 
 ///|

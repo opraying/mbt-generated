@@ -2,99 +2,127 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// C enum `OperatingModes`. Cases are `OperatingModes::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct OperatingModes(UInt)
+pub(all) struct OperatingModes(UInt32)
 
+///|
 pub extend OperatingModes with Eq::{equal, not_equal}
 
+///|
 pub extend OperatingModes with Hash::{hash, hash_combine}
 
+///|
 pub extend OperatingModes with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend OperatingModes with @debug.Debug::{to_repr}
 
-pub impl Show for OperatingModes with output(self, logger) {
+///|
+pub impl Show for OperatingModes with fn output(self, logger) {
   logger.write_string("OperatingModes(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend OperatingModes with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for OperatingModes with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for OperatingModes with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for OperatingModes with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for OperatingModes with fn from_raw(raw) {
   OperatingModes(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend OperatingModes with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `InterfaceEvent`. Cases are `InterfaceEvent::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct InterfaceEvent(UInt)
+pub(all) struct InterfaceEvent(UInt32)
 
+///|
 pub extend InterfaceEvent with Eq::{equal, not_equal}
 
+///|
 pub extend InterfaceEvent with Hash::{hash, hash_combine}
 
+///|
 pub extend InterfaceEvent with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend InterfaceEvent with @debug.Debug::{to_repr}
 
-pub impl Show for InterfaceEvent with output(self, logger) {
+///|
+pub impl Show for InterfaceEvent with fn output(self, logger) {
   logger.write_string("InterfaceEvent(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend InterfaceEvent with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for InterfaceEvent with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for InterfaceEvent with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for InterfaceEvent with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for InterfaceEvent with fn from_raw(raw) {
   InterfaceEvent(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend InterfaceEvent with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `VmnetReturn`. Cases are `VmnetReturn::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct VmnetReturn(UInt)
+pub(all) struct VmnetReturn(UInt32)
 
+///|
 pub extend VmnetReturn with Eq::{equal, not_equal}
 
+///|
 pub extend VmnetReturn with Hash::{hash, hash_combine}
 
+///|
 pub extend VmnetReturn with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend VmnetReturn with @debug.Debug::{to_repr}
 
-pub impl Show for VmnetReturn with output(self, logger) {
+///|
+pub impl Show for VmnetReturn with fn output(self, logger) {
   logger.write_string("VmnetReturn(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend VmnetReturn with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for VmnetReturn with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for VmnetReturn with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for VmnetReturn with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for VmnetReturn with fn from_raw(raw) {
   VmnetReturn(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend VmnetReturn with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -102,120 +130,135 @@ pub fn OperatingModes::vmnet_host_mode() -> OperatingModes {
   OperatingModes(VMNET_HOST_MODE)
 }
 
+///|
 /// Raw value of `OperatingModes::vmnet_host_mode()` (usable as a `match` pattern on `.0`).
-pub const VMNET_HOST_MODE : UInt = 1000U
+pub const VMNET_HOST_MODE : UInt32 = 1000U
 
 ///|
 pub fn OperatingModes::vmnet_shared_mode() -> OperatingModes {
   OperatingModes(VMNET_SHARED_MODE)
 }
 
+///|
 /// Raw value of `OperatingModes::vmnet_shared_mode()` (usable as a `match` pattern on `.0`).
-pub const VMNET_SHARED_MODE : UInt = 1001U
+pub const VMNET_SHARED_MODE : UInt32 = 1001U
 
 ///|
 pub fn OperatingModes::vmnet_bridged_mode() -> OperatingModes {
   OperatingModes(VMNET_BRIDGED_MODE)
 }
 
+///|
 /// Raw value of `OperatingModes::vmnet_bridged_mode()` (usable as a `match` pattern on `.0`).
-pub const VMNET_BRIDGED_MODE : UInt = 1002U
+pub const VMNET_BRIDGED_MODE : UInt32 = 1002U
 
 ///|
 pub fn InterfaceEvent::vmnet_interface_packets_available() -> InterfaceEvent {
   InterfaceEvent(VMNET_INTERFACE_PACKETS_AVAILABLE)
 }
 
+///|
 /// Raw value of `InterfaceEvent::vmnet_interface_packets_available()` (usable as a `match` pattern on `.0`).
-pub const VMNET_INTERFACE_PACKETS_AVAILABLE : UInt = 1U
+pub const VMNET_INTERFACE_PACKETS_AVAILABLE : UInt32 = 1U
 
 ///|
 pub fn VmnetReturn::success() -> VmnetReturn {
   VmnetReturn(VMNET_SUCCESS)
 }
 
+///|
 /// Raw value of `VmnetReturn::success()` (usable as a `match` pattern on `.0`).
-pub const VMNET_SUCCESS : UInt = 1000U
+pub const VMNET_SUCCESS : UInt32 = 1000U
 
 ///|
 pub fn VmnetReturn::failure() -> VmnetReturn {
   VmnetReturn(VMNET_FAILURE)
 }
 
+///|
 /// Raw value of `VmnetReturn::failure()` (usable as a `match` pattern on `.0`).
-pub const VMNET_FAILURE : UInt = 1001U
+pub const VMNET_FAILURE : UInt32 = 1001U
 
 ///|
 pub fn VmnetReturn::mem_failure() -> VmnetReturn {
   VmnetReturn(VMNET_MEM_FAILURE)
 }
 
+///|
 /// Raw value of `VmnetReturn::mem_failure()` (usable as a `match` pattern on `.0`).
-pub const VMNET_MEM_FAILURE : UInt = 1002U
+pub const VMNET_MEM_FAILURE : UInt32 = 1002U
 
 ///|
 pub fn VmnetReturn::invalid_argument() -> VmnetReturn {
   VmnetReturn(VMNET_INVALID_ARGUMENT)
 }
 
+///|
 /// Raw value of `VmnetReturn::invalid_argument()` (usable as a `match` pattern on `.0`).
-pub const VMNET_INVALID_ARGUMENT : UInt = 1003U
+pub const VMNET_INVALID_ARGUMENT : UInt32 = 1003U
 
 ///|
 pub fn VmnetReturn::setup_incomplete() -> VmnetReturn {
   VmnetReturn(VMNET_SETUP_INCOMPLETE)
 }
 
+///|
 /// Raw value of `VmnetReturn::setup_incomplete()` (usable as a `match` pattern on `.0`).
-pub const VMNET_SETUP_INCOMPLETE : UInt = 1004U
+pub const VMNET_SETUP_INCOMPLETE : UInt32 = 1004U
 
 ///|
 pub fn VmnetReturn::invalid_access() -> VmnetReturn {
   VmnetReturn(VMNET_INVALID_ACCESS)
 }
 
+///|
 /// Raw value of `VmnetReturn::invalid_access()` (usable as a `match` pattern on `.0`).
-pub const VMNET_INVALID_ACCESS : UInt = 1005U
+pub const VMNET_INVALID_ACCESS : UInt32 = 1005U
 
 ///|
 pub fn VmnetReturn::packet_too_big() -> VmnetReturn {
   VmnetReturn(VMNET_PACKET_TOO_BIG)
 }
 
+///|
 /// Raw value of `VmnetReturn::packet_too_big()` (usable as a `match` pattern on `.0`).
-pub const VMNET_PACKET_TOO_BIG : UInt = 1006U
+pub const VMNET_PACKET_TOO_BIG : UInt32 = 1006U
 
 ///|
 pub fn VmnetReturn::buffer_exhausted() -> VmnetReturn {
   VmnetReturn(VMNET_BUFFER_EXHAUSTED)
 }
 
+///|
 /// Raw value of `VmnetReturn::buffer_exhausted()` (usable as a `match` pattern on `.0`).
-pub const VMNET_BUFFER_EXHAUSTED : UInt = 1007U
+pub const VMNET_BUFFER_EXHAUSTED : UInt32 = 1007U
 
 ///|
 pub fn VmnetReturn::too_many_packets() -> VmnetReturn {
   VmnetReturn(VMNET_TOO_MANY_PACKETS)
 }
 
+///|
 /// Raw value of `VmnetReturn::too_many_packets()` (usable as a `match` pattern on `.0`).
-pub const VMNET_TOO_MANY_PACKETS : UInt = 1008U
+pub const VMNET_TOO_MANY_PACKETS : UInt32 = 1008U
 
 ///|
 pub fn VmnetReturn::sharing_service_busy() -> VmnetReturn {
   VmnetReturn(VMNET_SHARING_SERVICE_BUSY)
 }
 
+///|
 /// Raw value of `VmnetReturn::sharing_service_busy()` (usable as a `match` pattern on `.0`).
-pub const VMNET_SHARING_SERVICE_BUSY : UInt = 1009U
+pub const VMNET_SHARING_SERVICE_BUSY : UInt32 = 1009U
 
 ///|
 pub fn VmnetReturn::not_authorized() -> VmnetReturn {
   VmnetReturn(VMNET_NOT_AUTHORIZED)
 }
 
+///|
 /// Raw value of `VmnetReturn::not_authorized()` (usable as a `match` pattern on `.0`).
-pub const VMNET_NOT_AUTHORIZED : UInt = 1010U
+pub const VMNET_NOT_AUTHORIZED : UInt32 = 1010U
 
 ///|
 /// Starts a new virtual interface instance.
@@ -235,19 +278,48 @@ pub const VMNET_NOT_AUTHORIZED : UInt = 1010U
 ///
 /// Returns:
 /// Returns a non-NULL interface handle on success, NULL otherwise.
-pub fn vmnet_start_interface(interface_desc : Object, queue : @Dispatch.DispatchQueue, handler : (VmnetReturn, Object?) -> Unit) -> InterfaceRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_start_interface", b"vmnet_start_interface")
-  vmnet_start_interface_raw(interface_desc, queue, objc2_blk_v_of_u32_id(fn(objc2_b0, objc2_b1) { handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_uint64().reinterpret_as_int64()) : VmnetReturn), objc2_b1) }).unwrap())
+pub fn vmnet_start_interface(
+  interface_desc : Object,
+  queue : @Dispatch.DispatchQueue,
+  handler : (VmnetReturn, Object?) -> Unit,
+) -> InterfaceRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_start_interface", b"vmnet_start_interface",
+  )
+  vmnet_start_interface_raw(
+    interface_desc,
+    queue,
+    objc2_blk_v_of_u32_id(fn(objc2_b0, objc2_b1) {
+      handler(
+        (
+          @Objc2Runtime.enum_from_i64(
+            objc2_b0.to_uint64().reinterpret_as_int64(),
+          ) : VmnetReturn),
+        objc2_b1,
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(interface_desc, queue, handler)
-extern "C" fn objc2_ffi_vmnet_start_interface(interface_desc : Object, queue : Object, handler : @Objc2Runtime.Block) -> InterfaceRef = "objc2_vmnet_start_interface"
+extern "C" fn objc2_ffi_vmnet_start_interface(
+  interface_desc : Object,
+  queue : Object,
+  handler : @Objc2Runtime.Block,
+) -> InterfaceRef = "objc2_vmnet_start_interface"
 
+///|
 /// Raw form of `vmnet_start_interface`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_start_interface_raw(interface_desc : Object, queue : @Dispatch.DispatchQueue, handler : @Objc2Runtime.Block) -> InterfaceRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_start_interface_raw", b"vmnet_start_interface")
+pub fn vmnet_start_interface_raw(
+  interface_desc : Object,
+  queue : @Dispatch.DispatchQueue,
+  handler : @Objc2Runtime.Block,
+) -> InterfaceRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_start_interface_raw", b"vmnet_start_interface",
+  )
   objc2_ffi_vmnet_start_interface(interface_desc, queue.as_object(), handler)
 }
 
@@ -272,26 +344,72 @@ pub fn vmnet_start_interface_raw(interface_desc : Object, queue : @Dispatch.Disp
 ///
 /// Returns:
 /// Returns VMNET_SUCCESS on success or an error code on failure.
-pub fn vmnet_interface_set_event_callback(interface : InterfaceRef, event_mask : InterfaceEvent, queue : @Dispatch.DispatchQueue?, callback : (InterfaceEvent, Object) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_set_event_callback", b"vmnet_interface_set_event_callback")
-  vmnet_interface_set_event_callback_raw(interface, event_mask, queue, objc2_blk_v_of_u32_id(fn(objc2_b0, objc2_b1) { callback((@Objc2Runtime.enum_from_i64(objc2_b0.to_uint64().reinterpret_as_int64()) : InterfaceEvent), objc2_b1.unwrap()) }).unwrap())
+pub fn vmnet_interface_set_event_callback(
+  interface : InterfaceRef,
+  event_mask : InterfaceEvent,
+  queue : @Dispatch.DispatchQueue?,
+  callback : (InterfaceEvent, Object) -> Unit,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_set_event_callback", b"vmnet_interface_set_event_callback",
+  )
+  vmnet_interface_set_event_callback_raw(
+    interface,
+    event_mask,
+    queue,
+    objc2_blk_v_of_u32_id(fn(objc2_b0, objc2_b1) {
+      callback(
+        (
+          @Objc2Runtime.enum_from_i64(
+            objc2_b0.to_uint64().reinterpret_as_int64(),
+          ) : InterfaceEvent),
+        objc2_b1.unwrap(),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(interface, queue, callback)
-extern "C" fn objc2_ffi_vmnet_interface_set_event_callback(interface : InterfaceRef, event_mask : Int32, queue : Object, callback : @Objc2Runtime.Block) -> Int32 = "objc2_vmnet_interface_set_event_callback"
+extern "C" fn objc2_ffi_vmnet_interface_set_event_callback(
+  interface : InterfaceRef,
+  event_mask : Int32,
+  queue : Object,
+  callback : @Objc2Runtime.Block,
+) -> Int32 = "objc2_vmnet_interface_set_event_callback"
 
+///|
 /// Raw form of `vmnet_interface_set_event_callback`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_interface_set_event_callback_raw(interface : InterfaceRef, event_mask : InterfaceEvent, queue : @Dispatch.DispatchQueue?, callback : @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_set_event_callback_raw", b"vmnet_interface_set_event_callback")
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_interface_set_event_callback(interface, @Objc2Runtime.enum_to_i32(event_mask), @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })), callback)) : VmnetReturn)
+pub fn vmnet_interface_set_event_callback_raw(
+  interface : InterfaceRef,
+  event_mask : InterfaceEvent,
+  queue : @Dispatch.DispatchQueue?,
+  callback : @Objc2Runtime.Block,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_set_event_callback_raw", b"vmnet_interface_set_event_callback",
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_interface_set_event_callback(
+        interface,
+        @Objc2Runtime.enum_to_i32(event_mask),
+        @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })),
+        callback,
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
 #borrow(interface, packets, pktcnt)
-extern "C" fn objc2_ffi_vmnet_write(interface : InterfaceRef, packets : @Objc2Runtime.Ptr, pktcnt : Bytes) -> Int32 = "objc2_vmnet_write"
+extern "C" fn objc2_ffi_vmnet_write(
+  interface : InterfaceRef,
+  packets : @Objc2Runtime.Ptr,
+  pktcnt : Bytes,
+) -> Int32 = "objc2_vmnet_write"
 
+///|
 /// Called to write packets on the interface.
 ///
 /// Attempts to write *pktcnt packets of data from the specified packets.
@@ -311,17 +429,29 @@ extern "C" fn objc2_ffi_vmnet_write(interface : InterfaceRef, packets : @Objc2Ru
 ///
 /// Returns:
 /// Returns VMNET_SUCCESS on success or an error code on failure.
-pub fn vmnet_write(interface : InterfaceRef, packets : @Objc2Runtime.Ptr, pktcnt : Ref[Int]) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+pub fn vmnet_write(
+  interface : InterfaceRef,
+  packets : @Objc2Runtime.Ptr,
+  pktcnt : Ref[Int32],
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("vmnet_write", b"vmnet_write")
   let objc2_pktcnt_buf = @Objc2Runtime.ref_i32_buf(pktcnt)
   defer @Objc2Runtime.ref_i32_back(objc2_pktcnt_buf, pktcnt)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_write(interface, packets, objc2_pktcnt_buf)) : VmnetReturn)
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_write(interface, packets, objc2_pktcnt_buf),
+    ) : VmnetReturn)
 }
 
 ///|
 #borrow(interface, packets, pktcnt)
-extern "C" fn objc2_ffi_vmnet_read(interface : InterfaceRef, packets : @Objc2Runtime.Ptr, pktcnt : Bytes) -> Int32 = "objc2_vmnet_read"
+extern "C" fn objc2_ffi_vmnet_read(
+  interface : InterfaceRef,
+  packets : @Objc2Runtime.Ptr,
+  pktcnt : Bytes,
+) -> Int32 = "objc2_vmnet_read"
 
+///|
 /// Called to read packets from the interface.
 ///
 /// Attempts to read *pktcnt packets of data from the interface into the
@@ -342,11 +472,18 @@ extern "C" fn objc2_ffi_vmnet_read(interface : InterfaceRef, packets : @Objc2Run
 ///
 /// Returns:
 /// Returns VMNET_SUCCESS if successful, an error code otherwise.
-pub fn vmnet_read(interface : InterfaceRef, packets : @Objc2Runtime.Ptr, pktcnt : Ref[Int]) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+pub fn vmnet_read(
+  interface : InterfaceRef,
+  packets : @Objc2Runtime.Ptr,
+  pktcnt : Ref[Int32],
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("vmnet_read", b"vmnet_read")
   let objc2_pktcnt_buf = @Objc2Runtime.ref_i32_buf(pktcnt)
   defer @Objc2Runtime.ref_i32_back(objc2_pktcnt_buf, pktcnt)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_read(interface, packets, objc2_pktcnt_buf)) : VmnetReturn)
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_read(interface, packets, objc2_pktcnt_buf),
+    ) : VmnetReturn)
 }
 
 ///|
@@ -370,20 +507,49 @@ pub fn vmnet_read(interface : InterfaceRef, packets : @Objc2Runtime.Ptr, pktcnt 
 /// Returns:
 /// Returns VMNET_SUCCESS if completion handler was scheduled, an error
 /// code otherwise.
-pub fn vmnet_stop_interface(interface : InterfaceRef, queue : @Dispatch.DispatchQueue, handler : (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+pub fn vmnet_stop_interface(
+  interface : InterfaceRef,
+  queue : @Dispatch.DispatchQueue,
+  handler : (VmnetReturn) -> Unit,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("vmnet_stop_interface", b"vmnet_stop_interface")
-  vmnet_stop_interface_raw(interface, queue, @Objc2Runtime.block_u32(fn(objc2_b0) { handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_uint64().reinterpret_as_int64()) : VmnetReturn)) }).unwrap())
+  vmnet_stop_interface_raw(
+    interface,
+    queue,
+    @Objc2Runtime.block_u32(fn(objc2_b0) {
+      handler(
+        (
+          @Objc2Runtime.enum_from_i64(
+            objc2_b0.to_uint64().reinterpret_as_int64(),
+          ) : VmnetReturn),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(interface, queue, handler)
-extern "C" fn objc2_ffi_vmnet_stop_interface(interface : InterfaceRef, queue : Object, handler : @Objc2Runtime.Block) -> Int32 = "objc2_vmnet_stop_interface"
+extern "C" fn objc2_ffi_vmnet_stop_interface(
+  interface : InterfaceRef,
+  queue : Object,
+  handler : @Objc2Runtime.Block,
+) -> Int32 = "objc2_vmnet_stop_interface"
 
+///|
 /// Raw form of `vmnet_stop_interface`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_stop_interface_raw(interface : InterfaceRef, queue : @Dispatch.DispatchQueue, handler : @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_stop_interface_raw", b"vmnet_stop_interface")
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_stop_interface(interface, queue.as_object(), handler)) : VmnetReturn)
+pub fn vmnet_stop_interface_raw(
+  interface : InterfaceRef,
+  queue : @Dispatch.DispatchQueue,
+  handler : @Objc2Runtime.Block,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_stop_interface_raw", b"vmnet_stop_interface",
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_stop_interface(interface, queue.as_object(), handler),
+    ) : VmnetReturn)
 }
 
 ///|
@@ -421,20 +587,70 @@ pub fn vmnet_stop_interface_raw(interface : InterfaceRef, queue : @Dispatch.Disp
 ///
 /// Deprecated (SDK): macOS 12.0. replaced by vmnet_interface_add_ip_port_forwarding_rule.
 #deprecated("Apple SDK: macOS 12.0. replaced by vmnet_interface_add_ip_port_forwarding_rule.")
-pub fn vmnet_interface_add_port_forwarding_rule(interface : InterfaceRef, protocol : Int32, external_port : UInt16, internal_address : UInt, internal_port : UInt16, handler : (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_add_port_forwarding_rule", b"vmnet_interface_add_port_forwarding_rule")
-  vmnet_interface_add_port_forwarding_rule_raw(interface, protocol, external_port, internal_address, internal_port, @Objc2Runtime.block_u32(fn(objc2_b0) { handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_uint64().reinterpret_as_int64()) : VmnetReturn)) }).unwrap())
+pub fn vmnet_interface_add_port_forwarding_rule(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : UInt16,
+  internal_address : UInt32,
+  internal_port : UInt16,
+  handler : (VmnetReturn) -> Unit,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_add_port_forwarding_rule", b"vmnet_interface_add_port_forwarding_rule",
+  )
+  vmnet_interface_add_port_forwarding_rule_raw(
+    interface,
+    protocol,
+    external_port,
+    internal_address,
+    internal_port,
+    @Objc2Runtime.block_u32(fn(objc2_b0) {
+      handler(
+        (
+          @Objc2Runtime.enum_from_i64(
+            objc2_b0.to_uint64().reinterpret_as_int64(),
+          ) : VmnetReturn),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(interface, handler)
-extern "C" fn objc2_ffi_vmnet_interface_add_port_forwarding_rule(interface : InterfaceRef, protocol : Int32, external_port : Int32, internal_address_f0 : Int32, internal_port : Int32, handler : @Objc2Runtime.Block) -> Int32 = "objc2_vmnet_interface_add_port_forwarding_rule"
+extern "C" fn objc2_ffi_vmnet_interface_add_port_forwarding_rule(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : Int32,
+  internal_address_f0 : Int32,
+  internal_port : Int32,
+  handler : @Objc2Runtime.Block,
+) -> Int32 = "objc2_vmnet_interface_add_port_forwarding_rule"
 
+///|
 /// Raw form of `vmnet_interface_add_port_forwarding_rule`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_interface_add_port_forwarding_rule_raw(interface : InterfaceRef, protocol : Int32, external_port : UInt16, internal_address : UInt, internal_port : UInt16, handler : @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_add_port_forwarding_rule_raw", b"vmnet_interface_add_port_forwarding_rule")
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_interface_add_port_forwarding_rule(interface, protocol, external_port.to_int(), internal_address.reinterpret_as_int(), internal_port.to_int(), handler)) : VmnetReturn)
+pub fn vmnet_interface_add_port_forwarding_rule_raw(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : UInt16,
+  internal_address : UInt32,
+  internal_port : UInt16,
+  handler : @Objc2Runtime.Block,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_add_port_forwarding_rule_raw", b"vmnet_interface_add_port_forwarding_rule",
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_interface_add_port_forwarding_rule(
+        interface,
+        protocol,
+        external_port.to_int(),
+        internal_address.reinterpret_as_int(),
+        internal_port.to_int(),
+        handler,
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
@@ -464,26 +680,72 @@ pub fn vmnet_interface_add_port_forwarding_rule_raw(interface : InterfaceRef, pr
 ///
 /// Deprecated (SDK): macOS 12.0. replaced by vmnet_interface_remove_ip_port_forwarding_rule.
 #deprecated("Apple SDK: macOS 12.0. replaced by vmnet_interface_remove_ip_port_forwarding_rule.")
-pub fn vmnet_interface_remove_port_forwarding_rule(interface : InterfaceRef, protocol : Int32, external_port : UInt16, handler : (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_remove_port_forwarding_rule", b"vmnet_interface_remove_port_forwarding_rule")
-  vmnet_interface_remove_port_forwarding_rule_raw(interface, protocol, external_port, @Objc2Runtime.block_u32(fn(objc2_b0) { handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_uint64().reinterpret_as_int64()) : VmnetReturn)) }).unwrap())
+pub fn vmnet_interface_remove_port_forwarding_rule(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : UInt16,
+  handler : (VmnetReturn) -> Unit,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_remove_port_forwarding_rule", b"vmnet_interface_remove_port_forwarding_rule",
+  )
+  vmnet_interface_remove_port_forwarding_rule_raw(
+    interface,
+    protocol,
+    external_port,
+    @Objc2Runtime.block_u32(fn(objc2_b0) {
+      handler(
+        (
+          @Objc2Runtime.enum_from_i64(
+            objc2_b0.to_uint64().reinterpret_as_int64(),
+          ) : VmnetReturn),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(interface, handler)
-extern "C" fn objc2_ffi_vmnet_interface_remove_port_forwarding_rule(interface : InterfaceRef, protocol : Int32, external_port : Int32, handler : @Objc2Runtime.Block) -> Int32 = "objc2_vmnet_interface_remove_port_forwarding_rule"
+extern "C" fn objc2_ffi_vmnet_interface_remove_port_forwarding_rule(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : Int32,
+  handler : @Objc2Runtime.Block,
+) -> Int32 = "objc2_vmnet_interface_remove_port_forwarding_rule"
 
+///|
 /// Raw form of `vmnet_interface_remove_port_forwarding_rule`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_interface_remove_port_forwarding_rule_raw(interface : InterfaceRef, protocol : Int32, external_port : UInt16, handler : @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_remove_port_forwarding_rule_raw", b"vmnet_interface_remove_port_forwarding_rule")
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_interface_remove_port_forwarding_rule(interface, protocol, external_port.to_int(), handler)) : VmnetReturn)
+pub fn vmnet_interface_remove_port_forwarding_rule_raw(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : UInt16,
+  handler : @Objc2Runtime.Block,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_remove_port_forwarding_rule_raw", b"vmnet_interface_remove_port_forwarding_rule",
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_interface_remove_port_forwarding_rule(
+        interface,
+        protocol,
+        external_port.to_int(),
+        handler,
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
 #borrow(rule, protocol, external_port, internal_port)
-extern "C" fn objc2_ffi_vmnet_port_forwarding_rule_get_details(rule : Object, protocol : Bytes, external_port : Bytes, internal_port : Bytes) -> Int32 = "objc2_vmnet_port_forwarding_rule_get_details"
+extern "C" fn objc2_ffi_vmnet_port_forwarding_rule_get_details(
+  rule : Object,
+  protocol : Bytes,
+  external_port : Bytes,
+  internal_port : Bytes,
+) -> Int32 = "objc2_vmnet_port_forwarding_rule_get_details"
 
+///|
 /// Extracts port forwarding rule details from the rule xpc dictionary object.
 ///
 /// Allows the protocol, external port, internal address and internal port to
@@ -507,14 +769,26 @@ extern "C" fn objc2_ffi_vmnet_port_forwarding_rule_get_details(rule : Object, pr
 ///
 /// Deprecated (SDK): macOS 12.0. replaced by vmnet_ip_port_forwarding_rule_get_details.
 #deprecated("Apple SDK: macOS 12.0. replaced by vmnet_ip_port_forwarding_rule_get_details.")
-pub fn vmnet_port_forwarding_rule_get_details(rule : Object, protocol : Bytes, external_port : Ref[UInt16], internal_port : Ref[UInt16]) -> (VmnetReturn, UInt) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_port_forwarding_rule_get_details", b"vmnet_port_forwarding_rule_get_details")
+pub fn vmnet_port_forwarding_rule_get_details(
+  rule : Object,
+  protocol : Bytes,
+  external_port : Ref[UInt16],
+  internal_port : Ref[UInt16],
+) -> (VmnetReturn, UInt32) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_port_forwarding_rule_get_details", b"vmnet_port_forwarding_rule_get_details",
+  )
   let objc2_external_port_buf = @Objc2Runtime.ref_u16_buf(external_port)
   defer @Objc2Runtime.ref_u16_back(objc2_external_port_buf, external_port)
   let objc2_internal_port_buf = @Objc2Runtime.ref_u16_buf(internal_port)
   defer @Objc2Runtime.ref_u16_back(objc2_internal_port_buf, internal_port)
-  let objc2_r = (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_port_forwarding_rule_get_details(rule, protocol, objc2_external_port_buf, objc2_internal_port_buf)) : VmnetReturn)
-  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
+  let objc2_r = (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_port_forwarding_rule_get_details(
+        rule, protocol, objc2_external_port_buf, objc2_internal_port_buf,
+      ),
+    ) : VmnetReturn)
+  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
 }
 
 ///|
@@ -536,20 +810,40 @@ pub fn vmnet_port_forwarding_rule_get_details(rule : Object, protocol : Bytes, e
 ///
 /// Deprecated (SDK): macOS 12.0. replaced by vmnet_interface_get_ip_port_forwarding_rules.
 #deprecated("Apple SDK: macOS 12.0. replaced by vmnet_interface_get_ip_port_forwarding_rules.")
-pub fn vmnet_interface_get_port_forwarding_rules(interface : InterfaceRef, handler : (Object?) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_get_port_forwarding_rules", b"vmnet_interface_get_port_forwarding_rules")
-  vmnet_interface_get_port_forwarding_rules_raw(interface, @Objc2Runtime.block_id(handler).unwrap())
+pub fn vmnet_interface_get_port_forwarding_rules(
+  interface : InterfaceRef,
+  handler : (Object?) -> Unit,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_get_port_forwarding_rules", b"vmnet_interface_get_port_forwarding_rules",
+  )
+  vmnet_interface_get_port_forwarding_rules_raw(
+    interface,
+    @Objc2Runtime.block_id(handler).unwrap(),
+  )
 }
 
 ///|
 #borrow(interface, handler)
-extern "C" fn objc2_ffi_vmnet_interface_get_port_forwarding_rules(interface : InterfaceRef, handler : @Objc2Runtime.Block) -> Int32 = "objc2_vmnet_interface_get_port_forwarding_rules"
+extern "C" fn objc2_ffi_vmnet_interface_get_port_forwarding_rules(
+  interface : InterfaceRef,
+  handler : @Objc2Runtime.Block,
+) -> Int32 = "objc2_vmnet_interface_get_port_forwarding_rules"
 
+///|
 /// Raw form of `vmnet_interface_get_port_forwarding_rules`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_interface_get_port_forwarding_rules_raw(interface : InterfaceRef, handler : @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_get_port_forwarding_rules_raw", b"vmnet_interface_get_port_forwarding_rules")
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_interface_get_port_forwarding_rules(interface, handler)) : VmnetReturn)
+pub fn vmnet_interface_get_port_forwarding_rules_raw(
+  interface : InterfaceRef,
+  handler : @Objc2Runtime.Block,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_get_port_forwarding_rules_raw", b"vmnet_interface_get_port_forwarding_rules",
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_interface_get_port_forwarding_rules(interface, handler),
+    ) : VmnetReturn)
 }
 
 ///|
@@ -589,20 +883,75 @@ pub fn vmnet_interface_get_port_forwarding_rules_raw(interface : InterfaceRef, h
 /// Returns:
 /// Returns VMNET_SUCCESS if the completion handler handler was scheduled,
 /// an error code otherwise.
-pub fn vmnet_interface_add_ip_port_forwarding_rule(interface : InterfaceRef, protocol : Int32, external_port : UInt16, address_family : Int32, internal_address : @Objc2Runtime.Ptr, internal_port : UInt16, handler : (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_add_ip_port_forwarding_rule", b"vmnet_interface_add_ip_port_forwarding_rule")
-  vmnet_interface_add_ip_port_forwarding_rule_raw(interface, protocol, external_port, address_family, internal_address, internal_port, @Objc2Runtime.block_u32(fn(objc2_b0) { handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_uint64().reinterpret_as_int64()) : VmnetReturn)) }).unwrap())
+pub fn vmnet_interface_add_ip_port_forwarding_rule(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : UInt16,
+  address_family : Int32,
+  internal_address : @Objc2Runtime.Ptr,
+  internal_port : UInt16,
+  handler : (VmnetReturn) -> Unit,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_add_ip_port_forwarding_rule", b"vmnet_interface_add_ip_port_forwarding_rule",
+  )
+  vmnet_interface_add_ip_port_forwarding_rule_raw(
+    interface,
+    protocol,
+    external_port,
+    address_family,
+    internal_address,
+    internal_port,
+    @Objc2Runtime.block_u32(fn(objc2_b0) {
+      handler(
+        (
+          @Objc2Runtime.enum_from_i64(
+            objc2_b0.to_uint64().reinterpret_as_int64(),
+          ) : VmnetReturn),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(interface, internal_address, handler)
-extern "C" fn objc2_ffi_vmnet_interface_add_ip_port_forwarding_rule(interface : InterfaceRef, protocol : Int32, external_port : Int32, address_family : Int32, internal_address : @Objc2Runtime.Ptr, internal_port : Int32, handler : @Objc2Runtime.Block) -> Int32 = "objc2_vmnet_interface_add_ip_port_forwarding_rule"
+extern "C" fn objc2_ffi_vmnet_interface_add_ip_port_forwarding_rule(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : Int32,
+  address_family : Int32,
+  internal_address : @Objc2Runtime.Ptr,
+  internal_port : Int32,
+  handler : @Objc2Runtime.Block,
+) -> Int32 = "objc2_vmnet_interface_add_ip_port_forwarding_rule"
 
+///|
 /// Raw form of `vmnet_interface_add_ip_port_forwarding_rule`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_interface_add_ip_port_forwarding_rule_raw(interface : InterfaceRef, protocol : Int32, external_port : UInt16, address_family : Int32, internal_address : @Objc2Runtime.Ptr, internal_port : UInt16, handler : @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_add_ip_port_forwarding_rule_raw", b"vmnet_interface_add_ip_port_forwarding_rule")
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_interface_add_ip_port_forwarding_rule(interface, protocol, external_port.to_int(), address_family, internal_address, internal_port.to_int(), handler)) : VmnetReturn)
+pub fn vmnet_interface_add_ip_port_forwarding_rule_raw(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : UInt16,
+  address_family : Int32,
+  internal_address : @Objc2Runtime.Ptr,
+  internal_port : UInt16,
+  handler : @Objc2Runtime.Block,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_add_ip_port_forwarding_rule_raw", b"vmnet_interface_add_ip_port_forwarding_rule",
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_interface_add_ip_port_forwarding_rule(
+        interface,
+        protocol,
+        external_port.to_int(),
+        address_family,
+        internal_address,
+        internal_port.to_int(),
+        handler,
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
@@ -632,26 +981,79 @@ pub fn vmnet_interface_add_ip_port_forwarding_rule_raw(interface : InterfaceRef,
 /// Returns:
 /// Returns VMNET_SUCCESS if the completion handler handler was scheduled,
 /// an error code otherwise.
-pub fn vmnet_interface_remove_ip_port_forwarding_rule(interface : InterfaceRef, protocol : Int32, external_port : UInt16, address_family : Int32, handler : (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_remove_ip_port_forwarding_rule", b"vmnet_interface_remove_ip_port_forwarding_rule")
-  vmnet_interface_remove_ip_port_forwarding_rule_raw(interface, protocol, external_port, address_family, @Objc2Runtime.block_u32(fn(objc2_b0) { handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_uint64().reinterpret_as_int64()) : VmnetReturn)) }).unwrap())
+pub fn vmnet_interface_remove_ip_port_forwarding_rule(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : UInt16,
+  address_family : Int32,
+  handler : (VmnetReturn) -> Unit,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_remove_ip_port_forwarding_rule", b"vmnet_interface_remove_ip_port_forwarding_rule",
+  )
+  vmnet_interface_remove_ip_port_forwarding_rule_raw(
+    interface,
+    protocol,
+    external_port,
+    address_family,
+    @Objc2Runtime.block_u32(fn(objc2_b0) {
+      handler(
+        (
+          @Objc2Runtime.enum_from_i64(
+            objc2_b0.to_uint64().reinterpret_as_int64(),
+          ) : VmnetReturn),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(interface, handler)
-extern "C" fn objc2_ffi_vmnet_interface_remove_ip_port_forwarding_rule(interface : InterfaceRef, protocol : Int32, external_port : Int32, address_family : Int32, handler : @Objc2Runtime.Block) -> Int32 = "objc2_vmnet_interface_remove_ip_port_forwarding_rule"
+extern "C" fn objc2_ffi_vmnet_interface_remove_ip_port_forwarding_rule(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : Int32,
+  address_family : Int32,
+  handler : @Objc2Runtime.Block,
+) -> Int32 = "objc2_vmnet_interface_remove_ip_port_forwarding_rule"
 
+///|
 /// Raw form of `vmnet_interface_remove_ip_port_forwarding_rule`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_interface_remove_ip_port_forwarding_rule_raw(interface : InterfaceRef, protocol : Int32, external_port : UInt16, address_family : Int32, handler : @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_remove_ip_port_forwarding_rule_raw", b"vmnet_interface_remove_ip_port_forwarding_rule")
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_interface_remove_ip_port_forwarding_rule(interface, protocol, external_port.to_int(), address_family, handler)) : VmnetReturn)
+pub fn vmnet_interface_remove_ip_port_forwarding_rule_raw(
+  interface : InterfaceRef,
+  protocol : Int32,
+  external_port : UInt16,
+  address_family : Int32,
+  handler : @Objc2Runtime.Block,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_remove_ip_port_forwarding_rule_raw", b"vmnet_interface_remove_ip_port_forwarding_rule",
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_interface_remove_ip_port_forwarding_rule(
+        interface,
+        protocol,
+        external_port.to_int(),
+        address_family,
+        handler,
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
 #borrow(rule, protocol, external_port, internal_address, internal_port)
-extern "C" fn objc2_ffi_vmnet_ip_port_forwarding_rule_get_details(rule : Object, protocol : Bytes, external_port : Bytes, address_family : Int32, internal_address : @Objc2Runtime.Ptr, internal_port : Bytes) -> Int32 = "objc2_vmnet_ip_port_forwarding_rule_get_details"
+extern "C" fn objc2_ffi_vmnet_ip_port_forwarding_rule_get_details(
+  rule : Object,
+  protocol : Bytes,
+  external_port : Bytes,
+  address_family : Int32,
+  internal_address : @Objc2Runtime.Ptr,
+  internal_port : Bytes,
+) -> Int32 = "objc2_vmnet_ip_port_forwarding_rule_get_details"
 
+///|
 /// Extracts port forwarding rule details from the rule xpc dictionary object.
 ///
 /// Allows the protocol, external port, internal address and internal port to
@@ -683,13 +1085,28 @@ extern "C" fn objc2_ffi_vmnet_ip_port_forwarding_rule_get_details(rule : Object,
 /// Returns:
 /// Returns VMNET_SUCCESS if rule is valid and all details were populated,
 /// an error code otherwise.
-pub fn vmnet_ip_port_forwarding_rule_get_details(rule : Object, protocol : Bytes, external_port : Ref[UInt16], address_family : Int32, internal_address : @Objc2Runtime.Ptr, internal_port : Ref[UInt16]) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_ip_port_forwarding_rule_get_details", b"vmnet_ip_port_forwarding_rule_get_details")
+pub fn vmnet_ip_port_forwarding_rule_get_details(
+  rule : Object,
+  protocol : Bytes,
+  external_port : Ref[UInt16],
+  address_family : Int32,
+  internal_address : @Objc2Runtime.Ptr,
+  internal_port : Ref[UInt16],
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_ip_port_forwarding_rule_get_details", b"vmnet_ip_port_forwarding_rule_get_details",
+  )
   let objc2_external_port_buf = @Objc2Runtime.ref_u16_buf(external_port)
   defer @Objc2Runtime.ref_u16_back(objc2_external_port_buf, external_port)
   let objc2_internal_port_buf = @Objc2Runtime.ref_u16_buf(internal_port)
   defer @Objc2Runtime.ref_u16_back(objc2_internal_port_buf, internal_port)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_ip_port_forwarding_rule_get_details(rule, protocol, objc2_external_port_buf, address_family, internal_address, objc2_internal_port_buf)) : VmnetReturn)
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_ip_port_forwarding_rule_get_details(
+        rule, protocol, objc2_external_port_buf, address_family, internal_address,
+        objc2_internal_port_buf,
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
@@ -711,25 +1128,52 @@ pub fn vmnet_ip_port_forwarding_rule_get_details(rule : Object, protocol : Bytes
 /// Returns:
 /// Returns VMNET_SUCCESS if the completion handler handler was scheduled,
 /// an error code otherwise.
-pub fn vmnet_interface_get_ip_port_forwarding_rules(interface : InterfaceRef, address_family : Int32, handler : (Object?) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_get_ip_port_forwarding_rules", b"vmnet_interface_get_ip_port_forwarding_rules")
-  vmnet_interface_get_ip_port_forwarding_rules_raw(interface, address_family, @Objc2Runtime.block_id(handler).unwrap())
+pub fn vmnet_interface_get_ip_port_forwarding_rules(
+  interface : InterfaceRef,
+  address_family : Int32,
+  handler : (Object?) -> Unit,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_get_ip_port_forwarding_rules", b"vmnet_interface_get_ip_port_forwarding_rules",
+  )
+  vmnet_interface_get_ip_port_forwarding_rules_raw(
+    interface,
+    address_family,
+    @Objc2Runtime.block_id(handler).unwrap(),
+  )
 }
 
 ///|
 #borrow(interface, handler)
-extern "C" fn objc2_ffi_vmnet_interface_get_ip_port_forwarding_rules(interface : InterfaceRef, address_family : Int32, handler : @Objc2Runtime.Block) -> Int32 = "objc2_vmnet_interface_get_ip_port_forwarding_rules"
+extern "C" fn objc2_ffi_vmnet_interface_get_ip_port_forwarding_rules(
+  interface : InterfaceRef,
+  address_family : Int32,
+  handler : @Objc2Runtime.Block,
+) -> Int32 = "objc2_vmnet_interface_get_ip_port_forwarding_rules"
 
+///|
 /// Raw form of `vmnet_interface_get_ip_port_forwarding_rules`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_interface_get_ip_port_forwarding_rules_raw(interface : InterfaceRef, address_family : Int32, handler : @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_get_ip_port_forwarding_rules_raw", b"vmnet_interface_get_ip_port_forwarding_rules")
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_interface_get_ip_port_forwarding_rules(interface, address_family, handler)) : VmnetReturn)
+pub fn vmnet_interface_get_ip_port_forwarding_rules_raw(
+  interface : InterfaceRef,
+  address_family : Int32,
+  handler : @Objc2Runtime.Block,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_get_ip_port_forwarding_rules_raw", b"vmnet_interface_get_ip_port_forwarding_rules",
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_interface_get_ip_port_forwarding_rules(
+        interface, address_family, handler,
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
 extern "C" fn objc2_ffi_vmnet_copy_shared_interface_list() -> NullableObject = "objc2_vmnet_copy_shared_interface_list"
 
+///|
 /// Returns a list of interface names available for use with VMNET_BRIDGED_MODE.
 ///
 /// Not every network interface on the system can be used with bridged mode.
@@ -738,14 +1182,20 @@ extern "C" fn objc2_ffi_vmnet_copy_shared_interface_list() -> NullableObject = "
 /// Returns:
 /// Returns a non-NULL array of strings if successful, NULL otherwise.
 pub fn vmnet_copy_shared_interface_list() -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_copy_shared_interface_list", b"vmnet_copy_shared_interface_list")
+  @Objc2Runtime.require_symbol(
+    "vmnet_copy_shared_interface_list", b"vmnet_copy_shared_interface_list",
+  )
   @Foundation.NSObject::adopt(objc2_ffi_vmnet_copy_shared_interface_list())
 }
 
 ///|
 #borrow(status)
-extern "C" fn objc2_ffi_vmnet_network_configuration_create(mode : Int32, status : Bytes) -> VmnetNetworkConfigurationRef = "objc2_vmnet_network_configuration_create"
+extern "C" fn objc2_ffi_vmnet_network_configuration_create(
+  mode : Int32,
+  status : Bytes,
+) -> VmnetNetworkConfigurationRef = "objc2_vmnet_network_configuration_create"
 
+///|
 /// Creates a network configuration object with the specified operating mode.
 ///
 /// All other parameters are optional and have the following default value:
@@ -773,20 +1223,42 @@ extern "C" fn objc2_ffi_vmnet_network_configuration_create(mode : Int32, status 
 /// vmnet network handle on success, otherwise NULL.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_create(mode : UInt, status : Ref[VmnetReturn]?) -> VmnetNetworkConfigurationRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_create", b"vmnet_network_configuration_create")
-  @Objc2Runtime.require_os("vmnet_network_configuration_create", 260000, 0, 0, 0, 0, 0)
-  let objc2_status_raw = status.map(fn(r) { Ref((@Objc2Runtime.enum_to_i64(r.val)).to_int().reinterpret_as_uint()) })
+pub fn vmnet_network_configuration_create(
+  mode : UInt32,
+  status : Ref[VmnetReturn]?,
+) -> VmnetNetworkConfigurationRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_create", b"vmnet_network_configuration_create",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_create", 260000, 0, 0, 0, 0, 0,
+  )
+  let objc2_status_raw = status.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val).to_int().reinterpret_as_uint())
+  })
   let objc2_status_buf = @Objc2Runtime.ref_opt_u32_buf(objc2_status_raw)
-  defer (match (status, objc2_status_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) : VmnetReturn); _ => () })
+  defer (match (status, objc2_status_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (
+        @Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) :
+        VmnetReturn)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_u32_back(objc2_status_buf, objc2_status_raw)
-  objc2_ffi_vmnet_network_configuration_create(mode.reinterpret_as_int(), objc2_status_buf)
+  objc2_ffi_vmnet_network_configuration_create(
+    mode.reinterpret_as_int(),
+    objc2_status_buf,
+  )
 }
 
 ///|
 #borrow(configuration, status)
-extern "C" fn objc2_ffi_vmnet_network_create(configuration : VmnetNetworkConfigurationRef, status : Bytes) -> VmnetNetworkRef = "objc2_vmnet_network_create"
+extern "C" fn objc2_ffi_vmnet_network_create(
+  configuration : VmnetNetworkConfigurationRef,
+  status : Bytes,
+) -> VmnetNetworkRef = "objc2_vmnet_network_create"
 
+///|
 /// Creates a vmnet network based on the configuration.
 ///
 /// This API attempts to reserve the configuration such that subsequent
@@ -802,20 +1274,34 @@ extern "C" fn objc2_ffi_vmnet_network_create(configuration : VmnetNetworkConfigu
 /// vmnet network handle on success, otherwise NULL.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_create(configuration : VmnetNetworkConfigurationRef, status : Ref[VmnetReturn]?) -> VmnetNetworkRef raise @Objc2Runtime.CocoaError {
+pub fn vmnet_network_create(
+  configuration : VmnetNetworkConfigurationRef,
+  status : Ref[VmnetReturn]?,
+) -> VmnetNetworkRef raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("vmnet_network_create", b"vmnet_network_create")
   @Objc2Runtime.require_os("vmnet_network_create", 260000, 0, 0, 0, 0, 0)
-  let objc2_status_raw = status.map(fn(r) { Ref((@Objc2Runtime.enum_to_i64(r.val)).to_int().reinterpret_as_uint()) })
+  let objc2_status_raw = status.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val).to_int().reinterpret_as_uint())
+  })
   let objc2_status_buf = @Objc2Runtime.ref_opt_u32_buf(objc2_status_raw)
-  defer (match (status, objc2_status_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) : VmnetReturn); _ => () })
+  defer (match (status, objc2_status_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (
+        @Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) :
+        VmnetReturn)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_u32_back(objc2_status_buf, objc2_status_raw)
   objc2_ffi_vmnet_network_create(configuration, objc2_status_buf)
 }
 
 ///|
 #borrow(network)
-extern "C" fn objc2_ffi_vmnet_network_get_ipv4_subnet(network : VmnetNetworkRef) -> Unit = "objc2_vmnet_network_get_ipv4_subnet"
+extern "C" fn objc2_ffi_vmnet_network_get_ipv4_subnet(
+  network : VmnetNetworkRef,
+) -> Unit = "objc2_vmnet_network_get_ipv4_subnet"
 
+///|
 /// Queries the IPv4 subnet of a network.
 ///
 /// Gives the reserved IPv4 subnet when it was kept at default.
@@ -825,11 +1311,20 @@ extern "C" fn objc2_ffi_vmnet_network_get_ipv4_subnet(network : VmnetNetworkRef)
 ///   The network object.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_get_ipv4_subnet(network : VmnetNetworkRef) -> (UInt, UInt) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_get_ipv4_subnet", b"vmnet_network_get_ipv4_subnet")
-  @Objc2Runtime.require_os("vmnet_network_get_ipv4_subnet", 260000, 0, 0, 0, 0, 0)
+pub fn vmnet_network_get_ipv4_subnet(
+  network : VmnetNetworkRef,
+) -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_get_ipv4_subnet", b"vmnet_network_get_ipv4_subnet",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_get_ipv4_subnet", 260000, 0, 0, 0, 0, 0,
+  )
   objc2_ffi_vmnet_network_get_ipv4_subnet(network)
-  ((@Objc2Runtime.lane_i32(0)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(1)).reinterpret_as_uint())
+  (
+    @Objc2Runtime.lane_i32(0).reinterpret_as_uint(),
+    @Objc2Runtime.lane_i32(1).reinterpret_as_uint(),
+  )
 }
 
 ///|
@@ -842,20 +1337,36 @@ pub fn vmnet_network_get_ipv4_subnet(network : VmnetNetworkRef) -> (UInt, UInt) 
 ///   The network object.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_get_ipv6_prefix(network : VmnetNetworkRef, prefix : @Objc2Runtime.Ptr, prefix_len : Bytes) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_get_ipv6_prefix", b"vmnet_network_get_ipv6_prefix")
-  @Objc2Runtime.require_os("vmnet_network_get_ipv6_prefix", 260000, 0, 0, 0, 0, 0)
+pub fn vmnet_network_get_ipv6_prefix(
+  network : VmnetNetworkRef,
+  prefix : @Objc2Runtime.Ptr,
+  prefix_len : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_get_ipv6_prefix", b"vmnet_network_get_ipv6_prefix",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_get_ipv6_prefix", 260000, 0, 0, 0, 0, 0,
+  )
   objc2_guarded_vmnet_network_get_ipv6_prefix(network, prefix, prefix_len)
 }
 
 ///|
 #borrow(network, prefix, prefix_len)
-extern "C" fn objc2_guarded_vmnet_network_get_ipv6_prefix(network : VmnetNetworkRef, prefix : @Objc2Runtime.Ptr, prefix_len : Bytes) -> Unit = "objc2_vmnet_network_get_ipv6_prefix"
+extern "C" fn objc2_guarded_vmnet_network_get_ipv6_prefix(
+  network : VmnetNetworkRef,
+  prefix : @Objc2Runtime.Ptr,
+  prefix_len : Bytes,
+) -> Unit = "objc2_vmnet_network_get_ipv6_prefix"
 
 ///|
 #borrow(network, status)
-extern "C" fn objc2_ffi_vmnet_network_copy_serialization(network : VmnetNetworkRef, status : Bytes) -> NullableObject = "objc2_vmnet_network_copy_serialization"
+extern "C" fn objc2_ffi_vmnet_network_copy_serialization(
+  network : VmnetNetworkRef,
+  status : Bytes,
+) -> NullableObject = "objc2_vmnet_network_copy_serialization"
 
+///|
 /// Copy serializes a vmnet network to an xpc object. Use
 /// `vmnet_network_create_with_serialization` to create a new
 /// network object from such xpc object.
@@ -872,20 +1383,41 @@ extern "C" fn objc2_ffi_vmnet_network_copy_serialization(network : VmnetNetworkR
 /// Optionally, `status` will contain the error code.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_copy_serialization(network : VmnetNetworkRef, status : Ref[VmnetReturn]?) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_copy_serialization", b"vmnet_network_copy_serialization")
-  @Objc2Runtime.require_os("vmnet_network_copy_serialization", 260000, 0, 0, 0, 0, 0)
-  let objc2_status_raw = status.map(fn(r) { Ref((@Objc2Runtime.enum_to_i64(r.val)).to_int().reinterpret_as_uint()) })
+pub fn vmnet_network_copy_serialization(
+  network : VmnetNetworkRef,
+  status : Ref[VmnetReturn]?,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_copy_serialization", b"vmnet_network_copy_serialization",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_copy_serialization", 260000, 0, 0, 0, 0, 0,
+  )
+  let objc2_status_raw = status.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val).to_int().reinterpret_as_uint())
+  })
   let objc2_status_buf = @Objc2Runtime.ref_opt_u32_buf(objc2_status_raw)
-  defer (match (status, objc2_status_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) : VmnetReturn); _ => () })
+  defer (match (status, objc2_status_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (
+        @Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) :
+        VmnetReturn)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_u32_back(objc2_status_buf, objc2_status_raw)
-  @Foundation.NSObject::adopt(objc2_ffi_vmnet_network_copy_serialization(network, objc2_status_buf))
+  @Foundation.NSObject::adopt(
+    objc2_ffi_vmnet_network_copy_serialization(network, objc2_status_buf),
+  )
 }
 
 ///|
 #borrow(network, status)
-extern "C" fn objc2_ffi_vmnet_network_create_with_serialization(network : Object, status : Bytes) -> VmnetNetworkRef = "objc2_vmnet_network_create_with_serialization"
+extern "C" fn objc2_ffi_vmnet_network_create_with_serialization(
+  network : Object,
+  status : Bytes,
+) -> VmnetNetworkRef = "objc2_vmnet_network_create_with_serialization"
 
+///|
 /// Creates a vmnet_network from an xpc object obtained from `vmnet_network_copy_serialization`.
 ///
 /// Parameters:
@@ -900,12 +1432,27 @@ extern "C" fn objc2_ffi_vmnet_network_create_with_serialization(network : Object
 /// `status` will contain the error code.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_create_with_serialization(network : Object, status : Ref[VmnetReturn]?) -> VmnetNetworkRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_create_with_serialization", b"vmnet_network_create_with_serialization")
-  @Objc2Runtime.require_os("vmnet_network_create_with_serialization", 260000, 0, 0, 0, 0, 0)
-  let objc2_status_raw = status.map(fn(r) { Ref((@Objc2Runtime.enum_to_i64(r.val)).to_int().reinterpret_as_uint()) })
+pub fn vmnet_network_create_with_serialization(
+  network : Object,
+  status : Ref[VmnetReturn]?,
+) -> VmnetNetworkRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_create_with_serialization", b"vmnet_network_create_with_serialization",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_create_with_serialization", 260000, 0, 0, 0, 0, 0,
+  )
+  let objc2_status_raw = status.map(fn(r) {
+    Ref(@Objc2Runtime.enum_to_i64(r.val).to_int().reinterpret_as_uint())
+  })
   let objc2_status_buf = @Objc2Runtime.ref_opt_u32_buf(objc2_status_raw)
-  defer (match (status, objc2_status_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) : VmnetReturn); _ => () })
+  defer (match (status, objc2_status_raw) {
+    (Some(r), Some(w)) =>
+      r.val = (
+        @Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) :
+        VmnetReturn)
+    _ => ()
+  })
   defer @Objc2Runtime.ref_opt_u32_back(objc2_status_buf, objc2_status_raw)
   objc2_ffi_vmnet_network_create_with_serialization(network, objc2_status_buf)
 }
@@ -938,28 +1485,74 @@ pub fn vmnet_network_create_with_serialization(network : Object, status : Ref[Vm
 /// Returns a non-NULL interface handle on success, NULL otherwise.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_interface_start_with_network(network : VmnetNetworkRef, interface_desc : Object, queue : @Dispatch.DispatchQueue, start_block : (VmnetReturn, Object?) -> Unit) -> InterfaceRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_start_with_network", b"vmnet_interface_start_with_network")
-  @Objc2Runtime.require_os("vmnet_interface_start_with_network", 260000, 0, 0, 0, 0, 0)
-  vmnet_interface_start_with_network_raw(network, interface_desc, queue, objc2_blk_v_of_u32_id(fn(objc2_b0, objc2_b1) { start_block((@Objc2Runtime.enum_from_i64(objc2_b0.to_uint64().reinterpret_as_int64()) : VmnetReturn), objc2_b1) }).unwrap())
+pub fn vmnet_interface_start_with_network(
+  network : VmnetNetworkRef,
+  interface_desc : Object,
+  queue : @Dispatch.DispatchQueue,
+  start_block : (VmnetReturn, Object?) -> Unit,
+) -> InterfaceRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_start_with_network", b"vmnet_interface_start_with_network",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_interface_start_with_network", 260000, 0, 0, 0, 0, 0,
+  )
+  vmnet_interface_start_with_network_raw(
+    network,
+    interface_desc,
+    queue,
+    objc2_blk_v_of_u32_id(fn(objc2_b0, objc2_b1) {
+      start_block(
+        (
+          @Objc2Runtime.enum_from_i64(
+            objc2_b0.to_uint64().reinterpret_as_int64(),
+          ) : VmnetReturn),
+        objc2_b1,
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(network, interface_desc, queue, start_block)
-extern "C" fn objc2_ffi_vmnet_interface_start_with_network(network : VmnetNetworkRef, interface_desc : Object, queue : Object, start_block : @Objc2Runtime.Block) -> InterfaceRef = "objc2_vmnet_interface_start_with_network"
+extern "C" fn objc2_ffi_vmnet_interface_start_with_network(
+  network : VmnetNetworkRef,
+  interface_desc : Object,
+  queue : Object,
+  start_block : @Objc2Runtime.Block,
+) -> InterfaceRef = "objc2_vmnet_interface_start_with_network"
 
+///|
 /// Raw form of `vmnet_interface_start_with_network`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn vmnet_interface_start_with_network_raw(network : VmnetNetworkRef, interface_desc : Object, queue : @Dispatch.DispatchQueue, start_block : @Objc2Runtime.Block) -> InterfaceRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_interface_start_with_network_raw", b"vmnet_interface_start_with_network")
-  @Objc2Runtime.require_os("vmnet_interface_start_with_network_raw", 260000, 0, 0, 0, 0, 0)
-  objc2_ffi_vmnet_interface_start_with_network(network, interface_desc, queue.as_object(), start_block)
+pub fn vmnet_interface_start_with_network_raw(
+  network : VmnetNetworkRef,
+  interface_desc : Object,
+  queue : @Dispatch.DispatchQueue,
+  start_block : @Objc2Runtime.Block,
+) -> InterfaceRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_interface_start_with_network_raw", b"vmnet_interface_start_with_network",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_interface_start_with_network_raw", 260000, 0, 0, 0, 0, 0,
+  )
+  objc2_ffi_vmnet_interface_start_with_network(
+    network,
+    interface_desc,
+    queue.as_object(),
+    start_block,
+  )
 }
 
 ///|
 #borrow(config, interface_name)
-extern "C" fn objc2_ffi_vmnet_network_configuration_set_external_interface(config : VmnetNetworkConfigurationRef, interface_name : Bytes) -> Int32 = "objc2_vmnet_network_configuration_set_external_interface"
+extern "C" fn objc2_ffi_vmnet_network_configuration_set_external_interface(
+  config : VmnetNetworkConfigurationRef,
+  interface_name : Bytes,
+) -> Int32 = "objc2_vmnet_network_configuration_set_external_interface"
 
+///|
 /// Configures the external interface of a vmnet network.
 ///
 /// This is only applicable to networks of `VMNET_SHARED_MODE`.
@@ -975,10 +1568,23 @@ extern "C" fn objc2_ffi_vmnet_network_configuration_set_external_interface(confi
 /// VMNET_SUCCESS on success, error otherwise.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_set_external_interface(config : VmnetNetworkConfigurationRef, interface_name : String) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_set_external_interface", b"vmnet_network_configuration_set_external_interface")
-  @Objc2Runtime.require_os("vmnet_network_configuration_set_external_interface", 260000, 0, 0, 0, 0, 0)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_network_configuration_set_external_interface(config, @Objc2Runtime.cstring(interface_name))) : VmnetReturn)
+pub fn vmnet_network_configuration_set_external_interface(
+  config : VmnetNetworkConfigurationRef,
+  interface_name : String,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_set_external_interface", b"vmnet_network_configuration_set_external_interface",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_set_external_interface", 260000, 0, 0, 0, 0, 0,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_network_configuration_set_external_interface(
+        config,
+        @Objc2Runtime.cstring(interface_name),
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
@@ -989,15 +1595,23 @@ pub fn vmnet_network_configuration_set_external_interface(config : VmnetNetworkC
 ///   The network configuration object to be modified.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_disable_nat44(config : VmnetNetworkConfigurationRef) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_disable_nat44", b"vmnet_network_configuration_disable_nat44")
-  @Objc2Runtime.require_os("vmnet_network_configuration_disable_nat44", 260000, 0, 0, 0, 0, 0)
+pub fn vmnet_network_configuration_disable_nat44(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_disable_nat44", b"vmnet_network_configuration_disable_nat44",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_disable_nat44", 260000, 0, 0, 0, 0, 0,
+  )
   objc2_guarded_vmnet_network_configuration_disable_nat44(config)
 }
 
 ///|
 #borrow(config)
-extern "C" fn objc2_guarded_vmnet_network_configuration_disable_nat44(config : VmnetNetworkConfigurationRef) -> Unit = "objc2_vmnet_network_configuration_disable_nat44"
+extern "C" fn objc2_guarded_vmnet_network_configuration_disable_nat44(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit = "objc2_vmnet_network_configuration_disable_nat44"
 
 ///|
 /// Disables NAT66 on a network.
@@ -1007,15 +1621,23 @@ extern "C" fn objc2_guarded_vmnet_network_configuration_disable_nat44(config : V
 ///   The network configuration object to be modified.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_disable_nat66(config : VmnetNetworkConfigurationRef) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_disable_nat66", b"vmnet_network_configuration_disable_nat66")
-  @Objc2Runtime.require_os("vmnet_network_configuration_disable_nat66", 260000, 0, 0, 0, 0, 0)
+pub fn vmnet_network_configuration_disable_nat66(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_disable_nat66", b"vmnet_network_configuration_disable_nat66",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_disable_nat66", 260000, 0, 0, 0, 0, 0,
+  )
   objc2_guarded_vmnet_network_configuration_disable_nat66(config)
 }
 
 ///|
 #borrow(config)
-extern "C" fn objc2_guarded_vmnet_network_configuration_disable_nat66(config : VmnetNetworkConfigurationRef) -> Unit = "objc2_vmnet_network_configuration_disable_nat66"
+extern "C" fn objc2_guarded_vmnet_network_configuration_disable_nat66(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit = "objc2_vmnet_network_configuration_disable_nat66"
 
 ///|
 /// Disables DHCP server on a network.
@@ -1025,15 +1647,23 @@ extern "C" fn objc2_guarded_vmnet_network_configuration_disable_nat66(config : V
 ///   The network configuration object to be modified.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_disable_dhcp(config : VmnetNetworkConfigurationRef) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_disable_dhcp", b"vmnet_network_configuration_disable_dhcp")
-  @Objc2Runtime.require_os("vmnet_network_configuration_disable_dhcp", 260000, 0, 0, 0, 0, 0)
+pub fn vmnet_network_configuration_disable_dhcp(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_disable_dhcp", b"vmnet_network_configuration_disable_dhcp",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_disable_dhcp", 260000, 0, 0, 0, 0, 0,
+  )
   objc2_guarded_vmnet_network_configuration_disable_dhcp(config)
 }
 
 ///|
 #borrow(config)
-extern "C" fn objc2_guarded_vmnet_network_configuration_disable_dhcp(config : VmnetNetworkConfigurationRef) -> Unit = "objc2_vmnet_network_configuration_disable_dhcp"
+extern "C" fn objc2_guarded_vmnet_network_configuration_disable_dhcp(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit = "objc2_vmnet_network_configuration_disable_dhcp"
 
 ///|
 /// Disables DNS proxy on a network.
@@ -1043,15 +1673,23 @@ extern "C" fn objc2_guarded_vmnet_network_configuration_disable_dhcp(config : Vm
 ///   The network configuration object to be modified.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_disable_dns_proxy(config : VmnetNetworkConfigurationRef) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_disable_dns_proxy", b"vmnet_network_configuration_disable_dns_proxy")
-  @Objc2Runtime.require_os("vmnet_network_configuration_disable_dns_proxy", 260000, 0, 0, 0, 0, 0)
+pub fn vmnet_network_configuration_disable_dns_proxy(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_disable_dns_proxy", b"vmnet_network_configuration_disable_dns_proxy",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_disable_dns_proxy", 260000, 0, 0, 0, 0, 0,
+  )
   objc2_guarded_vmnet_network_configuration_disable_dns_proxy(config)
 }
 
 ///|
 #borrow(config)
-extern "C" fn objc2_guarded_vmnet_network_configuration_disable_dns_proxy(config : VmnetNetworkConfigurationRef) -> Unit = "objc2_vmnet_network_configuration_disable_dns_proxy"
+extern "C" fn objc2_guarded_vmnet_network_configuration_disable_dns_proxy(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit = "objc2_vmnet_network_configuration_disable_dns_proxy"
 
 ///|
 /// Disables router advertisement on a network.
@@ -1061,20 +1699,34 @@ extern "C" fn objc2_guarded_vmnet_network_configuration_disable_dns_proxy(config
 ///   The network configuration object to be modified.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_disable_router_advertisement(config : VmnetNetworkConfigurationRef) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_disable_router_advertisement", b"vmnet_network_configuration_disable_router_advertisement")
-  @Objc2Runtime.require_os("vmnet_network_configuration_disable_router_advertisement", 260000, 0, 0, 0, 0, 0)
+pub fn vmnet_network_configuration_disable_router_advertisement(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_disable_router_advertisement", b"vmnet_network_configuration_disable_router_advertisement",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_disable_router_advertisement", 260000, 0, 0, 0,
+    0, 0,
+  )
   objc2_guarded_vmnet_network_configuration_disable_router_advertisement(config)
 }
 
 ///|
 #borrow(config)
-extern "C" fn objc2_guarded_vmnet_network_configuration_disable_router_advertisement(config : VmnetNetworkConfigurationRef) -> Unit = "objc2_vmnet_network_configuration_disable_router_advertisement"
+extern "C" fn objc2_guarded_vmnet_network_configuration_disable_router_advertisement(
+  config : VmnetNetworkConfigurationRef,
+) -> Unit = "objc2_vmnet_network_configuration_disable_router_advertisement"
 
 ///|
 #borrow(config)
-extern "C" fn objc2_ffi_vmnet_network_configuration_set_ipv4_subnet(config : VmnetNetworkConfigurationRef, subnet_addr_f0 : Int32, subnet_mask_f0 : Int32) -> Int32 = "objc2_vmnet_network_configuration_set_ipv4_subnet"
+extern "C" fn objc2_ffi_vmnet_network_configuration_set_ipv4_subnet(
+  config : VmnetNetworkConfigurationRef,
+  subnet_addr_f0 : Int32,
+  subnet_mask_f0 : Int32,
+) -> Int32 = "objc2_vmnet_network_configuration_set_ipv4_subnet"
 
+///|
 /// Configures the IPv4 addresses for a vmnet network.
 /// Note that the first, second, and last addresses of the range are reserved.
 /// The second address is reserved for the host, the first and last are not
@@ -1094,16 +1746,36 @@ extern "C" fn objc2_ffi_vmnet_network_configuration_set_ipv4_subnet(config : Vmn
 /// VMNET_SUCCESS on success, error otherwise.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_set_ipv4_subnet(config : VmnetNetworkConfigurationRef, subnet_addr : UInt, subnet_mask : UInt) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_set_ipv4_subnet", b"vmnet_network_configuration_set_ipv4_subnet")
-  @Objc2Runtime.require_os("vmnet_network_configuration_set_ipv4_subnet", 260000, 0, 0, 0, 0, 0)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_network_configuration_set_ipv4_subnet(config, subnet_addr.reinterpret_as_int(), subnet_mask.reinterpret_as_int())) : VmnetReturn)
+pub fn vmnet_network_configuration_set_ipv4_subnet(
+  config : VmnetNetworkConfigurationRef,
+  subnet_addr : UInt32,
+  subnet_mask : UInt32,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_set_ipv4_subnet", b"vmnet_network_configuration_set_ipv4_subnet",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_set_ipv4_subnet", 260000, 0, 0, 0, 0, 0,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_network_configuration_set_ipv4_subnet(
+        config,
+        subnet_addr.reinterpret_as_int(),
+        subnet_mask.reinterpret_as_int(),
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
 #borrow(config, prefix)
-extern "C" fn objc2_ffi_vmnet_network_configuration_set_ipv6_prefix(config : VmnetNetworkConfigurationRef, prefix : @Objc2Runtime.Ptr, len : Int32) -> Int32 = "objc2_vmnet_network_configuration_set_ipv6_prefix"
+extern "C" fn objc2_ffi_vmnet_network_configuration_set_ipv6_prefix(
+  config : VmnetNetworkConfigurationRef,
+  prefix : @Objc2Runtime.Ptr,
+  len : Int32,
+) -> Int32 = "objc2_vmnet_network_configuration_set_ipv6_prefix"
 
+///|
 /// Configures the IPv6 prefix for a vmnet network object.
 ///
 /// Parameters:
@@ -1120,16 +1792,35 @@ extern "C" fn objc2_ffi_vmnet_network_configuration_set_ipv6_prefix(config : Vmn
 /// VMNET_SUCCESS on success, error otherwise.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_set_ipv6_prefix(config : VmnetNetworkConfigurationRef, prefix : @Objc2Runtime.Ptr, len : Int32) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_set_ipv6_prefix", b"vmnet_network_configuration_set_ipv6_prefix")
-  @Objc2Runtime.require_os("vmnet_network_configuration_set_ipv6_prefix", 260000, 0, 0, 0, 0, 0)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_network_configuration_set_ipv6_prefix(config, prefix, len)) : VmnetReturn)
+pub fn vmnet_network_configuration_set_ipv6_prefix(
+  config : VmnetNetworkConfigurationRef,
+  prefix : @Objc2Runtime.Ptr,
+  len : Int32,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_set_ipv6_prefix", b"vmnet_network_configuration_set_ipv6_prefix",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_set_ipv6_prefix", 260000, 0, 0, 0, 0, 0,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_network_configuration_set_ipv6_prefix(config, prefix, len),
+    ) : VmnetReturn)
 }
 
 ///|
 #borrow(config, internal_address)
-extern "C" fn objc2_ffi_vmnet_network_configuration_add_port_forwarding_rule(config : VmnetNetworkConfigurationRef, protocol : Int32, address_family : Int32, internal_port : Int32, external_port : Int32, internal_address : @Objc2Runtime.Ptr) -> Int32 = "objc2_vmnet_network_configuration_add_port_forwarding_rule"
+extern "C" fn objc2_ffi_vmnet_network_configuration_add_port_forwarding_rule(
+  config : VmnetNetworkConfigurationRef,
+  protocol : Int32,
+  address_family : Int32,
+  internal_port : Int32,
+  external_port : Int32,
+  internal_address : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_vmnet_network_configuration_add_port_forwarding_rule"
 
+///|
 /// Configures a new port forwarding rule for a vmnet network. These rules will
 /// not be able to be removed or queried until network has been started.
 /// To do that, use `vmnet_interface_remove_ip_forwarding_rule` or
@@ -1164,16 +1855,47 @@ extern "C" fn objc2_ffi_vmnet_network_configuration_add_port_forwarding_rule(con
 /// VMNET_SUCCESS on success, error otherwise.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_add_port_forwarding_rule(config : VmnetNetworkConfigurationRef, protocol : Int32, address_family : Int32, internal_port : UInt16, external_port : UInt16, internal_address : @Objc2Runtime.Ptr) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_add_port_forwarding_rule", b"vmnet_network_configuration_add_port_forwarding_rule")
-  @Objc2Runtime.require_os("vmnet_network_configuration_add_port_forwarding_rule", 260000, 0, 0, 0, 0, 0)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_network_configuration_add_port_forwarding_rule(config, protocol, address_family, internal_port.to_int(), external_port.to_int(), internal_address)) : VmnetReturn)
+pub fn vmnet_network_configuration_add_port_forwarding_rule(
+  config : VmnetNetworkConfigurationRef,
+  protocol : Int32,
+  address_family : Int32,
+  internal_port : UInt16,
+  external_port : UInt16,
+  internal_address : @Objc2Runtime.Ptr,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_add_port_forwarding_rule", b"vmnet_network_configuration_add_port_forwarding_rule",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_add_port_forwarding_rule", 260000, 0, 0, 0, 0, 0,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_network_configuration_add_port_forwarding_rule(
+        config,
+        protocol,
+        address_family,
+        internal_port.to_int(),
+        external_port.to_int(),
+        internal_address,
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
 #borrow(config)
-extern "C" fn objc2_ffi_vmnet_network_configuration_add_dhcp_reservation(config : VmnetNetworkConfigurationRef, client_f0 : Int32, client_f1 : Int32, client_f2 : Int32, client_f3 : Int32, client_f4 : Int32, client_f5 : Int32, reservation_f0 : Int32) -> Int32 = "objc2_vmnet_network_configuration_add_dhcp_reservation"
+extern "C" fn objc2_ffi_vmnet_network_configuration_add_dhcp_reservation(
+  config : VmnetNetworkConfigurationRef,
+  client_f0 : Int32,
+  client_f1 : Int32,
+  client_f2 : Int32,
+  client_f3 : Int32,
+  client_f4 : Int32,
+  client_f5 : Int32,
+  reservation_f0 : Int32,
+) -> Int32 = "objc2_vmnet_network_configuration_add_dhcp_reservation"
 
+///|
 /// Configures a new dhcp reservation for a vmnet network.
 ///
 /// Reserve a DHCP address for a client with certain MAC address.
@@ -1193,16 +1915,40 @@ extern "C" fn objc2_ffi_vmnet_network_configuration_add_dhcp_reservation(config 
 /// VMNET_SUCCESS on success, error otherwise.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_add_dhcp_reservation(config : VmnetNetworkConfigurationRef, client : (Byte, Byte, Byte, Byte, Byte, Byte), reservation : UInt) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_add_dhcp_reservation", b"vmnet_network_configuration_add_dhcp_reservation")
-  @Objc2Runtime.require_os("vmnet_network_configuration_add_dhcp_reservation", 260000, 0, 0, 0, 0, 0)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_network_configuration_add_dhcp_reservation(config, client.0.to_int(), client.1.to_int(), client.2.to_int(), client.3.to_int(), client.4.to_int(), client.5.to_int(), reservation.reinterpret_as_int())) : VmnetReturn)
+pub fn vmnet_network_configuration_add_dhcp_reservation(
+  config : VmnetNetworkConfigurationRef,
+  client : (Byte, Byte, Byte, Byte, Byte, Byte),
+  reservation : UInt32,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_add_dhcp_reservation", b"vmnet_network_configuration_add_dhcp_reservation",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_add_dhcp_reservation", 260000, 0, 0, 0, 0, 0,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_network_configuration_add_dhcp_reservation(
+        config,
+        client.0.to_int(),
+        client.1.to_int(),
+        client.2.to_int(),
+        client.3.to_int(),
+        client.4.to_int(),
+        client.5.to_int(),
+        reservation.reinterpret_as_int(),
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
 #borrow(config)
-extern "C" fn objc2_ffi_vmnet_network_configuration_set_mtu(config : VmnetNetworkConfigurationRef, mtu : Int32) -> Int32 = "objc2_vmnet_network_configuration_set_mtu"
+extern "C" fn objc2_ffi_vmnet_network_configuration_set_mtu(
+  config : VmnetNetworkConfigurationRef,
+  mtu : Int32,
+) -> Int32 = "objc2_vmnet_network_configuration_set_mtu"
 
+///|
 /// Configures the maximum transmission unit (MTU) for a vmnet network.
 ///
 /// Parameters:
@@ -1216,10 +1962,23 @@ extern "C" fn objc2_ffi_vmnet_network_configuration_set_mtu(config : VmnetNetwor
 /// VMNET_SUCCESS on success, error otherwise.
 ///
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn vmnet_network_configuration_set_mtu(config : VmnetNetworkConfigurationRef, mtu : UInt) -> VmnetReturn raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("vmnet_network_configuration_set_mtu", b"vmnet_network_configuration_set_mtu")
-  @Objc2Runtime.require_os("vmnet_network_configuration_set_mtu", 260000, 0, 0, 0, 0, 0)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_vmnet_network_configuration_set_mtu(config, mtu.reinterpret_as_int())) : VmnetReturn)
+pub fn vmnet_network_configuration_set_mtu(
+  config : VmnetNetworkConfigurationRef,
+  mtu : UInt32,
+) -> VmnetReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "vmnet_network_configuration_set_mtu", b"vmnet_network_configuration_set_mtu",
+  )
+  @Objc2Runtime.require_os(
+    "vmnet_network_configuration_set_mtu", 260000, 0, 0, 0, 0, 0,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_vmnet_network_configuration_set_mtu(
+        config,
+        mtu.reinterpret_as_int(),
+      ),
+    ) : VmnetReturn)
 }
 
 ///|
@@ -1450,14 +2209,27 @@ pub fn vmnet_write_max_packets_key() -> Bytes {
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_u32_id_ffi(
-  invoke : FuncRef[(((UInt, @Objc2Runtime.Object?) -> Unit), UInt, @Objc2Runtime.NullableObject) -> Unit],
-  closure : (UInt, @Objc2Runtime.Object?) -> Unit,
+  invoke : FuncRef[
+    (
+      (UInt32, @Objc2Runtime.Object?) -> Unit,
+      UInt32,
+      @Objc2Runtime.NullableObject,
+    ) -> Unit,
+  ],
+  closure : (UInt32, @Objc2Runtime.Object?) -> Unit,
 ) -> @Objc2Runtime.NullableObject = "objc2_vmnet_blk_v_of_u32_id"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_u32_id(f : (UInt, @Objc2Runtime.Object?) -> Unit) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(objc2_blk_v_of_u32_id_ffi(fn(g, x0, x1) { g(x0, @Objc2Runtime.adopt_object(x1)) }, f))
+fn objc2_blk_v_of_u32_id(
+  f : (UInt32, @Objc2Runtime.Object?) -> Unit,
+) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(
+    objc2_blk_v_of_u32_id_ffi(
+      fn(g, x0, x1) { g(x0, @Objc2Runtime.adopt_object(x1)) },
+      f,
+    ),
+  )
 }
 
 ///|
@@ -1565,13 +2337,17 @@ pub fn vmnet_interface_add_ip_port_forwarding_rule_raw_available() -> Bool {
 ///|
 /// Whether `vmnet_interface_remove_ip_port_forwarding_rule` is available on the running OS.
 pub fn vmnet_interface_remove_ip_port_forwarding_rule_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"vmnet_interface_remove_ip_port_forwarding_rule")
+  @Objc2Runtime.symbol_available(
+    b"vmnet_interface_remove_ip_port_forwarding_rule",
+  )
 }
 
 ///|
 /// Whether `vmnet_interface_remove_ip_port_forwarding_rule_raw` is available on the running OS.
 pub fn vmnet_interface_remove_ip_port_forwarding_rule_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"vmnet_interface_remove_ip_port_forwarding_rule")
+  @Objc2Runtime.symbol_available(
+    b"vmnet_interface_remove_ip_port_forwarding_rule",
+  )
 }
 
 ///|
@@ -1583,13 +2359,17 @@ pub fn vmnet_ip_port_forwarding_rule_get_details_available() -> Bool {
 ///|
 /// Whether `vmnet_interface_get_ip_port_forwarding_rules` is available on the running OS.
 pub fn vmnet_interface_get_ip_port_forwarding_rules_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"vmnet_interface_get_ip_port_forwarding_rules")
+  @Objc2Runtime.symbol_available(
+    b"vmnet_interface_get_ip_port_forwarding_rules",
+  )
 }
 
 ///|
 /// Whether `vmnet_interface_get_ip_port_forwarding_rules_raw` is available on the running OS.
 pub fn vmnet_interface_get_ip_port_forwarding_rules_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"vmnet_interface_get_ip_port_forwarding_rules")
+  @Objc2Runtime.symbol_available(
+    b"vmnet_interface_get_ip_port_forwarding_rules",
+  )
 }
 
 ///|
@@ -1601,113 +2381,142 @@ pub fn vmnet_copy_shared_interface_list_available() -> Bool {
 ///|
 /// Whether `vmnet_network_configuration_create` is available on the running OS.
 pub fn vmnet_network_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_create")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_configuration_create")
 }
 
 ///|
 /// Whether `vmnet_network_create` is available on the running OS.
 pub fn vmnet_network_create_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_create")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_create")
 }
 
 ///|
 /// Whether `vmnet_network_get_ipv4_subnet` is available on the running OS.
 pub fn vmnet_network_get_ipv4_subnet_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_get_ipv4_subnet")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_get_ipv4_subnet")
 }
 
 ///|
 /// Whether `vmnet_network_get_ipv6_prefix` is available on the running OS.
 pub fn vmnet_network_get_ipv6_prefix_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_get_ipv6_prefix")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_get_ipv6_prefix")
 }
 
 ///|
 /// Whether `vmnet_network_copy_serialization` is available on the running OS.
 pub fn vmnet_network_copy_serialization_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_copy_serialization")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_copy_serialization")
 }
 
 ///|
 /// Whether `vmnet_network_create_with_serialization` is available on the running OS.
 pub fn vmnet_network_create_with_serialization_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_create_with_serialization")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_create_with_serialization")
 }
 
 ///|
 /// Whether `vmnet_interface_start_with_network` is available on the running OS.
 pub fn vmnet_interface_start_with_network_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_interface_start_with_network")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_interface_start_with_network")
 }
 
 ///|
 /// Whether `vmnet_interface_start_with_network_raw` is available on the running OS.
 pub fn vmnet_interface_start_with_network_raw_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_interface_start_with_network")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_interface_start_with_network")
 }
 
 ///|
 /// Whether `vmnet_network_configuration_set_external_interface` is available on the running OS.
 pub fn vmnet_network_configuration_set_external_interface_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_set_external_interface")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(
+    b"vmnet_network_configuration_set_external_interface",
+  )
 }
 
 ///|
 /// Whether `vmnet_network_configuration_disable_nat44` is available on the running OS.
 pub fn vmnet_network_configuration_disable_nat44_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_disable_nat44")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_configuration_disable_nat44")
 }
 
 ///|
 /// Whether `vmnet_network_configuration_disable_nat66` is available on the running OS.
 pub fn vmnet_network_configuration_disable_nat66_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_disable_nat66")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_configuration_disable_nat66")
 }
 
 ///|
 /// Whether `vmnet_network_configuration_disable_dhcp` is available on the running OS.
 pub fn vmnet_network_configuration_disable_dhcp_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_disable_dhcp")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_configuration_disable_dhcp")
 }
 
 ///|
 /// Whether `vmnet_network_configuration_disable_dns_proxy` is available on the running OS.
 pub fn vmnet_network_configuration_disable_dns_proxy_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_disable_dns_proxy")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(
+    b"vmnet_network_configuration_disable_dns_proxy",
+  )
 }
 
 ///|
 /// Whether `vmnet_network_configuration_disable_router_advertisement` is available on the running OS.
 pub fn vmnet_network_configuration_disable_router_advertisement_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_disable_router_advertisement")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(
+    b"vmnet_network_configuration_disable_router_advertisement",
+  )
 }
 
 ///|
 /// Whether `vmnet_network_configuration_set_ipv4_subnet` is available on the running OS.
 pub fn vmnet_network_configuration_set_ipv4_subnet_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_set_ipv4_subnet")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_configuration_set_ipv4_subnet")
 }
 
 ///|
 /// Whether `vmnet_network_configuration_set_ipv6_prefix` is available on the running OS.
 pub fn vmnet_network_configuration_set_ipv6_prefix_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_set_ipv6_prefix")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_configuration_set_ipv6_prefix")
 }
 
 ///|
 /// Whether `vmnet_network_configuration_add_port_forwarding_rule` is available on the running OS.
 pub fn vmnet_network_configuration_add_port_forwarding_rule_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_add_port_forwarding_rule")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(
+    b"vmnet_network_configuration_add_port_forwarding_rule",
+  )
 }
 
 ///|
 /// Whether `vmnet_network_configuration_add_dhcp_reservation` is available on the running OS.
 pub fn vmnet_network_configuration_add_dhcp_reservation_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_add_dhcp_reservation")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(
+    b"vmnet_network_configuration_add_dhcp_reservation",
+  )
 }
 
 ///|
 /// Whether `vmnet_network_configuration_set_mtu` is available on the running OS.
 pub fn vmnet_network_configuration_set_mtu_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"vmnet_network_configuration_set_mtu")
+  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(b"vmnet_network_configuration_set_mtu")
 }

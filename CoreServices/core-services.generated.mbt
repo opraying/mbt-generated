@@ -43358,25 +43358,14 @@ pub fn uc_compare_text(collator_ref : Collator, text1_ptr : Bytes, text1_length 
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1390435-ucdisposecollator
-extern "C" fn objc2_st_uc_dispose_collator() -> Collator = "objc2_UCDisposeCollator"
+#borrow(collator_ref)
+pub extern "C" fn uc_dispose_collator_status(collator_ref : Collator) -> Int32 = "objc2_UCDisposeCollator"
 
 ///|
-/// Raw form of `uc_dispose_collator`: the `OSStatus` (0 = success) and the result.
-pub fn uc_dispose_collator_status() -> (Int, Collator) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("uc_dispose_collator_status", b"UCDisposeCollator")
-  let objc2_v = objc2_st_uc_dispose_collator()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Docs: https://developer.apple.com/documentation/coreservices/1390435-ucdisposecollator
-///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `uc_dispose_collator_status` returns the raw code.
-pub fn uc_dispose_collator() -> Collator raise {
+pub fn uc_dispose_collator(collator_ref : Collator) -> Unit raise {
   @Objc2Runtime.require_symbol("uc_dispose_collator", b"UCDisposeCollator")
-  let (objc2_s, objc2_v) = uc_dispose_collator_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, uc_dispose_collator_status(collator_ref))
 }
 
 ///|
@@ -43495,28 +43484,15 @@ pub fn uc_find_text_break(break_ref : TextBreakLocator, break_type : UInt, optio
 /// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1390419-ucdisposetextbreaklocator
-extern "C" fn objc2_st_uc_dispose_text_break_locator() -> TextBreakLocator = "objc2_UCDisposeTextBreakLocator"
-
-///|
-/// Raw form of `uc_dispose_text_break_locator`: the `OSStatus` (0 = success) and the result.
-pub fn uc_dispose_text_break_locator_status() -> (Int, TextBreakLocator) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("uc_dispose_text_break_locator_status", b"UCDisposeTextBreakLocator")
-  let objc2_v = objc2_st_uc_dispose_text_break_locator()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Deprecated (SDK): macOS 10.6.
-///
-/// Docs: https://developer.apple.com/documentation/coreservices/1390419-ucdisposetextbreaklocator
-///
-/// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `uc_dispose_text_break_locator_status` returns the raw code.
+#borrow(break_ref)
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn uc_dispose_text_break_locator() -> TextBreakLocator raise {
+pub extern "C" fn uc_dispose_text_break_locator_status(break_ref : TextBreakLocator) -> Int32 = "objc2_UCDisposeTextBreakLocator"
+
+///|
+/// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `uc_dispose_text_break_locator_status` returns the raw code.
+pub fn uc_dispose_text_break_locator(break_ref : TextBreakLocator) -> Unit raise {
   @Objc2Runtime.require_symbol("uc_dispose_text_break_locator", b"UCDisposeTextBreakLocator")
-  let (objc2_s, objc2_v) = uc_dispose_text_break_locator_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, uc_dispose_text_break_locator_status(break_ref))
 }
 
 ///|
@@ -43561,25 +43537,14 @@ pub fn uc_type_select_flush_selector_data(ref_ : UCTypeSelect) -> Unit raise {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1390644-uctypeselectreleaseselector
-extern "C" fn objc2_st_uc_type_select_release_selector() -> UCTypeSelect = "objc2_UCTypeSelectReleaseSelector"
+#borrow(ref_)
+pub extern "C" fn uc_type_select_release_selector_status(ref_ : UCTypeSelect) -> Int32 = "objc2_UCTypeSelectReleaseSelector"
 
 ///|
-/// Raw form of `uc_type_select_release_selector`: the `OSStatus` (0 = success) and the result.
-pub fn uc_type_select_release_selector_status() -> (Int, UCTypeSelect) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("uc_type_select_release_selector_status", b"UCTypeSelectReleaseSelector")
-  let objc2_v = objc2_st_uc_type_select_release_selector()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Docs: https://developer.apple.com/documentation/coreservices/1390644-uctypeselectreleaseselector
-///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `uc_type_select_release_selector_status` returns the raw code.
-pub fn uc_type_select_release_selector() -> UCTypeSelect raise {
+pub fn uc_type_select_release_selector(ref_ : UCTypeSelect) -> Unit raise {
   @Objc2Runtime.require_symbol("uc_type_select_release_selector", b"UCTypeSelectReleaseSelector")
-  let (objc2_s, objc2_v) = uc_type_select_release_selector_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, uc_type_select_release_selector_status(ref_))
 }
 
 ///|
@@ -44767,71 +44732,38 @@ pub fn change_unicode_to_text_info(io_unicode_to_text_info : UnicodeToTextInfo, 
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1433669-disposetexttounicodeinfo
-extern "C" fn objc2_st_dispose_text_to_unicode_info() -> TextToUnicodeInfo = "objc2_DisposeTextToUnicodeInfo"
+#borrow(io_text_to_unicode_info)
+pub extern "C" fn dispose_text_to_unicode_info_status(io_text_to_unicode_info : TextToUnicodeInfo) -> Int32 = "objc2_DisposeTextToUnicodeInfo"
 
 ///|
-/// Raw form of `dispose_text_to_unicode_info`: the `OSStatus` (0 = success) and the result.
-pub fn dispose_text_to_unicode_info_status() -> (Int, TextToUnicodeInfo) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("dispose_text_to_unicode_info_status", b"DisposeTextToUnicodeInfo")
-  let objc2_v = objc2_st_dispose_text_to_unicode_info()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Docs: https://developer.apple.com/documentation/coreservices/1433669-disposetexttounicodeinfo
-///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `dispose_text_to_unicode_info_status` returns the raw code.
-pub fn dispose_text_to_unicode_info() -> TextToUnicodeInfo raise {
+pub fn dispose_text_to_unicode_info(io_text_to_unicode_info : TextToUnicodeInfo) -> Unit raise {
   @Objc2Runtime.require_symbol("dispose_text_to_unicode_info", b"DisposeTextToUnicodeInfo")
-  let (objc2_s, objc2_v) = dispose_text_to_unicode_info_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, dispose_text_to_unicode_info_status(io_text_to_unicode_info))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1433564-disposeunicodetotextinfo
-extern "C" fn objc2_st_dispose_unicode_to_text_info() -> UnicodeToTextInfo = "objc2_DisposeUnicodeToTextInfo"
+#borrow(io_unicode_to_text_info)
+pub extern "C" fn dispose_unicode_to_text_info_status(io_unicode_to_text_info : UnicodeToTextInfo) -> Int32 = "objc2_DisposeUnicodeToTextInfo"
 
 ///|
-/// Raw form of `dispose_unicode_to_text_info`: the `OSStatus` (0 = success) and the result.
-pub fn dispose_unicode_to_text_info_status() -> (Int, UnicodeToTextInfo) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("dispose_unicode_to_text_info_status", b"DisposeUnicodeToTextInfo")
-  let objc2_v = objc2_st_dispose_unicode_to_text_info()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Docs: https://developer.apple.com/documentation/coreservices/1433564-disposeunicodetotextinfo
-///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `dispose_unicode_to_text_info_status` returns the raw code.
-pub fn dispose_unicode_to_text_info() -> UnicodeToTextInfo raise {
+pub fn dispose_unicode_to_text_info(io_unicode_to_text_info : UnicodeToTextInfo) -> Unit raise {
   @Objc2Runtime.require_symbol("dispose_unicode_to_text_info", b"DisposeUnicodeToTextInfo")
-  let (objc2_s, objc2_v) = dispose_unicode_to_text_info_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, dispose_unicode_to_text_info_status(io_unicode_to_text_info))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1433595-disposeunicodetotextruninfo
-extern "C" fn objc2_st_dispose_unicode_to_text_run_info() -> UnicodeToTextRunInfo = "objc2_DisposeUnicodeToTextRunInfo"
+#borrow(io_unicode_to_text_run_info)
+pub extern "C" fn dispose_unicode_to_text_run_info_status(io_unicode_to_text_run_info : UnicodeToTextRunInfo) -> Int32 = "objc2_DisposeUnicodeToTextRunInfo"
 
 ///|
-/// Raw form of `dispose_unicode_to_text_run_info`: the `OSStatus` (0 = success) and the result.
-pub fn dispose_unicode_to_text_run_info_status() -> (Int, UnicodeToTextRunInfo) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("dispose_unicode_to_text_run_info_status", b"DisposeUnicodeToTextRunInfo")
-  let objc2_v = objc2_st_dispose_unicode_to_text_run_info()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Docs: https://developer.apple.com/documentation/coreservices/1433595-disposeunicodetotextruninfo
-///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `dispose_unicode_to_text_run_info_status` returns the raw code.
-pub fn dispose_unicode_to_text_run_info() -> UnicodeToTextRunInfo raise {
+pub fn dispose_unicode_to_text_run_info(io_unicode_to_text_run_info : UnicodeToTextRunInfo) -> Unit raise {
   @Objc2Runtime.require_symbol("dispose_unicode_to_text_run_info", b"DisposeUnicodeToTextRunInfo")
-  let (objc2_s, objc2_v) = dispose_unicode_to_text_run_info_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, dispose_unicode_to_text_run_info_status(io_unicode_to_text_run_info))
 }
 
 ///|
@@ -51065,28 +50997,15 @@ pub fn kc_make_alias_from_kc_ref(keychain : KCRef) -> CFType raise {
 /// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563130-kcreleasekeychain
-extern "C" fn objc2_st_kc_release_keychain() -> KCRef = "objc2_KCReleaseKeychain"
-
-///|
-/// Raw form of `kc_release_keychain`: the `OSStatus` (0 = success) and the result.
-pub fn kc_release_keychain_status() -> (Int, KCRef) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("kc_release_keychain_status", b"KCReleaseKeychain")
-  let objc2_v = objc2_st_kc_release_keychain()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Deprecated (SDK): macOS 10.6. No longer supported.
-///
-/// Docs: https://developer.apple.com/documentation/coreservices/1563130-kcreleasekeychain
-///
-/// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_release_keychain_status` returns the raw code.
+#borrow(keychain)
 #deprecated("Apple SDK: macOS 10.6. No longer supported.")
-pub fn kc_release_keychain() -> KCRef raise {
+pub extern "C" fn kc_release_keychain_status(keychain : KCRef) -> Int32 = "objc2_KCReleaseKeychain"
+
+///|
+/// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_release_keychain_status` returns the raw code.
+pub fn kc_release_keychain(keychain : KCRef) -> Unit raise {
   @Objc2Runtime.require_symbol("kc_release_keychain", b"KCReleaseKeychain")
-  let (objc2_s, objc2_v) = kc_release_keychain_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, kc_release_keychain_status(keychain))
 }
 
 ///|
@@ -51582,28 +51501,15 @@ pub fn kc_update_item(item : KCItem) -> Unit raise {
 /// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563161-kcreleaseitem
-extern "C" fn objc2_st_kc_release_item() -> KCItem = "objc2_KCReleaseItem"
-
-///|
-/// Raw form of `kc_release_item`: the `OSStatus` (0 = success) and the result.
-pub fn kc_release_item_status() -> (Int, KCItem) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("kc_release_item_status", b"KCReleaseItem")
-  let objc2_v = objc2_st_kc_release_item()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Deprecated (SDK): macOS 10.6. No longer supported.
-///
-/// Docs: https://developer.apple.com/documentation/coreservices/1563161-kcreleaseitem
-///
-/// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_release_item_status` returns the raw code.
+#borrow(item)
 #deprecated("Apple SDK: macOS 10.6. No longer supported.")
-pub fn kc_release_item() -> KCItem raise {
+pub extern "C" fn kc_release_item_status(item : KCItem) -> Int32 = "objc2_KCReleaseItem"
+
+///|
+/// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_release_item_status` returns the raw code.
+pub fn kc_release_item(item : KCItem) -> Unit raise {
   @Objc2Runtime.require_symbol("kc_release_item", b"KCReleaseItem")
-  let (objc2_s, objc2_v) = kc_release_item_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, kc_release_item_status(item))
 }
 
 ///|
@@ -51683,28 +51589,15 @@ pub fn kc_find_next_item(search : KCSearch) -> KCItem raise {
 /// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1562982-kcreleasesearch
-extern "C" fn objc2_st_kc_release_search() -> KCSearch = "objc2_KCReleaseSearch"
-
-///|
-/// Raw form of `kc_release_search`: the `OSStatus` (0 = success) and the result.
-pub fn kc_release_search_status() -> (Int, KCSearch) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("kc_release_search_status", b"KCReleaseSearch")
-  let objc2_v = objc2_st_kc_release_search()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Deprecated (SDK): macOS 10.6. No longer supported.
-///
-/// Docs: https://developer.apple.com/documentation/coreservices/1562982-kcreleasesearch
-///
-/// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_release_search_status` returns the raw code.
+#borrow(search)
 #deprecated("Apple SDK: macOS 10.6. No longer supported.")
-pub fn kc_release_search() -> KCSearch raise {
+pub extern "C" fn kc_release_search_status(search : KCSearch) -> Int32 = "objc2_KCReleaseSearch"
+
+///|
+/// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_release_search_status` returns the raw code.
+pub fn kc_release_search(search : KCSearch) -> Unit raise {
   @Objc2Runtime.require_symbol("kc_release_search", b"KCReleaseSearch")
-  let (objc2_s, objc2_v) = kc_release_search_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, kc_release_search_status(search))
 }
 
 ///|
@@ -60042,6 +59935,13 @@ pub fn UCTypeSelect::flush_selector_data(self : UCTypeSelect) -> Unit raise {
 }
 
 ///|
+/// Method form of `uc_type_select_release_selector`.
+/// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `uc_type_select_release_selector_status` returns the raw code.
+pub fn UCTypeSelect::release_selector(self : UCTypeSelect) -> Unit raise {
+  uc_type_select_release_selector(self)
+}
+
+///|
 /// Method form of `uc_type_select_would_reset_buffer`.
 pub fn[S : @CoreFoundation.AsCFString] UCTypeSelect::would_reset_buffer(self : UCTypeSelect, in_text : S, in_event_time : Double) -> Bool {
   let in_text = in_text.as_cfstring()
@@ -65395,12 +65295,6 @@ pub fn uc_compare_text_available() -> Bool {
 }
 
 ///|
-/// Whether `uc_dispose_collator_status` is available on the running OS.
-pub fn uc_dispose_collator_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"UCDisposeCollator")
-}
-
-///|
 /// Whether `uc_dispose_collator` is available on the running OS.
 pub fn uc_dispose_collator_available() -> Bool {
   @Objc2Runtime.symbol_available(b"UCDisposeCollator")
@@ -65455,12 +65349,6 @@ pub fn uc_find_text_break_available() -> Bool {
 }
 
 ///|
-/// Whether `uc_dispose_text_break_locator_status` is available on the running OS.
-pub fn uc_dispose_text_break_locator_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"UCDisposeTextBreakLocator")
-}
-
-///|
 /// Whether `uc_dispose_text_break_locator` is available on the running OS.
 pub fn uc_dispose_text_break_locator_available() -> Bool {
   @Objc2Runtime.symbol_available(b"UCDisposeTextBreakLocator")
@@ -65482,12 +65370,6 @@ pub fn uc_type_select_create_selector_available() -> Bool {
 /// Whether `uc_type_select_flush_selector_data` is available on the running OS.
 pub fn uc_type_select_flush_selector_data_available() -> Bool {
   @Objc2Runtime.symbol_available(b"UCTypeSelectFlushSelectorData")
-}
-
-///|
-/// Whether `uc_type_select_release_selector_status` is available on the running OS.
-pub fn uc_type_select_release_selector_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"UCTypeSelectReleaseSelector")
 }
 
 ///|
@@ -66043,33 +65925,15 @@ pub fn change_unicode_to_text_info_available() -> Bool {
 }
 
 ///|
-/// Whether `dispose_text_to_unicode_info_status` is available on the running OS.
-pub fn dispose_text_to_unicode_info_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"DisposeTextToUnicodeInfo")
-}
-
-///|
 /// Whether `dispose_text_to_unicode_info` is available on the running OS.
 pub fn dispose_text_to_unicode_info_available() -> Bool {
   @Objc2Runtime.symbol_available(b"DisposeTextToUnicodeInfo")
 }
 
 ///|
-/// Whether `dispose_unicode_to_text_info_status` is available on the running OS.
-pub fn dispose_unicode_to_text_info_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"DisposeUnicodeToTextInfo")
-}
-
-///|
 /// Whether `dispose_unicode_to_text_info` is available on the running OS.
 pub fn dispose_unicode_to_text_info_available() -> Bool {
   @Objc2Runtime.symbol_available(b"DisposeUnicodeToTextInfo")
-}
-
-///|
-/// Whether `dispose_unicode_to_text_run_info_status` is available on the running OS.
-pub fn dispose_unicode_to_text_run_info_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"DisposeUnicodeToTextRunInfo")
 }
 
 ///|
@@ -67753,12 +67617,6 @@ pub fn kc_make_alias_from_kc_ref_available() -> Bool {
 }
 
 ///|
-/// Whether `kc_release_keychain_status` is available on the running OS.
-pub fn kc_release_keychain_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"KCReleaseKeychain")
-}
-
-///|
 /// Whether `kc_release_keychain` is available on the running OS.
 pub fn kc_release_keychain_available() -> Bool {
   @Objc2Runtime.symbol_available(b"KCReleaseKeychain")
@@ -67957,12 +67815,6 @@ pub fn kc_update_item_available() -> Bool {
 }
 
 ///|
-/// Whether `kc_release_item_status` is available on the running OS.
-pub fn kc_release_item_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"KCReleaseItem")
-}
-
-///|
 /// Whether `kc_release_item` is available on the running OS.
 pub fn kc_release_item_available() -> Bool {
   @Objc2Runtime.symbol_available(b"KCReleaseItem")
@@ -67996,12 +67848,6 @@ pub fn kc_find_next_item_status_available() -> Bool {
 /// Whether `kc_find_next_item` is available on the running OS.
 pub fn kc_find_next_item_available() -> Bool {
   @Objc2Runtime.symbol_available(b"KCFindNextItem")
-}
-
-///|
-/// Whether `kc_release_search_status` is available on the running OS.
-pub fn kc_release_search_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"KCReleaseSearch")
 }
 
 ///|

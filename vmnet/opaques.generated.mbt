@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -31,7 +34,9 @@ extern "C" fn objc2_interfaceref_to_ptr(p : InterfaceRef) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_interfaceref_from_ptr(p : @Objc2Runtime.Ptr) -> InterfaceRef = "objc2_assume_object"
+extern "C" fn objc2_interfaceref_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> InterfaceRef = "objc2_assume_object"
 
 ///|
 pub fn InterfaceRef::as_ptr(self : InterfaceRef) -> @Objc2Runtime.Ptr {
@@ -44,7 +49,7 @@ pub fn InterfaceRef::from_ptr(p : @Objc2Runtime.Ptr) -> InterfaceRef {
 }
 
 ///|
-pub impl Eq for InterfaceRef with equal(self, other) {
+pub impl Eq for InterfaceRef with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -73,11 +78,15 @@ pub fn adopt_vmnetnetworkref(p : VmnetNetworkRef) -> VmnetNetworkRef? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vmnetnetworkref_to_ptr(p : VmnetNetworkRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vmnetnetworkref_to_ptr(
+  p : VmnetNetworkRef,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vmnetnetworkref_from_ptr(p : @Objc2Runtime.Ptr) -> VmnetNetworkRef = "objc2_assume_object"
+extern "C" fn objc2_vmnetnetworkref_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VmnetNetworkRef = "objc2_assume_object"
 
 ///|
 pub fn VmnetNetworkRef::as_ptr(self : VmnetNetworkRef) -> @Objc2Runtime.Ptr {
@@ -90,7 +99,7 @@ pub fn VmnetNetworkRef::from_ptr(p : @Objc2Runtime.Ptr) -> VmnetNetworkRef {
 }
 
 ///|
-pub impl Eq for VmnetNetworkRef with equal(self, other) {
+pub impl Eq for VmnetNetworkRef with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -106,10 +115,14 @@ pub extern "C" fn null_vmnetnetworkconfigurationref() -> VmnetNetworkConfigurati
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vmnetnetworkconfigurationref_is_null(p : VmnetNetworkConfigurationRef) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vmnetnetworkconfigurationref_is_null(
+  p : VmnetNetworkConfigurationRef,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vmnetnetworkconfigurationref(p : VmnetNetworkConfigurationRef) -> VmnetNetworkConfigurationRef? {
+pub fn adopt_vmnetnetworkconfigurationref(
+  p : VmnetNetworkConfigurationRef,
+) -> VmnetNetworkConfigurationRef? {
   if objc2_vmnetnetworkconfigurationref_is_null(p) {
     None
   } else {
@@ -119,27 +132,34 @@ pub fn adopt_vmnetnetworkconfigurationref(p : VmnetNetworkConfigurationRef) -> V
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vmnetnetworkconfigurationref_to_ptr(p : VmnetNetworkConfigurationRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vmnetnetworkconfigurationref_to_ptr(
+  p : VmnetNetworkConfigurationRef,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vmnetnetworkconfigurationref_from_ptr(p : @Objc2Runtime.Ptr) -> VmnetNetworkConfigurationRef = "objc2_assume_object"
+extern "C" fn objc2_vmnetnetworkconfigurationref_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VmnetNetworkConfigurationRef = "objc2_assume_object"
 
 ///|
-pub fn VmnetNetworkConfigurationRef::as_ptr(self : VmnetNetworkConfigurationRef) -> @Objc2Runtime.Ptr {
+pub fn VmnetNetworkConfigurationRef::as_ptr(
+  self : VmnetNetworkConfigurationRef,
+) -> @Objc2Runtime.Ptr {
   objc2_vmnetnetworkconfigurationref_to_ptr(self)
 }
 
 ///|
-pub fn VmnetNetworkConfigurationRef::from_ptr(p : @Objc2Runtime.Ptr) -> VmnetNetworkConfigurationRef {
+pub fn VmnetNetworkConfigurationRef::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VmnetNetworkConfigurationRef {
   objc2_vmnetnetworkconfigurationref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for VmnetNetworkConfigurationRef with equal(self, other) {
+pub impl Eq for VmnetNetworkConfigurationRef with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend VmnetNetworkConfigurationRef with Eq::{equal, not_equal}
-

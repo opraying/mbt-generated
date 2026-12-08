@@ -25573,15 +25573,16 @@ pub fn cssm_cl_cert_get_all_fields(cl_handle : Int64, cert : @Objc2Runtime.Ptr, 
 }
 
 ///|
-extern "C" fn objc2_ffi_cssm_cl_free_fields(cl_handle : Int64, number_of_fields : Int32) -> @Objc2Runtime.CSSMFIELDPTR = "objc2_CSSM_CL_FreeFields"
+#borrow(fields)
+extern "C" fn objc2_ffi_cssm_cl_free_fields(cl_handle : Int64, number_of_fields : Int32, fields : @Objc2Runtime.CSSMFIELDPTR) -> Int32 = "objc2_CSSM_CL_FreeFields"
 
 /// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_freefields
 #deprecated("Apple SDK: macOS 10.7.")
-pub fn cssm_cl_free_fields(cl_handle : Int64, number_of_fields : UInt) -> @Objc2Runtime.CSSMFIELDPTR raise @Objc2Runtime.CocoaError {
+pub fn cssm_cl_free_fields(cl_handle : Int64, number_of_fields : UInt, fields : @Objc2Runtime.CSSMFIELDPTR) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cssm_cl_free_fields", b"CSSM_CL_FreeFields")
-  objc2_ffi_cssm_cl_free_fields(cl_handle, number_of_fields.reinterpret_as_int())
+  objc2_ffi_cssm_cl_free_fields(cl_handle, number_of_fields.reinterpret_as_int(), fields)
 }
 
 ///|

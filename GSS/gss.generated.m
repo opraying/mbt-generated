@@ -176,9 +176,9 @@ int32_t gss_create_empty_buffer_set(void *minor_status, void **buffer_set);
 ///|
 int32_t gss_create_empty_oid_set(void *minor_status, void **oid_set);
 ///|
-int32_t gss_delete_sec_context(void *minor_status, void **context_handle, void *output_token);
+int32_t gss_delete_sec_context(void *minor_status, void *context_handle, void *output_token);
 ///|
-int32_t gss_destroy_cred(void *min_stat, void **cred_handle);
+int32_t gss_destroy_cred(void *min_stat, void *cred_handle);
 ///|
 int32_t gss_display_mech_attr(void *minor_status, void *mech_attr, void *name, void *short_desc, void *long_desc);
 ///|
@@ -254,15 +254,15 @@ int32_t gss_pseudo_random(void *minor_status, void *context, int32_t prf_key, vo
 ///|
 int32_t gss_release_buffer(void *minor_status, void *buffer);
 ///|
-int32_t gss_release_buffer_set(void *minor_status, void **buffer_set);
+int32_t gss_release_buffer_set(void *minor_status, void *buffer_set);
 ///|
-int32_t gss_release_cred(void *minor_status, void **cred_handle);
+int32_t gss_release_cred(void *minor_status, void *cred_handle);
 ///|
-int32_t gss_release_name(void *minor_status, void **input_name);
+int32_t gss_release_name(void *minor_status, void *input_name);
 ///|
-int32_t gss_release_oid(void *minor_status, void **oid);
+int32_t gss_release_oid(void *minor_status, void *oid);
 ///|
-int32_t gss_release_oid_set(void *minor_status, void **set);
+int32_t gss_release_oid_set(void *minor_status, void *set);
 ///|
 int32_t gss_seal(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, void *input_message_buffer, void *conf_state, void *output_message_buffer);
 ///|
@@ -441,26 +441,14 @@ void *objc2_gss_create_empty_oid_set(void *minor_status) {
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_gss_delete_sec_context(void *minor_status, void *output_token) {
-  void *context_handle = 0;
-  int32_t os_status = gss_delete_sec_context(objc2_bytes_or_null(minor_status), &context_handle, output_token);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return context_handle;
+int32_t objc2_gss_delete_sec_context(void *minor_status, void *context_handle, void *output_token) {
+  return gss_delete_sec_context(objc2_bytes_or_null(minor_status), (void *)&context_handle, output_token);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_gss_destroy_cred(void *min_stat) {
-  void *cred_handle = 0;
-  int32_t os_status = gss_destroy_cred(objc2_bytes_or_null(min_stat), &cred_handle);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return cred_handle;
+int32_t objc2_gss_destroy_cred(void *min_stat, void *cred_handle) {
+  return gss_destroy_cred(objc2_bytes_or_null(min_stat), (void *)&cred_handle);
 }
 
 ///|
@@ -855,62 +843,32 @@ int32_t objc2_gss_release_buffer(void *minor_status, void *buffer) {
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_gss_release_buffer_set(void *minor_status) {
-  void *buffer_set = 0;
-  int32_t os_status = gss_release_buffer_set(objc2_bytes_or_null(minor_status), &buffer_set);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return buffer_set;
+int32_t objc2_gss_release_buffer_set(void *minor_status, void *buffer_set) {
+  return gss_release_buffer_set(objc2_bytes_or_null(minor_status), (void *)&buffer_set);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_gss_release_cred(void *minor_status) {
-  void *cred_handle = 0;
-  int32_t os_status = gss_release_cred(objc2_bytes_or_null(minor_status), &cred_handle);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return cred_handle;
+int32_t objc2_gss_release_cred(void *minor_status, void *cred_handle) {
+  return gss_release_cred(objc2_bytes_or_null(minor_status), (void *)&cred_handle);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_gss_release_name(void *minor_status) {
-  void *input_name = 0;
-  int32_t os_status = gss_release_name(objc2_bytes_or_null(minor_status), &input_name);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return input_name;
+int32_t objc2_gss_release_name(void *minor_status, void *input_name) {
+  return gss_release_name(objc2_bytes_or_null(minor_status), (void *)&input_name);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_gss_release_oid(void *minor_status) {
-  void *oid = 0;
-  int32_t os_status = gss_release_oid(objc2_bytes_or_null(minor_status), &oid);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return oid;
+int32_t objc2_gss_release_oid(void *minor_status, void *oid) {
+  return gss_release_oid(objc2_bytes_or_null(minor_status), (void *)&oid);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_gss_release_oid_set(void *minor_status) {
-  void *set = 0;
-  int32_t os_status = gss_release_oid_set(objc2_bytes_or_null(minor_status), &set);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return set;
+int32_t objc2_gss_release_oid_set(void *minor_status, void *set) {
+  return gss_release_oid_set(objc2_bytes_or_null(minor_status), (void *)&set);
 }
 
 ///|

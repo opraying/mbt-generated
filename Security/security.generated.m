@@ -1621,9 +1621,9 @@ static void *objc2_wk_CSSM_CL_CertGetAllFields;
 #define CSSM_CL_CertGetAllFields ((int32_t (*)(int64_t cl_handle, void *cert, void *number_of_fields, void **cert_fields))objc2_weak_symbol(&objc2_wk_CSSM_CL_CertGetAllFields, "CSSM_CL_CertGetAllFields", (void *)objc2_na_CSSM_CL_CertGetAllFields))
 ///|
 /* CSSM_CL_FreeFields: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_CL_FreeFields(int64_t cl_handle, int32_t number_of_fields, void **fields) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_CL_FreeFields(int64_t cl_handle, int32_t number_of_fields, void *fields) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_CL_FreeFields;
-#define CSSM_CL_FreeFields ((int32_t (*)(int64_t cl_handle, int32_t number_of_fields, void **fields))objc2_weak_symbol(&objc2_wk_CSSM_CL_FreeFields, "CSSM_CL_FreeFields", (void *)objc2_na_CSSM_CL_FreeFields))
+#define CSSM_CL_FreeFields ((int32_t (*)(int64_t cl_handle, int32_t number_of_fields, void *fields))objc2_weak_symbol(&objc2_wk_CSSM_CL_FreeFields, "CSSM_CL_FreeFields", (void *)objc2_na_CSSM_CL_FreeFields))
 ///|
 /* CSSM_CL_FreeFieldValue: not on every platform; resolved at run time. */
 static int32_t objc2_na_CSSM_CL_FreeFieldValue(int64_t cl_handle, void *cert_or_crl_oid, void *value) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -5552,14 +5552,8 @@ void *objc2_CSSM_CL_CertGetAllFields(int64_t cl_handle, void *cert, void *number
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_CSSM_CL_FreeFields(int64_t cl_handle, int32_t number_of_fields) {
-  void *fields = 0;
-  int32_t os_status = CSSM_CL_FreeFields(cl_handle, number_of_fields, &fields);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return fields;
+int32_t objc2_CSSM_CL_FreeFields(int64_t cl_handle, int32_t number_of_fields, void *fields) {
+  return CSSM_CL_FreeFields(cl_handle, number_of_fields, (void *)&fields);
 }
 
 ///|

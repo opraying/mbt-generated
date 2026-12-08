@@ -2,6 +2,7 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 pub const GSS_C_DELEG_FLAG : Int64 = 1L
 
 ///|
@@ -213,14 +214,28 @@ pub const GSS_C_PRF_KEY_PARTIAL : Int64 = 1L
 
 ///|
 #borrow(minor_status, acceptor_cred_handle, input_token, input_chan_bindings, output_token, ret_flags, time_rec)
-extern "C" fn objc2_multi_gss_accept_sec_context(minor_status : Bytes, acceptor_cred_handle : GssCredId, input_token : @Objc2Runtime.Ptr, input_chan_bindings : @Objc2Runtime.Ptr, output_token : @Objc2Runtime.Ptr, ret_flags : Bytes, time_rec : Bytes) -> GssCtxId = "objc2_gss_accept_sec_context"
+extern "C" fn objc2_multi_gss_accept_sec_context(
+  minor_status : Bytes,
+  acceptor_cred_handle : GssCredId,
+  input_token : @Objc2Runtime.Ptr,
+  input_chan_bindings : @Objc2Runtime.Ptr,
+  output_token : @Objc2Runtime.Ptr,
+  ret_flags : Bytes,
+  time_rec : Bytes,
+) -> GssCtxId = "objc2_gss_accept_sec_context"
 
-extern "C" fn objc2_lane_gss_accept_sec_context_1(idx : Int) -> GssName = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_accept_sec_context_1(idx : Int32) -> GssName = "objc2_lane_ptr"
 
-extern "C" fn objc2_lane_gss_accept_sec_context_2(idx : Int) -> @Objc2Runtime.GssOID = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_accept_sec_context_2(
+  idx : Int32,
+) -> @Objc2Runtime.GssOID = "objc2_lane_ptr"
 
-extern "C" fn objc2_lane_gss_accept_sec_context_3(idx : Int) -> GssCredId = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_accept_sec_context_3(idx : Int32) -> GssCredId = "objc2_lane_ptr"
 
+///|
 /// internalVSmechname Internal names and mechanism names
 /// gssapi_api_INvsMN Name forms
 ///
@@ -245,7 +260,15 @@ extern "C" fn objc2_lane_gss_accept_sec_context_3(idx : Int) -> GssCredId = "obj
 ///
 /// Describe relationship between import_name, canonicalize_name,
 /// export_name and friends.
-pub fn gss_accept_sec_context(minor_status : Ref[UInt], acceptor_cred_handle : GssCredId?, input_token : @Objc2Runtime.Ptr, input_chan_bindings : @Objc2Runtime.Ptr, output_token : @Objc2Runtime.Ptr, ret_flags : Bytes, time_rec : Ref[UInt]?) -> (GssCtxId, GssName, @Objc2Runtime.GssOID, GssCredId) {
+pub fn gss_accept_sec_context(
+  minor_status : Ref[UInt32],
+  acceptor_cred_handle : GssCredId?,
+  input_token : @Objc2Runtime.Ptr,
+  input_chan_bindings : @Objc2Runtime.Ptr,
+  output_token : @Objc2Runtime.Ptr,
+  ret_flags : Bytes,
+  time_rec : Ref[UInt32]?,
+) -> (GssCtxId, GssName, @Objc2Runtime.GssOID, GssCredId) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_acceptor_cred_handle_raw = match acceptor_cred_handle {
@@ -254,17 +277,43 @@ pub fn gss_accept_sec_context(minor_status : Ref[UInt], acceptor_cred_handle : G
   }
   let objc2_time_rec_buf = @Objc2Runtime.ref_opt_u32_buf(time_rec)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_time_rec_buf, time_rec)
-  let r0 = objc2_multi_gss_accept_sec_context(objc2_minor_status_buf, objc2_acceptor_cred_handle_raw, input_token, input_chan_bindings, output_token, ret_flags, objc2_time_rec_buf)
-  (r0, objc2_lane_gss_accept_sec_context_1(1), objc2_lane_gss_accept_sec_context_2(2), objc2_lane_gss_accept_sec_context_3(3))
+  let r0 = objc2_multi_gss_accept_sec_context(
+    objc2_minor_status_buf, objc2_acceptor_cred_handle_raw, input_token, input_chan_bindings,
+    output_token, ret_flags, objc2_time_rec_buf,
+  )
+  (
+    r0,
+    objc2_lane_gss_accept_sec_context_1(1),
+    objc2_lane_gss_accept_sec_context_2(2),
+    objc2_lane_gss_accept_sec_context_3(3),
+  )
 }
 
 ///|
 #borrow(minor_status, desired_name, desired_mechs, time_rec)
-extern "C" fn objc2_multi_gss_acquire_cred(minor_status : Bytes, desired_name : GssName, time_req : Int32, desired_mechs : @Objc2Runtime.Ptr, cred_usage : Int32, time_rec : Bytes) -> GssCredId = "objc2_gss_acquire_cred"
+extern "C" fn objc2_multi_gss_acquire_cred(
+  minor_status : Bytes,
+  desired_name : GssName,
+  time_req : Int32,
+  desired_mechs : @Objc2Runtime.Ptr,
+  cred_usage : Int32,
+  time_rec : Bytes,
+) -> GssCredId = "objc2_gss_acquire_cred"
 
-extern "C" fn objc2_lane_gss_acquire_cred_1(idx : Int) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_acquire_cred_1(
+  idx : Int32,
+) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
 
-pub fn gss_acquire_cred(minor_status : Ref[UInt], desired_name : GssName?, time_req : UInt, desired_mechs : @Objc2Runtime.Ptr, cred_usage : Int32, time_rec : Ref[UInt]?) -> (GssCredId, @Objc2Runtime.GssOIDSet) {
+///|
+pub fn gss_acquire_cred(
+  minor_status : Ref[UInt32],
+  desired_name : GssName?,
+  time_req : UInt32,
+  desired_mechs : @Objc2Runtime.Ptr,
+  cred_usage : Int32,
+  time_rec : Ref[UInt32]?,
+) -> (GssCredId, @Objc2Runtime.GssOIDSet) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_desired_name_raw = match desired_name {
@@ -273,30 +322,72 @@ pub fn gss_acquire_cred(minor_status : Ref[UInt], desired_name : GssName?, time_
   }
   let objc2_time_rec_buf = @Objc2Runtime.ref_opt_u32_buf(time_rec)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_time_rec_buf, time_rec)
-  let r0 = objc2_multi_gss_acquire_cred(objc2_minor_status_buf, objc2_desired_name_raw, time_req.reinterpret_as_int(), desired_mechs, cred_usage, objc2_time_rec_buf)
+  let r0 = objc2_multi_gss_acquire_cred(
+    objc2_minor_status_buf,
+    objc2_desired_name_raw,
+    time_req.reinterpret_as_int(),
+    desired_mechs,
+    cred_usage,
+    objc2_time_rec_buf,
+  )
   (r0, objc2_lane_gss_acquire_cred_1(1))
 }
 
 ///|
 #borrow(minor_status, desired_name, password, desired_mechs, time_rec)
-extern "C" fn objc2_multi_gss_acquire_cred_with_password(minor_status : Bytes, desired_name : GssName, password : @Objc2Runtime.Ptr, time_req : Int32, desired_mechs : @Objc2Runtime.Ptr, cred_usage : Int32, time_rec : Bytes) -> GssCredId = "objc2_gss_acquire_cred_with_password"
+extern "C" fn objc2_multi_gss_acquire_cred_with_password(
+  minor_status : Bytes,
+  desired_name : GssName,
+  password : @Objc2Runtime.Ptr,
+  time_req : Int32,
+  desired_mechs : @Objc2Runtime.Ptr,
+  cred_usage : Int32,
+  time_rec : Bytes,
+) -> GssCredId = "objc2_gss_acquire_cred_with_password"
 
-extern "C" fn objc2_lane_gss_acquire_cred_with_password_1(idx : Int) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_acquire_cred_with_password_1(
+  idx : Int32,
+) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
 
-pub fn gss_acquire_cred_with_password(minor_status : Ref[UInt], desired_name : GssName, password : @Objc2Runtime.Ptr, time_req : UInt, desired_mechs : @Objc2Runtime.Ptr, cred_usage : Int32, time_rec : Ref[UInt]?) -> (GssCredId, @Objc2Runtime.GssOIDSet) {
+///|
+pub fn gss_acquire_cred_with_password(
+  minor_status : Ref[UInt32],
+  desired_name : GssName,
+  password : @Objc2Runtime.Ptr,
+  time_req : UInt32,
+  desired_mechs : @Objc2Runtime.Ptr,
+  cred_usage : Int32,
+  time_rec : Ref[UInt32]?,
+) -> (GssCredId, @Objc2Runtime.GssOIDSet) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_time_rec_buf = @Objc2Runtime.ref_opt_u32_buf(time_rec)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_time_rec_buf, time_rec)
-  let r0 = objc2_multi_gss_acquire_cred_with_password(objc2_minor_status_buf, desired_name, password, time_req.reinterpret_as_int(), desired_mechs, cred_usage, objc2_time_rec_buf)
+  let r0 = objc2_multi_gss_acquire_cred_with_password(
+    objc2_minor_status_buf,
+    desired_name,
+    password,
+    time_req.reinterpret_as_int(),
+    desired_mechs,
+    cred_usage,
+    objc2_time_rec_buf,
+  )
   (r0, objc2_lane_gss_acquire_cred_with_password_1(1))
 }
 
 ///|
 #borrow(minor_status, member_buffer)
-extern "C" fn objc2_ffi_gss_add_buffer_set_member(minor_status : Bytes, member_buffer : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssBufferSet = "objc2_gss_add_buffer_set_member"
+extern "C" fn objc2_ffi_gss_add_buffer_set_member(
+  minor_status : Bytes,
+  member_buffer : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssBufferSet = "objc2_gss_add_buffer_set_member"
 
-pub fn gss_add_buffer_set_member(minor_status : Ref[UInt], member_buffer : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssBufferSet {
+///|
+pub fn gss_add_buffer_set_member(
+  minor_status : Ref[UInt32],
+  member_buffer : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssBufferSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_add_buffer_set_member(objc2_minor_status_buf, member_buffer)
@@ -304,11 +395,29 @@ pub fn gss_add_buffer_set_member(minor_status : Ref[UInt], member_buffer : @Objc
 
 ///|
 #borrow(minor_status, input_cred_handle, desired_name, desired_mech)
-extern "C" fn objc2_multi_gss_add_cred(minor_status : Bytes, input_cred_handle : GssCredId, desired_name : GssName, desired_mech : @Objc2Runtime.Ptr, cred_usage : Int32, initiator_time_req : Int32, acceptor_time_req : Int32) -> GssCredId = "objc2_gss_add_cred"
+extern "C" fn objc2_multi_gss_add_cred(
+  minor_status : Bytes,
+  input_cred_handle : GssCredId,
+  desired_name : GssName,
+  desired_mech : @Objc2Runtime.Ptr,
+  cred_usage : Int32,
+  initiator_time_req : Int32,
+  acceptor_time_req : Int32,
+) -> GssCredId = "objc2_gss_add_cred"
 
-extern "C" fn objc2_lane_gss_add_cred_1(idx : Int) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_add_cred_1(idx : Int32) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
 
-pub fn gss_add_cred(minor_status : Ref[UInt], input_cred_handle : GssCredId?, desired_name : GssName?, desired_mech : @Objc2Runtime.Ptr, cred_usage : Int32, initiator_time_req : UInt, acceptor_time_req : UInt) -> (GssCredId, @Objc2Runtime.GssOIDSet, UInt, UInt) {
+///|
+pub fn gss_add_cred(
+  minor_status : Ref[UInt32],
+  input_cred_handle : GssCredId?,
+  desired_name : GssName?,
+  desired_mech : @Objc2Runtime.Ptr,
+  cred_usage : Int32,
+  initiator_time_req : UInt32,
+  acceptor_time_req : UInt32,
+) -> (GssCredId, @Objc2Runtime.GssOIDSet, UInt32, UInt32) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_input_cred_handle_raw = match input_cred_handle {
@@ -319,14 +428,31 @@ pub fn gss_add_cred(minor_status : Ref[UInt], input_cred_handle : GssCredId?, de
     Some(v) => v
     None => null_gssname()
   }
-  let r0 = objc2_multi_gss_add_cred(objc2_minor_status_buf, objc2_input_cred_handle_raw, objc2_desired_name_raw, desired_mech, cred_usage, initiator_time_req.reinterpret_as_int(), acceptor_time_req.reinterpret_as_int())
-  (r0, objc2_lane_gss_add_cred_1(1), (@Objc2Runtime.lane_i32(2)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(3)).reinterpret_as_uint())
+  let r0 = objc2_multi_gss_add_cred(
+    objc2_minor_status_buf,
+    objc2_input_cred_handle_raw,
+    objc2_desired_name_raw,
+    desired_mech,
+    cred_usage,
+    initiator_time_req.reinterpret_as_int(),
+    acceptor_time_req.reinterpret_as_int(),
+  )
+  (
+    r0,
+    objc2_lane_gss_add_cred_1(1),
+    @Objc2Runtime.lane_i32(2).reinterpret_as_uint(),
+    @Objc2Runtime.lane_i32(3).reinterpret_as_uint(),
+  )
 }
 
 ///|
 #borrow(minor_status, member_oid)
-extern "C" fn objc2_ffi_gss_add_oid_set_member(minor_status : Bytes, member_oid : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet = "objc2_gss_add_oid_set_member"
+extern "C" fn objc2_ffi_gss_add_oid_set_member(
+  minor_status : Bytes,
+  member_oid : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOIDSet = "objc2_gss_add_oid_set_member"
 
+///|
 /// Add a oid to the oid set, function does not make a copy of the oid,
 /// so the pointer to member_oid needs to be stable for the whole time
 /// oid_set is used.
@@ -343,7 +469,10 @@ extern "C" fn objc2_ffi_gss_add_oid_set_member(minor_status : Bytes, member_oid 
 ///          the error code.
 ///
 /// gssapi
-pub fn gss_add_oid_set_member(minor_status : Ref[UInt], member_oid : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet {
+pub fn gss_add_oid_set_member(
+  minor_status : Ref[UInt32],
+  member_oid : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOIDSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_add_oid_set_member(objc2_minor_status_buf, member_oid)
@@ -351,8 +480,13 @@ pub fn gss_add_oid_set_member(minor_status : Ref[UInt], member_oid : @Objc2Runti
 
 ///|
 #borrow(minor_status, input_name, mech_type)
-extern "C" fn objc2_ffi_gss_canonicalize_name(minor_status : Bytes, input_name : GssName, mech_type : @Objc2Runtime.Ptr) -> GssName = "objc2_gss_canonicalize_name"
+extern "C" fn objc2_ffi_gss_canonicalize_name(
+  minor_status : Bytes,
+  input_name : GssName,
+  mech_type : @Objc2Runtime.Ptr,
+) -> GssName = "objc2_gss_canonicalize_name"
 
+///|
 /// gss_canonicalize_name takes a Internal Name (IN) and converts in into a
 /// mechanism specific Mechanism Name (MN).
 ///
@@ -375,7 +509,11 @@ extern "C" fn objc2_ffi_gss_canonicalize_name(minor_status : Bytes, input_name :
 ///        the error code.
 ///
 /// gssapi
-pub fn gss_canonicalize_name(minor_status : Ref[UInt], input_name : GssName, mech_type : @Objc2Runtime.Ptr) -> GssName {
+pub fn gss_canonicalize_name(
+  minor_status : Ref[UInt32],
+  input_name : GssName,
+  mech_type : @Objc2Runtime.Ptr,
+) -> GssName {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_canonicalize_name(objc2_minor_status_buf, input_name, mech_type)
@@ -383,33 +521,62 @@ pub fn gss_canonicalize_name(minor_status : Ref[UInt], input_name : GssName, mec
 
 ///|
 #borrow(minor_status, name1_arg, name2_arg, name_equal)
-extern "C" fn objc2_ffi_gss_compare_name(minor_status : Bytes, name1_arg : GssName, name2_arg : GssName, name_equal : Bytes) -> Int32 = "objc2_gss_compare_name"
+extern "C" fn objc2_ffi_gss_compare_name(
+  minor_status : Bytes,
+  name1_arg : GssName,
+  name2_arg : GssName,
+  name_equal : Bytes,
+) -> Int32 = "objc2_gss_compare_name"
 
-pub fn gss_compare_name(minor_status : Ref[UInt], name1_arg : GssName, name2_arg : GssName, name_equal : Ref[Int]) -> UInt {
+///|
+pub fn gss_compare_name(
+  minor_status : Ref[UInt32],
+  name1_arg : GssName,
+  name2_arg : GssName,
+  name_equal : Ref[Int32],
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_name_equal_buf = @Objc2Runtime.ref_i32_buf(name_equal)
   defer @Objc2Runtime.ref_i32_back(objc2_name_equal_buf, name_equal)
-  (objc2_ffi_gss_compare_name(objc2_minor_status_buf, name1_arg, name2_arg, objc2_name_equal_buf)).reinterpret_as_uint()
+  objc2_ffi_gss_compare_name(
+    objc2_minor_status_buf, name1_arg, name2_arg, objc2_name_equal_buf,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context_handle, time_rec)
-extern "C" fn objc2_ffi_gss_context_time(minor_status : Bytes, context_handle : GssCtxId, time_rec : Bytes) -> Int32 = "objc2_gss_context_time"
+extern "C" fn objc2_ffi_gss_context_time(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  time_rec : Bytes,
+) -> Int32 = "objc2_gss_context_time"
 
-pub fn gss_context_time(minor_status : Ref[UInt], context_handle : GssCtxId, time_rec : Ref[UInt]) -> UInt {
+///|
+pub fn gss_context_time(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  time_rec : Ref[UInt32],
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_time_rec_buf = @Objc2Runtime.ref_u32_buf(time_rec)
   defer @Objc2Runtime.ref_u32_back(objc2_time_rec_buf, time_rec)
-  (objc2_ffi_gss_context_time(objc2_minor_status_buf, context_handle, objc2_time_rec_buf)).reinterpret_as_uint()
+  objc2_ffi_gss_context_time(
+    objc2_minor_status_buf, context_handle, objc2_time_rec_buf,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status)
-extern "C" fn objc2_ffi_gss_create_empty_buffer_set(minor_status : Bytes) -> @Objc2Runtime.GssBufferSet = "objc2_gss_create_empty_buffer_set"
+extern "C" fn objc2_ffi_gss_create_empty_buffer_set(
+  minor_status : Bytes,
+) -> @Objc2Runtime.GssBufferSet = "objc2_gss_create_empty_buffer_set"
 
-pub fn gss_create_empty_buffer_set(minor_status : Ref[UInt]) -> @Objc2Runtime.GssBufferSet {
+///|
+pub fn gss_create_empty_buffer_set(
+  minor_status : Ref[UInt32],
+) -> @Objc2Runtime.GssBufferSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_create_empty_buffer_set(objc2_minor_status_buf)
@@ -417,9 +584,14 @@ pub fn gss_create_empty_buffer_set(minor_status : Ref[UInt]) -> @Objc2Runtime.Gs
 
 ///|
 #borrow(minor_status)
-extern "C" fn objc2_ffi_gss_create_empty_oid_set(minor_status : Bytes) -> @Objc2Runtime.GssOIDSet = "objc2_gss_create_empty_oid_set"
+extern "C" fn objc2_ffi_gss_create_empty_oid_set(
+  minor_status : Bytes,
+) -> @Objc2Runtime.GssOIDSet = "objc2_gss_create_empty_oid_set"
 
-pub fn gss_create_empty_oid_set(minor_status : Ref[UInt]) -> @Objc2Runtime.GssOIDSet {
+///|
+pub fn gss_create_empty_oid_set(
+  minor_status : Ref[UInt32],
+) -> @Objc2Runtime.GssOIDSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_create_empty_oid_set(objc2_minor_status_buf)
@@ -427,26 +599,50 @@ pub fn gss_create_empty_oid_set(minor_status : Ref[UInt]) -> @Objc2Runtime.GssOI
 
 ///|
 #borrow(input_token, oid, output_token)
-extern "C" fn objc2_ffi_gss_decapsulate_token(input_token : @Objc2Runtime.Ptr, oid : @Objc2Runtime.Ptr, output_token : @Objc2Runtime.Ptr) -> Int32 = "gss_decapsulate_token"
+extern "C" fn objc2_ffi_gss_decapsulate_token(
+  input_token : @Objc2Runtime.Ptr,
+  oid : @Objc2Runtime.Ptr,
+  output_token : @Objc2Runtime.Ptr,
+) -> Int32 = "gss_decapsulate_token"
 
-pub fn gss_decapsulate_token(input_token : @Objc2Runtime.Ptr, oid : @Objc2Runtime.Ptr, output_token : @Objc2Runtime.Ptr) -> UInt {
-  (objc2_ffi_gss_decapsulate_token(input_token, oid, output_token)).reinterpret_as_uint()
+///|
+pub fn gss_decapsulate_token(
+  input_token : @Objc2Runtime.Ptr,
+  oid : @Objc2Runtime.Ptr,
+  output_token : @Objc2Runtime.Ptr,
+) -> UInt32 {
+  objc2_ffi_gss_decapsulate_token(input_token, oid, output_token).reinterpret_as_uint()
 }
 
 ///|
-#borrow(minor_status, output_token)
-extern "C" fn objc2_ffi_gss_delete_sec_context(minor_status : Bytes, output_token : @Objc2Runtime.Ptr) -> GssCtxId = "objc2_gss_delete_sec_context"
+#borrow(minor_status, context_handle, output_token)
+extern "C" fn objc2_ffi_gss_delete_sec_context(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  output_token : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_delete_sec_context"
 
-pub fn gss_delete_sec_context(minor_status : Ref[UInt], output_token : @Objc2Runtime.Ptr) -> GssCtxId {
+///|
+pub fn gss_delete_sec_context(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  output_token : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_delete_sec_context(objc2_minor_status_buf, output_token)
+  objc2_ffi_gss_delete_sec_context(
+    objc2_minor_status_buf, context_handle, output_token,
+  ).reinterpret_as_uint()
 }
 
 ///|
-#borrow(min_stat)
-extern "C" fn objc2_ffi_gss_destroy_cred(min_stat : Bytes) -> GssCredId = "objc2_gss_destroy_cred"
+#borrow(min_stat, cred_handle)
+extern "C" fn objc2_ffi_gss_destroy_cred(
+  min_stat : Bytes,
+  cred_handle : GssCredId,
+) -> Int32 = "objc2_gss_destroy_cred"
 
+///|
 /// Destroy a credential
 ///
 /// gss_release_cred() frees the memory, gss_destroy_cred() removes the credentials from memory/disk and then call gss_release_cred() on the credential.
@@ -459,16 +655,26 @@ extern "C" fn objc2_ffi_gss_destroy_cred(min_stat : Bytes) -> GssCredId = "objc2
 ///          the error code.
 ///
 /// gssapi
-pub fn gss_destroy_cred(min_stat : Ref[UInt]) -> GssCredId {
+pub fn gss_destroy_cred(
+  min_stat : Ref[UInt32],
+  cred_handle : GssCredId,
+) -> UInt32 {
   let objc2_min_stat_buf = @Objc2Runtime.ref_u32_buf(min_stat)
   defer @Objc2Runtime.ref_u32_back(objc2_min_stat_buf, min_stat)
-  objc2_ffi_gss_destroy_cred(objc2_min_stat_buf)
+  objc2_ffi_gss_destroy_cred(objc2_min_stat_buf, cred_handle).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, mech_attr, name, short_desc, long_desc)
-extern "C" fn objc2_ffi_gss_display_mech_attr(minor_status : Bytes, mech_attr : @Objc2Runtime.Ptr, name : @Objc2Runtime.Ptr, short_desc : @Objc2Runtime.Ptr, long_desc : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_display_mech_attr"
+extern "C" fn objc2_ffi_gss_display_mech_attr(
+  minor_status : Bytes,
+  mech_attr : @Objc2Runtime.Ptr,
+  name : @Objc2Runtime.Ptr,
+  short_desc : @Objc2Runtime.Ptr,
+  long_desc : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_display_mech_attr"
 
+///|
 /// Return names and descriptions of mech attributes
 ///
 /// Parameters:
@@ -479,16 +685,29 @@ extern "C" fn objc2_ffi_gss_display_mech_attr(minor_status : Bytes, mech_attr : 
 /// - `long_desc`: long description
 ///
 /// Returns: returns GSS_S_COMPLETE or an error code.
-pub fn gss_display_mech_attr(minor_status : Ref[UInt], mech_attr : @Objc2Runtime.Ptr, name : @Objc2Runtime.Ptr, short_desc : @Objc2Runtime.Ptr, long_desc : @Objc2Runtime.Ptr) -> UInt {
+pub fn gss_display_mech_attr(
+  minor_status : Ref[UInt32],
+  mech_attr : @Objc2Runtime.Ptr,
+  name : @Objc2Runtime.Ptr,
+  short_desc : @Objc2Runtime.Ptr,
+  long_desc : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_display_mech_attr(objc2_minor_status_buf, mech_attr, name, short_desc, long_desc)).reinterpret_as_uint()
+  objc2_ffi_gss_display_mech_attr(
+    objc2_minor_status_buf, mech_attr, name, short_desc, long_desc,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, input_name, output_name_buffer)
-extern "C" fn objc2_ffi_gss_display_name(minor_status : Bytes, input_name : GssName, output_name_buffer : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOID = "objc2_gss_display_name"
+extern "C" fn objc2_ffi_gss_display_name(
+  minor_status : Bytes,
+  input_name : GssName,
+  output_name_buffer : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOID = "objc2_gss_display_name"
 
+///|
 /// Create a representstion of a name suitable for display
 ///
 /// A name that is useful to print to user, not suitable for
@@ -504,29 +723,64 @@ extern "C" fn objc2_ffi_gss_display_name(minor_status : Bytes, input_name : GssN
 /// Returns: GSS major status code
 ///
 /// gssapi
-pub fn gss_display_name(minor_status : Ref[UInt], input_name : GssName, output_name_buffer : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOID {
+pub fn gss_display_name(
+  minor_status : Ref[UInt32],
+  input_name : GssName,
+  output_name_buffer : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOID {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_display_name(objc2_minor_status_buf, input_name, output_name_buffer)
+  objc2_ffi_gss_display_name(
+    objc2_minor_status_buf, input_name, output_name_buffer,
+  )
 }
 
 ///|
 #borrow(minor_status, mech_type, message_content, status_string)
-extern "C" fn objc2_ffi_gss_display_status(minor_status : Bytes, status_value : Int32, status_type : Int32, mech_type : @Objc2Runtime.Ptr, message_content : Bytes, status_string : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_display_status"
+extern "C" fn objc2_ffi_gss_display_status(
+  minor_status : Bytes,
+  status_value : Int32,
+  status_type : Int32,
+  mech_type : @Objc2Runtime.Ptr,
+  message_content : Bytes,
+  status_string : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_display_status"
 
-pub fn gss_display_status(minor_status : Ref[UInt], status_value : UInt, status_type : Int32, mech_type : @Objc2Runtime.Ptr, message_content : Ref[UInt], status_string : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gss_display_status(
+  minor_status : Ref[UInt32],
+  status_value : UInt32,
+  status_type : Int32,
+  mech_type : @Objc2Runtime.Ptr,
+  message_content : Ref[UInt32],
+  status_string : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_message_content_buf = @Objc2Runtime.ref_u32_buf(message_content)
   defer @Objc2Runtime.ref_u32_back(objc2_message_content_buf, message_content)
-  (objc2_ffi_gss_display_status(objc2_minor_status_buf, status_value.reinterpret_as_int(), status_type, mech_type, objc2_message_content_buf, status_string)).reinterpret_as_uint()
+  objc2_ffi_gss_display_status(
+    objc2_minor_status_buf,
+    status_value.reinterpret_as_int(),
+    status_type,
+    mech_type,
+    objc2_message_content_buf,
+    status_string,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, src_name)
-extern "C" fn objc2_ffi_gss_duplicate_name(minor_status : Bytes, src_name : GssName) -> GssName = "objc2_gss_duplicate_name"
+extern "C" fn objc2_ffi_gss_duplicate_name(
+  minor_status : Bytes,
+  src_name : GssName,
+) -> GssName = "objc2_gss_duplicate_name"
 
-pub fn gss_duplicate_name(minor_status : Ref[UInt], src_name : GssName) -> GssName {
+///|
+pub fn gss_duplicate_name(
+  minor_status : Ref[UInt32],
+  src_name : GssName,
+) -> GssName {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_duplicate_name(objc2_minor_status_buf, src_name)
@@ -534,11 +788,18 @@ pub fn gss_duplicate_name(minor_status : Ref[UInt], src_name : GssName) -> GssNa
 
 ///|
 #borrow(minor_status, src_oid)
-extern "C" fn objc2_ffi_gss_duplicate_oid(minor_status : Bytes, src_oid : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOID = "objc2_gss_duplicate_oid"
+extern "C" fn objc2_ffi_gss_duplicate_oid(
+  minor_status : Bytes,
+  src_oid : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOID = "objc2_gss_duplicate_oid"
 
+///|
 /// Deprecated (SDK): macOS 10.9, iOS 7.0, visionOS 1.0. Not standardised.
 #deprecated("Apple SDK: macOS 10.9, iOS 7.0, visionOS 1.0. Not standardised.")
-pub fn gss_duplicate_oid(minor_status : Ref[UInt], src_oid : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOID {
+pub fn gss_duplicate_oid(
+  minor_status : Ref[UInt32],
+  src_oid : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOID {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_duplicate_oid(objc2_minor_status_buf, src_oid)
@@ -546,37 +807,71 @@ pub fn gss_duplicate_oid(minor_status : Ref[UInt], src_oid : @Objc2Runtime.Ptr) 
 
 ///|
 #borrow(input_token, oid, output_token)
-extern "C" fn objc2_ffi_gss_encapsulate_token(input_token : @Objc2Runtime.Ptr, oid : @Objc2Runtime.Ptr, output_token : @Objc2Runtime.Ptr) -> Int32 = "gss_encapsulate_token"
+extern "C" fn objc2_ffi_gss_encapsulate_token(
+  input_token : @Objc2Runtime.Ptr,
+  oid : @Objc2Runtime.Ptr,
+  output_token : @Objc2Runtime.Ptr,
+) -> Int32 = "gss_encapsulate_token"
 
-pub fn gss_encapsulate_token(input_token : @Objc2Runtime.Ptr, oid : @Objc2Runtime.Ptr, output_token : @Objc2Runtime.Ptr) -> UInt {
-  (objc2_ffi_gss_encapsulate_token(input_token, oid, output_token)).reinterpret_as_uint()
+///|
+pub fn gss_encapsulate_token(
+  input_token : @Objc2Runtime.Ptr,
+  oid : @Objc2Runtime.Ptr,
+  output_token : @Objc2Runtime.Ptr,
+) -> UInt32 {
+  objc2_ffi_gss_encapsulate_token(input_token, oid, output_token).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, cred_handle, token)
-extern "C" fn objc2_ffi_gss_export_cred(minor_status : Bytes, cred_handle : GssCredId, token : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_export_cred"
+extern "C" fn objc2_ffi_gss_export_cred(
+  minor_status : Bytes,
+  cred_handle : GssCredId,
+  token : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_export_cred"
 
-pub fn gss_export_cred(minor_status : Ref[UInt], cred_handle : GssCredId, token : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gss_export_cred(
+  minor_status : Ref[UInt32],
+  cred_handle : GssCredId,
+  token : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_export_cred(objc2_minor_status_buf, cred_handle, token)).reinterpret_as_uint()
+  objc2_ffi_gss_export_cred(objc2_minor_status_buf, cred_handle, token).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, input_name, exported_name)
-extern "C" fn objc2_ffi_gss_export_name(minor_status : Bytes, input_name : GssName, exported_name : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_export_name"
+extern "C" fn objc2_ffi_gss_export_name(
+  minor_status : Bytes,
+  input_name : GssName,
+  exported_name : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_export_name"
 
-pub fn gss_export_name(minor_status : Ref[UInt], input_name : GssName, exported_name : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gss_export_name(
+  minor_status : Ref[UInt32],
+  input_name : GssName,
+  exported_name : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_export_name(objc2_minor_status_buf, input_name, exported_name)).reinterpret_as_uint()
+  objc2_ffi_gss_export_name(objc2_minor_status_buf, input_name, exported_name).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, interprocess_token)
-extern "C" fn objc2_ffi_gss_export_sec_context(minor_status : Bytes, interprocess_token : @Objc2Runtime.Ptr) -> GssCtxId = "objc2_gss_export_sec_context"
+extern "C" fn objc2_ffi_gss_export_sec_context(
+  minor_status : Bytes,
+  interprocess_token : @Objc2Runtime.Ptr,
+) -> GssCtxId = "objc2_gss_export_sec_context"
 
-pub fn gss_export_sec_context(minor_status : Ref[UInt], interprocess_token : @Objc2Runtime.Ptr) -> GssCtxId {
+///|
+pub fn gss_export_sec_context(
+  minor_status : Ref[UInt32],
+  interprocess_token : @Objc2Runtime.Ptr,
+) -> GssCtxId {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_export_sec_context(objc2_minor_status_buf, interprocess_token)
@@ -584,19 +879,45 @@ pub fn gss_export_sec_context(minor_status : Ref[UInt], interprocess_token : @Ob
 
 ///|
 #borrow(minor_status, context_handle, message_buffer, message_token)
-extern "C" fn objc2_ffi_gss_get_mic(minor_status : Bytes, context_handle : GssCtxId, qop_req : Int32, message_buffer : @Objc2Runtime.Ptr, message_token : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_get_mic"
+extern "C" fn objc2_ffi_gss_get_mic(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  qop_req : Int32,
+  message_buffer : @Objc2Runtime.Ptr,
+  message_token : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_get_mic"
 
-pub fn gss_get_mic(minor_status : Ref[UInt], context_handle : GssCtxId, qop_req : UInt, message_buffer : @Objc2Runtime.Ptr, message_token : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gss_get_mic(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  qop_req : UInt32,
+  message_buffer : @Objc2Runtime.Ptr,
+  message_token : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_get_mic(objc2_minor_status_buf, context_handle, qop_req.reinterpret_as_int(), message_buffer, message_token)).reinterpret_as_uint()
+  objc2_ffi_gss_get_mic(
+    objc2_minor_status_buf,
+    context_handle,
+    qop_req.reinterpret_as_int(),
+    message_buffer,
+    message_token,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, token)
-extern "C" fn objc2_ffi_gss_import_cred(minor_status : Bytes, token : @Objc2Runtime.Ptr) -> GssCredId = "objc2_gss_import_cred"
+extern "C" fn objc2_ffi_gss_import_cred(
+  minor_status : Bytes,
+  token : @Objc2Runtime.Ptr,
+) -> GssCredId = "objc2_gss_import_cred"
 
-pub fn gss_import_cred(minor_status : Ref[UInt], token : @Objc2Runtime.Ptr) -> GssCredId {
+///|
+pub fn gss_import_cred(
+  minor_status : Ref[UInt32],
+  token : @Objc2Runtime.Ptr,
+) -> GssCredId {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_import_cred(objc2_minor_status_buf, token)
@@ -604,8 +925,13 @@ pub fn gss_import_cred(minor_status : Ref[UInt], token : @Objc2Runtime.Ptr) -> G
 
 ///|
 #borrow(minor_status, input_name_buffer, input_name_type)
-extern "C" fn objc2_ffi_gss_import_name(minor_status : Bytes, input_name_buffer : @Objc2Runtime.Ptr, input_name_type : @Objc2Runtime.Ptr) -> GssName = "objc2_gss_import_name"
+extern "C" fn objc2_ffi_gss_import_name(
+  minor_status : Bytes,
+  input_name_buffer : @Objc2Runtime.Ptr,
+  input_name_type : @Objc2Runtime.Ptr,
+) -> GssName = "objc2_gss_import_name"
 
+///|
 /// Import a name internal or mechanism name
 ///
 /// Type of name and their format:
@@ -629,18 +955,31 @@ extern "C" fn objc2_ffi_gss_import_name(minor_status : Bytes, input_name_buffer 
 ///        the error code.
 ///
 /// gssapi
-pub fn gss_import_name(minor_status : Ref[UInt], input_name_buffer : @Objc2Runtime.Ptr, input_name_type : @Objc2Runtime.Ptr) -> GssName {
+pub fn gss_import_name(
+  minor_status : Ref[UInt32],
+  input_name_buffer : @Objc2Runtime.Ptr,
+  input_name_type : @Objc2Runtime.Ptr,
+) -> GssName {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_import_name(objc2_minor_status_buf, input_name_buffer, input_name_type)
+  objc2_ffi_gss_import_name(
+    objc2_minor_status_buf, input_name_buffer, input_name_type,
+  )
 }
 
 ///|
 #borrow(minor_status, interprocess_token)
-extern "C" fn objc2_ffi_gss_import_sec_context(minor_status : Bytes, interprocess_token : @Objc2Runtime.Ptr) -> GssCtxId = "objc2_gss_import_sec_context"
+extern "C" fn objc2_ffi_gss_import_sec_context(
+  minor_status : Bytes,
+  interprocess_token : @Objc2Runtime.Ptr,
+) -> GssCtxId = "objc2_gss_import_sec_context"
 
+///|
 /// If we can't find a mechanism name for the name, we fail though.
-pub fn gss_import_sec_context(minor_status : Ref[UInt], interprocess_token : @Objc2Runtime.Ptr) -> GssCtxId {
+pub fn gss_import_sec_context(
+  minor_status : Ref[UInt32],
+  interprocess_token : @Objc2Runtime.Ptr,
+) -> GssCtxId {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_import_sec_context(objc2_minor_status_buf, interprocess_token)
@@ -648,9 +987,14 @@ pub fn gss_import_sec_context(minor_status : Ref[UInt], interprocess_token : @Ob
 
 ///|
 #borrow(minor_status)
-extern "C" fn objc2_ffi_gss_indicate_mechs(minor_status : Bytes) -> @Objc2Runtime.GssOIDSet = "objc2_gss_indicate_mechs"
+extern "C" fn objc2_ffi_gss_indicate_mechs(
+  minor_status : Bytes,
+) -> @Objc2Runtime.GssOIDSet = "objc2_gss_indicate_mechs"
 
-pub fn gss_indicate_mechs(minor_status : Ref[UInt]) -> @Objc2Runtime.GssOIDSet {
+///|
+pub fn gss_indicate_mechs(
+  minor_status : Ref[UInt32],
+) -> @Objc2Runtime.GssOIDSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_indicate_mechs(objc2_minor_status_buf)
@@ -658,23 +1002,52 @@ pub fn gss_indicate_mechs(minor_status : Ref[UInt]) -> @Objc2Runtime.GssOIDSet {
 
 ///|
 #borrow(minor_status, desired_mech_attrs, except_mech_attrs, critical_mech_attrs)
-extern "C" fn objc2_ffi_gss_indicate_mechs_by_attrs(minor_status : Bytes, desired_mech_attrs : @Objc2Runtime.Ptr, except_mech_attrs : @Objc2Runtime.Ptr, critical_mech_attrs : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet = "objc2_gss_indicate_mechs_by_attrs"
+extern "C" fn objc2_ffi_gss_indicate_mechs_by_attrs(
+  minor_status : Bytes,
+  desired_mech_attrs : @Objc2Runtime.Ptr,
+  except_mech_attrs : @Objc2Runtime.Ptr,
+  critical_mech_attrs : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOIDSet = "objc2_gss_indicate_mechs_by_attrs"
 
+///|
 /// Return set of mechanism that fullfill the criteria
 ///
 /// Returns: returns GSS_S_COMPLETE or an error code.
-pub fn gss_indicate_mechs_by_attrs(minor_status : Ref[UInt], desired_mech_attrs : @Objc2Runtime.Ptr, except_mech_attrs : @Objc2Runtime.Ptr, critical_mech_attrs : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet {
+pub fn gss_indicate_mechs_by_attrs(
+  minor_status : Ref[UInt32],
+  desired_mech_attrs : @Objc2Runtime.Ptr,
+  except_mech_attrs : @Objc2Runtime.Ptr,
+  critical_mech_attrs : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOIDSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_indicate_mechs_by_attrs(objc2_minor_status_buf, desired_mech_attrs, except_mech_attrs, critical_mech_attrs)
+  objc2_ffi_gss_indicate_mechs_by_attrs(
+    objc2_minor_status_buf, desired_mech_attrs, except_mech_attrs, critical_mech_attrs,
+  )
 }
 
 ///|
 #borrow(minor_status, initiator_cred_handle, target_name, input_mech_type, input_chan_bindings, input_token, output_token, ret_flags, time_rec)
-extern "C" fn objc2_multi_gss_init_sec_context(minor_status : Bytes, initiator_cred_handle : GssCredId, target_name : GssName, input_mech_type : @Objc2Runtime.Ptr, req_flags : Int32, time_req : Int32, input_chan_bindings : @Objc2Runtime.Ptr, input_token : @Objc2Runtime.Ptr, output_token : @Objc2Runtime.Ptr, ret_flags : Bytes, time_rec : Bytes) -> GssCtxId = "objc2_gss_init_sec_context"
+extern "C" fn objc2_multi_gss_init_sec_context(
+  minor_status : Bytes,
+  initiator_cred_handle : GssCredId,
+  target_name : GssName,
+  input_mech_type : @Objc2Runtime.Ptr,
+  req_flags : Int32,
+  time_req : Int32,
+  input_chan_bindings : @Objc2Runtime.Ptr,
+  input_token : @Objc2Runtime.Ptr,
+  output_token : @Objc2Runtime.Ptr,
+  ret_flags : Bytes,
+  time_rec : Bytes,
+) -> GssCtxId = "objc2_gss_init_sec_context"
 
-extern "C" fn objc2_lane_gss_init_sec_context_1(idx : Int) -> @Objc2Runtime.GssOID = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_init_sec_context_1(
+  idx : Int32,
+) -> @Objc2Runtime.GssOID = "objc2_lane_ptr"
 
+///|
 /// As the initiator build a context with an acceptor.
 ///
 /// This function is blocking and should not be used on threads blocking UI updates.
@@ -716,7 +1089,19 @@ extern "C" fn objc2_lane_gss_init_sec_context_1(idx : Int) -> @Objc2Runtime.GssO
 ///
 /// - `input_token`: input token sent from the acceptor, for the
 /// …
-pub fn gss_init_sec_context(minor_status : Ref[UInt], initiator_cred_handle : GssCredId?, target_name : GssName, input_mech_type : @Objc2Runtime.Ptr, req_flags : UInt, time_req : UInt, input_chan_bindings : @Objc2Runtime.Ptr, input_token : @Objc2Runtime.Ptr, output_token : @Objc2Runtime.Ptr, ret_flags : Bytes, time_rec : Ref[UInt]?) -> (GssCtxId, @Objc2Runtime.GssOID) {
+pub fn gss_init_sec_context(
+  minor_status : Ref[UInt32],
+  initiator_cred_handle : GssCredId?,
+  target_name : GssName,
+  input_mech_type : @Objc2Runtime.Ptr,
+  req_flags : UInt32,
+  time_req : UInt32,
+  input_chan_bindings : @Objc2Runtime.Ptr,
+  input_token : @Objc2Runtime.Ptr,
+  output_token : @Objc2Runtime.Ptr,
+  ret_flags : Bytes,
+  time_rec : Ref[UInt32]?,
+) -> (GssCtxId, @Objc2Runtime.GssOID) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_initiator_cred_handle_raw = match initiator_cred_handle {
@@ -725,16 +1110,35 @@ pub fn gss_init_sec_context(minor_status : Ref[UInt], initiator_cred_handle : Gs
   }
   let objc2_time_rec_buf = @Objc2Runtime.ref_opt_u32_buf(time_rec)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_time_rec_buf, time_rec)
-  let r0 = objc2_multi_gss_init_sec_context(objc2_minor_status_buf, objc2_initiator_cred_handle_raw, target_name, input_mech_type, req_flags.reinterpret_as_int(), time_req.reinterpret_as_int(), input_chan_bindings, input_token, output_token, ret_flags, objc2_time_rec_buf)
+  let r0 = objc2_multi_gss_init_sec_context(
+    objc2_minor_status_buf,
+    objc2_initiator_cred_handle_raw,
+    target_name,
+    input_mech_type,
+    req_flags.reinterpret_as_int(),
+    time_req.reinterpret_as_int(),
+    input_chan_bindings,
+    input_token,
+    output_token,
+    ret_flags,
+    objc2_time_rec_buf,
+  )
   (r0, objc2_lane_gss_init_sec_context_1(1))
 }
 
 ///|
 #borrow(minor_status, mech)
-extern "C" fn objc2_multi_gss_inquire_attrs_for_mech(minor_status : Bytes, mech : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet = "objc2_gss_inquire_attrs_for_mech"
+extern "C" fn objc2_multi_gss_inquire_attrs_for_mech(
+  minor_status : Bytes,
+  mech : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOIDSet = "objc2_gss_inquire_attrs_for_mech"
 
-extern "C" fn objc2_lane_gss_inquire_attrs_for_mech_1(idx : Int) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_inquire_attrs_for_mech_1(
+  idx : Int32,
+) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
 
+///|
 /// List support attributes for a mech and/or all mechanisms.
 ///
 /// Parameters:
@@ -747,7 +1151,10 @@ extern "C" fn objc2_lane_gss_inquire_attrs_for_mech_1(idx : Int) -> @Objc2Runtim
 ///   release with gss_release_oid_set().
 ///
 /// gssapi
-pub fn gss_inquire_attrs_for_mech(minor_status : Ref[UInt], mech : @Objc2Runtime.Ptr) -> (@Objc2Runtime.GssOIDSet, @Objc2Runtime.GssOIDSet) {
+pub fn gss_inquire_attrs_for_mech(
+  minor_status : Ref[UInt32],
+  mech : @Objc2Runtime.Ptr,
+) -> (@Objc2Runtime.GssOIDSet, @Objc2Runtime.GssOIDSet) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let r0 = objc2_multi_gss_inquire_attrs_for_mech(objc2_minor_status_buf, mech)
@@ -756,67 +1163,138 @@ pub fn gss_inquire_attrs_for_mech(minor_status : Ref[UInt], mech : @Objc2Runtime
 
 ///|
 #borrow(minor_status, context_handle, lifetime_rec, ctx_flags)
-extern "C" fn objc2_multi_gss_inquire_context(minor_status : Bytes, context_handle : GssCtxId, lifetime_rec : Bytes, ctx_flags : Bytes) -> GssName = "objc2_gss_inquire_context"
+extern "C" fn objc2_multi_gss_inquire_context(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  lifetime_rec : Bytes,
+  ctx_flags : Bytes,
+) -> GssName = "objc2_gss_inquire_context"
 
-extern "C" fn objc2_lane_gss_inquire_context_1(idx : Int) -> GssName = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_inquire_context_1(idx : Int32) -> GssName = "objc2_lane_ptr"
 
-extern "C" fn objc2_lane_gss_inquire_context_2(idx : Int) -> @Objc2Runtime.GssOID = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_inquire_context_2(
+  idx : Int32,
+) -> @Objc2Runtime.GssOID = "objc2_lane_ptr"
 
-pub fn gss_inquire_context(minor_status : Ref[UInt], context_handle : GssCtxId, lifetime_rec : Ref[UInt]?, ctx_flags : Bytes) -> (GssName, GssName, @Objc2Runtime.GssOID, Int32, Int32) {
+///|
+pub fn gss_inquire_context(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  lifetime_rec : Ref[UInt32]?,
+  ctx_flags : Bytes,
+) -> (GssName, GssName, @Objc2Runtime.GssOID, Int32, Int32) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_lifetime_rec_buf = @Objc2Runtime.ref_opt_u32_buf(lifetime_rec)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_lifetime_rec_buf, lifetime_rec)
-  let r0 = objc2_multi_gss_inquire_context(objc2_minor_status_buf, context_handle, objc2_lifetime_rec_buf, ctx_flags)
-  (r0, objc2_lane_gss_inquire_context_1(1), objc2_lane_gss_inquire_context_2(2), @Objc2Runtime.lane_i32(3), @Objc2Runtime.lane_i32(4))
+  let r0 = objc2_multi_gss_inquire_context(
+    objc2_minor_status_buf, context_handle, objc2_lifetime_rec_buf, ctx_flags,
+  )
+  (
+    r0,
+    objc2_lane_gss_inquire_context_1(1),
+    objc2_lane_gss_inquire_context_2(2),
+    @Objc2Runtime.lane_i32(3),
+    @Objc2Runtime.lane_i32(4),
+  )
 }
 
 ///|
 #borrow(minor_status, cred_handle)
-extern "C" fn objc2_multi_gss_inquire_cred(minor_status : Bytes, cred_handle : GssCredId) -> GssName = "objc2_gss_inquire_cred"
+extern "C" fn objc2_multi_gss_inquire_cred(
+  minor_status : Bytes,
+  cred_handle : GssCredId,
+) -> GssName = "objc2_gss_inquire_cred"
 
-extern "C" fn objc2_lane_gss_inquire_cred_1(idx : Int) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_inquire_cred_1(
+  idx : Int32,
+) -> @Objc2Runtime.GssOIDSet = "objc2_lane_ptr"
 
-pub fn gss_inquire_cred(minor_status : Ref[UInt], cred_handle : GssCredId?) -> (GssName, @Objc2Runtime.GssOIDSet, UInt, Int32) {
+///|
+pub fn gss_inquire_cred(
+  minor_status : Ref[UInt32],
+  cred_handle : GssCredId?,
+) -> (GssName, @Objc2Runtime.GssOIDSet, UInt32, Int32) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_cred_handle_raw = match cred_handle {
     Some(v) => v
     None => null_gsscredid()
   }
-  let r0 = objc2_multi_gss_inquire_cred(objc2_minor_status_buf, objc2_cred_handle_raw)
-  (r0, objc2_lane_gss_inquire_cred_1(1), (@Objc2Runtime.lane_i32(2)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(3))
+  let r0 = objc2_multi_gss_inquire_cred(
+    objc2_minor_status_buf, objc2_cred_handle_raw,
+  )
+  (
+    r0,
+    objc2_lane_gss_inquire_cred_1(1),
+    @Objc2Runtime.lane_i32(2).reinterpret_as_uint(),
+    @Objc2Runtime.lane_i32(3),
+  )
 }
 
 ///|
 #borrow(minor_status, cred_handle, mech_type)
-extern "C" fn objc2_ffi_gss_inquire_cred_by_mech(minor_status : Bytes, cred_handle : GssCredId, mech_type : @Objc2Runtime.Ptr) -> GssName = "objc2_gss_inquire_cred_by_mech"
+extern "C" fn objc2_ffi_gss_inquire_cred_by_mech(
+  minor_status : Bytes,
+  cred_handle : GssCredId,
+  mech_type : @Objc2Runtime.Ptr,
+) -> GssName = "objc2_gss_inquire_cred_by_mech"
 
-pub fn gss_inquire_cred_by_mech(minor_status : Ref[UInt], cred_handle : GssCredId?, mech_type : @Objc2Runtime.Ptr) -> (GssName, UInt, UInt, Int32) {
+///|
+pub fn gss_inquire_cred_by_mech(
+  minor_status : Ref[UInt32],
+  cred_handle : GssCredId?,
+  mech_type : @Objc2Runtime.Ptr,
+) -> (GssName, UInt32, UInt32, Int32) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_cred_handle_raw = match cred_handle {
     Some(v) => v
     None => null_gsscredid()
   }
-  let objc2_r = objc2_ffi_gss_inquire_cred_by_mech(objc2_minor_status_buf, objc2_cred_handle_raw, mech_type)
-  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(1)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(2))
+  let objc2_r = objc2_ffi_gss_inquire_cred_by_mech(
+    objc2_minor_status_buf, objc2_cred_handle_raw, mech_type,
+  )
+  (
+    objc2_r,
+    @Objc2Runtime.lane_i32(0).reinterpret_as_uint(),
+    @Objc2Runtime.lane_i32(1).reinterpret_as_uint(),
+    @Objc2Runtime.lane_i32(2),
+  )
 }
 
 ///|
 #borrow(minor_status, cred_handle, desired_object)
-extern "C" fn objc2_ffi_gss_inquire_cred_by_oid(minor_status : Bytes, cred_handle : GssCredId, desired_object : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssBufferSet = "objc2_gss_inquire_cred_by_oid"
+extern "C" fn objc2_ffi_gss_inquire_cred_by_oid(
+  minor_status : Bytes,
+  cred_handle : GssCredId,
+  desired_object : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssBufferSet = "objc2_gss_inquire_cred_by_oid"
 
-pub fn gss_inquire_cred_by_oid(minor_status : Ref[UInt], cred_handle : GssCredId, desired_object : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssBufferSet {
+///|
+pub fn gss_inquire_cred_by_oid(
+  minor_status : Ref[UInt32],
+  cred_handle : GssCredId,
+  desired_object : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssBufferSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_inquire_cred_by_oid(objc2_minor_status_buf, cred_handle, desired_object)
+  objc2_ffi_gss_inquire_cred_by_oid(
+    objc2_minor_status_buf, cred_handle, desired_object,
+  )
 }
 
 ///|
 #borrow(minor_status, sasl_mech_name)
-extern "C" fn objc2_ffi_gss_inquire_mech_for_saslname(minor_status : Bytes, sasl_mech_name : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOID = "objc2_gss_inquire_mech_for_saslname"
+extern "C" fn objc2_ffi_gss_inquire_mech_for_saslname(
+  minor_status : Bytes,
+  sasl_mech_name : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOID = "objc2_gss_inquire_mech_for_saslname"
 
+///|
 /// Find a mech for a sasl name
 ///
 /// Parameters:
@@ -825,17 +1303,29 @@ extern "C" fn objc2_ffi_gss_inquire_mech_for_saslname(minor_status : Bytes, sasl
 /// - `mech_type`: mech type
 ///
 /// Returns: returns GSS_S_COMPLETE or an error code.
-pub fn gss_inquire_mech_for_saslname(minor_status : Ref[UInt], sasl_mech_name : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOID {
+pub fn gss_inquire_mech_for_saslname(
+  minor_status : Ref[UInt32],
+  sasl_mech_name : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOID {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_inquire_mech_for_saslname(objc2_minor_status_buf, sasl_mech_name)
+  objc2_ffi_gss_inquire_mech_for_saslname(
+    objc2_minor_status_buf, sasl_mech_name,
+  )
 }
 
 ///|
 #borrow(minor_status, input_name)
-extern "C" fn objc2_ffi_gss_inquire_mechs_for_name(minor_status : Bytes, input_name : GssName) -> @Objc2Runtime.GssOIDSet = "objc2_gss_inquire_mechs_for_name"
+extern "C" fn objc2_ffi_gss_inquire_mechs_for_name(
+  minor_status : Bytes,
+  input_name : GssName,
+) -> @Objc2Runtime.GssOIDSet = "objc2_gss_inquire_mechs_for_name"
 
-pub fn gss_inquire_mechs_for_name(minor_status : Ref[UInt], input_name : GssName) -> @Objc2Runtime.GssOIDSet {
+///|
+pub fn gss_inquire_mechs_for_name(
+  minor_status : Ref[UInt32],
+  input_name : GssName,
+) -> @Objc2Runtime.GssOIDSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_inquire_mechs_for_name(objc2_minor_status_buf, input_name)
@@ -843,24 +1333,45 @@ pub fn gss_inquire_mechs_for_name(minor_status : Ref[UInt], input_name : GssName
 
 ///|
 #borrow(minor_status, input_name, name_is_mn)
-extern "C" fn objc2_multi_gss_inquire_name(minor_status : Bytes, input_name : GssName, name_is_mn : Bytes) -> @Objc2Runtime.GssOID = "objc2_gss_inquire_name"
+extern "C" fn objc2_multi_gss_inquire_name(
+  minor_status : Bytes,
+  input_name : GssName,
+  name_is_mn : Bytes,
+) -> @Objc2Runtime.GssOID = "objc2_gss_inquire_name"
 
-extern "C" fn objc2_lane_gss_inquire_name_1(idx : Int) -> @Objc2Runtime.GssBufferSet = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_inquire_name_1(
+  idx : Int32,
+) -> @Objc2Runtime.GssBufferSet = "objc2_lane_ptr"
 
-pub fn gss_inquire_name(minor_status : Ref[UInt], input_name : GssName, name_is_mn : Ref[Int]) -> (@Objc2Runtime.GssOID, @Objc2Runtime.GssBufferSet) {
+///|
+pub fn gss_inquire_name(
+  minor_status : Ref[UInt32],
+  input_name : GssName,
+  name_is_mn : Ref[Int32],
+) -> (@Objc2Runtime.GssOID, @Objc2Runtime.GssBufferSet) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_name_is_mn_buf = @Objc2Runtime.ref_i32_buf(name_is_mn)
   defer @Objc2Runtime.ref_i32_back(objc2_name_is_mn_buf, name_is_mn)
-  let r0 = objc2_multi_gss_inquire_name(objc2_minor_status_buf, input_name, objc2_name_is_mn_buf)
+  let r0 = objc2_multi_gss_inquire_name(
+    objc2_minor_status_buf, input_name, objc2_name_is_mn_buf,
+  )
   (r0, objc2_lane_gss_inquire_name_1(1))
 }
 
 ///|
 #borrow(minor_status, mechanism)
-extern "C" fn objc2_ffi_gss_inquire_names_for_mech(minor_status : Bytes, mechanism : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet = "objc2_gss_inquire_names_for_mech"
+extern "C" fn objc2_ffi_gss_inquire_names_for_mech(
+  minor_status : Bytes,
+  mechanism : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOIDSet = "objc2_gss_inquire_names_for_mech"
 
-pub fn gss_inquire_names_for_mech(minor_status : Ref[UInt], mechanism : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet {
+///|
+pub fn gss_inquire_names_for_mech(
+  minor_status : Ref[UInt32],
+  mechanism : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssOIDSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_inquire_names_for_mech(objc2_minor_status_buf, mechanism)
@@ -868,8 +1379,15 @@ pub fn gss_inquire_names_for_mech(minor_status : Ref[UInt], mechanism : @Objc2Ru
 
 ///|
 #borrow(minor_status, desired_mech, sasl_mech_name, mech_name, mech_description)
-extern "C" fn objc2_ffi_gss_inquire_saslname_for_mech(minor_status : Bytes, desired_mech : @Objc2Runtime.Ptr, sasl_mech_name : @Objc2Runtime.Ptr, mech_name : @Objc2Runtime.Ptr, mech_description : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_inquire_saslname_for_mech"
+extern "C" fn objc2_ffi_gss_inquire_saslname_for_mech(
+  minor_status : Bytes,
+  desired_mech : @Objc2Runtime.Ptr,
+  sasl_mech_name : @Objc2Runtime.Ptr,
+  mech_name : @Objc2Runtime.Ptr,
+  mech_description : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_inquire_saslname_for_mech"
 
+///|
 /// Returns different protocol names and description of the mechanism.
 ///
 /// Parameters:
@@ -882,43 +1400,95 @@ extern "C" fn objc2_ffi_gss_inquire_saslname_for_mech(minor_status : Bytes, desi
 /// Returns: returns GSS_S_COMPLETE or a error code.
 ///
 /// gssapi
-pub fn gss_inquire_saslname_for_mech(minor_status : Ref[UInt], desired_mech : @Objc2Runtime.Ptr, sasl_mech_name : @Objc2Runtime.Ptr, mech_name : @Objc2Runtime.Ptr, mech_description : @Objc2Runtime.Ptr) -> UInt {
+pub fn gss_inquire_saslname_for_mech(
+  minor_status : Ref[UInt32],
+  desired_mech : @Objc2Runtime.Ptr,
+  sasl_mech_name : @Objc2Runtime.Ptr,
+  mech_name : @Objc2Runtime.Ptr,
+  mech_description : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_inquire_saslname_for_mech(objc2_minor_status_buf, desired_mech, sasl_mech_name, mech_name, mech_description)).reinterpret_as_uint()
+  objc2_ffi_gss_inquire_saslname_for_mech(
+    objc2_minor_status_buf, desired_mech, sasl_mech_name, mech_name, mech_description,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context_handle, desired_object)
-extern "C" fn objc2_ffi_gss_inquire_sec_context_by_oid(minor_status : Bytes, context_handle : GssCtxId, desired_object : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssBufferSet = "objc2_gss_inquire_sec_context_by_oid"
+extern "C" fn objc2_ffi_gss_inquire_sec_context_by_oid(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  desired_object : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssBufferSet = "objc2_gss_inquire_sec_context_by_oid"
 
-pub fn gss_inquire_sec_context_by_oid(minor_status : Ref[UInt], context_handle : GssCtxId, desired_object : @Objc2Runtime.Ptr) -> @Objc2Runtime.GssBufferSet {
+///|
+pub fn gss_inquire_sec_context_by_oid(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  desired_object : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.GssBufferSet {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_inquire_sec_context_by_oid(objc2_minor_status_buf, context_handle, desired_object)
+  objc2_ffi_gss_inquire_sec_context_by_oid(
+    objc2_minor_status_buf, context_handle, desired_object,
+  )
 }
 
 ///|
-pub fn gss_iter_creds(min_stat : Ref[UInt], flags : UInt, mech : @Objc2Runtime.Ptr, useriter : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt {
-  gss_iter_creds_raw(min_stat, flags, mech, objc2_blk_v_of_ptr_ptr(useriter).unwrap())
+pub fn gss_iter_creds(
+  min_stat : Ref[UInt32],
+  flags : UInt32,
+  mech : @Objc2Runtime.Ptr,
+  useriter : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
+) -> UInt32 {
+  gss_iter_creds_raw(
+    min_stat,
+    flags,
+    mech,
+    objc2_blk_v_of_ptr_ptr(useriter).unwrap(),
+  )
 }
 
 ///|
 #borrow(min_stat, mech, useriter)
-extern "C" fn objc2_ffi_gss_iter_creds(min_stat : Bytes, flags : Int32, mech : @Objc2Runtime.Ptr, useriter : @Objc2Runtime.Block) -> Int32 = "objc2_gss_iter_creds"
+extern "C" fn objc2_ffi_gss_iter_creds(
+  min_stat : Bytes,
+  flags : Int32,
+  mech : @Objc2Runtime.Ptr,
+  useriter : @Objc2Runtime.Block,
+) -> Int32 = "objc2_gss_iter_creds"
 
+///|
 /// Raw form of `gss_iter_creds`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn gss_iter_creds_raw(min_stat : Ref[UInt], flags : UInt, mech : @Objc2Runtime.Ptr, useriter : @Objc2Runtime.Block) -> UInt {
+pub fn gss_iter_creds_raw(
+  min_stat : Ref[UInt32],
+  flags : UInt32,
+  mech : @Objc2Runtime.Ptr,
+  useriter : @Objc2Runtime.Block,
+) -> UInt32 {
   let objc2_min_stat_buf = @Objc2Runtime.ref_u32_buf(min_stat)
   defer @Objc2Runtime.ref_u32_back(objc2_min_stat_buf, min_stat)
-  (objc2_ffi_gss_iter_creds(objc2_min_stat_buf, flags.reinterpret_as_int(), mech, useriter)).reinterpret_as_uint()
+  objc2_ffi_gss_iter_creds(
+    objc2_min_stat_buf,
+    flags.reinterpret_as_int(),
+    mech,
+    useriter,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(min_stat, mech, userctx, useriter)
-extern "C" fn objc2_ffi_gss_iter_creds_f(min_stat : Bytes, flags : Int32, mech : @Objc2Runtime.Ptr, userctx : @Objc2Runtime.Ptr, useriter : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_iter_creds_f"
+extern "C" fn objc2_ffi_gss_iter_creds_f(
+  min_stat : Bytes,
+  flags : Int32,
+  mech : @Objc2Runtime.Ptr,
+  userctx : @Objc2Runtime.Ptr,
+  useriter : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_iter_creds_f"
 
+///|
 /// Iterate over all credentials
 ///
 /// Parameters:
@@ -929,66 +1499,132 @@ extern "C" fn objc2_ffi_gss_iter_creds_f(min_stat : Bytes, flags : Int32, mech :
 /// - `useriter`: function that will be called on each gss_cred_id_t, when NULL is passed the list is completed. Must free the credential with gss_release_cred().
 ///
 /// gssapi
-pub fn gss_iter_creds_f(min_stat : Ref[UInt], flags : UInt, mech : @Objc2Runtime.Ptr, userctx : @Objc2Runtime.Ptr, useriter : @Objc2Runtime.Ptr) -> UInt {
+pub fn gss_iter_creds_f(
+  min_stat : Ref[UInt32],
+  flags : UInt32,
+  mech : @Objc2Runtime.Ptr,
+  userctx : @Objc2Runtime.Ptr,
+  useriter : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_min_stat_buf = @Objc2Runtime.ref_u32_buf(min_stat)
   defer @Objc2Runtime.ref_u32_back(objc2_min_stat_buf, min_stat)
-  (objc2_ffi_gss_iter_creds_f(objc2_min_stat_buf, flags.reinterpret_as_int(), mech, userctx, useriter)).reinterpret_as_uint()
+  objc2_ffi_gss_iter_creds_f(
+    objc2_min_stat_buf,
+    flags.reinterpret_as_int(),
+    mech,
+    userctx,
+    useriter,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, name, out_name)
-extern "C" fn objc2_ffi_gss_krb5_ccache_name(minor_status : Bytes, name : Bytes, out_name : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_krb5_ccache_name"
+extern "C" fn objc2_ffi_gss_krb5_ccache_name(
+  minor_status : Bytes,
+  name : Bytes,
+  out_name : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_krb5_ccache_name"
 
-pub fn gss_krb5_ccache_name(minor_status : Ref[UInt], name : Bytes, out_name : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gss_krb5_ccache_name(
+  minor_status : Ref[UInt32],
+  name : Bytes,
+  out_name : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_krb5_ccache_name(objc2_minor_status_buf, name, out_name)).reinterpret_as_uint()
+  objc2_ffi_gss_krb5_ccache_name(objc2_minor_status_buf, name, out_name).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, cred, out)
-extern "C" fn objc2_ffi_gss_krb5_copy_ccache(minor_status : Bytes, cred : GssCredId, out : CFType) -> Int32 = "objc2_gss_krb5_copy_ccache"
+extern "C" fn objc2_ffi_gss_krb5_copy_ccache(
+  minor_status : Bytes,
+  cred : GssCredId,
+  out : CFType,
+) -> Int32 = "objc2_gss_krb5_copy_ccache"
 
+///|
 /// Deprecated (SDK): macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_export_cred.
 #deprecated("Apple SDK: macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_export_cred.")
-pub fn[S : @Objc2Runtime.IsCFType] gss_krb5_copy_ccache(minor_status : Ref[UInt], cred : GssCredId, out : S) -> UInt {
+pub fn[S : @Objc2Runtime.IsCFType] gss_krb5_copy_ccache(
+  minor_status : Ref[UInt32],
+  cred : GssCredId,
+  out : S,
+) -> UInt32 {
   let out = out.as_cftype()
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_krb5_copy_ccache(objc2_minor_status_buf, cred, out)).reinterpret_as_uint()
+  objc2_ffi_gss_krb5_copy_ccache(objc2_minor_status_buf, cred, out).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status)
-extern "C" fn objc2_multi_gss_krb5_export_lucid_sec_context(minor_status : Bytes, version : Int32) -> GssCtxId = "objc2_gss_krb5_export_lucid_sec_context"
+extern "C" fn objc2_multi_gss_krb5_export_lucid_sec_context(
+  minor_status : Bytes,
+  version : Int32,
+) -> GssCtxId = "objc2_gss_krb5_export_lucid_sec_context"
 
-extern "C" fn objc2_lane_gss_krb5_export_lucid_sec_context_1(idx : Int) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_gss_krb5_export_lucid_sec_context_1(
+  idx : Int32,
+) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
 
-pub fn gss_krb5_export_lucid_sec_context(minor_status : Ref[UInt], version : UInt) -> (GssCtxId, @Objc2Runtime.Ptr) {
+///|
+pub fn gss_krb5_export_lucid_sec_context(
+  minor_status : Ref[UInt32],
+  version : UInt32,
+) -> (GssCtxId, @Objc2Runtime.Ptr) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  let r0 = objc2_multi_gss_krb5_export_lucid_sec_context(objc2_minor_status_buf, version.reinterpret_as_int())
+  let r0 = objc2_multi_gss_krb5_export_lucid_sec_context(
+    objc2_minor_status_buf,
+    version.reinterpret_as_int(),
+  )
   (r0, objc2_lane_gss_krb5_export_lucid_sec_context_1(1))
 }
 
 ///|
 #borrow(minor_status, c)
-extern "C" fn objc2_ffi_gss_krb5_free_lucid_sec_context(minor_status : Bytes, c : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_krb5_free_lucid_sec_context"
+extern "C" fn objc2_ffi_gss_krb5_free_lucid_sec_context(
+  minor_status : Bytes,
+  c : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_krb5_free_lucid_sec_context"
 
-pub fn gss_krb5_free_lucid_sec_context(minor_status : Ref[UInt], c : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gss_krb5_free_lucid_sec_context(
+  minor_status : Ref[UInt32],
+  c : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_krb5_free_lucid_sec_context(objc2_minor_status_buf, c)).reinterpret_as_uint()
+  objc2_ffi_gss_krb5_free_lucid_sec_context(objc2_minor_status_buf, c).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, cred, enctypes)
-extern "C" fn objc2_ffi_gss_krb5_set_allowable_enctypes(minor_status : Bytes, cred : GssCredId, num_enctypes : Int32, enctypes : Bytes) -> Int32 = "objc2_gss_krb5_set_allowable_enctypes"
+extern "C" fn objc2_ffi_gss_krb5_set_allowable_enctypes(
+  minor_status : Bytes,
+  cred : GssCredId,
+  num_enctypes : Int32,
+  enctypes : Bytes,
+) -> Int32 = "objc2_gss_krb5_set_allowable_enctypes"
 
-pub fn gss_krb5_set_allowable_enctypes(minor_status : Ref[UInt], cred : GssCredId, num_enctypes : UInt, enctypes : Bytes) -> UInt {
+///|
+pub fn gss_krb5_set_allowable_enctypes(
+  minor_status : Ref[UInt32],
+  cred : GssCredId,
+  num_enctypes : UInt32,
+  enctypes : Bytes,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_krb5_set_allowable_enctypes(objc2_minor_status_buf, cred, num_enctypes.reinterpret_as_int(), enctypes)).reinterpret_as_uint()
+  objc2_ffi_gss_krb5_set_allowable_enctypes(
+    objc2_minor_status_buf,
+    cred,
+    num_enctypes.reinterpret_as_int(),
+    enctypes,
+  ).reinterpret_as_uint()
 }
 
 ///|
@@ -1005,12 +1641,20 @@ pub fn gss_krb5_set_allowable_enctypes(minor_status : Ref[UInt], cred : GssCredI
 ///
 /// gssapi
 #borrow(a, b)
-pub extern "C" fn gss_oid_equal(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Int32 = "gss_oid_equal"
+pub extern "C" fn gss_oid_equal(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Int32 = "gss_oid_equal"
 
 ///|
 #borrow(minor_status, oid, oid_str)
-extern "C" fn objc2_ffi_gss_oid_to_str(minor_status : Bytes, oid : @Objc2Runtime.Ptr, oid_str : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_oid_to_str"
+extern "C" fn objc2_ffi_gss_oid_to_str(
+  minor_status : Bytes,
+  oid : @Objc2Runtime.Ptr,
+  oid_str : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_oid_to_str"
 
+///|
 /// Turn an mech OID into an name
 ///
 /// Try to turn a OID into a mechanism name. If a matching OID can't be
@@ -1027,56 +1671,106 @@ extern "C" fn objc2_ffi_gss_oid_to_str(minor_status : Bytes, oid : @Objc2Runtime
 /// Returns: a gss major status code
 ///
 /// gssapi
-pub fn gss_oid_to_str(minor_status : Ref[UInt], oid : @Objc2Runtime.Ptr, oid_str : @Objc2Runtime.Ptr) -> UInt {
+pub fn gss_oid_to_str(
+  minor_status : Ref[UInt32],
+  oid : @Objc2Runtime.Ptr,
+  oid_str : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_oid_to_str(objc2_minor_status_buf, oid, oid_str)).reinterpret_as_uint()
+  objc2_ffi_gss_oid_to_str(objc2_minor_status_buf, oid, oid_str).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context_handle, token_buffer)
-extern "C" fn objc2_ffi_gss_process_context_token(minor_status : Bytes, context_handle : GssCtxId, token_buffer : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_process_context_token"
+extern "C" fn objc2_ffi_gss_process_context_token(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  token_buffer : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_process_context_token"
 
-pub fn gss_process_context_token(minor_status : Ref[UInt], context_handle : GssCtxId, token_buffer : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gss_process_context_token(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  token_buffer : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_process_context_token(objc2_minor_status_buf, context_handle, token_buffer)).reinterpret_as_uint()
+  objc2_ffi_gss_process_context_token(
+    objc2_minor_status_buf, context_handle, token_buffer,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context, prf_in, prf_out)
-extern "C" fn objc2_ffi_gss_pseudo_random(minor_status : Bytes, context : GssCtxId, prf_key : Int32, prf_in : @Objc2Runtime.Ptr, desired_output_len : Int64, prf_out : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_pseudo_random"
+extern "C" fn objc2_ffi_gss_pseudo_random(
+  minor_status : Bytes,
+  context : GssCtxId,
+  prf_key : Int32,
+  prf_in : @Objc2Runtime.Ptr,
+  desired_output_len : Int64,
+  prf_out : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_pseudo_random"
 
-pub fn gss_pseudo_random(minor_status : Ref[UInt], context : GssCtxId, prf_key : Int32, prf_in : @Objc2Runtime.Ptr, desired_output_len : Int64, prf_out : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gss_pseudo_random(
+  minor_status : Ref[UInt32],
+  context : GssCtxId,
+  prf_key : Int32,
+  prf_in : @Objc2Runtime.Ptr,
+  desired_output_len : Int64,
+  prf_out : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_pseudo_random(objc2_minor_status_buf, context, prf_key, prf_in, desired_output_len, prf_out)).reinterpret_as_uint()
+  objc2_ffi_gss_pseudo_random(
+    objc2_minor_status_buf, context, prf_key, prf_in, desired_output_len, prf_out,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, buffer)
-extern "C" fn objc2_ffi_gss_release_buffer(minor_status : Bytes, buffer : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_release_buffer"
+extern "C" fn objc2_ffi_gss_release_buffer(
+  minor_status : Bytes,
+  buffer : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_release_buffer"
 
-pub fn gss_release_buffer(minor_status : Ref[UInt], buffer : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gss_release_buffer(
+  minor_status : Ref[UInt32],
+  buffer : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_release_buffer(objc2_minor_status_buf, buffer)).reinterpret_as_uint()
+  objc2_ffi_gss_release_buffer(objc2_minor_status_buf, buffer).reinterpret_as_uint()
 }
 
 ///|
-#borrow(minor_status)
-extern "C" fn objc2_ffi_gss_release_buffer_set(minor_status : Bytes) -> @Objc2Runtime.GssBufferSet = "objc2_gss_release_buffer_set"
+#borrow(minor_status, buffer_set)
+extern "C" fn objc2_ffi_gss_release_buffer_set(
+  minor_status : Bytes,
+  buffer_set : @Objc2Runtime.GssBufferSet,
+) -> Int32 = "objc2_gss_release_buffer_set"
 
-pub fn gss_release_buffer_set(minor_status : Ref[UInt]) -> @Objc2Runtime.GssBufferSet {
+///|
+pub fn gss_release_buffer_set(
+  minor_status : Ref[UInt32],
+  buffer_set : @Objc2Runtime.GssBufferSet,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_release_buffer_set(objc2_minor_status_buf)
+  objc2_ffi_gss_release_buffer_set(objc2_minor_status_buf, buffer_set).reinterpret_as_uint()
 }
 
 ///|
-#borrow(minor_status)
-extern "C" fn objc2_ffi_gss_release_cred(minor_status : Bytes) -> GssCredId = "objc2_gss_release_cred"
+#borrow(minor_status, cred_handle)
+extern "C" fn objc2_ffi_gss_release_cred(
+  minor_status : Bytes,
+  cred_handle : GssCredId,
+) -> Int32 = "objc2_gss_release_cred"
 
+///|
 /// Release a credentials
 ///
 /// Its ok to release the GSS_C_NO_CREDENTIAL/NULL credential, it will
@@ -1095,16 +1789,23 @@ extern "C" fn objc2_ffi_gss_release_cred(minor_status : Bytes) -> GssCredId = "o
 /// Returns: an gssapi error code
 ///
 /// gssapi
-pub fn gss_release_cred(minor_status : Ref[UInt]) -> GssCredId {
+pub fn gss_release_cred(
+  minor_status : Ref[UInt32],
+  cred_handle : GssCredId,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_release_cred(objc2_minor_status_buf)
+  objc2_ffi_gss_release_cred(objc2_minor_status_buf, cred_handle).reinterpret_as_uint()
 }
 
 ///|
-#borrow(minor_status)
-extern "C" fn objc2_ffi_gss_release_name(minor_status : Bytes) -> GssName = "objc2_gss_release_name"
+#borrow(minor_status, input_name)
+extern "C" fn objc2_ffi_gss_release_name(
+  minor_status : Bytes,
+  input_name : GssName,
+) -> Int32 = "objc2_gss_release_name"
 
+///|
 /// Free a name
 ///
 /// import_name can point to NULL or be NULL, or a pointer to a
@@ -1119,16 +1820,23 @@ extern "C" fn objc2_ffi_gss_release_name(minor_status : Bytes) -> GssName = "obj
 ///        the error code.
 ///
 /// gssapi
-pub fn gss_release_name(minor_status : Ref[UInt]) -> GssName {
+pub fn gss_release_name(
+  minor_status : Ref[UInt32],
+  input_name : GssName,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_release_name(objc2_minor_status_buf)
+  objc2_ffi_gss_release_name(objc2_minor_status_buf, input_name).reinterpret_as_uint()
 }
 
 ///|
-#borrow(minor_status)
-extern "C" fn objc2_ffi_gss_release_oid(minor_status : Bytes) -> @Objc2Runtime.GssOID = "objc2_gss_release_oid"
+#borrow(minor_status, oid)
+extern "C" fn objc2_ffi_gss_release_oid(
+  minor_status : Bytes,
+  oid : @Objc2Runtime.GssOID,
+) -> Int32 = "objc2_gss_release_oid"
 
+///|
 /// Release a gss_OID
 ///
 /// This function should never be used, this is since many of the
@@ -1152,41 +1860,80 @@ extern "C" fn objc2_ffi_gss_release_oid(minor_status : Bytes) -> @Objc2Runtime.G
 ///
 /// Deprecated (SDK): macOS 10.9, iOS 7.0, visionOS 1.0. Not standardised and not safe to call for most gss_OIDs.
 #deprecated("Apple SDK: macOS 10.9, iOS 7.0, visionOS 1.0. Not standardised and not safe to call for most gss_OIDs.")
-pub fn gss_release_oid(minor_status : Ref[UInt]) -> @Objc2Runtime.GssOID {
+pub fn gss_release_oid(
+  minor_status : Ref[UInt32],
+  oid : @Objc2Runtime.GssOID,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_release_oid(objc2_minor_status_buf)
+  objc2_ffi_gss_release_oid(objc2_minor_status_buf, oid).reinterpret_as_uint()
 }
 
 ///|
-#borrow(minor_status)
-extern "C" fn objc2_ffi_gss_release_oid_set(minor_status : Bytes) -> @Objc2Runtime.GssOIDSet = "objc2_gss_release_oid_set"
+#borrow(minor_status, set)
+extern "C" fn objc2_ffi_gss_release_oid_set(
+  minor_status : Bytes,
+  set : @Objc2Runtime.GssOIDSet,
+) -> Int32 = "objc2_gss_release_oid_set"
 
-pub fn gss_release_oid_set(minor_status : Ref[UInt]) -> @Objc2Runtime.GssOIDSet {
+///|
+pub fn gss_release_oid_set(
+  minor_status : Ref[UInt32],
+  set : @Objc2Runtime.GssOIDSet,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_release_oid_set(objc2_minor_status_buf)
+  objc2_ffi_gss_release_oid_set(objc2_minor_status_buf, set).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context_handle, input_message_buffer, conf_state, output_message_buffer)
-extern "C" fn objc2_ffi_gss_seal(minor_status : Bytes, context_handle : GssCtxId, conf_req_flag : Int32, qop_req : Int32, input_message_buffer : @Objc2Runtime.Ptr, conf_state : Bytes, output_message_buffer : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_seal"
+extern "C" fn objc2_ffi_gss_seal(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  conf_req_flag : Int32,
+  qop_req : Int32,
+  input_message_buffer : @Objc2Runtime.Ptr,
+  conf_state : Bytes,
+  output_message_buffer : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_seal"
 
+///|
 /// Deprecated (SDK): macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_wrap.
 #deprecated("Apple SDK: macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_wrap.")
-pub fn gss_seal(minor_status : Ref[UInt], context_handle : GssCtxId, conf_req_flag : Int32, qop_req : Int32, input_message_buffer : @Objc2Runtime.Ptr, conf_state : Ref[Int], output_message_buffer : @Objc2Runtime.Ptr) -> UInt {
+pub fn gss_seal(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  conf_req_flag : Int32,
+  qop_req : Int32,
+  input_message_buffer : @Objc2Runtime.Ptr,
+  conf_state : Ref[Int32],
+  output_message_buffer : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_conf_state_buf = @Objc2Runtime.ref_i32_buf(conf_state)
   defer @Objc2Runtime.ref_i32_back(objc2_conf_state_buf, conf_state)
-  (objc2_ffi_gss_seal(objc2_minor_status_buf, context_handle, conf_req_flag, qop_req, input_message_buffer, objc2_conf_state_buf, output_message_buffer)).reinterpret_as_uint()
+  objc2_ffi_gss_seal(
+    objc2_minor_status_buf, context_handle, conf_req_flag, qop_req, input_message_buffer,
+    objc2_conf_state_buf, output_message_buffer,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, object, value)
-extern "C" fn objc2_ffi_gss_set_cred_option(minor_status : Bytes, object : @Objc2Runtime.Ptr, value : @Objc2Runtime.Ptr) -> GssCredId = "objc2_gss_set_cred_option"
+extern "C" fn objc2_ffi_gss_set_cred_option(
+  minor_status : Bytes,
+  object : @Objc2Runtime.Ptr,
+  value : @Objc2Runtime.Ptr,
+) -> GssCredId = "objc2_gss_set_cred_option"
 
-pub fn gss_set_cred_option(minor_status : Ref[UInt], object : @Objc2Runtime.Ptr, value : @Objc2Runtime.Ptr) -> GssCredId {
+///|
+pub fn gss_set_cred_option(
+  minor_status : Ref[UInt32],
+  object : @Objc2Runtime.Ptr,
+  value : @Objc2Runtime.Ptr,
+) -> GssCredId {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_set_cred_option(objc2_minor_status_buf, object, value)
@@ -1194,9 +1941,18 @@ pub fn gss_set_cred_option(minor_status : Ref[UInt], object : @Objc2Runtime.Ptr,
 
 ///|
 #borrow(minor_status, object, value)
-extern "C" fn objc2_ffi_gss_set_sec_context_option(minor_status : Bytes, object : @Objc2Runtime.Ptr, value : @Objc2Runtime.Ptr) -> GssCtxId = "objc2_gss_set_sec_context_option"
+extern "C" fn objc2_ffi_gss_set_sec_context_option(
+  minor_status : Bytes,
+  object : @Objc2Runtime.Ptr,
+  value : @Objc2Runtime.Ptr,
+) -> GssCtxId = "objc2_gss_set_sec_context_option"
 
-pub fn gss_set_sec_context_option(minor_status : Ref[UInt], object : @Objc2Runtime.Ptr, value : @Objc2Runtime.Ptr) -> GssCtxId {
+///|
+pub fn gss_set_sec_context_option(
+  minor_status : Ref[UInt32],
+  object : @Objc2Runtime.Ptr,
+  value : @Objc2Runtime.Ptr,
+) -> GssCtxId {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   objc2_ffi_gss_set_sec_context_option(objc2_minor_status_buf, object, value)
@@ -1204,90 +1960,188 @@ pub fn gss_set_sec_context_option(minor_status : Ref[UInt], object : @Objc2Runti
 
 ///|
 #borrow(minor_status, context_handle, message_buffer, message_token)
-extern "C" fn objc2_ffi_gss_sign(minor_status : Bytes, context_handle : GssCtxId, qop_req : Int32, message_buffer : @Objc2Runtime.Ptr, message_token : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_sign"
+extern "C" fn objc2_ffi_gss_sign(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  qop_req : Int32,
+  message_buffer : @Objc2Runtime.Ptr,
+  message_token : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_sign"
 
+///|
 /// Deprecated (SDK): macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_get_mic.
 #deprecated("Apple SDK: macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_get_mic.")
-pub fn gss_sign(minor_status : Ref[UInt], context_handle : GssCtxId, qop_req : Int32, message_buffer : @Objc2Runtime.Ptr, message_token : @Objc2Runtime.Ptr) -> UInt {
+pub fn gss_sign(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  qop_req : Int32,
+  message_buffer : @Objc2Runtime.Ptr,
+  message_token : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gss_sign(objc2_minor_status_buf, context_handle, qop_req, message_buffer, message_token)).reinterpret_as_uint()
+  objc2_ffi_gss_sign(
+    objc2_minor_status_buf, context_handle, qop_req, message_buffer, message_token,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, member_, set, present)
-extern "C" fn objc2_ffi_gss_test_oid_set_member(minor_status : Bytes, member_ : @Objc2Runtime.Ptr, set : @Objc2Runtime.Ptr, present : Bytes) -> Int32 = "objc2_gss_test_oid_set_member"
+extern "C" fn objc2_ffi_gss_test_oid_set_member(
+  minor_status : Bytes,
+  member_ : @Objc2Runtime.Ptr,
+  set : @Objc2Runtime.Ptr,
+  present : Bytes,
+) -> Int32 = "objc2_gss_test_oid_set_member"
 
-pub fn gss_test_oid_set_member(minor_status : Ref[UInt], member_ : @Objc2Runtime.Ptr, set : @Objc2Runtime.Ptr, present : Ref[Int]) -> UInt {
+///|
+pub fn gss_test_oid_set_member(
+  minor_status : Ref[UInt32],
+  member_ : @Objc2Runtime.Ptr,
+  set : @Objc2Runtime.Ptr,
+  present : Ref[Int32],
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_present_buf = @Objc2Runtime.ref_i32_buf(present)
   defer @Objc2Runtime.ref_i32_back(objc2_present_buf, present)
-  (objc2_ffi_gss_test_oid_set_member(objc2_minor_status_buf, member_, set, objc2_present_buf)).reinterpret_as_uint()
+  objc2_ffi_gss_test_oid_set_member(
+    objc2_minor_status_buf, member_, set, objc2_present_buf,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context_handle, input_message_buffer, output_message_buffer)
-extern "C" fn objc2_ffi_gss_unseal(minor_status : Bytes, context_handle : GssCtxId, input_message_buffer : @Objc2Runtime.Ptr, output_message_buffer : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_unseal"
+extern "C" fn objc2_ffi_gss_unseal(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  input_message_buffer : @Objc2Runtime.Ptr,
+  output_message_buffer : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_unseal"
 
+///|
 /// Deprecated (SDK): macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_unwrap.
 #deprecated("Apple SDK: macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_unwrap.")
-pub fn gss_unseal(minor_status : Ref[UInt], context_handle : GssCtxId, input_message_buffer : @Objc2Runtime.Ptr, output_message_buffer : @Objc2Runtime.Ptr) -> (UInt, Int32, Int32) {
+pub fn gss_unseal(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  input_message_buffer : @Objc2Runtime.Ptr,
+  output_message_buffer : @Objc2Runtime.Ptr,
+) -> (UInt32, Int32, Int32) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  let objc2_r = (objc2_ffi_gss_unseal(objc2_minor_status_buf, context_handle, input_message_buffer, output_message_buffer)).reinterpret_as_uint()
+  let objc2_r = objc2_ffi_gss_unseal(
+    objc2_minor_status_buf, context_handle, input_message_buffer, output_message_buffer,
+  ).reinterpret_as_uint()
   (objc2_r, @Objc2Runtime.lane_i32(0), @Objc2Runtime.lane_i32(1))
 }
 
 ///|
 #borrow(minor_status, context_handle, input_message_buffer, output_message_buffer)
-extern "C" fn objc2_ffi_gss_unwrap(minor_status : Bytes, context_handle : GssCtxId, input_message_buffer : @Objc2Runtime.Ptr, output_message_buffer : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_unwrap"
+extern "C" fn objc2_ffi_gss_unwrap(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  input_message_buffer : @Objc2Runtime.Ptr,
+  output_message_buffer : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_unwrap"
 
-pub fn gss_unwrap(minor_status : Ref[UInt], context_handle : GssCtxId, input_message_buffer : @Objc2Runtime.Ptr, output_message_buffer : @Objc2Runtime.Ptr) -> (UInt, Int32, UInt) {
+///|
+pub fn gss_unwrap(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  input_message_buffer : @Objc2Runtime.Ptr,
+  output_message_buffer : @Objc2Runtime.Ptr,
+) -> (UInt32, Int32, UInt32) {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  let objc2_r = (objc2_ffi_gss_unwrap(objc2_minor_status_buf, context_handle, input_message_buffer, output_message_buffer)).reinterpret_as_uint()
-  (objc2_r, @Objc2Runtime.lane_i32(0), (@Objc2Runtime.lane_i32(1)).reinterpret_as_uint())
+  let objc2_r = objc2_ffi_gss_unwrap(
+    objc2_minor_status_buf, context_handle, input_message_buffer, output_message_buffer,
+  ).reinterpret_as_uint()
+  (
+    objc2_r,
+    @Objc2Runtime.lane_i32(0),
+    @Objc2Runtime.lane_i32(1).reinterpret_as_uint(),
+  )
 }
 
 ///|
 #borrow(name, user)
 extern "C" fn objc2_ffi_gss_userok(name : GssName, user : Bytes) -> Int32 = "gss_userok"
 
+///|
 pub fn gss_userok(name : GssName, user : String) -> Int32 {
   objc2_ffi_gss_userok(name, @Objc2Runtime.cstring(user))
 }
 
 ///|
 #borrow(minor_status, context_handle, message_buffer, token_buffer, qop_state)
-extern "C" fn objc2_ffi_gss_verify(minor_status : Bytes, context_handle : GssCtxId, message_buffer : @Objc2Runtime.Ptr, token_buffer : @Objc2Runtime.Ptr, qop_state : Bytes) -> Int32 = "objc2_gss_verify"
+extern "C" fn objc2_ffi_gss_verify(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  message_buffer : @Objc2Runtime.Ptr,
+  token_buffer : @Objc2Runtime.Ptr,
+  qop_state : Bytes,
+) -> Int32 = "objc2_gss_verify"
 
+///|
 /// Deprecated (SDK): macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_verify_mic.
 #deprecated("Apple SDK: macOS 10.9, iOS 7.0, visionOS 1.0. Use gss_verify_mic.")
-pub fn gss_verify(minor_status : Ref[UInt], context_handle : GssCtxId, message_buffer : @Objc2Runtime.Ptr, token_buffer : @Objc2Runtime.Ptr, qop_state : Ref[Int]) -> UInt {
+pub fn gss_verify(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  message_buffer : @Objc2Runtime.Ptr,
+  token_buffer : @Objc2Runtime.Ptr,
+  qop_state : Ref[Int32],
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_qop_state_buf = @Objc2Runtime.ref_i32_buf(qop_state)
   defer @Objc2Runtime.ref_i32_back(objc2_qop_state_buf, qop_state)
-  (objc2_ffi_gss_verify(objc2_minor_status_buf, context_handle, message_buffer, token_buffer, objc2_qop_state_buf)).reinterpret_as_uint()
+  objc2_ffi_gss_verify(
+    objc2_minor_status_buf, context_handle, message_buffer, token_buffer, objc2_qop_state_buf,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context_handle, message_buffer, token_buffer, qop_state)
-extern "C" fn objc2_ffi_gss_verify_mic(minor_status : Bytes, context_handle : GssCtxId, message_buffer : @Objc2Runtime.Ptr, token_buffer : @Objc2Runtime.Ptr, qop_state : Bytes) -> Int32 = "objc2_gss_verify_mic"
+extern "C" fn objc2_ffi_gss_verify_mic(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  message_buffer : @Objc2Runtime.Ptr,
+  token_buffer : @Objc2Runtime.Ptr,
+  qop_state : Bytes,
+) -> Int32 = "objc2_gss_verify_mic"
 
-pub fn gss_verify_mic(minor_status : Ref[UInt], context_handle : GssCtxId, message_buffer : @Objc2Runtime.Ptr, token_buffer : @Objc2Runtime.Ptr, qop_state : Ref[UInt]?) -> UInt {
+///|
+pub fn gss_verify_mic(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  message_buffer : @Objc2Runtime.Ptr,
+  token_buffer : @Objc2Runtime.Ptr,
+  qop_state : Ref[UInt32]?,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_qop_state_buf = @Objc2Runtime.ref_opt_u32_buf(qop_state)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_qop_state_buf, qop_state)
-  (objc2_ffi_gss_verify_mic(objc2_minor_status_buf, context_handle, message_buffer, token_buffer, objc2_qop_state_buf)).reinterpret_as_uint()
+  objc2_ffi_gss_verify_mic(
+    objc2_minor_status_buf, context_handle, message_buffer, token_buffer, objc2_qop_state_buf,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context_handle, input_message_buffer, conf_state, output_message_buffer)
-extern "C" fn objc2_ffi_gss_wrap(minor_status : Bytes, context_handle : GssCtxId, conf_req_flag : Int32, qop_req : Int32, input_message_buffer : @Objc2Runtime.Ptr, conf_state : Bytes, output_message_buffer : @Objc2Runtime.Ptr) -> Int32 = "objc2_gss_wrap"
+extern "C" fn objc2_ffi_gss_wrap(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  conf_req_flag : Int32,
+  qop_req : Int32,
+  input_message_buffer : @Objc2Runtime.Ptr,
+  conf_state : Bytes,
+  output_message_buffer : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gss_wrap"
 
+///|
 /// Wrap a message using either confidentiality (encryption +
 /// signature) or sealing (signature).
 ///
@@ -1301,50 +2155,107 @@ extern "C" fn objc2_ffi_gss_wrap(minor_status : Bytes, context_handle : GssCtxId
 /// - `output_message_buffer`: the resulting buffer, release with gss_release_buffer().
 ///
 /// gssapi
-pub fn gss_wrap(minor_status : Ref[UInt], context_handle : GssCtxId, conf_req_flag : Int32, qop_req : UInt, input_message_buffer : @Objc2Runtime.Ptr, conf_state : Ref[Int]?, output_message_buffer : @Objc2Runtime.Ptr) -> UInt {
+pub fn gss_wrap(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  conf_req_flag : Int32,
+  qop_req : UInt32,
+  input_message_buffer : @Objc2Runtime.Ptr,
+  conf_state : Ref[Int32]?,
+  output_message_buffer : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_conf_state_buf = @Objc2Runtime.ref_opt_i32_buf(conf_state)
   defer @Objc2Runtime.ref_opt_i32_back(objc2_conf_state_buf, conf_state)
-  (objc2_ffi_gss_wrap(objc2_minor_status_buf, context_handle, conf_req_flag, qop_req.reinterpret_as_int(), input_message_buffer, objc2_conf_state_buf, output_message_buffer)).reinterpret_as_uint()
+  objc2_ffi_gss_wrap(
+    objc2_minor_status_buf,
+    context_handle,
+    conf_req_flag,
+    qop_req.reinterpret_as_int(),
+    input_message_buffer,
+    objc2_conf_state_buf,
+    output_message_buffer,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context_handle, max_input_size)
-extern "C" fn objc2_ffi_gss_wrap_size_limit(minor_status : Bytes, context_handle : GssCtxId, conf_req_flag : Int32, qop_req : Int32, req_output_size : Int32, max_input_size : Bytes) -> Int32 = "objc2_gss_wrap_size_limit"
+extern "C" fn objc2_ffi_gss_wrap_size_limit(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  conf_req_flag : Int32,
+  qop_req : Int32,
+  req_output_size : Int32,
+  max_input_size : Bytes,
+) -> Int32 = "objc2_gss_wrap_size_limit"
 
-pub fn gss_wrap_size_limit(minor_status : Ref[UInt], context_handle : GssCtxId, conf_req_flag : Int32, qop_req : UInt, req_output_size : UInt, max_input_size : Ref[UInt]) -> UInt {
+///|
+pub fn gss_wrap_size_limit(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  conf_req_flag : Int32,
+  qop_req : UInt32,
+  req_output_size : UInt32,
+  max_input_size : Ref[UInt32],
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
   let objc2_max_input_size_buf = @Objc2Runtime.ref_u32_buf(max_input_size)
   defer @Objc2Runtime.ref_u32_back(objc2_max_input_size_buf, max_input_size)
-  (objc2_ffi_gss_wrap_size_limit(objc2_minor_status_buf, context_handle, conf_req_flag, qop_req.reinterpret_as_int(), req_output_size.reinterpret_as_int(), objc2_max_input_size_buf)).reinterpret_as_uint()
+  objc2_ffi_gss_wrap_size_limit(
+    objc2_minor_status_buf,
+    context_handle,
+    conf_req_flag,
+    qop_req.reinterpret_as_int(),
+    req_output_size.reinterpret_as_int(),
+    objc2_max_input_size_buf,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(minor_status, context_handle, ad_data)
-extern "C" fn objc2_ffi_gsskrb5_extract_authz_data_from_sec_context(minor_status : Bytes, context_handle : GssCtxId, ad_type : Int32, ad_data : @Objc2Runtime.Ptr) -> Int32 = "objc2_gsskrb5_extract_authz_data_from_sec_context"
+extern "C" fn objc2_ffi_gsskrb5_extract_authz_data_from_sec_context(
+  minor_status : Bytes,
+  context_handle : GssCtxId,
+  ad_type : Int32,
+  ad_data : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_gsskrb5_extract_authz_data_from_sec_context"
 
-pub fn gsskrb5_extract_authz_data_from_sec_context(minor_status : Ref[UInt], context_handle : GssCtxId, ad_type : Int32, ad_data : @Objc2Runtime.Ptr) -> UInt {
+///|
+pub fn gsskrb5_extract_authz_data_from_sec_context(
+  minor_status : Ref[UInt32],
+  context_handle : GssCtxId,
+  ad_type : Int32,
+  ad_data : @Objc2Runtime.Ptr,
+) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  (objc2_ffi_gsskrb5_extract_authz_data_from_sec_context(objc2_minor_status_buf, context_handle, ad_type, ad_data)).reinterpret_as_uint()
+  objc2_ffi_gsskrb5_extract_authz_data_from_sec_context(
+    objc2_minor_status_buf, context_handle, ad_type, ad_data,
+  ).reinterpret_as_uint()
 }
 
 ///|
 #borrow(identity)
-extern "C" fn objc2_ffi_gsskrb5_register_acceptor_identity(identity : Bytes) -> Int32 = "gsskrb5_register_acceptor_identity"
+extern "C" fn objc2_ffi_gsskrb5_register_acceptor_identity(
+  identity : Bytes,
+) -> Int32 = "gsskrb5_register_acceptor_identity"
 
-pub fn gsskrb5_register_acceptor_identity(identity : String) -> UInt {
-  (objc2_ffi_gsskrb5_register_acceptor_identity(@Objc2Runtime.cstring(identity))).reinterpret_as_uint()
+///|
+pub fn gsskrb5_register_acceptor_identity(identity : String) -> UInt32 {
+  objc2_ffi_gsskrb5_register_acceptor_identity(@Objc2Runtime.cstring(identity)).reinterpret_as_uint()
 }
 
 ///|
 #borrow(identity)
-extern "C" fn objc2_ffi_krb5_gss_register_acceptor_identity(identity : Bytes) -> Int32 = "krb5_gss_register_acceptor_identity"
+extern "C" fn objc2_ffi_krb5_gss_register_acceptor_identity(
+  identity : Bytes,
+) -> Int32 = "krb5_gss_register_acceptor_identity"
 
-pub fn krb5_gss_register_acceptor_identity(identity : String) -> UInt {
-  (objc2_ffi_krb5_gss_register_acceptor_identity(@Objc2Runtime.cstring(identity))).reinterpret_as_uint()
+///|
+pub fn krb5_gss_register_acceptor_identity(identity : String) -> UInt32 {
+  objc2_ffi_krb5_gss_register_acceptor_identity(@Objc2Runtime.cstring(identity)).reinterpret_as_uint()
 }
 
 ///|
@@ -1358,14 +2269,31 @@ pub fn krb5_gss_register_acceptor_identity(identity : String) -> UInt {
 ///
 /// gssapi
 #borrow(uuid)
-pub extern "C" fn gss_create_credential_from_uuid(uuid : @CoreFoundation.CFUUID) -> GssCredId = "GSSCreateCredentialFromUUID"
+pub extern "C" fn gss_create_credential_from_uuid(
+  uuid : @CoreFoundation.CFUUID,
+) -> GssCredId = "GSSCreateCredentialFromUUID"
 
 ///|
 #borrow(mech)
-extern "C" fn objc2_ffi_gss_create_error(mech : @Objc2Runtime.Ptr, major_status : Int32, minor_status : Int32) -> @CoreFoundation.CFError = "GSSCreateError"
+extern "C" fn objc2_ffi_gss_create_error(
+  mech : @Objc2Runtime.Ptr,
+  major_status : Int32,
+  minor_status : Int32,
+) -> @CoreFoundation.CFError = "GSSCreateError"
 
-pub fn gss_create_error(mech : @Objc2Runtime.Ptr, major_status : UInt, minor_status : UInt) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_gss_create_error(mech, major_status.reinterpret_as_int(), minor_status.reinterpret_as_int()))
+///|
+pub fn gss_create_error(
+  mech : @Objc2Runtime.Ptr,
+  major_status : UInt32,
+  minor_status : UInt32,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_gss_create_error(
+      mech,
+      major_status.reinterpret_as_int(),
+      minor_status.reinterpret_as_int(),
+    ),
+  )
 }
 
 ///|
@@ -1380,11 +2308,17 @@ pub fn gss_create_error(mech : @Objc2Runtime.Ptr, major_status : UInt, minor_sta
 ///
 /// gssapi
 #borrow(name, name_type)
-extern "C" fn objc2_ce_gss_create_name(name : CFType, name_type : @Objc2Runtime.Ptr) -> GssName = "objc2_GSSCreateName"
+extern "C" fn objc2_ce_gss_create_name(
+  name : CFType,
+  name_type : @Objc2Runtime.Ptr,
+) -> GssName = "objc2_GSSCreateName"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] gss_create_name(name : S, name_type : @Objc2Runtime.Ptr) -> GssName raise @Objc2Runtime.CocoaError {
+pub fn[S : @Objc2Runtime.IsCFType] gss_create_name(
+  name : S,
+  name_type : @Objc2Runtime.Ptr,
+) -> GssName raise @Objc2Runtime.CocoaError {
   let name = name.as_cftype()
   let objc2_v = objc2_ce_gss_create_name(name, name_type)
   @Objc2Runtime.check_cferror()
@@ -1405,8 +2339,11 @@ pub extern "C" fn gss_credential_copy_name(cred : GssCredId) -> GssName = "GSSCr
 
 ///|
 #borrow(credential)
-extern "C" fn objc2_ffi_gss_credential_copy_uuid(credential : GssCredId) -> @CoreFoundation.CFUUID = "GSSCredentialCopyUUID"
+extern "C" fn objc2_ffi_gss_credential_copy_uuid(
+  credential : GssCredId,
+) -> @CoreFoundation.CFUUID = "GSSCredentialCopyUUID"
 
+///|
 /// Returns a copy of the UUID of the GSS credential
 ///
 /// Parameters:
@@ -1417,14 +2354,19 @@ extern "C" fn objc2_ffi_gss_credential_copy_uuid(credential : GssCredId) -> @Cor
 /// to be released.
 ///
 /// gssapi
-pub fn gss_credential_copy_uuid(credential : GssCredId) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFUUID]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_gss_credential_copy_uuid(credential))
+pub fn gss_credential_copy_uuid(
+  credential : GssCredId,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFUUID]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_gss_credential_copy_uuid(credential),
+  )
 }
 
 ///|
 #borrow(cred)
 extern "C" fn objc2_ffi_gss_credential_get_lifetime(cred : GssCredId) -> Int32 = "GSSCredentialGetLifetime"
 
+///|
 /// Return the lifetime (in seconds) left of the credential.
 ///
 /// Parameters:
@@ -1434,14 +2376,17 @@ extern "C" fn objc2_ffi_gss_credential_get_lifetime(cred : GssCredId) -> Int32 =
 /// GSS_C_INDEFINITE on credentials that never expire.
 ///
 /// gssapi
-pub fn gss_credential_get_lifetime(cred : GssCredId) -> UInt {
-  (objc2_ffi_gss_credential_get_lifetime(cred)).reinterpret_as_uint()
+pub fn gss_credential_get_lifetime(cred : GssCredId) -> UInt32 {
+  objc2_ffi_gss_credential_get_lifetime(cred).reinterpret_as_uint()
 }
 
 ///|
 #borrow(name)
-extern "C" fn objc2_ffi_gss_name_create_display_string(name : GssName) -> @CoreFoundation.CFString = "GSSNameCreateDisplayString"
+extern "C" fn objc2_ffi_gss_name_create_display_string(
+  name : GssName,
+) -> @CoreFoundation.CFString = "GSSNameCreateDisplayString"
 
+///|
 /// Returns a string that is suitable for displaying to user, must not
 /// be used for verify subjects on an ACLs.
 ///
@@ -1451,14 +2396,23 @@ extern "C" fn objc2_ffi_gss_name_create_display_string(name : GssName) -> @CoreF
 /// Returns: a string that is printable. Follows CoreFoundation Create/Copy rule.
 ///
 /// gssapi
-pub fn gss_name_create_display_string(name : GssName) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_gss_name_create_display_string(name))
+pub fn gss_name_create_display_string(
+  name : GssName,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_gss_name_create_display_string(name),
+  )
 }
 
 ///|
 #borrow(name, mech, attributes)
-extern "C" fn objc2_ffi_gss_aapl_change_password(name : GssName, mech : @Objc2Runtime.Ptr, attributes : @CoreFoundation.CFDictionary) -> Int32 = "objc2_gss_aapl_change_password"
+extern "C" fn objc2_ffi_gss_aapl_change_password(
+  name : GssName,
+  mech : @Objc2Runtime.Ptr,
+  attributes : @CoreFoundation.CFDictionary,
+) -> Int32 = "objc2_gss_aapl_change_password"
 
+///|
 /// Change pasword for a gss name
 ///
 /// Parameters:
@@ -1472,8 +2426,12 @@ extern "C" fn objc2_ffi_gss_aapl_change_password(name : GssName, mech : @Objc2Ru
 /// Returns: returns GSS_S_COMPLETE on success, error might be set if passed in.
 ///
 /// gssapi
-fn objc2_ce_gss_aapl_change_password(name : GssName, mech : @Objc2Runtime.Ptr, attributes : @CoreFoundation.CFDictionary) -> UInt {
-  (objc2_ffi_gss_aapl_change_password(name, mech, attributes)).reinterpret_as_uint()
+fn objc2_ce_gss_aapl_change_password(
+  name : GssName,
+  mech : @Objc2Runtime.Ptr,
+  attributes : @CoreFoundation.CFDictionary,
+) -> UInt32 {
+  objc2_ffi_gss_aapl_change_password(name, mech, attributes).reinterpret_as_uint()
 }
 
 ///|
@@ -1492,7 +2450,11 @@ fn objc2_ce_gss_aapl_change_password(name : GssName, mech : @Objc2Runtime.Ptr, a
 /// gssapi
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFDictionary] gss_aapl_change_password(name : GssName, mech : @Objc2Runtime.Ptr, attributes : S) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] gss_aapl_change_password(
+  name : GssName,
+  mech : @Objc2Runtime.Ptr,
+  attributes : S,
+) -> UInt32 raise @Objc2Runtime.CocoaError {
   let attributes = attributes.as_cfdictionary()
   let objc2_v = objc2_ce_gss_aapl_change_password(name, mech, attributes)
   @Objc2Runtime.check_cferror()
@@ -1501,8 +2463,13 @@ pub fn[S : @CoreFoundation.AsCFDictionary] gss_aapl_change_password(name : GssNa
 
 ///|
 #borrow(desired_name, desired_mech, attributes)
-extern "C" fn objc2_ffi_gss_aapl_initial_cred(desired_name : GssName, desired_mech : @Objc2Runtime.Ptr, attributes : @CoreFoundation.CFDictionary) -> GssCredId = "objc2_gss_aapl_initial_cred"
+extern "C" fn objc2_ffi_gss_aapl_initial_cred(
+  desired_name : GssName,
+  desired_mech : @Objc2Runtime.Ptr,
+  attributes : @CoreFoundation.CFDictionary,
+) -> GssCredId = "objc2_gss_aapl_initial_cred"
 
+///|
 /// Acquire a new initial credentials using long term credentials (password, certificate).
 ///
 /// Credentials acquired should be free-ed with gss_release_cred() or
@@ -1544,12 +2511,18 @@ extern "C" fn objc2_ffi_gss_aapl_initial_cred(desired_name : GssName, desired_me
 ///
 /// * kGSSICAppleSourceApp - CFDictionaryRef application we are performing this on behalf of (only applies to AppVPN)
 /// …
-fn objc2_ce_gss_aapl_initial_cred(desired_name : GssName, desired_mech : @Objc2Runtime.Ptr, attributes : @CoreFoundation.CFDictionary?) -> GssCredId {
+fn objc2_ce_gss_aapl_initial_cred(
+  desired_name : GssName,
+  desired_mech : @Objc2Runtime.Ptr,
+  attributes : @CoreFoundation.CFDictionary?,
+) -> GssCredId {
   let objc2_attributes_raw = match attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_gss_aapl_initial_cred(desired_name, desired_mech, objc2_attributes_raw)
+  objc2_ffi_gss_aapl_initial_cred(
+    desired_name, desired_mech, objc2_attributes_raw,
+  )
 }
 
 ///|
@@ -1596,8 +2569,14 @@ fn objc2_ce_gss_aapl_initial_cred(desired_name : GssName, desired_mech : @Objc2R
 /// …
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn gss_aapl_initial_cred(desired_name : GssName, desired_mech : @Objc2Runtime.Ptr, attributes : @CoreFoundation.CFDictionary?) -> GssCredId raise @Objc2Runtime.CocoaError {
-  let objc2_v = objc2_ce_gss_aapl_initial_cred(desired_name, desired_mech, attributes)
+pub fn gss_aapl_initial_cred(
+  desired_name : GssName,
+  desired_mech : @Objc2Runtime.Ptr,
+  attributes : @CoreFoundation.CFDictionary?,
+) -> GssCredId raise @Objc2Runtime.CocoaError {
+  let objc2_v = objc2_ce_gss_aapl_initial_cred(
+    desired_name, desired_mech, attributes,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -1605,14 +2584,24 @@ pub fn gss_aapl_initial_cred(desired_name : GssName, desired_mech : @Objc2Runtim
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_ptr_ptr_ffi(
-  invoke : FuncRef[(((@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit), @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit],
+  invoke : FuncRef[
+    (
+      (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
+      @Objc2Runtime.Ptr,
+      @Objc2Runtime.Ptr,
+    ) -> Unit,
+  ],
   closure : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
 ) -> @Objc2Runtime.NullableObject = "objc2_gss_blk_v_of_ptr_ptr"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_ptr_ptr(f : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(objc2_blk_v_of_ptr_ptr_ffi(fn(g, x0, x1) { g(x0, x1) }, f))
+fn objc2_blk_v_of_ptr_ptr(
+  f : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
+) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(
+    objc2_blk_v_of_ptr_ptr_ffi(fn(g, x0, x1) { g(x0, x1) }, f),
+  )
 }
 
 ///|
@@ -1626,6 +2615,8 @@ fn objc2_blk_v_of_ptr_ptr(f : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) ->
 /// Returns: a string that is printable. Follows CoreFoundation Create/Copy rule.
 ///
 /// gssapi
-pub fn GssName::create_display_string(self : GssName) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn GssName::create_display_string(
+  self : GssName,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   gss_name_create_display_string(self)
 }

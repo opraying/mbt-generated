@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -14,10 +17,14 @@ pub extern "C" fn null_ffdeviceobjectreference() -> FFDeviceObjectReference = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ffdeviceobjectreference_is_null(p : FFDeviceObjectReference) -> Bool = "objc2_is_null"
+extern "C" fn objc2_ffdeviceobjectreference_is_null(
+  p : FFDeviceObjectReference,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_ffdeviceobjectreference(p : FFDeviceObjectReference) -> FFDeviceObjectReference? {
+pub fn adopt_ffdeviceobjectreference(
+  p : FFDeviceObjectReference,
+) -> FFDeviceObjectReference? {
   if objc2_ffdeviceobjectreference_is_null(p) {
     None
   } else {
@@ -27,33 +34,45 @@ pub fn adopt_ffdeviceobjectreference(p : FFDeviceObjectReference) -> FFDeviceObj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ffdeviceobjectreference_to_ptr(p : FFDeviceObjectReference) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ffdeviceobjectreference_to_ptr(
+  p : FFDeviceObjectReference,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ffdeviceobjectreference_from_ptr(p : @Objc2Runtime.Ptr) -> FFDeviceObjectReference = "objc2_assume_object"
+extern "C" fn objc2_ffdeviceobjectreference_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> FFDeviceObjectReference = "objc2_assume_object"
 
 ///|
-pub fn FFDeviceObjectReference::as_ptr(self : FFDeviceObjectReference) -> @Objc2Runtime.Ptr {
+pub fn FFDeviceObjectReference::as_ptr(
+  self : FFDeviceObjectReference,
+) -> @Objc2Runtime.Ptr {
   objc2_ffdeviceobjectreference_to_ptr(self)
 }
 
 ///|
-pub fn FFDeviceObjectReference::from_ptr(p : @Objc2Runtime.Ptr) -> FFDeviceObjectReference {
+pub fn FFDeviceObjectReference::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> FFDeviceObjectReference {
   objc2_ffdeviceobjectreference_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ffdeviceobjectreference_to_ffdhidden(p : FFDeviceObjectReference) -> @Objc2Runtime.FFDHIDDEN = "objc2_assume_object"
+extern "C" fn objc2_ffdeviceobjectreference_to_ffdhidden(
+  p : FFDeviceObjectReference,
+) -> @Objc2Runtime.FFDHIDDEN = "objc2_assume_object"
 
 ///|
-pub fn FFDeviceObjectReference::as_ffdhidden(self : FFDeviceObjectReference) -> @Objc2Runtime.FFDHIDDEN {
+pub fn FFDeviceObjectReference::as_ffdhidden(
+  self : FFDeviceObjectReference,
+) -> @Objc2Runtime.FFDHIDDEN {
   objc2_ffdeviceobjectreference_to_ffdhidden(self)
 }
 
 ///|
-pub impl Eq for FFDeviceObjectReference with equal(self, other) {
+pub impl Eq for FFDeviceObjectReference with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -69,10 +88,14 @@ pub extern "C" fn null_ffeffectobjectreference() -> FFEffectObjectReference = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ffeffectobjectreference_is_null(p : FFEffectObjectReference) -> Bool = "objc2_is_null"
+extern "C" fn objc2_ffeffectobjectreference_is_null(
+  p : FFEffectObjectReference,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_ffeffectobjectreference(p : FFEffectObjectReference) -> FFEffectObjectReference? {
+pub fn adopt_ffeffectobjectreference(
+  p : FFEffectObjectReference,
+) -> FFEffectObjectReference? {
   if objc2_ffeffectobjectreference_is_null(p) {
     None
   } else {
@@ -82,36 +105,47 @@ pub fn adopt_ffeffectobjectreference(p : FFEffectObjectReference) -> FFEffectObj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ffeffectobjectreference_to_ptr(p : FFEffectObjectReference) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ffeffectobjectreference_to_ptr(
+  p : FFEffectObjectReference,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ffeffectobjectreference_from_ptr(p : @Objc2Runtime.Ptr) -> FFEffectObjectReference = "objc2_assume_object"
+extern "C" fn objc2_ffeffectobjectreference_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> FFEffectObjectReference = "objc2_assume_object"
 
 ///|
-pub fn FFEffectObjectReference::as_ptr(self : FFEffectObjectReference) -> @Objc2Runtime.Ptr {
+pub fn FFEffectObjectReference::as_ptr(
+  self : FFEffectObjectReference,
+) -> @Objc2Runtime.Ptr {
   objc2_ffeffectobjectreference_to_ptr(self)
 }
 
 ///|
-pub fn FFEffectObjectReference::from_ptr(p : @Objc2Runtime.Ptr) -> FFEffectObjectReference {
+pub fn FFEffectObjectReference::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> FFEffectObjectReference {
   objc2_ffeffectobjectreference_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ffeffectobjectreference_to_ffehidden(p : FFEffectObjectReference) -> @Objc2Runtime.FFEHIDDEN = "objc2_assume_object"
+extern "C" fn objc2_ffeffectobjectreference_to_ffehidden(
+  p : FFEffectObjectReference,
+) -> @Objc2Runtime.FFEHIDDEN = "objc2_assume_object"
 
 ///|
-pub fn FFEffectObjectReference::as_ffehidden(self : FFEffectObjectReference) -> @Objc2Runtime.FFEHIDDEN {
+pub fn FFEffectObjectReference::as_ffehidden(
+  self : FFEffectObjectReference,
+) -> @Objc2Runtime.FFEHIDDEN {
   objc2_ffeffectobjectreference_to_ffehidden(self)
 }
 
 ///|
-pub impl Eq for FFEffectObjectReference with equal(self, other) {
+pub impl Eq for FFEffectObjectReference with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend FFEffectObjectReference with Eq::{equal, not_equal}
-
