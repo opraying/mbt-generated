@@ -2,214 +2,132 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 /// C enum `AudioHardwarePowerHint`. Cases are `AudioHardwarePowerHint::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AudioHardwarePowerHint(UInt32)
+pub(all) struct AudioHardwarePowerHint(UInt)
 
-///|
 pub extend AudioHardwarePowerHint with Eq::{equal, not_equal}
 
-///|
 pub extend AudioHardwarePowerHint with Hash::{hash, hash_combine}
 
-///|
-pub extend AudioHardwarePowerHint with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend AudioHardwarePowerHint with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend AudioHardwarePowerHint with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for AudioHardwarePowerHint with fn output(self, logger) {
+pub impl Show for AudioHardwarePowerHint with output(self, logger) {
   logger.write_string("AudioHardwarePowerHint(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend AudioHardwarePowerHint with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for AudioHardwarePowerHint with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for AudioHardwarePowerHint with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for AudioHardwarePowerHint with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for AudioHardwarePowerHint with from_raw(raw) {
   AudioHardwarePowerHint(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend AudioHardwarePowerHint with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AudioLevelControlTransferFunction`. Cases are `AudioLevelControlTransferFunction::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AudioLevelControlTransferFunction(UInt32)
+pub(all) struct AudioLevelControlTransferFunction(UInt)
 
-///|
 pub extend AudioLevelControlTransferFunction with Eq::{equal, not_equal}
 
-///|
 pub extend AudioLevelControlTransferFunction with Hash::{hash, hash_combine}
 
-///|
-pub extend AudioLevelControlTransferFunction with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend AudioLevelControlTransferFunction with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend AudioLevelControlTransferFunction with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for AudioLevelControlTransferFunction with fn output(self, logger) {
+pub impl Show for AudioLevelControlTransferFunction with output(self, logger) {
   logger.write_string("AudioLevelControlTransferFunction(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend AudioLevelControlTransferFunction with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for AudioLevelControlTransferFunction with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for AudioLevelControlTransferFunction with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for AudioLevelControlTransferFunction with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for AudioLevelControlTransferFunction with from_raw(raw) {
   AudioLevelControlTransferFunction(raw.to_int().reinterpret_as_uint())
 }
 
-///|
-pub extend AudioLevelControlTransferFunction with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend AudioLevelControlTransferFunction with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AudioServerPlugInIOOperation`. Cases are `AudioServerPlugInIOOperation::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AudioServerPlugInIOOperation(UInt32)
+pub(all) struct AudioServerPlugInIOOperation(UInt)
 
-///|
 pub extend AudioServerPlugInIOOperation with Eq::{equal, not_equal}
 
-///|
 pub extend AudioServerPlugInIOOperation with Hash::{hash, hash_combine}
 
-///|
-pub extend AudioServerPlugInIOOperation with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend AudioServerPlugInIOOperation with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend AudioServerPlugInIOOperation with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for AudioServerPlugInIOOperation with fn output(self, logger) {
+pub impl Show for AudioServerPlugInIOOperation with output(self, logger) {
   logger.write_string("AudioServerPlugInIOOperation(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend AudioServerPlugInIOOperation with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for AudioServerPlugInIOOperation with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for AudioServerPlugInIOOperation with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for AudioServerPlugInIOOperation with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for AudioServerPlugInIOOperation with from_raw(raw) {
   AudioServerPlugInIOOperation(raw.to_int().reinterpret_as_uint())
 }
 
-///|
-pub extend AudioServerPlugInIOOperation with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend AudioServerPlugInIOOperation with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AudioDeviceClockAlgorithmSelector`. Cases are `AudioDeviceClockAlgorithmSelector::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AudioDeviceClockAlgorithmSelector(UInt32)
+pub(all) struct AudioDeviceClockAlgorithmSelector(UInt)
 
-///|
 pub extend AudioDeviceClockAlgorithmSelector with Eq::{equal, not_equal}
 
-///|
 pub extend AudioDeviceClockAlgorithmSelector with Hash::{hash, hash_combine}
 
-///|
-pub extend AudioDeviceClockAlgorithmSelector with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend AudioDeviceClockAlgorithmSelector with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend AudioDeviceClockAlgorithmSelector with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for AudioDeviceClockAlgorithmSelector with fn output(self, logger) {
+pub impl Show for AudioDeviceClockAlgorithmSelector with output(self, logger) {
   logger.write_string("AudioDeviceClockAlgorithmSelector(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend AudioDeviceClockAlgorithmSelector with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for AudioDeviceClockAlgorithmSelector with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for AudioDeviceClockAlgorithmSelector with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for AudioDeviceClockAlgorithmSelector with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for AudioDeviceClockAlgorithmSelector with from_raw(raw) {
   AudioDeviceClockAlgorithmSelector(raw.to_int().reinterpret_as_uint())
 }
 
-///|
-pub extend AudioDeviceClockAlgorithmSelector with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend AudioDeviceClockAlgorithmSelector with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioendpointdeviceuidkey
@@ -349,739 +267,739 @@ pub let kAudioEndPointDeviceMasterEndPointKey : String = "master"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarenoerror
-pub let kAudioHardwareNoError : Int32 = 0
+pub let kAudioHardwareNoError : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarenotrunningerror
-pub let kAudioHardwareNotRunningError : Int32 = 1937010544
+pub let kAudioHardwareNotRunningError : Int = 1937010544
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwareunspecifiederror
-pub let kAudioHardwareUnspecifiedError : Int32 = 2003329396
+pub let kAudioHardwareUnspecifiedError : Int = 2003329396
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwareunknownpropertyerror
-pub let kAudioHardwareUnknownPropertyError : Int32 = 2003332927
+pub let kAudioHardwareUnknownPropertyError : Int = 2003332927
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarebadpropertysizeerror
-pub let kAudioHardwareBadPropertySizeError : Int32 = 561211770
+pub let kAudioHardwareBadPropertySizeError : Int = 561211770
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwareillegaloperationerror
-pub let kAudioHardwareIllegalOperationError : Int32 = 1852797029
+pub let kAudioHardwareIllegalOperationError : Int = 1852797029
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarebadobjecterror
-pub let kAudioHardwareBadObjectError : Int32 = 560947818
+pub let kAudioHardwareBadObjectError : Int = 560947818
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarebaddeviceerror
-pub let kAudioHardwareBadDeviceError : Int32 = 560227702
+pub let kAudioHardwareBadDeviceError : Int = 560227702
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarebadstreamerror
-pub let kAudioHardwareBadStreamError : Int32 = 561214578
+pub let kAudioHardwareBadStreamError : Int = 561214578
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwareunsupportedoperationerror
-pub let kAudioHardwareUnsupportedOperationError : Int32 = 1970171760
+pub let kAudioHardwareUnsupportedOperationError : Int = 1970171760
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarenotreadyerror
-pub let kAudioHardwareNotReadyError : Int32 = 1852990585
+pub let kAudioHardwareNotReadyError : Int = 1852990585
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodeviceunsupportedformaterror
-pub let kAudioDeviceUnsupportedFormatError : Int32 = 560226676
+pub let kAudioDeviceUnsupportedFormatError : Int = 560226676
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepermissionserror
-pub let kAudioDevicePermissionsError : Int32 = 560492391
+pub let kAudioDevicePermissionsError : Int = 560492391
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectunknown
-pub let kAudioObjectUnknown : UInt32 = 0U
+pub let kAudioObjectUnknown : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyscopeglobal
-pub let kAudioObjectPropertyScopeGlobal : UInt32 = 1735159650U
+pub let kAudioObjectPropertyScopeGlobal : UInt = 1735159650U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyscopeinput
-pub let kAudioObjectPropertyScopeInput : UInt32 = 1768845428U
+pub let kAudioObjectPropertyScopeInput : UInt = 1768845428U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyscopeoutput
-pub let kAudioObjectPropertyScopeOutput : UInt32 = 1869968496U
+pub let kAudioObjectPropertyScopeOutput : UInt = 1869968496U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyscopeplaythrough
-pub let kAudioObjectPropertyScopePlayThrough : UInt32 = 1886679669U
+pub let kAudioObjectPropertyScopePlayThrough : UInt = 1886679669U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyelementmain
-pub let kAudioObjectPropertyElementMain : UInt32 = 0U
+pub let kAudioObjectPropertyElementMain : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyelementmaster
-pub let kAudioObjectPropertyElementMaster : UInt32 = 0U
+pub let kAudioObjectPropertyElementMaster : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyselectorwildcard
-pub let kAudioObjectPropertySelectorWildcard : UInt32 = 707406378U
+pub let kAudioObjectPropertySelectorWildcard : UInt = 707406378U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyscopewildcard
-pub let kAudioObjectPropertyScopeWildcard : UInt32 = 707406378U
+pub let kAudioObjectPropertyScopeWildcard : UInt = 707406378U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyelementwildcard
-pub let kAudioObjectPropertyElementWildcard : UInt32 = 4294967295U
+pub let kAudioObjectPropertyElementWildcard : UInt = 4294967295U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectclassidwildcard
-pub let kAudioObjectClassIDWildcard : UInt32 = 707406378U
+pub let kAudioObjectClassIDWildcard : UInt = 707406378U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectclassid
-pub let kAudioObjectClassID : UInt32 = 1634689642U
+pub let kAudioObjectClassID : UInt = 1634689642U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertybaseclass
-pub let kAudioObjectPropertyBaseClass : UInt32 = 1650682995U
+pub let kAudioObjectPropertyBaseClass : UInt = 1650682995U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyclass
-pub let kAudioObjectPropertyClass : UInt32 = 1668047219U
+pub let kAudioObjectPropertyClass : UInt = 1668047219U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyowner
-pub let kAudioObjectPropertyOwner : UInt32 = 1937007734U
+pub let kAudioObjectPropertyOwner : UInt = 1937007734U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyname
-pub let kAudioObjectPropertyName : UInt32 = 1819173229U
+pub let kAudioObjectPropertyName : UInt = 1819173229U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertymodelname
-pub let kAudioObjectPropertyModelName : UInt32 = 1819111268U
+pub let kAudioObjectPropertyModelName : UInt = 1819111268U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertymanufacturer
-pub let kAudioObjectPropertyManufacturer : UInt32 = 1819107691U
+pub let kAudioObjectPropertyManufacturer : UInt = 1819107691U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyelementname
-pub let kAudioObjectPropertyElementName : UInt32 = 1818454126U
+pub let kAudioObjectPropertyElementName : UInt = 1818454126U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyelementcategoryname
-pub let kAudioObjectPropertyElementCategoryName : UInt32 = 1818452846U
+pub let kAudioObjectPropertyElementCategoryName : UInt = 1818452846U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyelementnumbername
-pub let kAudioObjectPropertyElementNumberName : UInt32 = 1818455662U
+pub let kAudioObjectPropertyElementNumberName : UInt = 1818455662U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyownedobjects
-pub let kAudioObjectPropertyOwnedObjects : UInt32 = 1870098020U
+pub let kAudioObjectPropertyOwnedObjects : UInt = 1870098020U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyidentify
-pub let kAudioObjectPropertyIdentify : UInt32 = 1768187246U
+pub let kAudioObjectPropertyIdentify : UInt = 1768187246U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyserialnumber
-pub let kAudioObjectPropertySerialNumber : UInt32 = 1936618861U
+pub let kAudioObjectPropertySerialNumber : UInt = 1936618861U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertyfirmwareversion
-pub let kAudioObjectPropertyFirmwareVersion : UInt32 = 1719105134U
+pub let kAudioObjectPropertyFirmwareVersion : UInt = 1719105134U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopluginclassid
-pub let kAudioPlugInClassID : UInt32 = 1634757735U
+pub let kAudioPlugInClassID : UInt = 1634757735U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopluginpropertybundleid
-pub let kAudioPlugInPropertyBundleID : UInt32 = 1885956452U
+pub let kAudioPlugInPropertyBundleID : UInt = 1885956452U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopluginpropertydevicelist
-pub let kAudioPlugInPropertyDeviceList : UInt32 = 1684370979U
+pub let kAudioPlugInPropertyDeviceList : UInt = 1684370979U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopluginpropertytranslateuidtodevice
-pub let kAudioPlugInPropertyTranslateUIDToDevice : UInt32 = 1969841252U
+pub let kAudioPlugInPropertyTranslateUIDToDevice : UInt = 1969841252U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopluginpropertyboxlist
-pub let kAudioPlugInPropertyBoxList : UInt32 = 1651472419U
+pub let kAudioPlugInPropertyBoxList : UInt = 1651472419U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopluginpropertytranslateuidtobox
-pub let kAudioPlugInPropertyTranslateUIDToBox : UInt32 = 1969841250U
+pub let kAudioPlugInPropertyTranslateUIDToBox : UInt = 1969841250U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopluginpropertyclockdevicelist
-pub let kAudioPlugInPropertyClockDeviceList : UInt32 = 1668049699U
+pub let kAudioPlugInPropertyClockDeviceList : UInt = 1668049699U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopluginpropertytranslateuidtoclockdevice
-pub let kAudioPlugInPropertyTranslateUIDToClockDevice : UInt32 = 1969841251U
+pub let kAudioPlugInPropertyTranslateUIDToClockDevice : UInt = 1969841251U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotransportmanagerclassid
-pub let kAudioTransportManagerClassID : UInt32 = 1953656941U
+pub let kAudioTransportManagerClassID : UInt = 1953656941U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotransportmanagerpropertyendpointlist
-pub let kAudioTransportManagerPropertyEndPointList : UInt32 = 1701733411U
+pub let kAudioTransportManagerPropertyEndPointList : UInt = 1701733411U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotransportmanagerpropertytranslateuidtoendpoint
-pub let kAudioTransportManagerPropertyTranslateUIDToEndPoint : UInt32 = 1969841253U
+pub let kAudioTransportManagerPropertyTranslateUIDToEndPoint : UInt = 1969841253U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotransportmanagerpropertytransporttype
-pub let kAudioTransportManagerPropertyTransportType : UInt32 = 1953653102U
+pub let kAudioTransportManagerPropertyTransportType : UInt = 1953653102U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxclassid
-pub let kAudioBoxClassID : UInt32 = 1633841016U
+pub let kAudioBoxClassID : UInt = 1633841016U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertyboxuid
-pub let kAudioBoxPropertyBoxUID : UInt32 = 1651861860U
+pub let kAudioBoxPropertyBoxUID : UInt = 1651861860U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertytransporttype
-pub let kAudioBoxPropertyTransportType : UInt32 = 1953653102U
+pub let kAudioBoxPropertyTransportType : UInt = 1953653102U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertyhasaudio
-pub let kAudioBoxPropertyHasAudio : UInt32 = 1651007861U
+pub let kAudioBoxPropertyHasAudio : UInt = 1651007861U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertyhasvideo
-pub let kAudioBoxPropertyHasVideo : UInt32 = 1651013225U
+pub let kAudioBoxPropertyHasVideo : UInt = 1651013225U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertyhasmidi
-pub let kAudioBoxPropertyHasMIDI : UInt32 = 1651010921U
+pub let kAudioBoxPropertyHasMIDI : UInt = 1651010921U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertyisprotected
-pub let kAudioBoxPropertyIsProtected : UInt32 = 1651536495U
+pub let kAudioBoxPropertyIsProtected : UInt = 1651536495U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertyacquired
-pub let kAudioBoxPropertyAcquired : UInt32 = 1652060014U
+pub let kAudioBoxPropertyAcquired : UInt = 1652060014U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertyacquisitionfailed
-pub let kAudioBoxPropertyAcquisitionFailed : UInt32 = 1652060006U
+pub let kAudioBoxPropertyAcquisitionFailed : UInt = 1652060006U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertydevicelist
-pub let kAudioBoxPropertyDeviceList : UInt32 = 1650751011U
+pub let kAudioBoxPropertyDeviceList : UInt = 1650751011U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioboxpropertyclockdevicelist
-pub let kAudioBoxPropertyClockDeviceList : UInt32 = 1650682915U
+pub let kAudioBoxPropertyClockDeviceList : UInt = 1650682915U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodeviceclassid
-pub let kAudioDeviceClassID : UInt32 = 1633969526U
+pub let kAudioDeviceClassID : UInt = 1633969526U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypeunknown
-pub let kAudioDeviceTransportTypeUnknown : UInt32 = 0U
+pub let kAudioDeviceTransportTypeUnknown : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypebuiltin
-pub let kAudioDeviceTransportTypeBuiltIn : UInt32 = 1651274862U
+pub let kAudioDeviceTransportTypeBuiltIn : UInt = 1651274862U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypeaggregate
-pub let kAudioDeviceTransportTypeAggregate : UInt32 = 1735554416U
+pub let kAudioDeviceTransportTypeAggregate : UInt = 1735554416U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypevirtual
-pub let kAudioDeviceTransportTypeVirtual : UInt32 = 1986622068U
+pub let kAudioDeviceTransportTypeVirtual : UInt = 1986622068U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypepci
-pub let kAudioDeviceTransportTypePCI : UInt32 = 1885563168U
+pub let kAudioDeviceTransportTypePCI : UInt = 1885563168U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypeusb
-pub let kAudioDeviceTransportTypeUSB : UInt32 = 1970496032U
+pub let kAudioDeviceTransportTypeUSB : UInt = 1970496032U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypefirewire
-pub let kAudioDeviceTransportTypeFireWire : UInt32 = 825440564U
+pub let kAudioDeviceTransportTypeFireWire : UInt = 825440564U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypebluetooth
-pub let kAudioDeviceTransportTypeBluetooth : UInt32 = 1651275109U
+pub let kAudioDeviceTransportTypeBluetooth : UInt = 1651275109U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypebluetoothle
-pub let kAudioDeviceTransportTypeBluetoothLE : UInt32 = 1651271009U
+pub let kAudioDeviceTransportTypeBluetoothLE : UInt = 1651271009U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypehdmi
-pub let kAudioDeviceTransportTypeHDMI : UInt32 = 1751412073U
+pub let kAudioDeviceTransportTypeHDMI : UInt = 1751412073U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypedisplayport
-pub let kAudioDeviceTransportTypeDisplayPort : UInt32 = 1685090932U
+pub let kAudioDeviceTransportTypeDisplayPort : UInt = 1685090932U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypeairplay
-pub let kAudioDeviceTransportTypeAirPlay : UInt32 = 1634300528U
+pub let kAudioDeviceTransportTypeAirPlay : UInt = 1634300528U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypeavb
-pub let kAudioDeviceTransportTypeAVB : UInt32 = 1700886114U
+pub let kAudioDeviceTransportTypeAVB : UInt = 1700886114U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypethunderbolt
-pub let kAudioDeviceTransportTypeThunderbolt : UInt32 = 1953002862U
+pub let kAudioDeviceTransportTypeThunderbolt : UInt = 1953002862U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypecontinuitycapturewired
-pub let kAudioDeviceTransportTypeContinuityCaptureWired : UInt32 = 1667463012U
+pub let kAudioDeviceTransportTypeContinuityCaptureWired : UInt = 1667463012U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypecontinuitycapturewireless
-pub let kAudioDeviceTransportTypeContinuityCaptureWireless : UInt32 = 1667463020U
+pub let kAudioDeviceTransportTypeContinuityCaptureWireless : UInt = 1667463020U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttyperemotescreen
-pub let kAudioDeviceTransportTypeRemoteScreen : UInt32 = 1920164722U
+pub let kAudioDeviceTransportTypeRemoteScreen : UInt = 1920164722U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttyperemotestreaming
-pub let kAudioDeviceTransportTypeRemoteStreaming : UInt32 = 1920169074U
+pub let kAudioDeviceTransportTypeRemoteStreaming : UInt = 1920169074U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyconfigurationapplication
-pub let kAudioDevicePropertyConfigurationApplication : UInt32 = 1667330160U
+pub let kAudioDevicePropertyConfigurationApplication : UInt = 1667330160U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydeviceuid
-pub let kAudioDevicePropertyDeviceUID : UInt32 = 1969841184U
+pub let kAudioDevicePropertyDeviceUID : UInt = 1969841184U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertymodeluid
-pub let kAudioDevicePropertyModelUID : UInt32 = 1836411236U
+pub let kAudioDevicePropertyModelUID : UInt = 1836411236U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertytransporttype
-pub let kAudioDevicePropertyTransportType : UInt32 = 1953653102U
+pub let kAudioDevicePropertyTransportType : UInt = 1953653102U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyrelateddevices
-pub let kAudioDevicePropertyRelatedDevices : UInt32 = 1634429294U
+pub let kAudioDevicePropertyRelatedDevices : UInt = 1634429294U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyclockdomain
-pub let kAudioDevicePropertyClockDomain : UInt32 = 1668049764U
+pub let kAudioDevicePropertyClockDomain : UInt = 1668049764U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydeviceisalive
-pub let kAudioDevicePropertyDeviceIsAlive : UInt32 = 1818850926U
+pub let kAudioDevicePropertyDeviceIsAlive : UInt = 1818850926U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydeviceisrunning
-pub let kAudioDevicePropertyDeviceIsRunning : UInt32 = 1735354734U
+pub let kAudioDevicePropertyDeviceIsRunning : UInt = 1735354734U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydevicecanbedefaultdevice
-pub let kAudioDevicePropertyDeviceCanBeDefaultDevice : UInt32 = 1684434036U
+pub let kAudioDevicePropertyDeviceCanBeDefaultDevice : UInt = 1684434036U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydevicecanbedefaultsystemdevice
-pub let kAudioDevicePropertyDeviceCanBeDefaultSystemDevice : UInt32 = 1936092276U
+pub let kAudioDevicePropertyDeviceCanBeDefaultSystemDevice : UInt = 1936092276U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertylatency
-pub let kAudioDevicePropertyLatency : UInt32 = 1819569763U
+pub let kAudioDevicePropertyLatency : UInt = 1819569763U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertystreams
-pub let kAudioDevicePropertyStreams : UInt32 = 1937009955U
+pub let kAudioDevicePropertyStreams : UInt = 1937009955U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertycontrollist
-pub let kAudioObjectPropertyControlList : UInt32 = 1668575852U
+pub let kAudioObjectPropertyControlList : UInt = 1668575852U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysafetyoffset
-pub let kAudioDevicePropertySafetyOffset : UInt32 = 1935763060U
+pub let kAudioDevicePropertySafetyOffset : UInt = 1935763060U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertynominalsamplerate
-pub let kAudioDevicePropertyNominalSampleRate : UInt32 = 1853059700U
+pub let kAudioDevicePropertyNominalSampleRate : UInt = 1853059700U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyavailablenominalsamplerates
-pub let kAudioDevicePropertyAvailableNominalSampleRates : UInt32 = 1853059619U
+pub let kAudioDevicePropertyAvailableNominalSampleRates : UInt = 1853059619U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyicon
-pub let kAudioDevicePropertyIcon : UInt32 = 1768124270U
+pub let kAudioDevicePropertyIcon : UInt = 1768124270U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyishidden
-pub let kAudioDevicePropertyIsHidden : UInt32 = 1751737454U
+pub let kAudioDevicePropertyIsHidden : UInt = 1751737454U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertypreferredchannelsforstereo
-pub let kAudioDevicePropertyPreferredChannelsForStereo : UInt32 = 1684236338U
+pub let kAudioDevicePropertyPreferredChannelsForStereo : UInt = 1684236338U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertypreferredchannellayout
-pub let kAudioDevicePropertyPreferredChannelLayout : UInt32 = 1936879204U
+pub let kAudioDevicePropertyPreferredChannelLayout : UInt = 1936879204U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertywantscontrolsrestored
-pub let kAudioDevicePropertyWantsControlsRestored : UInt32 = 1919251299U
+pub let kAudioDevicePropertyWantsControlsRestored : UInt = 1919251299U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertywantsstreamformatsrestored
-pub let kAudioDevicePropertyWantsStreamFormatsRestored : UInt32 = 1919251302U
+pub let kAudioDevicePropertyWantsStreamFormatsRestored : UInt = 1919251302U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdeviceclassid
-pub let kAudioClockDeviceClassID : UInt32 = 1633905771U
+pub let kAudioClockDeviceClassID : UInt = 1633905771U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdevicepropertydeviceuid
-pub let kAudioClockDevicePropertyDeviceUID : UInt32 = 1668639076U
+pub let kAudioClockDevicePropertyDeviceUID : UInt = 1668639076U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdevicepropertytransporttype
-pub let kAudioClockDevicePropertyTransportType : UInt32 = 1953653102U
+pub let kAudioClockDevicePropertyTransportType : UInt = 1953653102U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdevicepropertyclockdomain
-pub let kAudioClockDevicePropertyClockDomain : UInt32 = 1668049764U
+pub let kAudioClockDevicePropertyClockDomain : UInt = 1668049764U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdevicepropertydeviceisalive
-pub let kAudioClockDevicePropertyDeviceIsAlive : UInt32 = 1818850926U
+pub let kAudioClockDevicePropertyDeviceIsAlive : UInt = 1818850926U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdevicepropertydeviceisrunning
-pub let kAudioClockDevicePropertyDeviceIsRunning : UInt32 = 1735354734U
+pub let kAudioClockDevicePropertyDeviceIsRunning : UInt = 1735354734U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdevicepropertylatency
-pub let kAudioClockDevicePropertyLatency : UInt32 = 1819569763U
+pub let kAudioClockDevicePropertyLatency : UInt = 1819569763U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdevicepropertycontrollist
-pub let kAudioClockDevicePropertyControlList : UInt32 = 1668575852U
+pub let kAudioClockDevicePropertyControlList : UInt = 1668575852U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdevicepropertynominalsamplerate
-pub let kAudioClockDevicePropertyNominalSampleRate : UInt32 = 1853059700U
+pub let kAudioClockDevicePropertyNominalSampleRate : UInt = 1853059700U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclockdevicepropertyavailablenominalsamplerates
-pub let kAudioClockDevicePropertyAvailableNominalSampleRates : UInt32 = 1853059619U
+pub let kAudioClockDevicePropertyAvailableNominalSampleRates : UInt = 1853059619U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioendpointdeviceclassid
-pub let kAudioEndPointDeviceClassID : UInt32 = 1701078390U
+pub let kAudioEndPointDeviceClassID : UInt = 1701078390U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioendpointdevicepropertycomposition
-pub let kAudioEndPointDevicePropertyComposition : UInt32 = 1633906541U
+pub let kAudioEndPointDevicePropertyComposition : UInt = 1633906541U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioendpointdevicepropertyendpointlist
-pub let kAudioEndPointDevicePropertyEndPointList : UInt32 = 1634169456U
+pub let kAudioEndPointDevicePropertyEndPointList : UInt = 1634169456U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioendpointdevicepropertyisprivate
-pub let kAudioEndPointDevicePropertyIsPrivate : UInt32 = 1886546294U
+pub let kAudioEndPointDevicePropertyIsPrivate : UInt = 1886546294U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioendpointclassid
-pub let kAudioEndPointClassID : UInt32 = 1701733488U
+pub let kAudioEndPointClassID : UInt = 1701733488U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamclassid
-pub let kAudioStreamClassID : UInt32 = 1634956402U
+pub let kAudioStreamClassID : UInt = 1634956402U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypeunknown
-pub let kAudioStreamTerminalTypeUnknown : UInt32 = 0U
+pub let kAudioStreamTerminalTypeUnknown : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypeline
-pub let kAudioStreamTerminalTypeLine : UInt32 = 1818848869U
+pub let kAudioStreamTerminalTypeLine : UInt = 1818848869U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypedigitalaudiointerface
-pub let kAudioStreamTerminalTypeDigitalAudioInterface : UInt32 = 1936745574U
+pub let kAudioStreamTerminalTypeDigitalAudioInterface : UInt = 1936745574U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypespeaker
-pub let kAudioStreamTerminalTypeSpeaker : UInt32 = 1936747378U
+pub let kAudioStreamTerminalTypeSpeaker : UInt = 1936747378U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypeheadphones
-pub let kAudioStreamTerminalTypeHeadphones : UInt32 = 1751412840U
+pub let kAudioStreamTerminalTypeHeadphones : UInt = 1751412840U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypelfespeaker
-pub let kAudioStreamTerminalTypeLFESpeaker : UInt32 = 1818649971U
+pub let kAudioStreamTerminalTypeLFESpeaker : UInt = 1818649971U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypereceiverspeaker
-pub let kAudioStreamTerminalTypeReceiverSpeaker : UInt32 = 1920168043U
+pub let kAudioStreamTerminalTypeReceiverSpeaker : UInt = 1920168043U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypemicrophone
-pub let kAudioStreamTerminalTypeMicrophone : UInt32 = 1835623282U
+pub let kAudioStreamTerminalTypeMicrophone : UInt = 1835623282U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypeheadsetmicrophone
-pub let kAudioStreamTerminalTypeHeadsetMicrophone : UInt32 = 1752000867U
+pub let kAudioStreamTerminalTypeHeadsetMicrophone : UInt = 1752000867U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypereceivermicrophone
-pub let kAudioStreamTerminalTypeReceiverMicrophone : UInt32 = 1919773027U
+pub let kAudioStreamTerminalTypeReceiverMicrophone : UInt = 1919773027U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypetty
-pub let kAudioStreamTerminalTypeTTY : UInt32 = 1953790303U
+pub let kAudioStreamTerminalTypeTTY : UInt = 1953790303U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypehdmi
-pub let kAudioStreamTerminalTypeHDMI : UInt32 = 1751412073U
+pub let kAudioStreamTerminalTypeHDMI : UInt = 1751412073U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamterminaltypedisplayport
-pub let kAudioStreamTerminalTypeDisplayPort : UInt32 = 1685090932U
+pub let kAudioStreamTerminalTypeDisplayPort : UInt = 1685090932U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyisactive
-pub let kAudioStreamPropertyIsActive : UInt32 = 1935762292U
+pub let kAudioStreamPropertyIsActive : UInt = 1935762292U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertydirection
-pub let kAudioStreamPropertyDirection : UInt32 = 1935960434U
+pub let kAudioStreamPropertyDirection : UInt = 1935960434U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyterminaltype
-pub let kAudioStreamPropertyTerminalType : UInt32 = 1952805485U
+pub let kAudioStreamPropertyTerminalType : UInt = 1952805485U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertystartingchannel
-pub let kAudioStreamPropertyStartingChannel : UInt32 = 1935894638U
+pub let kAudioStreamPropertyStartingChannel : UInt = 1935894638U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertylatency
-pub let kAudioStreamPropertyLatency : UInt32 = 1819569763U
+pub let kAudioStreamPropertyLatency : UInt = 1819569763U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyvirtualformat
-pub let kAudioStreamPropertyVirtualFormat : UInt32 = 1936092532U
+pub let kAudioStreamPropertyVirtualFormat : UInt = 1936092532U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyavailablevirtualformats
-pub let kAudioStreamPropertyAvailableVirtualFormats : UInt32 = 1936092513U
+pub let kAudioStreamPropertyAvailableVirtualFormats : UInt = 1936092513U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyphysicalformat
-pub let kAudioStreamPropertyPhysicalFormat : UInt32 = 1885762592U
+pub let kAudioStreamPropertyPhysicalFormat : UInt = 1885762592U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyavailablephysicalformats
-pub let kAudioStreamPropertyAvailablePhysicalFormats : UInt32 = 1885762657U
+pub let kAudioStreamPropertyAvailablePhysicalFormats : UInt = 1885762657U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiocontrolclassid
-pub let kAudioControlClassID : UInt32 = 1633907820U
+pub let kAudioControlClassID : UInt = 1633907820U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiocontrolpropertyscope
-pub let kAudioControlPropertyScope : UInt32 = 1668506480U
+pub let kAudioControlPropertyScope : UInt = 1668506480U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiocontrolpropertyelement
-pub let kAudioControlPropertyElement : UInt32 = 1667591277U
+pub let kAudioControlPropertyElement : UInt = 1667591277U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioslidercontrolclassid
-pub let kAudioSliderControlClassID : UInt32 = 1936483442U
+pub let kAudioSliderControlClassID : UInt = 1936483442U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioslidercontrolpropertyvalue
-pub let kAudioSliderControlPropertyValue : UInt32 = 1935962742U
+pub let kAudioSliderControlPropertyValue : UInt = 1935962742U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioslidercontrolpropertyrange
-pub let kAudioSliderControlPropertyRange : UInt32 = 1935962738U
+pub let kAudioSliderControlPropertyRange : UInt = 1935962738U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolevelcontrolclassid
-pub let kAudioLevelControlClassID : UInt32 = 1818588780U
+pub let kAudioLevelControlClassID : UInt = 1818588780U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiovolumecontrolclassid
-pub let kAudioVolumeControlClassID : UInt32 = 1986817381U
+pub let kAudioVolumeControlClassID : UInt = 1986817381U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolfevolumecontrolclassid
-pub let kAudioLFEVolumeControlClassID : UInt32 = 1937072758U
+pub let kAudioLFEVolumeControlClassID : UInt = 1937072758U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolevelcontrolpropertyscalarvalue
-pub let kAudioLevelControlPropertyScalarValue : UInt32 = 1818456950U
+pub let kAudioLevelControlPropertyScalarValue : UInt = 1818456950U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolevelcontrolpropertydecibelvalue
-pub let kAudioLevelControlPropertyDecibelValue : UInt32 = 1818453110U
+pub let kAudioLevelControlPropertyDecibelValue : UInt = 1818453110U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolevelcontrolpropertydecibelrange
-pub let kAudioLevelControlPropertyDecibelRange : UInt32 = 1818453106U
+pub let kAudioLevelControlPropertyDecibelRange : UInt = 1818453106U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolevelcontrolpropertyconvertscalartodecibels
-pub let kAudioLevelControlPropertyConvertScalarToDecibels : UInt32 = 1818456932U
+pub let kAudioLevelControlPropertyConvertScalarToDecibels : UInt = 1818456932U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolevelcontrolpropertyconvertdecibelstoscalar
-pub let kAudioLevelControlPropertyConvertDecibelsToScalar : UInt32 = 1818453107U
+pub let kAudioLevelControlPropertyConvertDecibelsToScalar : UInt = 1818453107U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiobooleancontrolclassid
-pub let kAudioBooleanControlClassID : UInt32 = 1953458028U
+pub let kAudioBooleanControlClassID : UInt = 1953458028U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiomutecontrolclassid
-pub let kAudioMuteControlClassID : UInt32 = 1836414053U
+pub let kAudioMuteControlClassID : UInt = 1836414053U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosolocontrolclassid
-pub let kAudioSoloControlClassID : UInt32 = 1936682095U
+pub let kAudioSoloControlClassID : UInt = 1936682095U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiojackcontrolclassid
-pub let kAudioJackControlClassID : UInt32 = 1784767339U
+pub let kAudioJackControlClassID : UInt = 1784767339U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolfemutecontrolclassid
-pub let kAudioLFEMuteControlClassID : UInt32 = 1937072749U
+pub let kAudioLFEMuteControlClassID : UInt = 1937072749U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiophantompowercontrolclassid
-pub let kAudioPhantomPowerControlClassID : UInt32 = 1885888878U
+pub let kAudioPhantomPowerControlClassID : UInt = 1885888878U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiophaseinvertcontrolclassid
-pub let kAudioPhaseInvertControlClassID : UInt32 = 1885893481U
+pub let kAudioPhaseInvertControlClassID : UInt = 1885893481U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiocliplightcontrolclassid
-pub let kAudioClipLightControlClassID : UInt32 = 1668049264U
+pub let kAudioClipLightControlClassID : UInt = 1668049264U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotalkbackcontrolclassid
-pub let kAudioTalkbackControlClassID : UInt32 = 1952541794U
+pub let kAudioTalkbackControlClassID : UInt = 1952541794U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolistenbackcontrolclassid
-pub let kAudioListenbackControlClassID : UInt32 = 1819504226U
+pub let kAudioListenbackControlClassID : UInt = 1819504226U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiobooleancontrolpropertyvalue
-pub let kAudioBooleanControlPropertyValue : UInt32 = 1650685548U
+pub let kAudioBooleanControlPropertyValue : UInt = 1650685548U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioselectorcontrolclassid
-pub let kAudioSelectorControlClassID : UInt32 = 1936483188U
+pub let kAudioSelectorControlClassID : UInt = 1936483188U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodatasourcecontrolclassid
-pub let kAudioDataSourceControlClassID : UInt32 = 1685287523U
+pub let kAudioDataSourceControlClassID : UInt = 1685287523U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodatadestinationcontrolclassid
-pub let kAudioDataDestinationControlClassID : UInt32 = 1684370292U
+pub let kAudioDataDestinationControlClassID : UInt = 1684370292U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclocksourcecontrolclassid
-pub let kAudioClockSourceControlClassID : UInt32 = 1668047723U
+pub let kAudioClockSourceControlClassID : UInt = 1668047723U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolinelevelcontrolclassid
-pub let kAudioLineLevelControlClassID : UInt32 = 1852601964U
+pub let kAudioLineLevelControlClassID : UInt = 1852601964U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohighpassfiltercontrolclassid
-pub let kAudioHighPassFilterControlClassID : UInt32 = 1751740518U
+pub let kAudioHighPassFilterControlClassID : UInt = 1751740518U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioselectorcontrolpropertycurrentitem
-pub let kAudioSelectorControlPropertyCurrentItem : UInt32 = 1935893353U
+pub let kAudioSelectorControlPropertyCurrentItem : UInt = 1935893353U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioselectorcontrolpropertyavailableitems
-pub let kAudioSelectorControlPropertyAvailableItems : UInt32 = 1935892841U
+pub let kAudioSelectorControlPropertyAvailableItems : UInt = 1935892841U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioselectorcontrolpropertyitemname
-pub let kAudioSelectorControlPropertyItemName : UInt32 = 1935894894U
+pub let kAudioSelectorControlPropertyItemName : UInt = 1935894894U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioselectorcontrolpropertyitemkind
-pub let kAudioSelectorControlPropertyItemKind : UInt32 = 1668049771U
+pub let kAudioSelectorControlPropertyItemKind : UInt = 1668049771U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioselectorcontrolitemkindspacer
-pub let kAudioSelectorControlItemKindSpacer : UInt32 = 1936745330U
+pub let kAudioSelectorControlItemKindSpacer : UInt = 1936745330U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclocksourceitemkindinternal
-pub let kAudioClockSourceItemKindInternal : UInt32 = 1768846368U
+pub let kAudioClockSourceItemKindInternal : UInt = 1768846368U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostereopancontrolclassid
-pub let kAudioStereoPanControlClassID : UInt32 = 1936744814U
+pub let kAudioStereoPanControlClassID : UInt = 1936744814U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostereopancontrolpropertyvalue
-pub let kAudioStereoPanControlPropertyValue : UInt32 = 1936745334U
+pub let kAudioStereoPanControlPropertyValue : UInt = 1936745334U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostereopancontrolpropertypanningchannels
-pub let kAudioStereoPanControlPropertyPanningChannels : UInt32 = 1936745315U
+pub let kAudioStereoPanControlPropertyPanningChannels : UInt = 1936745315U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertycreator
-pub let kAudioObjectPropertyCreator : UInt32 = 1869638759U
+pub let kAudioObjectPropertyCreator : UInt = 1869638759U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertylisteneradded
-pub let kAudioObjectPropertyListenerAdded : UInt32 = 1818850145U
+pub let kAudioObjectPropertyListenerAdded : UInt = 1818850145U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertylistenerremoved
-pub let kAudioObjectPropertyListenerRemoved : UInt32 = 1818850162U
+pub let kAudioObjectPropertyListenerRemoved : UInt = 1818850162U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosystemobjectclassid
-pub let kAudioSystemObjectClassID : UInt32 = 1634957683U
+pub let kAudioSystemObjectClassID : UInt = 1634957683U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwarepowerhint/none
@@ -1089,9 +1007,8 @@ pub fn AudioHardwarePowerHint::none() -> AudioHardwarePowerHint {
   AudioHardwarePowerHint(kAudioHardwarePowerHintNone)
 }
 
-///|
 /// Raw value of `AudioHardwarePowerHint::none()` (usable as a `match` pattern on `.0`).
-pub let kAudioHardwarePowerHintNone : UInt32 = 0U
+pub let kAudioHardwarePowerHintNone : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwarepowerhint/favorsavingpower
@@ -1099,597 +1016,596 @@ pub fn AudioHardwarePowerHint::favor_saving_power() -> AudioHardwarePowerHint {
   AudioHardwarePowerHint(kAudioHardwarePowerHintFavorSavingPower)
 }
 
-///|
 /// Raw value of `AudioHardwarePowerHint::favor_saving_power()` (usable as a `match` pattern on `.0`).
-pub let kAudioHardwarePowerHintFavorSavingPower : UInt32 = 1U
+pub let kAudioHardwarePowerHintFavorSavingPower : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertydevices
-pub let kAudioHardwarePropertyDevices : UInt32 = 1684370979U
+pub let kAudioHardwarePropertyDevices : UInt = 1684370979U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertydefaultinputdevice
-pub let kAudioHardwarePropertyDefaultInputDevice : UInt32 = 1682533920U
+pub let kAudioHardwarePropertyDefaultInputDevice : UInt = 1682533920U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertydefaultoutputdevice
-pub let kAudioHardwarePropertyDefaultOutputDevice : UInt32 = 1682929012U
+pub let kAudioHardwarePropertyDefaultOutputDevice : UInt = 1682929012U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertydefaultsystemoutputdevice
-pub let kAudioHardwarePropertyDefaultSystemOutputDevice : UInt32 = 1934587252U
+pub let kAudioHardwarePropertyDefaultSystemOutputDevice : UInt = 1934587252U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertytranslateuidtodevice
-pub let kAudioHardwarePropertyTranslateUIDToDevice : UInt32 = 1969841252U
+pub let kAudioHardwarePropertyTranslateUIDToDevice : UInt = 1969841252U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertymixstereotomono
-pub let kAudioHardwarePropertyMixStereoToMono : UInt32 = 1937010031U
+pub let kAudioHardwarePropertyMixStereoToMono : UInt = 1937010031U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertypluginlist
-pub let kAudioHardwarePropertyPlugInList : UInt32 = 1886152483U
+pub let kAudioHardwarePropertyPlugInList : UInt = 1886152483U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertytranslatebundleidtoplugin
-pub let kAudioHardwarePropertyTranslateBundleIDToPlugIn : UInt32 = 1651074160U
+pub let kAudioHardwarePropertyTranslateBundleIDToPlugIn : UInt = 1651074160U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertytransportmanagerlist
-pub let kAudioHardwarePropertyTransportManagerList : UInt32 = 1953326883U
+pub let kAudioHardwarePropertyTransportManagerList : UInt = 1953326883U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertytranslatebundleidtotransportmanager
-pub let kAudioHardwarePropertyTranslateBundleIDToTransportManager : UInt32 = 1953325673U
+pub let kAudioHardwarePropertyTranslateBundleIDToTransportManager : UInt = 1953325673U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyboxlist
-pub let kAudioHardwarePropertyBoxList : UInt32 = 1651472419U
+pub let kAudioHardwarePropertyBoxList : UInt = 1651472419U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertytranslateuidtobox
-pub let kAudioHardwarePropertyTranslateUIDToBox : UInt32 = 1969841250U
+pub let kAudioHardwarePropertyTranslateUIDToBox : UInt = 1969841250U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyclockdevicelist
-pub let kAudioHardwarePropertyClockDeviceList : UInt32 = 1668049699U
+pub let kAudioHardwarePropertyClockDeviceList : UInt = 1668049699U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertytranslateuidtoclockdevice
-pub let kAudioHardwarePropertyTranslateUIDToClockDevice : UInt32 = 1969841251U
+pub let kAudioHardwarePropertyTranslateUIDToClockDevice : UInt = 1969841251U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyprocessismain
-pub let kAudioHardwarePropertyProcessIsMain : UInt32 = 1835100526U
+pub let kAudioHardwarePropertyProcessIsMain : UInt = 1835100526U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyisinitingorexiting
-pub let kAudioHardwarePropertyIsInitingOrExiting : UInt32 = 1768845172U
+pub let kAudioHardwarePropertyIsInitingOrExiting : UInt = 1768845172U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyuseridchanged
-pub let kAudioHardwarePropertyUserIDChanged : UInt32 = 1702193508U
+pub let kAudioHardwarePropertyUserIDChanged : UInt = 1702193508U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyprocessinputmute
-pub let kAudioHardwarePropertyProcessInputMute : UInt32 = 1886218606U
+pub let kAudioHardwarePropertyProcessInputMute : UInt = 1886218606U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyprocessisaudible
-pub let kAudioHardwarePropertyProcessIsAudible : UInt32 = 1886221684U
+pub let kAudioHardwarePropertyProcessIsAudible : UInt = 1886221684U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertysleepingisallowed
-pub let kAudioHardwarePropertySleepingIsAllowed : UInt32 = 1936483696U
+pub let kAudioHardwarePropertySleepingIsAllowed : UInt = 1936483696U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyunloadingisallowed
-pub let kAudioHardwarePropertyUnloadingIsAllowed : UInt32 = 1970170980U
+pub let kAudioHardwarePropertyUnloadingIsAllowed : UInt = 1970170980U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyhogmodeisallowed
-pub let kAudioHardwarePropertyHogModeIsAllowed : UInt32 = 1752131442U
+pub let kAudioHardwarePropertyHogModeIsAllowed : UInt = 1752131442U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyusersessionisactiveorheadless
-pub let kAudioHardwarePropertyUserSessionIsActiveOrHeadless : UInt32 = 1970496882U
+pub let kAudioHardwarePropertyUserSessionIsActiveOrHeadless : UInt = 1970496882U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyservicerestarted
-pub let kAudioHardwarePropertyServiceRestarted : UInt32 = 1936880500U
+pub let kAudioHardwarePropertyServiceRestarted : UInt = 1936880500U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertypowerhint
-pub let kAudioHardwarePropertyPowerHint : UInt32 = 1886353256U
+pub let kAudioHardwarePropertyPowerHint : UInt = 1886353256U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyprocessobjectlist
-pub let kAudioHardwarePropertyProcessObjectList : UInt32 = 1886548771U
+pub let kAudioHardwarePropertyProcessObjectList : UInt = 1886548771U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertytranslatepidtoprocessobject
-pub let kAudioHardwarePropertyTranslatePIDToProcessObject : UInt32 = 1768174192U
+pub let kAudioHardwarePropertyTranslatePIDToProcessObject : UInt = 1768174192U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertytaplist
-pub let kAudioHardwarePropertyTapList : UInt32 = 1953526563U
+pub let kAudioHardwarePropertyTapList : UInt = 1953526563U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertytranslateuidtotap
-pub let kAudioHardwarePropertyTranslateUIDToTap : UInt32 = 1969841268U
+pub let kAudioHardwarePropertyTranslateUIDToTap : UInt = 1969841268U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioplugincreateaggregatedevice
-pub let kAudioPlugInCreateAggregateDevice : UInt32 = 1667327847U
+pub let kAudioPlugInCreateAggregateDevice : UInt = 1667327847U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioplugindestroyaggregatedevice
-pub let kAudioPlugInDestroyAggregateDevice : UInt32 = 1684105063U
+pub let kAudioPlugInDestroyAggregateDevice : UInt = 1684105063U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotransportmanagercreateendpointdevice
-pub let kAudioTransportManagerCreateEndPointDevice : UInt32 = 1667523958U
+pub let kAudioTransportManagerCreateEndPointDevice : UInt = 1667523958U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotransportmanagerdestroyendpointdevice
-pub let kAudioTransportManagerDestroyEndPointDevice : UInt32 = 1684301174U
+pub let kAudioTransportManagerDestroyEndPointDevice : UInt = 1684301174U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicestarttimeisinputflag
-pub let kAudioDeviceStartTimeIsInputFlag : UInt32 = 1U
+pub let kAudioDeviceStartTimeIsInputFlag : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicestarttimedontconsultdeviceflag
-pub let kAudioDeviceStartTimeDontConsultDeviceFlag : UInt32 = 2U
+pub let kAudioDeviceStartTimeDontConsultDeviceFlag : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicestarttimedontconsulthalflag
-pub let kAudioDeviceStartTimeDontConsultHALFlag : UInt32 = 4U
+pub let kAudioDeviceStartTimeDontConsultHALFlag : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplugin
-pub let kAudioDevicePropertyPlugIn : UInt32 = 1886156135U
+pub let kAudioDevicePropertyPlugIn : UInt = 1886156135U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydevicehaschanged
-pub let kAudioDevicePropertyDeviceHasChanged : UInt32 = 1684629094U
+pub let kAudioDevicePropertyDeviceHasChanged : UInt = 1684629094U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydeviceisrunningsomewhere
-pub let kAudioDevicePropertyDeviceIsRunningSomewhere : UInt32 = 1735356005U
+pub let kAudioDevicePropertyDeviceIsRunningSomewhere : UInt = 1735356005U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodeviceprocessoroverload
-pub let kAudioDeviceProcessorOverload : UInt32 = 1870030194U
+pub let kAudioDeviceProcessorOverload : UInt = 1870030194U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyiostoppedabnormally
-pub let kAudioDevicePropertyIOStoppedAbnormally : UInt32 = 1937010788U
+pub let kAudioDevicePropertyIOStoppedAbnormally : UInt = 1937010788U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyhogmode
-pub let kAudioDevicePropertyHogMode : UInt32 = 1869180523U
+pub let kAudioDevicePropertyHogMode : UInt = 1869180523U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertybufferframesize
-pub let kAudioDevicePropertyBufferFrameSize : UInt32 = 1718839674U
+pub let kAudioDevicePropertyBufferFrameSize : UInt = 1718839674U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertybufferframesizerange
-pub let kAudioDevicePropertyBufferFrameSizeRange : UInt32 = 1718843939U
+pub let kAudioDevicePropertyBufferFrameSizeRange : UInt = 1718843939U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyusesvariablebufferframesizes
-pub let kAudioDevicePropertyUsesVariableBufferFrameSizes : UInt32 = 1986425722U
+pub let kAudioDevicePropertyUsesVariableBufferFrameSizes : UInt = 1986425722U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyiocycleusage
-pub let kAudioDevicePropertyIOCycleUsage : UInt32 = 1852012899U
+pub let kAudioDevicePropertyIOCycleUsage : UInt = 1852012899U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertystreamconfiguration
-pub let kAudioDevicePropertyStreamConfiguration : UInt32 = 1936482681U
+pub let kAudioDevicePropertyStreamConfiguration : UInt = 1936482681U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyioprocstreamusage
-pub let kAudioDevicePropertyIOProcStreamUsage : UInt32 = 1937077093U
+pub let kAudioDevicePropertyIOProcStreamUsage : UInt = 1937077093U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyactualsamplerate
-pub let kAudioDevicePropertyActualSampleRate : UInt32 = 1634955892U
+pub let kAudioDevicePropertyActualSampleRate : UInt = 1634955892U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyclockdevice
-pub let kAudioDevicePropertyClockDevice : UInt32 = 1634755428U
+pub let kAudioDevicePropertyClockDevice : UInt = 1634755428U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyiothreadosworkgroup
-pub let kAudioDevicePropertyIOThreadOSWorkgroup : UInt32 = 1869838183U
+pub let kAudioDevicePropertyIOThreadOSWorkgroup : UInt = 1869838183U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyprocessmute
-pub let kAudioDevicePropertyProcessMute : UInt32 = 1634758765U
+pub let kAudioDevicePropertyProcessMute : UInt = 1634758765U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyvoiceactivitydetectionenable
-pub let kAudioDevicePropertyVoiceActivityDetectionEnable : UInt32 = 1983996971U
+pub let kAudioDevicePropertyVoiceActivityDetectionEnable : UInt = 1983996971U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyvoiceactivitydetectionstate
-pub let kAudioDevicePropertyVoiceActivityDetectionState : UInt32 = 1983997011U
+pub let kAudioDevicePropertyVoiceActivityDetectionState : UInt = 1983997011U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysuggestedreferencedevice
-pub let kAudioDevicePropertySuggestedReferenceDevice : UInt32 = 1701802596U
+pub let kAudioDevicePropertySuggestedReferenceDevice : UInt = 1701802596U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyjackisconnected
-pub let kAudioDevicePropertyJackIsConnected : UInt32 = 1784767339U
+pub let kAudioDevicePropertyJackIsConnected : UInt = 1784767339U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyvolumescalar
-pub let kAudioDevicePropertyVolumeScalar : UInt32 = 1987013741U
+pub let kAudioDevicePropertyVolumeScalar : UInt = 1987013741U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyvolumedecibels
-pub let kAudioDevicePropertyVolumeDecibels : UInt32 = 1987013732U
+pub let kAudioDevicePropertyVolumeDecibels : UInt = 1987013732U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyvolumerangedecibels
-pub let kAudioDevicePropertyVolumeRangeDecibels : UInt32 = 1986290211U
+pub let kAudioDevicePropertyVolumeRangeDecibels : UInt = 1986290211U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyvolumescalartodecibels
-pub let kAudioDevicePropertyVolumeScalarToDecibels : UInt32 = 1983013986U
+pub let kAudioDevicePropertyVolumeScalarToDecibels : UInt = 1983013986U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyvolumedecibelstoscalar
-pub let kAudioDevicePropertyVolumeDecibelsToScalar : UInt32 = 1684157046U
+pub let kAudioDevicePropertyVolumeDecibelsToScalar : UInt = 1684157046U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertystereopan
-pub let kAudioDevicePropertyStereoPan : UInt32 = 1936744814U
+pub let kAudioDevicePropertyStereoPan : UInt = 1936744814U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertystereopanchannels
-pub let kAudioDevicePropertyStereoPanChannels : UInt32 = 1936748067U
+pub let kAudioDevicePropertyStereoPanChannels : UInt = 1936748067U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertymute
-pub let kAudioDevicePropertyMute : UInt32 = 1836414053U
+pub let kAudioDevicePropertyMute : UInt = 1836414053U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysolo
-pub let kAudioDevicePropertySolo : UInt32 = 1936682095U
+pub let kAudioDevicePropertySolo : UInt = 1936682095U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyphantompower
-pub let kAudioDevicePropertyPhantomPower : UInt32 = 1885888878U
+pub let kAudioDevicePropertyPhantomPower : UInt = 1885888878U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyphaseinvert
-pub let kAudioDevicePropertyPhaseInvert : UInt32 = 1885893481U
+pub let kAudioDevicePropertyPhaseInvert : UInt = 1885893481U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertycliplight
-pub let kAudioDevicePropertyClipLight : UInt32 = 1668049264U
+pub let kAudioDevicePropertyClipLight : UInt = 1668049264U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertytalkback
-pub let kAudioDevicePropertyTalkback : UInt32 = 1952541794U
+pub let kAudioDevicePropertyTalkback : UInt = 1952541794U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertylistenback
-pub let kAudioDevicePropertyListenback : UInt32 = 1819504226U
+pub let kAudioDevicePropertyListenback : UInt = 1819504226U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydatasource
-pub let kAudioDevicePropertyDataSource : UInt32 = 1936945763U
+pub let kAudioDevicePropertyDataSource : UInt = 1936945763U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydatasources
-pub let kAudioDevicePropertyDataSources : UInt32 = 1936941859U
+pub let kAudioDevicePropertyDataSources : UInt = 1936941859U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydatasourcenameforidcfstring
-pub let kAudioDevicePropertyDataSourceNameForIDCFString : UInt32 = 1819501422U
+pub let kAudioDevicePropertyDataSourceNameForIDCFString : UInt = 1819501422U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydatasourcekindforid
-pub let kAudioDevicePropertyDataSourceKindForID : UInt32 = 1936941931U
+pub let kAudioDevicePropertyDataSourceKindForID : UInt = 1936941931U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyclocksource
-pub let kAudioDevicePropertyClockSource : UInt32 = 1668510307U
+pub let kAudioDevicePropertyClockSource : UInt = 1668510307U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyclocksources
-pub let kAudioDevicePropertyClockSources : UInt32 = 1668506403U
+pub let kAudioDevicePropertyClockSources : UInt = 1668506403U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyclocksourcenameforidcfstring
-pub let kAudioDevicePropertyClockSourceNameForIDCFString : UInt32 = 1818456942U
+pub let kAudioDevicePropertyClockSourceNameForIDCFString : UInt = 1818456942U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyclocksourcekindforid
-pub let kAudioDevicePropertyClockSourceKindForID : UInt32 = 1668506475U
+pub let kAudioDevicePropertyClockSourceKindForID : UInt = 1668506475U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythru
-pub let kAudioDevicePropertyPlayThru : UInt32 = 1953002101U
+pub let kAudioDevicePropertyPlayThru : UInt = 1953002101U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythrusolo
-pub let kAudioDevicePropertyPlayThruSolo : UInt32 = 1953002099U
+pub let kAudioDevicePropertyPlayThruSolo : UInt = 1953002099U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythruvolumescalar
-pub let kAudioDevicePropertyPlayThruVolumeScalar : UInt32 = 1836479331U
+pub let kAudioDevicePropertyPlayThruVolumeScalar : UInt = 1836479331U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythruvolumedecibels
-pub let kAudioDevicePropertyPlayThruVolumeDecibels : UInt32 = 1836475490U
+pub let kAudioDevicePropertyPlayThruVolumeDecibels : UInt = 1836475490U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythruvolumerangedecibels
-pub let kAudioDevicePropertyPlayThruVolumeRangeDecibels : UInt32 = 1836475427U
+pub let kAudioDevicePropertyPlayThruVolumeRangeDecibels : UInt = 1836475427U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythruvolumescalartodecibels
-pub let kAudioDevicePropertyPlayThruVolumeScalarToDecibels : UInt32 = 1836462692U
+pub let kAudioDevicePropertyPlayThruVolumeScalarToDecibels : UInt = 1836462692U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythruvolumedecibelstoscalar
-pub let kAudioDevicePropertyPlayThruVolumeDecibelsToScalar : UInt32 = 1836462707U
+pub let kAudioDevicePropertyPlayThruVolumeDecibelsToScalar : UInt = 1836462707U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythrustereopan
-pub let kAudioDevicePropertyPlayThruStereoPan : UInt32 = 1836281966U
+pub let kAudioDevicePropertyPlayThruStereoPan : UInt = 1836281966U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythrustereopanchannels
-pub let kAudioDevicePropertyPlayThruStereoPanChannels : UInt32 = 1836281891U
+pub let kAudioDevicePropertyPlayThruStereoPanChannels : UInt = 1836281891U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythrudestination
-pub let kAudioDevicePropertyPlayThruDestination : UInt32 = 1835295859U
+pub let kAudioDevicePropertyPlayThruDestination : UInt = 1835295859U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythrudestinations
-pub let kAudioDevicePropertyPlayThruDestinations : UInt32 = 1835295779U
+pub let kAudioDevicePropertyPlayThruDestinations : UInt = 1835295779U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythrudestinationnameforidcfstring
-pub let kAudioDevicePropertyPlayThruDestinationNameForIDCFString : UInt32 = 1835295843U
+pub let kAudioDevicePropertyPlayThruDestinationNameForIDCFString : UInt = 1835295843U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelnominallinelevel
-pub let kAudioDevicePropertyChannelNominalLineLevel : UInt32 = 1852601964U
+pub let kAudioDevicePropertyChannelNominalLineLevel : UInt = 1852601964U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelnominallinelevels
-pub let kAudioDevicePropertyChannelNominalLineLevels : UInt32 = 1852601891U
+pub let kAudioDevicePropertyChannelNominalLineLevels : UInt = 1852601891U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelnominallinelevelnameforidcfstring
-pub let kAudioDevicePropertyChannelNominalLineLevelNameForIDCFString : UInt32 = 1818455660U
+pub let kAudioDevicePropertyChannelNominalLineLevelNameForIDCFString : UInt = 1818455660U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyhighpassfiltersetting
-pub let kAudioDevicePropertyHighPassFilterSetting : UInt32 = 1751740518U
+pub let kAudioDevicePropertyHighPassFilterSetting : UInt = 1751740518U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyhighpassfiltersettings
-pub let kAudioDevicePropertyHighPassFilterSettings : UInt32 = 1751740451U
+pub let kAudioDevicePropertyHighPassFilterSettings : UInt = 1751740451U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyhighpassfiltersettingnameforidcfstring
-pub let kAudioDevicePropertyHighPassFilterSettingNameForIDCFString : UInt32 = 1751740524U
+pub let kAudioDevicePropertyHighPassFilterSettingNameForIDCFString : UInt = 1751740524U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysubvolumescalar
-pub let kAudioDevicePropertySubVolumeScalar : UInt32 = 1937140845U
+pub let kAudioDevicePropertySubVolumeScalar : UInt = 1937140845U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysubvolumedecibels
-pub let kAudioDevicePropertySubVolumeDecibels : UInt32 = 1937140836U
+pub let kAudioDevicePropertySubVolumeDecibels : UInt = 1937140836U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysubvolumerangedecibels
-pub let kAudioDevicePropertySubVolumeRangeDecibels : UInt32 = 1937138723U
+pub let kAudioDevicePropertySubVolumeRangeDecibels : UInt = 1937138723U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysubvolumescalartodecibels
-pub let kAudioDevicePropertySubVolumeScalarToDecibels : UInt32 = 1937125988U
+pub let kAudioDevicePropertySubVolumeScalarToDecibels : UInt = 1937125988U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysubvolumedecibelstoscalar
-pub let kAudioDevicePropertySubVolumeDecibelsToScalar : UInt32 = 1935946358U
+pub let kAudioDevicePropertySubVolumeDecibelsToScalar : UInt = 1935946358U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysubmute
-pub let kAudioDevicePropertySubMute : UInt32 = 1936553332U
+pub let kAudioDevicePropertySubMute : UInt = 1936553332U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedeviceclassid
-pub let kAudioAggregateDeviceClassID : UInt32 = 1633773415U
+pub let kAudioAggregateDeviceClassID : UInt = 1633773415U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedevicepropertyfullsubdevicelist
-pub let kAudioAggregateDevicePropertyFullSubDeviceList : UInt32 = 1735554416U
+pub let kAudioAggregateDevicePropertyFullSubDeviceList : UInt = 1735554416U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedevicepropertyactivesubdevicelist
-pub let kAudioAggregateDevicePropertyActiveSubDeviceList : UInt32 = 1634169456U
+pub let kAudioAggregateDevicePropertyActiveSubDeviceList : UInt = 1634169456U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedevicepropertycomposition
-pub let kAudioAggregateDevicePropertyComposition : UInt32 = 1633906541U
+pub let kAudioAggregateDevicePropertyComposition : UInt = 1633906541U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedevicepropertymainsubdevice
-pub let kAudioAggregateDevicePropertyMainSubDevice : UInt32 = 1634562932U
+pub let kAudioAggregateDevicePropertyMainSubDevice : UInt = 1634562932U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedevicepropertyclockdevice
-pub let kAudioAggregateDevicePropertyClockDevice : UInt32 = 1634755428U
+pub let kAudioAggregateDevicePropertyClockDevice : UInt = 1634755428U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedevicepropertytaplist
-pub let kAudioAggregateDevicePropertyTapList : UInt32 = 1952542755U
+pub let kAudioAggregateDevicePropertyTapList : UInt = 1952542755U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedevicepropertysubtaplist
-pub let kAudioAggregateDevicePropertySubTapList : UInt32 = 1635017072U
+pub let kAudioAggregateDevicePropertySubTapList : UInt = 1635017072U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedriftcompensationminquality
-pub let kAudioAggregateDriftCompensationMinQuality : UInt32 = 0U
+pub let kAudioAggregateDriftCompensationMinQuality : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedriftcompensationlowquality
-pub let kAudioAggregateDriftCompensationLowQuality : UInt32 = 32U
+pub let kAudioAggregateDriftCompensationLowQuality : UInt = 32U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedriftcompensationmediumquality
-pub let kAudioAggregateDriftCompensationMediumQuality : UInt32 = 64U
+pub let kAudioAggregateDriftCompensationMediumQuality : UInt = 64U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedriftcompensationhighquality
-pub let kAudioAggregateDriftCompensationHighQuality : UInt32 = 96U
+pub let kAudioAggregateDriftCompensationHighQuality : UInt = 96U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedriftcompensationmaxquality
-pub let kAudioAggregateDriftCompensationMaxQuality : UInt32 = 127U
+pub let kAudioAggregateDriftCompensationMaxQuality : UInt = 127U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubdeviceclassid
-pub let kAudioSubDeviceClassID : UInt32 = 1634956642U
+pub let kAudioSubDeviceClassID : UInt = 1634956642U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubdevicedriftcompensationminquality
-pub let kAudioSubDeviceDriftCompensationMinQuality : UInt32 = 0U
+pub let kAudioSubDeviceDriftCompensationMinQuality : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubdevicedriftcompensationlowquality
-pub let kAudioSubDeviceDriftCompensationLowQuality : UInt32 = 32U
+pub let kAudioSubDeviceDriftCompensationLowQuality : UInt = 32U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubdevicedriftcompensationmediumquality
-pub let kAudioSubDeviceDriftCompensationMediumQuality : UInt32 = 64U
+pub let kAudioSubDeviceDriftCompensationMediumQuality : UInt = 64U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubdevicedriftcompensationhighquality
-pub let kAudioSubDeviceDriftCompensationHighQuality : UInt32 = 96U
+pub let kAudioSubDeviceDriftCompensationHighQuality : UInt = 96U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubdevicedriftcompensationmaxquality
-pub let kAudioSubDeviceDriftCompensationMaxQuality : UInt32 = 127U
+pub let kAudioSubDeviceDriftCompensationMaxQuality : UInt = 127U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubdevicepropertyextralatency
-pub let kAudioSubDevicePropertyExtraLatency : UInt32 = 2020373603U
+pub let kAudioSubDevicePropertyExtraLatency : UInt = 2020373603U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubdevicepropertydriftcompensation
-pub let kAudioSubDevicePropertyDriftCompensation : UInt32 = 1685218932U
+pub let kAudioSubDevicePropertyDriftCompensation : UInt = 1685218932U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubdevicepropertydriftcompensationquality
-pub let kAudioSubDevicePropertyDriftCompensationQuality : UInt32 = 1685218929U
+pub let kAudioSubDevicePropertyDriftCompensationQuality : UInt = 1685218929U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubtapclassid
-pub let kAudioSubTapClassID : UInt32 = 1937006960U
+pub let kAudioSubTapClassID : UInt = 1937006960U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubtappropertyextralatency
-pub let kAudioSubTapPropertyExtraLatency : UInt32 = 2020373603U
+pub let kAudioSubTapPropertyExtraLatency : UInt = 2020373603U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubtappropertydriftcompensation
-pub let kAudioSubTapPropertyDriftCompensation : UInt32 = 1685218932U
+pub let kAudioSubTapPropertyDriftCompensation : UInt = 1685218932U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiosubtappropertydriftcompensationquality
-pub let kAudioSubTapPropertyDriftCompensationQuality : UInt32 = 1685218929U
+pub let kAudioSubTapPropertyDriftCompensationQuality : UInt = 1685218929U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioprocessclassid
-pub let kAudioProcessClassID : UInt32 = 1668050548U
+pub let kAudioProcessClassID : UInt = 1668050548U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioprocesspropertypid
-pub let kAudioProcessPropertyPID : UInt32 = 1886415204U
+pub let kAudioProcessPropertyPID : UInt = 1886415204U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioprocesspropertybundleid
-pub let kAudioProcessPropertyBundleID : UInt32 = 1885497700U
+pub let kAudioProcessPropertyBundleID : UInt = 1885497700U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioprocesspropertydevices
-pub let kAudioProcessPropertyDevices : UInt32 = 1885632035U
+pub let kAudioProcessPropertyDevices : UInt = 1885632035U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioprocesspropertyisrunning
-pub let kAudioProcessPropertyIsRunning : UInt32 = 1885958719U
+pub let kAudioProcessPropertyIsRunning : UInt = 1885958719U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioprocesspropertyisrunninginput
-pub let kAudioProcessPropertyIsRunningInput : UInt32 = 1885958761U
+pub let kAudioProcessPropertyIsRunningInput : UInt = 1885958761U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioprocesspropertyisrunningoutput
-pub let kAudioProcessPropertyIsRunningOutput : UInt32 = 1885958767U
+pub let kAudioProcessPropertyIsRunningOutput : UInt = 1885958767U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotapclassid
-pub let kAudioTapClassID : UInt32 = 1952672883U
+pub let kAudioTapClassID : UInt = 1952672883U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotappropertyuid
-pub let kAudioTapPropertyUID : UInt32 = 1953851748U
+pub let kAudioTapPropertyUID : UInt = 1953851748U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotappropertydescription
-pub let kAudioTapPropertyDescription : UInt32 = 1952740195U
+pub let kAudioTapPropertyDescription : UInt = 1952740195U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiotappropertyformat
-pub let kAudioTapPropertyFormat : UInt32 = 1952869748U
+pub let kAudioTapPropertyFormat : UInt = 1952869748U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyscopeinput
-pub let kAudioDevicePropertyScopeInput : UInt32 = 1768845428U
+pub let kAudioDevicePropertyScopeInput : UInt = 1768845428U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyscopeoutput
-pub let kAudioDevicePropertyScopeOutput : UInt32 = 1869968496U
+pub let kAudioDevicePropertyScopeOutput : UInt = 1869968496U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyscopeplaythrough
-pub let kAudioDevicePropertyScopePlayThrough : UInt32 = 1886679669U
+pub let kAudioDevicePropertyScopePlayThrough : UInt = 1886679669U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopropertywildcardpropertyid
-pub let kAudioPropertyWildcardPropertyID : UInt32 = 707406378U
+pub let kAudioPropertyWildcardPropertyID : UInt = 707406378U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopropertywildcardsection
-pub let kAudioPropertyWildcardSection : Int32 = -1
+pub let kAudioPropertyWildcardSection : Int = -1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopropertywildcardchannel
-pub let kAudioPropertyWildcardChannel : UInt32 = 4294967295U
+pub let kAudioPropertyWildcardChannel : UInt = 4294967295U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioisubownercontrolclassid
-pub let kAudioISubOwnerControlClassID : UInt32 = 1635017576U
+pub let kAudioISubOwnerControlClassID : UInt = 1635017576U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiolevelcontrolpropertydecibelstoscalartransferfunction
-pub let kAudioLevelControlPropertyDecibelsToScalarTransferFunction : UInt32 = 1818457190U
+pub let kAudioLevelControlPropertyDecibelsToScalarTransferFunction : UInt = 1818457190U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunctionlinear
@@ -1697,9 +1613,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function_linear() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunctionLinear)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function_linear()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunctionLinear : UInt32 = 0U
+pub let kAudioLevelControlTranferFunctionLinear : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction1over3
@@ -1707,9 +1622,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function1_over3() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction1Over3)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function1_over3()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction1Over3 : UInt32 = 1U
+pub let kAudioLevelControlTranferFunction1Over3 : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction1over2
@@ -1717,9 +1631,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function1_over2() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction1Over2)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function1_over2()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction1Over2 : UInt32 = 2U
+pub let kAudioLevelControlTranferFunction1Over2 : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction3over4
@@ -1727,9 +1640,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function3_over4() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction3Over4)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function3_over4()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction3Over4 : UInt32 = 3U
+pub let kAudioLevelControlTranferFunction3Over4 : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction3over2
@@ -1737,9 +1649,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function3_over2() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction3Over2)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function3_over2()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction3Over2 : UInt32 = 4U
+pub let kAudioLevelControlTranferFunction3Over2 : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction2over1
@@ -1747,9 +1658,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function2_over1() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction2Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function2_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction2Over1 : UInt32 = 5U
+pub let kAudioLevelControlTranferFunction2Over1 : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction3over1
@@ -1757,9 +1667,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function3_over1() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction3Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function3_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction3Over1 : UInt32 = 6U
+pub let kAudioLevelControlTranferFunction3Over1 : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction4over1
@@ -1767,9 +1676,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function4_over1() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction4Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function4_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction4Over1 : UInt32 = 7U
+pub let kAudioLevelControlTranferFunction4Over1 : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction5over1
@@ -1777,9 +1685,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function5_over1() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction5Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function5_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction5Over1 : UInt32 = 8U
+pub let kAudioLevelControlTranferFunction5Over1 : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction6over1
@@ -1787,9 +1694,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function6_over1() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction6Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function6_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction6Over1 : UInt32 = 9U
+pub let kAudioLevelControlTranferFunction6Over1 : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction7over1
@@ -1797,9 +1703,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function7_over1() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction7Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function7_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction7Over1 : UInt32 = 10U
+pub let kAudioLevelControlTranferFunction7Over1 : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction8over1
@@ -1807,9 +1712,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function8_over1() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction8Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function8_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction8Over1 : UInt32 = 11U
+pub let kAudioLevelControlTranferFunction8Over1 : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction9over1
@@ -1817,9 +1721,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function9_over1() -> AudioLeve
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction9Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function9_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction9Over1 : UInt32 = 12U
+pub let kAudioLevelControlTranferFunction9Over1 : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction10over1
@@ -1827,9 +1730,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function10_over1() -> AudioLev
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction10Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function10_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction10Over1 : UInt32 = 13U
+pub let kAudioLevelControlTranferFunction10Over1 : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction11over1
@@ -1837,9 +1739,8 @@ pub fn AudioLevelControlTransferFunction::tranfer_function11_over1() -> AudioLev
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction11Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function11_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction11Over1 : UInt32 = 14U
+pub let kAudioLevelControlTranferFunction11Over1 : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiolevelcontroltransferfunction/tranferfunction12over1
@@ -1847,225 +1748,224 @@ pub fn AudioLevelControlTransferFunction::tranfer_function12_over1() -> AudioLev
   AudioLevelControlTransferFunction(kAudioLevelControlTranferFunction12Over1)
 }
 
-///|
 /// Raw value of `AudioLevelControlTransferFunction::tranfer_function12_over1()` (usable as a `match` pattern on `.0`).
-pub let kAudioLevelControlTranferFunction12Over1 : UInt32 = 15U
+pub let kAudioLevelControlTranferFunction12Over1 : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyrunloop
-pub let kAudioHardwarePropertyRunLoop : UInt32 = 1919839344U
+pub let kAudioHardwarePropertyRunLoop : UInt = 1919839344U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertydeviceforuid
-pub let kAudioHardwarePropertyDeviceForUID : UInt32 = 1685416292U
+pub let kAudioHardwarePropertyDeviceForUID : UInt = 1685416292U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertypluginforbundleid
-pub let kAudioHardwarePropertyPlugInForBundleID : UInt32 = 1885954665U
+pub let kAudioHardwarePropertyPlugInForBundleID : UInt = 1885954665U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertyprocessismaster
-pub let kAudioHardwarePropertyProcessIsMaster : UInt32 = 1835103092U
+pub let kAudioHardwarePropertyProcessIsMaster : UInt = 1835103092U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertybootchimevolumescalar
-pub let kAudioHardwarePropertyBootChimeVolumeScalar : UInt32 = 1650620019U
+pub let kAudioHardwarePropertyBootChimeVolumeScalar : UInt = 1650620019U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertybootchimevolumedecibels
-pub let kAudioHardwarePropertyBootChimeVolumeDecibels : UInt32 = 1650620004U
+pub let kAudioHardwarePropertyBootChimeVolumeDecibels : UInt = 1650620004U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertybootchimevolumerangedecibels
-pub let kAudioHardwarePropertyBootChimeVolumeRangeDecibels : UInt32 = 1650615331U
+pub let kAudioHardwarePropertyBootChimeVolumeRangeDecibels : UInt = 1650615331U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertybootchimevolumescalartodecibels
-pub let kAudioHardwarePropertyBootChimeVolumeScalarToDecibels : UInt32 = 1651913316U
+pub let kAudioHardwarePropertyBootChimeVolumeScalarToDecibels : UInt = 1651913316U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertybootchimevolumedecibelstoscalar
-pub let kAudioHardwarePropertyBootChimeVolumeDecibelsToScalar : UInt32 = 1650733686U
+pub let kAudioHardwarePropertyBootChimeVolumeDecibelsToScalar : UInt = 1650733686U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiohardwarepropertybootchimevolumedecibelstoscalartransferfunction
-pub let kAudioHardwarePropertyBootChimeVolumeDecibelsToScalarTransferFunction : UInt32 = 1651930214U
+pub let kAudioHardwarePropertyBootChimeVolumeDecibelsToScalarTransferFunction : UInt = 1651930214U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodeviceunknown
-pub let kAudioDeviceUnknown : UInt32 = 0U
+pub let kAudioDeviceUnknown : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypeautoaggregate
-pub let kAudioDeviceTransportTypeAutoAggregate : UInt32 = 1718055536U
+pub let kAudioDeviceTransportTypeAutoAggregate : UInt = 1718055536U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicetransporttypecontinuitycapture
-pub let kAudioDeviceTransportTypeContinuityCapture : UInt32 = 1667457392U
+pub let kAudioDeviceTransportTypeContinuityCapture : UInt = 1667457392U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyvolumedecibelstoscalartransferfunction
-pub let kAudioDevicePropertyVolumeDecibelsToScalarTransferFunction : UInt32 = 1986229350U
+pub let kAudioDevicePropertyVolumeDecibelsToScalarTransferFunction : UInt = 1986229350U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythruvolumedecibelstoscalartransferfunction
-pub let kAudioDevicePropertyPlayThruVolumeDecibelsToScalarTransferFunction : UInt32 = 1836479590U
+pub let kAudioDevicePropertyPlayThruVolumeDecibelsToScalarTransferFunction : UInt = 1836479590U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydrivershouldownisub
-pub let kAudioDevicePropertyDriverShouldOwniSub : UInt32 = 1769174370U
+pub let kAudioDevicePropertyDriverShouldOwniSub : UInt = 1769174370U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysubvolumedecibelstoscalartransferfunction
-pub let kAudioDevicePropertySubVolumeDecibelsToScalarTransferFunction : UInt32 = 1937142886U
+pub let kAudioDevicePropertySubVolumeDecibelsToScalarTransferFunction : UInt = 1937142886U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydevicename
-pub let kAudioDevicePropertyDeviceName : UInt32 = 1851878757U
+pub let kAudioDevicePropertyDeviceName : UInt = 1851878757U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydevicenamecfstring
-pub let kAudioDevicePropertyDeviceNameCFString : UInt32 = 1819173229U
+pub let kAudioDevicePropertyDeviceNameCFString : UInt = 1819173229U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydevicemanufacturer
-pub let kAudioDevicePropertyDeviceManufacturer : UInt32 = 1835101042U
+pub let kAudioDevicePropertyDeviceManufacturer : UInt = 1835101042U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydevicemanufacturercfstring
-pub let kAudioDevicePropertyDeviceManufacturerCFString : UInt32 = 1819107691U
+pub let kAudioDevicePropertyDeviceManufacturerCFString : UInt = 1819107691U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyregisterbufferlist
-pub let kAudioDevicePropertyRegisterBufferList : UInt32 = 1919055206U
+pub let kAudioDevicePropertyRegisterBufferList : UInt = 1919055206U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertybuffersize
-pub let kAudioDevicePropertyBufferSize : UInt32 = 1651730810U
+pub let kAudioDevicePropertyBufferSize : UInt = 1651730810U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertybuffersizerange
-pub let kAudioDevicePropertyBufferSizeRange : UInt32 = 1651735075U
+pub let kAudioDevicePropertyBufferSizeRange : UInt = 1651735075U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelname
-pub let kAudioDevicePropertyChannelName : UInt32 = 1667788397U
+pub let kAudioDevicePropertyChannelName : UInt = 1667788397U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelnamecfstring
-pub let kAudioDevicePropertyChannelNameCFString : UInt32 = 1818454126U
+pub let kAudioDevicePropertyChannelNameCFString : UInt = 1818454126U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelcategoryname
-pub let kAudioDevicePropertyChannelCategoryName : UInt32 = 1667460717U
+pub let kAudioDevicePropertyChannelCategoryName : UInt = 1667460717U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelcategorynamecfstring
-pub let kAudioDevicePropertyChannelCategoryNameCFString : UInt32 = 1818452846U
+pub let kAudioDevicePropertyChannelCategoryNameCFString : UInt = 1818452846U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelnumbername
-pub let kAudioDevicePropertyChannelNumberName : UInt32 = 1668181613U
+pub let kAudioDevicePropertyChannelNumberName : UInt = 1668181613U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelnumbernamecfstring
-pub let kAudioDevicePropertyChannelNumberNameCFString : UInt32 = 1818455662U
+pub let kAudioDevicePropertyChannelNumberNameCFString : UInt = 1818455662U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertysupportsmixing
-pub let kAudioDevicePropertySupportsMixing : UInt32 = 1835628607U
+pub let kAudioDevicePropertySupportsMixing : UInt = 1835628607U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertystreamformat
-pub let kAudioDevicePropertyStreamFormat : UInt32 = 1936092532U
+pub let kAudioDevicePropertyStreamFormat : UInt = 1936092532U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertystreamformats
-pub let kAudioDevicePropertyStreamFormats : UInt32 = 1936092451U
+pub let kAudioDevicePropertyStreamFormats : UInt = 1936092451U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertystreamformatsupported
-pub let kAudioDevicePropertyStreamFormatSupported : UInt32 = 1936092479U
+pub let kAudioDevicePropertyStreamFormatSupported : UInt = 1936092479U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertystreamformatmatch
-pub let kAudioDevicePropertyStreamFormatMatch : UInt32 = 1936092525U
+pub let kAudioDevicePropertyStreamFormatMatch : UInt = 1936092525U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertydatasourcenameforid
-pub let kAudioDevicePropertyDataSourceNameForID : UInt32 = 1936941934U
+pub let kAudioDevicePropertyDataSourceNameForID : UInt = 1936941934U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyclocksourcenameforid
-pub let kAudioDevicePropertyClockSourceNameForID : UInt32 = 1668506478U
+pub let kAudioDevicePropertyClockSourceNameForID : UInt = 1668506478U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyplaythrudestinationnameforid
-pub let kAudioDevicePropertyPlayThruDestinationNameForID : UInt32 = 1835295854U
+pub let kAudioDevicePropertyPlayThruDestinationNameForID : UInt = 1835295854U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertychannelnominallinelevelnameforid
-pub let kAudioDevicePropertyChannelNominalLineLevelNameForID : UInt32 = 1668181110U
+pub let kAudioDevicePropertyChannelNominalLineLevelNameForID : UInt = 1668181110U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyhighpassfiltersettingnameforid
-pub let kAudioDevicePropertyHighPassFilterSettingNameForID : UInt32 = 1667787120U
+pub let kAudioDevicePropertyHighPassFilterSettingNameForID : UInt = 1667787120U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioaggregatedevicepropertymastersubdevice
-pub let kAudioAggregateDevicePropertyMasterSubDevice : UInt32 = 1634562932U
+pub let kAudioAggregateDevicePropertyMasterSubDevice : UInt = 1634562932U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreamunknown
-pub let kAudioStreamUnknown : UInt32 = 0U
+pub let kAudioStreamUnknown : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyowningdevice
-pub let kAudioStreamPropertyOwningDevice : UInt32 = 1937007734U
+pub let kAudioStreamPropertyOwningDevice : UInt = 1937007734U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyphysicalformats
-pub let kAudioStreamPropertyPhysicalFormats : UInt32 = 1885762595U
+pub let kAudioStreamPropertyPhysicalFormats : UInt = 1885762595U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyphysicalformatsupported
-pub let kAudioStreamPropertyPhysicalFormatSupported : UInt32 = 1885762623U
+pub let kAudioStreamPropertyPhysicalFormatSupported : UInt = 1885762623U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiostreampropertyphysicalformatmatch
-pub let kAudioStreamPropertyPhysicalFormatMatch : UInt32 = 1885762669U
+pub let kAudioStreamPropertyPhysicalFormatMatch : UInt = 1885762669U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiobootchimevolumecontrolclassid
-pub let kAudioBootChimeVolumeControlClassID : UInt32 = 1886544237U
+pub let kAudioBootChimeVolumeControlClassID : UInt = 1886544237U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiocontrolpropertyvariant
-pub let kAudioControlPropertyVariant : UInt32 = 1668702578U
+pub let kAudioControlPropertyVariant : UInt = 1668702578U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioclocksourcecontrolpropertyitemkind
-pub let kAudioClockSourceControlPropertyItemKind : UInt32 = 1668049771U
+pub let kAudioClockSourceControlPropertyItemKind : UInt = 1668049771U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpluginobject
-pub let kAudioObjectPlugInObject : UInt32 = 1U
+pub let kAudioObjectPlugInObject : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioserverpluginhostclientid
-pub let kAudioServerPlugInHostClientID : UInt32 = 0U
+pub let kAudioServerPlugInHostClientID : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioserverplugincustompropertydatatypenone
-pub let kAudioServerPlugInCustomPropertyDataTypeNone : UInt32 = 0U
+pub let kAudioServerPlugInCustomPropertyDataTypeNone : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioserverplugincustompropertydatatypecfstring
-pub let kAudioServerPlugInCustomPropertyDataTypeCFString : UInt32 = 1667658612U
+pub let kAudioServerPlugInCustomPropertyDataTypeCFString : UInt = 1667658612U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioserverplugincustompropertydatatypecfpropertylist
-pub let kAudioServerPlugInCustomPropertyDataTypeCFPropertyList : UInt32 = 1886155636U
+pub let kAudioServerPlugInCustomPropertyDataTypeCFPropertyList : UInt = 1886155636U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationthread
@@ -2073,9 +1973,8 @@ pub fn AudioServerPlugInIOOperation::thread() -> AudioServerPlugInIOOperation {
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationThread)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::thread()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationThread : UInt32 = 1953002084U
+pub let kAudioServerPlugInIOOperationThread : UInt = 1953002084U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationcycle
@@ -2083,9 +1982,8 @@ pub fn AudioServerPlugInIOOperation::cycle() -> AudioServerPlugInIOOperation {
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationCycle)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::cycle()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationCycle : UInt32 = 1668899692U
+pub let kAudioServerPlugInIOOperationCycle : UInt = 1668899692U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationreadinput
@@ -2093,9 +1991,8 @@ pub fn AudioServerPlugInIOOperation::read_input() -> AudioServerPlugInIOOperatio
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationReadInput)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::read_input()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationReadInput : UInt32 = 1919246692U
+pub let kAudioServerPlugInIOOperationReadInput : UInt = 1919246692U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationconvertinput
@@ -2103,9 +2000,8 @@ pub fn AudioServerPlugInIOOperation::convert_input() -> AudioServerPlugInIOOpera
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationConvertInput)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::convert_input()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationConvertInput : UInt32 = 1667853936U
+pub let kAudioServerPlugInIOOperationConvertInput : UInt = 1667853936U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationprocessinput
@@ -2113,9 +2009,8 @@ pub fn AudioServerPlugInIOOperation::process_input() -> AudioServerPlugInIOOpera
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationProcessInput)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::process_input()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationProcessInput : UInt32 = 1885957744U
+pub let kAudioServerPlugInIOOperationProcessInput : UInt = 1885957744U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationprocessoutput
@@ -2123,9 +2018,8 @@ pub fn AudioServerPlugInIOOperation::process_output() -> AudioServerPlugInIOOper
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationProcessOutput)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::process_output()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationProcessOutput : UInt32 = 1886352756U
+pub let kAudioServerPlugInIOOperationProcessOutput : UInt = 1886352756U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationmixoutput
@@ -2133,9 +2027,8 @@ pub fn AudioServerPlugInIOOperation::mix_output() -> AudioServerPlugInIOOperatio
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationMixOutput)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::mix_output()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationMixOutput : UInt32 = 1835628655U
+pub let kAudioServerPlugInIOOperationMixOutput : UInt = 1835628655U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationprocessmix
@@ -2143,9 +2036,8 @@ pub fn AudioServerPlugInIOOperation::process_mix() -> AudioServerPlugInIOOperati
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationProcessMix)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::process_mix()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationProcessMix : UInt32 = 1886218616U
+pub let kAudioServerPlugInIOOperationProcessMix : UInt = 1886218616U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationconvertmix
@@ -2153,9 +2045,8 @@ pub fn AudioServerPlugInIOOperation::convert_mix() -> AudioServerPlugInIOOperati
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationConvertMix)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::convert_mix()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationConvertMix : UInt32 = 1668114808U
+pub let kAudioServerPlugInIOOperationConvertMix : UInt = 1668114808U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioserverpluginiooperation/kaudioserverpluginiooperationwritemix
@@ -2163,17 +2054,16 @@ pub fn AudioServerPlugInIOOperation::write_mix() -> AudioServerPlugInIOOperation
   AudioServerPlugInIOOperation(kAudioServerPlugInIOOperationWriteMix)
 }
 
-///|
 /// Raw value of `AudioServerPlugInIOOperation::write_mix()` (usable as a `match` pattern on `.0`).
-pub let kAudioServerPlugInIOOperationWriteMix : UInt32 = 1919513701U
+pub let kAudioServerPlugInIOOperationWriteMix : UInt = 1919513701U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudioobjectpropertycustompropertyinfolist
-pub let kAudioObjectPropertyCustomPropertyInfoList : UInt32 = 1668641652U
+pub let kAudioObjectPropertyCustomPropertyInfoList : UInt = 1668641652U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiopluginpropertyresourcebundle
-pub let kAudioPlugInPropertyResourceBundle : UInt32 = 1920168547U
+pub let kAudioPlugInPropertyResourceBundle : UInt = 1920168547U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceclockalgorithmselector/kaudiodeviceclockalgorithmraw
@@ -2181,9 +2071,8 @@ pub fn AudioDeviceClockAlgorithmSelector::raw() -> AudioDeviceClockAlgorithmSele
   AudioDeviceClockAlgorithmSelector(kAudioDeviceClockAlgorithmRaw)
 }
 
-///|
 /// Raw value of `AudioDeviceClockAlgorithmSelector::raw()` (usable as a `match` pattern on `.0`).
-pub let kAudioDeviceClockAlgorithmRaw : UInt32 = 1918990199U
+pub let kAudioDeviceClockAlgorithmRaw : UInt = 1918990199U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceclockalgorithmselector/kaudiodeviceclockalgorithmsimpleiir
@@ -2191,38 +2080,33 @@ pub fn AudioDeviceClockAlgorithmSelector::simple_iir() -> AudioDeviceClockAlgori
   AudioDeviceClockAlgorithmSelector(kAudioDeviceClockAlgorithmSimpleIIR)
 }
 
-///|
 /// Raw value of `AudioDeviceClockAlgorithmSelector::simple_iir()` (usable as a `match` pattern on `.0`).
-pub let kAudioDeviceClockAlgorithmSimpleIIR : UInt32 = 1768518246U
+pub let kAudioDeviceClockAlgorithmSimpleIIR : UInt = 1768518246U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceclockalgorithmselector/kaudiodeviceclockalgorithm12ptmovingwindowaverage
 pub fn AudioDeviceClockAlgorithmSelector::algorithm12_pt_moving_window_average() -> AudioDeviceClockAlgorithmSelector {
-  AudioDeviceClockAlgorithmSelector(
-    kAudioDeviceClockAlgorithm12PtMovingWindowAverage,
-  )
+  AudioDeviceClockAlgorithmSelector(kAudioDeviceClockAlgorithm12PtMovingWindowAverage)
 }
 
-///|
 /// Raw value of `AudioDeviceClockAlgorithmSelector::algorithm12_pt_moving_window_average()` (usable as a `match` pattern on `.0`).
-pub let kAudioDeviceClockAlgorithm12PtMovingWindowAverage : UInt32 = 1835103847U
+pub let kAudioDeviceClockAlgorithm12PtMovingWindowAverage : UInt = 1835103847U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyzerotimestampperiod
-pub let kAudioDevicePropertyZeroTimeStampPeriod : UInt32 = 1919512167U
+pub let kAudioDevicePropertyZeroTimeStampPeriod : UInt = 1919512167U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyclockalgorithm
-pub let kAudioDevicePropertyClockAlgorithm : UInt32 = 1668050795U
+pub let kAudioDevicePropertyClockAlgorithm : UInt = 1668050795U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreaudio/kaudiodevicepropertyclockisstable
-pub let kAudioDevicePropertyClockIsStable : UInt32 = 1668510818U
+pub let kAudioDevicePropertyClockIsStable : UInt = 1668510818U
 
 ///|
 extern "C" fn objc2_ffi_audio_object_show(in_object_id : Int32) -> Unit = "objc2_AudioObjectShow"
 
-///|
 /// Prints to standard out a textural description of the AudioObject.
 ///
 /// Parameters:
@@ -2230,22 +2114,14 @@ extern "C" fn objc2_ffi_audio_object_show(in_object_id : Int32) -> Unit = "objc2
 ///   The AudioObject to show.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectshow(_:)
-pub fn audio_object_show(
-  in_object_id : UInt32,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn audio_object_show(in_object_id : UInt) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("audio_object_show", b"AudioObjectShow")
   objc2_ffi_audio_object_show(in_object_id.reinterpret_as_int())
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_object_has_property(
-  in_object_id : Int32,
-  in_address_f0 : Int32,
-  in_address_f1 : Int32,
-  in_address_f2 : Int32,
-) -> Bool = "objc2_AudioObjectHasProperty"
+extern "C" fn objc2_ffi_audio_object_has_property(in_object_id : Int32, in_address_f0 : Int32, in_address_f1 : Int32, in_address_f2 : Int32) -> Bool = "objc2_AudioObjectHasProperty"
 
-///|
 /// Queries an AudioObject about whether or not it has the given property.
 ///
 /// Parameters:
@@ -2257,30 +2133,14 @@ extern "C" fn objc2_ffi_audio_object_has_property(
 /// Returns: A Boolean indicating whether or not the AudioObject has the given property.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjecthasproperty(_:_:)
-pub fn audio_object_has_property(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_object_has_property", b"AudioObjectHasProperty",
-  )
-  objc2_ffi_audio_object_has_property(
-    in_object_id.reinterpret_as_int(),
-    in_address.0.reinterpret_as_int(),
-    in_address.1.reinterpret_as_int(),
-    in_address.2.reinterpret_as_int(),
-  )
+pub fn audio_object_has_property(in_object_id : UInt, in_address : (UInt, UInt, UInt)) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_object_has_property", b"AudioObjectHasProperty")
+  objc2_ffi_audio_object_has_property(in_object_id.reinterpret_as_int(), in_address.0.reinterpret_as_int(), in_address.1.reinterpret_as_int(), in_address.2.reinterpret_as_int())
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_object_is_property_settable(
-  in_object_id : Int32,
-  in_address_f0 : Int32,
-  in_address_f1 : Int32,
-  in_address_f2 : Int32,
-) -> Int32 = "objc2_AudioObjectIsPropertySettable"
+extern "C" fn objc2_ffi_audio_object_is_property_settable(in_object_id : Int32, in_address_f0 : Int32, in_address_f1 : Int32, in_address_f2 : Int32) -> Int32 = "objc2_AudioObjectIsPropertySettable"
 
-///|
 /// Queries an AudioObject about whether or not the given property can be set using
 ///                 AudioObjectSetPropertyData.
 ///
@@ -2295,19 +2155,9 @@ extern "C" fn objc2_ffi_audio_object_is_property_settable(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectispropertysettable(_:_:_:)
-pub fn audio_object_is_property_settable_status(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_object_is_property_settable_status", b"AudioObjectIsPropertySettable",
-  )
-  let objc2_r = objc2_ffi_audio_object_is_property_settable(
-    in_object_id.reinterpret_as_int(),
-    in_address.0.reinterpret_as_int(),
-    in_address.1.reinterpret_as_int(),
-    in_address.2.reinterpret_as_int(),
-  )
+pub fn audio_object_is_property_settable_status(in_object_id : UInt, in_address : (UInt, UInt, UInt)) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_object_is_property_settable_status", b"AudioObjectIsPropertySettable")
+  let objc2_r = objc2_ffi_audio_object_is_property_settable(in_object_id.reinterpret_as_int(), in_address.0.reinterpret_as_int(), in_address.1.reinterpret_as_int(), in_address.2.reinterpret_as_int())
   (objc2_r, @Objc2Runtime.lane_bool(0))
 }
 
@@ -2328,33 +2178,17 @@ pub fn audio_object_is_property_settable_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectispropertysettable(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_object_is_property_settable_status` returns the raw code first.
-pub fn audio_object_is_property_settable(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-) -> Bool raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_is_property_settable", b"AudioObjectIsPropertySettable",
-  )
-  let (objc2_s, objc2_r0) = audio_object_is_property_settable_status(
-    in_object_id, in_address,
-  )
+pub fn audio_object_is_property_settable(in_object_id : UInt, in_address : (UInt, UInt, UInt)) -> Bool raise {
+  @Objc2Runtime.require_symbol("audio_object_is_property_settable", b"AudioObjectIsPropertySettable")
+  let (objc2_s, objc2_r0) = audio_object_is_property_settable_status(in_object_id, in_address)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
 #borrow(in_qualifier_data, out_data_size)
-extern "C" fn objc2_ffi_audio_object_get_property_data_size(
-  in_object_id : Int32,
-  in_address_f0 : Int32,
-  in_address_f1 : Int32,
-  in_address_f2 : Int32,
-  in_qualifier_data_size : Int32,
-  in_qualifier_data : Bytes,
-  out_data_size : Bytes,
-) -> Int32 = "objc2_AudioObjectGetPropertyDataSize"
+extern "C" fn objc2_ffi_audio_object_get_property_data_size(in_object_id : Int32, in_address_f0 : Int32, in_address_f1 : Int32, in_address_f2 : Int32, in_qualifier_data_size : Int32, in_qualifier_data : Bytes, out_data_size : Bytes) -> Int32 = "objc2_AudioObjectGetPropertyDataSize"
 
-///|
 /// Queries an AudioObject to find the size of the data for the given property.
 ///
 /// Parameters:
@@ -2376,27 +2210,11 @@ extern "C" fn objc2_ffi_audio_object_get_property_data_size(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectgetpropertydatasize(_:_:_:_:_:)
-pub fn audio_object_get_property_data_size_status(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_qualifier_data_size : UInt32,
-  in_qualifier_data : Bytes,
-  out_data_size : Ref[UInt32],
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_object_get_property_data_size_status", b"AudioObjectGetPropertyDataSize",
-  )
+pub fn audio_object_get_property_data_size_status(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_qualifier_data_size : UInt, in_qualifier_data : Bytes, out_data_size : Ref[UInt]) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_object_get_property_data_size_status", b"AudioObjectGetPropertyDataSize")
   let objc2_out_data_size_buf = @Objc2Runtime.ref_u32_buf(out_data_size)
   defer @Objc2Runtime.ref_u32_back(objc2_out_data_size_buf, out_data_size)
-  objc2_ffi_audio_object_get_property_data_size(
-    in_object_id.reinterpret_as_int(),
-    in_address.0.reinterpret_as_int(),
-    in_address.1.reinterpret_as_int(),
-    in_address.2.reinterpret_as_int(),
-    in_qualifier_data_size.reinterpret_as_int(),
-    in_qualifier_data,
-    objc2_out_data_size_buf,
-  )
+  objc2_ffi_audio_object_get_property_data_size(in_object_id.reinterpret_as_int(), in_address.0.reinterpret_as_int(), in_address.1.reinterpret_as_int(), in_address.2.reinterpret_as_int(), in_qualifier_data_size.reinterpret_as_int(), in_qualifier_data, objc2_out_data_size_buf)
 }
 
 ///|
@@ -2423,38 +2241,15 @@ pub fn audio_object_get_property_data_size_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectgetpropertydatasize(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_object_get_property_data_size_status` returns the raw code.
-pub fn audio_object_get_property_data_size(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_qualifier_data_size : UInt32,
-  in_qualifier_data : Bytes,
-  out_data_size : Ref[UInt32],
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_get_property_data_size", b"AudioObjectGetPropertyDataSize",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_object_get_property_data_size_status(
-      in_object_id, in_address, in_qualifier_data_size, in_qualifier_data, out_data_size,
-    ),
-  )
+pub fn audio_object_get_property_data_size(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_qualifier_data_size : UInt, in_qualifier_data : Bytes, out_data_size : Ref[UInt]) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_object_get_property_data_size", b"AudioObjectGetPropertyDataSize")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_object_get_property_data_size_status(in_object_id, in_address, in_qualifier_data_size, in_qualifier_data, out_data_size))
 }
 
 ///|
 #borrow(in_qualifier_data, io_data_size, out_data)
-extern "C" fn objc2_ffi_audio_object_get_property_data(
-  in_object_id : Int32,
-  in_address_f0 : Int32,
-  in_address_f1 : Int32,
-  in_address_f2 : Int32,
-  in_qualifier_data_size : Int32,
-  in_qualifier_data : Bytes,
-  io_data_size : Bytes,
-  out_data : Bytes,
-) -> Int32 = "objc2_AudioObjectGetPropertyData"
+extern "C" fn objc2_ffi_audio_object_get_property_data(in_object_id : Int32, in_address_f0 : Int32, in_address_f1 : Int32, in_address_f2 : Int32, in_qualifier_data_size : Int32, in_qualifier_data : Bytes, io_data_size : Bytes, out_data : Bytes) -> Int32 = "objc2_AudioObjectGetPropertyData"
 
-///|
 /// Queries an AudioObject to get the data of the given property and places it in
 ///                 the provided buffer.
 ///
@@ -2481,29 +2276,11 @@ extern "C" fn objc2_ffi_audio_object_get_property_data(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectgetpropertydata(_:_:_:_:_:_:)
-pub fn audio_object_get_property_data_status(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_qualifier_data_size : UInt32,
-  in_qualifier_data : Bytes,
-  io_data_size : Ref[UInt32],
-  out_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_object_get_property_data_status", b"AudioObjectGetPropertyData",
-  )
+pub fn audio_object_get_property_data_status(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_qualifier_data_size : UInt, in_qualifier_data : Bytes, io_data_size : Ref[UInt], out_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_object_get_property_data_status", b"AudioObjectGetPropertyData")
   let objc2_io_data_size_buf = @Objc2Runtime.ref_u32_buf(io_data_size)
   defer @Objc2Runtime.ref_u32_back(objc2_io_data_size_buf, io_data_size)
-  objc2_ffi_audio_object_get_property_data(
-    in_object_id.reinterpret_as_int(),
-    in_address.0.reinterpret_as_int(),
-    in_address.1.reinterpret_as_int(),
-    in_address.2.reinterpret_as_int(),
-    in_qualifier_data_size.reinterpret_as_int(),
-    in_qualifier_data,
-    objc2_io_data_size_buf,
-    out_data,
-  )
+  objc2_ffi_audio_object_get_property_data(in_object_id.reinterpret_as_int(), in_address.0.reinterpret_as_int(), in_address.1.reinterpret_as_int(), in_address.2.reinterpret_as_int(), in_qualifier_data_size.reinterpret_as_int(), in_qualifier_data, objc2_io_data_size_buf, out_data)
 }
 
 ///|
@@ -2535,40 +2312,15 @@ pub fn audio_object_get_property_data_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectgetpropertydata(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_object_get_property_data_status` returns the raw code.
-pub fn audio_object_get_property_data(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_qualifier_data_size : UInt32,
-  in_qualifier_data : Bytes,
-  io_data_size : Ref[UInt32],
-  out_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_get_property_data", b"AudioObjectGetPropertyData",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_object_get_property_data_status(
-      in_object_id, in_address, in_qualifier_data_size, in_qualifier_data, io_data_size,
-      out_data,
-    ),
-  )
+pub fn audio_object_get_property_data(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_qualifier_data_size : UInt, in_qualifier_data : Bytes, io_data_size : Ref[UInt], out_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_object_get_property_data", b"AudioObjectGetPropertyData")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_object_get_property_data_status(in_object_id, in_address, in_qualifier_data_size, in_qualifier_data, io_data_size, out_data))
 }
 
 ///|
 #borrow(in_qualifier_data, in_data)
-extern "C" fn objc2_ffi_audio_object_set_property_data(
-  in_object_id : Int32,
-  in_address_f0 : Int32,
-  in_address_f1 : Int32,
-  in_address_f2 : Int32,
-  in_qualifier_data_size : Int32,
-  in_qualifier_data : Bytes,
-  in_data_size : Int32,
-  in_data : Bytes,
-) -> Int32 = "objc2_AudioObjectSetPropertyData"
+extern "C" fn objc2_ffi_audio_object_set_property_data(in_object_id : Int32, in_address_f0 : Int32, in_address_f1 : Int32, in_address_f2 : Int32, in_qualifier_data_size : Int32, in_qualifier_data : Bytes, in_data_size : Int32, in_data : Bytes) -> Int32 = "objc2_AudioObjectSetPropertyData"
 
-///|
 /// Tells an AudioObject to change the value of the given property using the
 ///                 provided data.
 ///
@@ -2597,27 +2349,9 @@ extern "C" fn objc2_ffi_audio_object_set_property_data(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectsetpropertydata(_:_:_:_:_:_:)
-pub fn audio_object_set_property_data_status(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_qualifier_data_size : UInt32,
-  in_qualifier_data : Bytes,
-  in_data_size : UInt32,
-  in_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_object_set_property_data_status", b"AudioObjectSetPropertyData",
-  )
-  objc2_ffi_audio_object_set_property_data(
-    in_object_id.reinterpret_as_int(),
-    in_address.0.reinterpret_as_int(),
-    in_address.1.reinterpret_as_int(),
-    in_address.2.reinterpret_as_int(),
-    in_qualifier_data_size.reinterpret_as_int(),
-    in_qualifier_data,
-    in_data_size.reinterpret_as_int(),
-    in_data,
-  )
+pub fn audio_object_set_property_data_status(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_qualifier_data_size : UInt, in_qualifier_data : Bytes, in_data_size : UInt, in_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_object_set_property_data_status", b"AudioObjectSetPropertyData")
+  objc2_ffi_audio_object_set_property_data(in_object_id.reinterpret_as_int(), in_address.0.reinterpret_as_int(), in_address.1.reinterpret_as_int(), in_address.2.reinterpret_as_int(), in_qualifier_data_size.reinterpret_as_int(), in_qualifier_data, in_data_size.reinterpret_as_int(), in_data)
 }
 
 ///|
@@ -2651,38 +2385,15 @@ pub fn audio_object_set_property_data_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectsetpropertydata(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_object_set_property_data_status` returns the raw code.
-pub fn audio_object_set_property_data(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_qualifier_data_size : UInt32,
-  in_qualifier_data : Bytes,
-  in_data_size : UInt32,
-  in_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_set_property_data", b"AudioObjectSetPropertyData",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_object_set_property_data_status(
-      in_object_id, in_address, in_qualifier_data_size, in_qualifier_data, in_data_size,
-      in_data,
-    ),
-  )
+pub fn audio_object_set_property_data(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_qualifier_data_size : UInt, in_qualifier_data : Bytes, in_data_size : UInt, in_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_object_set_property_data", b"AudioObjectSetPropertyData")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_object_set_property_data_status(in_object_id, in_address, in_qualifier_data_size, in_qualifier_data, in_data_size, in_data))
 }
 
 ///|
 #borrow(in_listener, in_client_data)
-extern "C" fn objc2_ffi_audio_object_add_property_listener(
-  in_object_id : Int32,
-  in_address_f0 : Int32,
-  in_address_f1 : Int32,
-  in_address_f2 : Int32,
-  in_listener : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 = "objc2_AudioObjectAddPropertyListener"
+extern "C" fn objc2_ffi_audio_object_add_property_listener(in_object_id : Int32, in_address_f0 : Int32, in_address_f1 : Int32, in_address_f2 : Int32, in_listener : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 = "objc2_AudioObjectAddPropertyListener"
 
-///|
 /// Registers the given AudioObjectPropertyListenerProc to receive notifications
 ///                 when the given properties change.
 ///
@@ -2700,23 +2411,9 @@ extern "C" fn objc2_ffi_audio_object_add_property_listener(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectaddpropertylistener(_:_:_:_:)
-pub fn audio_object_add_property_listener_status(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_listener : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_object_add_property_listener_status", b"AudioObjectAddPropertyListener",
-  )
-  objc2_ffi_audio_object_add_property_listener(
-    in_object_id.reinterpret_as_int(),
-    in_address.0.reinterpret_as_int(),
-    in_address.1.reinterpret_as_int(),
-    in_address.2.reinterpret_as_int(),
-    in_listener,
-    in_client_data,
-  )
+pub fn audio_object_add_property_listener_status(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_listener : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_object_add_property_listener_status", b"AudioObjectAddPropertyListener")
+  objc2_ffi_audio_object_add_property_listener(in_object_id.reinterpret_as_int(), in_address.0.reinterpret_as_int(), in_address.1.reinterpret_as_int(), in_address.2.reinterpret_as_int(), in_listener, in_client_data)
 }
 
 ///|
@@ -2739,35 +2436,15 @@ pub fn audio_object_add_property_listener_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectaddpropertylistener(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_object_add_property_listener_status` returns the raw code.
-pub fn audio_object_add_property_listener(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_listener : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_add_property_listener", b"AudioObjectAddPropertyListener",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_object_add_property_listener_status(
-      in_object_id, in_address, in_listener, in_client_data,
-    ),
-  )
+pub fn audio_object_add_property_listener(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_listener : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_object_add_property_listener", b"AudioObjectAddPropertyListener")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_object_add_property_listener_status(in_object_id, in_address, in_listener, in_client_data))
 }
 
 ///|
 #borrow(in_listener, in_client_data)
-extern "C" fn objc2_ffi_audio_object_remove_property_listener(
-  in_object_id : Int32,
-  in_address_f0 : Int32,
-  in_address_f1 : Int32,
-  in_address_f2 : Int32,
-  in_listener : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 = "objc2_AudioObjectRemovePropertyListener"
+extern "C" fn objc2_ffi_audio_object_remove_property_listener(in_object_id : Int32, in_address_f0 : Int32, in_address_f1 : Int32, in_address_f2 : Int32, in_listener : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 = "objc2_AudioObjectRemovePropertyListener"
 
-///|
 /// Unregisters the given AudioObjectPropertyListenerProc from receiving
 ///                 notifications when the given properties change.
 ///
@@ -2785,23 +2462,9 @@ extern "C" fn objc2_ffi_audio_object_remove_property_listener(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectremovepropertylistener(_:_:_:_:)
-pub fn audio_object_remove_property_listener_status(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_listener : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_object_remove_property_listener_status", b"AudioObjectRemovePropertyListener",
-  )
-  objc2_ffi_audio_object_remove_property_listener(
-    in_object_id.reinterpret_as_int(),
-    in_address.0.reinterpret_as_int(),
-    in_address.1.reinterpret_as_int(),
-    in_address.2.reinterpret_as_int(),
-    in_listener,
-    in_client_data,
-  )
+pub fn audio_object_remove_property_listener_status(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_listener : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_object_remove_property_listener_status", b"AudioObjectRemovePropertyListener")
+  objc2_ffi_audio_object_remove_property_listener(in_object_id.reinterpret_as_int(), in_address.0.reinterpret_as_int(), in_address.1.reinterpret_as_int(), in_address.2.reinterpret_as_int(), in_listener, in_client_data)
 }
 
 ///|
@@ -2824,21 +2487,9 @@ pub fn audio_object_remove_property_listener_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectremovepropertylistener(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_object_remove_property_listener_status` returns the raw code.
-pub fn audio_object_remove_property_listener(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_listener : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_remove_property_listener", b"AudioObjectRemovePropertyListener",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_object_remove_property_listener_status(
-      in_object_id, in_address, in_listener, in_client_data,
-    ),
-  )
+pub fn audio_object_remove_property_listener(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_listener : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_object_remove_property_listener", b"AudioObjectRemovePropertyListener")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_object_remove_property_listener_status(in_object_id, in_address, in_listener, in_client_data))
 }
 
 ///|
@@ -2867,54 +2518,20 @@ pub fn audio_object_remove_property_listener(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectaddpropertylistenerblock(_:_:_:_:)
-pub fn audio_object_add_property_listener_block(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_listener : (UInt32, @Objc2Runtime.Ptr) -> Unit,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_add_property_listener_block", b"AudioObjectAddPropertyListenerBlock",
-  )
-  audio_object_add_property_listener_block_raw(
-    in_object_id,
-    in_address,
-    in_dispatch_queue,
-    objc2_blk_v_of_u32_ptr(in_listener).unwrap(),
-  )
+pub fn audio_object_add_property_listener_block(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_dispatch_queue : @Dispatch.DispatchQueue?, in_listener : (UInt, @Objc2Runtime.Ptr) -> Unit) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_object_add_property_listener_block", b"AudioObjectAddPropertyListenerBlock")
+  audio_object_add_property_listener_block_raw(in_object_id, in_address, in_dispatch_queue, objc2_blk_v_of_u32_ptr(in_listener).unwrap())
 }
 
 ///|
 #borrow(in_dispatch_queue, in_listener)
-extern "C" fn objc2_ffi_audio_object_add_property_listener_block(
-  in_object_id : Int32,
-  in_address_f0 : Int32,
-  in_address_f1 : Int32,
-  in_address_f2 : Int32,
-  in_dispatch_queue : Object,
-  in_listener : @Objc2Runtime.Block,
-) -> Int32 = "objc2_AudioObjectAddPropertyListenerBlock"
+extern "C" fn objc2_ffi_audio_object_add_property_listener_block(in_object_id : Int32, in_address_f0 : Int32, in_address_f1 : Int32, in_address_f2 : Int32, in_dispatch_queue : Object, in_listener : @Objc2Runtime.Block) -> Int32 = "objc2_AudioObjectAddPropertyListenerBlock"
 
-///|
 /// Raw form of `audio_object_add_property_listener_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn audio_object_add_property_listener_block_raw_status(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_listener : @Objc2Runtime.Block,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_object_add_property_listener_block_raw_status", b"AudioObjectAddPropertyListenerBlock",
-  )
-  objc2_ffi_audio_object_add_property_listener_block(
-    in_object_id.reinterpret_as_int(),
-    in_address.0.reinterpret_as_int(),
-    in_address.1.reinterpret_as_int(),
-    in_address.2.reinterpret_as_int(),
-    @Objc2Runtime.object_or_none(in_dispatch_queue.map(fn(x) { x.as_object() })),
-    in_listener,
-  )
+pub fn audio_object_add_property_listener_block_raw_status(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_dispatch_queue : @Dispatch.DispatchQueue?, in_listener : @Objc2Runtime.Block) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_object_add_property_listener_block_raw_status", b"AudioObjectAddPropertyListenerBlock")
+  objc2_ffi_audio_object_add_property_listener_block(in_object_id.reinterpret_as_int(), in_address.0.reinterpret_as_int(), in_address.1.reinterpret_as_int(), in_address.2.reinterpret_as_int(), @Objc2Runtime.object_or_none(in_dispatch_queue.map(fn(x) { x.as_object() })), in_listener)
 }
 
 ///|
@@ -2922,21 +2539,9 @@ pub fn audio_object_add_property_listener_block_raw_status(
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_object_add_property_listener_block_raw_status` returns the raw code.
-pub fn audio_object_add_property_listener_block_raw(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_listener : @Objc2Runtime.Block,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_add_property_listener_block_raw", b"AudioObjectAddPropertyListenerBlock",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_object_add_property_listener_block_raw_status(
-      in_object_id, in_address, in_dispatch_queue, in_listener,
-    ),
-  )
+pub fn audio_object_add_property_listener_block_raw(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_dispatch_queue : @Dispatch.DispatchQueue?, in_listener : @Objc2Runtime.Block) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_object_add_property_listener_block_raw", b"AudioObjectAddPropertyListenerBlock")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_object_add_property_listener_block_raw_status(in_object_id, in_address, in_dispatch_queue, in_listener))
 }
 
 ///|
@@ -2957,54 +2562,20 @@ pub fn audio_object_add_property_listener_block_raw(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioobjectremovepropertylistenerblock(_:_:_:_:)
-pub fn audio_object_remove_property_listener_block(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_listener : (UInt32, @Objc2Runtime.Ptr) -> Unit,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_remove_property_listener_block", b"AudioObjectRemovePropertyListenerBlock",
-  )
-  audio_object_remove_property_listener_block_raw(
-    in_object_id,
-    in_address,
-    in_dispatch_queue,
-    objc2_blk_v_of_u32_ptr(in_listener).unwrap(),
-  )
+pub fn audio_object_remove_property_listener_block(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_dispatch_queue : @Dispatch.DispatchQueue?, in_listener : (UInt, @Objc2Runtime.Ptr) -> Unit) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_object_remove_property_listener_block", b"AudioObjectRemovePropertyListenerBlock")
+  audio_object_remove_property_listener_block_raw(in_object_id, in_address, in_dispatch_queue, objc2_blk_v_of_u32_ptr(in_listener).unwrap())
 }
 
 ///|
 #borrow(in_dispatch_queue, in_listener)
-extern "C" fn objc2_ffi_audio_object_remove_property_listener_block(
-  in_object_id : Int32,
-  in_address_f0 : Int32,
-  in_address_f1 : Int32,
-  in_address_f2 : Int32,
-  in_dispatch_queue : Object,
-  in_listener : @Objc2Runtime.Block,
-) -> Int32 = "objc2_AudioObjectRemovePropertyListenerBlock"
+extern "C" fn objc2_ffi_audio_object_remove_property_listener_block(in_object_id : Int32, in_address_f0 : Int32, in_address_f1 : Int32, in_address_f2 : Int32, in_dispatch_queue : Object, in_listener : @Objc2Runtime.Block) -> Int32 = "objc2_AudioObjectRemovePropertyListenerBlock"
 
-///|
 /// Raw form of `audio_object_remove_property_listener_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn audio_object_remove_property_listener_block_raw_status(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_listener : @Objc2Runtime.Block,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_object_remove_property_listener_block_raw_status", b"AudioObjectRemovePropertyListenerBlock",
-  )
-  objc2_ffi_audio_object_remove_property_listener_block(
-    in_object_id.reinterpret_as_int(),
-    in_address.0.reinterpret_as_int(),
-    in_address.1.reinterpret_as_int(),
-    in_address.2.reinterpret_as_int(),
-    @Objc2Runtime.object_or_none(in_dispatch_queue.map(fn(x) { x.as_object() })),
-    in_listener,
-  )
+pub fn audio_object_remove_property_listener_block_raw_status(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_dispatch_queue : @Dispatch.DispatchQueue?, in_listener : @Objc2Runtime.Block) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_object_remove_property_listener_block_raw_status", b"AudioObjectRemovePropertyListenerBlock")
+  objc2_ffi_audio_object_remove_property_listener_block(in_object_id.reinterpret_as_int(), in_address.0.reinterpret_as_int(), in_address.1.reinterpret_as_int(), in_address.2.reinterpret_as_int(), @Objc2Runtime.object_or_none(in_dispatch_queue.map(fn(x) { x.as_object() })), in_listener)
 }
 
 ///|
@@ -3012,21 +2583,9 @@ pub fn audio_object_remove_property_listener_block_raw_status(
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_object_remove_property_listener_block_raw_status` returns the raw code.
-pub fn audio_object_remove_property_listener_block_raw(
-  in_object_id : UInt32,
-  in_address : (UInt32, UInt32, UInt32),
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_listener : @Objc2Runtime.Block,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_object_remove_property_listener_block_raw", b"AudioObjectRemovePropertyListenerBlock",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_object_remove_property_listener_block_raw_status(
-      in_object_id, in_address, in_dispatch_queue, in_listener,
-    ),
-  )
+pub fn audio_object_remove_property_listener_block_raw(in_object_id : UInt, in_address : (UInt, UInt, UInt), in_dispatch_queue : @Dispatch.DispatchQueue?, in_listener : @Objc2Runtime.Block) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_object_remove_property_listener_block_raw", b"AudioObjectRemovePropertyListenerBlock")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_object_remove_property_listener_block_raw_status(in_object_id, in_address, in_dispatch_queue, in_listener))
 }
 
 ///|
@@ -3051,19 +2610,13 @@ pub extern "C" fn audio_hardware_unload_status() -> Int32 = "objc2_AudioHardware
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_unload_status` returns the raw code.
 pub fn audio_hardware_unload() -> Unit raise {
   @Objc2Runtime.require_symbol("audio_hardware_unload", b"AudioHardwareUnload")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_hardware_unload_status(),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_hardware_unload_status())
 }
 
 ///|
 #borrow(in_description)
-extern "C" fn objc2_ffi_audio_hardware_create_aggregate_device(
-  in_description : @CoreFoundation.CFDictionary,
-) -> Int32 = "objc2_AudioHardwareCreateAggregateDevice"
+extern "C" fn objc2_ffi_audio_hardware_create_aggregate_device(in_description : @CoreFoundation.CFDictionary) -> Int32 = "objc2_AudioHardwareCreateAggregateDevice"
 
-///|
 /// This routine creates a new AudioAggregateDevice using the provided description.
 ///
 /// Parameters:
@@ -3076,15 +2629,11 @@ extern "C" fn objc2_ffi_audio_hardware_create_aggregate_device(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwarecreateaggregatedevice(_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] audio_hardware_create_aggregate_device_status(
-  in_description : S,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] audio_hardware_create_aggregate_device_status(in_description : S) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let in_description = in_description.as_cfdictionary()
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_create_aggregate_device_status", b"AudioHardwareCreateAggregateDevice",
-  )
+  @Objc2Runtime.require_symbol("audio_hardware_create_aggregate_device_status", b"AudioHardwareCreateAggregateDevice")
   let objc2_r = objc2_ffi_audio_hardware_create_aggregate_device(in_description)
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -3102,26 +2651,17 @@ pub fn[S : @CoreFoundation.AsCFDictionary] audio_hardware_create_aggregate_devic
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwarecreateaggregatedevice(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_create_aggregate_device_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFDictionary] audio_hardware_create_aggregate_device(
-  in_description : S,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFDictionary] audio_hardware_create_aggregate_device(in_description : S) -> UInt raise {
   let in_description = in_description.as_cfdictionary()
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_create_aggregate_device", b"AudioHardwareCreateAggregateDevice",
-  )
-  let (objc2_s, objc2_r0) = audio_hardware_create_aggregate_device_status(
-    in_description,
-  )
+  @Objc2Runtime.require_symbol("audio_hardware_create_aggregate_device", b"AudioHardwareCreateAggregateDevice")
+  let (objc2_s, objc2_r0) = audio_hardware_create_aggregate_device_status(in_description)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_hardware_destroy_aggregate_device(
-  in_device_id : Int32,
-) -> Int32 = "objc2_AudioHardwareDestroyAggregateDevice"
+extern "C" fn objc2_ffi_audio_hardware_destroy_aggregate_device(in_device_id : Int32) -> Int32 = "objc2_AudioHardwareDestroyAggregateDevice"
 
-///|
 /// This routine destroys the given AudioAggregateDevice.
 ///
 /// The actual destruction of the device is asynchronous and may take place after
@@ -3134,15 +2674,9 @@ extern "C" fn objc2_ffi_audio_hardware_destroy_aggregate_device(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaredestroyaggregatedevice(_:)
-pub fn audio_hardware_destroy_aggregate_device_status(
-  in_device_id : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_destroy_aggregate_device_status", b"AudioHardwareDestroyAggregateDevice",
-  )
-  objc2_ffi_audio_hardware_destroy_aggregate_device(
-    in_device_id.reinterpret_as_int(),
-  )
+pub fn audio_hardware_destroy_aggregate_device_status(in_device_id : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_hardware_destroy_aggregate_device_status", b"AudioHardwareDestroyAggregateDevice")
+  objc2_ffi_audio_hardware_destroy_aggregate_device(in_device_id.reinterpret_as_int())
 }
 
 ///|
@@ -3160,27 +2694,15 @@ pub fn audio_hardware_destroy_aggregate_device_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaredestroyaggregatedevice(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_destroy_aggregate_device_status` returns the raw code.
-pub fn audio_hardware_destroy_aggregate_device(
-  in_device_id : UInt32,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_destroy_aggregate_device", b"AudioHardwareDestroyAggregateDevice",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_hardware_destroy_aggregate_device_status(in_device_id),
-  )
+pub fn audio_hardware_destroy_aggregate_device(in_device_id : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_hardware_destroy_aggregate_device", b"AudioHardwareDestroyAggregateDevice")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_hardware_destroy_aggregate_device_status(in_device_id))
 }
 
 ///|
 #borrow(in_proc, in_client_data)
-extern "C" fn objc2_ffi_audio_device_create_io_proc_id(
-  in_device : Int32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> @Objc2Runtime.Ptr = "objc2_AudioDeviceCreateIOProcID"
+extern "C" fn objc2_ffi_audio_device_create_io_proc_id(in_device : Int32, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> @Objc2Runtime.Ptr = "objc2_AudioDeviceCreateIOProcID"
 
-///|
 /// Creates an AudioDeviceIOProcID from an AudioDeviceIOProc and a client data
 ///                 pointer.
 ///
@@ -3201,31 +2723,15 @@ extern "C" fn objc2_ffi_audio_device_create_io_proc_id(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicecreateioprocid(_:_:_:_:)
-fn objc2_st_audio_device_create_io_proc_id(
-  in_device : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> @Objc2Runtime.Ptr {
-  objc2_ffi_audio_device_create_io_proc_id(
-    in_device.reinterpret_as_int(),
-    in_proc,
-    in_client_data,
-  )
+fn objc2_st_audio_device_create_io_proc_id(in_device : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> @Objc2Runtime.Ptr {
+  objc2_ffi_audio_device_create_io_proc_id(in_device.reinterpret_as_int(), in_proc, in_client_data)
 }
 
 ///|
 /// Raw form of `audio_device_create_io_proc_id`: the `OSStatus` (0 = success) and the result.
-pub fn audio_device_create_io_proc_id_status(
-  in_device : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_create_io_proc_id_status", b"AudioDeviceCreateIOProcID",
-  )
-  let objc2_v = objc2_st_audio_device_create_io_proc_id(
-    in_device, in_proc, in_client_data,
-  )
+pub fn audio_device_create_io_proc_id_status(in_device : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> (Int, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_create_io_proc_id_status", b"AudioDeviceCreateIOProcID")
+  let objc2_v = objc2_st_audio_device_create_io_proc_id(in_device, in_proc, in_client_data)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -3252,17 +2758,9 @@ pub fn audio_device_create_io_proc_id_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicecreateioprocid(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_create_io_proc_id_status` returns the raw code.
-pub fn audio_device_create_io_proc_id(
-  in_device : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> @Objc2Runtime.Ptr raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_create_io_proc_id", b"AudioDeviceCreateIOProcID",
-  )
-  let (objc2_s, objc2_v) = audio_device_create_io_proc_id_status(
-    in_device, in_proc, in_client_data,
-  )
+pub fn audio_device_create_io_proc_id(in_device : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> @Objc2Runtime.Ptr raise {
+  @Objc2Runtime.require_symbol("audio_device_create_io_proc_id", b"AudioDeviceCreateIOProcID")
+  let (objc2_s, objc2_v) = audio_device_create_io_proc_id_status(in_device, in_proc, in_client_data)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
@@ -3288,63 +2786,26 @@ pub fn audio_device_create_io_proc_id(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicecreateioprocidwithblock(_:_:_:_:)
-pub fn audio_device_create_io_proc_id_with_block(
-  in_device : UInt32,
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_io_block : (
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-  ) -> Unit,
-) -> @Objc2Runtime.Ptr raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_create_io_proc_id_with_block", b"AudioDeviceCreateIOProcIDWithBlock",
-  )
-  audio_device_create_io_proc_id_with_block_raw(
-    in_device,
-    in_dispatch_queue,
-    objc2_blk_v_of_ptr_ptr_ptr_ptr_ptr(in_io_block).unwrap(),
-  )
+pub fn audio_device_create_io_proc_id_with_block(in_device : UInt, in_dispatch_queue : @Dispatch.DispatchQueue?, in_io_block : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.Ptr raise {
+  @Objc2Runtime.require_symbol("audio_device_create_io_proc_id_with_block", b"AudioDeviceCreateIOProcIDWithBlock")
+  audio_device_create_io_proc_id_with_block_raw(in_device, in_dispatch_queue, objc2_blk_v_of_ptr_ptr_ptr_ptr_ptr(in_io_block).unwrap())
 }
 
 ///|
 #borrow(in_dispatch_queue, in_io_block)
-extern "C" fn objc2_ffi_audio_device_create_io_proc_id_with_block(
-  in_device : Int32,
-  in_dispatch_queue : Object,
-  in_io_block : @Objc2Runtime.Block,
-) -> @Objc2Runtime.Ptr = "objc2_AudioDeviceCreateIOProcIDWithBlock"
+extern "C" fn objc2_ffi_audio_device_create_io_proc_id_with_block(in_device : Int32, in_dispatch_queue : Object, in_io_block : @Objc2Runtime.Block) -> @Objc2Runtime.Ptr = "objc2_AudioDeviceCreateIOProcIDWithBlock"
 
-///|
 /// Raw form of `audio_device_create_io_proc_id_with_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-fn objc2_st_audio_device_create_io_proc_id_with_block_raw(
-  in_device : UInt32,
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_io_block : @Objc2Runtime.Block,
-) -> @Objc2Runtime.Ptr {
-  objc2_ffi_audio_device_create_io_proc_id_with_block(
-    in_device.reinterpret_as_int(),
-    @Objc2Runtime.object_or_none(in_dispatch_queue.map(fn(x) { x.as_object() })),
-    in_io_block,
-  )
+fn objc2_st_audio_device_create_io_proc_id_with_block_raw(in_device : UInt, in_dispatch_queue : @Dispatch.DispatchQueue?, in_io_block : @Objc2Runtime.Block) -> @Objc2Runtime.Ptr {
+  objc2_ffi_audio_device_create_io_proc_id_with_block(in_device.reinterpret_as_int(), @Objc2Runtime.object_or_none(in_dispatch_queue.map(fn(x) { x.as_object() })), in_io_block)
 }
 
 ///|
 /// Raw form of `audio_device_create_io_proc_id_with_block_raw`: the `OSStatus` (0 = success) and the result.
-pub fn audio_device_create_io_proc_id_with_block_raw_status(
-  in_device : UInt32,
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_io_block : @Objc2Runtime.Block,
-) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_create_io_proc_id_with_block_raw_status", b"AudioDeviceCreateIOProcIDWithBlock",
-  )
-  let objc2_v = objc2_st_audio_device_create_io_proc_id_with_block_raw(
-    in_device, in_dispatch_queue, in_io_block,
-  )
+pub fn audio_device_create_io_proc_id_with_block_raw_status(in_device : UInt, in_dispatch_queue : @Dispatch.DispatchQueue?, in_io_block : @Objc2Runtime.Block) -> (Int, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_create_io_proc_id_with_block_raw_status", b"AudioDeviceCreateIOProcIDWithBlock")
+  let objc2_v = objc2_st_audio_device_create_io_proc_id_with_block_raw(in_device, in_dispatch_queue, in_io_block)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -3353,29 +2814,17 @@ pub fn audio_device_create_io_proc_id_with_block_raw_status(
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_create_io_proc_id_with_block_raw_status` returns the raw code.
-pub fn audio_device_create_io_proc_id_with_block_raw(
-  in_device : UInt32,
-  in_dispatch_queue : @Dispatch.DispatchQueue?,
-  in_io_block : @Objc2Runtime.Block,
-) -> @Objc2Runtime.Ptr raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_create_io_proc_id_with_block_raw", b"AudioDeviceCreateIOProcIDWithBlock",
-  )
-  let (objc2_s, objc2_v) = audio_device_create_io_proc_id_with_block_raw_status(
-    in_device, in_dispatch_queue, in_io_block,
-  )
+pub fn audio_device_create_io_proc_id_with_block_raw(in_device : UInt, in_dispatch_queue : @Dispatch.DispatchQueue?, in_io_block : @Objc2Runtime.Block) -> @Objc2Runtime.Ptr raise {
+  @Objc2Runtime.require_symbol("audio_device_create_io_proc_id_with_block_raw", b"AudioDeviceCreateIOProcIDWithBlock")
+  let (objc2_s, objc2_v) = audio_device_create_io_proc_id_with_block_raw_status(in_device, in_dispatch_queue, in_io_block)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(in_io_proc_id)
-extern "C" fn objc2_ffi_audio_device_destroy_io_proc_id(
-  in_device : Int32,
-  in_io_proc_id : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_AudioDeviceDestroyIOProcID"
+extern "C" fn objc2_ffi_audio_device_destroy_io_proc_id(in_device : Int32, in_io_proc_id : @Objc2Runtime.Ptr) -> Int32 = "objc2_AudioDeviceDestroyIOProcID"
 
-///|
 /// Destroys an AudioDeviceIOProcID.
 ///
 /// AudioDeviceIOProcIDs allow for the client to register the same function pointer
@@ -3390,17 +2839,9 @@ extern "C" fn objc2_ffi_audio_device_destroy_io_proc_id(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicedestroyioprocid(_:_:)
-pub fn audio_device_destroy_io_proc_id_status(
-  in_device : UInt32,
-  in_io_proc_id : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_destroy_io_proc_id_status", b"AudioDeviceDestroyIOProcID",
-  )
-  objc2_ffi_audio_device_destroy_io_proc_id(
-    in_device.reinterpret_as_int(),
-    in_io_proc_id,
-  )
+pub fn audio_device_destroy_io_proc_id_status(in_device : UInt, in_io_proc_id : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_destroy_io_proc_id_status", b"AudioDeviceDestroyIOProcID")
+  objc2_ffi_audio_device_destroy_io_proc_id(in_device.reinterpret_as_int(), in_io_proc_id)
 }
 
 ///|
@@ -3420,27 +2861,15 @@ pub fn audio_device_destroy_io_proc_id_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicedestroyioprocid(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_destroy_io_proc_id_status` returns the raw code.
-pub fn audio_device_destroy_io_proc_id(
-  in_device : UInt32,
-  in_io_proc_id : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_destroy_io_proc_id", b"AudioDeviceDestroyIOProcID",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_destroy_io_proc_id_status(in_device, in_io_proc_id),
-  )
+pub fn audio_device_destroy_io_proc_id(in_device : UInt, in_io_proc_id : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_device_destroy_io_proc_id", b"AudioDeviceDestroyIOProcID")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_destroy_io_proc_id_status(in_device, in_io_proc_id))
 }
 
 ///|
 #borrow(in_proc_id)
-extern "C" fn objc2_ffi_audio_device_start(
-  in_device : Int32,
-  in_proc_id : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_AudioDeviceStart"
+extern "C" fn objc2_ffi_audio_device_start(in_device : Int32, in_proc_id : @Objc2Runtime.Ptr) -> Int32 = "objc2_AudioDeviceStart"
 
-///|
 /// Starts IO for the given AudioDeviceIOProcID.
 ///
 /// Parameters:
@@ -3456,10 +2885,7 @@ extern "C" fn objc2_ffi_audio_device_start(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicestart(_:_:)
-pub fn audio_device_start_status(
-  in_device : UInt32,
-  in_proc_id : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn audio_device_start_status(in_device : UInt, in_proc_id : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("audio_device_start_status", b"AudioDeviceStart")
   objc2_ffi_audio_device_start(in_device.reinterpret_as_int(), in_proc_id)
 }
@@ -3482,41 +2908,15 @@ pub fn audio_device_start_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicestart(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_start_status` returns the raw code.
-pub fn audio_device_start(
-  in_device : UInt32,
-  in_proc_id : @Objc2Runtime.Ptr,
-) -> Unit raise {
+pub fn audio_device_start(in_device : UInt, in_proc_id : @Objc2Runtime.Ptr) -> Unit raise {
   @Objc2Runtime.require_symbol("audio_device_start", b"AudioDeviceStart")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_start_status(in_device, in_proc_id),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_start_status(in_device, in_proc_id))
 }
 
 ///|
 #borrow(in_proc_id)
-extern "C" fn objc2_ffi_audio_device_start_at_time(
-  in_device : Int32,
-  in_proc_id : @Objc2Runtime.Ptr,
-  io_requested_start_time_f0 : Double,
-  io_requested_start_time_f1 : Int64,
-  io_requested_start_time_f2 : Double,
-  io_requested_start_time_f3 : Int64,
-  io_requested_start_time_f4 : Int32,
-  io_requested_start_time_f5 : Int32,
-  io_requested_start_time_f6 : Int32,
-  io_requested_start_time_f7 : Int32,
-  io_requested_start_time_f8 : Int32,
-  io_requested_start_time_f9 : Int32,
-  io_requested_start_time_f10 : Int32,
-  io_requested_start_time_f11 : Int32,
-  io_requested_start_time_f12 : Int32,
-  io_requested_start_time_f13 : Int32,
-  io_requested_start_time_f14 : Int32,
-  in_flags : Int32,
-) -> Int32 = "objc2_AudioDeviceStartAtTime"
+extern "C" fn objc2_ffi_audio_device_start_at_time(in_device : Int32, in_proc_id : @Objc2Runtime.Ptr, io_requested_start_time_f0 : Double, io_requested_start_time_f1 : Int64, io_requested_start_time_f2 : Double, io_requested_start_time_f3 : Int64, io_requested_start_time_f4 : Int32, io_requested_start_time_f5 : Int32, io_requested_start_time_f6 : Int32, io_requested_start_time_f7 : Int32, io_requested_start_time_f8 : Int32, io_requested_start_time_f9 : Int32, io_requested_start_time_f10 : Int32, io_requested_start_time_f11 : Int32, io_requested_start_time_f12 : Int32, io_requested_start_time_f13 : Int32, io_requested_start_time_f14 : Int32, in_flags : Int32) -> Int32 = "objc2_AudioDeviceStartAtTime"
 
-///|
 /// Starts IO for the given AudioDeviceIOProcID and aligns the IO cycle of the
 ///                 AudioDevice with the given time.
 ///
@@ -3538,90 +2938,10 @@ extern "C" fn objc2_ffi_audio_device_start_at_time(
 ///                 not NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicestartattime(_:_:_:_:)
-pub fn audio_device_start_at_time_status(
-  in_device : UInt32,
-  in_proc_id : @Objc2Runtime.Ptr,
-  io_requested_start_time : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-  in_flags : UInt32,
-) -> (
-  Int32,
-  (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_start_at_time_status", b"AudioDeviceStartAtTime",
-  )
-  let objc2_r = objc2_ffi_audio_device_start_at_time(
-    in_device.reinterpret_as_int(),
-    in_proc_id,
-    io_requested_start_time.0,
-    io_requested_start_time.1.reinterpret_as_int64(),
-    io_requested_start_time.2,
-    io_requested_start_time.3.reinterpret_as_int64(),
-    io_requested_start_time.4,
-    io_requested_start_time.5,
-    io_requested_start_time.6.reinterpret_as_int(),
-    io_requested_start_time.7.reinterpret_as_int(),
-    io_requested_start_time.8.reinterpret_as_int(),
-    io_requested_start_time.9,
-    io_requested_start_time.10,
-    io_requested_start_time.11,
-    io_requested_start_time.12,
-    io_requested_start_time.13.reinterpret_as_int(),
-    io_requested_start_time.14.reinterpret_as_int(),
-    in_flags.reinterpret_as_int(),
-  )
-  (
-    objc2_r,
-    (
-      @Objc2Runtime.lane_f64(0),
-      @Objc2Runtime.lane_i64(0).reinterpret_as_uint64(),
-      @Objc2Runtime.lane_f64(1),
-      @Objc2Runtime.lane_i64(1).reinterpret_as_uint64(),
-      @Objc2Runtime.lane_i32(2),
-      @Objc2Runtime.lane_i32(3),
-      @Objc2Runtime.lane_i32(4).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(5).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(6).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(7),
-      @Objc2Runtime.lane_i32(8),
-      @Objc2Runtime.lane_i32(9),
-      @Objc2Runtime.lane_i32(10),
-      @Objc2Runtime.lane_i32(11).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(12).reinterpret_as_uint(),
-    ),
-  )
+pub fn audio_device_start_at_time_status(in_device : UInt, in_proc_id : @Objc2Runtime.Ptr, io_requested_start_time : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), in_flags : UInt) -> (Int32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_start_at_time_status", b"AudioDeviceStartAtTime")
+  let objc2_r = objc2_ffi_audio_device_start_at_time(in_device.reinterpret_as_int(), in_proc_id, io_requested_start_time.0, io_requested_start_time.1.reinterpret_as_int64(), io_requested_start_time.2, io_requested_start_time.3.reinterpret_as_int64(), io_requested_start_time.4, io_requested_start_time.5, io_requested_start_time.6.reinterpret_as_int(), io_requested_start_time.7.reinterpret_as_int(), io_requested_start_time.8.reinterpret_as_int(), io_requested_start_time.9, io_requested_start_time.10, io_requested_start_time.11, io_requested_start_time.12, io_requested_start_time.13.reinterpret_as_int(), io_requested_start_time.14.reinterpret_as_int(), in_flags.reinterpret_as_int())
+  (objc2_r, (@Objc2Runtime.lane_f64(0), (@Objc2Runtime.lane_i64(0)).reinterpret_as_uint64(), @Objc2Runtime.lane_f64(1), (@Objc2Runtime.lane_i64(1)).reinterpret_as_uint64(), @Objc2Runtime.lane_i32(2), @Objc2Runtime.lane_i32(3), (@Objc2Runtime.lane_i32(4)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(5)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(6)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(7), @Objc2Runtime.lane_i32(8), @Objc2Runtime.lane_i32(9), @Objc2Runtime.lane_i32(10), (@Objc2Runtime.lane_i32(11)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(12)).reinterpret_as_uint()))
 }
 
 ///|
@@ -3648,62 +2968,17 @@ pub fn audio_device_start_at_time_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicestartattime(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_start_at_time_status` returns the raw code first.
-pub fn audio_device_start_at_time(
-  in_device : UInt32,
-  in_proc_id : @Objc2Runtime.Ptr,
-  io_requested_start_time : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-  in_flags : UInt32,
-) -> (
-  Double,
-  UInt64,
-  Double,
-  UInt64,
-  Int32,
-  Int32,
-  UInt32,
-  UInt32,
-  UInt32,
-  Int32,
-  Int32,
-  Int32,
-  Int32,
-  UInt32,
-  UInt32,
-) raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_start_at_time", b"AudioDeviceStartAtTime",
-  )
-  let (objc2_s, objc2_r0) = audio_device_start_at_time_status(
-    in_device, in_proc_id, io_requested_start_time, in_flags,
-  )
+pub fn audio_device_start_at_time(in_device : UInt, in_proc_id : @Objc2Runtime.Ptr, io_requested_start_time : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), in_flags : UInt) -> (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt) raise {
+  @Objc2Runtime.require_symbol("audio_device_start_at_time", b"AudioDeviceStartAtTime")
+  let (objc2_s, objc2_r0) = audio_device_start_at_time_status(in_device, in_proc_id, io_requested_start_time, in_flags)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
 #borrow(in_proc_id)
-extern "C" fn objc2_ffi_audio_device_stop(
-  in_device : Int32,
-  in_proc_id : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_AudioDeviceStop"
+extern "C" fn objc2_ffi_audio_device_stop(in_device : Int32, in_proc_id : @Objc2Runtime.Ptr) -> Int32 = "objc2_AudioDeviceStop"
 
-///|
 /// Stops IO for the given AudioDeviceIOProcID.
 ///
 /// Parameters:
@@ -3715,10 +2990,7 @@ extern "C" fn objc2_ffi_audio_device_stop(
 /// Returns: An OSStatus indicating success or failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicestop(_:_:)
-pub fn audio_device_stop_status(
-  in_device : UInt32,
-  in_proc_id : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn audio_device_stop_status(in_device : UInt, in_proc_id : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("audio_device_stop_status", b"AudioDeviceStop")
   objc2_ffi_audio_device_stop(in_device.reinterpret_as_int(), in_proc_id)
 }
@@ -3737,23 +3009,14 @@ pub fn audio_device_stop_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicestop(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_stop_status` returns the raw code.
-pub fn audio_device_stop(
-  in_device : UInt32,
-  in_proc_id : @Objc2Runtime.Ptr,
-) -> Unit raise {
+pub fn audio_device_stop(in_device : UInt, in_proc_id : @Objc2Runtime.Ptr) -> Unit raise {
   @Objc2Runtime.require_symbol("audio_device_stop", b"AudioDeviceStop")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_stop_status(in_device, in_proc_id),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_stop_status(in_device, in_proc_id))
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_device_get_current_time(
-  in_device : Int32,
-) -> Int32 = "objc2_AudioDeviceGetCurrentTime"
+extern "C" fn objc2_ffi_audio_device_get_current_time(in_device : Int32) -> Int32 = "objc2_AudioDeviceGetCurrentTime"
 
-///|
 /// Retrieves the current time from an AudioDevice. Note that the device has to be
 ///                 running.
 ///
@@ -3770,54 +3033,10 @@ extern "C" fn objc2_ffi_audio_device_get_current_time(
 ///                 returned if the AudioDevice isn't running.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetcurrenttime(_:_:)
-pub fn audio_device_get_current_time_status(
-  in_device : UInt32,
-) -> (
-  Int32,
-  (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_get_current_time_status", b"AudioDeviceGetCurrentTime",
-  )
-  let objc2_r = objc2_ffi_audio_device_get_current_time(
-    in_device.reinterpret_as_int(),
-  )
-  (
-    objc2_r,
-    (
-      @Objc2Runtime.lane_f64(0),
-      @Objc2Runtime.lane_i64(0).reinterpret_as_uint64(),
-      @Objc2Runtime.lane_f64(1),
-      @Objc2Runtime.lane_i64(1).reinterpret_as_uint64(),
-      @Objc2Runtime.lane_i32(2),
-      @Objc2Runtime.lane_i32(3),
-      @Objc2Runtime.lane_i32(4).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(5).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(6).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(7),
-      @Objc2Runtime.lane_i32(8),
-      @Objc2Runtime.lane_i32(9),
-      @Objc2Runtime.lane_i32(10),
-      @Objc2Runtime.lane_i32(11).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(12).reinterpret_as_uint(),
-    ),
-  )
+pub fn audio_device_get_current_time_status(in_device : UInt) -> (Int32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_get_current_time_status", b"AudioDeviceGetCurrentTime")
+  let objc2_r = objc2_ffi_audio_device_get_current_time(in_device.reinterpret_as_int())
+  (objc2_r, (@Objc2Runtime.lane_f64(0), (@Objc2Runtime.lane_i64(0)).reinterpret_as_uint64(), @Objc2Runtime.lane_f64(1), (@Objc2Runtime.lane_i64(1)).reinterpret_as_uint64(), @Objc2Runtime.lane_i32(2), @Objc2Runtime.lane_i32(3), (@Objc2Runtime.lane_i32(4)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(5)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(6)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(7), @Objc2Runtime.lane_i32(8), @Objc2Runtime.lane_i32(9), @Objc2Runtime.lane_i32(10), (@Objc2Runtime.lane_i32(11)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(12)).reinterpret_as_uint()))
 }
 
 ///|
@@ -3839,54 +3058,16 @@ pub fn audio_device_get_current_time_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetcurrenttime(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_get_current_time_status` returns the raw code first.
-pub fn audio_device_get_current_time(
-  in_device : UInt32,
-) -> (
-  Double,
-  UInt64,
-  Double,
-  UInt64,
-  Int32,
-  Int32,
-  UInt32,
-  UInt32,
-  UInt32,
-  Int32,
-  Int32,
-  Int32,
-  Int32,
-  UInt32,
-  UInt32,
-) raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_get_current_time", b"AudioDeviceGetCurrentTime",
-  )
+pub fn audio_device_get_current_time(in_device : UInt) -> (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt) raise {
+  @Objc2Runtime.require_symbol("audio_device_get_current_time", b"AudioDeviceGetCurrentTime")
   let (objc2_s, objc2_r0) = audio_device_get_current_time_status(in_device)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_device_translate_time(
-  in_device : Int32,
-  in_time_f0 : Double,
-  in_time_f1 : Int64,
-  in_time_f2 : Double,
-  in_time_f3 : Int64,
-  in_time_f4 : Int32,
-  in_time_f5 : Int32,
-  in_time_f6 : Int32,
-  in_time_f7 : Int32,
-  in_time_f8 : Int32,
-  in_time_f9 : Int32,
-  in_time_f10 : Int32,
-  in_time_f11 : Int32,
-  in_time_f12 : Int32,
-  in_time_f13 : Int32,
-  in_time_f14 : Int32,
-) -> Int32 = "objc2_AudioDeviceTranslateTime"
+extern "C" fn objc2_ffi_audio_device_translate_time(in_device : Int32, in_time_f0 : Double, in_time_f1 : Int64, in_time_f2 : Double, in_time_f3 : Int64, in_time_f4 : Int32, in_time_f5 : Int32, in_time_f6 : Int32, in_time_f7 : Int32, in_time_f8 : Int32, in_time_f9 : Int32, in_time_f10 : Int32, in_time_f11 : Int32, in_time_f12 : Int32, in_time_f13 : Int32, in_time_f14 : Int32) -> Int32 = "objc2_AudioDeviceTranslateTime"
 
-///|
 /// Translates the time in the AudioDevice's time base from one representation to
 ///                 another. Note that the device has to be running
 ///
@@ -3905,86 +3086,10 @@ extern "C" fn objc2_ffi_audio_device_translate_time(
 ///                 returned if the AudioDevice isn't running.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicetranslatetime(_:_:_:)
-pub fn audio_device_translate_time_status(
-  in_device : UInt32,
-  in_time : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-) -> (
-  Int32,
-  (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_translate_time_status", b"AudioDeviceTranslateTime",
-  )
-  let objc2_r = objc2_ffi_audio_device_translate_time(
-    in_device.reinterpret_as_int(),
-    in_time.0,
-    in_time.1.reinterpret_as_int64(),
-    in_time.2,
-    in_time.3.reinterpret_as_int64(),
-    in_time.4,
-    in_time.5,
-    in_time.6.reinterpret_as_int(),
-    in_time.7.reinterpret_as_int(),
-    in_time.8.reinterpret_as_int(),
-    in_time.9,
-    in_time.10,
-    in_time.11,
-    in_time.12,
-    in_time.13.reinterpret_as_int(),
-    in_time.14.reinterpret_as_int(),
-  )
-  (
-    objc2_r,
-    (
-      @Objc2Runtime.lane_f64(0),
-      @Objc2Runtime.lane_i64(0).reinterpret_as_uint64(),
-      @Objc2Runtime.lane_f64(1),
-      @Objc2Runtime.lane_i64(1).reinterpret_as_uint64(),
-      @Objc2Runtime.lane_i32(2),
-      @Objc2Runtime.lane_i32(3),
-      @Objc2Runtime.lane_i32(4).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(5).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(6).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(7),
-      @Objc2Runtime.lane_i32(8),
-      @Objc2Runtime.lane_i32(9),
-      @Objc2Runtime.lane_i32(10),
-      @Objc2Runtime.lane_i32(11).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(12).reinterpret_as_uint(),
-    ),
-  )
+pub fn audio_device_translate_time_status(in_device : UInt, in_time : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)) -> (Int32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_translate_time_status", b"AudioDeviceTranslateTime")
+  let objc2_r = objc2_ffi_audio_device_translate_time(in_device.reinterpret_as_int(), in_time.0, in_time.1.reinterpret_as_int64(), in_time.2, in_time.3.reinterpret_as_int64(), in_time.4, in_time.5, in_time.6.reinterpret_as_int(), in_time.7.reinterpret_as_int(), in_time.8.reinterpret_as_int(), in_time.9, in_time.10, in_time.11, in_time.12, in_time.13.reinterpret_as_int(), in_time.14.reinterpret_as_int())
+  (objc2_r, (@Objc2Runtime.lane_f64(0), (@Objc2Runtime.lane_i64(0)).reinterpret_as_uint64(), @Objc2Runtime.lane_f64(1), (@Objc2Runtime.lane_i64(1)).reinterpret_as_uint64(), @Objc2Runtime.lane_i32(2), @Objc2Runtime.lane_i32(3), (@Objc2Runtime.lane_i32(4)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(5)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(6)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(7), @Objc2Runtime.lane_i32(8), @Objc2Runtime.lane_i32(9), @Objc2Runtime.lane_i32(10), (@Objc2Runtime.lane_i32(11)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(12)).reinterpret_as_uint()))
 }
 
 ///|
@@ -4008,74 +3113,16 @@ pub fn audio_device_translate_time_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicetranslatetime(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_translate_time_status` returns the raw code first.
-pub fn audio_device_translate_time(
-  in_device : UInt32,
-  in_time : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-) -> (
-  Double,
-  UInt64,
-  Double,
-  UInt64,
-  Int32,
-  Int32,
-  UInt32,
-  UInt32,
-  UInt32,
-  Int32,
-  Int32,
-  Int32,
-  Int32,
-  UInt32,
-  UInt32,
-) raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_translate_time", b"AudioDeviceTranslateTime",
-  )
-  let (objc2_s, objc2_r0) = audio_device_translate_time_status(
-    in_device, in_time,
-  )
+pub fn audio_device_translate_time(in_device : UInt, in_time : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)) -> (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt) raise {
+  @Objc2Runtime.require_symbol("audio_device_translate_time", b"AudioDeviceTranslateTime")
+  let (objc2_s, objc2_r0) = audio_device_translate_time_status(in_device, in_time)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_device_get_nearest_start_time(
-  in_device : Int32,
-  io_requested_start_time_f0 : Double,
-  io_requested_start_time_f1 : Int64,
-  io_requested_start_time_f2 : Double,
-  io_requested_start_time_f3 : Int64,
-  io_requested_start_time_f4 : Int32,
-  io_requested_start_time_f5 : Int32,
-  io_requested_start_time_f6 : Int32,
-  io_requested_start_time_f7 : Int32,
-  io_requested_start_time_f8 : Int32,
-  io_requested_start_time_f9 : Int32,
-  io_requested_start_time_f10 : Int32,
-  io_requested_start_time_f11 : Int32,
-  io_requested_start_time_f12 : Int32,
-  io_requested_start_time_f13 : Int32,
-  io_requested_start_time_f14 : Int32,
-  in_flags : Int32,
-) -> Int32 = "objc2_AudioDeviceGetNearestStartTime"
+extern "C" fn objc2_ffi_audio_device_get_nearest_start_time(in_device : Int32, io_requested_start_time_f0 : Double, io_requested_start_time_f1 : Int64, io_requested_start_time_f2 : Double, io_requested_start_time_f3 : Int64, io_requested_start_time_f4 : Int32, io_requested_start_time_f5 : Int32, io_requested_start_time_f6 : Int32, io_requested_start_time_f7 : Int32, io_requested_start_time_f8 : Int32, io_requested_start_time_f9 : Int32, io_requested_start_time_f10 : Int32, io_requested_start_time_f11 : Int32, io_requested_start_time_f12 : Int32, io_requested_start_time_f13 : Int32, io_requested_start_time_f14 : Int32, in_flags : Int32) -> Int32 = "objc2_AudioDeviceGetNearestStartTime"
 
-///|
 /// Query an AudioDevice to get a time equal to or later than the given time that is
 ///                 the best time to start IO.
 ///
@@ -4104,88 +3151,10 @@ extern "C" fn objc2_ffi_audio_device_get_nearest_start_time(
 ///                 not support starting at a specific time.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetneareststarttime(_:_:_:)
-pub fn audio_device_get_nearest_start_time_status(
-  in_device : UInt32,
-  io_requested_start_time : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-  in_flags : UInt32,
-) -> (
-  Int32,
-  (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_get_nearest_start_time_status", b"AudioDeviceGetNearestStartTime",
-  )
-  let objc2_r = objc2_ffi_audio_device_get_nearest_start_time(
-    in_device.reinterpret_as_int(),
-    io_requested_start_time.0,
-    io_requested_start_time.1.reinterpret_as_int64(),
-    io_requested_start_time.2,
-    io_requested_start_time.3.reinterpret_as_int64(),
-    io_requested_start_time.4,
-    io_requested_start_time.5,
-    io_requested_start_time.6.reinterpret_as_int(),
-    io_requested_start_time.7.reinterpret_as_int(),
-    io_requested_start_time.8.reinterpret_as_int(),
-    io_requested_start_time.9,
-    io_requested_start_time.10,
-    io_requested_start_time.11,
-    io_requested_start_time.12,
-    io_requested_start_time.13.reinterpret_as_int(),
-    io_requested_start_time.14.reinterpret_as_int(),
-    in_flags.reinterpret_as_int(),
-  )
-  (
-    objc2_r,
-    (
-      @Objc2Runtime.lane_f64(0),
-      @Objc2Runtime.lane_i64(0).reinterpret_as_uint64(),
-      @Objc2Runtime.lane_f64(1),
-      @Objc2Runtime.lane_i64(1).reinterpret_as_uint64(),
-      @Objc2Runtime.lane_i32(2),
-      @Objc2Runtime.lane_i32(3),
-      @Objc2Runtime.lane_i32(4).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(5).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(6).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(7),
-      @Objc2Runtime.lane_i32(8),
-      @Objc2Runtime.lane_i32(9),
-      @Objc2Runtime.lane_i32(10),
-      @Objc2Runtime.lane_i32(11).reinterpret_as_uint(),
-      @Objc2Runtime.lane_i32(12).reinterpret_as_uint(),
-    ),
-  )
+pub fn audio_device_get_nearest_start_time_status(in_device : UInt, io_requested_start_time : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), in_flags : UInt) -> (Int32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_get_nearest_start_time_status", b"AudioDeviceGetNearestStartTime")
+  let objc2_r = objc2_ffi_audio_device_get_nearest_start_time(in_device.reinterpret_as_int(), io_requested_start_time.0, io_requested_start_time.1.reinterpret_as_int64(), io_requested_start_time.2, io_requested_start_time.3.reinterpret_as_int64(), io_requested_start_time.4, io_requested_start_time.5, io_requested_start_time.6.reinterpret_as_int(), io_requested_start_time.7.reinterpret_as_int(), io_requested_start_time.8.reinterpret_as_int(), io_requested_start_time.9, io_requested_start_time.10, io_requested_start_time.11, io_requested_start_time.12, io_requested_start_time.13.reinterpret_as_int(), io_requested_start_time.14.reinterpret_as_int(), in_flags.reinterpret_as_int())
+  (objc2_r, (@Objc2Runtime.lane_f64(0), (@Objc2Runtime.lane_i64(0)).reinterpret_as_uint64(), @Objc2Runtime.lane_f64(1), (@Objc2Runtime.lane_i64(1)).reinterpret_as_uint64(), @Objc2Runtime.lane_i32(2), @Objc2Runtime.lane_i32(3), (@Objc2Runtime.lane_i32(4)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(5)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(6)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(7), @Objc2Runtime.lane_i32(8), @Objc2Runtime.lane_i32(9), @Objc2Runtime.lane_i32(10), (@Objc2Runtime.lane_i32(11)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(12)).reinterpret_as_uint()))
 }
 
 ///|
@@ -4219,49 +3188,9 @@ pub fn audio_device_get_nearest_start_time_status(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetneareststarttime(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_get_nearest_start_time_status` returns the raw code first.
-pub fn audio_device_get_nearest_start_time(
-  in_device : UInt32,
-  io_requested_start_time : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-  in_flags : UInt32,
-) -> (
-  Double,
-  UInt64,
-  Double,
-  UInt64,
-  Int32,
-  Int32,
-  UInt32,
-  UInt32,
-  UInt32,
-  Int32,
-  Int32,
-  Int32,
-  Int32,
-  UInt32,
-  UInt32,
-) raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_get_nearest_start_time", b"AudioDeviceGetNearestStartTime",
-  )
-  let (objc2_s, objc2_r0) = audio_device_get_nearest_start_time_status(
-    in_device, io_requested_start_time, in_flags,
-  )
+pub fn audio_device_get_nearest_start_time(in_device : UInt, io_requested_start_time : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), in_flags : UInt) -> (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt) raise {
+  @Objc2Runtime.require_symbol("audio_device_get_nearest_start_time", b"AudioDeviceGetNearestStartTime")
+  let (objc2_s, objc2_r0) = audio_device_get_nearest_start_time_status(in_device, io_requested_start_time, in_flags)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
@@ -4287,22 +3216,13 @@ pub fn audio_device_get_nearest_start_time(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareaddrunloopsource
 #borrow(in_run_loop_source)
 #deprecated("Apple SDK: macOS 10.7.")
-pub extern "C" fn audio_hardware_add_run_loop_source_status(
-  in_run_loop_source : @CoreFoundation.CFRunLoopSource,
-) -> Int32 = "objc2_AudioHardwareAddRunLoopSource"
+pub extern "C" fn audio_hardware_add_run_loop_source_status(in_run_loop_source : @CoreFoundation.CFRunLoopSource) -> Int32 = "objc2_AudioHardwareAddRunLoopSource"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_add_run_loop_source_status` returns the raw code.
-pub fn audio_hardware_add_run_loop_source(
-  in_run_loop_source : @CoreFoundation.CFRunLoopSource,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_add_run_loop_source", b"AudioHardwareAddRunLoopSource",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_hardware_add_run_loop_source_status(in_run_loop_source),
-  )
+pub fn audio_hardware_add_run_loop_source(in_run_loop_source : @CoreFoundation.CFRunLoopSource) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_hardware_add_run_loop_source", b"AudioHardwareAddRunLoopSource")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_hardware_add_run_loop_source_status(in_run_loop_source))
 }
 
 ///|
@@ -4324,30 +3244,18 @@ pub fn audio_hardware_add_run_loop_source(
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareremoverunloopsource
 #borrow(in_run_loop_source)
 #deprecated("Apple SDK: macOS 10.7.")
-pub extern "C" fn audio_hardware_remove_run_loop_source_status(
-  in_run_loop_source : @CoreFoundation.CFRunLoopSource,
-) -> Int32 = "objc2_AudioHardwareRemoveRunLoopSource"
+pub extern "C" fn audio_hardware_remove_run_loop_source_status(in_run_loop_source : @CoreFoundation.CFRunLoopSource) -> Int32 = "objc2_AudioHardwareRemoveRunLoopSource"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_remove_run_loop_source_status` returns the raw code.
-pub fn audio_hardware_remove_run_loop_source(
-  in_run_loop_source : @CoreFoundation.CFRunLoopSource,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_remove_run_loop_source", b"AudioHardwareRemoveRunLoopSource",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_hardware_remove_run_loop_source_status(in_run_loop_source),
-  )
+pub fn audio_hardware_remove_run_loop_source(in_run_loop_source : @CoreFoundation.CFRunLoopSource) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_hardware_remove_run_loop_source", b"AudioHardwareRemoveRunLoopSource")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_hardware_remove_run_loop_source_status(in_run_loop_source))
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_hardware_get_property_info(
-  in_property_id : Int32,
-) -> Int32 = "objc2_AudioHardwareGetPropertyInfo"
+extern "C" fn objc2_ffi_audio_hardware_get_property_info(in_property_id : Int32) -> Int32 = "objc2_AudioHardwareGetPropertyInfo"
 
-///|
 /// Retrieve information about the given property.
 ///
 /// Note that the same functionality is provided by the functions
@@ -4371,20 +3279,10 @@ extern "C" fn objc2_ffi_audio_hardware_get_property_info(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaregetpropertyinfo
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_get_property_info_status(
-  in_property_id : UInt32,
-) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_get_property_info_status", b"AudioHardwareGetPropertyInfo",
-  )
-  let objc2_r = objc2_ffi_audio_hardware_get_property_info(
-    in_property_id.reinterpret_as_int(),
-  )
-  (
-    objc2_r,
-    @Objc2Runtime.lane_i32(0).reinterpret_as_uint(),
-    @Objc2Runtime.lane_bool(1),
-  )
+pub fn audio_hardware_get_property_info_status(in_property_id : UInt) -> (Int32, UInt, Bool) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_hardware_get_property_info_status", b"AudioHardwareGetPropertyInfo")
+  let objc2_r = objc2_ffi_audio_hardware_get_property_info(in_property_id.reinterpret_as_int())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint(), @Objc2Runtime.lane_bool(1))
 }
 
 ///|
@@ -4413,28 +3311,17 @@ pub fn audio_hardware_get_property_info_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_get_property_info_status` returns the raw code first.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_get_property_info(
-  in_property_id : UInt32,
-) -> (UInt32, Bool) raise {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_get_property_info", b"AudioHardwareGetPropertyInfo",
-  )
-  let (objc2_s, objc2_r0, objc2_r1) = audio_hardware_get_property_info_status(
-    in_property_id,
-  )
+pub fn audio_hardware_get_property_info(in_property_id : UInt) -> (UInt, Bool) raise {
+  @Objc2Runtime.require_symbol("audio_hardware_get_property_info", b"AudioHardwareGetPropertyInfo")
+  let (objc2_s, objc2_r0, objc2_r1) = audio_hardware_get_property_info_status(in_property_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   (objc2_r0, objc2_r1)
 }
 
 ///|
 #borrow(io_property_data_size, out_property_data)
-extern "C" fn objc2_ffi_audio_hardware_get_property(
-  in_property_id : Int32,
-  io_property_data_size : Bytes,
-  out_property_data : Bytes,
-) -> Int32 = "objc2_AudioHardwareGetProperty"
+extern "C" fn objc2_ffi_audio_hardware_get_property(in_property_id : Int32, io_property_data_size : Bytes, out_property_data : Bytes) -> Int32 = "objc2_AudioHardwareGetProperty"
 
-///|
 /// Queries an the AudioSystemObject to get the data of the given property and
 ///                 places it in the provided buffer.
 ///
@@ -4457,25 +3344,11 @@ extern "C" fn objc2_ffi_audio_hardware_get_property(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaregetproperty
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_get_property_status(
-  in_property_id : UInt32,
-  io_property_data_size : Ref[UInt32],
-  out_property_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_get_property_status", b"AudioHardwareGetProperty",
-  )
-  let objc2_io_property_data_size_buf = @Objc2Runtime.ref_u32_buf(
-    io_property_data_size,
-  )
-  defer @Objc2Runtime.ref_u32_back(
-    objc2_io_property_data_size_buf, io_property_data_size,
-  )
-  objc2_ffi_audio_hardware_get_property(
-    in_property_id.reinterpret_as_int(),
-    objc2_io_property_data_size_buf,
-    out_property_data,
-  )
+pub fn audio_hardware_get_property_status(in_property_id : UInt, io_property_data_size : Ref[UInt], out_property_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_hardware_get_property_status", b"AudioHardwareGetProperty")
+  let objc2_io_property_data_size_buf = @Objc2Runtime.ref_u32_buf(io_property_data_size)
+  defer @Objc2Runtime.ref_u32_back(objc2_io_property_data_size_buf, io_property_data_size)
+  objc2_ffi_audio_hardware_get_property(in_property_id.reinterpret_as_int(), objc2_io_property_data_size_buf, out_property_data)
 }
 
 ///|
@@ -4503,31 +3376,15 @@ pub fn audio_hardware_get_property_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_get_property_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_get_property(
-  in_property_id : UInt32,
-  io_property_data_size : Ref[UInt32],
-  out_property_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_get_property", b"AudioHardwareGetProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_hardware_get_property_status(
-      in_property_id, io_property_data_size, out_property_data,
-    ),
-  )
+pub fn audio_hardware_get_property(in_property_id : UInt, io_property_data_size : Ref[UInt], out_property_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_hardware_get_property", b"AudioHardwareGetProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_hardware_get_property_status(in_property_id, io_property_data_size, out_property_data))
 }
 
 ///|
 #borrow(in_property_data)
-extern "C" fn objc2_ffi_audio_hardware_set_property(
-  in_property_id : Int32,
-  in_property_data_size : Int32,
-  in_property_data : Bytes,
-) -> Int32 = "objc2_AudioHardwareSetProperty"
+extern "C" fn objc2_ffi_audio_hardware_set_property(in_property_id : Int32, in_property_data_size : Int32, in_property_data : Bytes) -> Int32 = "objc2_AudioHardwareSetProperty"
 
-///|
 /// Tells the AudioSystemObject to change the value of the given property using the
 ///                 provided data.
 ///
@@ -4550,19 +3407,9 @@ extern "C" fn objc2_ffi_audio_hardware_set_property(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaresetproperty
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_set_property_status(
-  in_property_id : UInt32,
-  in_property_data_size : UInt32,
-  in_property_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_set_property_status", b"AudioHardwareSetProperty",
-  )
-  objc2_ffi_audio_hardware_set_property(
-    in_property_id.reinterpret_as_int(),
-    in_property_data_size.reinterpret_as_int(),
-    in_property_data,
-  )
+pub fn audio_hardware_set_property_status(in_property_id : UInt, in_property_data_size : UInt, in_property_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_hardware_set_property_status", b"AudioHardwareSetProperty")
+  objc2_ffi_audio_hardware_set_property(in_property_id.reinterpret_as_int(), in_property_data_size.reinterpret_as_int(), in_property_data)
 }
 
 ///|
@@ -4590,31 +3437,15 @@ pub fn audio_hardware_set_property_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_set_property_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_set_property(
-  in_property_id : UInt32,
-  in_property_data_size : UInt32,
-  in_property_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_set_property", b"AudioHardwareSetProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_hardware_set_property_status(
-      in_property_id, in_property_data_size, in_property_data,
-    ),
-  )
+pub fn audio_hardware_set_property(in_property_id : UInt, in_property_data_size : UInt, in_property_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_hardware_set_property", b"AudioHardwareSetProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_hardware_set_property_status(in_property_id, in_property_data_size, in_property_data))
 }
 
 ///|
 #borrow(in_proc, in_client_data)
-extern "C" fn objc2_ffi_audio_hardware_add_property_listener(
-  in_property_id : Int32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 = "objc2_AudioHardwareAddPropertyListener"
+extern "C" fn objc2_ffi_audio_hardware_add_property_listener(in_property_id : Int32, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 = "objc2_AudioHardwareAddPropertyListener"
 
-///|
 /// Registers the given AudioHardwarePropertyListenerProc to receive notifications
 ///                 when the given property changes.
 ///
@@ -4635,19 +3466,9 @@ extern "C" fn objc2_ffi_audio_hardware_add_property_listener(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareaddpropertylistener
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_add_property_listener_status(
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_add_property_listener_status", b"AudioHardwareAddPropertyListener",
-  )
-  objc2_ffi_audio_hardware_add_property_listener(
-    in_property_id.reinterpret_as_int(),
-    in_proc,
-    in_client_data,
-  )
+pub fn audio_hardware_add_property_listener_status(in_property_id : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_hardware_add_property_listener_status", b"AudioHardwareAddPropertyListener")
+  objc2_ffi_audio_hardware_add_property_listener(in_property_id.reinterpret_as_int(), in_proc, in_client_data)
 }
 
 ///|
@@ -4673,30 +3494,15 @@ pub fn audio_hardware_add_property_listener_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_add_property_listener_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_add_property_listener(
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_add_property_listener", b"AudioHardwareAddPropertyListener",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_hardware_add_property_listener_status(
-      in_property_id, in_proc, in_client_data,
-    ),
-  )
+pub fn audio_hardware_add_property_listener(in_property_id : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_hardware_add_property_listener", b"AudioHardwareAddPropertyListener")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_hardware_add_property_listener_status(in_property_id, in_proc, in_client_data))
 }
 
 ///|
 #borrow(in_proc)
-extern "C" fn objc2_ffi_audio_hardware_remove_property_listener(
-  in_property_id : Int32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_AudioHardwareRemovePropertyListener"
+extern "C" fn objc2_ffi_audio_hardware_remove_property_listener(in_property_id : Int32, in_proc : @Objc2Runtime.Ptr) -> Int32 = "objc2_AudioHardwareRemovePropertyListener"
 
-///|
 /// Unregisters the given AudioHardwarePropertyListenerProc from receive
 ///                 notifications when the given property changes.
 ///
@@ -4716,17 +3522,9 @@ extern "C" fn objc2_ffi_audio_hardware_remove_property_listener(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareremovepropertylistener
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_remove_property_listener_status(
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_remove_property_listener_status", b"AudioHardwareRemovePropertyListener",
-  )
-  objc2_ffi_audio_hardware_remove_property_listener(
-    in_property_id.reinterpret_as_int(),
-    in_proc,
-  )
+pub fn audio_hardware_remove_property_listener_status(in_property_id : UInt, in_proc : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_hardware_remove_property_listener_status", b"AudioHardwareRemovePropertyListener")
+  objc2_ffi_audio_hardware_remove_property_listener(in_property_id.reinterpret_as_int(), in_proc)
 }
 
 ///|
@@ -4751,28 +3549,15 @@ pub fn audio_hardware_remove_property_listener_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_remove_property_listener_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_hardware_remove_property_listener(
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_hardware_remove_property_listener", b"AudioHardwareRemovePropertyListener",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_hardware_remove_property_listener_status(in_property_id, in_proc),
-  )
+pub fn audio_hardware_remove_property_listener(in_property_id : UInt, in_proc : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_hardware_remove_property_listener", b"AudioHardwareRemovePropertyListener")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_hardware_remove_property_listener_status(in_property_id, in_proc))
 }
 
 ///|
 #borrow(in_proc, in_client_data)
-extern "C" fn objc2_ffi_audio_device_add_io_proc(
-  in_device : Int32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 = "objc2_AudioDeviceAddIOProc"
+extern "C" fn objc2_ffi_audio_device_add_io_proc(in_device : Int32, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 = "objc2_AudioDeviceAddIOProc"
 
-///|
 /// Registers the given AudioDeviceIOProc with the AudioDevice.
 ///
 /// A client may have multiple IOProcs for a given device, but the device is free to
@@ -4797,19 +3582,9 @@ extern "C" fn objc2_ffi_audio_device_add_io_proc(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceaddioproc
 #deprecated("Apple SDK: macOS 10.5.")
-pub fn audio_device_add_io_proc_status(
-  in_device : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_add_io_proc_status", b"AudioDeviceAddIOProc",
-  )
-  objc2_ffi_audio_device_add_io_proc(
-    in_device.reinterpret_as_int(),
-    in_proc,
-    in_client_data,
-  )
+pub fn audio_device_add_io_proc_status(in_device : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_add_io_proc_status", b"AudioDeviceAddIOProc")
+  objc2_ffi_audio_device_add_io_proc(in_device.reinterpret_as_int(), in_proc, in_client_data)
 }
 
 ///|
@@ -4839,28 +3614,15 @@ pub fn audio_device_add_io_proc_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_add_io_proc_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.5.")
-pub fn audio_device_add_io_proc(
-  in_device : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_add_io_proc", b"AudioDeviceAddIOProc",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_add_io_proc_status(in_device, in_proc, in_client_data),
-  )
+pub fn audio_device_add_io_proc(in_device : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_device_add_io_proc", b"AudioDeviceAddIOProc")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_add_io_proc_status(in_device, in_proc, in_client_data))
 }
 
 ///|
 #borrow(in_proc)
-extern "C" fn objc2_ffi_audio_device_remove_io_proc(
-  in_device : Int32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_AudioDeviceRemoveIOProc"
+extern "C" fn objc2_ffi_audio_device_remove_io_proc(in_device : Int32, in_proc : @Objc2Runtime.Ptr) -> Int32 = "objc2_AudioDeviceRemoveIOProc"
 
-///|
 /// Unregisters the given AudioDeviceIOProc from the AudioDevice.
 ///                 This routine has been deprecated in favor of AudioDeviceDestroyIOProcID().
 ///
@@ -4876,13 +3638,8 @@ extern "C" fn objc2_ffi_audio_device_remove_io_proc(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceremoveioproc
 #deprecated("Apple SDK: macOS 10.5.")
-pub fn audio_device_remove_io_proc_status(
-  in_device : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_remove_io_proc_status", b"AudioDeviceRemoveIOProc",
-  )
+pub fn audio_device_remove_io_proc_status(in_device : UInt, in_proc : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_remove_io_proc_status", b"AudioDeviceRemoveIOProc")
   objc2_ffi_audio_device_remove_io_proc(in_device.reinterpret_as_int(), in_proc)
 }
 
@@ -4904,42 +3661,15 @@ pub fn audio_device_remove_io_proc_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_remove_io_proc_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.5.")
-pub fn audio_device_remove_io_proc(
-  in_device : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_remove_io_proc", b"AudioDeviceRemoveIOProc",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_remove_io_proc_status(in_device, in_proc),
-  )
+pub fn audio_device_remove_io_proc(in_device : UInt, in_proc : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_device_remove_io_proc", b"AudioDeviceRemoveIOProc")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_remove_io_proc_status(in_device, in_proc))
 }
 
 ///|
 #borrow(out_data)
-extern "C" fn objc2_ffi_audio_device_read(
-  in_device : Int32,
-  in_start_time_f0 : Double,
-  in_start_time_f1 : Int64,
-  in_start_time_f2 : Double,
-  in_start_time_f3 : Int64,
-  in_start_time_f4 : Int32,
-  in_start_time_f5 : Int32,
-  in_start_time_f6 : Int32,
-  in_start_time_f7 : Int32,
-  in_start_time_f8 : Int32,
-  in_start_time_f9 : Int32,
-  in_start_time_f10 : Int32,
-  in_start_time_f11 : Int32,
-  in_start_time_f12 : Int32,
-  in_start_time_f13 : Int32,
-  in_start_time_f14 : Int32,
-  out_data : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_AudioDeviceRead"
+extern "C" fn objc2_ffi_audio_device_read(in_device : Int32, in_start_time_f0 : Double, in_start_time_f1 : Int64, in_start_time_f2 : Double, in_start_time_f3 : Int64, in_start_time_f4 : Int32, in_start_time_f5 : Int32, in_start_time_f6 : Int32, in_start_time_f7 : Int32, in_start_time_f8 : Int32, in_start_time_f9 : Int32, in_start_time_f10 : Int32, in_start_time_f11 : Int32, in_start_time_f12 : Int32, in_start_time_f13 : Int32, in_start_time_f14 : Int32, out_data : @Objc2Runtime.Ptr) -> Int32 = "objc2_AudioDeviceRead"
 
-///|
 /// Read some data from an AudioDevice starting at the given time.
 ///
 /// With the advent of aggregate devices, the need for AudioDeviceRead has gone
@@ -4967,47 +3697,9 @@ extern "C" fn objc2_ffi_audio_device_read(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceread
 #deprecated("Apple SDK: macOS 10.5.")
-pub fn audio_device_read_status(
-  in_device : UInt32,
-  in_start_time : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-  out_data : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn audio_device_read_status(in_device : UInt, in_start_time : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), out_data : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("audio_device_read_status", b"AudioDeviceRead")
-  objc2_ffi_audio_device_read(
-    in_device.reinterpret_as_int(),
-    in_start_time.0,
-    in_start_time.1.reinterpret_as_int64(),
-    in_start_time.2,
-    in_start_time.3.reinterpret_as_int64(),
-    in_start_time.4,
-    in_start_time.5,
-    in_start_time.6.reinterpret_as_int(),
-    in_start_time.7.reinterpret_as_int(),
-    in_start_time.8.reinterpret_as_int(),
-    in_start_time.9,
-    in_start_time.10,
-    in_start_time.11,
-    in_start_time.12,
-    in_start_time.13.reinterpret_as_int(),
-    in_start_time.14.reinterpret_as_int(),
-    out_data,
-  )
+  objc2_ffi_audio_device_read(in_device.reinterpret_as_int(), in_start_time.0, in_start_time.1.reinterpret_as_int64(), in_start_time.2, in_start_time.3.reinterpret_as_int64(), in_start_time.4, in_start_time.5, in_start_time.6.reinterpret_as_int(), in_start_time.7.reinterpret_as_int(), in_start_time.8.reinterpret_as_int(), in_start_time.9, in_start_time.10, in_start_time.11, in_start_time.12, in_start_time.13.reinterpret_as_int(), in_start_time.14.reinterpret_as_int(), out_data)
 }
 
 ///|
@@ -5040,43 +3732,14 @@ pub fn audio_device_read_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_read_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.5.")
-pub fn audio_device_read(
-  in_device : UInt32,
-  in_start_time : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  ),
-  out_data : @Objc2Runtime.Ptr,
-) -> Unit raise {
+pub fn audio_device_read(in_device : UInt, in_start_time : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), out_data : @Objc2Runtime.Ptr) -> Unit raise {
   @Objc2Runtime.require_symbol("audio_device_read", b"AudioDeviceRead")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_read_status(in_device, in_start_time, out_data),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_read_status(in_device, in_start_time, out_data))
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_device_get_property_info(
-  in_device : Int32,
-  in_channel : Int32,
-  is_input : Bool,
-  in_property_id : Int32,
-) -> Int32 = "objc2_AudioDeviceGetPropertyInfo"
+extern "C" fn objc2_ffi_audio_device_get_property_info(in_device : Int32, in_channel : Int32, is_input : Bool, in_property_id : Int32) -> Int32 = "objc2_AudioDeviceGetPropertyInfo"
 
-///|
 /// Retrieve information about the given property of an AudioDevice.
 ///
 /// Note that the same functionality is provided by the functions
@@ -5106,26 +3769,10 @@ extern "C" fn objc2_ffi_audio_device_get_property_info(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetpropertyinfo
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_get_property_info_status(
-  in_device : UInt32,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_get_property_info_status", b"AudioDeviceGetPropertyInfo",
-  )
-  let objc2_r = objc2_ffi_audio_device_get_property_info(
-    in_device.reinterpret_as_int(),
-    in_channel.reinterpret_as_int(),
-    is_input,
-    in_property_id.reinterpret_as_int(),
-  )
-  (
-    objc2_r,
-    @Objc2Runtime.lane_i32(0).reinterpret_as_uint(),
-    @Objc2Runtime.lane_bool(1),
-  )
+pub fn audio_device_get_property_info_status(in_device : UInt, in_channel : UInt, is_input : Bool, in_property_id : UInt) -> (Int32, UInt, Bool) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_get_property_info_status", b"AudioDeviceGetPropertyInfo")
+  let objc2_r = objc2_ffi_audio_device_get_property_info(in_device.reinterpret_as_int(), in_channel.reinterpret_as_int(), is_input, in_property_id.reinterpret_as_int())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint(), @Objc2Runtime.lane_bool(1))
 }
 
 ///|
@@ -5160,34 +3807,17 @@ pub fn audio_device_get_property_info_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_get_property_info_status` returns the raw code first.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_get_property_info(
-  in_device : UInt32,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-) -> (UInt32, Bool) raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_get_property_info", b"AudioDeviceGetPropertyInfo",
-  )
-  let (objc2_s, objc2_r0, objc2_r1) = audio_device_get_property_info_status(
-    in_device, in_channel, is_input, in_property_id,
-  )
+pub fn audio_device_get_property_info(in_device : UInt, in_channel : UInt, is_input : Bool, in_property_id : UInt) -> (UInt, Bool) raise {
+  @Objc2Runtime.require_symbol("audio_device_get_property_info", b"AudioDeviceGetPropertyInfo")
+  let (objc2_s, objc2_r0, objc2_r1) = audio_device_get_property_info_status(in_device, in_channel, is_input, in_property_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   (objc2_r0, objc2_r1)
 }
 
 ///|
 #borrow(io_property_data_size, out_property_data)
-extern "C" fn objc2_ffi_audio_device_get_property(
-  in_device : Int32,
-  in_channel : Int32,
-  is_input : Bool,
-  in_property_id : Int32,
-  io_property_data_size : Bytes,
-  out_property_data : Bytes,
-) -> Int32 = "objc2_AudioDeviceGetProperty"
+extern "C" fn objc2_ffi_audio_device_get_property(in_device : Int32, in_channel : Int32, is_input : Bool, in_property_id : Int32, io_property_data_size : Bytes, out_property_data : Bytes) -> Int32 = "objc2_AudioDeviceGetProperty"
 
-///|
 /// Queries an the AudioDevice object to get the data of the given property and
 ///                 places it in the provided buffer.
 ///
@@ -5215,31 +3845,11 @@ extern "C" fn objc2_ffi_audio_device_get_property(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetproperty
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_get_property_status(
-  in_device : UInt32,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-  io_property_data_size : Ref[UInt32],
-  out_property_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_get_property_status", b"AudioDeviceGetProperty",
-  )
-  let objc2_io_property_data_size_buf = @Objc2Runtime.ref_u32_buf(
-    io_property_data_size,
-  )
-  defer @Objc2Runtime.ref_u32_back(
-    objc2_io_property_data_size_buf, io_property_data_size,
-  )
-  objc2_ffi_audio_device_get_property(
-    in_device.reinterpret_as_int(),
-    in_channel.reinterpret_as_int(),
-    is_input,
-    in_property_id.reinterpret_as_int(),
-    objc2_io_property_data_size_buf,
-    out_property_data,
-  )
+pub fn audio_device_get_property_status(in_device : UInt, in_channel : UInt, is_input : Bool, in_property_id : UInt, io_property_data_size : Ref[UInt], out_property_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_get_property_status", b"AudioDeviceGetProperty")
+  let objc2_io_property_data_size_buf = @Objc2Runtime.ref_u32_buf(io_property_data_size)
+  defer @Objc2Runtime.ref_u32_back(objc2_io_property_data_size_buf, io_property_data_size)
+  objc2_ffi_audio_device_get_property(in_device.reinterpret_as_int(), in_channel.reinterpret_as_int(), is_input, in_property_id.reinterpret_as_int(), objc2_io_property_data_size_buf, out_property_data)
 }
 
 ///|
@@ -5272,53 +3882,15 @@ pub fn audio_device_get_property_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_get_property_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_get_property(
-  in_device : UInt32,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-  io_property_data_size : Ref[UInt32],
-  out_property_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_get_property", b"AudioDeviceGetProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_get_property_status(
-      in_device, in_channel, is_input, in_property_id, io_property_data_size, out_property_data,
-    ),
-  )
+pub fn audio_device_get_property(in_device : UInt, in_channel : UInt, is_input : Bool, in_property_id : UInt, io_property_data_size : Ref[UInt], out_property_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_device_get_property", b"AudioDeviceGetProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_get_property_status(in_device, in_channel, is_input, in_property_id, io_property_data_size, out_property_data))
 }
 
 ///|
 #borrow(in_property_data)
-extern "C" fn objc2_ffi_audio_device_set_property(
-  in_device : Int32,
-  in_when_some : Bool,
-  in_when_f0 : Double,
-  in_when_f1 : Int64,
-  in_when_f2 : Double,
-  in_when_f3 : Int64,
-  in_when_f4 : Int32,
-  in_when_f5 : Int32,
-  in_when_f6 : Int32,
-  in_when_f7 : Int32,
-  in_when_f8 : Int32,
-  in_when_f9 : Int32,
-  in_when_f10 : Int32,
-  in_when_f11 : Int32,
-  in_when_f12 : Int32,
-  in_when_f13 : Int32,
-  in_when_f14 : Int32,
-  in_channel : Int32,
-  is_input : Bool,
-  in_property_id : Int32,
-  in_property_data_size : Int32,
-  in_property_data : Bytes,
-) -> Int32 = "objc2_AudioDeviceSetProperty"
+extern "C" fn objc2_ffi_audio_device_set_property(in_device : Int32, in_when_some : Bool, in_when_f0 : Double, in_when_f1 : Int64, in_when_f2 : Double, in_when_f3 : Int64, in_when_f4 : Int32, in_when_f5 : Int32, in_when_f6 : Int32, in_when_f7 : Int32, in_when_f8 : Int32, in_when_f9 : Int32, in_when_f10 : Int32, in_when_f11 : Int32, in_when_f12 : Int32, in_when_f13 : Int32, in_when_f14 : Int32, in_channel : Int32, is_input : Bool, in_property_id : Int32, in_property_data_size : Int32, in_property_data : Bytes) -> Int32 = "objc2_AudioDeviceSetProperty"
 
-///|
 /// Tells the AudioDevice object to change the value of the given property using the
 ///                 provided data.
 ///
@@ -5351,97 +3923,13 @@ extern "C" fn objc2_ffi_audio_device_set_property(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicesetproperty
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_set_property_status(
-  in_device : UInt32,
-  in_when : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  )?,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-  in_property_data_size : UInt32,
-  in_property_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_set_property_status", b"AudioDeviceSetProperty",
-  )
-  let (
-    objc2_in_when_some,
-    in_when_f0,
-    in_when_f1,
-    in_when_f2,
-    in_when_f3,
-    in_when_f4,
-    in_when_f5,
-    in_when_f6,
-    in_when_f7,
-    in_when_f8,
-    in_when_f9,
-    in_when_f10,
-    in_when_f11,
-    in_when_f12,
-    in_when_f13,
-    in_when_f14,
-  ) = match in_when {
-    Some(objc2_s) =>
-      (
-        true,
-        objc2_s.0,
-        objc2_s.1.reinterpret_as_int64(),
-        objc2_s.2,
-        objc2_s.3.reinterpret_as_int64(),
-        objc2_s.4,
-        objc2_s.5,
-        objc2_s.6.reinterpret_as_int(),
-        objc2_s.7.reinterpret_as_int(),
-        objc2_s.8.reinterpret_as_int(),
-        objc2_s.9,
-        objc2_s.10,
-        objc2_s.11,
-        objc2_s.12,
-        objc2_s.13.reinterpret_as_int(),
-        objc2_s.14.reinterpret_as_int(),
-      )
+pub fn audio_device_set_property_status(in_device : UInt, in_when : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)?, in_channel : UInt, is_input : Bool, in_property_id : UInt, in_property_data_size : UInt, in_property_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_set_property_status", b"AudioDeviceSetProperty")
+  let (objc2_in_when_some, in_when_f0, in_when_f1, in_when_f2, in_when_f3, in_when_f4, in_when_f5, in_when_f6, in_when_f7, in_when_f8, in_when_f9, in_when_f10, in_when_f11, in_when_f12, in_when_f13, in_when_f14) = match in_when {
+    Some(objc2_s) => (true, objc2_s.0, objc2_s.1.reinterpret_as_int64(), objc2_s.2, objc2_s.3.reinterpret_as_int64(), objc2_s.4, objc2_s.5, objc2_s.6.reinterpret_as_int(), objc2_s.7.reinterpret_as_int(), objc2_s.8.reinterpret_as_int(), objc2_s.9, objc2_s.10, objc2_s.11, objc2_s.12, objc2_s.13.reinterpret_as_int(), objc2_s.14.reinterpret_as_int())
     None => (false, 0.0, 0L, 0.0, 0L, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
   }
-  objc2_ffi_audio_device_set_property(
-    in_device.reinterpret_as_int(),
-    objc2_in_when_some,
-    in_when_f0,
-    in_when_f1,
-    in_when_f2,
-    in_when_f3,
-    in_when_f4,
-    in_when_f5,
-    in_when_f6,
-    in_when_f7,
-    in_when_f8,
-    in_when_f9,
-    in_when_f10,
-    in_when_f11,
-    in_when_f12,
-    in_when_f13,
-    in_when_f14,
-    in_channel.reinterpret_as_int(),
-    is_input,
-    in_property_id.reinterpret_as_int(),
-    in_property_data_size.reinterpret_as_int(),
-    in_property_data,
-  )
+  objc2_ffi_audio_device_set_property(in_device.reinterpret_as_int(), objc2_in_when_some, in_when_f0, in_when_f1, in_when_f2, in_when_f3, in_when_f4, in_when_f5, in_when_f6, in_when_f7, in_when_f8, in_when_f9, in_when_f10, in_when_f11, in_when_f12, in_when_f13, in_when_f14, in_channel.reinterpret_as_int(), is_input, in_property_id.reinterpret_as_int(), in_property_data_size.reinterpret_as_int(), in_property_data)
 }
 
 ///|
@@ -5479,55 +3967,15 @@ pub fn audio_device_set_property_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_set_property_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_set_property(
-  in_device : UInt32,
-  in_when : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  )?,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-  in_property_data_size : UInt32,
-  in_property_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_set_property", b"AudioDeviceSetProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_set_property_status(
-      in_device, in_when, in_channel, is_input, in_property_id, in_property_data_size,
-      in_property_data,
-    ),
-  )
+pub fn audio_device_set_property(in_device : UInt, in_when : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)?, in_channel : UInt, is_input : Bool, in_property_id : UInt, in_property_data_size : UInt, in_property_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_device_set_property", b"AudioDeviceSetProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_set_property_status(in_device, in_when, in_channel, is_input, in_property_id, in_property_data_size, in_property_data))
 }
 
 ///|
 #borrow(in_proc, in_client_data)
-extern "C" fn objc2_ffi_audio_device_add_property_listener(
-  in_device : Int32,
-  in_channel : Int32,
-  is_input : Bool,
-  in_property_id : Int32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 = "objc2_AudioDeviceAddPropertyListener"
+extern "C" fn objc2_ffi_audio_device_add_property_listener(in_device : Int32, in_channel : Int32, is_input : Bool, in_property_id : Int32, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 = "objc2_AudioDeviceAddPropertyListener"
 
-///|
 /// Registers the given AudioDevicePropertyListenerProc to receive notifications
 ///                 when the given property changes.
 ///
@@ -5554,25 +4002,9 @@ extern "C" fn objc2_ffi_audio_device_add_property_listener(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceaddpropertylistener
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_add_property_listener_status(
-  in_device : UInt32,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_add_property_listener_status", b"AudioDeviceAddPropertyListener",
-  )
-  objc2_ffi_audio_device_add_property_listener(
-    in_device.reinterpret_as_int(),
-    in_channel.reinterpret_as_int(),
-    is_input,
-    in_property_id.reinterpret_as_int(),
-    in_proc,
-    in_client_data,
-  )
+pub fn audio_device_add_property_listener_status(in_device : UInt, in_channel : UInt, is_input : Bool, in_property_id : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_add_property_listener_status", b"AudioDeviceAddPropertyListener")
+  objc2_ffi_audio_device_add_property_listener(in_device.reinterpret_as_int(), in_channel.reinterpret_as_int(), is_input, in_property_id.reinterpret_as_int(), in_proc, in_client_data)
 }
 
 ///|
@@ -5604,36 +4036,15 @@ pub fn audio_device_add_property_listener_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_add_property_listener_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_add_property_listener(
-  in_device : UInt32,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_add_property_listener", b"AudioDeviceAddPropertyListener",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_add_property_listener_status(
-      in_device, in_channel, is_input, in_property_id, in_proc, in_client_data,
-    ),
-  )
+pub fn audio_device_add_property_listener(in_device : UInt, in_channel : UInt, is_input : Bool, in_property_id : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_device_add_property_listener", b"AudioDeviceAddPropertyListener")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_add_property_listener_status(in_device, in_channel, is_input, in_property_id, in_proc, in_client_data))
 }
 
 ///|
 #borrow(in_proc)
-extern "C" fn objc2_ffi_audio_device_remove_property_listener(
-  in_device : Int32,
-  in_channel : Int32,
-  is_input : Bool,
-  in_property_id : Int32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_AudioDeviceRemovePropertyListener"
+extern "C" fn objc2_ffi_audio_device_remove_property_listener(in_device : Int32, in_channel : Int32, is_input : Bool, in_property_id : Int32, in_proc : @Objc2Runtime.Ptr) -> Int32 = "objc2_AudioDeviceRemovePropertyListener"
 
-///|
 /// Unregisters the given AudioDevicePropertyListenerProc from receiving
 ///                 notifications when the given property changes.
 ///
@@ -5659,23 +4070,9 @@ extern "C" fn objc2_ffi_audio_device_remove_property_listener(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceremovepropertylistener
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_remove_property_listener_status(
-  in_device : UInt32,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_device_remove_property_listener_status", b"AudioDeviceRemovePropertyListener",
-  )
-  objc2_ffi_audio_device_remove_property_listener(
-    in_device.reinterpret_as_int(),
-    in_channel.reinterpret_as_int(),
-    is_input,
-    in_property_id.reinterpret_as_int(),
-    in_proc,
-  )
+pub fn audio_device_remove_property_listener_status(in_device : UInt, in_channel : UInt, is_input : Bool, in_property_id : UInt, in_proc : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_device_remove_property_listener_status", b"AudioDeviceRemovePropertyListener")
+  objc2_ffi_audio_device_remove_property_listener(in_device.reinterpret_as_int(), in_channel.reinterpret_as_int(), is_input, in_property_id.reinterpret_as_int(), in_proc)
 }
 
 ///|
@@ -5706,32 +4103,14 @@ pub fn audio_device_remove_property_listener_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_remove_property_listener_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_device_remove_property_listener(
-  in_device : UInt32,
-  in_channel : UInt32,
-  is_input : Bool,
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_device_remove_property_listener", b"AudioDeviceRemovePropertyListener",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_device_remove_property_listener_status(
-      in_device, in_channel, is_input, in_property_id, in_proc,
-    ),
-  )
+pub fn audio_device_remove_property_listener(in_device : UInt, in_channel : UInt, is_input : Bool, in_property_id : UInt, in_proc : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_device_remove_property_listener", b"AudioDeviceRemovePropertyListener")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_device_remove_property_listener_status(in_device, in_channel, is_input, in_property_id, in_proc))
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_stream_get_property_info(
-  in_stream : Int32,
-  in_channel : Int32,
-  in_property_id : Int32,
-) -> Int32 = "objc2_AudioStreamGetPropertyInfo"
+extern "C" fn objc2_ffi_audio_stream_get_property_info(in_stream : Int32, in_channel : Int32, in_property_id : Int32) -> Int32 = "objc2_AudioStreamGetPropertyInfo"
 
-///|
 /// Retrieve information about the given property of an AudioStream.
 ///
 /// Parameters:
@@ -5755,24 +4134,10 @@ extern "C" fn objc2_ffi_audio_stream_get_property_info(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamgetpropertyinfo
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_get_property_info_status(
-  in_stream : UInt32,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_get_property_info_status", b"AudioStreamGetPropertyInfo",
-  )
-  let objc2_r = objc2_ffi_audio_stream_get_property_info(
-    in_stream.reinterpret_as_int(),
-    in_channel.reinterpret_as_int(),
-    in_property_id.reinterpret_as_int(),
-  )
-  (
-    objc2_r,
-    @Objc2Runtime.lane_i32(0).reinterpret_as_uint(),
-    @Objc2Runtime.lane_bool(1),
-  )
+pub fn audio_stream_get_property_info_status(in_stream : UInt, in_channel : UInt, in_property_id : UInt) -> (Int32, UInt, Bool) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_stream_get_property_info_status", b"AudioStreamGetPropertyInfo")
+  let objc2_r = objc2_ffi_audio_stream_get_property_info(in_stream.reinterpret_as_int(), in_channel.reinterpret_as_int(), in_property_id.reinterpret_as_int())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint(), @Objc2Runtime.lane_bool(1))
 }
 
 ///|
@@ -5801,32 +4166,17 @@ pub fn audio_stream_get_property_info_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_get_property_info_status` returns the raw code first.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_get_property_info(
-  in_stream : UInt32,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-) -> (UInt32, Bool) raise {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_get_property_info", b"AudioStreamGetPropertyInfo",
-  )
-  let (objc2_s, objc2_r0, objc2_r1) = audio_stream_get_property_info_status(
-    in_stream, in_channel, in_property_id,
-  )
+pub fn audio_stream_get_property_info(in_stream : UInt, in_channel : UInt, in_property_id : UInt) -> (UInt, Bool) raise {
+  @Objc2Runtime.require_symbol("audio_stream_get_property_info", b"AudioStreamGetPropertyInfo")
+  let (objc2_s, objc2_r0, objc2_r1) = audio_stream_get_property_info_status(in_stream, in_channel, in_property_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   (objc2_r0, objc2_r1)
 }
 
 ///|
 #borrow(io_property_data_size, out_property_data)
-extern "C" fn objc2_ffi_audio_stream_get_property(
-  in_stream : Int32,
-  in_channel : Int32,
-  in_property_id : Int32,
-  io_property_data_size : Bytes,
-  out_property_data : Bytes,
-) -> Int32 = "objc2_AudioStreamGetProperty"
+extern "C" fn objc2_ffi_audio_stream_get_property(in_stream : Int32, in_channel : Int32, in_property_id : Int32, io_property_data_size : Bytes, out_property_data : Bytes) -> Int32 = "objc2_AudioStreamGetProperty"
 
-///|
 /// Queries an the AudioStream object to get the data of the given property and
 ///                 places it in the provided buffer.
 ///
@@ -5852,29 +4202,11 @@ extern "C" fn objc2_ffi_audio_stream_get_property(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamgetproperty
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_get_property_status(
-  in_stream : UInt32,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-  io_property_data_size : Ref[UInt32],
-  out_property_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_get_property_status", b"AudioStreamGetProperty",
-  )
-  let objc2_io_property_data_size_buf = @Objc2Runtime.ref_u32_buf(
-    io_property_data_size,
-  )
-  defer @Objc2Runtime.ref_u32_back(
-    objc2_io_property_data_size_buf, io_property_data_size,
-  )
-  objc2_ffi_audio_stream_get_property(
-    in_stream.reinterpret_as_int(),
-    in_channel.reinterpret_as_int(),
-    in_property_id.reinterpret_as_int(),
-    objc2_io_property_data_size_buf,
-    out_property_data,
-  )
+pub fn audio_stream_get_property_status(in_stream : UInt, in_channel : UInt, in_property_id : UInt, io_property_data_size : Ref[UInt], out_property_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_stream_get_property_status", b"AudioStreamGetProperty")
+  let objc2_io_property_data_size_buf = @Objc2Runtime.ref_u32_buf(io_property_data_size)
+  defer @Objc2Runtime.ref_u32_back(objc2_io_property_data_size_buf, io_property_data_size)
+  objc2_ffi_audio_stream_get_property(in_stream.reinterpret_as_int(), in_channel.reinterpret_as_int(), in_property_id.reinterpret_as_int(), objc2_io_property_data_size_buf, out_property_data)
 }
 
 ///|
@@ -5905,51 +4237,15 @@ pub fn audio_stream_get_property_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_get_property_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_get_property(
-  in_stream : UInt32,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-  io_property_data_size : Ref[UInt32],
-  out_property_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_get_property", b"AudioStreamGetProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_stream_get_property_status(
-      in_stream, in_channel, in_property_id, io_property_data_size, out_property_data,
-    ),
-  )
+pub fn audio_stream_get_property(in_stream : UInt, in_channel : UInt, in_property_id : UInt, io_property_data_size : Ref[UInt], out_property_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_stream_get_property", b"AudioStreamGetProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_stream_get_property_status(in_stream, in_channel, in_property_id, io_property_data_size, out_property_data))
 }
 
 ///|
 #borrow(in_property_data)
-extern "C" fn objc2_ffi_audio_stream_set_property(
-  in_stream : Int32,
-  in_when_some : Bool,
-  in_when_f0 : Double,
-  in_when_f1 : Int64,
-  in_when_f2 : Double,
-  in_when_f3 : Int64,
-  in_when_f4 : Int32,
-  in_when_f5 : Int32,
-  in_when_f6 : Int32,
-  in_when_f7 : Int32,
-  in_when_f8 : Int32,
-  in_when_f9 : Int32,
-  in_when_f10 : Int32,
-  in_when_f11 : Int32,
-  in_when_f12 : Int32,
-  in_when_f13 : Int32,
-  in_when_f14 : Int32,
-  in_channel : Int32,
-  in_property_id : Int32,
-  in_property_data_size : Int32,
-  in_property_data : Bytes,
-) -> Int32 = "objc2_AudioStreamSetProperty"
+extern "C" fn objc2_ffi_audio_stream_set_property(in_stream : Int32, in_when_some : Bool, in_when_f0 : Double, in_when_f1 : Int64, in_when_f2 : Double, in_when_f3 : Int64, in_when_f4 : Int32, in_when_f5 : Int32, in_when_f6 : Int32, in_when_f7 : Int32, in_when_f8 : Int32, in_when_f9 : Int32, in_when_f10 : Int32, in_when_f11 : Int32, in_when_f12 : Int32, in_when_f13 : Int32, in_when_f14 : Int32, in_channel : Int32, in_property_id : Int32, in_property_data_size : Int32, in_property_data : Bytes) -> Int32 = "objc2_AudioStreamSetProperty"
 
-///|
 /// Tells the AudioStream object to change the value of the given property using the
 ///                 provided data.
 ///
@@ -5980,95 +4276,13 @@ extern "C" fn objc2_ffi_audio_stream_set_property(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamsetproperty
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_set_property_status(
-  in_stream : UInt32,
-  in_when : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  )?,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-  in_property_data_size : UInt32,
-  in_property_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_set_property_status", b"AudioStreamSetProperty",
-  )
-  let (
-    objc2_in_when_some,
-    in_when_f0,
-    in_when_f1,
-    in_when_f2,
-    in_when_f3,
-    in_when_f4,
-    in_when_f5,
-    in_when_f6,
-    in_when_f7,
-    in_when_f8,
-    in_when_f9,
-    in_when_f10,
-    in_when_f11,
-    in_when_f12,
-    in_when_f13,
-    in_when_f14,
-  ) = match in_when {
-    Some(objc2_s) =>
-      (
-        true,
-        objc2_s.0,
-        objc2_s.1.reinterpret_as_int64(),
-        objc2_s.2,
-        objc2_s.3.reinterpret_as_int64(),
-        objc2_s.4,
-        objc2_s.5,
-        objc2_s.6.reinterpret_as_int(),
-        objc2_s.7.reinterpret_as_int(),
-        objc2_s.8.reinterpret_as_int(),
-        objc2_s.9,
-        objc2_s.10,
-        objc2_s.11,
-        objc2_s.12,
-        objc2_s.13.reinterpret_as_int(),
-        objc2_s.14.reinterpret_as_int(),
-      )
+pub fn audio_stream_set_property_status(in_stream : UInt, in_when : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)?, in_channel : UInt, in_property_id : UInt, in_property_data_size : UInt, in_property_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_stream_set_property_status", b"AudioStreamSetProperty")
+  let (objc2_in_when_some, in_when_f0, in_when_f1, in_when_f2, in_when_f3, in_when_f4, in_when_f5, in_when_f6, in_when_f7, in_when_f8, in_when_f9, in_when_f10, in_when_f11, in_when_f12, in_when_f13, in_when_f14) = match in_when {
+    Some(objc2_s) => (true, objc2_s.0, objc2_s.1.reinterpret_as_int64(), objc2_s.2, objc2_s.3.reinterpret_as_int64(), objc2_s.4, objc2_s.5, objc2_s.6.reinterpret_as_int(), objc2_s.7.reinterpret_as_int(), objc2_s.8.reinterpret_as_int(), objc2_s.9, objc2_s.10, objc2_s.11, objc2_s.12, objc2_s.13.reinterpret_as_int(), objc2_s.14.reinterpret_as_int())
     None => (false, 0.0, 0L, 0.0, 0L, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
   }
-  objc2_ffi_audio_stream_set_property(
-    in_stream.reinterpret_as_int(),
-    objc2_in_when_some,
-    in_when_f0,
-    in_when_f1,
-    in_when_f2,
-    in_when_f3,
-    in_when_f4,
-    in_when_f5,
-    in_when_f6,
-    in_when_f7,
-    in_when_f8,
-    in_when_f9,
-    in_when_f10,
-    in_when_f11,
-    in_when_f12,
-    in_when_f13,
-    in_when_f14,
-    in_channel.reinterpret_as_int(),
-    in_property_id.reinterpret_as_int(),
-    in_property_data_size.reinterpret_as_int(),
-    in_property_data,
-  )
+  objc2_ffi_audio_stream_set_property(in_stream.reinterpret_as_int(), objc2_in_when_some, in_when_f0, in_when_f1, in_when_f2, in_when_f3, in_when_f4, in_when_f5, in_when_f6, in_when_f7, in_when_f8, in_when_f9, in_when_f10, in_when_f11, in_when_f12, in_when_f13, in_when_f14, in_channel.reinterpret_as_int(), in_property_id.reinterpret_as_int(), in_property_data_size.reinterpret_as_int(), in_property_data)
 }
 
 ///|
@@ -6104,52 +4318,15 @@ pub fn audio_stream_set_property_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_set_property_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_set_property(
-  in_stream : UInt32,
-  in_when : (
-    Double,
-    UInt64,
-    Double,
-    UInt64,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-    UInt32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    UInt32,
-    UInt32,
-  )?,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-  in_property_data_size : UInt32,
-  in_property_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_set_property", b"AudioStreamSetProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_stream_set_property_status(
-      in_stream, in_when, in_channel, in_property_id, in_property_data_size, in_property_data,
-    ),
-  )
+pub fn audio_stream_set_property(in_stream : UInt, in_when : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt)?, in_channel : UInt, in_property_id : UInt, in_property_data_size : UInt, in_property_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_stream_set_property", b"AudioStreamSetProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_stream_set_property_status(in_stream, in_when, in_channel, in_property_id, in_property_data_size, in_property_data))
 }
 
 ///|
 #borrow(in_proc, in_client_data)
-extern "C" fn objc2_ffi_audio_stream_add_property_listener(
-  in_stream : Int32,
-  in_channel : Int32,
-  in_property_id : Int32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 = "objc2_AudioStreamAddPropertyListener"
+extern "C" fn objc2_ffi_audio_stream_add_property_listener(in_stream : Int32, in_channel : Int32, in_property_id : Int32, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 = "objc2_AudioStreamAddPropertyListener"
 
-///|
 /// Registers the given AudioStreamPropertyListenerProc to receive notifications
 ///                 when the given property changes.
 ///
@@ -6174,23 +4351,9 @@ extern "C" fn objc2_ffi_audio_stream_add_property_listener(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamaddpropertylistener
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_add_property_listener_status(
-  in_stream : UInt32,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_add_property_listener_status", b"AudioStreamAddPropertyListener",
-  )
-  objc2_ffi_audio_stream_add_property_listener(
-    in_stream.reinterpret_as_int(),
-    in_channel.reinterpret_as_int(),
-    in_property_id.reinterpret_as_int(),
-    in_proc,
-    in_client_data,
-  )
+pub fn audio_stream_add_property_listener_status(in_stream : UInt, in_channel : UInt, in_property_id : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_stream_add_property_listener_status", b"AudioStreamAddPropertyListener")
+  objc2_ffi_audio_stream_add_property_listener(in_stream.reinterpret_as_int(), in_channel.reinterpret_as_int(), in_property_id.reinterpret_as_int(), in_proc, in_client_data)
 }
 
 ///|
@@ -6220,34 +4383,15 @@ pub fn audio_stream_add_property_listener_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_add_property_listener_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_add_property_listener(
-  in_stream : UInt32,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-  in_client_data : Bytes,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_add_property_listener", b"AudioStreamAddPropertyListener",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_stream_add_property_listener_status(
-      in_stream, in_channel, in_property_id, in_proc, in_client_data,
-    ),
-  )
+pub fn audio_stream_add_property_listener(in_stream : UInt, in_channel : UInt, in_property_id : UInt, in_proc : @Objc2Runtime.Ptr, in_client_data : Bytes) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_stream_add_property_listener", b"AudioStreamAddPropertyListener")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_stream_add_property_listener_status(in_stream, in_channel, in_property_id, in_proc, in_client_data))
 }
 
 ///|
 #borrow(in_proc)
-extern "C" fn objc2_ffi_audio_stream_remove_property_listener(
-  in_stream : Int32,
-  in_channel : Int32,
-  in_property_id : Int32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_AudioStreamRemovePropertyListener"
+extern "C" fn objc2_ffi_audio_stream_remove_property_listener(in_stream : Int32, in_channel : Int32, in_property_id : Int32, in_proc : @Objc2Runtime.Ptr) -> Int32 = "objc2_AudioStreamRemovePropertyListener"
 
-///|
 /// Unregisters the given AudioStreamPropertyListenerProc from receiving
 ///                 notifications when the given property changes.
 ///
@@ -6271,21 +4415,9 @@ extern "C" fn objc2_ffi_audio_stream_remove_property_listener(
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamremovepropertylistener
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_remove_property_listener_status(
-  in_stream : UInt32,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_remove_property_listener_status", b"AudioStreamRemovePropertyListener",
-  )
-  objc2_ffi_audio_stream_remove_property_listener(
-    in_stream.reinterpret_as_int(),
-    in_channel.reinterpret_as_int(),
-    in_property_id.reinterpret_as_int(),
-    in_proc,
-  )
+pub fn audio_stream_remove_property_listener_status(in_stream : UInt, in_channel : UInt, in_property_id : UInt, in_proc : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_stream_remove_property_listener_status", b"AudioStreamRemovePropertyListener")
+  objc2_ffi_audio_stream_remove_property_listener(in_stream.reinterpret_as_int(), in_channel.reinterpret_as_int(), in_property_id.reinterpret_as_int(), in_proc)
 }
 
 ///|
@@ -6314,37 +4446,22 @@ pub fn audio_stream_remove_property_listener_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_remove_property_listener_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.6.")
-pub fn audio_stream_remove_property_listener(
-  in_stream : UInt32,
-  in_channel : UInt32,
-  in_property_id : UInt32,
-  in_proc : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "audio_stream_remove_property_listener", b"AudioStreamRemovePropertyListener",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    audio_stream_remove_property_listener_status(
-      in_stream, in_channel, in_property_id, in_proc,
-    ),
-  )
+pub fn audio_stream_remove_property_listener(in_stream : UInt, in_channel : UInt, in_property_id : UInt, in_proc : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("audio_stream_remove_property_listener", b"AudioStreamRemovePropertyListener")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_stream_remove_property_listener_status(in_stream, in_channel, in_property_id, in_proc))
 }
 
 ///|
 extern "C" fn objc2_ffi_audio_get_current_host_time() -> Int64 = "objc2_AudioGetCurrentHostTime"
 
-///|
 /// Gets the current host time.
 ///
 /// Returns: A UInt64 containing the current host time.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiogetcurrenthosttime()
 pub fn audio_get_current_host_time() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_get_current_host_time", b"AudioGetCurrentHostTime",
-  )
-  objc2_ffi_audio_get_current_host_time().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("audio_get_current_host_time", b"AudioGetCurrentHostTime")
+  (objc2_ffi_audio_get_current_host_time()).reinterpret_as_uint64()
 }
 
 ///|
@@ -6358,7 +4475,6 @@ pub extern "C" fn audio_get_host_clock_frequency() -> Double = "objc2_AudioGetHo
 ///|
 extern "C" fn objc2_ffi_audio_get_host_clock_minimum_time_delta() -> Int32 = "objc2_AudioGetHostClockMinimumTimeDelta"
 
-///|
 /// Gets the smallest number of ticks that two succeeding values will ever differ.
 ///                 by.
 ///
@@ -6366,19 +4482,14 @@ extern "C" fn objc2_ffi_audio_get_host_clock_minimum_time_delta() -> Int32 = "ob
 ///                 ever differ.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiogethostclockminimumtimedelta()
-pub fn audio_get_host_clock_minimum_time_delta() -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_get_host_clock_minimum_time_delta", b"AudioGetHostClockMinimumTimeDelta",
-  )
-  objc2_ffi_audio_get_host_clock_minimum_time_delta().reinterpret_as_uint()
+pub fn audio_get_host_clock_minimum_time_delta() -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_get_host_clock_minimum_time_delta", b"AudioGetHostClockMinimumTimeDelta")
+  (objc2_ffi_audio_get_host_clock_minimum_time_delta()).reinterpret_as_uint()
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_convert_host_time_to_nanos(
-  in_host_time : Int64,
-) -> Int64 = "objc2_AudioConvertHostTimeToNanos"
+extern "C" fn objc2_ffi_audio_convert_host_time_to_nanos(in_host_time : Int64) -> Int64 = "objc2_AudioConvertHostTimeToNanos"
 
-///|
 /// Convert the given host time into a time in nanoseconds.
 ///
 /// Parameters:
@@ -6388,23 +4499,14 @@ extern "C" fn objc2_ffi_audio_convert_host_time_to_nanos(
 /// Returns: A UInt64 containining the converted host time.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioconverthosttimetonanos(_:)
-pub fn audio_convert_host_time_to_nanos(
-  in_host_time : UInt64,
-) -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_convert_host_time_to_nanos", b"AudioConvertHostTimeToNanos",
-  )
-  objc2_ffi_audio_convert_host_time_to_nanos(
-    in_host_time.reinterpret_as_int64(),
-  ).reinterpret_as_uint64()
+pub fn audio_convert_host_time_to_nanos(in_host_time : UInt64) -> UInt64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_convert_host_time_to_nanos", b"AudioConvertHostTimeToNanos")
+  (objc2_ffi_audio_convert_host_time_to_nanos(in_host_time.reinterpret_as_int64())).reinterpret_as_uint64()
 }
 
 ///|
-extern "C" fn objc2_ffi_audio_convert_nanos_to_host_time(
-  in_nanos : Int64,
-) -> Int64 = "objc2_AudioConvertNanosToHostTime"
+extern "C" fn objc2_ffi_audio_convert_nanos_to_host_time(in_nanos : Int64) -> Int64 = "objc2_AudioConvertNanosToHostTime"
 
-///|
 /// Convert the given nanosecond time into a host time.
 ///
 /// Parameters:
@@ -6414,79 +4516,35 @@ extern "C" fn objc2_ffi_audio_convert_nanos_to_host_time(
 /// Returns: A UInt64 containining the converted nanosecond time.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audioconvertnanostohosttime(_:)
-pub fn audio_convert_nanos_to_host_time(
-  in_nanos : UInt64,
-) -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "audio_convert_nanos_to_host_time", b"AudioConvertNanosToHostTime",
-  )
-  objc2_ffi_audio_convert_nanos_to_host_time(in_nanos.reinterpret_as_int64()).reinterpret_as_uint64()
+pub fn audio_convert_nanos_to_host_time(in_nanos : UInt64) -> UInt64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("audio_convert_nanos_to_host_time", b"AudioConvertNanosToHostTime")
+  (objc2_ffi_audio_convert_nanos_to_host_time(in_nanos.reinterpret_as_int64())).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_u32_ptr_ffi(
-  invoke : FuncRef[
-    ((UInt32, @Objc2Runtime.Ptr) -> Unit, UInt32, @Objc2Runtime.Ptr) -> Unit,
-  ],
-  closure : (UInt32, @Objc2Runtime.Ptr) -> Unit,
+  invoke : FuncRef[(((UInt, @Objc2Runtime.Ptr) -> Unit), UInt, @Objc2Runtime.Ptr) -> Unit],
+  closure : (UInt, @Objc2Runtime.Ptr) -> Unit,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_audio_blk_v_of_u32_ptr"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_u32_ptr(
-  f : (UInt32, @Objc2Runtime.Ptr) -> Unit,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_v_of_u32_ptr_ffi(fn(g, x0, x1) { g(x0, x1) }, f),
-  )
+fn objc2_blk_v_of_u32_ptr(f : (UInt, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_v_of_u32_ptr_ffi(fn(g, x0, x1) { g(x0, x1) }, f))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_ptr_ptr_ptr_ptr_ptr_ffi(
-  invoke : FuncRef[
-    (
-      (
-        @Objc2Runtime.Ptr,
-        @Objc2Runtime.Ptr,
-        @Objc2Runtime.Ptr,
-        @Objc2Runtime.Ptr,
-        @Objc2Runtime.Ptr,
-      ) -> Unit,
-      @Objc2Runtime.Ptr,
-      @Objc2Runtime.Ptr,
-      @Objc2Runtime.Ptr,
-      @Objc2Runtime.Ptr,
-      @Objc2Runtime.Ptr,
-    ) -> Unit,
-  ],
-  closure : (
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-  ) -> Unit,
+  invoke : FuncRef[(((@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit), @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit],
+  closure : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_audio_blk_v_of_ptr_ptr_ptr_ptr_ptr"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_ptr_ptr_ptr_ptr_ptr(
-  f : (
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-  ) -> Unit,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_v_of_ptr_ptr_ptr_ptr_ptr_ffi(
-      fn(g, x0, x1, x2, x3, x4) { g(x0, x1, x2, x3, x4) },
-      f,
-    ),
-  )
+fn objc2_blk_v_of_ptr_ptr_ptr_ptr_ptr(f : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_v_of_ptr_ptr_ptr_ptr_ptr_ffi(fn(g, x0, x1, x2, x3, x4) { g(x0, x1, x2, x3, x4) }, f))
 }
 
 ///|

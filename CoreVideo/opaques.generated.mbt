@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -47,7 +44,7 @@ pub fn CVBuffer::from_ptr(p : @Objc2Runtime.Ptr) -> CVBuffer {
 }
 
 ///|
-pub impl Eq for CVBuffer with fn equal(self, other) {
+pub impl Eq for CVBuffer with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -76,15 +73,11 @@ pub fn adopt_cvdisplaylink(p : CVDisplayLink) -> CVDisplayLink? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvdisplaylink_to_ptr(
-  p : CVDisplayLink,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvdisplaylink_to_ptr(p : CVDisplayLink) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvdisplaylink_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVDisplayLink = "objc2_assume_object"
+extern "C" fn objc2_cvdisplaylink_from_ptr(p : @Objc2Runtime.Ptr) -> CVDisplayLink = "objc2_assume_object"
 
 ///|
 pub fn CVDisplayLink::as_ptr(self : CVDisplayLink) -> @Objc2Runtime.Ptr {
@@ -98,15 +91,11 @@ pub fn CVDisplayLink::from_ptr(p : @Objc2Runtime.Ptr) -> CVDisplayLink {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvdisplaylink_to_cftype(
-  p : CVDisplayLink,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvdisplaylink_to_cftype(p : CVDisplayLink) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvdisplaylink_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVDisplayLink = "objc2_assume_object"
+extern "C" fn objc2_cvdisplaylink_from_cftype(p : @Objc2Runtime.CFType) -> CVDisplayLink = "objc2_assume_object"
 
 ///|
 pub fn CVDisplayLink::as_cftype(self : CVDisplayLink) -> @Objc2Runtime.CFType {
@@ -120,9 +109,7 @@ pub fn CVDisplayLink::from_cftype(cf : @Objc2Runtime.CFType) -> CVDisplayLink {
 
 ///|
 /// `Some` when `cf` really is a CVDisplayLink (`CVDisplayLinkGetTypeID`).
-pub fn CVDisplayLink::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVDisplayLink? {
+pub fn CVDisplayLink::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVDisplayLink? {
   if @Objc2Runtime.cf_is_type(cf, b"CVDisplayLinkGetTypeID") {
     Some(objc2_cvdisplaylink_from_cftype(cf))
   } else {
@@ -131,31 +118,27 @@ pub fn CVDisplayLink::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVDisplayLink with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVDisplayLink with as_cftype(self) {
   objc2_cvdisplaylink_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVDisplayLink with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVDisplayLink with from_cftype(cf) {
   objc2_cvdisplaylink_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvdisplaylink_retained(
-  p : CVDisplayLink,
-) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
+pub fn adopt_cvdisplaylink_retained(p : CVDisplayLink) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvdisplaylink(
-  p : CVDisplayLink,
-) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
+pub fn retain_cvdisplaylink(p : CVDisplayLink) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVDisplayLink with fn equal(self, other) {
+pub impl Eq for CVDisplayLink with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -184,15 +167,11 @@ pub fn adopt_cvimagebuffer(p : CVImageBuffer) -> CVImageBuffer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvimagebuffer_to_ptr(
-  p : CVImageBuffer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvimagebuffer_to_ptr(p : CVImageBuffer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvimagebuffer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVImageBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvimagebuffer_from_ptr(p : @Objc2Runtime.Ptr) -> CVImageBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVImageBuffer::as_ptr(self : CVImageBuffer) -> @Objc2Runtime.Ptr {
@@ -214,7 +193,7 @@ pub fn CVImageBuffer::as_cvbuffer(self : CVImageBuffer) -> CVBuffer {
 }
 
 ///|
-pub impl Eq for CVImageBuffer with fn equal(self, other) {
+pub impl Eq for CVImageBuffer with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -243,15 +222,11 @@ pub fn adopt_cvmetalbuffer(p : CVMetalBuffer) -> CVMetalBuffer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetalbuffer_to_ptr(
-  p : CVMetalBuffer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvmetalbuffer_to_ptr(p : CVMetalBuffer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetalbuffer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVMetalBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvmetalbuffer_from_ptr(p : @Objc2Runtime.Ptr) -> CVMetalBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVMetalBuffer::as_ptr(self : CVMetalBuffer) -> @Objc2Runtime.Ptr {
@@ -274,15 +249,11 @@ pub fn CVMetalBuffer::as_cvbuffer(self : CVMetalBuffer) -> CVBuffer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetalbuffer_to_cftype(
-  p : CVMetalBuffer,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvmetalbuffer_to_cftype(p : CVMetalBuffer) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetalbuffer_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVMetalBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvmetalbuffer_from_cftype(p : @Objc2Runtime.CFType) -> CVMetalBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVMetalBuffer::as_cftype(self : CVMetalBuffer) -> @Objc2Runtime.CFType {
@@ -296,9 +267,7 @@ pub fn CVMetalBuffer::from_cftype(cf : @Objc2Runtime.CFType) -> CVMetalBuffer {
 
 ///|
 /// `Some` when `cf` really is a CVMetalBuffer (`CVMetalBufferGetTypeID`).
-pub fn CVMetalBuffer::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVMetalBuffer? {
+pub fn CVMetalBuffer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVMetalBuffer? {
   if @Objc2Runtime.cf_is_type(cf, b"CVMetalBufferGetTypeID") {
     Some(objc2_cvmetalbuffer_from_cftype(cf))
   } else {
@@ -307,31 +276,27 @@ pub fn CVMetalBuffer::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVMetalBuffer with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVMetalBuffer with as_cftype(self) {
   objc2_cvmetalbuffer_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVMetalBuffer with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVMetalBuffer with from_cftype(cf) {
   objc2_cvmetalbuffer_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvmetalbuffer_retained(
-  p : CVMetalBuffer,
-) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? {
+pub fn adopt_cvmetalbuffer_retained(p : CVMetalBuffer) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvmetalbuffer(
-  p : CVMetalBuffer,
-) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? {
+pub fn retain_cvmetalbuffer(p : CVMetalBuffer) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVMetalBuffer with fn equal(self, other) {
+pub impl Eq for CVMetalBuffer with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -360,15 +325,11 @@ pub fn adopt_cvpixelbuffer(p : CVPixelBuffer) -> CVPixelBuffer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvpixelbuffer_to_ptr(
-  p : CVPixelBuffer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvpixelbuffer_to_ptr(p : CVPixelBuffer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvpixelbuffer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVPixelBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvpixelbuffer_from_ptr(p : @Objc2Runtime.Ptr) -> CVPixelBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVPixelBuffer::as_ptr(self : CVPixelBuffer) -> @Objc2Runtime.Ptr {
@@ -391,9 +352,7 @@ pub fn CVPixelBuffer::as_cvbuffer(self : CVPixelBuffer) -> CVBuffer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvpixelbuffer_to_cvimagebuffer(
-  p : CVPixelBuffer,
-) -> CVImageBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvpixelbuffer_to_cvimagebuffer(p : CVPixelBuffer) -> CVImageBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVPixelBuffer::as_cvimagebuffer(self : CVPixelBuffer) -> CVImageBuffer {
@@ -402,15 +361,11 @@ pub fn CVPixelBuffer::as_cvimagebuffer(self : CVPixelBuffer) -> CVImageBuffer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvpixelbuffer_to_cftype(
-  p : CVPixelBuffer,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvpixelbuffer_to_cftype(p : CVPixelBuffer) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvpixelbuffer_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVPixelBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvpixelbuffer_from_cftype(p : @Objc2Runtime.CFType) -> CVPixelBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVPixelBuffer::as_cftype(self : CVPixelBuffer) -> @Objc2Runtime.CFType {
@@ -424,9 +379,7 @@ pub fn CVPixelBuffer::from_cftype(cf : @Objc2Runtime.CFType) -> CVPixelBuffer {
 
 ///|
 /// `Some` when `cf` really is a CVPixelBuffer (`CVPixelBufferGetTypeID`).
-pub fn CVPixelBuffer::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVPixelBuffer? {
+pub fn CVPixelBuffer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVPixelBuffer? {
   if @Objc2Runtime.cf_is_type(cf, b"CVPixelBufferGetTypeID") {
     Some(objc2_cvpixelbuffer_from_cftype(cf))
   } else {
@@ -435,31 +388,27 @@ pub fn CVPixelBuffer::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVPixelBuffer with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVPixelBuffer with as_cftype(self) {
   objc2_cvpixelbuffer_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVPixelBuffer with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVPixelBuffer with from_cftype(cf) {
   objc2_cvpixelbuffer_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvpixelbuffer_retained(
-  p : CVPixelBuffer,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+pub fn adopt_cvpixelbuffer_retained(p : CVPixelBuffer) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvpixelbuffer(
-  p : CVPixelBuffer,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+pub fn retain_cvpixelbuffer(p : CVPixelBuffer) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVPixelBuffer with fn equal(self, other) {
+pub impl Eq for CVPixelBuffer with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -488,15 +437,11 @@ pub fn adopt_cvmetaltexture(p : CVMetalTexture) -> CVMetalTexture? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexture_to_ptr(
-  p : CVMetalTexture,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvmetaltexture_to_ptr(p : CVMetalTexture) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexture_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVMetalTexture = "objc2_assume_object"
+extern "C" fn objc2_cvmetaltexture_from_ptr(p : @Objc2Runtime.Ptr) -> CVMetalTexture = "objc2_assume_object"
 
 ///|
 pub fn CVMetalTexture::as_ptr(self : CVMetalTexture) -> @Objc2Runtime.Ptr {
@@ -519,9 +464,7 @@ pub fn CVMetalTexture::as_cvbuffer(self : CVMetalTexture) -> CVBuffer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexture_to_cvimagebuffer(
-  p : CVMetalTexture,
-) -> CVImageBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvmetaltexture_to_cvimagebuffer(p : CVMetalTexture) -> CVImageBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVMetalTexture::as_cvimagebuffer(self : CVMetalTexture) -> CVImageBuffer {
@@ -530,15 +473,11 @@ pub fn CVMetalTexture::as_cvimagebuffer(self : CVMetalTexture) -> CVImageBuffer 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexture_to_cftype(
-  p : CVMetalTexture,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvmetaltexture_to_cftype(p : CVMetalTexture) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexture_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVMetalTexture = "objc2_assume_object"
+extern "C" fn objc2_cvmetaltexture_from_cftype(p : @Objc2Runtime.CFType) -> CVMetalTexture = "objc2_assume_object"
 
 ///|
 pub fn CVMetalTexture::as_cftype(self : CVMetalTexture) -> @Objc2Runtime.CFType {
@@ -552,9 +491,7 @@ pub fn CVMetalTexture::from_cftype(cf : @Objc2Runtime.CFType) -> CVMetalTexture 
 
 ///|
 /// `Some` when `cf` really is a CVMetalTexture (`CVMetalTextureGetTypeID`).
-pub fn CVMetalTexture::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVMetalTexture? {
+pub fn CVMetalTexture::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVMetalTexture? {
   if @Objc2Runtime.cf_is_type(cf, b"CVMetalTextureGetTypeID") {
     Some(objc2_cvmetaltexture_from_cftype(cf))
   } else {
@@ -563,31 +500,27 @@ pub fn CVMetalTexture::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVMetalTexture with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVMetalTexture with as_cftype(self) {
   objc2_cvmetaltexture_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVMetalTexture with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVMetalTexture with from_cftype(cf) {
   objc2_cvmetaltexture_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvmetaltexture_retained(
-  p : CVMetalTexture,
-) -> @Objc2Runtime.CFRetained[CVMetalTexture]? {
+pub fn adopt_cvmetaltexture_retained(p : CVMetalTexture) -> @Objc2Runtime.CFRetained[CVMetalTexture]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvmetaltexture(
-  p : CVMetalTexture,
-) -> @Objc2Runtime.CFRetained[CVMetalTexture]? {
+pub fn retain_cvmetaltexture(p : CVMetalTexture) -> @Objc2Runtime.CFRetained[CVMetalTexture]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVMetalTexture with fn equal(self, other) {
+pub impl Eq for CVMetalTexture with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -616,15 +549,11 @@ pub fn adopt_cvopenglbuffer(p : CVOpenGLBuffer) -> CVOpenGLBuffer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglbuffer_to_ptr(
-  p : CVOpenGLBuffer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvopenglbuffer_to_ptr(p : CVOpenGLBuffer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglbuffer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVOpenGLBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvopenglbuffer_from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVOpenGLBuffer::as_ptr(self : CVOpenGLBuffer) -> @Objc2Runtime.Ptr {
@@ -647,9 +576,7 @@ pub fn CVOpenGLBuffer::as_cvbuffer(self : CVOpenGLBuffer) -> CVBuffer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglbuffer_to_cvimagebuffer(
-  p : CVOpenGLBuffer,
-) -> CVImageBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvopenglbuffer_to_cvimagebuffer(p : CVOpenGLBuffer) -> CVImageBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVOpenGLBuffer::as_cvimagebuffer(self : CVOpenGLBuffer) -> CVImageBuffer {
@@ -658,15 +585,11 @@ pub fn CVOpenGLBuffer::as_cvimagebuffer(self : CVOpenGLBuffer) -> CVImageBuffer 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglbuffer_to_cftype(
-  p : CVOpenGLBuffer,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvopenglbuffer_to_cftype(p : CVOpenGLBuffer) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglbuffer_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVOpenGLBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvopenglbuffer_from_cftype(p : @Objc2Runtime.CFType) -> CVOpenGLBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVOpenGLBuffer::as_cftype(self : CVOpenGLBuffer) -> @Objc2Runtime.CFType {
@@ -680,9 +603,7 @@ pub fn CVOpenGLBuffer::from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLBuffer 
 
 ///|
 /// `Some` when `cf` really is a CVOpenGLBuffer (`CVOpenGLBufferGetTypeID`).
-pub fn CVOpenGLBuffer::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLBuffer? {
+pub fn CVOpenGLBuffer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLBuffer? {
   if @Objc2Runtime.cf_is_type(cf, b"CVOpenGLBufferGetTypeID") {
     Some(objc2_cvopenglbuffer_from_cftype(cf))
   } else {
@@ -691,31 +612,27 @@ pub fn CVOpenGLBuffer::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLBuffer with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLBuffer with as_cftype(self) {
   objc2_cvopenglbuffer_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLBuffer with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLBuffer with from_cftype(cf) {
   objc2_cvopenglbuffer_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvopenglbuffer_retained(
-  p : CVOpenGLBuffer,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
+pub fn adopt_cvopenglbuffer_retained(p : CVOpenGLBuffer) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvopenglbuffer(
-  p : CVOpenGLBuffer,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
+pub fn retain_cvopenglbuffer(p : CVOpenGLBuffer) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVOpenGLBuffer with fn equal(self, other) {
+pub impl Eq for CVOpenGLBuffer with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -744,15 +661,11 @@ pub fn adopt_cvopengltexture(p : CVOpenGLTexture) -> CVOpenGLTexture? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexture_to_ptr(
-  p : CVOpenGLTexture,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexture_to_ptr(p : CVOpenGLTexture) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexture_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVOpenGLTexture = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexture_from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLTexture = "objc2_assume_object"
 
 ///|
 pub fn CVOpenGLTexture::as_ptr(self : CVOpenGLTexture) -> @Objc2Runtime.Ptr {
@@ -766,9 +679,7 @@ pub fn CVOpenGLTexture::from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLTexture {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexture_to_cvbuffer(
-  p : CVOpenGLTexture,
-) -> CVBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexture_to_cvbuffer(p : CVOpenGLTexture) -> CVBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVOpenGLTexture::as_cvbuffer(self : CVOpenGLTexture) -> CVBuffer {
@@ -777,48 +688,34 @@ pub fn CVOpenGLTexture::as_cvbuffer(self : CVOpenGLTexture) -> CVBuffer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexture_to_cvimagebuffer(
-  p : CVOpenGLTexture,
-) -> CVImageBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexture_to_cvimagebuffer(p : CVOpenGLTexture) -> CVImageBuffer = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLTexture::as_cvimagebuffer(
-  self : CVOpenGLTexture,
-) -> CVImageBuffer {
+pub fn CVOpenGLTexture::as_cvimagebuffer(self : CVOpenGLTexture) -> CVImageBuffer {
   objc2_cvopengltexture_to_cvimagebuffer(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexture_to_cftype(
-  p : CVOpenGLTexture,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexture_to_cftype(p : CVOpenGLTexture) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexture_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVOpenGLTexture = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexture_from_cftype(p : @Objc2Runtime.CFType) -> CVOpenGLTexture = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLTexture::as_cftype(
-  self : CVOpenGLTexture,
-) -> @Objc2Runtime.CFType {
+pub fn CVOpenGLTexture::as_cftype(self : CVOpenGLTexture) -> @Objc2Runtime.CFType {
   objc2_cvopengltexture_to_cftype(self)
 }
 
 ///|
-pub fn CVOpenGLTexture::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLTexture {
+pub fn CVOpenGLTexture::from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLTexture {
   objc2_cvopengltexture_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CVOpenGLTexture (`CVOpenGLTextureGetTypeID`).
-pub fn CVOpenGLTexture::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLTexture? {
+pub fn CVOpenGLTexture::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLTexture? {
   if @Objc2Runtime.cf_is_type(cf, b"CVOpenGLTextureGetTypeID") {
     Some(objc2_cvopengltexture_from_cftype(cf))
   } else {
@@ -827,31 +724,27 @@ pub fn CVOpenGLTexture::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLTexture with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLTexture with as_cftype(self) {
   objc2_cvopengltexture_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLTexture with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLTexture with from_cftype(cf) {
   objc2_cvopengltexture_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvopengltexture_retained(
-  p : CVOpenGLTexture,
-) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? {
+pub fn adopt_cvopengltexture_retained(p : CVOpenGLTexture) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvopengltexture(
-  p : CVOpenGLTexture,
-) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? {
+pub fn retain_cvopengltexture(p : CVOpenGLTexture) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVOpenGLTexture with fn equal(self, other) {
+pub impl Eq for CVOpenGLTexture with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -880,15 +773,11 @@ pub fn adopt_cvopenglestexture(p : CVOpenGLESTexture) -> CVOpenGLESTexture? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexture_to_ptr(
-  p : CVOpenGLESTexture,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexture_to_ptr(p : CVOpenGLESTexture) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexture_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVOpenGLESTexture = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexture_from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLESTexture = "objc2_assume_object"
 
 ///|
 pub fn CVOpenGLESTexture::as_ptr(self : CVOpenGLESTexture) -> @Objc2Runtime.Ptr {
@@ -902,9 +791,7 @@ pub fn CVOpenGLESTexture::from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLESTexture {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexture_to_cvbuffer(
-  p : CVOpenGLESTexture,
-) -> CVBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexture_to_cvbuffer(p : CVOpenGLESTexture) -> CVBuffer = "objc2_assume_object"
 
 ///|
 pub fn CVOpenGLESTexture::as_cvbuffer(self : CVOpenGLESTexture) -> CVBuffer {
@@ -913,48 +800,34 @@ pub fn CVOpenGLESTexture::as_cvbuffer(self : CVOpenGLESTexture) -> CVBuffer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexture_to_cvimagebuffer(
-  p : CVOpenGLESTexture,
-) -> CVImageBuffer = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexture_to_cvimagebuffer(p : CVOpenGLESTexture) -> CVImageBuffer = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLESTexture::as_cvimagebuffer(
-  self : CVOpenGLESTexture,
-) -> CVImageBuffer {
+pub fn CVOpenGLESTexture::as_cvimagebuffer(self : CVOpenGLESTexture) -> CVImageBuffer {
   objc2_cvopenglestexture_to_cvimagebuffer(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexture_to_cftype(
-  p : CVOpenGLESTexture,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexture_to_cftype(p : CVOpenGLESTexture) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexture_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVOpenGLESTexture = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexture_from_cftype(p : @Objc2Runtime.CFType) -> CVOpenGLESTexture = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLESTexture::as_cftype(
-  self : CVOpenGLESTexture,
-) -> @Objc2Runtime.CFType {
+pub fn CVOpenGLESTexture::as_cftype(self : CVOpenGLESTexture) -> @Objc2Runtime.CFType {
   objc2_cvopenglestexture_to_cftype(self)
 }
 
 ///|
-pub fn CVOpenGLESTexture::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLESTexture {
+pub fn CVOpenGLESTexture::from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLESTexture {
   objc2_cvopenglestexture_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CVOpenGLESTexture (`CVOpenGLESTextureGetTypeID`).
-pub fn CVOpenGLESTexture::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLESTexture? {
+pub fn CVOpenGLESTexture::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLESTexture? {
   if @Objc2Runtime.cf_is_type(cf, b"CVOpenGLESTextureGetTypeID") {
     Some(objc2_cvopenglestexture_from_cftype(cf))
   } else {
@@ -963,31 +836,27 @@ pub fn CVOpenGLESTexture::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLESTexture with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLESTexture with as_cftype(self) {
   objc2_cvopenglestexture_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLESTexture with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLESTexture with from_cftype(cf) {
   objc2_cvopenglestexture_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvopenglestexture_retained(
-  p : CVOpenGLESTexture,
-) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? {
+pub fn adopt_cvopenglestexture_retained(p : CVOpenGLESTexture) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvopenglestexture(
-  p : CVOpenGLESTexture,
-) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? {
+pub fn retain_cvopenglestexture(p : CVOpenGLESTexture) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVOpenGLESTexture with fn equal(self, other) {
+pub impl Eq for CVOpenGLESTexture with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1016,15 +885,11 @@ pub fn adopt_cvpixelbufferpool(p : CVPixelBufferPool) -> CVPixelBufferPool? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvpixelbufferpool_to_ptr(
-  p : CVPixelBufferPool,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvpixelbufferpool_to_ptr(p : CVPixelBufferPool) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvpixelbufferpool_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVPixelBufferPool = "objc2_assume_object"
+extern "C" fn objc2_cvpixelbufferpool_from_ptr(p : @Objc2Runtime.Ptr) -> CVPixelBufferPool = "objc2_assume_object"
 
 ///|
 pub fn CVPixelBufferPool::as_ptr(self : CVPixelBufferPool) -> @Objc2Runtime.Ptr {
@@ -1038,35 +903,25 @@ pub fn CVPixelBufferPool::from_ptr(p : @Objc2Runtime.Ptr) -> CVPixelBufferPool {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvpixelbufferpool_to_cftype(
-  p : CVPixelBufferPool,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvpixelbufferpool_to_cftype(p : CVPixelBufferPool) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvpixelbufferpool_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVPixelBufferPool = "objc2_assume_object"
+extern "C" fn objc2_cvpixelbufferpool_from_cftype(p : @Objc2Runtime.CFType) -> CVPixelBufferPool = "objc2_assume_object"
 
 ///|
-pub fn CVPixelBufferPool::as_cftype(
-  self : CVPixelBufferPool,
-) -> @Objc2Runtime.CFType {
+pub fn CVPixelBufferPool::as_cftype(self : CVPixelBufferPool) -> @Objc2Runtime.CFType {
   objc2_cvpixelbufferpool_to_cftype(self)
 }
 
 ///|
-pub fn CVPixelBufferPool::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVPixelBufferPool {
+pub fn CVPixelBufferPool::from_cftype(cf : @Objc2Runtime.CFType) -> CVPixelBufferPool {
   objc2_cvpixelbufferpool_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CVPixelBufferPool (`CVPixelBufferPoolGetTypeID`).
-pub fn CVPixelBufferPool::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVPixelBufferPool? {
+pub fn CVPixelBufferPool::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVPixelBufferPool? {
   if @Objc2Runtime.cf_is_type(cf, b"CVPixelBufferPoolGetTypeID") {
     Some(objc2_cvpixelbufferpool_from_cftype(cf))
   } else {
@@ -1075,31 +930,27 @@ pub fn CVPixelBufferPool::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVPixelBufferPool with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVPixelBufferPool with as_cftype(self) {
   objc2_cvpixelbufferpool_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVPixelBufferPool with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVPixelBufferPool with from_cftype(cf) {
   objc2_cvpixelbufferpool_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvpixelbufferpool_retained(
-  p : CVPixelBufferPool,
-) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? {
+pub fn adopt_cvpixelbufferpool_retained(p : CVPixelBufferPool) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvpixelbufferpool(
-  p : CVPixelBufferPool,
-) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? {
+pub fn retain_cvpixelbufferpool(p : CVPixelBufferPool) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVPixelBufferPool with fn equal(self, other) {
+pub impl Eq for CVPixelBufferPool with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1128,61 +979,43 @@ pub fn adopt_cvmetalbuffercache(p : CVMetalBufferCache) -> CVMetalBufferCache? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetalbuffercache_to_ptr(
-  p : CVMetalBufferCache,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvmetalbuffercache_to_ptr(p : CVMetalBufferCache) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetalbuffercache_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVMetalBufferCache = "objc2_assume_object"
+extern "C" fn objc2_cvmetalbuffercache_from_ptr(p : @Objc2Runtime.Ptr) -> CVMetalBufferCache = "objc2_assume_object"
 
 ///|
-pub fn CVMetalBufferCache::as_ptr(
-  self : CVMetalBufferCache,
-) -> @Objc2Runtime.Ptr {
+pub fn CVMetalBufferCache::as_ptr(self : CVMetalBufferCache) -> @Objc2Runtime.Ptr {
   objc2_cvmetalbuffercache_to_ptr(self)
 }
 
 ///|
-pub fn CVMetalBufferCache::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVMetalBufferCache {
+pub fn CVMetalBufferCache::from_ptr(p : @Objc2Runtime.Ptr) -> CVMetalBufferCache {
   objc2_cvmetalbuffercache_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetalbuffercache_to_cftype(
-  p : CVMetalBufferCache,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvmetalbuffercache_to_cftype(p : CVMetalBufferCache) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetalbuffercache_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVMetalBufferCache = "objc2_assume_object"
+extern "C" fn objc2_cvmetalbuffercache_from_cftype(p : @Objc2Runtime.CFType) -> CVMetalBufferCache = "objc2_assume_object"
 
 ///|
-pub fn CVMetalBufferCache::as_cftype(
-  self : CVMetalBufferCache,
-) -> @Objc2Runtime.CFType {
+pub fn CVMetalBufferCache::as_cftype(self : CVMetalBufferCache) -> @Objc2Runtime.CFType {
   objc2_cvmetalbuffercache_to_cftype(self)
 }
 
 ///|
-pub fn CVMetalBufferCache::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVMetalBufferCache {
+pub fn CVMetalBufferCache::from_cftype(cf : @Objc2Runtime.CFType) -> CVMetalBufferCache {
   objc2_cvmetalbuffercache_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CVMetalBufferCache (`CVMetalBufferCacheGetTypeID`).
-pub fn CVMetalBufferCache::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVMetalBufferCache? {
+pub fn CVMetalBufferCache::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVMetalBufferCache? {
   if @Objc2Runtime.cf_is_type(cf, b"CVMetalBufferCacheGetTypeID") {
     Some(objc2_cvmetalbuffercache_from_cftype(cf))
   } else {
@@ -1191,31 +1024,27 @@ pub fn CVMetalBufferCache::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVMetalBufferCache with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVMetalBufferCache with as_cftype(self) {
   objc2_cvmetalbuffercache_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVMetalBufferCache with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVMetalBufferCache with from_cftype(cf) {
   objc2_cvmetalbuffercache_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvmetalbuffercache_retained(
-  p : CVMetalBufferCache,
-) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? {
+pub fn adopt_cvmetalbuffercache_retained(p : CVMetalBufferCache) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvmetalbuffercache(
-  p : CVMetalBufferCache,
-) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? {
+pub fn retain_cvmetalbuffercache(p : CVMetalBufferCache) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVMetalBufferCache with fn equal(self, other) {
+pub impl Eq for CVMetalBufferCache with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1244,61 +1073,43 @@ pub fn adopt_cvopenglbufferpool(p : CVOpenGLBufferPool) -> CVOpenGLBufferPool? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglbufferpool_to_ptr(
-  p : CVOpenGLBufferPool,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvopenglbufferpool_to_ptr(p : CVOpenGLBufferPool) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglbufferpool_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVOpenGLBufferPool = "objc2_assume_object"
+extern "C" fn objc2_cvopenglbufferpool_from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLBufferPool = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLBufferPool::as_ptr(
-  self : CVOpenGLBufferPool,
-) -> @Objc2Runtime.Ptr {
+pub fn CVOpenGLBufferPool::as_ptr(self : CVOpenGLBufferPool) -> @Objc2Runtime.Ptr {
   objc2_cvopenglbufferpool_to_ptr(self)
 }
 
 ///|
-pub fn CVOpenGLBufferPool::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVOpenGLBufferPool {
+pub fn CVOpenGLBufferPool::from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLBufferPool {
   objc2_cvopenglbufferpool_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglbufferpool_to_cftype(
-  p : CVOpenGLBufferPool,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvopenglbufferpool_to_cftype(p : CVOpenGLBufferPool) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglbufferpool_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVOpenGLBufferPool = "objc2_assume_object"
+extern "C" fn objc2_cvopenglbufferpool_from_cftype(p : @Objc2Runtime.CFType) -> CVOpenGLBufferPool = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLBufferPool::as_cftype(
-  self : CVOpenGLBufferPool,
-) -> @Objc2Runtime.CFType {
+pub fn CVOpenGLBufferPool::as_cftype(self : CVOpenGLBufferPool) -> @Objc2Runtime.CFType {
   objc2_cvopenglbufferpool_to_cftype(self)
 }
 
 ///|
-pub fn CVOpenGLBufferPool::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLBufferPool {
+pub fn CVOpenGLBufferPool::from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLBufferPool {
   objc2_cvopenglbufferpool_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CVOpenGLBufferPool (`CVOpenGLBufferPoolGetTypeID`).
-pub fn CVOpenGLBufferPool::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLBufferPool? {
+pub fn CVOpenGLBufferPool::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLBufferPool? {
   if @Objc2Runtime.cf_is_type(cf, b"CVOpenGLBufferPoolGetTypeID") {
     Some(objc2_cvopenglbufferpool_from_cftype(cf))
   } else {
@@ -1307,31 +1118,27 @@ pub fn CVOpenGLBufferPool::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLBufferPool with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLBufferPool with as_cftype(self) {
   objc2_cvopenglbufferpool_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLBufferPool with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLBufferPool with from_cftype(cf) {
   objc2_cvopenglbufferpool_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvopenglbufferpool_retained(
-  p : CVOpenGLBufferPool,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? {
+pub fn adopt_cvopenglbufferpool_retained(p : CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvopenglbufferpool(
-  p : CVOpenGLBufferPool,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? {
+pub fn retain_cvopenglbufferpool(p : CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVOpenGLBufferPool with fn equal(self, other) {
+pub impl Eq for CVOpenGLBufferPool with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1347,14 +1154,10 @@ pub extern "C" fn null_cvmetaltexturecache() -> CVMetalTextureCache = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexturecache_is_null(
-  p : CVMetalTextureCache,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cvmetaltexturecache_is_null(p : CVMetalTextureCache) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cvmetaltexturecache(
-  p : CVMetalTextureCache,
-) -> CVMetalTextureCache? {
+pub fn adopt_cvmetaltexturecache(p : CVMetalTextureCache) -> CVMetalTextureCache? {
   if objc2_cvmetaltexturecache_is_null(p) {
     None
   } else {
@@ -1364,61 +1167,43 @@ pub fn adopt_cvmetaltexturecache(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexturecache_to_ptr(
-  p : CVMetalTextureCache,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvmetaltexturecache_to_ptr(p : CVMetalTextureCache) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexturecache_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVMetalTextureCache = "objc2_assume_object"
+extern "C" fn objc2_cvmetaltexturecache_from_ptr(p : @Objc2Runtime.Ptr) -> CVMetalTextureCache = "objc2_assume_object"
 
 ///|
-pub fn CVMetalTextureCache::as_ptr(
-  self : CVMetalTextureCache,
-) -> @Objc2Runtime.Ptr {
+pub fn CVMetalTextureCache::as_ptr(self : CVMetalTextureCache) -> @Objc2Runtime.Ptr {
   objc2_cvmetaltexturecache_to_ptr(self)
 }
 
 ///|
-pub fn CVMetalTextureCache::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVMetalTextureCache {
+pub fn CVMetalTextureCache::from_ptr(p : @Objc2Runtime.Ptr) -> CVMetalTextureCache {
   objc2_cvmetaltexturecache_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexturecache_to_cftype(
-  p : CVMetalTextureCache,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvmetaltexturecache_to_cftype(p : CVMetalTextureCache) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvmetaltexturecache_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVMetalTextureCache = "objc2_assume_object"
+extern "C" fn objc2_cvmetaltexturecache_from_cftype(p : @Objc2Runtime.CFType) -> CVMetalTextureCache = "objc2_assume_object"
 
 ///|
-pub fn CVMetalTextureCache::as_cftype(
-  self : CVMetalTextureCache,
-) -> @Objc2Runtime.CFType {
+pub fn CVMetalTextureCache::as_cftype(self : CVMetalTextureCache) -> @Objc2Runtime.CFType {
   objc2_cvmetaltexturecache_to_cftype(self)
 }
 
 ///|
-pub fn CVMetalTextureCache::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVMetalTextureCache {
+pub fn CVMetalTextureCache::from_cftype(cf : @Objc2Runtime.CFType) -> CVMetalTextureCache {
   objc2_cvmetaltexturecache_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CVMetalTextureCache (`CVMetalTextureCacheGetTypeID`).
-pub fn CVMetalTextureCache::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVMetalTextureCache? {
+pub fn CVMetalTextureCache::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVMetalTextureCache? {
   if @Objc2Runtime.cf_is_type(cf, b"CVMetalTextureCacheGetTypeID") {
     Some(objc2_cvmetaltexturecache_from_cftype(cf))
   } else {
@@ -1427,31 +1212,27 @@ pub fn CVMetalTextureCache::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVMetalTextureCache with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVMetalTextureCache with as_cftype(self) {
   objc2_cvmetaltexturecache_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVMetalTextureCache with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVMetalTextureCache with from_cftype(cf) {
   objc2_cvmetaltexturecache_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvmetaltexturecache_retained(
-  p : CVMetalTextureCache,
-) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? {
+pub fn adopt_cvmetaltexturecache_retained(p : CVMetalTextureCache) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvmetaltexturecache(
-  p : CVMetalTextureCache,
-) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? {
+pub fn retain_cvmetaltexturecache(p : CVMetalTextureCache) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVMetalTextureCache with fn equal(self, other) {
+pub impl Eq for CVMetalTextureCache with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1467,14 +1248,10 @@ pub extern "C" fn null_cvopengltexturecache() -> CVOpenGLTextureCache = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexturecache_is_null(
-  p : CVOpenGLTextureCache,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cvopengltexturecache_is_null(p : CVOpenGLTextureCache) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cvopengltexturecache(
-  p : CVOpenGLTextureCache,
-) -> CVOpenGLTextureCache? {
+pub fn adopt_cvopengltexturecache(p : CVOpenGLTextureCache) -> CVOpenGLTextureCache? {
   if objc2_cvopengltexturecache_is_null(p) {
     None
   } else {
@@ -1484,61 +1261,43 @@ pub fn adopt_cvopengltexturecache(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexturecache_to_ptr(
-  p : CVOpenGLTextureCache,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexturecache_to_ptr(p : CVOpenGLTextureCache) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexturecache_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVOpenGLTextureCache = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexturecache_from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLTextureCache = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLTextureCache::as_ptr(
-  self : CVOpenGLTextureCache,
-) -> @Objc2Runtime.Ptr {
+pub fn CVOpenGLTextureCache::as_ptr(self : CVOpenGLTextureCache) -> @Objc2Runtime.Ptr {
   objc2_cvopengltexturecache_to_ptr(self)
 }
 
 ///|
-pub fn CVOpenGLTextureCache::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVOpenGLTextureCache {
+pub fn CVOpenGLTextureCache::from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLTextureCache {
   objc2_cvopengltexturecache_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexturecache_to_cftype(
-  p : CVOpenGLTextureCache,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexturecache_to_cftype(p : CVOpenGLTextureCache) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopengltexturecache_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVOpenGLTextureCache = "objc2_assume_object"
+extern "C" fn objc2_cvopengltexturecache_from_cftype(p : @Objc2Runtime.CFType) -> CVOpenGLTextureCache = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLTextureCache::as_cftype(
-  self : CVOpenGLTextureCache,
-) -> @Objc2Runtime.CFType {
+pub fn CVOpenGLTextureCache::as_cftype(self : CVOpenGLTextureCache) -> @Objc2Runtime.CFType {
   objc2_cvopengltexturecache_to_cftype(self)
 }
 
 ///|
-pub fn CVOpenGLTextureCache::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLTextureCache {
+pub fn CVOpenGLTextureCache::from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLTextureCache {
   objc2_cvopengltexturecache_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CVOpenGLTextureCache (`CVOpenGLTextureCacheGetTypeID`).
-pub fn CVOpenGLTextureCache::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLTextureCache? {
+pub fn CVOpenGLTextureCache::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLTextureCache? {
   if @Objc2Runtime.cf_is_type(cf, b"CVOpenGLTextureCacheGetTypeID") {
     Some(objc2_cvopengltexturecache_from_cftype(cf))
   } else {
@@ -1547,31 +1306,27 @@ pub fn CVOpenGLTextureCache::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLTextureCache with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLTextureCache with as_cftype(self) {
   objc2_cvopengltexturecache_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLTextureCache with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLTextureCache with from_cftype(cf) {
   objc2_cvopengltexturecache_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvopengltexturecache_retained(
-  p : CVOpenGLTextureCache,
-) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? {
+pub fn adopt_cvopengltexturecache_retained(p : CVOpenGLTextureCache) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvopengltexturecache(
-  p : CVOpenGLTextureCache,
-) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? {
+pub fn retain_cvopengltexturecache(p : CVOpenGLTextureCache) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVOpenGLTextureCache with fn equal(self, other) {
+pub impl Eq for CVOpenGLTextureCache with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1587,14 +1342,10 @@ pub extern "C" fn null_cvopenglestexturecache() -> CVOpenGLESTextureCache = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexturecache_is_null(
-  p : CVOpenGLESTextureCache,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cvopenglestexturecache_is_null(p : CVOpenGLESTextureCache) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cvopenglestexturecache(
-  p : CVOpenGLESTextureCache,
-) -> CVOpenGLESTextureCache? {
+pub fn adopt_cvopenglestexturecache(p : CVOpenGLESTextureCache) -> CVOpenGLESTextureCache? {
   if objc2_cvopenglestexturecache_is_null(p) {
     None
   } else {
@@ -1604,61 +1355,43 @@ pub fn adopt_cvopenglestexturecache(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexturecache_to_ptr(
-  p : CVOpenGLESTextureCache,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexturecache_to_ptr(p : CVOpenGLESTextureCache) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexturecache_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVOpenGLESTextureCache = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexturecache_from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLESTextureCache = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLESTextureCache::as_ptr(
-  self : CVOpenGLESTextureCache,
-) -> @Objc2Runtime.Ptr {
+pub fn CVOpenGLESTextureCache::as_ptr(self : CVOpenGLESTextureCache) -> @Objc2Runtime.Ptr {
   objc2_cvopenglestexturecache_to_ptr(self)
 }
 
 ///|
-pub fn CVOpenGLESTextureCache::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CVOpenGLESTextureCache {
+pub fn CVOpenGLESTextureCache::from_ptr(p : @Objc2Runtime.Ptr) -> CVOpenGLESTextureCache {
   objc2_cvopenglestexturecache_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexturecache_to_cftype(
-  p : CVOpenGLESTextureCache,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexturecache_to_cftype(p : CVOpenGLESTextureCache) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cvopenglestexturecache_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CVOpenGLESTextureCache = "objc2_assume_object"
+extern "C" fn objc2_cvopenglestexturecache_from_cftype(p : @Objc2Runtime.CFType) -> CVOpenGLESTextureCache = "objc2_assume_object"
 
 ///|
-pub fn CVOpenGLESTextureCache::as_cftype(
-  self : CVOpenGLESTextureCache,
-) -> @Objc2Runtime.CFType {
+pub fn CVOpenGLESTextureCache::as_cftype(self : CVOpenGLESTextureCache) -> @Objc2Runtime.CFType {
   objc2_cvopenglestexturecache_to_cftype(self)
 }
 
 ///|
-pub fn CVOpenGLESTextureCache::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLESTextureCache {
+pub fn CVOpenGLESTextureCache::from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLESTextureCache {
   objc2_cvopenglestexturecache_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CVOpenGLESTextureCache (`CVOpenGLESTextureCacheGetTypeID`).
-pub fn CVOpenGLESTextureCache::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CVOpenGLESTextureCache? {
+pub fn CVOpenGLESTextureCache::try_from_cftype(cf : @Objc2Runtime.CFType) -> CVOpenGLESTextureCache? {
   if @Objc2Runtime.cf_is_type(cf, b"CVOpenGLESTextureCacheGetTypeID") {
     Some(objc2_cvopenglestexturecache_from_cftype(cf))
   } else {
@@ -1667,37 +1400,30 @@ pub fn CVOpenGLESTextureCache::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLESTextureCache with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLESTextureCache with as_cftype(self) {
   objc2_cvopenglestexturecache_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CVOpenGLESTextureCache with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CVOpenGLESTextureCache with from_cftype(cf) {
   objc2_cvopenglestexturecache_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cvopenglestexturecache_retained(
-  p : CVOpenGLESTextureCache,
-) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? {
+pub fn adopt_cvopenglestexturecache_retained(p : CVOpenGLESTextureCache) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cvopenglestexturecache(
-  p : CVOpenGLESTextureCache,
-) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? {
+pub fn retain_cvopenglestexturecache(p : CVOpenGLESTextureCache) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CVOpenGLESTextureCache with fn equal(self, other) {
+pub impl Eq for CVOpenGLESTextureCache with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend CVOpenGLESTextureCache with Eq::{equal, not_equal}
+

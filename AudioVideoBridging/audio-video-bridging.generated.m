@@ -91,11 +91,93 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
+typedef struct {
+  uint8_t f0;
+  uint8_t f1;
+  int8_t f2;
+  int8_t f3;
+  int8_t f4;
+  int8_t f5;
+  int8_t f6;
+  int8_t f7;
+  int8_t f8;
+  int8_t f9;
+  int8_t f10;
+  int8_t f11;
+  int8_t f12;
+  int8_t f13;
+  int8_t f14;
+  int8_t f15;
+} objc2_struct_sockaddr;
+
+///|
+
+///|
 MOONBIT_FFI_EXPORT
-void objc2_MCNearbyServiceBrowser_invitePeer_toSession_withContext_timeout_(void *obj, void *peer_id, void *session, void *context, double timeout) {
-  void *objc2_s_ = OBJC2_SEL("invitePeer:toSession:withContext:timeout:", invitePeer:toSession:withContext:timeout:);
+void *objc2_AVBMACAddress_initWithBytes_(void *obj, void *bytes) {
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:", initWithBytes:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, void *, void *, double);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(peer_id), objc2_unwrap(session), objc2_unwrap(context), timeout);
-  OBJC2_END_CATCH_VOID
+  typedef void * (*Send)(void *, void *, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes), OBJC2_FAMILY_INIT);
+  OBJC2_END_CATCH_RET(0)
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_AVBIPAddress_initWithIPv6Address_(void *obj, void *ipv6_address) {
+  void *objc2_s_ = OBJC2_SEL("initWithIPv6Address:", initWithIPv6Address:);
+  OBJC2_TRY
+  typedef void * (*Send)(void *, void *, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, ipv6_address), OBJC2_FAMILY_INIT);
+  OBJC2_END_CATCH_RET(0)
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_AVBIPAddress_initWithSockAddr_(void *obj, int32_t sock_addr_f0, int32_t sock_addr_f1, int32_t sock_addr_f2, int32_t sock_addr_f3, int32_t sock_addr_f4, int32_t sock_addr_f5, int32_t sock_addr_f6, int32_t sock_addr_f7, int32_t sock_addr_f8, int32_t sock_addr_f9, int32_t sock_addr_f10, int32_t sock_addr_f11, int32_t sock_addr_f12, int32_t sock_addr_f13, int32_t sock_addr_f14, int32_t sock_addr_f15) {
+  void *objc2_s_ = OBJC2_SEL("initWithSockAddr:", initWithSockAddr:);
+  objc2_struct_sockaddr sock_addr;
+  sock_addr.f0 = (uint8_t)sock_addr_f0;
+  sock_addr.f1 = (uint8_t)sock_addr_f1;
+  sock_addr.f2 = (int8_t)sock_addr_f2;
+  sock_addr.f3 = (int8_t)sock_addr_f3;
+  sock_addr.f4 = (int8_t)sock_addr_f4;
+  sock_addr.f5 = (int8_t)sock_addr_f5;
+  sock_addr.f6 = (int8_t)sock_addr_f6;
+  sock_addr.f7 = (int8_t)sock_addr_f7;
+  sock_addr.f8 = (int8_t)sock_addr_f8;
+  sock_addr.f9 = (int8_t)sock_addr_f9;
+  sock_addr.f10 = (int8_t)sock_addr_f10;
+  sock_addr.f11 = (int8_t)sock_addr_f11;
+  sock_addr.f12 = (int8_t)sock_addr_f12;
+  sock_addr.f13 = (int8_t)sock_addr_f13;
+  sock_addr.f14 = (int8_t)sock_addr_f14;
+  sock_addr.f15 = (int8_t)sock_addr_f15;
+  OBJC2_TRY
+  typedef void * (*Send)(void *, void *, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (void *)&sock_addr), OBJC2_FAMILY_INIT);
+  OBJC2_END_CATCH_RET(0)
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AVB17221AECPInterface_sendVendorUniqueCommand_toMACAddress_expectResponseWithinTimeout_completionHandler_(void *obj, void *message, void *dest_mac, int64_t timeout, void *completion_handler) {
+  void *objc2_s_ = OBJC2_SEL("sendVendorUniqueCommand:toMACAddress:expectResponseWithinTimeout:completionHandler:", sendVendorUniqueCommand:toMACAddress:expectResponseWithinTimeout:completionHandler:);
+  OBJC2_TRY
+  typedef objc2_BOOL (*Send)(void *, void *, void *, void *, int64_t, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(message), objc2_unwrap(dest_mac), timeout, objc2_unwrap(completion_handler)) ? 1 : 0;
+  OBJC2_END_CATCH_RET(0)
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AVB17221EntityDiscovery_changeEntityWithEntityID_toNewGPTPGrandmasterID_error_(void *obj, int64_t entity_id, int64_t g_ptp_grandmaster_id) {
+  void *objc2_s_ = OBJC2_SEL("changeEntityWithEntityID:toNewGPTPGrandmasterID:error:", changeEntityWithEntityID:toNewGPTPGrandmasterID:error:);
+  void *slot = 0;
+  OBJC2_TRY
+  typedef objc2_BOOL (*Send)(void *, void *, uint64_t, uint64_t, void **);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)entity_id, (uint64_t)g_ptp_grandmaster_id, &slot);
+  objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
+  return r ? 1 : 0;
+  OBJC2_END_CATCH_ERR_RET(0)
 }

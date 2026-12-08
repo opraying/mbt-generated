@@ -28,9 +28,7 @@ extern "C" fn objc2_scbondstatus_to_ptr(p : SCBondStatus) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scbondstatus_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCBondStatus = "objc2_assume_object"
+extern "C" fn objc2_scbondstatus_from_ptr(p : @Objc2Runtime.Ptr) -> SCBondStatus = "objc2_assume_object"
 
 ///|
 pub fn SCBondStatus::as_ptr(self : SCBondStatus) -> @Objc2Runtime.Ptr {
@@ -44,15 +42,11 @@ pub fn SCBondStatus::from_ptr(p : @Objc2Runtime.Ptr) -> SCBondStatus {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scbondstatus_to_cftype(
-  p : SCBondStatus,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scbondstatus_to_cftype(p : SCBondStatus) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scbondstatus_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCBondStatus = "objc2_assume_object"
+extern "C" fn objc2_scbondstatus_from_cftype(p : @Objc2Runtime.CFType) -> SCBondStatus = "objc2_assume_object"
 
 ///|
 pub fn SCBondStatus::as_cftype(self : SCBondStatus) -> @Objc2Runtime.CFType {
@@ -66,9 +60,7 @@ pub fn SCBondStatus::from_cftype(cf : @Objc2Runtime.CFType) -> SCBondStatus {
 
 ///|
 /// `Some` when `cf` really is a SCBondStatus (`SCBondStatusGetTypeID`).
-pub fn SCBondStatus::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCBondStatus? {
+pub fn SCBondStatus::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCBondStatus? {
   if @Objc2Runtime.cf_is_type(cf, b"SCBondStatusGetTypeID") {
     Some(objc2_scbondstatus_from_cftype(cf))
   } else {
@@ -77,31 +69,27 @@ pub fn SCBondStatus::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCBondStatus with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCBondStatus with as_cftype(self) {
   objc2_scbondstatus_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCBondStatus with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCBondStatus with from_cftype(cf) {
   objc2_scbondstatus_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scbondstatus_retained(
-  p : SCBondStatus,
-) -> @Objc2Runtime.CFRetained[SCBondStatus]? {
+pub fn adopt_scbondstatus_retained(p : SCBondStatus) -> @Objc2Runtime.CFRetained[SCBondStatus]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scbondstatus(
-  p : SCBondStatus,
-) -> @Objc2Runtime.CFRetained[SCBondStatus]? {
+pub fn retain_scbondstatus(p : SCBondStatus) -> @Objc2Runtime.CFRetained[SCBondStatus]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCBondStatus with fn equal(self, other) {
+pub impl Eq for SCBondStatus with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -134,9 +122,7 @@ extern "C" fn objc2_scnetworkset_to_ptr(p : SCNetworkSet) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkset_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCNetworkSet = "objc2_assume_object"
+extern "C" fn objc2_scnetworkset_from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkSet = "objc2_assume_object"
 
 ///|
 pub fn SCNetworkSet::as_ptr(self : SCNetworkSet) -> @Objc2Runtime.Ptr {
@@ -150,15 +136,11 @@ pub fn SCNetworkSet::from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkSet {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkset_to_cftype(
-  p : SCNetworkSet,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scnetworkset_to_cftype(p : SCNetworkSet) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkset_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCNetworkSet = "objc2_assume_object"
+extern "C" fn objc2_scnetworkset_from_cftype(p : @Objc2Runtime.CFType) -> SCNetworkSet = "objc2_assume_object"
 
 ///|
 pub fn SCNetworkSet::as_cftype(self : SCNetworkSet) -> @Objc2Runtime.CFType {
@@ -172,9 +154,7 @@ pub fn SCNetworkSet::from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkSet {
 
 ///|
 /// `Some` when `cf` really is a SCNetworkSet (`SCNetworkSetGetTypeID`).
-pub fn SCNetworkSet::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkSet? {
+pub fn SCNetworkSet::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkSet? {
   if @Objc2Runtime.cf_is_type(cf, b"SCNetworkSetGetTypeID") {
     Some(objc2_scnetworkset_from_cftype(cf))
   } else {
@@ -183,31 +163,27 @@ pub fn SCNetworkSet::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkSet with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkSet with as_cftype(self) {
   objc2_scnetworkset_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkSet with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkSet with from_cftype(cf) {
   objc2_scnetworkset_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scnetworkset_retained(
-  p : SCNetworkSet,
-) -> @Objc2Runtime.CFRetained[SCNetworkSet]? {
+pub fn adopt_scnetworkset_retained(p : SCNetworkSet) -> @Objc2Runtime.CFRetained[SCNetworkSet]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scnetworkset(
-  p : SCNetworkSet,
-) -> @Objc2Runtime.CFRetained[SCNetworkSet]? {
+pub fn retain_scnetworkset(p : SCNetworkSet) -> @Objc2Runtime.CFRetained[SCNetworkSet]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCNetworkSet with fn equal(self, other) {
+pub impl Eq for SCNetworkSet with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -236,15 +212,11 @@ pub fn adopt_scpreferences(p : SCPreferences) -> SCPreferences? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scpreferences_to_ptr(
-  p : SCPreferences,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_scpreferences_to_ptr(p : SCPreferences) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scpreferences_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCPreferences = "objc2_assume_object"
+extern "C" fn objc2_scpreferences_from_ptr(p : @Objc2Runtime.Ptr) -> SCPreferences = "objc2_assume_object"
 
 ///|
 pub fn SCPreferences::as_ptr(self : SCPreferences) -> @Objc2Runtime.Ptr {
@@ -258,15 +230,11 @@ pub fn SCPreferences::from_ptr(p : @Objc2Runtime.Ptr) -> SCPreferences {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scpreferences_to_cftype(
-  p : SCPreferences,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scpreferences_to_cftype(p : SCPreferences) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scpreferences_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCPreferences = "objc2_assume_object"
+extern "C" fn objc2_scpreferences_from_cftype(p : @Objc2Runtime.CFType) -> SCPreferences = "objc2_assume_object"
 
 ///|
 pub fn SCPreferences::as_cftype(self : SCPreferences) -> @Objc2Runtime.CFType {
@@ -280,9 +248,7 @@ pub fn SCPreferences::from_cftype(cf : @Objc2Runtime.CFType) -> SCPreferences {
 
 ///|
 /// `Some` when `cf` really is a SCPreferences (`SCPreferencesGetTypeID`).
-pub fn SCPreferences::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCPreferences? {
+pub fn SCPreferences::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCPreferences? {
   if @Objc2Runtime.cf_is_type(cf, b"SCPreferencesGetTypeID") {
     Some(objc2_scpreferences_from_cftype(cf))
   } else {
@@ -291,31 +257,27 @@ pub fn SCPreferences::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCPreferences with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCPreferences with as_cftype(self) {
   objc2_scpreferences_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCPreferences with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCPreferences with from_cftype(cf) {
   objc2_scpreferences_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scpreferences_retained(
-  p : SCPreferences,
-) -> @Objc2Runtime.CFRetained[SCPreferences]? {
+pub fn adopt_scpreferences_retained(p : SCPreferences) -> @Objc2Runtime.CFRetained[SCPreferences]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scpreferences(
-  p : SCPreferences,
-) -> @Objc2Runtime.CFRetained[SCPreferences]? {
+pub fn retain_scpreferences(p : SCPreferences) -> @Objc2Runtime.CFRetained[SCPreferences]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCPreferences with fn equal(self, other) {
+pub impl Eq for SCPreferences with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -344,15 +306,11 @@ pub fn adopt_scdynamicstore(p : SCDynamicStore) -> SCDynamicStore? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scdynamicstore_to_ptr(
-  p : SCDynamicStore,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_scdynamicstore_to_ptr(p : SCDynamicStore) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scdynamicstore_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCDynamicStore = "objc2_assume_object"
+extern "C" fn objc2_scdynamicstore_from_ptr(p : @Objc2Runtime.Ptr) -> SCDynamicStore = "objc2_assume_object"
 
 ///|
 pub fn SCDynamicStore::as_ptr(self : SCDynamicStore) -> @Objc2Runtime.Ptr {
@@ -366,15 +324,11 @@ pub fn SCDynamicStore::from_ptr(p : @Objc2Runtime.Ptr) -> SCDynamicStore {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scdynamicstore_to_cftype(
-  p : SCDynamicStore,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scdynamicstore_to_cftype(p : SCDynamicStore) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scdynamicstore_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCDynamicStore = "objc2_assume_object"
+extern "C" fn objc2_scdynamicstore_from_cftype(p : @Objc2Runtime.CFType) -> SCDynamicStore = "objc2_assume_object"
 
 ///|
 pub fn SCDynamicStore::as_cftype(self : SCDynamicStore) -> @Objc2Runtime.CFType {
@@ -388,9 +342,7 @@ pub fn SCDynamicStore::from_cftype(cf : @Objc2Runtime.CFType) -> SCDynamicStore 
 
 ///|
 /// `Some` when `cf` really is a SCDynamicStore (`SCDynamicStoreGetTypeID`).
-pub fn SCDynamicStore::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCDynamicStore? {
+pub fn SCDynamicStore::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCDynamicStore? {
   if @Objc2Runtime.cf_is_type(cf, b"SCDynamicStoreGetTypeID") {
     Some(objc2_scdynamicstore_from_cftype(cf))
   } else {
@@ -399,31 +351,27 @@ pub fn SCDynamicStore::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCDynamicStore with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCDynamicStore with as_cftype(self) {
   objc2_scdynamicstore_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCDynamicStore with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCDynamicStore with from_cftype(cf) {
   objc2_scdynamicstore_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scdynamicstore_retained(
-  p : SCDynamicStore,
-) -> @Objc2Runtime.CFRetained[SCDynamicStore]? {
+pub fn adopt_scdynamicstore_retained(p : SCDynamicStore) -> @Objc2Runtime.CFRetained[SCDynamicStore]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scdynamicstore(
-  p : SCDynamicStore,
-) -> @Objc2Runtime.CFRetained[SCDynamicStore]? {
+pub fn retain_scdynamicstore(p : SCDynamicStore) -> @Objc2Runtime.CFRetained[SCDynamicStore]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCDynamicStore with fn equal(self, other) {
+pub impl Eq for SCDynamicStore with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -452,15 +400,11 @@ pub fn adopt_scbondinterface(p : SCBondInterface) -> SCBondInterface? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scbondinterface_to_ptr(
-  p : SCBondInterface,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_scbondinterface_to_ptr(p : SCBondInterface) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scbondinterface_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCBondInterface = "objc2_assume_object"
+extern "C" fn objc2_scbondinterface_from_ptr(p : @Objc2Runtime.Ptr) -> SCBondInterface = "objc2_assume_object"
 
 ///|
 pub fn SCBondInterface::as_ptr(self : SCBondInterface) -> @Objc2Runtime.Ptr {
@@ -474,48 +418,34 @@ pub fn SCBondInterface::from_ptr(p : @Objc2Runtime.Ptr) -> SCBondInterface {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scbondinterface_to_scnetworkinterface(
-  p : SCBondInterface,
-) -> SCNetworkInterface = "objc2_assume_object"
+extern "C" fn objc2_scbondinterface_to_scnetworkinterface(p : SCBondInterface) -> SCNetworkInterface = "objc2_assume_object"
 
 ///|
-pub fn SCBondInterface::as_scnetworkinterface(
-  self : SCBondInterface,
-) -> SCNetworkInterface {
+pub fn SCBondInterface::as_scnetworkinterface(self : SCBondInterface) -> SCNetworkInterface {
   objc2_scbondinterface_to_scnetworkinterface(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scbondinterface_to_cftype(
-  p : SCBondInterface,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scbondinterface_to_cftype(p : SCBondInterface) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scbondinterface_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCBondInterface = "objc2_assume_object"
+extern "C" fn objc2_scbondinterface_from_cftype(p : @Objc2Runtime.CFType) -> SCBondInterface = "objc2_assume_object"
 
 ///|
-pub fn SCBondInterface::as_cftype(
-  self : SCBondInterface,
-) -> @Objc2Runtime.CFType {
+pub fn SCBondInterface::as_cftype(self : SCBondInterface) -> @Objc2Runtime.CFType {
   objc2_scbondinterface_to_cftype(self)
 }
 
 ///|
-pub fn SCBondInterface::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCBondInterface {
+pub fn SCBondInterface::from_cftype(cf : @Objc2Runtime.CFType) -> SCBondInterface {
   objc2_scbondinterface_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SCBondInterface (`SCBondInterfaceGetTypeID`).
-pub fn SCBondInterface::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCBondInterface? {
+pub fn SCBondInterface::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCBondInterface? {
   if @Objc2Runtime.cf_is_type(cf, b"SCBondInterfaceGetTypeID") {
     Some(objc2_scbondinterface_from_cftype(cf))
   } else {
@@ -524,31 +454,27 @@ pub fn SCBondInterface::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCBondInterface with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCBondInterface with as_cftype(self) {
   objc2_scbondinterface_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCBondInterface with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCBondInterface with from_cftype(cf) {
   objc2_scbondinterface_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scbondinterface_retained(
-  p : SCBondInterface,
-) -> @Objc2Runtime.CFRetained[SCBondInterface]? {
+pub fn adopt_scbondinterface_retained(p : SCBondInterface) -> @Objc2Runtime.CFRetained[SCBondInterface]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scbondinterface(
-  p : SCBondInterface,
-) -> @Objc2Runtime.CFRetained[SCBondInterface]? {
+pub fn retain_scbondinterface(p : SCBondInterface) -> @Objc2Runtime.CFRetained[SCBondInterface]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCBondInterface with fn equal(self, other) {
+pub impl Eq for SCBondInterface with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -577,15 +503,11 @@ pub fn adopt_scvlaninterface(p : SCVLANInterface) -> SCVLANInterface? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scvlaninterface_to_ptr(
-  p : SCVLANInterface,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_scvlaninterface_to_ptr(p : SCVLANInterface) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scvlaninterface_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCVLANInterface = "objc2_assume_object"
+extern "C" fn objc2_scvlaninterface_from_ptr(p : @Objc2Runtime.Ptr) -> SCVLANInterface = "objc2_assume_object"
 
 ///|
 pub fn SCVLANInterface::as_ptr(self : SCVLANInterface) -> @Objc2Runtime.Ptr {
@@ -599,48 +521,34 @@ pub fn SCVLANInterface::from_ptr(p : @Objc2Runtime.Ptr) -> SCVLANInterface {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scvlaninterface_to_scnetworkinterface(
-  p : SCVLANInterface,
-) -> SCNetworkInterface = "objc2_assume_object"
+extern "C" fn objc2_scvlaninterface_to_scnetworkinterface(p : SCVLANInterface) -> SCNetworkInterface = "objc2_assume_object"
 
 ///|
-pub fn SCVLANInterface::as_scnetworkinterface(
-  self : SCVLANInterface,
-) -> SCNetworkInterface {
+pub fn SCVLANInterface::as_scnetworkinterface(self : SCVLANInterface) -> SCNetworkInterface {
   objc2_scvlaninterface_to_scnetworkinterface(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scvlaninterface_to_cftype(
-  p : SCVLANInterface,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scvlaninterface_to_cftype(p : SCVLANInterface) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scvlaninterface_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCVLANInterface = "objc2_assume_object"
+extern "C" fn objc2_scvlaninterface_from_cftype(p : @Objc2Runtime.CFType) -> SCVLANInterface = "objc2_assume_object"
 
 ///|
-pub fn SCVLANInterface::as_cftype(
-  self : SCVLANInterface,
-) -> @Objc2Runtime.CFType {
+pub fn SCVLANInterface::as_cftype(self : SCVLANInterface) -> @Objc2Runtime.CFType {
   objc2_scvlaninterface_to_cftype(self)
 }
 
 ///|
-pub fn SCVLANInterface::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCVLANInterface {
+pub fn SCVLANInterface::from_cftype(cf : @Objc2Runtime.CFType) -> SCVLANInterface {
   objc2_scvlaninterface_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SCVLANInterface (`SCVLANInterfaceGetTypeID`).
-pub fn SCVLANInterface::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCVLANInterface? {
+pub fn SCVLANInterface::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCVLANInterface? {
   if @Objc2Runtime.cf_is_type(cf, b"SCVLANInterfaceGetTypeID") {
     Some(objc2_scvlaninterface_from_cftype(cf))
   } else {
@@ -649,31 +557,27 @@ pub fn SCVLANInterface::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCVLANInterface with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCVLANInterface with as_cftype(self) {
   objc2_scvlaninterface_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCVLANInterface with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCVLANInterface with from_cftype(cf) {
   objc2_scvlaninterface_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scvlaninterface_retained(
-  p : SCVLANInterface,
-) -> @Objc2Runtime.CFRetained[SCVLANInterface]? {
+pub fn adopt_scvlaninterface_retained(p : SCVLANInterface) -> @Objc2Runtime.CFRetained[SCVLANInterface]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scvlaninterface(
-  p : SCVLANInterface,
-) -> @Objc2Runtime.CFRetained[SCVLANInterface]? {
+pub fn retain_scvlaninterface(p : SCVLANInterface) -> @Objc2Runtime.CFRetained[SCVLANInterface]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCVLANInterface with fn equal(self, other) {
+pub impl Eq for SCVLANInterface with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -702,15 +606,11 @@ pub fn adopt_scnetworkservice(p : SCNetworkService) -> SCNetworkService? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkservice_to_ptr(
-  p : SCNetworkService,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_scnetworkservice_to_ptr(p : SCNetworkService) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkservice_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCNetworkService = "objc2_assume_object"
+extern "C" fn objc2_scnetworkservice_from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkService = "objc2_assume_object"
 
 ///|
 pub fn SCNetworkService::as_ptr(self : SCNetworkService) -> @Objc2Runtime.Ptr {
@@ -724,35 +624,25 @@ pub fn SCNetworkService::from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkService {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkservice_to_cftype(
-  p : SCNetworkService,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scnetworkservice_to_cftype(p : SCNetworkService) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkservice_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCNetworkService = "objc2_assume_object"
+extern "C" fn objc2_scnetworkservice_from_cftype(p : @Objc2Runtime.CFType) -> SCNetworkService = "objc2_assume_object"
 
 ///|
-pub fn SCNetworkService::as_cftype(
-  self : SCNetworkService,
-) -> @Objc2Runtime.CFType {
+pub fn SCNetworkService::as_cftype(self : SCNetworkService) -> @Objc2Runtime.CFType {
   objc2_scnetworkservice_to_cftype(self)
 }
 
 ///|
-pub fn SCNetworkService::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkService {
+pub fn SCNetworkService::from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkService {
   objc2_scnetworkservice_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SCNetworkService (`SCNetworkServiceGetTypeID`).
-pub fn SCNetworkService::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkService? {
+pub fn SCNetworkService::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkService? {
   if @Objc2Runtime.cf_is_type(cf, b"SCNetworkServiceGetTypeID") {
     Some(objc2_scnetworkservice_from_cftype(cf))
   } else {
@@ -761,31 +651,27 @@ pub fn SCNetworkService::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkService with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkService with as_cftype(self) {
   objc2_scnetworkservice_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkService with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkService with from_cftype(cf) {
   objc2_scnetworkservice_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scnetworkservice_retained(
-  p : SCNetworkService,
-) -> @Objc2Runtime.CFRetained[SCNetworkService]? {
+pub fn adopt_scnetworkservice_retained(p : SCNetworkService) -> @Objc2Runtime.CFRetained[SCNetworkService]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scnetworkservice(
-  p : SCNetworkService,
-) -> @Objc2Runtime.CFRetained[SCNetworkService]? {
+pub fn retain_scnetworkservice(p : SCNetworkService) -> @Objc2Runtime.CFRetained[SCNetworkService]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCNetworkService with fn equal(self, other) {
+pub impl Eq for SCNetworkService with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -814,15 +700,11 @@ pub fn adopt_scnetworkprotocol(p : SCNetworkProtocol) -> SCNetworkProtocol? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkprotocol_to_ptr(
-  p : SCNetworkProtocol,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_scnetworkprotocol_to_ptr(p : SCNetworkProtocol) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkprotocol_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCNetworkProtocol = "objc2_assume_object"
+extern "C" fn objc2_scnetworkprotocol_from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkProtocol = "objc2_assume_object"
 
 ///|
 pub fn SCNetworkProtocol::as_ptr(self : SCNetworkProtocol) -> @Objc2Runtime.Ptr {
@@ -836,35 +718,25 @@ pub fn SCNetworkProtocol::from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkProtocol {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkprotocol_to_cftype(
-  p : SCNetworkProtocol,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scnetworkprotocol_to_cftype(p : SCNetworkProtocol) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkprotocol_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCNetworkProtocol = "objc2_assume_object"
+extern "C" fn objc2_scnetworkprotocol_from_cftype(p : @Objc2Runtime.CFType) -> SCNetworkProtocol = "objc2_assume_object"
 
 ///|
-pub fn SCNetworkProtocol::as_cftype(
-  self : SCNetworkProtocol,
-) -> @Objc2Runtime.CFType {
+pub fn SCNetworkProtocol::as_cftype(self : SCNetworkProtocol) -> @Objc2Runtime.CFType {
   objc2_scnetworkprotocol_to_cftype(self)
 }
 
 ///|
-pub fn SCNetworkProtocol::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkProtocol {
+pub fn SCNetworkProtocol::from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkProtocol {
   objc2_scnetworkprotocol_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SCNetworkProtocol (`SCNetworkProtocolGetTypeID`).
-pub fn SCNetworkProtocol::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkProtocol? {
+pub fn SCNetworkProtocol::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkProtocol? {
   if @Objc2Runtime.cf_is_type(cf, b"SCNetworkProtocolGetTypeID") {
     Some(objc2_scnetworkprotocol_from_cftype(cf))
   } else {
@@ -873,31 +745,27 @@ pub fn SCNetworkProtocol::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkProtocol with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkProtocol with as_cftype(self) {
   objc2_scnetworkprotocol_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkProtocol with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkProtocol with from_cftype(cf) {
   objc2_scnetworkprotocol_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scnetworkprotocol_retained(
-  p : SCNetworkProtocol,
-) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? {
+pub fn adopt_scnetworkprotocol_retained(p : SCNetworkProtocol) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scnetworkprotocol(
-  p : SCNetworkProtocol,
-) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? {
+pub fn retain_scnetworkprotocol(p : SCNetworkProtocol) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCNetworkProtocol with fn equal(self, other) {
+pub impl Eq for SCNetworkProtocol with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -926,61 +794,43 @@ pub fn adopt_scnetworkinterface(p : SCNetworkInterface) -> SCNetworkInterface? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkinterface_to_ptr(
-  p : SCNetworkInterface,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_scnetworkinterface_to_ptr(p : SCNetworkInterface) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkinterface_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCNetworkInterface = "objc2_assume_object"
+extern "C" fn objc2_scnetworkinterface_from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkInterface = "objc2_assume_object"
 
 ///|
-pub fn SCNetworkInterface::as_ptr(
-  self : SCNetworkInterface,
-) -> @Objc2Runtime.Ptr {
+pub fn SCNetworkInterface::as_ptr(self : SCNetworkInterface) -> @Objc2Runtime.Ptr {
   objc2_scnetworkinterface_to_ptr(self)
 }
 
 ///|
-pub fn SCNetworkInterface::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCNetworkInterface {
+pub fn SCNetworkInterface::from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkInterface {
   objc2_scnetworkinterface_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkinterface_to_cftype(
-  p : SCNetworkInterface,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scnetworkinterface_to_cftype(p : SCNetworkInterface) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkinterface_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCNetworkInterface = "objc2_assume_object"
+extern "C" fn objc2_scnetworkinterface_from_cftype(p : @Objc2Runtime.CFType) -> SCNetworkInterface = "objc2_assume_object"
 
 ///|
-pub fn SCNetworkInterface::as_cftype(
-  self : SCNetworkInterface,
-) -> @Objc2Runtime.CFType {
+pub fn SCNetworkInterface::as_cftype(self : SCNetworkInterface) -> @Objc2Runtime.CFType {
   objc2_scnetworkinterface_to_cftype(self)
 }
 
 ///|
-pub fn SCNetworkInterface::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkInterface {
+pub fn SCNetworkInterface::from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkInterface {
   objc2_scnetworkinterface_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SCNetworkInterface (`SCNetworkInterfaceGetTypeID`).
-pub fn SCNetworkInterface::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkInterface? {
+pub fn SCNetworkInterface::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkInterface? {
   if @Objc2Runtime.cf_is_type(cf, b"SCNetworkInterfaceGetTypeID") {
     Some(objc2_scnetworkinterface_from_cftype(cf))
   } else {
@@ -989,31 +839,27 @@ pub fn SCNetworkInterface::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkInterface with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkInterface with as_cftype(self) {
   objc2_scnetworkinterface_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkInterface with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkInterface with from_cftype(cf) {
   objc2_scnetworkinterface_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scnetworkinterface_retained(
-  p : SCNetworkInterface,
-) -> @Objc2Runtime.CFRetained[SCNetworkInterface]? {
+pub fn adopt_scnetworkinterface_retained(p : SCNetworkInterface) -> @Objc2Runtime.CFRetained[SCNetworkInterface]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scnetworkinterface(
-  p : SCNetworkInterface,
-) -> @Objc2Runtime.CFRetained[SCNetworkInterface]? {
+pub fn retain_scnetworkinterface(p : SCNetworkInterface) -> @Objc2Runtime.CFRetained[SCNetworkInterface]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCNetworkInterface with fn equal(self, other) {
+pub impl Eq for SCNetworkInterface with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1029,14 +875,10 @@ pub extern "C" fn null_scnetworkconnection() -> SCNetworkConnection = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkconnection_is_null(
-  p : SCNetworkConnection,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_scnetworkconnection_is_null(p : SCNetworkConnection) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_scnetworkconnection(
-  p : SCNetworkConnection,
-) -> SCNetworkConnection? {
+pub fn adopt_scnetworkconnection(p : SCNetworkConnection) -> SCNetworkConnection? {
   if objc2_scnetworkconnection_is_null(p) {
     None
   } else {
@@ -1046,61 +888,43 @@ pub fn adopt_scnetworkconnection(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkconnection_to_ptr(
-  p : SCNetworkConnection,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_scnetworkconnection_to_ptr(p : SCNetworkConnection) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkconnection_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCNetworkConnection = "objc2_assume_object"
+extern "C" fn objc2_scnetworkconnection_from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkConnection = "objc2_assume_object"
 
 ///|
-pub fn SCNetworkConnection::as_ptr(
-  self : SCNetworkConnection,
-) -> @Objc2Runtime.Ptr {
+pub fn SCNetworkConnection::as_ptr(self : SCNetworkConnection) -> @Objc2Runtime.Ptr {
   objc2_scnetworkconnection_to_ptr(self)
 }
 
 ///|
-pub fn SCNetworkConnection::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCNetworkConnection {
+pub fn SCNetworkConnection::from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkConnection {
   objc2_scnetworkconnection_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkconnection_to_cftype(
-  p : SCNetworkConnection,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scnetworkconnection_to_cftype(p : SCNetworkConnection) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkconnection_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCNetworkConnection = "objc2_assume_object"
+extern "C" fn objc2_scnetworkconnection_from_cftype(p : @Objc2Runtime.CFType) -> SCNetworkConnection = "objc2_assume_object"
 
 ///|
-pub fn SCNetworkConnection::as_cftype(
-  self : SCNetworkConnection,
-) -> @Objc2Runtime.CFType {
+pub fn SCNetworkConnection::as_cftype(self : SCNetworkConnection) -> @Objc2Runtime.CFType {
   objc2_scnetworkconnection_to_cftype(self)
 }
 
 ///|
-pub fn SCNetworkConnection::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkConnection {
+pub fn SCNetworkConnection::from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkConnection {
   objc2_scnetworkconnection_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SCNetworkConnection (`SCNetworkConnectionGetTypeID`).
-pub fn SCNetworkConnection::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkConnection? {
+pub fn SCNetworkConnection::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkConnection? {
   if @Objc2Runtime.cf_is_type(cf, b"SCNetworkConnectionGetTypeID") {
     Some(objc2_scnetworkconnection_from_cftype(cf))
   } else {
@@ -1109,31 +933,27 @@ pub fn SCNetworkConnection::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkConnection with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkConnection with as_cftype(self) {
   objc2_scnetworkconnection_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkConnection with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkConnection with from_cftype(cf) {
   objc2_scnetworkconnection_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scnetworkconnection_retained(
-  p : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? {
+pub fn adopt_scnetworkconnection_retained(p : SCNetworkConnection) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scnetworkconnection(
-  p : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? {
+pub fn retain_scnetworkconnection(p : SCNetworkConnection) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCNetworkConnection with fn equal(self, other) {
+pub impl Eq for SCNetworkConnection with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1149,14 +969,10 @@ pub extern "C" fn null_scnetworkreachability() -> SCNetworkReachability = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkreachability_is_null(
-  p : SCNetworkReachability,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_scnetworkreachability_is_null(p : SCNetworkReachability) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_scnetworkreachability(
-  p : SCNetworkReachability,
-) -> SCNetworkReachability? {
+pub fn adopt_scnetworkreachability(p : SCNetworkReachability) -> SCNetworkReachability? {
   if objc2_scnetworkreachability_is_null(p) {
     None
   } else {
@@ -1166,61 +982,43 @@ pub fn adopt_scnetworkreachability(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkreachability_to_ptr(
-  p : SCNetworkReachability,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_scnetworkreachability_to_ptr(p : SCNetworkReachability) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkreachability_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCNetworkReachability = "objc2_assume_object"
+extern "C" fn objc2_scnetworkreachability_from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkReachability = "objc2_assume_object"
 
 ///|
-pub fn SCNetworkReachability::as_ptr(
-  self : SCNetworkReachability,
-) -> @Objc2Runtime.Ptr {
+pub fn SCNetworkReachability::as_ptr(self : SCNetworkReachability) -> @Objc2Runtime.Ptr {
   objc2_scnetworkreachability_to_ptr(self)
 }
 
 ///|
-pub fn SCNetworkReachability::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SCNetworkReachability {
+pub fn SCNetworkReachability::from_ptr(p : @Objc2Runtime.Ptr) -> SCNetworkReachability {
   objc2_scnetworkreachability_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkreachability_to_cftype(
-  p : SCNetworkReachability,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_scnetworkreachability_to_cftype(p : SCNetworkReachability) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_scnetworkreachability_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SCNetworkReachability = "objc2_assume_object"
+extern "C" fn objc2_scnetworkreachability_from_cftype(p : @Objc2Runtime.CFType) -> SCNetworkReachability = "objc2_assume_object"
 
 ///|
-pub fn SCNetworkReachability::as_cftype(
-  self : SCNetworkReachability,
-) -> @Objc2Runtime.CFType {
+pub fn SCNetworkReachability::as_cftype(self : SCNetworkReachability) -> @Objc2Runtime.CFType {
   objc2_scnetworkreachability_to_cftype(self)
 }
 
 ///|
-pub fn SCNetworkReachability::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkReachability {
+pub fn SCNetworkReachability::from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkReachability {
   objc2_scnetworkreachability_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SCNetworkReachability (`SCNetworkReachabilityGetTypeID`).
-pub fn SCNetworkReachability::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SCNetworkReachability? {
+pub fn SCNetworkReachability::try_from_cftype(cf : @Objc2Runtime.CFType) -> SCNetworkReachability? {
   if @Objc2Runtime.cf_is_type(cf, b"SCNetworkReachabilityGetTypeID") {
     Some(objc2_scnetworkreachability_from_cftype(cf))
   } else {
@@ -1229,37 +1027,30 @@ pub fn SCNetworkReachability::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkReachability with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkReachability with as_cftype(self) {
   objc2_scnetworkreachability_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SCNetworkReachability with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for SCNetworkReachability with from_cftype(cf) {
   objc2_scnetworkreachability_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_scnetworkreachability_retained(
-  p : SCNetworkReachability,
-) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
+pub fn adopt_scnetworkreachability_retained(p : SCNetworkReachability) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_scnetworkreachability(
-  p : SCNetworkReachability,
-) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
+pub fn retain_scnetworkreachability(p : SCNetworkReachability) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SCNetworkReachability with fn equal(self, other) {
+pub impl Eq for SCNetworkReachability with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend SCNetworkReachability with Eq::{equal, not_equal}
+

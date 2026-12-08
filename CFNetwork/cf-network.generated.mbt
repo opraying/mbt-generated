@@ -2,7 +2,6 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 pub enum CFNetServiceRegisterFlags {}
 
 ///|
@@ -12,326 +11,225 @@ pub enum CFNetServiceBrowserFlags {}
 /// C enum `CFNetworkErrors`. Cases are `CFNetworkErrors::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CFNetworkErrors(Int32)
+pub(all) struct CFNetworkErrors(Int)
 
-///|
 pub extend CFNetworkErrors with Eq::{equal, not_equal}
 
-///|
 pub extend CFNetworkErrors with Hash::{hash, hash_combine}
 
-///|
 pub extend CFNetworkErrors with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CFNetworkErrors with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CFNetworkErrors with fn output(self, logger) {
+pub impl Show for CFNetworkErrors with output(self, logger) {
   logger.write_string("CFNetworkErrors(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CFNetworkErrors with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CFNetworkErrors with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CFNetworkErrors with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CFNetworkErrors with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CFNetworkErrors with from_raw(raw) {
   CFNetworkErrors(raw.to_int())
 }
 
-///|
 pub extend CFNetworkErrors with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CFHostInfoType`. Cases are `CFHostInfoType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CFHostInfoType(Int32)
+pub(all) struct CFHostInfoType(Int)
 
-///|
 pub extend CFHostInfoType with Eq::{equal, not_equal}
 
-///|
 pub extend CFHostInfoType with Hash::{hash, hash_combine}
 
-///|
 pub extend CFHostInfoType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CFHostInfoType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CFHostInfoType with fn output(self, logger) {
+pub impl Show for CFHostInfoType with output(self, logger) {
   logger.write_string("CFHostInfoType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CFHostInfoType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CFHostInfoType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CFHostInfoType with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CFHostInfoType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CFHostInfoType with from_raw(raw) {
   CFHostInfoType(raw.to_int())
 }
 
-///|
 pub extend CFHostInfoType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CFNetServicesError`. Cases are `CFNetServicesError::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CFNetServicesError(Int32)
+pub(all) struct CFNetServicesError(Int)
 
-///|
 pub extend CFNetServicesError with Eq::{equal, not_equal}
 
-///|
 pub extend CFNetServicesError with Hash::{hash, hash_combine}
 
-///|
-pub extend CFNetServicesError with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CFNetServicesError with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CFNetServicesError with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CFNetServicesError with fn output(self, logger) {
+pub impl Show for CFNetServicesError with output(self, logger) {
   logger.write_string("CFNetServicesError(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CFNetServicesError with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CFNetServicesError with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CFNetServicesError with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CFNetServicesError with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CFNetServicesError with from_raw(raw) {
   CFNetServicesError(raw.to_int())
 }
 
-///|
 pub extend CFNetServicesError with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CFNetServiceMonitorType`. Cases are `CFNetServiceMonitorType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CFNetServiceMonitorType(Int32)
+pub(all) struct CFNetServiceMonitorType(Int)
 
-///|
 pub extend CFNetServiceMonitorType with Eq::{equal, not_equal}
 
-///|
 pub extend CFNetServiceMonitorType with Hash::{hash, hash_combine}
 
-///|
-pub extend CFNetServiceMonitorType with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CFNetServiceMonitorType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CFNetServiceMonitorType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CFNetServiceMonitorType with fn output(self, logger) {
+pub impl Show for CFNetServiceMonitorType with output(self, logger) {
   logger.write_string("CFNetServiceMonitorType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CFNetServiceMonitorType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CFNetServiceMonitorType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CFNetServiceMonitorType with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CFNetServiceMonitorType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CFNetServiceMonitorType with from_raw(raw) {
   CFNetServiceMonitorType(raw.to_int())
 }
 
-///|
 pub extend CFNetServiceMonitorType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CFStreamErrorHTTP`. Cases are `CFStreamErrorHTTP::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CFStreamErrorHTTP(Int32)
+pub(all) struct CFStreamErrorHTTP(Int)
 
-///|
 pub extend CFStreamErrorHTTP with Eq::{equal, not_equal}
 
-///|
 pub extend CFStreamErrorHTTP with Hash::{hash, hash_combine}
 
-///|
 pub extend CFStreamErrorHTTP with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CFStreamErrorHTTP with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CFStreamErrorHTTP with fn output(self, logger) {
+pub impl Show for CFStreamErrorHTTP with output(self, logger) {
   logger.write_string("CFStreamErrorHTTP(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CFStreamErrorHTTP with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTP with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTP with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTP with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTP with from_raw(raw) {
   CFStreamErrorHTTP(raw.to_int())
 }
 
-///|
 pub extend CFStreamErrorHTTP with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CFStreamErrorHTTPAuthentication`. Cases are `CFStreamErrorHTTPAuthentication::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CFStreamErrorHTTPAuthentication(Int32)
+pub(all) struct CFStreamErrorHTTPAuthentication(Int)
 
-///|
 pub extend CFStreamErrorHTTPAuthentication with Eq::{equal, not_equal}
 
-///|
 pub extend CFStreamErrorHTTPAuthentication with Hash::{hash, hash_combine}
 
-///|
-pub extend CFStreamErrorHTTPAuthentication with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CFStreamErrorHTTPAuthentication with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CFStreamErrorHTTPAuthentication with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CFStreamErrorHTTPAuthentication with fn output(self, logger) {
+pub impl Show for CFStreamErrorHTTPAuthentication with output(self, logger) {
   logger.write_string("CFStreamErrorHTTPAuthentication(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CFStreamErrorHTTPAuthentication with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTPAuthentication with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTPAuthentication with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTPAuthentication with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTPAuthentication with from_raw(raw) {
   CFStreamErrorHTTPAuthentication(raw.to_int())
 }
 
-///|
-pub extend CFStreamErrorHTTPAuthentication with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend CFStreamErrorHTTPAuthentication with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CFNetDiagnosticStatusValues`. Cases are `CFNetDiagnosticStatusValues::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CFNetDiagnosticStatusValues(Int32)
+pub(all) struct CFNetDiagnosticStatusValues(Int)
 
-///|
 pub extend CFNetDiagnosticStatusValues with Eq::{equal, not_equal}
 
-///|
 pub extend CFNetDiagnosticStatusValues with Hash::{hash, hash_combine}
 
-///|
-pub extend CFNetDiagnosticStatusValues with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CFNetDiagnosticStatusValues with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CFNetDiagnosticStatusValues with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CFNetDiagnosticStatusValues with fn output(self, logger) {
+pub impl Show for CFNetDiagnosticStatusValues with output(self, logger) {
   logger.write_string("CFNetDiagnosticStatusValues(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CFNetDiagnosticStatusValues with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CFNetDiagnosticStatusValues with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for CFNetDiagnosticStatusValues with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CFNetDiagnosticStatusValues with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for CFNetDiagnosticStatusValues with from_raw(raw) {
   CFNetDiagnosticStatusValues(raw.to_int())
 }
 
-///|
-pub extend CFNetDiagnosticStatusValues with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend CFNetDiagnosticStatusValues with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfhosterrorhostnotfound
@@ -339,9 +237,8 @@ pub fn CFNetworkErrors::host_error_host_not_found() -> CFNetworkErrors {
   CFNetworkErrors(kCFHostErrorHostNotFound)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::host_error_host_not_found()` (usable as a `match` pattern on `.0`).
-pub let kCFHostErrorHostNotFound : Int32 = 1
+pub let kCFHostErrorHostNotFound : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfhosterrorunknown
@@ -349,9 +246,8 @@ pub fn CFNetworkErrors::host_error_unknown() -> CFNetworkErrors {
   CFNetworkErrors(kCFHostErrorUnknown)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::host_error_unknown()` (usable as a `match` pattern on `.0`).
-pub let kCFHostErrorUnknown : Int32 = 2
+pub let kCFHostErrorUnknown : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsockserrorunknownclientversion
@@ -359,9 +255,8 @@ pub fn CFNetworkErrors::k_cfsocks_error_unknown_client_version() -> CFNetworkErr
   CFNetworkErrors(kCFSOCKSErrorUnknownClientVersion)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks_error_unknown_client_version()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKSErrorUnknownClientVersion : Int32 = 100
+pub let kCFSOCKSErrorUnknownClientVersion : Int = 100
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsockserrorunsupportedserverversion
@@ -369,9 +264,8 @@ pub fn CFNetworkErrors::k_cfsocks_error_unsupported_server_version() -> CFNetwor
   CFNetworkErrors(kCFSOCKSErrorUnsupportedServerVersion)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks_error_unsupported_server_version()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKSErrorUnsupportedServerVersion : Int32 = 101
+pub let kCFSOCKSErrorUnsupportedServerVersion : Int = 101
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks4errorrequestfailed
@@ -379,9 +273,8 @@ pub fn CFNetworkErrors::k_cfsocks4_error_request_failed() -> CFNetworkErrors {
   CFNetworkErrors(kCFSOCKS4ErrorRequestFailed)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks4_error_request_failed()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKS4ErrorRequestFailed : Int32 = 110
+pub let kCFSOCKS4ErrorRequestFailed : Int = 110
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks4erroridentdfailed
@@ -389,9 +282,8 @@ pub fn CFNetworkErrors::k_cfsocks4_error_identd_failed() -> CFNetworkErrors {
   CFNetworkErrors(kCFSOCKS4ErrorIdentdFailed)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks4_error_identd_failed()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKS4ErrorIdentdFailed : Int32 = 111
+pub let kCFSOCKS4ErrorIdentdFailed : Int = 111
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks4erroridconflict
@@ -399,9 +291,8 @@ pub fn CFNetworkErrors::k_cfsocks4_error_id_conflict() -> CFNetworkErrors {
   CFNetworkErrors(kCFSOCKS4ErrorIdConflict)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks4_error_id_conflict()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKS4ErrorIdConflict : Int32 = 112
+pub let kCFSOCKS4ErrorIdConflict : Int = 112
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks4errorunknownstatuscode
@@ -409,9 +300,8 @@ pub fn CFNetworkErrors::k_cfsocks4_error_unknown_status_code() -> CFNetworkError
   CFNetworkErrors(kCFSOCKS4ErrorUnknownStatusCode)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks4_error_unknown_status_code()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKS4ErrorUnknownStatusCode : Int32 = 113
+pub let kCFSOCKS4ErrorUnknownStatusCode : Int = 113
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errorbadstate
@@ -419,9 +309,8 @@ pub fn CFNetworkErrors::k_cfsocks5_error_bad_state() -> CFNetworkErrors {
   CFNetworkErrors(kCFSOCKS5ErrorBadState)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks5_error_bad_state()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKS5ErrorBadState : Int32 = 120
+pub let kCFSOCKS5ErrorBadState : Int = 120
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errorbadresponseaddr
@@ -429,9 +318,8 @@ pub fn CFNetworkErrors::k_cfsocks5_error_bad_response_addr() -> CFNetworkErrors 
   CFNetworkErrors(kCFSOCKS5ErrorBadResponseAddr)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks5_error_bad_response_addr()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKS5ErrorBadResponseAddr : Int32 = 121
+pub let kCFSOCKS5ErrorBadResponseAddr : Int = 121
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errorbadcredentials
@@ -439,9 +327,8 @@ pub fn CFNetworkErrors::k_cfsocks5_error_bad_credentials() -> CFNetworkErrors {
   CFNetworkErrors(kCFSOCKS5ErrorBadCredentials)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks5_error_bad_credentials()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKS5ErrorBadCredentials : Int32 = 122
+pub let kCFSOCKS5ErrorBadCredentials : Int = 122
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errorunsupportednegotiationmethod
@@ -449,9 +336,8 @@ pub fn CFNetworkErrors::k_cfsocks5_error_unsupported_negotiation_method() -> CFN
   CFNetworkErrors(kCFSOCKS5ErrorUnsupportedNegotiationMethod)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks5_error_unsupported_negotiation_method()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKS5ErrorUnsupportedNegotiationMethod : Int32 = 123
+pub let kCFSOCKS5ErrorUnsupportedNegotiationMethod : Int = 123
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errornoacceptablemethod
@@ -459,9 +345,8 @@ pub fn CFNetworkErrors::k_cfsocks5_error_no_acceptable_method() -> CFNetworkErro
   CFNetworkErrors(kCFSOCKS5ErrorNoAcceptableMethod)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfsocks5_error_no_acceptable_method()` (usable as a `match` pattern on `.0`).
-pub let kCFSOCKS5ErrorNoAcceptableMethod : Int32 = 124
+pub let kCFSOCKS5ErrorNoAcceptableMethod : Int = 124
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfftperrorunexpectedstatuscode
@@ -469,9 +354,8 @@ pub fn CFNetworkErrors::k_cfftp_error_unexpected_status_code() -> CFNetworkError
   CFNetworkErrors(kCFFTPErrorUnexpectedStatusCode)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfftp_error_unexpected_status_code()` (usable as a `match` pattern on `.0`).
-pub let kCFFTPErrorUnexpectedStatusCode : Int32 = 200
+pub let kCFFTPErrorUnexpectedStatusCode : Int = 200
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpauthenticationtypeunsupported
@@ -479,9 +363,8 @@ pub fn CFNetworkErrors::error_http_authentication_type_unsupported() -> CFNetwor
   CFNetworkErrors(kCFErrorHTTPAuthenticationTypeUnsupported)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_http_authentication_type_unsupported()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorHTTPAuthenticationTypeUnsupported : Int32 = 300
+pub let kCFErrorHTTPAuthenticationTypeUnsupported : Int = 300
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpbadcredentials
@@ -489,9 +372,8 @@ pub fn CFNetworkErrors::error_http_bad_credentials() -> CFNetworkErrors {
   CFNetworkErrors(kCFErrorHTTPBadCredentials)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_http_bad_credentials()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorHTTPBadCredentials : Int32 = 301
+pub let kCFErrorHTTPBadCredentials : Int = 301
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpconnectionlost
@@ -499,9 +381,8 @@ pub fn CFNetworkErrors::error_http_connection_lost() -> CFNetworkErrors {
   CFNetworkErrors(kCFErrorHTTPConnectionLost)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_http_connection_lost()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorHTTPConnectionLost : Int32 = 302
+pub let kCFErrorHTTPConnectionLost : Int = 302
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpparsefailure
@@ -509,9 +390,8 @@ pub fn CFNetworkErrors::error_http_parse_failure() -> CFNetworkErrors {
   CFNetworkErrors(kCFErrorHTTPParseFailure)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_http_parse_failure()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorHTTPParseFailure : Int32 = 303
+pub let kCFErrorHTTPParseFailure : Int = 303
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpredirectionloopdetected
@@ -519,9 +399,8 @@ pub fn CFNetworkErrors::error_http_redirection_loop_detected() -> CFNetworkError
   CFNetworkErrors(kCFErrorHTTPRedirectionLoopDetected)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_http_redirection_loop_detected()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorHTTPRedirectionLoopDetected : Int32 = 304
+pub let kCFErrorHTTPRedirectionLoopDetected : Int = 304
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpbadurl
@@ -529,9 +408,8 @@ pub fn CFNetworkErrors::error_http_bad_url() -> CFNetworkErrors {
   CFNetworkErrors(kCFErrorHTTPBadURL)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_http_bad_url()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorHTTPBadURL : Int32 = 305
+pub let kCFErrorHTTPBadURL : Int = 305
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpproxyconnectionfailure
@@ -539,9 +417,8 @@ pub fn CFNetworkErrors::error_http_proxy_connection_failure() -> CFNetworkErrors
   CFNetworkErrors(kCFErrorHTTPProxyConnectionFailure)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_http_proxy_connection_failure()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorHTTPProxyConnectionFailure : Int32 = 306
+pub let kCFErrorHTTPProxyConnectionFailure : Int = 306
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpbadproxycredentials
@@ -549,9 +426,8 @@ pub fn CFNetworkErrors::error_http_bad_proxy_credentials() -> CFNetworkErrors {
   CFNetworkErrors(kCFErrorHTTPBadProxyCredentials)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_http_bad_proxy_credentials()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorHTTPBadProxyCredentials : Int32 = 307
+pub let kCFErrorHTTPBadProxyCredentials : Int = 307
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorpacfileerror
@@ -559,9 +435,8 @@ pub fn CFNetworkErrors::error_pac_file_error() -> CFNetworkErrors {
   CFNetworkErrors(kCFErrorPACFileError)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_pac_file_error()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorPACFileError : Int32 = 308
+pub let kCFErrorPACFileError : Int = 308
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorpacfileauth
@@ -569,9 +444,8 @@ pub fn CFNetworkErrors::error_pac_file_auth() -> CFNetworkErrors {
   CFNetworkErrors(kCFErrorPACFileAuth)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_pac_file_auth()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorPACFileAuth : Int32 = 309
+pub let kCFErrorPACFileAuth : Int = 309
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpsproxyconnectionfailure
@@ -579,21 +453,17 @@ pub fn CFNetworkErrors::error_https_proxy_connection_failure() -> CFNetworkError
   CFNetworkErrors(kCFErrorHTTPSProxyConnectionFailure)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::error_https_proxy_connection_failure()` (usable as a `match` pattern on `.0`).
-pub let kCFErrorHTTPSProxyConnectionFailure : Int32 = 310
+pub let kCFErrorHTTPSProxyConnectionFailure : Int = 310
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfstreamerrorhttpsproxyfailureunexpectedresponsetoconnectmethod
 pub fn CFNetworkErrors::stream_error_https_proxy_failure_unexpected_response_to_connect_method() -> CFNetworkErrors {
-  CFNetworkErrors(
-    kCFStreamErrorHTTPSProxyFailureUnexpectedResponseToCONNECTMethod,
-  )
+  CFNetworkErrors(kCFStreamErrorHTTPSProxyFailureUnexpectedResponseToCONNECTMethod)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::stream_error_https_proxy_failure_unexpected_response_to_connect_method()` (usable as a `match` pattern on `.0`).
-pub let kCFStreamErrorHTTPSProxyFailureUnexpectedResponseToCONNECTMethod : Int32 = 311
+pub let kCFStreamErrorHTTPSProxyFailureUnexpectedResponseToCONNECTMethod : Int = 311
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorbackgroundsessioninusebyanotherprocess
@@ -601,9 +471,8 @@ pub fn CFNetworkErrors::k_cfurl_error_background_session_in_use_by_another_proce
   CFNetworkErrors(kCFURLErrorBackgroundSessionInUseByAnotherProcess)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_background_session_in_use_by_another_process()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorBackgroundSessionInUseByAnotherProcess : Int32 = -996
+pub let kCFURLErrorBackgroundSessionInUseByAnotherProcess : Int = -996
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorbackgroundsessionwasdisconnected
@@ -611,9 +480,8 @@ pub fn CFNetworkErrors::k_cfurl_error_background_session_was_disconnected() -> C
   CFNetworkErrors(kCFURLErrorBackgroundSessionWasDisconnected)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_background_session_was_disconnected()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorBackgroundSessionWasDisconnected : Int32 = -997
+pub let kCFURLErrorBackgroundSessionWasDisconnected : Int = -997
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorunknown
@@ -621,9 +489,8 @@ pub fn CFNetworkErrors::k_cfurl_error_unknown() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorUnknown)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_unknown()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorUnknown : Int32 = -998
+pub let kCFURLErrorUnknown : Int = -998
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcancelled
@@ -631,9 +498,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cancelled() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorCancelled)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cancelled()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCancelled : Int32 = -999
+pub let kCFURLErrorCancelled : Int = -999
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorbadurl
@@ -641,9 +507,8 @@ pub fn CFNetworkErrors::k_cfurl_error_bad_url() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorBadURL)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_bad_url()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorBadURL : Int32 = -1000
+pub let kCFURLErrorBadURL : Int = -1000
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrortimedout
@@ -651,9 +516,8 @@ pub fn CFNetworkErrors::k_cfurl_error_timed_out() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorTimedOut)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_timed_out()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorTimedOut : Int32 = -1001
+pub let kCFURLErrorTimedOut : Int = -1001
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorunsupportedurl
@@ -661,9 +525,8 @@ pub fn CFNetworkErrors::k_cfurl_error_unsupported_url() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorUnsupportedURL)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_unsupported_url()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorUnsupportedURL : Int32 = -1002
+pub let kCFURLErrorUnsupportedURL : Int = -1002
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotfindhost
@@ -671,9 +534,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_find_host() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorCannotFindHost)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_find_host()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotFindHost : Int32 = -1003
+pub let kCFURLErrorCannotFindHost : Int = -1003
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotconnecttohost
@@ -681,9 +543,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_connect_to_host() -> CFNetworkError
   CFNetworkErrors(kCFURLErrorCannotConnectToHost)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_connect_to_host()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotConnectToHost : Int32 = -1004
+pub let kCFURLErrorCannotConnectToHost : Int = -1004
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrornetworkconnectionlost
@@ -691,9 +552,8 @@ pub fn CFNetworkErrors::k_cfurl_error_network_connection_lost() -> CFNetworkErro
   CFNetworkErrors(kCFURLErrorNetworkConnectionLost)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_network_connection_lost()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorNetworkConnectionLost : Int32 = -1005
+pub let kCFURLErrorNetworkConnectionLost : Int = -1005
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordnslookupfailed
@@ -701,9 +561,8 @@ pub fn CFNetworkErrors::k_cfurl_error_dns_lookup_failed() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorDNSLookupFailed)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_dns_lookup_failed()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorDNSLookupFailed : Int32 = -1006
+pub let kCFURLErrorDNSLookupFailed : Int = -1006
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorhttptoomanyredirects
@@ -711,9 +570,8 @@ pub fn CFNetworkErrors::k_cfurl_error_http_too_many_redirects() -> CFNetworkErro
   CFNetworkErrors(kCFURLErrorHTTPTooManyRedirects)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_http_too_many_redirects()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorHTTPTooManyRedirects : Int32 = -1007
+pub let kCFURLErrorHTTPTooManyRedirects : Int = -1007
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorresourceunavailable
@@ -721,9 +579,8 @@ pub fn CFNetworkErrors::k_cfurl_error_resource_unavailable() -> CFNetworkErrors 
   CFNetworkErrors(kCFURLErrorResourceUnavailable)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_resource_unavailable()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorResourceUnavailable : Int32 = -1008
+pub let kCFURLErrorResourceUnavailable : Int = -1008
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrornotconnectedtointernet
@@ -731,9 +588,8 @@ pub fn CFNetworkErrors::k_cfurl_error_not_connected_to_internet() -> CFNetworkEr
   CFNetworkErrors(kCFURLErrorNotConnectedToInternet)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_not_connected_to_internet()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorNotConnectedToInternet : Int32 = -1009
+pub let kCFURLErrorNotConnectedToInternet : Int = -1009
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorredirecttononexistentlocation
@@ -741,9 +597,8 @@ pub fn CFNetworkErrors::k_cfurl_error_redirect_to_non_existent_location() -> CFN
   CFNetworkErrors(kCFURLErrorRedirectToNonExistentLocation)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_redirect_to_non_existent_location()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorRedirectToNonExistentLocation : Int32 = -1010
+pub let kCFURLErrorRedirectToNonExistentLocation : Int = -1010
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorbadserverresponse
@@ -751,9 +606,8 @@ pub fn CFNetworkErrors::k_cfurl_error_bad_server_response() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorBadServerResponse)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_bad_server_response()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorBadServerResponse : Int32 = -1011
+pub let kCFURLErrorBadServerResponse : Int = -1011
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorusercancelledauthentication
@@ -761,9 +615,8 @@ pub fn CFNetworkErrors::k_cfurl_error_user_cancelled_authentication() -> CFNetwo
   CFNetworkErrors(kCFURLErrorUserCancelledAuthentication)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_user_cancelled_authentication()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorUserCancelledAuthentication : Int32 = -1012
+pub let kCFURLErrorUserCancelledAuthentication : Int = -1012
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerroruserauthenticationrequired
@@ -771,9 +624,8 @@ pub fn CFNetworkErrors::k_cfurl_error_user_authentication_required() -> CFNetwor
   CFNetworkErrors(kCFURLErrorUserAuthenticationRequired)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_user_authentication_required()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorUserAuthenticationRequired : Int32 = -1013
+pub let kCFURLErrorUserAuthenticationRequired : Int = -1013
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorzerobyteresource
@@ -781,9 +633,8 @@ pub fn CFNetworkErrors::k_cfurl_error_zero_byte_resource() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorZeroByteResource)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_zero_byte_resource()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorZeroByteResource : Int32 = -1014
+pub let kCFURLErrorZeroByteResource : Int = -1014
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotdecoderawdata
@@ -791,9 +642,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_decode_raw_data() -> CFNetworkError
   CFNetworkErrors(kCFURLErrorCannotDecodeRawData)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_decode_raw_data()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotDecodeRawData : Int32 = -1015
+pub let kCFURLErrorCannotDecodeRawData : Int = -1015
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotdecodecontentdata
@@ -801,9 +651,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_decode_content_data() -> CFNetworkE
   CFNetworkErrors(kCFURLErrorCannotDecodeContentData)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_decode_content_data()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotDecodeContentData : Int32 = -1016
+pub let kCFURLErrorCannotDecodeContentData : Int = -1016
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotparseresponse
@@ -811,9 +660,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_parse_response() -> CFNetworkErrors
   CFNetworkErrors(kCFURLErrorCannotParseResponse)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_parse_response()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotParseResponse : Int32 = -1017
+pub let kCFURLErrorCannotParseResponse : Int = -1017
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorinternationalroamingoff
@@ -821,9 +669,8 @@ pub fn CFNetworkErrors::k_cfurl_error_international_roaming_off() -> CFNetworkEr
   CFNetworkErrors(kCFURLErrorInternationalRoamingOff)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_international_roaming_off()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorInternationalRoamingOff : Int32 = -1018
+pub let kCFURLErrorInternationalRoamingOff : Int = -1018
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcallisactive
@@ -831,9 +678,8 @@ pub fn CFNetworkErrors::k_cfurl_error_call_is_active() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorCallIsActive)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_call_is_active()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCallIsActive : Int32 = -1019
+pub let kCFURLErrorCallIsActive : Int = -1019
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordatanotallowed
@@ -841,9 +687,8 @@ pub fn CFNetworkErrors::k_cfurl_error_data_not_allowed() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorDataNotAllowed)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_data_not_allowed()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorDataNotAllowed : Int32 = -1020
+pub let kCFURLErrorDataNotAllowed : Int = -1020
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorrequestbodystreamexhausted
@@ -851,9 +696,8 @@ pub fn CFNetworkErrors::k_cfurl_error_request_body_stream_exhausted() -> CFNetwo
   CFNetworkErrors(kCFURLErrorRequestBodyStreamExhausted)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_request_body_stream_exhausted()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorRequestBodyStreamExhausted : Int32 = -1021
+pub let kCFURLErrorRequestBodyStreamExhausted : Int = -1021
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorapptransportsecurityrequiressecureconnection
@@ -861,9 +705,8 @@ pub fn CFNetworkErrors::k_cfurl_error_app_transport_security_requires_secure_con
   CFNetworkErrors(kCFURLErrorAppTransportSecurityRequiresSecureConnection)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_app_transport_security_requires_secure_connection()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorAppTransportSecurityRequiresSecureConnection : Int32 = -1022
+pub let kCFURLErrorAppTransportSecurityRequiresSecureConnection : Int = -1022
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorfiledoesnotexist
@@ -871,9 +714,8 @@ pub fn CFNetworkErrors::k_cfurl_error_file_does_not_exist() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorFileDoesNotExist)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_file_does_not_exist()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorFileDoesNotExist : Int32 = -1100
+pub let kCFURLErrorFileDoesNotExist : Int = -1100
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorfileisdirectory
@@ -881,9 +723,8 @@ pub fn CFNetworkErrors::k_cfurl_error_file_is_directory() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorFileIsDirectory)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_file_is_directory()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorFileIsDirectory : Int32 = -1101
+pub let kCFURLErrorFileIsDirectory : Int = -1101
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrornopermissionstoreadfile
@@ -891,9 +732,8 @@ pub fn CFNetworkErrors::k_cfurl_error_no_permissions_to_read_file() -> CFNetwork
   CFNetworkErrors(kCFURLErrorNoPermissionsToReadFile)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_no_permissions_to_read_file()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorNoPermissionsToReadFile : Int32 = -1102
+pub let kCFURLErrorNoPermissionsToReadFile : Int = -1102
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordatalengthexceedsmaximum
@@ -901,9 +741,8 @@ pub fn CFNetworkErrors::k_cfurl_error_data_length_exceeds_maximum() -> CFNetwork
   CFNetworkErrors(kCFURLErrorDataLengthExceedsMaximum)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_data_length_exceeds_maximum()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorDataLengthExceedsMaximum : Int32 = -1103
+pub let kCFURLErrorDataLengthExceedsMaximum : Int = -1103
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorfileoutsidesafearea
@@ -911,9 +750,8 @@ pub fn CFNetworkErrors::k_cfurl_error_file_outside_safe_area() -> CFNetworkError
   CFNetworkErrors(kCFURLErrorFileOutsideSafeArea)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_file_outside_safe_area()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorFileOutsideSafeArea : Int32 = -1104
+pub let kCFURLErrorFileOutsideSafeArea : Int = -1104
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorsecureconnectionfailed
@@ -921,9 +759,8 @@ pub fn CFNetworkErrors::k_cfurl_error_secure_connection_failed() -> CFNetworkErr
   CFNetworkErrors(kCFURLErrorSecureConnectionFailed)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_secure_connection_failed()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorSecureConnectionFailed : Int32 = -1200
+pub let kCFURLErrorSecureConnectionFailed : Int = -1200
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorservercertificatehasbaddate
@@ -931,9 +768,8 @@ pub fn CFNetworkErrors::k_cfurl_error_server_certificate_has_bad_date() -> CFNet
   CFNetworkErrors(kCFURLErrorServerCertificateHasBadDate)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_server_certificate_has_bad_date()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorServerCertificateHasBadDate : Int32 = -1201
+pub let kCFURLErrorServerCertificateHasBadDate : Int = -1201
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorservercertificateuntrusted
@@ -941,9 +777,8 @@ pub fn CFNetworkErrors::k_cfurl_error_server_certificate_untrusted() -> CFNetwor
   CFNetworkErrors(kCFURLErrorServerCertificateUntrusted)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_server_certificate_untrusted()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorServerCertificateUntrusted : Int32 = -1202
+pub let kCFURLErrorServerCertificateUntrusted : Int = -1202
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorservercertificatehasunknownroot
@@ -951,9 +786,8 @@ pub fn CFNetworkErrors::k_cfurl_error_server_certificate_has_unknown_root() -> C
   CFNetworkErrors(kCFURLErrorServerCertificateHasUnknownRoot)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_server_certificate_has_unknown_root()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorServerCertificateHasUnknownRoot : Int32 = -1203
+pub let kCFURLErrorServerCertificateHasUnknownRoot : Int = -1203
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorservercertificatenotyetvalid
@@ -961,9 +795,8 @@ pub fn CFNetworkErrors::k_cfurl_error_server_certificate_not_yet_valid() -> CFNe
   CFNetworkErrors(kCFURLErrorServerCertificateNotYetValid)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_server_certificate_not_yet_valid()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorServerCertificateNotYetValid : Int32 = -1204
+pub let kCFURLErrorServerCertificateNotYetValid : Int = -1204
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorclientcertificaterejected
@@ -971,9 +804,8 @@ pub fn CFNetworkErrors::k_cfurl_error_client_certificate_rejected() -> CFNetwork
   CFNetworkErrors(kCFURLErrorClientCertificateRejected)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_client_certificate_rejected()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorClientCertificateRejected : Int32 = -1205
+pub let kCFURLErrorClientCertificateRejected : Int = -1205
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorclientcertificaterequired
@@ -981,9 +813,8 @@ pub fn CFNetworkErrors::k_cfurl_error_client_certificate_required() -> CFNetwork
   CFNetworkErrors(kCFURLErrorClientCertificateRequired)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_client_certificate_required()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorClientCertificateRequired : Int32 = -1206
+pub let kCFURLErrorClientCertificateRequired : Int = -1206
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotloadfromnetwork
@@ -991,9 +822,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_load_from_network() -> CFNetworkErr
   CFNetworkErrors(kCFURLErrorCannotLoadFromNetwork)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_load_from_network()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotLoadFromNetwork : Int32 = -2000
+pub let kCFURLErrorCannotLoadFromNetwork : Int = -2000
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotcreatefile
@@ -1001,9 +831,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_create_file() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorCannotCreateFile)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_create_file()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotCreateFile : Int32 = -3000
+pub let kCFURLErrorCannotCreateFile : Int = -3000
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotopenfile
@@ -1011,9 +840,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_open_file() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorCannotOpenFile)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_open_file()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotOpenFile : Int32 = -3001
+pub let kCFURLErrorCannotOpenFile : Int = -3001
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotclosefile
@@ -1021,9 +849,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_close_file() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorCannotCloseFile)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_close_file()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotCloseFile : Int32 = -3002
+pub let kCFURLErrorCannotCloseFile : Int = -3002
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotwritetofile
@@ -1031,9 +858,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_write_to_file() -> CFNetworkErrors 
   CFNetworkErrors(kCFURLErrorCannotWriteToFile)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_write_to_file()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotWriteToFile : Int32 = -3003
+pub let kCFURLErrorCannotWriteToFile : Int = -3003
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotremovefile
@@ -1041,9 +867,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_remove_file() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorCannotRemoveFile)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_remove_file()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotRemoveFile : Int32 = -3004
+pub let kCFURLErrorCannotRemoveFile : Int = -3004
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotmovefile
@@ -1051,9 +876,8 @@ pub fn CFNetworkErrors::k_cfurl_error_cannot_move_file() -> CFNetworkErrors {
   CFNetworkErrors(kCFURLErrorCannotMoveFile)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_cannot_move_file()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorCannotMoveFile : Int32 = -3005
+pub let kCFURLErrorCannotMoveFile : Int = -3005
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordownloaddecodingfailedmidstream
@@ -1061,9 +885,8 @@ pub fn CFNetworkErrors::k_cfurl_error_download_decoding_failed_mid_stream() -> C
   CFNetworkErrors(kCFURLErrorDownloadDecodingFailedMidStream)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_download_decoding_failed_mid_stream()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorDownloadDecodingFailedMidStream : Int32 = -3006
+pub let kCFURLErrorDownloadDecodingFailedMidStream : Int = -3006
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordownloaddecodingfailedtocomplete
@@ -1071,9 +894,8 @@ pub fn CFNetworkErrors::k_cfurl_error_download_decoding_failed_to_complete() -> 
   CFNetworkErrors(kCFURLErrorDownloadDecodingFailedToComplete)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfurl_error_download_decoding_failed_to_complete()` (usable as a `match` pattern on `.0`).
-pub let kCFURLErrorDownloadDecodingFailedToComplete : Int32 = -3007
+pub let kCFURLErrorDownloadDecodingFailedToComplete : Int = -3007
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfhttpcookiecannotparsecookiefile
@@ -1081,9 +903,8 @@ pub fn CFNetworkErrors::k_cfhttp_cookie_cannot_parse_cookie_file() -> CFNetworkE
   CFNetworkErrors(kCFHTTPCookieCannotParseCookieFile)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::k_cfhttp_cookie_cannot_parse_cookie_file()` (usable as a `match` pattern on `.0`).
-pub let kCFHTTPCookieCannotParseCookieFile : Int32 = -4000
+pub let kCFHTTPCookieCannotParseCookieFile : Int = -4000
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorunknown
@@ -1091,9 +912,8 @@ pub fn CFNetworkErrors::net_service_error_unknown() -> CFNetworkErrors {
   CFNetworkErrors(kCFNetServiceErrorUnknown)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::net_service_error_unknown()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceErrorUnknown : Int32 = -72000
+pub let kCFNetServiceErrorUnknown : Int = -72000
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorcollision
@@ -1101,9 +921,8 @@ pub fn CFNetworkErrors::net_service_error_collision() -> CFNetworkErrors {
   CFNetworkErrors(kCFNetServiceErrorCollision)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::net_service_error_collision()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceErrorCollision : Int32 = -72001
+pub let kCFNetServiceErrorCollision : Int = -72001
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrornotfound
@@ -1111,9 +930,8 @@ pub fn CFNetworkErrors::net_service_error_not_found() -> CFNetworkErrors {
   CFNetworkErrors(kCFNetServiceErrorNotFound)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::net_service_error_not_found()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceErrorNotFound : Int32 = -72002
+pub let kCFNetServiceErrorNotFound : Int = -72002
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorinprogress
@@ -1121,9 +939,8 @@ pub fn CFNetworkErrors::net_service_error_in_progress() -> CFNetworkErrors {
   CFNetworkErrors(kCFNetServiceErrorInProgress)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::net_service_error_in_progress()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceErrorInProgress : Int32 = -72003
+pub let kCFNetServiceErrorInProgress : Int = -72003
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorbadargument
@@ -1131,9 +948,8 @@ pub fn CFNetworkErrors::net_service_error_bad_argument() -> CFNetworkErrors {
   CFNetworkErrors(kCFNetServiceErrorBadArgument)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::net_service_error_bad_argument()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceErrorBadArgument : Int32 = -72004
+pub let kCFNetServiceErrorBadArgument : Int = -72004
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorcancel
@@ -1141,9 +957,8 @@ pub fn CFNetworkErrors::net_service_error_cancel() -> CFNetworkErrors {
   CFNetworkErrors(kCFNetServiceErrorCancel)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::net_service_error_cancel()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceErrorCancel : Int32 = -72005
+pub let kCFNetServiceErrorCancel : Int = -72005
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorinvalid
@@ -1151,9 +966,8 @@ pub fn CFNetworkErrors::net_service_error_invalid() -> CFNetworkErrors {
   CFNetworkErrors(kCFNetServiceErrorInvalid)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::net_service_error_invalid()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceErrorInvalid : Int32 = -72006
+pub let kCFNetServiceErrorInvalid : Int = -72006
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrortimeout
@@ -1161,9 +975,8 @@ pub fn CFNetworkErrors::net_service_error_timeout() -> CFNetworkErrors {
   CFNetworkErrors(kCFNetServiceErrorTimeout)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::net_service_error_timeout()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceErrorTimeout : Int32 = -72007
+pub let kCFNetServiceErrorTimeout : Int = -72007
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrordnsservicefailure
@@ -1171,9 +984,8 @@ pub fn CFNetworkErrors::net_service_error_dns_service_failure() -> CFNetworkErro
   CFNetworkErrors(kCFNetServiceErrorDNSServiceFailure)
 }
 
-///|
 /// Raw value of `CFNetworkErrors::net_service_error_dns_service_failure()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceErrorDNSServiceFailure : Int32 = -73000
+pub let kCFNetServiceErrorDNSServiceFailure : Int = -73000
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostinfotype/addresses
@@ -1181,9 +993,8 @@ pub fn CFHostInfoType::addresses() -> CFHostInfoType {
   CFHostInfoType(kCFHostAddresses)
 }
 
-///|
 /// Raw value of `CFHostInfoType::addresses()` (usable as a `match` pattern on `.0`).
-pub let kCFHostAddresses : Int32 = 0
+pub let kCFHostAddresses : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostinfotype/names
@@ -1191,9 +1002,8 @@ pub fn CFHostInfoType::names() -> CFHostInfoType {
   CFHostInfoType(kCFHostNames)
 }
 
-///|
 /// Raw value of `CFHostInfoType::names()` (usable as a `match` pattern on `.0`).
-pub let kCFHostNames : Int32 = 1
+pub let kCFHostNames : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostinfotype/reachability
@@ -1201,9 +1011,8 @@ pub fn CFHostInfoType::reachability() -> CFHostInfoType {
   CFHostInfoType(kCFHostReachability)
 }
 
-///|
 /// Raw value of `CFHostInfoType::reachability()` (usable as a `match` pattern on `.0`).
-pub let kCFHostReachability : Int32 = 2
+pub let kCFHostReachability : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceserror/unknown
@@ -1211,9 +1020,8 @@ pub fn CFNetServicesError::unknown() -> CFNetServicesError {
   CFNetServicesError(kCFNetServicesErrorUnknown)
 }
 
-///|
 /// Raw value of `CFNetServicesError::unknown()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServicesErrorUnknown : Int32 = -72000
+pub let kCFNetServicesErrorUnknown : Int = -72000
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceserror/collision
@@ -1221,9 +1029,8 @@ pub fn CFNetServicesError::collision() -> CFNetServicesError {
   CFNetServicesError(kCFNetServicesErrorCollision)
 }
 
-///|
 /// Raw value of `CFNetServicesError::collision()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServicesErrorCollision : Int32 = -72001
+pub let kCFNetServicesErrorCollision : Int = -72001
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceserror/notfound
@@ -1231,9 +1038,8 @@ pub fn CFNetServicesError::not_found() -> CFNetServicesError {
   CFNetServicesError(kCFNetServicesErrorNotFound)
 }
 
-///|
 /// Raw value of `CFNetServicesError::not_found()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServicesErrorNotFound : Int32 = -72002
+pub let kCFNetServicesErrorNotFound : Int = -72002
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceserror/inprogress
@@ -1241,9 +1047,8 @@ pub fn CFNetServicesError::in_progress() -> CFNetServicesError {
   CFNetServicesError(kCFNetServicesErrorInProgress)
 }
 
-///|
 /// Raw value of `CFNetServicesError::in_progress()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServicesErrorInProgress : Int32 = -72003
+pub let kCFNetServicesErrorInProgress : Int = -72003
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceserror/badargument
@@ -1251,9 +1056,8 @@ pub fn CFNetServicesError::bad_argument() -> CFNetServicesError {
   CFNetServicesError(kCFNetServicesErrorBadArgument)
 }
 
-///|
 /// Raw value of `CFNetServicesError::bad_argument()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServicesErrorBadArgument : Int32 = -72004
+pub let kCFNetServicesErrorBadArgument : Int = -72004
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceserror/cancel
@@ -1261,9 +1065,8 @@ pub fn CFNetServicesError::cancel() -> CFNetServicesError {
   CFNetServicesError(kCFNetServicesErrorCancel)
 }
 
-///|
 /// Raw value of `CFNetServicesError::cancel()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServicesErrorCancel : Int32 = -72005
+pub let kCFNetServicesErrorCancel : Int = -72005
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceserror/invalid
@@ -1271,9 +1074,8 @@ pub fn CFNetServicesError::invalid() -> CFNetServicesError {
   CFNetServicesError(kCFNetServicesErrorInvalid)
 }
 
-///|
 /// Raw value of `CFNetServicesError::invalid()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServicesErrorInvalid : Int32 = -72006
+pub let kCFNetServicesErrorInvalid : Int = -72006
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceserror/timeout
@@ -1281,9 +1083,8 @@ pub fn CFNetServicesError::timeout() -> CFNetServicesError {
   CFNetServicesError(kCFNetServicesErrorTimeout)
 }
 
-///|
 /// Raw value of `CFNetServicesError::timeout()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServicesErrorTimeout : Int32 = -72007
+pub let kCFNetServicesErrorTimeout : Int = -72007
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceserror/missingrequiredconfiguration
@@ -1291,9 +1092,8 @@ pub fn CFNetServicesError::missing_required_configuration() -> CFNetServicesErro
   CFNetServicesError(kCFNetServicesErrorMissingRequiredConfiguration)
 }
 
-///|
 /// Raw value of `CFNetServicesError::missing_required_configuration()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServicesErrorMissingRequiredConfiguration : Int32 = -72008
+pub let kCFNetServicesErrorMissingRequiredConfiguration : Int = -72008
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitortype/txt
@@ -1301,96 +1101,83 @@ pub fn CFNetServiceMonitorType::txt() -> CFNetServiceMonitorType {
   CFNetServiceMonitorType(kCFNetServiceMonitorTXT)
 }
 
-///|
 /// Raw value of `CFNetServiceMonitorType::txt()` (usable as a `match` pattern on `.0`).
-pub let kCFNetServiceMonitorTXT : Int32 = 1
+pub let kCFNetServiceMonitorTXT : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceregisterflags/noautorename
-pub fn CFNetServiceRegisterFlags::flag_no_auto_rename() -> @Objc2Runtime.Bitflags[
-  CFNetServiceRegisterFlags,
-] {
+pub fn CFNetServiceRegisterFlags::flag_no_auto_rename() -> @Objc2Runtime.Bitflags[CFNetServiceRegisterFlags] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserflags/morecoming
-pub fn CFNetServiceBrowserFlags::flag_more_coming() -> @Objc2Runtime.Bitflags[
-  CFNetServiceBrowserFlags,
-] {
+pub fn CFNetServiceBrowserFlags::flag_more_coming() -> @Objc2Runtime.Bitflags[CFNetServiceBrowserFlags] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserflags/isdomain
-pub fn CFNetServiceBrowserFlags::flag_is_domain() -> @Objc2Runtime.Bitflags[
-  CFNetServiceBrowserFlags,
-] {
+pub fn CFNetServiceBrowserFlags::flag_is_domain() -> @Objc2Runtime.Bitflags[CFNetServiceBrowserFlags] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserflags/isdefault
-pub fn CFNetServiceBrowserFlags::flag_is_default() -> @Objc2Runtime.Bitflags[
-  CFNetServiceBrowserFlags,
-] {
+pub fn CFNetServiceBrowserFlags::flag_is_default() -> @Objc2Runtime.Bitflags[CFNetServiceBrowserFlags] {
   @Objc2Runtime.Bitflags::new(4L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserflags/isregistrationdomain
-pub fn CFNetServiceBrowserFlags::flag_is_registration_domain() -> @Objc2Runtime.Bitflags[
-  CFNetServiceBrowserFlags,
-] {
+pub fn CFNetServiceBrowserFlags::flag_is_registration_domain() -> @Objc2Runtime.Bitflags[CFNetServiceBrowserFlags] {
   @Objc2Runtime.Bitflags::new(4L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserflags/remove
-pub fn CFNetServiceBrowserFlags::flag_remove() -> @Objc2Runtime.Bitflags[
-  CFNetServiceBrowserFlags,
-] {
+pub fn CFNetServiceBrowserFlags::flag_remove() -> @Objc2Runtime.Bitflags[CFNetServiceBrowserFlags] {
   @Objc2Runtime.Bitflags::new(8L)
 }
 
 ///|
-pub let kCFStreamErrorSOCKSSubDomainNone : UInt32 = 0U
+pub let kCFStreamErrorSOCKSSubDomainNone : UInt = 0U
 
 ///|
-pub let kCFStreamErrorSOCKSSubDomainVersionCode : UInt32 = 1U
+pub let kCFStreamErrorSOCKSSubDomainVersionCode : UInt = 1U
 
 ///|
-pub let kCFStreamErrorSOCKS4SubDomainResponse : UInt32 = 2U
+pub let kCFStreamErrorSOCKS4SubDomainResponse : UInt = 2U
 
 ///|
-pub let kCFStreamErrorSOCKS5SubDomainUserPass : UInt32 = 3U
+pub let kCFStreamErrorSOCKS5SubDomainUserPass : UInt = 3U
 
 ///|
-pub let kCFStreamErrorSOCKS5SubDomainMethod : UInt32 = 4U
+pub let kCFStreamErrorSOCKS5SubDomainMethod : UInt = 4U
 
 ///|
-pub let kCFStreamErrorSOCKS5SubDomainResponse : UInt32 = 5U
+pub let kCFStreamErrorSOCKS5SubDomainResponse : UInt = 5U
 
 ///|
-pub let kCFStreamErrorSOCKS5BadResponseAddr : UInt32 = 1U
+pub let kCFStreamErrorSOCKS5BadResponseAddr : UInt = 1U
 
 ///|
-pub let kCFStreamErrorSOCKS5BadState : UInt32 = 2U
+pub let kCFStreamErrorSOCKS5BadState : UInt = 2U
 
 ///|
-pub let kCFStreamErrorSOCKSUnknownClientVersion : UInt32 = 3U
+pub let kCFStreamErrorSOCKSUnknownClientVersion : UInt = 3U
 
 ///|
-pub let kCFStreamErrorSOCKS4RequestFailed : UInt32 = 91U
+pub let kCFStreamErrorSOCKS4RequestFailed : UInt = 91U
 
 ///|
-pub let kCFStreamErrorSOCKS4IdentdFailed : UInt32 = 92U
+pub let kCFStreamErrorSOCKS4IdentdFailed : UInt = 92U
 
 ///|
-pub let kCFStreamErrorSOCKS4IdConflict : UInt32 = 93U
+pub let kCFStreamErrorSOCKS4IdConflict : UInt = 93U
 
 ///|
-pub let kSOCKS5NoAcceptableMethod : UInt32 = 255U
+pub let kSOCKS5NoAcceptableMethod : UInt = 255U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamerrorhttp/parsefailure
@@ -1398,9 +1185,8 @@ pub fn CFStreamErrorHTTP::parse_failure() -> CFStreamErrorHTTP {
   CFStreamErrorHTTP(kCFStreamErrorHTTPParseFailure)
 }
 
-///|
 /// Raw value of `CFStreamErrorHTTP::parse_failure()` (usable as a `match` pattern on `.0`).
-pub let kCFStreamErrorHTTPParseFailure : Int32 = -1
+pub let kCFStreamErrorHTTPParseFailure : Int = -1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamerrorhttp/redirectionloop
@@ -1408,9 +1194,8 @@ pub fn CFStreamErrorHTTP::redirection_loop() -> CFStreamErrorHTTP {
   CFStreamErrorHTTP(kCFStreamErrorHTTPRedirectionLoop)
 }
 
-///|
 /// Raw value of `CFStreamErrorHTTP::redirection_loop()` (usable as a `match` pattern on `.0`).
-pub let kCFStreamErrorHTTPRedirectionLoop : Int32 = -2
+pub let kCFStreamErrorHTTPRedirectionLoop : Int = -2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamerrorhttp/badurl
@@ -1418,21 +1203,17 @@ pub fn CFStreamErrorHTTP::bad_url() -> CFStreamErrorHTTP {
   CFStreamErrorHTTP(kCFStreamErrorHTTPBadURL)
 }
 
-///|
 /// Raw value of `CFStreamErrorHTTP::bad_url()` (usable as a `match` pattern on `.0`).
-pub let kCFStreamErrorHTTPBadURL : Int32 = -3
+pub let kCFStreamErrorHTTPBadURL : Int = -3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamerrorhttpauthentication/typeunsupported
 pub fn CFStreamErrorHTTPAuthentication::type_unsupported() -> CFStreamErrorHTTPAuthentication {
-  CFStreamErrorHTTPAuthentication(
-    kCFStreamErrorHTTPAuthenticationTypeUnsupported,
-  )
+  CFStreamErrorHTTPAuthentication(kCFStreamErrorHTTPAuthenticationTypeUnsupported)
 }
 
-///|
 /// Raw value of `CFStreamErrorHTTPAuthentication::type_unsupported()` (usable as a `match` pattern on `.0`).
-pub let kCFStreamErrorHTTPAuthenticationTypeUnsupported : Int32 = -1000
+pub let kCFStreamErrorHTTPAuthenticationTypeUnsupported : Int = -1000
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamerrorhttpauthentication/badusername
@@ -1440,9 +1221,8 @@ pub fn CFStreamErrorHTTPAuthentication::bad_user_name() -> CFStreamErrorHTTPAuth
   CFStreamErrorHTTPAuthentication(kCFStreamErrorHTTPAuthenticationBadUserName)
 }
 
-///|
 /// Raw value of `CFStreamErrorHTTPAuthentication::bad_user_name()` (usable as a `match` pattern on `.0`).
-pub let kCFStreamErrorHTTPAuthenticationBadUserName : Int32 = -1001
+pub let kCFStreamErrorHTTPAuthenticationBadUserName : Int = -1001
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamerrorhttpauthentication/badpassword
@@ -1450,9 +1230,8 @@ pub fn CFStreamErrorHTTPAuthentication::bad_password() -> CFStreamErrorHTTPAuthe
   CFStreamErrorHTTPAuthentication(kCFStreamErrorHTTPAuthenticationBadPassword)
 }
 
-///|
 /// Raw value of `CFStreamErrorHTTPAuthentication::bad_password()` (usable as a `match` pattern on `.0`).
-pub let kCFStreamErrorHTTPAuthenticationBadPassword : Int32 = -1002
+pub let kCFStreamErrorHTTPAuthenticationBadPassword : Int = -1002
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticstatusvalues/noerr
@@ -1460,9 +1239,8 @@ pub fn CFNetDiagnosticStatusValues::no_err() -> CFNetDiagnosticStatusValues {
   CFNetDiagnosticStatusValues(kCFNetDiagnosticNoErr)
 }
 
-///|
 /// Raw value of `CFNetDiagnosticStatusValues::no_err()` (usable as a `match` pattern on `.0`).
-pub let kCFNetDiagnosticNoErr : Int32 = 0
+pub let kCFNetDiagnosticNoErr : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticstatusvalues/err
@@ -1470,9 +1248,8 @@ pub fn CFNetDiagnosticStatusValues::err() -> CFNetDiagnosticStatusValues {
   CFNetDiagnosticStatusValues(kCFNetDiagnosticErr)
 }
 
-///|
 /// Raw value of `CFNetDiagnosticStatusValues::err()` (usable as a `match` pattern on `.0`).
-pub let kCFNetDiagnosticErr : Int32 = -66560
+pub let kCFNetDiagnosticErr : Int = -66560
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticstatusvalues/connectionup
@@ -1480,9 +1257,8 @@ pub fn CFNetDiagnosticStatusValues::connection_up() -> CFNetDiagnosticStatusValu
   CFNetDiagnosticStatusValues(kCFNetDiagnosticConnectionUp)
 }
 
-///|
 /// Raw value of `CFNetDiagnosticStatusValues::connection_up()` (usable as a `match` pattern on `.0`).
-pub let kCFNetDiagnosticConnectionUp : Int32 = -66559
+pub let kCFNetDiagnosticConnectionUp : Int = -66559
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticstatusvalues/connectionindeterminate
@@ -1490,9 +1266,8 @@ pub fn CFNetDiagnosticStatusValues::connection_indeterminate() -> CFNetDiagnosti
   CFNetDiagnosticStatusValues(kCFNetDiagnosticConnectionIndeterminate)
 }
 
-///|
 /// Raw value of `CFNetDiagnosticStatusValues::connection_indeterminate()` (usable as a `match` pattern on `.0`).
-pub let kCFNetDiagnosticConnectionIndeterminate : Int32 = -66558
+pub let kCFNetDiagnosticConnectionIndeterminate : Int = -66558
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticstatusvalues/connectiondown
@@ -1500,129 +1275,79 @@ pub fn CFNetDiagnosticStatusValues::connection_down() -> CFNetDiagnosticStatusVa
   CFNetDiagnosticStatusValues(kCFNetDiagnosticConnectionDown)
 }
 
-///|
 /// Raw value of `CFNetDiagnosticStatusValues::connection_down()` (usable as a `match` pattern on `.0`).
-pub let kCFNetDiagnosticConnectionDown : Int32 = -66557
+pub let kCFNetDiagnosticConnectionDown : Int = -66557
 
 ///|
 extern "C" fn objc2_ffi_cf_host_get_type_id() -> Int64 = "objc2_CFHostGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostgettypeid()
 pub fn cf_host_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cf_host_get_type_id", b"CFHostGetTypeID")
-  objc2_ffi_cf_host_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_cf_host_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, hostname)
-extern "C" fn objc2_ffi_cf_host_create_with_name(
-  allocator : @CoreFoundation.CFAllocator,
-  hostname : @CoreFoundation.CFString,
-) -> CFHost = "objc2_CFHostCreateWithName"
+extern "C" fn objc2_ffi_cf_host_create_with_name(allocator : @CoreFoundation.CFAllocator, hostname : @CoreFoundation.CFString) -> CFHost = "objc2_CFHostCreateWithName"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostcreatewithname(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_host_create_with_name(
-  allocator? : @CoreFoundation.CFAllocator,
-  hostname : S,
-) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] cf_host_create_with_name(allocator? : @CoreFoundation.CFAllocator, hostname : S) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError {
   let hostname = hostname.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cf_host_create_with_name", b"CFHostCreateWithName",
-  )
+  @Objc2Runtime.require_symbol("cf_host_create_with_name", b"CFHostCreateWithName")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_host_create_with_name(objc2_allocator_raw, hostname),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_host_create_with_name(objc2_allocator_raw, hostname))
 }
 
 ///|
 #borrow(allocator, addr)
-extern "C" fn objc2_ffi_cf_host_create_with_address(
-  allocator : @CoreFoundation.CFAllocator,
-  addr : @CoreFoundation.CFData,
-) -> CFHost = "objc2_CFHostCreateWithAddress"
+extern "C" fn objc2_ffi_cf_host_create_with_address(allocator : @CoreFoundation.CFAllocator, addr : @CoreFoundation.CFData) -> CFHost = "objc2_CFHostCreateWithAddress"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostcreatewithaddress(_:_:)
-pub fn[S : @CoreFoundation.AsCFData] cf_host_create_with_address(
-  allocator? : @CoreFoundation.CFAllocator,
-  addr : S,
-) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] cf_host_create_with_address(allocator? : @CoreFoundation.CFAllocator, addr : S) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError {
   let addr = addr.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cf_host_create_with_address", b"CFHostCreateWithAddress",
-  )
+  @Objc2Runtime.require_symbol("cf_host_create_with_address", b"CFHostCreateWithAddress")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_host_create_with_address(objc2_allocator_raw, addr),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_host_create_with_address(objc2_allocator_raw, addr))
 }
 
 ///|
 #borrow(alloc, host)
-extern "C" fn objc2_ffi_cf_host_create_copy(
-  alloc : @CoreFoundation.CFAllocator,
-  host : CFHost,
-) -> CFHost = "objc2_CFHostCreateCopy"
+extern "C" fn objc2_ffi_cf_host_create_copy(alloc : @CoreFoundation.CFAllocator, host : CFHost) -> CFHost = "objc2_CFHostCreateCopy"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostcreatecopy(_:_:)
-pub fn cf_host_create_copy(
-  allocator? : @CoreFoundation.CFAllocator,
-  host : CFHost,
-) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError {
+pub fn cf_host_create_copy(allocator? : @CoreFoundation.CFAllocator, host : CFHost) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cf_host_create_copy", b"CFHostCreateCopy")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_host_create_copy(objc2_allocator_raw, host),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_host_create_copy(objc2_allocator_raw, host))
 }
 
 ///|
 #borrow(the_host)
-extern "C" fn objc2_ffi_cf_host_start_info_resolution(
-  the_host : CFHost,
-  info : Int32,
-) -> Bool = "objc2_CFHostStartInfoResolution"
+extern "C" fn objc2_ffi_cf_host_start_info_resolution(the_host : CFHost, info : Int32) -> Bool = "objc2_CFHostStartInfoResolution"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhoststartinforesolution(_:_:_:)
-pub fn cf_host_start_info_resolution(
-  the_host : CFHost,
-  info : CFHostInfoType,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_host_start_info_resolution", b"CFHostStartInfoResolution",
-  )
-  let objc2_r = objc2_ffi_cf_host_start_info_resolution(
-    the_host,
-    @Objc2Runtime.enum_to_i32(info),
-  )
+pub fn cf_host_start_info_resolution(the_host : CFHost, info : CFHostInfoType) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_host_start_info_resolution", b"CFHostStartInfoResolution")
+  let objc2_r = objc2_ffi_cf_host_start_info_resolution(the_host, @Objc2Runtime.enum_to_i32(info))
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
 
 ///|
 #borrow(the_host)
-extern "C" fn objc2_ffi_cf_host_get_addressing(
-  the_host : CFHost,
-) -> @CoreFoundation.CFArray = "objc2_CFHostGetAddressing"
+extern "C" fn objc2_ffi_cf_host_get_addressing(the_host : CFHost) -> @CoreFoundation.CFArray = "objc2_CFHostGetAddressing"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostgetaddressing(_:_:)
-pub fn cf_host_get_addressing(
-  the_host : CFHost,
-) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError {
+pub fn cf_host_get_addressing(the_host : CFHost) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cf_host_get_addressing", b"CFHostGetAddressing")
   let objc2_r = objc2_ffi_cf_host_get_addressing(the_host)
   (objc2_r, @Objc2Runtime.lane_bool(0))
@@ -1630,15 +1355,10 @@ pub fn cf_host_get_addressing(
 
 ///|
 #borrow(the_host)
-extern "C" fn objc2_ffi_cf_host_get_names(
-  the_host : CFHost,
-) -> @CoreFoundation.CFArray = "objc2_CFHostGetNames"
+extern "C" fn objc2_ffi_cf_host_get_names(the_host : CFHost) -> @CoreFoundation.CFArray = "objc2_CFHostGetNames"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostgetnames(_:_:)
-pub fn cf_host_get_names(
-  the_host : CFHost,
-) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError {
+pub fn cf_host_get_names(the_host : CFHost) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cf_host_get_names", b"CFHostGetNames")
   let objc2_r = objc2_ffi_cf_host_get_names(the_host)
   (objc2_r, @Objc2Runtime.lane_bool(0))
@@ -1646,87 +1366,48 @@ pub fn cf_host_get_names(
 
 ///|
 #borrow(the_host)
-extern "C" fn objc2_ffi_cf_host_get_reachability(
-  the_host : CFHost,
-) -> @CoreFoundation.CFData = "objc2_CFHostGetReachability"
+extern "C" fn objc2_ffi_cf_host_get_reachability(the_host : CFHost) -> @CoreFoundation.CFData = "objc2_CFHostGetReachability"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostgetreachability(_:_:)
-pub fn cf_host_get_reachability(
-  the_host : CFHost,
-) -> (@CoreFoundation.CFData, Bool) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_host_get_reachability", b"CFHostGetReachability",
-  )
+pub fn cf_host_get_reachability(the_host : CFHost) -> (@CoreFoundation.CFData, Bool) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_host_get_reachability", b"CFHostGetReachability")
   let objc2_r = objc2_ffi_cf_host_get_reachability(the_host)
   (objc2_r, @Objc2Runtime.lane_bool(0))
 }
 
 ///|
 #borrow(the_host)
-extern "C" fn objc2_ffi_cf_host_cancel_info_resolution(
-  the_host : CFHost,
-  info : Int32,
-) -> Unit = "objc2_CFHostCancelInfoResolution"
+extern "C" fn objc2_ffi_cf_host_cancel_info_resolution(the_host : CFHost, info : Int32) -> Unit = "objc2_CFHostCancelInfoResolution"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostcancelinforesolution(_:_:)
-pub fn cf_host_cancel_info_resolution(
-  the_host : CFHost,
-  info : CFHostInfoType,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_host_cancel_info_resolution", b"CFHostCancelInfoResolution",
-  )
-  objc2_ffi_cf_host_cancel_info_resolution(
-    the_host,
-    @Objc2Runtime.enum_to_i32(info),
-  )
+pub fn cf_host_cancel_info_resolution(the_host : CFHost, info : CFHostInfoType) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_host_cancel_info_resolution", b"CFHostCancelInfoResolution")
+  objc2_ffi_cf_host_cancel_info_resolution(the_host, @Objc2Runtime.enum_to_i32(info))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostsetclient(_:_:_:)
 #borrow(the_host, client_cb, client_context)
-pub extern "C" fn cf_host_set_client(
-  the_host : CFHost,
-  client_cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_CFHostSetClient"
+pub extern "C" fn cf_host_set_client(the_host : CFHost, client_cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> Bool = "objc2_CFHostSetClient"
 
 ///|
 #borrow(the_host, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_cf_host_schedule_with_run_loop(
-  the_host : CFHost,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFHostScheduleWithRunLoop"
+extern "C" fn objc2_cfp_cf_host_schedule_with_run_loop(the_host : CFHost, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_CFHostScheduleWithRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostschedulewithrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_host_schedule_with_run_loop(
-  the_host : CFHost,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cf_host_schedule_with_run_loop(the_host : CFHost, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   objc2_cfp_cf_host_schedule_with_run_loop(the_host, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(the_host, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_cf_host_unschedule_from_run_loop(
-  the_host : CFHost,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFHostUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_cf_host_unschedule_from_run_loop(the_host : CFHost, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_CFHostUnscheduleFromRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostunschedulefromrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_host_unschedule_from_run_loop(
-  the_host : CFHost,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cf_host_unschedule_from_run_loop(the_host : CFHost, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   objc2_cfp_cf_host_unschedule_from_run_loop(the_host, run_loop, run_loop_mode)
 }
@@ -1734,62 +1415,36 @@ pub fn[S : @CoreFoundation.AsCFString] cf_host_unschedule_from_run_loop(
 ///|
 extern "C" fn objc2_ffi_cf_net_service_get_type_id() -> Int64 = "objc2_CFNetServiceGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegettypeid()
 pub fn cf_net_service_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_get_type_id", b"CFNetServiceGetTypeID",
-  )
-  objc2_ffi_cf_net_service_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cf_net_service_get_type_id", b"CFNetServiceGetTypeID")
+  (objc2_ffi_cf_net_service_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_cf_net_service_monitor_get_type_id() -> Int64 = "objc2_CFNetServiceMonitorGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorgettypeid()
 pub fn cf_net_service_monitor_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_monitor_get_type_id", b"CFNetServiceMonitorGetTypeID",
-  )
-  objc2_ffi_cf_net_service_monitor_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cf_net_service_monitor_get_type_id", b"CFNetServiceMonitorGetTypeID")
+  (objc2_ffi_cf_net_service_monitor_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_cf_net_service_browser_get_type_id() -> Int64 = "objc2_CFNetServiceBrowserGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowsergettypeid()
 pub fn cf_net_service_browser_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_browser_get_type_id", b"CFNetServiceBrowserGetTypeID",
-  )
-  objc2_ffi_cf_net_service_browser_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cf_net_service_browser_get_type_id", b"CFNetServiceBrowserGetTypeID")
+  (objc2_ffi_cf_net_service_browser_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(alloc, domain, service_type, name)
-extern "C" fn objc2_ffi_cf_net_service_create(
-  alloc : @CoreFoundation.CFAllocator,
-  domain : @CoreFoundation.CFString,
-  service_type : @CoreFoundation.CFString,
-  name : @CoreFoundation.CFString,
-  port : Int32,
-) -> CFNetService = "objc2_CFNetServiceCreate"
+extern "C" fn objc2_ffi_cf_net_service_create(alloc : @CoreFoundation.CFAllocator, domain : @CoreFoundation.CFString, service_type : @CoreFoundation.CFString, name : @CoreFoundation.CFString, port : Int32) -> CFNetService = "objc2_CFNetServiceCreate"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicecreate(_:_:_:_:_:)
-pub fn[
-  S : @CoreFoundation.AsCFString,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] cf_net_service_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  domain : S,
-  service_type : S2,
-  name : S3,
-  port : Int32,
-) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] cf_net_service_create(allocator? : @CoreFoundation.CFAllocator, domain : S, service_type : S2, name : S3, port : Int32) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let service_type = service_type.as_cfstring()
   let name = name.as_cfstring()
@@ -1798,101 +1453,57 @@ pub fn[
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_create(
-      objc2_allocator_raw, domain, service_type, name, port,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_net_service_create(objc2_allocator_raw, domain, service_type, name, port))
 }
 
 ///|
 #borrow(alloc, service)
-extern "C" fn objc2_ffi_cf_net_service_create_copy(
-  alloc : @CoreFoundation.CFAllocator,
-  service : CFNetService,
-) -> CFNetService = "objc2_CFNetServiceCreateCopy"
+extern "C" fn objc2_ffi_cf_net_service_create_copy(alloc : @CoreFoundation.CFAllocator, service : CFNetService) -> CFNetService = "objc2_CFNetServiceCreateCopy"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicecreatecopy(_:_:)
-pub fn cf_net_service_create_copy(
-  allocator? : @CoreFoundation.CFAllocator,
-  service : CFNetService,
-) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_create_copy", b"CFNetServiceCreateCopy",
-  )
+pub fn cf_net_service_create_copy(allocator? : @CoreFoundation.CFAllocator, service : CFNetService) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_create_copy", b"CFNetServiceCreateCopy")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_create_copy(objc2_allocator_raw, service),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_net_service_create_copy(objc2_allocator_raw, service))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegetdomain(_:)
 #borrow(the_service)
-pub extern "C" fn cf_net_service_get_domain(
-  the_service : CFNetService,
-) -> @CoreFoundation.CFString = "objc2_CFNetServiceGetDomain"
+pub extern "C" fn cf_net_service_get_domain(the_service : CFNetService) -> @CoreFoundation.CFString = "objc2_CFNetServiceGetDomain"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegettype(_:)
 #borrow(the_service)
-pub extern "C" fn cf_net_service_get_type(
-  the_service : CFNetService,
-) -> @CoreFoundation.CFString = "objc2_CFNetServiceGetType"
+pub extern "C" fn cf_net_service_get_type(the_service : CFNetService) -> @CoreFoundation.CFString = "objc2_CFNetServiceGetType"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegetname(_:)
 #borrow(the_service)
-pub extern "C" fn cf_net_service_get_name(
-  the_service : CFNetService,
-) -> @CoreFoundation.CFString = "objc2_CFNetServiceGetName"
+pub extern "C" fn cf_net_service_get_name(the_service : CFNetService) -> @CoreFoundation.CFString = "objc2_CFNetServiceGetName"
 
 ///|
 #borrow(the_service)
-extern "C" fn objc2_ffi_cf_net_service_register_with_options(
-  the_service : CFNetService,
-  options : Int64,
-) -> Bool = "objc2_CFNetServiceRegisterWithOptions"
+extern "C" fn objc2_ffi_cf_net_service_register_with_options(the_service : CFNetService, options : Int64) -> Bool = "objc2_CFNetServiceRegisterWithOptions"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceregisterwithoptions(_:_:_:)
-pub fn cf_net_service_register_with_options(
-  the_service : CFNetService,
-  options : UInt64,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_register_with_options", b"CFNetServiceRegisterWithOptions",
-  )
-  let objc2_r = objc2_ffi_cf_net_service_register_with_options(
-    the_service,
-    options.reinterpret_as_int64(),
-  )
+pub fn cf_net_service_register_with_options(the_service : CFNetService, options : UInt64) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_register_with_options", b"CFNetServiceRegisterWithOptions")
+  let objc2_r = objc2_ffi_cf_net_service_register_with_options(the_service, options.reinterpret_as_int64())
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
 
 ///|
 #borrow(the_service)
-extern "C" fn objc2_ffi_cf_net_service_resolve_with_timeout(
-  the_service : CFNetService,
-  timeout : Double,
-) -> Bool = "objc2_CFNetServiceResolveWithTimeout"
+extern "C" fn objc2_ffi_cf_net_service_resolve_with_timeout(the_service : CFNetService, timeout : Double) -> Bool = "objc2_CFNetServiceResolveWithTimeout"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceresolvewithtimeout(_:_:_:)
-pub fn cf_net_service_resolve_with_timeout(
-  the_service : CFNetService,
-  timeout : Double,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_resolve_with_timeout", b"CFNetServiceResolveWithTimeout",
-  )
-  let objc2_r = objc2_ffi_cf_net_service_resolve_with_timeout(
-    the_service, timeout,
-  )
+pub fn cf_net_service_resolve_with_timeout(the_service : CFNetService, timeout : Double) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_resolve_with_timeout", b"CFNetServiceResolveWithTimeout")
+  let objc2_r = objc2_ffi_cf_net_service_resolve_with_timeout(the_service, timeout)
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
 
@@ -1903,18 +1514,11 @@ pub extern "C" fn cf_net_service_cancel(the_service : CFNetService) -> Unit = "o
 
 ///|
 #borrow(the_service)
-extern "C" fn objc2_ffi_cf_net_service_get_target_host(
-  the_service : CFNetService,
-) -> @CoreFoundation.CFString = "objc2_CFNetServiceGetTargetHost"
+extern "C" fn objc2_ffi_cf_net_service_get_target_host(the_service : CFNetService) -> @CoreFoundation.CFString = "objc2_CFNetServiceGetTargetHost"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegettargethost(_:)
-pub fn cf_net_service_get_target_host(
-  the_service : CFNetService,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_get_target_host", b"CFNetServiceGetTargetHost",
-  )
+pub fn cf_net_service_get_target_host(the_service : CFNetService) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_get_target_host", b"CFNetServiceGetTargetHost")
   let objc2_r = objc2_ffi_cf_net_service_get_target_host(the_service)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -1926,24 +1530,15 @@ pub fn cf_net_service_get_target_host(
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegetportnumber(_:)
 #borrow(the_service)
-pub extern "C" fn cf_net_service_get_port_number(
-  the_service : CFNetService,
-) -> Int32 = "objc2_CFNetServiceGetPortNumber"
+pub extern "C" fn cf_net_service_get_port_number(the_service : CFNetService) -> Int32 = "objc2_CFNetServiceGetPortNumber"
 
 ///|
 #borrow(the_service)
-extern "C" fn objc2_ffi_cf_net_service_get_addressing(
-  the_service : CFNetService,
-) -> @CoreFoundation.CFArray = "objc2_CFNetServiceGetAddressing"
+extern "C" fn objc2_ffi_cf_net_service_get_addressing(the_service : CFNetService) -> @CoreFoundation.CFArray = "objc2_CFNetServiceGetAddressing"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegetaddressing(_:)
-pub fn cf_net_service_get_addressing(
-  the_service : CFNetService,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_get_addressing", b"CFNetServiceGetAddressing",
-  )
+pub fn cf_net_service_get_addressing(the_service : CFNetService) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_get_addressing", b"CFNetServiceGetAddressing")
   let objc2_r = objc2_ffi_cf_net_service_get_addressing(the_service)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -1954,18 +1549,11 @@ pub fn cf_net_service_get_addressing(
 
 ///|
 #borrow(the_service)
-extern "C" fn objc2_ffi_cf_net_service_get_txt_data(
-  the_service : CFNetService,
-) -> @CoreFoundation.CFData = "objc2_CFNetServiceGetTXTData"
+extern "C" fn objc2_ffi_cf_net_service_get_txt_data(the_service : CFNetService) -> @CoreFoundation.CFData = "objc2_CFNetServiceGetTXTData"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegettxtdata(_:)
-pub fn cf_net_service_get_txt_data(
-  the_service : CFNetService,
-) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_get_txt_data", b"CFNetServiceGetTXTData",
-  )
+pub fn cf_net_service_get_txt_data(the_service : CFNetService) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_get_txt_data", b"CFNetServiceGetTXTData")
   let objc2_r = objc2_ffi_cf_net_service_get_txt_data(the_service)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -1976,426 +1564,232 @@ pub fn cf_net_service_get_txt_data(
 
 ///|
 #borrow(the_service, txt_record)
-extern "C" fn objc2_cfp_cf_net_service_set_txt_data(
-  the_service : CFNetService,
-  txt_record : @CoreFoundation.CFData,
-) -> Bool = "objc2_CFNetServiceSetTXTData"
+extern "C" fn objc2_cfp_cf_net_service_set_txt_data(the_service : CFNetService, txt_record : @CoreFoundation.CFData) -> Bool = "objc2_CFNetServiceSetTXTData"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicesettxtdata(_:_:)
-pub fn[S : @CoreFoundation.AsCFData] cf_net_service_set_txt_data(
-  the_service : CFNetService,
-  txt_record : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFData] cf_net_service_set_txt_data(the_service : CFNetService, txt_record : S) -> Bool {
   let txt_record = txt_record.as_cfdata()
   objc2_cfp_cf_net_service_set_txt_data(the_service, txt_record)
 }
 
 ///|
 #borrow(alloc, txt_record)
-extern "C" fn objc2_ffi_cf_net_service_create_dictionary_with_txt_data(
-  alloc : @CoreFoundation.CFAllocator,
-  txt_record : @CoreFoundation.CFData,
-) -> @CoreFoundation.CFDictionary = "objc2_CFNetServiceCreateDictionaryWithTXTData"
+extern "C" fn objc2_ffi_cf_net_service_create_dictionary_with_txt_data(alloc : @CoreFoundation.CFAllocator, txt_record : @CoreFoundation.CFData) -> @CoreFoundation.CFDictionary = "objc2_CFNetServiceCreateDictionaryWithTXTData"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicecreatedictionarywithtxtdata(_:_:)
-pub fn[S : @CoreFoundation.AsCFData] cf_net_service_create_dictionary_with_txt_data(
-  allocator? : @CoreFoundation.CFAllocator,
-  txt_record : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] cf_net_service_create_dictionary_with_txt_data(allocator? : @CoreFoundation.CFAllocator, txt_record : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   let txt_record = txt_record.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_create_dictionary_with_txt_data", b"CFNetServiceCreateDictionaryWithTXTData",
-  )
+  @Objc2Runtime.require_symbol("cf_net_service_create_dictionary_with_txt_data", b"CFNetServiceCreateDictionaryWithTXTData")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_create_dictionary_with_txt_data(
-      objc2_allocator_raw, txt_record,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_net_service_create_dictionary_with_txt_data(objc2_allocator_raw, txt_record))
 }
 
 ///|
 #borrow(alloc, key_value_pairs)
-extern "C" fn objc2_ffi_cf_net_service_create_txt_data_with_dictionary(
-  alloc : @CoreFoundation.CFAllocator,
-  key_value_pairs : @CoreFoundation.CFDictionary,
-) -> @CoreFoundation.CFData = "objc2_CFNetServiceCreateTXTDataWithDictionary"
+extern "C" fn objc2_ffi_cf_net_service_create_txt_data_with_dictionary(alloc : @CoreFoundation.CFAllocator, key_value_pairs : @CoreFoundation.CFDictionary) -> @CoreFoundation.CFData = "objc2_CFNetServiceCreateTXTDataWithDictionary"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicecreatetxtdatawithdictionary(_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] cf_net_service_create_txt_data_with_dictionary(
-  allocator? : @CoreFoundation.CFAllocator,
-  key_value_pairs : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] cf_net_service_create_txt_data_with_dictionary(allocator? : @CoreFoundation.CFAllocator, key_value_pairs : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   let key_value_pairs = key_value_pairs.as_cfdictionary()
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_create_txt_data_with_dictionary", b"CFNetServiceCreateTXTDataWithDictionary",
-  )
+  @Objc2Runtime.require_symbol("cf_net_service_create_txt_data_with_dictionary", b"CFNetServiceCreateTXTDataWithDictionary")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_create_txt_data_with_dictionary(
-      objc2_allocator_raw, key_value_pairs,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_net_service_create_txt_data_with_dictionary(objc2_allocator_raw, key_value_pairs))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicesetclient(_:_:_:)
 #borrow(the_service, client_cb, client_context)
-pub extern "C" fn cf_net_service_set_client(
-  the_service : CFNetService,
-  client_cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_CFNetServiceSetClient"
+pub extern "C" fn cf_net_service_set_client(the_service : CFNetService, client_cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> Bool = "objc2_CFNetServiceSetClient"
 
 ///|
 #borrow(the_service, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_cf_net_service_schedule_with_run_loop(
-  the_service : CFNetService,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFNetServiceScheduleWithRunLoop"
+extern "C" fn objc2_cfp_cf_net_service_schedule_with_run_loop(the_service : CFNetService, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_CFNetServiceScheduleWithRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceschedulewithrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_net_service_schedule_with_run_loop(
-  the_service : CFNetService,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_schedule_with_run_loop(the_service : CFNetService, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_cf_net_service_schedule_with_run_loop(
-    the_service, run_loop, run_loop_mode,
-  )
+  objc2_cfp_cf_net_service_schedule_with_run_loop(the_service, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(the_service, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_cf_net_service_unschedule_from_run_loop(
-  the_service : CFNetService,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFNetServiceUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_cf_net_service_unschedule_from_run_loop(the_service : CFNetService, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_CFNetServiceUnscheduleFromRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceunschedulefromrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_net_service_unschedule_from_run_loop(
-  the_service : CFNetService,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_unschedule_from_run_loop(the_service : CFNetService, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_cf_net_service_unschedule_from_run_loop(
-    the_service, run_loop, run_loop_mode,
-  )
+  objc2_cfp_cf_net_service_unschedule_from_run_loop(the_service, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(alloc, the_service, client_cb, client_context)
-extern "C" fn objc2_ffi_cf_net_service_monitor_create(
-  alloc : @CoreFoundation.CFAllocator,
-  the_service : CFNetService,
-  client_cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> CFNetServiceMonitor = "objc2_CFNetServiceMonitorCreate"
+extern "C" fn objc2_ffi_cf_net_service_monitor_create(alloc : @CoreFoundation.CFAllocator, the_service : CFNetService, client_cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> CFNetServiceMonitor = "objc2_CFNetServiceMonitorCreate"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorcreate(_:_:_:_:)
-pub fn cf_net_service_monitor_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  the_service : CFNetService,
-  client_cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_monitor_create", b"CFNetServiceMonitorCreate",
-  )
+pub fn cf_net_service_monitor_create(allocator? : @CoreFoundation.CFAllocator, the_service : CFNetService, client_cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_monitor_create", b"CFNetServiceMonitorCreate")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_monitor_create(
-      objc2_allocator_raw, the_service, client_cb, client_context,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_net_service_monitor_create(objc2_allocator_raw, the_service, client_cb, client_context))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorinvalidate(_:)
 #borrow(monitor)
-pub extern "C" fn cf_net_service_monitor_invalidate(
-  monitor : CFNetServiceMonitor,
-) -> Unit = "objc2_CFNetServiceMonitorInvalidate"
+pub extern "C" fn cf_net_service_monitor_invalidate(monitor : CFNetServiceMonitor) -> Unit = "objc2_CFNetServiceMonitorInvalidate"
 
 ///|
 #borrow(monitor)
-extern "C" fn objc2_ffi_cf_net_service_monitor_start(
-  monitor : CFNetServiceMonitor,
-  record_type : Int32,
-) -> Bool = "objc2_CFNetServiceMonitorStart"
+extern "C" fn objc2_ffi_cf_net_service_monitor_start(monitor : CFNetServiceMonitor, record_type : Int32) -> Bool = "objc2_CFNetServiceMonitorStart"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorstart(_:_:_:)
-pub fn cf_net_service_monitor_start(
-  monitor : CFNetServiceMonitor,
-  record_type : CFNetServiceMonitorType,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_monitor_start", b"CFNetServiceMonitorStart",
-  )
-  let objc2_r = objc2_ffi_cf_net_service_monitor_start(
-    monitor,
-    @Objc2Runtime.enum_to_i32(record_type),
-  )
+pub fn cf_net_service_monitor_start(monitor : CFNetServiceMonitor, record_type : CFNetServiceMonitorType) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_monitor_start", b"CFNetServiceMonitorStart")
+  let objc2_r = objc2_ffi_cf_net_service_monitor_start(monitor, @Objc2Runtime.enum_to_i32(record_type))
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
 
 ///|
 #borrow(monitor)
-extern "C" fn objc2_ffi_cf_net_service_monitor_stop(
-  monitor : CFNetServiceMonitor,
-) -> Unit = "objc2_CFNetServiceMonitorStop"
+extern "C" fn objc2_ffi_cf_net_service_monitor_stop(monitor : CFNetServiceMonitor) -> Unit = "objc2_CFNetServiceMonitorStop"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorstop(_:_:)
-pub fn cf_net_service_monitor_stop(
-  monitor : CFNetServiceMonitor,
-) -> (Int64, Int32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_monitor_stop", b"CFNetServiceMonitorStop",
-  )
+pub fn cf_net_service_monitor_stop(monitor : CFNetServiceMonitor) -> (Int64, Int32) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_monitor_stop", b"CFNetServiceMonitorStop")
   objc2_ffi_cf_net_service_monitor_stop(monitor)
   (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1))
 }
 
 ///|
 #borrow(monitor, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_cf_net_service_monitor_schedule_with_run_loop(
-  monitor : CFNetServiceMonitor,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFNetServiceMonitorScheduleWithRunLoop"
+extern "C" fn objc2_cfp_cf_net_service_monitor_schedule_with_run_loop(monitor : CFNetServiceMonitor, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_CFNetServiceMonitorScheduleWithRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorschedulewithrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_net_service_monitor_schedule_with_run_loop(
-  monitor : CFNetServiceMonitor,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_monitor_schedule_with_run_loop(monitor : CFNetServiceMonitor, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_cf_net_service_monitor_schedule_with_run_loop(
-    monitor, run_loop, run_loop_mode,
-  )
+  objc2_cfp_cf_net_service_monitor_schedule_with_run_loop(monitor, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(monitor, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_cf_net_service_monitor_unschedule_from_run_loop(
-  monitor : CFNetServiceMonitor,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFNetServiceMonitorUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_cf_net_service_monitor_unschedule_from_run_loop(monitor : CFNetServiceMonitor, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_CFNetServiceMonitorUnscheduleFromRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorunschedulefromrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_net_service_monitor_unschedule_from_run_loop(
-  monitor : CFNetServiceMonitor,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_monitor_unschedule_from_run_loop(monitor : CFNetServiceMonitor, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_cf_net_service_monitor_unschedule_from_run_loop(
-    monitor, run_loop, run_loop_mode,
-  )
+  objc2_cfp_cf_net_service_monitor_unschedule_from_run_loop(monitor, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(alloc, client_cb, client_context)
-extern "C" fn objc2_ffi_cf_net_service_browser_create(
-  alloc : @CoreFoundation.CFAllocator,
-  client_cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> CFNetServiceBrowser = "objc2_CFNetServiceBrowserCreate"
+extern "C" fn objc2_ffi_cf_net_service_browser_create(alloc : @CoreFoundation.CFAllocator, client_cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> CFNetServiceBrowser = "objc2_CFNetServiceBrowserCreate"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowsercreate(_:_:_:)
-pub fn cf_net_service_browser_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  client_cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_browser_create", b"CFNetServiceBrowserCreate",
-  )
+pub fn cf_net_service_browser_create(allocator? : @CoreFoundation.CFAllocator, client_cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_browser_create", b"CFNetServiceBrowserCreate")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_browser_create(
-      objc2_allocator_raw, client_cb, client_context,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_net_service_browser_create(objc2_allocator_raw, client_cb, client_context))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserinvalidate(_:)
 #borrow(browser)
-pub extern "C" fn cf_net_service_browser_invalidate(
-  browser : CFNetServiceBrowser,
-) -> Unit = "objc2_CFNetServiceBrowserInvalidate"
+pub extern "C" fn cf_net_service_browser_invalidate(browser : CFNetServiceBrowser) -> Unit = "objc2_CFNetServiceBrowserInvalidate"
 
 ///|
 #borrow(browser)
-extern "C" fn objc2_ffi_cf_net_service_browser_search_for_domains(
-  browser : CFNetServiceBrowser,
-  registration_domains : Bool,
-) -> Bool = "objc2_CFNetServiceBrowserSearchForDomains"
+extern "C" fn objc2_ffi_cf_net_service_browser_search_for_domains(browser : CFNetServiceBrowser, registration_domains : Bool) -> Bool = "objc2_CFNetServiceBrowserSearchForDomains"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowsersearchfordomains(_:_:_:)
-pub fn cf_net_service_browser_search_for_domains(
-  browser : CFNetServiceBrowser,
-  registration_domains : Bool,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_browser_search_for_domains", b"CFNetServiceBrowserSearchForDomains",
-  )
-  let objc2_r = objc2_ffi_cf_net_service_browser_search_for_domains(
-    browser, registration_domains,
-  )
+pub fn cf_net_service_browser_search_for_domains(browser : CFNetServiceBrowser, registration_domains : Bool) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_browser_search_for_domains", b"CFNetServiceBrowserSearchForDomains")
+  let objc2_r = objc2_ffi_cf_net_service_browser_search_for_domains(browser, registration_domains)
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
 
 ///|
 #borrow(browser, domain, service_type)
-extern "C" fn objc2_ffi_cf_net_service_browser_search_for_services(
-  browser : CFNetServiceBrowser,
-  domain : @CoreFoundation.CFString,
-  service_type : @CoreFoundation.CFString,
-) -> Bool = "objc2_CFNetServiceBrowserSearchForServices"
+extern "C" fn objc2_ffi_cf_net_service_browser_search_for_services(browser : CFNetServiceBrowser, domain : @CoreFoundation.CFString, service_type : @CoreFoundation.CFString) -> Bool = "objc2_CFNetServiceBrowserSearchForServices"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowsersearchforservices(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cf_net_service_browser_search_for_services(
-  browser : CFNetServiceBrowser,
-  domain : S,
-  service_type : S2,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cf_net_service_browser_search_for_services(browser : CFNetServiceBrowser, domain : S, service_type : S2) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let service_type = service_type.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_browser_search_for_services", b"CFNetServiceBrowserSearchForServices",
-  )
-  let objc2_r = objc2_ffi_cf_net_service_browser_search_for_services(
-    browser, domain, service_type,
-  )
+  @Objc2Runtime.require_symbol("cf_net_service_browser_search_for_services", b"CFNetServiceBrowserSearchForServices")
+  let objc2_r = objc2_ffi_cf_net_service_browser_search_for_services(browser, domain, service_type)
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
 
 ///|
 #borrow(browser)
-extern "C" fn objc2_ffi_cf_net_service_browser_stop_search(
-  browser : CFNetServiceBrowser,
-) -> Unit = "objc2_CFNetServiceBrowserStopSearch"
+extern "C" fn objc2_ffi_cf_net_service_browser_stop_search(browser : CFNetServiceBrowser) -> Unit = "objc2_CFNetServiceBrowserStopSearch"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserstopsearch(_:_:)
-pub fn cf_net_service_browser_stop_search(
-  browser : CFNetServiceBrowser,
-) -> (Int64, Int32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_browser_stop_search", b"CFNetServiceBrowserStopSearch",
-  )
+pub fn cf_net_service_browser_stop_search(browser : CFNetServiceBrowser) -> (Int64, Int32) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_browser_stop_search", b"CFNetServiceBrowserStopSearch")
   objc2_ffi_cf_net_service_browser_stop_search(browser)
   (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1))
 }
 
 ///|
 #borrow(browser, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_cf_net_service_browser_schedule_with_run_loop(
-  browser : CFNetServiceBrowser,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFNetServiceBrowserScheduleWithRunLoop"
+extern "C" fn objc2_cfp_cf_net_service_browser_schedule_with_run_loop(browser : CFNetServiceBrowser, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_CFNetServiceBrowserScheduleWithRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserschedulewithrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_net_service_browser_schedule_with_run_loop(
-  browser : CFNetServiceBrowser,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_browser_schedule_with_run_loop(browser : CFNetServiceBrowser, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_cf_net_service_browser_schedule_with_run_loop(
-    browser, run_loop, run_loop_mode,
-  )
+  objc2_cfp_cf_net_service_browser_schedule_with_run_loop(browser, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(browser, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_cf_net_service_browser_unschedule_from_run_loop(
-  browser : CFNetServiceBrowser,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFNetServiceBrowserUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_cf_net_service_browser_unschedule_from_run_loop(browser : CFNetServiceBrowser, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_CFNetServiceBrowserUnscheduleFromRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserunschedulefromrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_net_service_browser_unschedule_from_run_loop(
-  browser : CFNetServiceBrowser,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_browser_unschedule_from_run_loop(browser : CFNetServiceBrowser, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_cf_net_service_browser_unschedule_from_run_loop(
-    browser, run_loop, run_loop_mode,
-  )
+  objc2_cfp_cf_net_service_browser_unschedule_from_run_loop(browser, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(the_service)
-extern "C" fn objc2_ffi_cf_net_service_register(
-  the_service : CFNetService,
-) -> Bool = "objc2_CFNetServiceRegister"
+extern "C" fn objc2_ffi_cf_net_service_register(the_service : CFNetService) -> Bool = "objc2_CFNetServiceRegister"
 
-///|
 /// Deprecated on macOS 10.4; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceregister
-pub fn cf_net_service_register(
-  the_service : CFNetService,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_service_register", b"CFNetServiceRegister",
-  )
+pub fn cf_net_service_register(the_service : CFNetService) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_service_register", b"CFNetServiceRegister")
   let objc2_r = objc2_ffi_cf_net_service_register(the_service)
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
 
 ///|
 #borrow(the_service)
-extern "C" fn objc2_ffi_cf_net_service_resolve(
-  the_service : CFNetService,
-) -> Bool = "objc2_CFNetServiceResolve"
+extern "C" fn objc2_ffi_cf_net_service_resolve(the_service : CFNetService) -> Bool = "objc2_CFNetServiceResolve"
 
-///|
 /// Deprecated on macOS 10.4; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceresolve
-pub fn cf_net_service_resolve(
-  the_service : CFNetService,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn cf_net_service_resolve(the_service : CFNetService) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cf_net_service_resolve", b"CFNetServiceResolve")
   let objc2_r = objc2_ffi_cf_net_service_resolve(the_service)
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
@@ -2403,238 +1797,122 @@ pub fn cf_net_service_resolve(
 
 ///|
 #borrow(alloc, host)
-extern "C" fn objc2_multi_cf_stream_create_pair_with_socket_to_cf_host(
-  alloc : @CoreFoundation.CFAllocator,
-  host : CFHost,
-  port : Int32,
-) -> @CoreFoundation.CFReadStream = "objc2_CFStreamCreatePairWithSocketToCFHost"
+extern "C" fn objc2_multi_cf_stream_create_pair_with_socket_to_cf_host(alloc : @CoreFoundation.CFAllocator, host : CFHost, port : Int32) -> @CoreFoundation.CFReadStream = "objc2_CFStreamCreatePairWithSocketToCFHost"
 
-///|
-extern "C" fn objc2_lane_cf_stream_create_pair_with_socket_to_cf_host_1(
-  idx : Int32,
-) -> @CoreFoundation.CFWriteStream = "objc2_lane_ptr"
+extern "C" fn objc2_lane_cf_stream_create_pair_with_socket_to_cf_host_1(idx : Int) -> @CoreFoundation.CFWriteStream = "objc2_lane_ptr"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamcreatepairwithsockettocfhost(_:_:_:_:_:)
-pub fn cf_stream_create_pair_with_socket_to_cf_host(
-  allocator? : @CoreFoundation.CFAllocator,
-  host : CFHost,
-  port : Int32,
-) -> (
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?,
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?,
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_stream_create_pair_with_socket_to_cf_host", b"CFStreamCreatePairWithSocketToCFHost",
-  )
+pub fn cf_stream_create_pair_with_socket_to_cf_host(allocator? : @CoreFoundation.CFAllocator, host : CFHost, port : Int32) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_stream_create_pair_with_socket_to_cf_host", b"CFStreamCreatePairWithSocketToCFHost")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  let r0 = objc2_multi_cf_stream_create_pair_with_socket_to_cf_host(
-    objc2_allocator_raw, host, port,
-  )
-  (
-    @Objc2Runtime.CFRetained::adopt(r0),
-    @Objc2Runtime.CFRetained::adopt(
-      objc2_lane_cf_stream_create_pair_with_socket_to_cf_host_1(1),
-    ),
-  )
+  let r0 = objc2_multi_cf_stream_create_pair_with_socket_to_cf_host(objc2_allocator_raw, host, port)
+  (@Objc2Runtime.CFRetained::adopt(r0), @Objc2Runtime.CFRetained::adopt(objc2_lane_cf_stream_create_pair_with_socket_to_cf_host_1(1)))
 }
 
 ///|
 #borrow(alloc, service)
-extern "C" fn objc2_multi_cf_stream_create_pair_with_socket_to_net_service(
-  alloc : @CoreFoundation.CFAllocator,
-  service : CFNetService,
-) -> @CoreFoundation.CFReadStream = "objc2_CFStreamCreatePairWithSocketToNetService"
+extern "C" fn objc2_multi_cf_stream_create_pair_with_socket_to_net_service(alloc : @CoreFoundation.CFAllocator, service : CFNetService) -> @CoreFoundation.CFReadStream = "objc2_CFStreamCreatePairWithSocketToNetService"
 
-///|
-extern "C" fn objc2_lane_cf_stream_create_pair_with_socket_to_net_service_1(
-  idx : Int32,
-) -> @CoreFoundation.CFWriteStream = "objc2_lane_ptr"
+extern "C" fn objc2_lane_cf_stream_create_pair_with_socket_to_net_service_1(idx : Int) -> @CoreFoundation.CFWriteStream = "objc2_lane_ptr"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamcreatepairwithsockettonetservice(_:_:_:_:)
-pub fn cf_stream_create_pair_with_socket_to_net_service(
-  allocator? : @CoreFoundation.CFAllocator,
-  service : CFNetService,
-) -> (
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?,
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?,
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_stream_create_pair_with_socket_to_net_service", b"CFStreamCreatePairWithSocketToNetService",
-  )
+pub fn cf_stream_create_pair_with_socket_to_net_service(allocator? : @CoreFoundation.CFAllocator, service : CFNetService) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_stream_create_pair_with_socket_to_net_service", b"CFStreamCreatePairWithSocketToNetService")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  let r0 = objc2_multi_cf_stream_create_pair_with_socket_to_net_service(
-    objc2_allocator_raw, service,
-  )
-  (
-    @Objc2Runtime.CFRetained::adopt(r0),
-    @Objc2Runtime.CFRetained::adopt(
-      objc2_lane_cf_stream_create_pair_with_socket_to_net_service_1(1),
-    ),
-  )
+  let r0 = objc2_multi_cf_stream_create_pair_with_socket_to_net_service(objc2_allocator_raw, service)
+  (@Objc2Runtime.CFRetained::adopt(r0), @Objc2Runtime.CFRetained::adopt(objc2_lane_cf_stream_create_pair_with_socket_to_net_service_1(1)))
 }
 
 ///|
 #borrow(alloc, ftp_url)
-extern "C" fn objc2_ffi_cf_read_stream_create_with_ftpurl(
-  alloc : @CoreFoundation.CFAllocator,
-  ftp_url : @CoreFoundation.CFURL,
-) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateWithFTPURL"
+extern "C" fn objc2_ffi_cf_read_stream_create_with_ftpurl(alloc : @CoreFoundation.CFAllocator, ftp_url : @CoreFoundation.CFURL) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateWithFTPURL"
 
-///|
 /// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfreadstreamcreatewithftpurl(_:_:)
 #deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.")
-pub fn cf_read_stream_create_with_ftpurl(
-  allocator? : @CoreFoundation.CFAllocator,
-  ftp_url : @CoreFoundation.CFURL,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_read_stream_create_with_ftpurl", b"CFReadStreamCreateWithFTPURL",
-  )
+pub fn cf_read_stream_create_with_ftpurl(allocator? : @CoreFoundation.CFAllocator, ftp_url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_read_stream_create_with_ftpurl", b"CFReadStreamCreateWithFTPURL")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_read_stream_create_with_ftpurl(objc2_allocator_raw, ftp_url),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_read_stream_create_with_ftpurl(objc2_allocator_raw, ftp_url))
 }
 
 ///|
 #borrow(alloc, buffer)
-extern "C" fn objc2_ffi_cfftp_create_parsed_resource_listing(
-  alloc : @CoreFoundation.CFAllocator,
-  buffer : Bytes,
-  buffer_length : Int64,
-) -> @CoreFoundation.CFDictionary = "objc2_CFFTPCreateParsedResourceListing"
+extern "C" fn objc2_ffi_cfftp_create_parsed_resource_listing(alloc : @CoreFoundation.CFAllocator, buffer : Bytes, buffer_length : Int64) -> @CoreFoundation.CFDictionary = "objc2_CFFTPCreateParsedResourceListing"
 
-///|
 /// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfftpcreateparsedresourcelisting(_:_:_:_:)
 #deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.")
-pub fn cfftp_create_parsed_resource_listing(
-  allocator? : @CoreFoundation.CFAllocator,
-  buffer : Bytes,
-  buffer_length : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfftp_create_parsed_resource_listing", b"CFFTPCreateParsedResourceListing",
-  )
+pub fn cfftp_create_parsed_resource_listing(allocator? : @CoreFoundation.CFAllocator, buffer : Bytes, buffer_length : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfftp_create_parsed_resource_listing", b"CFFTPCreateParsedResourceListing")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfftp_create_parsed_resource_listing(
-      objc2_allocator_raw, buffer, buffer_length,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfftp_create_parsed_resource_listing(objc2_allocator_raw, buffer, buffer_length))
 }
 
 ///|
 #borrow(alloc, ftp_url)
-extern "C" fn objc2_ffi_cf_write_stream_create_with_ftpurl(
-  alloc : @CoreFoundation.CFAllocator,
-  ftp_url : @CoreFoundation.CFURL,
-) -> @CoreFoundation.CFWriteStream = "objc2_CFWriteStreamCreateWithFTPURL"
+extern "C" fn objc2_ffi_cf_write_stream_create_with_ftpurl(alloc : @CoreFoundation.CFAllocator, ftp_url : @CoreFoundation.CFURL) -> @CoreFoundation.CFWriteStream = "objc2_CFWriteStreamCreateWithFTPURL"
 
-///|
 /// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfwritestreamcreatewithftpurl(_:_:)
 #deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.")
-pub fn cf_write_stream_create_with_ftpurl(
-  allocator? : @CoreFoundation.CFAllocator,
-  ftp_url : @CoreFoundation.CFURL,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_write_stream_create_with_ftpurl", b"CFWriteStreamCreateWithFTPURL",
-  )
+pub fn cf_write_stream_create_with_ftpurl(allocator? : @CoreFoundation.CFAllocator, ftp_url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_write_stream_create_with_ftpurl", b"CFWriteStreamCreateWithFTPURL")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_write_stream_create_with_ftpurl(objc2_allocator_raw, ftp_url),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_write_stream_create_with_ftpurl(objc2_allocator_raw, ftp_url))
 }
 
 ///|
 extern "C" fn objc2_ffi_cfhttp_message_get_type_id() -> Int64 = "objc2_CFHTTPMessageGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagegettypeid()
 pub fn cfhttp_message_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_get_type_id", b"CFHTTPMessageGetTypeID",
-  )
-  objc2_ffi_cfhttp_message_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cfhttp_message_get_type_id", b"CFHTTPMessageGetTypeID")
+  (objc2_ffi_cfhttp_message_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(alloc, request_method, url, http_version)
-extern "C" fn objc2_ffi_cfhttp_message_create_request(
-  alloc : @CoreFoundation.CFAllocator,
-  request_method : @CoreFoundation.CFString,
-  url : @CoreFoundation.CFURL,
-  http_version : @CoreFoundation.CFString,
-) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateRequest"
+extern "C" fn objc2_ffi_cfhttp_message_create_request(alloc : @CoreFoundation.CFAllocator, request_method : @CoreFoundation.CFString, url : @CoreFoundation.CFURL, http_version : @CoreFoundation.CFString) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateRequest"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecreaterequest(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cfhttp_message_create_request(
-  allocator? : @CoreFoundation.CFAllocator,
-  request_method : S,
-  url : @CoreFoundation.CFURL,
-  http_version : S2,
-) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cfhttp_message_create_request(allocator? : @CoreFoundation.CFAllocator, request_method : S, url : @CoreFoundation.CFURL, http_version : S2) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
   let request_method = request_method.as_cfstring()
   let http_version = http_version.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_create_request", b"CFHTTPMessageCreateRequest",
-  )
+  @Objc2Runtime.require_symbol("cfhttp_message_create_request", b"CFHTTPMessageCreateRequest")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_create_request(
-      objc2_allocator_raw, request_method, url, http_version,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_create_request(objc2_allocator_raw, request_method, url, http_version))
 }
 
 ///|
 #borrow(alloc, status_description, http_version)
-extern "C" fn objc2_ffi_cfhttp_message_create_response(
-  alloc : @CoreFoundation.CFAllocator,
-  status_code : Int64,
-  status_description : @CoreFoundation.CFString,
-  http_version : @CoreFoundation.CFString,
-) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateResponse"
+extern "C" fn objc2_ffi_cfhttp_message_create_response(alloc : @CoreFoundation.CFAllocator, status_code : Int64, status_description : @CoreFoundation.CFString, http_version : @CoreFoundation.CFString) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateResponse"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecreateresponse(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_create_response(
-  allocator? : @CoreFoundation.CFAllocator,
-  status_code : Int64,
-  status_description : @CoreFoundation.CFString?,
-  http_version : S,
-) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_create_response(allocator? : @CoreFoundation.CFAllocator, status_code : Int64, status_description : @CoreFoundation.CFString?, http_version : S) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
   let http_version = http_version.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_create_response", b"CFHTTPMessageCreateResponse",
-  )
+  @Objc2Runtime.require_symbol("cfhttp_message_create_response", b"CFHTTPMessageCreateResponse")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -2643,61 +1921,35 @@ pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_create_response(
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_create_response(
-      objc2_allocator_raw, status_code, objc2_status_description_raw, http_version,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_create_response(objc2_allocator_raw, status_code, objc2_status_description_raw, http_version))
 }
 
 ///|
 #borrow(alloc)
-extern "C" fn objc2_ffi_cfhttp_message_create_empty(
-  alloc : @CoreFoundation.CFAllocator,
-  is_request : Bool,
-) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateEmpty"
+extern "C" fn objc2_ffi_cfhttp_message_create_empty(alloc : @CoreFoundation.CFAllocator, is_request : Bool) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateEmpty"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecreateempty(_:_:)
-pub fn cfhttp_message_create_empty(
-  allocator? : @CoreFoundation.CFAllocator,
-  is_request : Bool,
-) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_create_empty", b"CFHTTPMessageCreateEmpty",
-  )
+pub fn cfhttp_message_create_empty(allocator? : @CoreFoundation.CFAllocator, is_request : Bool) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_create_empty", b"CFHTTPMessageCreateEmpty")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_create_empty(objc2_allocator_raw, is_request),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_create_empty(objc2_allocator_raw, is_request))
 }
 
 ///|
 #borrow(alloc, message)
-extern "C" fn objc2_ffi_cfhttp_message_create_copy(
-  alloc : @CoreFoundation.CFAllocator,
-  message : CFHTTPMessage,
-) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateCopy"
+extern "C" fn objc2_ffi_cfhttp_message_create_copy(alloc : @CoreFoundation.CFAllocator, message : CFHTTPMessage) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateCopy"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecreatecopy(_:_:)
-pub fn cfhttp_message_create_copy(
-  allocator? : @CoreFoundation.CFAllocator,
-  message : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_create_copy", b"CFHTTPMessageCreateCopy",
-  )
+pub fn cfhttp_message_create_copy(allocator? : @CoreFoundation.CFAllocator, message : CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_create_copy", b"CFHTTPMessageCreateCopy")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_create_copy(objc2_allocator_raw, message),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_create_copy(objc2_allocator_raw, message))
 }
 
 ///|
@@ -2707,227 +1959,121 @@ pub extern "C" fn cfhttp_message_is_request(message : CFHTTPMessage) -> Bool = "
 
 ///|
 #borrow(message)
-extern "C" fn objc2_ffi_cfhttp_message_copy_version(
-  message : CFHTTPMessage,
-) -> @CoreFoundation.CFString = "objc2_CFHTTPMessageCopyVersion"
+extern "C" fn objc2_ffi_cfhttp_message_copy_version(message : CFHTTPMessage) -> @CoreFoundation.CFString = "objc2_CFHTTPMessageCopyVersion"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyversion(_:)
-pub fn cfhttp_message_copy_version(
-  message : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_copy_version", b"CFHTTPMessageCopyVersion",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_copy_version(message),
-  )
+pub fn cfhttp_message_copy_version(message : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_copy_version", b"CFHTTPMessageCopyVersion")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_copy_version(message))
 }
 
 ///|
 #borrow(message)
-extern "C" fn objc2_ffi_cfhttp_message_copy_body(
-  message : CFHTTPMessage,
-) -> @CoreFoundation.CFData = "objc2_CFHTTPMessageCopyBody"
+extern "C" fn objc2_ffi_cfhttp_message_copy_body(message : CFHTTPMessage) -> @CoreFoundation.CFData = "objc2_CFHTTPMessageCopyBody"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopybody(_:)
-pub fn cfhttp_message_copy_body(
-  message : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_copy_body", b"CFHTTPMessageCopyBody",
-  )
+pub fn cfhttp_message_copy_body(message : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_copy_body", b"CFHTTPMessageCopyBody")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_copy_body(message))
 }
 
 ///|
 #borrow(message, body_data)
-extern "C" fn objc2_cfp_cfhttp_message_set_body(
-  message : CFHTTPMessage,
-  body_data : @CoreFoundation.CFData,
-) -> Unit = "objc2_CFHTTPMessageSetBody"
+extern "C" fn objc2_cfp_cfhttp_message_set_body(message : CFHTTPMessage, body_data : @CoreFoundation.CFData) -> Unit = "objc2_CFHTTPMessageSetBody"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagesetbody(_:_:)
-pub fn[S : @CoreFoundation.AsCFData] cfhttp_message_set_body(
-  message : CFHTTPMessage,
-  body_data : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFData] cfhttp_message_set_body(message : CFHTTPMessage, body_data : S) -> Unit {
   let body_data = body_data.as_cfdata()
   objc2_cfp_cfhttp_message_set_body(message, body_data)
 }
 
 ///|
 #borrow(message, header_field)
-extern "C" fn objc2_ffi_cfhttp_message_copy_header_field_value(
-  message : CFHTTPMessage,
-  header_field : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_CFHTTPMessageCopyHeaderFieldValue"
+extern "C" fn objc2_ffi_cfhttp_message_copy_header_field_value(message : CFHTTPMessage, header_field : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_CFHTTPMessageCopyHeaderFieldValue"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyheaderfieldvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_copy_header_field_value(
-  message : CFHTTPMessage,
-  header_field : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_copy_header_field_value(message : CFHTTPMessage, header_field : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let header_field = header_field.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_copy_header_field_value", b"CFHTTPMessageCopyHeaderFieldValue",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_copy_header_field_value(message, header_field),
-  )
+  @Objc2Runtime.require_symbol("cfhttp_message_copy_header_field_value", b"CFHTTPMessageCopyHeaderFieldValue")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_copy_header_field_value(message, header_field))
 }
 
 ///|
 #borrow(message)
-extern "C" fn objc2_ffi_cfhttp_message_copy_all_header_fields(
-  message : CFHTTPMessage,
-) -> @CoreFoundation.CFDictionary = "objc2_CFHTTPMessageCopyAllHeaderFields"
+extern "C" fn objc2_ffi_cfhttp_message_copy_all_header_fields(message : CFHTTPMessage) -> @CoreFoundation.CFDictionary = "objc2_CFHTTPMessageCopyAllHeaderFields"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyallheaderfields(_:)
-pub fn cfhttp_message_copy_all_header_fields(
-  message : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_copy_all_header_fields", b"CFHTTPMessageCopyAllHeaderFields",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_copy_all_header_fields(message),
-  )
+pub fn cfhttp_message_copy_all_header_fields(message : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_copy_all_header_fields", b"CFHTTPMessageCopyAllHeaderFields")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_copy_all_header_fields(message))
 }
 
 ///|
 #borrow(message, header_field, value)
-extern "C" fn objc2_ffi_cfhttp_message_set_header_field_value(
-  message : CFHTTPMessage,
-  header_field : @CoreFoundation.CFString,
-  value : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFHTTPMessageSetHeaderFieldValue"
+extern "C" fn objc2_ffi_cfhttp_message_set_header_field_value(message : CFHTTPMessage, header_field : @CoreFoundation.CFString, value : @CoreFoundation.CFString) -> Unit = "objc2_CFHTTPMessageSetHeaderFieldValue"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagesetheaderfieldvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_set_header_field_value(
-  message : CFHTTPMessage,
-  header_field : S,
-  value : @CoreFoundation.CFString?,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_set_header_field_value(message : CFHTTPMessage, header_field : S, value : @CoreFoundation.CFString?) -> Unit raise @Objc2Runtime.CocoaError {
   let header_field = header_field.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_set_header_field_value", b"CFHTTPMessageSetHeaderFieldValue",
-  )
+  @Objc2Runtime.require_symbol("cfhttp_message_set_header_field_value", b"CFHTTPMessageSetHeaderFieldValue")
   let objc2_value_raw = match value {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_cfhttp_message_set_header_field_value(
-    message, header_field, objc2_value_raw,
-  )
+  objc2_ffi_cfhttp_message_set_header_field_value(message, header_field, objc2_value_raw)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessageappendbytes(_:_:_:)
 #borrow(message, new_bytes)
-pub extern "C" fn cfhttp_message_append_bytes(
-  message : CFHTTPMessage,
-  new_bytes : Bytes,
-  num_bytes : Int64,
-) -> Bool = "objc2_CFHTTPMessageAppendBytes"
+pub extern "C" fn cfhttp_message_append_bytes(message : CFHTTPMessage, new_bytes : Bytes, num_bytes : Int64) -> Bool = "objc2_CFHTTPMessageAppendBytes"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessageisheadercomplete(_:)
 #borrow(message)
-pub extern "C" fn cfhttp_message_is_header_complete(
-  message : CFHTTPMessage,
-) -> Bool = "objc2_CFHTTPMessageIsHeaderComplete"
+pub extern "C" fn cfhttp_message_is_header_complete(message : CFHTTPMessage) -> Bool = "objc2_CFHTTPMessageIsHeaderComplete"
 
 ///|
 #borrow(message)
-extern "C" fn objc2_ffi_cfhttp_message_copy_serialized_message(
-  message : CFHTTPMessage,
-) -> @CoreFoundation.CFData = "objc2_CFHTTPMessageCopySerializedMessage"
+extern "C" fn objc2_ffi_cfhttp_message_copy_serialized_message(message : CFHTTPMessage) -> @CoreFoundation.CFData = "objc2_CFHTTPMessageCopySerializedMessage"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyserializedmessage(_:)
-pub fn cfhttp_message_copy_serialized_message(
-  message : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_copy_serialized_message", b"CFHTTPMessageCopySerializedMessage",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_copy_serialized_message(message),
-  )
+pub fn cfhttp_message_copy_serialized_message(message : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_copy_serialized_message", b"CFHTTPMessageCopySerializedMessage")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_copy_serialized_message(message))
 }
 
 ///|
 #borrow(request)
-extern "C" fn objc2_ffi_cfhttp_message_copy_request_url(
-  request : CFHTTPMessage,
-) -> @CoreFoundation.CFURL = "objc2_CFHTTPMessageCopyRequestURL"
+extern "C" fn objc2_ffi_cfhttp_message_copy_request_url(request : CFHTTPMessage) -> @CoreFoundation.CFURL = "objc2_CFHTTPMessageCopyRequestURL"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyrequesturl(_:)
-pub fn cfhttp_message_copy_request_url(
-  request : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_copy_request_url", b"CFHTTPMessageCopyRequestURL",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_copy_request_url(request),
-  )
+pub fn cfhttp_message_copy_request_url(request : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_copy_request_url", b"CFHTTPMessageCopyRequestURL")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_copy_request_url(request))
 }
 
 ///|
 #borrow(request)
-extern "C" fn objc2_ffi_cfhttp_message_copy_request_method(
-  request : CFHTTPMessage,
-) -> @CoreFoundation.CFString = "objc2_CFHTTPMessageCopyRequestMethod"
+extern "C" fn objc2_ffi_cfhttp_message_copy_request_method(request : CFHTTPMessage) -> @CoreFoundation.CFString = "objc2_CFHTTPMessageCopyRequestMethod"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyrequestmethod(_:)
-pub fn cfhttp_message_copy_request_method(
-  request : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_copy_request_method", b"CFHTTPMessageCopyRequestMethod",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_copy_request_method(request),
-  )
+pub fn cfhttp_message_copy_request_method(request : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_copy_request_method", b"CFHTTPMessageCopyRequestMethod")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_copy_request_method(request))
 }
 
 ///|
 #borrow(request, authentication_failure_response, username, password, authentication_scheme)
-extern "C" fn objc2_ffi_cfhttp_message_add_authentication(
-  request : CFHTTPMessage,
-  authentication_failure_response : CFHTTPMessage,
-  username : @CoreFoundation.CFString,
-  password : @CoreFoundation.CFString,
-  authentication_scheme : @CoreFoundation.CFString,
-  for_proxy : Bool,
-) -> Bool = "objc2_CFHTTPMessageAddAuthentication"
+extern "C" fn objc2_ffi_cfhttp_message_add_authentication(request : CFHTTPMessage, authentication_failure_response : CFHTTPMessage, username : @CoreFoundation.CFString, password : @CoreFoundation.CFString, authentication_scheme : @CoreFoundation.CFString, for_proxy : Bool) -> Bool = "objc2_CFHTTPMessageAddAuthentication"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessageaddauthentication(_:_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cfhttp_message_add_authentication(
-  request : CFHTTPMessage,
-  authentication_failure_response : CFHTTPMessage?,
-  username : S,
-  password : S2,
-  authentication_scheme : @CoreFoundation.CFString?,
-  for_proxy : Bool,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cfhttp_message_add_authentication(request : CFHTTPMessage, authentication_failure_response : CFHTTPMessage?, username : S, password : S2, authentication_scheme : @CoreFoundation.CFString?, for_proxy : Bool) -> Bool raise @Objc2Runtime.CocoaError {
   let username = username.as_cfstring()
   let password = password.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_add_authentication", b"CFHTTPMessageAddAuthentication",
-  )
-  let objc2_authentication_failure_response_raw = match
-    authentication_failure_response {
+  @Objc2Runtime.require_symbol("cfhttp_message_add_authentication", b"CFHTTPMessageAddAuthentication")
+  let objc2_authentication_failure_response_raw = match authentication_failure_response {
     Some(v) => v
     None => null_cfhttpmessage()
   }
@@ -2935,153 +2081,88 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cfhttp_m
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_cfhttp_message_add_authentication(
-    request, objc2_authentication_failure_response_raw, username, password, objc2_authentication_scheme_raw,
-    for_proxy,
-  )
+  objc2_ffi_cfhttp_message_add_authentication(request, objc2_authentication_failure_response_raw, username, password, objc2_authentication_scheme_raw, for_proxy)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagegetresponsestatuscode(_:)
 #borrow(response)
-pub extern "C" fn cfhttp_message_get_response_status_code(
-  response : CFHTTPMessage,
-) -> Int64 = "objc2_CFHTTPMessageGetResponseStatusCode"
+pub extern "C" fn cfhttp_message_get_response_status_code(response : CFHTTPMessage) -> Int64 = "objc2_CFHTTPMessageGetResponseStatusCode"
 
 ///|
 #borrow(response)
-extern "C" fn objc2_ffi_cfhttp_message_copy_response_status_line(
-  response : CFHTTPMessage,
-) -> @CoreFoundation.CFString = "objc2_CFHTTPMessageCopyResponseStatusLine"
+extern "C" fn objc2_ffi_cfhttp_message_copy_response_status_line(response : CFHTTPMessage) -> @CoreFoundation.CFString = "objc2_CFHTTPMessageCopyResponseStatusLine"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyresponsestatusline(_:)
-pub fn cfhttp_message_copy_response_status_line(
-  response : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_copy_response_status_line", b"CFHTTPMessageCopyResponseStatusLine",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_copy_response_status_line(response),
-  )
+pub fn cfhttp_message_copy_response_status_line(response : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_copy_response_status_line", b"CFHTTPMessageCopyResponseStatusLine")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_message_copy_response_status_line(response))
 }
 
 ///|
 #borrow(alloc, request)
-extern "C" fn objc2_ffi_cf_read_stream_create_for_http_request(
-  alloc : @CoreFoundation.CFAllocator,
-  request : CFHTTPMessage,
-) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateForHTTPRequest"
+extern "C" fn objc2_ffi_cf_read_stream_create_for_http_request(alloc : @CoreFoundation.CFAllocator, request : CFHTTPMessage) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateForHTTPRequest"
 
-///|
 /// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession API for http requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfreadstreamcreateforhttprequest(_:_:)
 #deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession API for http requests.")
-pub fn cf_read_stream_create_for_http_request(
-  allocator? : @CoreFoundation.CFAllocator,
-  request : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_read_stream_create_for_http_request", b"CFReadStreamCreateForHTTPRequest",
-  )
+pub fn cf_read_stream_create_for_http_request(allocator? : @CoreFoundation.CFAllocator, request : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_read_stream_create_for_http_request", b"CFReadStreamCreateForHTTPRequest")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_read_stream_create_for_http_request(
-      objc2_allocator_raw, request,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_read_stream_create_for_http_request(objc2_allocator_raw, request))
 }
 
 ///|
 #borrow(alloc, request_headers, request_body)
-extern "C" fn objc2_ffi_cf_read_stream_create_for_streamed_http_request(
-  alloc : @CoreFoundation.CFAllocator,
-  request_headers : CFHTTPMessage,
-  request_body : @CoreFoundation.CFReadStream,
-) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateForStreamedHTTPRequest"
+extern "C" fn objc2_ffi_cf_read_stream_create_for_streamed_http_request(alloc : @CoreFoundation.CFAllocator, request_headers : CFHTTPMessage, request_body : @CoreFoundation.CFReadStream) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateForStreamedHTTPRequest"
 
-///|
 /// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession API for http requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfreadstreamcreateforstreamedhttprequest(_:_:_:)
 #deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession API for http requests.")
-pub fn cf_read_stream_create_for_streamed_http_request(
-  allocator? : @CoreFoundation.CFAllocator,
-  request_headers : CFHTTPMessage,
-  request_body : @CoreFoundation.CFReadStream,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_read_stream_create_for_streamed_http_request", b"CFReadStreamCreateForStreamedHTTPRequest",
-  )
+pub fn cf_read_stream_create_for_streamed_http_request(allocator? : @CoreFoundation.CFAllocator, request_headers : CFHTTPMessage, request_body : @CoreFoundation.CFReadStream) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_read_stream_create_for_streamed_http_request", b"CFReadStreamCreateForStreamedHTTPRequest")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_read_stream_create_for_streamed_http_request(
-      objc2_allocator_raw, request_headers, request_body,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_read_stream_create_for_streamed_http_request(objc2_allocator_raw, request_headers, request_body))
 }
 
 ///|
 extern "C" fn objc2_ffi_cfhttp_authentication_get_type_id() -> Int64 = "objc2_CFHTTPAuthenticationGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationgettypeid()
 pub fn cfhttp_authentication_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_authentication_get_type_id", b"CFHTTPAuthenticationGetTypeID",
-  )
-  objc2_ffi_cfhttp_authentication_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cfhttp_authentication_get_type_id", b"CFHTTPAuthenticationGetTypeID")
+  (objc2_ffi_cfhttp_authentication_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(alloc, response)
-extern "C" fn objc2_ffi_cfhttp_authentication_create_from_response(
-  alloc : @CoreFoundation.CFAllocator,
-  response : CFHTTPMessage,
-) -> CFHTTPAuthentication = "objc2_CFHTTPAuthenticationCreateFromResponse"
+extern "C" fn objc2_ffi_cfhttp_authentication_create_from_response(alloc : @CoreFoundation.CFAllocator, response : CFHTTPMessage) -> CFHTTPAuthentication = "objc2_CFHTTPAuthenticationCreateFromResponse"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationcreatefromresponse(_:_:)
-pub fn cfhttp_authentication_create_from_response(
-  allocator? : @CoreFoundation.CFAllocator,
-  response : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_authentication_create_from_response", b"CFHTTPAuthenticationCreateFromResponse",
-  )
+pub fn cfhttp_authentication_create_from_response(allocator? : @CoreFoundation.CFAllocator, response : CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_authentication_create_from_response", b"CFHTTPAuthenticationCreateFromResponse")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_authentication_create_from_response(
-      objc2_allocator_raw, response,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_authentication_create_from_response(objc2_allocator_raw, response))
 }
 
 ///|
 #borrow(auth)
-extern "C" fn objc2_ffi_cfhttp_authentication_is_valid(
-  auth : CFHTTPAuthentication,
-) -> Bool = "objc2_CFHTTPAuthenticationIsValid"
+extern "C" fn objc2_ffi_cfhttp_authentication_is_valid(auth : CFHTTPAuthentication) -> Bool = "objc2_CFHTTPAuthenticationIsValid"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationisvalid(_:_:)
-pub fn cfhttp_authentication_is_valid(
-  auth : CFHTTPAuthentication,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_authentication_is_valid", b"CFHTTPAuthenticationIsValid",
-  )
+pub fn cfhttp_authentication_is_valid(auth : CFHTTPAuthentication) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_authentication_is_valid", b"CFHTTPAuthenticationIsValid")
   let objc2_r = objc2_ffi_cfhttp_authentication_is_valid(auth)
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
@@ -3089,38 +2170,20 @@ pub fn cfhttp_authentication_is_valid(
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationappliestorequest(_:_:)
 #borrow(auth, request)
-pub extern "C" fn cfhttp_authentication_applies_to_request(
-  auth : CFHTTPAuthentication,
-  request : CFHTTPMessage,
-) -> Bool = "objc2_CFHTTPAuthenticationAppliesToRequest"
+pub extern "C" fn cfhttp_authentication_applies_to_request(auth : CFHTTPAuthentication, request : CFHTTPMessage) -> Bool = "objc2_CFHTTPAuthenticationAppliesToRequest"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationrequiresorderedrequests(_:)
 #borrow(auth)
-pub extern "C" fn cfhttp_authentication_requires_ordered_requests(
-  auth : CFHTTPAuthentication,
-) -> Bool = "objc2_CFHTTPAuthenticationRequiresOrderedRequests"
+pub extern "C" fn cfhttp_authentication_requires_ordered_requests(auth : CFHTTPAuthentication) -> Bool = "objc2_CFHTTPAuthenticationRequiresOrderedRequests"
 
 ///|
 #borrow(request, auth, username, password)
-extern "C" fn objc2_ffi_cfhttp_message_apply_credentials(
-  request : CFHTTPMessage,
-  auth : CFHTTPAuthentication,
-  username : @CoreFoundation.CFString,
-  password : @CoreFoundation.CFString,
-) -> Bool = "objc2_CFHTTPMessageApplyCredentials"
+extern "C" fn objc2_ffi_cfhttp_message_apply_credentials(request : CFHTTPMessage, auth : CFHTTPAuthentication, username : @CoreFoundation.CFString, password : @CoreFoundation.CFString) -> Bool = "objc2_CFHTTPMessageApplyCredentials"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessageapplycredentials(_:_:_:_:_:)
-pub fn cfhttp_message_apply_credentials(
-  request : CFHTTPMessage,
-  auth : CFHTTPAuthentication,
-  username : @CoreFoundation.CFString?,
-  password : @CoreFoundation.CFString?,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_apply_credentials", b"CFHTTPMessageApplyCredentials",
-  )
+pub fn cfhttp_message_apply_credentials(request : CFHTTPMessage, auth : CFHTTPAuthentication, username : @CoreFoundation.CFString?, password : @CoreFoundation.CFString?) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_message_apply_credentials", b"CFHTTPMessageApplyCredentials")
   let objc2_username_raw = match username {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
@@ -3129,129 +2192,72 @@ pub fn cfhttp_message_apply_credentials(
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  let objc2_r = objc2_ffi_cfhttp_message_apply_credentials(
-    request, auth, objc2_username_raw, objc2_password_raw,
-  )
+  let objc2_r = objc2_ffi_cfhttp_message_apply_credentials(request, auth, objc2_username_raw, objc2_password_raw)
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
 
 ///|
 #borrow(request, auth, dict)
-extern "C" fn objc2_ffi_cfhttp_message_apply_credential_dictionary(
-  request : CFHTTPMessage,
-  auth : CFHTTPAuthentication,
-  dict : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_CFHTTPMessageApplyCredentialDictionary"
+extern "C" fn objc2_ffi_cfhttp_message_apply_credential_dictionary(request : CFHTTPMessage, auth : CFHTTPAuthentication, dict : @CoreFoundation.CFDictionary) -> Bool = "objc2_CFHTTPMessageApplyCredentialDictionary"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessageapplycredentialdictionary(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] cfhttp_message_apply_credential_dictionary(
-  request : CFHTTPMessage,
-  auth : CFHTTPAuthentication,
-  dict : S,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] cfhttp_message_apply_credential_dictionary(request : CFHTTPMessage, auth : CFHTTPAuthentication, dict : S) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   let dict = dict.as_cfdictionary()
-  @Objc2Runtime.require_symbol(
-    "cfhttp_message_apply_credential_dictionary", b"CFHTTPMessageApplyCredentialDictionary",
-  )
-  let objc2_r = objc2_ffi_cfhttp_message_apply_credential_dictionary(
-    request, auth, dict,
-  )
+  @Objc2Runtime.require_symbol("cfhttp_message_apply_credential_dictionary", b"CFHTTPMessageApplyCredentialDictionary")
+  let objc2_r = objc2_ffi_cfhttp_message_apply_credential_dictionary(request, auth, dict)
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i32(1)))
 }
 
 ///|
 #borrow(auth)
-extern "C" fn objc2_ffi_cfhttp_authentication_copy_realm(
-  auth : CFHTTPAuthentication,
-) -> @CoreFoundation.CFString = "objc2_CFHTTPAuthenticationCopyRealm"
+extern "C" fn objc2_ffi_cfhttp_authentication_copy_realm(auth : CFHTTPAuthentication) -> @CoreFoundation.CFString = "objc2_CFHTTPAuthenticationCopyRealm"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationcopyrealm(_:)
-pub fn cfhttp_authentication_copy_realm(
-  auth : CFHTTPAuthentication,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_authentication_copy_realm", b"CFHTTPAuthenticationCopyRealm",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_authentication_copy_realm(auth),
-  )
+pub fn cfhttp_authentication_copy_realm(auth : CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_authentication_copy_realm", b"CFHTTPAuthenticationCopyRealm")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_authentication_copy_realm(auth))
 }
 
 ///|
 #borrow(auth)
-extern "C" fn objc2_ffi_cfhttp_authentication_copy_domains(
-  auth : CFHTTPAuthentication,
-) -> @CoreFoundation.CFArray = "objc2_CFHTTPAuthenticationCopyDomains"
+extern "C" fn objc2_ffi_cfhttp_authentication_copy_domains(auth : CFHTTPAuthentication) -> @CoreFoundation.CFArray = "objc2_CFHTTPAuthenticationCopyDomains"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationcopydomains(_:)
-pub fn cfhttp_authentication_copy_domains(
-  auth : CFHTTPAuthentication,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_authentication_copy_domains", b"CFHTTPAuthenticationCopyDomains",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_authentication_copy_domains(auth),
-  )
+pub fn cfhttp_authentication_copy_domains(auth : CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_authentication_copy_domains", b"CFHTTPAuthenticationCopyDomains")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_authentication_copy_domains(auth))
 }
 
 ///|
 #borrow(auth)
-extern "C" fn objc2_ffi_cfhttp_authentication_copy_method(
-  auth : CFHTTPAuthentication,
-) -> @CoreFoundation.CFString = "objc2_CFHTTPAuthenticationCopyMethod"
+extern "C" fn objc2_ffi_cfhttp_authentication_copy_method(auth : CFHTTPAuthentication) -> @CoreFoundation.CFString = "objc2_CFHTTPAuthenticationCopyMethod"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationcopymethod(_:)
-pub fn cfhttp_authentication_copy_method(
-  auth : CFHTTPAuthentication,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cfhttp_authentication_copy_method", b"CFHTTPAuthenticationCopyMethod",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_authentication_copy_method(auth),
-  )
+pub fn cfhttp_authentication_copy_method(auth : CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cfhttp_authentication_copy_method", b"CFHTTPAuthenticationCopyMethod")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfhttp_authentication_copy_method(auth))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationrequiresusernameandpassword(_:)
 #borrow(auth)
-pub extern "C" fn cfhttp_authentication_requires_user_name_and_password(
-  auth : CFHTTPAuthentication,
-) -> Bool = "objc2_CFHTTPAuthenticationRequiresUserNameAndPassword"
+pub extern "C" fn cfhttp_authentication_requires_user_name_and_password(auth : CFHTTPAuthentication) -> Bool = "objc2_CFHTTPAuthenticationRequiresUserNameAndPassword"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationrequiresaccountdomain(_:)
 #borrow(auth)
-pub extern "C" fn cfhttp_authentication_requires_account_domain(
-  auth : CFHTTPAuthentication,
-) -> Bool = "objc2_CFHTTPAuthenticationRequiresAccountDomain"
+pub extern "C" fn cfhttp_authentication_requires_account_domain(auth : CFHTTPAuthentication) -> Bool = "objc2_CFHTTPAuthenticationRequiresAccountDomain"
 
 ///|
 #borrow(alloc, read_stream, write_stream)
-extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_streams(
-  alloc : @CoreFoundation.CFAllocator,
-  read_stream : @CoreFoundation.CFReadStream,
-  write_stream : @CoreFoundation.CFWriteStream,
-) -> CFNetDiagnostic = "objc2_CFNetDiagnosticCreateWithStreams"
+extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_streams(alloc : @CoreFoundation.CFAllocator, read_stream : @CoreFoundation.CFReadStream, write_stream : @CoreFoundation.CFWriteStream) -> CFNetDiagnostic = "objc2_CFNetDiagnosticCreateWithStreams"
 
-///|
 /// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticcreatewithstreams(_:_:_:)
 #deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
-pub fn cf_net_diagnostic_create_with_streams(
-  allocator? : @CoreFoundation.CFAllocator,
-  read_stream : @CoreFoundation.CFReadStream?,
-  write_stream : @CoreFoundation.CFWriteStream?,
-) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_diagnostic_create_with_streams", b"CFNetDiagnosticCreateWithStreams",
-  )
+pub fn cf_net_diagnostic_create_with_streams(allocator? : @CoreFoundation.CFAllocator, read_stream : @CoreFoundation.CFReadStream?, write_stream : @CoreFoundation.CFWriteStream?) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_diagnostic_create_with_streams", b"CFNetDiagnosticCreateWithStreams")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -3264,53 +2270,32 @@ pub fn cf_net_diagnostic_create_with_streams(
     Some(v) => v
     None => @CoreFoundation.null_cfwritestream()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_diagnostic_create_with_streams(
-      objc2_allocator_raw, objc2_read_stream_raw, objc2_write_stream_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_net_diagnostic_create_with_streams(objc2_allocator_raw, objc2_read_stream_raw, objc2_write_stream_raw))
 }
 
 ///|
 #borrow(alloc, url)
-extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_url(
-  alloc : @CoreFoundation.CFAllocator,
-  url : @CoreFoundation.CFURL,
-) -> CFNetDiagnostic = "objc2_CFNetDiagnosticCreateWithURL"
+extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_url(alloc : @CoreFoundation.CFAllocator, url : @CoreFoundation.CFURL) -> CFNetDiagnostic = "objc2_CFNetDiagnosticCreateWithURL"
 
-///|
 /// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticcreatewithurl(_:_:)
 #deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
-pub fn cf_net_diagnostic_create_with_url(
-  alloc : @CoreFoundation.CFAllocator,
-  url : @CoreFoundation.CFURL,
-) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_net_diagnostic_create_with_url", b"CFNetDiagnosticCreateWithURL",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_diagnostic_create_with_url(alloc, url),
-  )
+pub fn cf_net_diagnostic_create_with_url(alloc : @CoreFoundation.CFAllocator, url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_net_diagnostic_create_with_url", b"CFNetDiagnosticCreateWithURL")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_net_diagnostic_create_with_url(alloc, url))
 }
 
 ///|
 #borrow(details, name)
-extern "C" fn objc2_cfp_cf_net_diagnostic_set_name(
-  details : CFNetDiagnostic,
-  name : @CoreFoundation.CFString,
-) -> Unit = "objc2_CFNetDiagnosticSetName"
+extern "C" fn objc2_cfp_cf_net_diagnostic_set_name(details : CFNetDiagnostic, name : @CoreFoundation.CFString) -> Unit = "objc2_CFNetDiagnosticSetName"
 
 ///|
 /// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticsetname(_:_:)
 #deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
-pub fn[S : @CoreFoundation.AsCFString] cf_net_diagnostic_set_name(
-  details : CFNetDiagnostic,
-  name : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cf_net_diagnostic_set_name(details : CFNetDiagnostic, name : S) -> Unit {
   let name = name.as_cfstring()
   objc2_cfp_cf_net_diagnostic_set_name(details, name)
 }
@@ -3321,9 +2306,7 @@ pub fn[S : @CoreFoundation.AsCFString] cf_net_diagnostic_set_name(
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticdiagnoseprobleminteractively(_:)
 #borrow(details)
 #deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
-pub extern "C" fn cf_net_diagnostic_diagnose_problem_interactively(
-  details : CFNetDiagnostic,
-) -> Int64 = "objc2_CFNetDiagnosticDiagnoseProblemInteractively"
+pub extern "C" fn cf_net_diagnostic_diagnose_problem_interactively(details : CFNetDiagnostic) -> Int64 = "objc2_CFNetDiagnosticDiagnoseProblemInteractively"
 
 ///|
 /// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
@@ -3331,14 +2314,11 @@ pub extern "C" fn cf_net_diagnostic_diagnose_problem_interactively(
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticcopynetworkstatuspassively(_:_:)
 #borrow(details)
 #deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
-pub extern "C" fn cf_net_diagnostic_copy_network_status_passively(
-  details : CFNetDiagnostic,
-) -> Int64 = "objc2_CFNetDiagnosticCopyNetworkStatusPassively"
+pub extern "C" fn cf_net_diagnostic_copy_network_status_passively(details : CFNetDiagnostic) -> Int64 = "objc2_CFNetDiagnosticCopyNetworkStatusPassively"
 
 ///|
 extern "C" fn objc2_ffi_cf_network_copy_system_proxy_settings() -> @CoreFoundation.CFDictionary = "objc2_CFNetworkCopySystemProxySettings"
 
-///|
 /// Returns a CFDictionary containing the current system internet proxy settings.
 ///
 /// Returns: Returns a dictionary containing key-value pairs that represent
@@ -3349,231 +2329,122 @@ extern "C" fn objc2_ffi_cf_network_copy_system_proxy_settings() -> @CoreFoundati
 ///   The caller is responsible for releasing the returned dictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkcopysystemproxysettings()
-pub fn cf_network_copy_system_proxy_settings() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFDictionary,
-]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_network_copy_system_proxy_settings", b"CFNetworkCopySystemProxySettings",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_network_copy_system_proxy_settings(),
-  )
+pub fn cf_network_copy_system_proxy_settings() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_network_copy_system_proxy_settings", b"CFNetworkCopySystemProxySettings")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_network_copy_system_proxy_settings())
 }
 
 ///|
 #borrow(url, proxy_settings)
-extern "C" fn objc2_ffi_cf_network_copy_proxies_for_url(
-  url : @CoreFoundation.CFURL,
-  proxy_settings : @CoreFoundation.CFDictionary,
-) -> @CoreFoundation.CFArray = "objc2_CFNetworkCopyProxiesForURL"
+extern "C" fn objc2_ffi_cf_network_copy_proxies_for_url(url : @CoreFoundation.CFURL, proxy_settings : @CoreFoundation.CFDictionary) -> @CoreFoundation.CFArray = "objc2_CFNetworkCopyProxiesForURL"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkcopyproxiesforurl(_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] cf_network_copy_proxies_for_url(
-  url : @CoreFoundation.CFURL,
-  proxy_settings : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] cf_network_copy_proxies_for_url(url : @CoreFoundation.CFURL, proxy_settings : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let proxy_settings = proxy_settings.as_cfdictionary()
-  @Objc2Runtime.require_symbol(
-    "cf_network_copy_proxies_for_url", b"CFNetworkCopyProxiesForURL",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_network_copy_proxies_for_url(url, proxy_settings),
-  )
+  @Objc2Runtime.require_symbol("cf_network_copy_proxies_for_url", b"CFNetworkCopyProxiesForURL")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_network_copy_proxies_for_url(url, proxy_settings))
 }
 
 ///|
 #borrow(proxy_auto_configuration_script, target_url)
-extern "C" fn objc2_ffi_cf_network_copy_proxies_for_auto_configuration_script(
-  proxy_auto_configuration_script : @CoreFoundation.CFString,
-  target_url : @CoreFoundation.CFURL,
-) -> @CoreFoundation.CFArray = "objc2_CFNetworkCopyProxiesForAutoConfigurationScript"
+extern "C" fn objc2_ffi_cf_network_copy_proxies_for_auto_configuration_script(proxy_auto_configuration_script : @CoreFoundation.CFString, target_url : @CoreFoundation.CFURL) -> @CoreFoundation.CFArray = "objc2_CFNetworkCopyProxiesForAutoConfigurationScript"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkcopyproxiesforautoconfigurationscript(_:_:_:)
-fn objc2_ce_cf_network_copy_proxies_for_auto_configuration_script(
-  proxy_auto_configuration_script : @CoreFoundation.CFString,
-  target_url : @CoreFoundation.CFURL,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_network_copy_proxies_for_auto_configuration_script(
-      proxy_auto_configuration_script, target_url,
-    ),
-  )
+fn objc2_ce_cf_network_copy_proxies_for_auto_configuration_script(proxy_auto_configuration_script : @CoreFoundation.CFString, target_url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_network_copy_proxies_for_auto_configuration_script(proxy_auto_configuration_script, target_url))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkcopyproxiesforautoconfigurationscript(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString] cf_network_copy_proxies_for_auto_configuration_script(
-  proxy_auto_configuration_script : S,
-  target_url : @CoreFoundation.CFURL,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] cf_network_copy_proxies_for_auto_configuration_script(proxy_auto_configuration_script : S, target_url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let proxy_auto_configuration_script = proxy_auto_configuration_script.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cf_network_copy_proxies_for_auto_configuration_script", b"CFNetworkCopyProxiesForAutoConfigurationScript",
-  )
-  let objc2_v = objc2_ce_cf_network_copy_proxies_for_auto_configuration_script(
-    proxy_auto_configuration_script, target_url,
-  )
+  @Objc2Runtime.require_symbol("cf_network_copy_proxies_for_auto_configuration_script", b"CFNetworkCopyProxiesForAutoConfigurationScript")
+  let objc2_v = objc2_ce_cf_network_copy_proxies_for_auto_configuration_script(proxy_auto_configuration_script, target_url)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(proxy_auto_configuration_script, target_url, cb, client_context)
-extern "C" fn objc2_ffi_cf_network_execute_proxy_auto_configuration_script(
-  proxy_auto_configuration_script : @CoreFoundation.CFString,
-  target_url : @CoreFoundation.CFURL,
-  cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> @CoreFoundation.CFRunLoopSource = "objc2_CFNetworkExecuteProxyAutoConfigurationScript"
+extern "C" fn objc2_ffi_cf_network_execute_proxy_auto_configuration_script(proxy_auto_configuration_script : @CoreFoundation.CFString, target_url : @CoreFoundation.CFURL, cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> @CoreFoundation.CFRunLoopSource = "objc2_CFNetworkExecuteProxyAutoConfigurationScript"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkexecuteproxyautoconfigurationscript(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cf_network_execute_proxy_auto_configuration_script(
-  proxy_auto_configuration_script : S,
-  target_url : @CoreFoundation.CFURL,
-  cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] cf_network_execute_proxy_auto_configuration_script(proxy_auto_configuration_script : S, target_url : @CoreFoundation.CFURL, cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
   let proxy_auto_configuration_script = proxy_auto_configuration_script.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cf_network_execute_proxy_auto_configuration_script", b"CFNetworkExecuteProxyAutoConfigurationScript",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_network_execute_proxy_auto_configuration_script(
-      proxy_auto_configuration_script, target_url, cb, client_context,
-    ),
-  )
+  @Objc2Runtime.require_symbol("cf_network_execute_proxy_auto_configuration_script", b"CFNetworkExecuteProxyAutoConfigurationScript")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_network_execute_proxy_auto_configuration_script(proxy_auto_configuration_script, target_url, cb, client_context))
 }
 
 ///|
 #borrow(proxy_auto_config_url, target_url, cb, client_context)
-extern "C" fn objc2_ffi_cf_network_execute_proxy_auto_configuration_url(
-  proxy_auto_config_url : @CoreFoundation.CFURL,
-  target_url : @CoreFoundation.CFURL,
-  cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> @CoreFoundation.CFRunLoopSource = "objc2_CFNetworkExecuteProxyAutoConfigurationURL"
+extern "C" fn objc2_ffi_cf_network_execute_proxy_auto_configuration_url(proxy_auto_config_url : @CoreFoundation.CFURL, target_url : @CoreFoundation.CFURL, cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> @CoreFoundation.CFRunLoopSource = "objc2_CFNetworkExecuteProxyAutoConfigurationURL"
 
-///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkexecuteproxyautoconfigurationurl(_:_:_:_:)
-pub fn cf_network_execute_proxy_auto_configuration_url(
-  proxy_auto_config_url : @CoreFoundation.CFURL,
-  target_url : @CoreFoundation.CFURL,
-  cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cf_network_execute_proxy_auto_configuration_url", b"CFNetworkExecuteProxyAutoConfigurationURL",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_network_execute_proxy_auto_configuration_url(
-      proxy_auto_config_url, target_url, cb, client_context,
-    ),
-  )
+pub fn cf_network_execute_proxy_auto_configuration_url(proxy_auto_config_url : @CoreFoundation.CFURL, target_url : @CoreFoundation.CFURL, cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cf_network_execute_proxy_auto_configuration_url", b"CFNetworkExecuteProxyAutoConfigurationURL")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_network_execute_proxy_auto_configuration_url(proxy_auto_config_url, target_url, cb, client_context))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcferrordomaincfnetwork
 pub fn k_cf_error_domain_cf_network() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFErrorDomainCFNetwork").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFErrorDomainCFNetwork").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcferrordomainwinsock
 pub fn k_cf_error_domain_win_sock() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFErrorDomainWinSock").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFErrorDomainWinSock").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfurlerrorfailingurlerrorkey
 pub fn k_cfurl_error_failing_url_error_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFURLErrorFailingURLErrorKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFURLErrorFailingURLErrorKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfurlerrorfailingurlstringerrorkey
 pub fn k_cfurl_error_failing_url_string_error_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFURLErrorFailingURLStringErrorKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFURLErrorFailingURLStringErrorKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfgetaddrinfofailurekey
 pub fn k_cf_get_addr_info_failure_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFGetAddrInfoFailureKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFGetAddrInfoFailureKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfsocksstatuscodekey
 pub fn k_cfsocks_status_code_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFSOCKSStatusCodeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFSOCKSStatusCodeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfsocksversionkey
 pub fn k_cfsocks_version_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFSOCKSVersionKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFSOCKSVersionKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfsocksnegotiationmethodkey
 pub fn k_cfsocks_negotiation_method_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFSOCKSNegotiationMethodKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFSOCKSNegotiationMethodKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfdnsservicefailurekey
 pub fn k_cfdns_service_failure_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFDNSServiceFailureKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFDNSServiceFailureKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfftpstatuscodekey
 pub fn k_cfftp_status_code_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFFTPStatusCodeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFFTPStatusCodeKey").as_ptr()))
 }
 
 ///|
@@ -3585,10 +2456,7 @@ pub fn k_cf_stream_error_domain_net_db() -> Int32 {
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamerrordomainsystemconfiguration
 pub fn k_cf_stream_error_domain_system_configuration() -> Int32 {
-  @Objc2Runtime.symbol_int(
-    b"kCFStreamErrorDomainSystemConfiguration",
-    'i'.to_int(),
-  ).to_int()
+  @Objc2Runtime.symbol_int(b"kCFStreamErrorDomainSystemConfiguration", 'i'.to_int()).to_int()
 }
 
 ///|
@@ -3606,221 +2474,133 @@ pub fn k_cf_stream_error_domain_net_services() -> Int32 {
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertysslcontext
 pub fn k_cf_stream_property_ssl_context() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertySSLContext").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertySSLContext").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertysslpeertrust
 pub fn k_cf_stream_property_ssl_peer_trust() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertySSLPeerTrust").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertySSLPeerTrust").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamsslvalidatescertificatechain
 pub fn k_cf_stream_ssl_validates_certificate_chain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamSSLValidatesCertificateChain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamSSLValidatesCertificateChain").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertysslsettings
 pub fn k_cf_stream_property_ssl_settings() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertySSLSettings").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertySSLSettings").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamssllevel
 pub fn k_cf_stream_ssl_level() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamSSLLevel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamSSLLevel").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamsslpeername
 pub fn k_cf_stream_ssl_peer_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamSSLPeerName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamSSLPeerName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamsslcertificates
 pub fn k_cf_stream_ssl_certificates() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamSSLCertificates").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamSSLCertificates").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamsslisserver
 pub fn k_cf_stream_ssl_is_server() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamSSLIsServer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamSSLIsServer").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamnetworkservicetype
 pub fn k_cf_stream_network_service_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamnetworkservicetypevideo
 pub fn k_cf_stream_network_service_type_video() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeVideo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeVideo").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamnetworkservicetypevoice
 pub fn k_cf_stream_network_service_type_voice() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeVoice").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeVoice").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamnetworkservicetypebackground
 pub fn k_cf_stream_network_service_type_background() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeBackground").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeBackground").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamnetworkservicetyperesponsivedata
 pub fn k_cf_stream_network_service_type_responsive_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeResponsiveData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeResponsiveData").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamnetworkservicetypecallsignaling
 pub fn k_cf_stream_network_service_type_call_signaling() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeCallSignaling").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeCallSignaling").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamnetworkservicetypeavstreaming
 pub fn k_cf_stream_network_service_type_av_streaming() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeAVStreaming").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeAVStreaming").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamnetworkservicetyperesponsiveav
 pub fn k_cf_stream_network_service_type_responsive_av() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeResponsiveAV").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeResponsiveAV").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamnetworkservicetypevoip
 pub fn k_cf_stream_network_service_type_vo_ip() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeVoIP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamNetworkServiceTypeVoIP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertynocellular
 pub fn k_cf_stream_property_no_cellular() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyNoCellular").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyNoCellular").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyconnectioniscellular
 pub fn k_cf_stream_property_connection_is_cellular() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyConnectionIsCellular").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyConnectionIsCellular").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyallowexpensivenetworkaccess
 pub fn k_cf_stream_property_allow_expensive_network_access() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyAllowExpensiveNetworkAccess").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyAllowExpensiveNetworkAccess").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyconnectionisexpensive
 pub fn k_cf_stream_property_connection_is_expensive() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyConnectionIsExpensive").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyConnectionIsExpensive").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyallowconstrainednetworkaccess
 pub fn k_cf_stream_property_allow_constrained_network_access() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyAllowConstrainedNetworkAccess").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyAllowConstrainedNetworkAccess").as_ptr()))
 }
 
 ///|
@@ -3832,83 +2612,49 @@ pub fn k_cf_stream_error_domain_win_sock() -> Int64 {
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyproxylocalbypass
 pub fn k_cf_stream_property_proxy_local_bypass() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyProxyLocalBypass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyProxyLocalBypass").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertysocketremotehost
 pub fn k_cf_stream_property_socket_remote_host() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketRemoteHost").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketRemoteHost").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertysocketremotenetservice
 pub fn k_cf_stream_property_socket_remote_net_service() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketRemoteNetService").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketRemoteNetService").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertysocketextendedbackgroundidlemode
 pub fn k_cf_stream_property_socket_extended_background_idle_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCFStreamPropertySocketExtendedBackgroundIdleMode",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketExtendedBackgroundIdleMode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertysslpeercertificates
 pub fn k_cf_stream_property_ssl_peer_certificates() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertySSLPeerCertificates").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertySSLPeerCertificates").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamsslallowsexpiredcertificates
 pub fn k_cf_stream_ssl_allows_expired_certificates() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamSSLAllowsExpiredCertificates").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamSSLAllowsExpiredCertificates").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamsslallowsexpiredroots
 pub fn k_cf_stream_ssl_allows_expired_roots() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamSSLAllowsExpiredRoots").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamSSLAllowsExpiredRoots").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreamsslallowsanyroot
 pub fn k_cf_stream_ssl_allows_any_root() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamSSLAllowsAnyRoot").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamSSLAllowsAnyRoot").as_ptr()))
 }
 
 ///|
@@ -3920,313 +2666,187 @@ pub fn k_cf_stream_error_domain_ftp() -> Int32 {
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpusername
 pub fn k_cf_stream_property_ftp_user_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPUserName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPUserName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftppassword
 pub fn k_cf_stream_property_ftp_password() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPPassword").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPPassword").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpusepassivemode
 pub fn k_cf_stream_property_ftp_use_passive_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPUsePassiveMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPUsePassiveMode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpresourcesize
 pub fn k_cf_stream_property_ftp_resource_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPResourceSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPResourceSize").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpfetchresourceinfo
 pub fn k_cf_stream_property_ftp_fetch_resource_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPFetchResourceInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPFetchResourceInfo").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpfiletransferoffset
 pub fn k_cf_stream_property_ftp_file_transfer_offset() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPFileTransferOffset").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPFileTransferOffset").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpattemptpersistentconnection
 pub fn k_cf_stream_property_ftp_attempt_persistent_connection() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCFStreamPropertyFTPAttemptPersistentConnection",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPAttemptPersistentConnection").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpproxy
 pub fn k_cf_stream_property_ftp_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxy").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpproxyhost
 pub fn k_cf_stream_property_ftp_proxy_host() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxyHost").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxyHost").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpproxyport
 pub fn k_cf_stream_property_ftp_proxy_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxyPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxyPort").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpproxyuser
 pub fn k_cf_stream_property_ftp_proxy_user() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxyUser").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxyUser").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyftpproxypassword
 pub fn k_cf_stream_property_ftp_proxy_password() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxyPassword").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyFTPProxyPassword").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfftpresourcemode
 pub fn k_cfftp_resource_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFFTPResourceMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFFTPResourceMode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfftpresourcename
 pub fn k_cfftp_resource_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFFTPResourceName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFFTPResourceName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfftpresourceowner
 pub fn k_cfftp_resource_owner() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFFTPResourceOwner").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFFTPResourceOwner").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfftpresourcegroup
 pub fn k_cfftp_resource_group() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFFTPResourceGroup").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFFTPResourceGroup").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfftpresourcelink
 pub fn k_cfftp_resource_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFFTPResourceLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFFTPResourceLink").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfftpresourcesize
 pub fn k_cfftp_resource_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFFTPResourceSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFFTPResourceSize").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfftpresourcetype
 pub fn k_cfftp_resource_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFFTPResourceType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFFTPResourceType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfftpresourcemoddate
 pub fn k_cfftp_resource_mod_date() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFFTPResourceModDate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFFTPResourceModDate").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpversion1_0
 pub fn k_cfhttp_version1_0() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPVersion1_0").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPVersion1_0").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpversion1_1
 pub fn k_cfhttp_version1_1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPVersion1_1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPVersion1_1").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpversion2_0
 pub fn k_cfhttp_version2_0() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPVersion2_0").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPVersion2_0").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpversion3_0
 pub fn k_cfhttp_version3_0() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPVersion3_0").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPVersion3_0").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationschemebasic
 pub fn k_cfhttp_authentication_scheme_basic() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeBasic").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeBasic").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationschemedigest
 pub fn k_cfhttp_authentication_scheme_digest() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeDigest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeDigest").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationschementlm
 pub fn k_cfhttp_authentication_scheme_ntlm() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeNTLM").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeNTLM").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationschemekerberos
 pub fn k_cfhttp_authentication_scheme_kerberos() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeKerberos").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeKerberos").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationschemenegotiate
 pub fn k_cfhttp_authentication_scheme_negotiate() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeNegotiate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeNegotiate").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationschemenegotiate2
 pub fn k_cfhttp_authentication_scheme_negotiate2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeNegotiate2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeNegotiate2").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationschemexmobilemeauthtoken
 pub fn k_cfhttp_authentication_scheme_x_mobile_me_auth_token() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeXMobileMeAuthToken").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationSchemeXMobileMeAuthToken").as_ptr()))
 }
 
 ///|
@@ -4238,620 +2858,378 @@ pub fn k_cf_stream_error_domain_http() -> Int32 {
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpresponseheader
 pub fn k_cf_stream_property_http_response_header() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPResponseHeader").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPResponseHeader").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpfinalurl
 pub fn k_cf_stream_property_http_final_url() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPFinalURL").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPFinalURL").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpfinalrequest
 pub fn k_cf_stream_property_http_final_request() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPFinalRequest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPFinalRequest").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpproxy
 pub fn k_cf_stream_property_http_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPProxy").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpproxyhost
 pub fn k_cf_stream_property_http_proxy_host() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPProxyHost").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPProxyHost").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpproxyport
 pub fn k_cf_stream_property_http_proxy_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPProxyPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPProxyPort").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpsproxyhost
 pub fn k_cf_stream_property_https_proxy_host() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPSProxyHost").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPSProxyHost").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpsproxyport
 pub fn k_cf_stream_property_https_proxy_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPSProxyPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPSProxyPort").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpshouldautoredirect
 pub fn k_cf_stream_property_http_should_autoredirect() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPShouldAutoredirect").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPShouldAutoredirect").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttpattemptpersistentconnection
 pub fn k_cf_stream_property_http_attempt_persistent_connection() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCFStreamPropertyHTTPAttemptPersistentConnection",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPAttemptPersistentConnection").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfstreampropertyhttprequestbyteswrittencount
 pub fn k_cf_stream_property_http_request_bytes_written_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPRequestBytesWrittenCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFStreamPropertyHTTPRequestBytesWrittenCount").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationusername
 pub fn k_cfhttp_authentication_username() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationUsername").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationUsername").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationpassword
 pub fn k_cfhttp_authentication_password() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationPassword").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationPassword").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfhttpauthenticationaccountdomain
 pub fn k_cfhttp_authentication_account_domain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationAccountDomain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHTTPAuthenticationAccountDomain").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxytypekey
 pub fn k_cf_proxy_type_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyTypeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyTypeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxyhostnamekey
 pub fn k_cf_proxy_host_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyHostNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyHostNameKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxyportnumberkey
 pub fn k_cf_proxy_port_number_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyPortNumberKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyPortNumberKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxyautoconfigurationurlkey
 pub fn k_cf_proxy_auto_configuration_url_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyAutoConfigurationURLKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyAutoConfigurationURLKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxyautoconfigurationjavascriptkey
 pub fn k_cf_proxy_auto_configuration_java_script_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyAutoConfigurationJavaScriptKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyAutoConfigurationJavaScriptKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxyusernamekey
 pub fn k_cf_proxy_username_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyUsernameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyUsernameKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxypasswordkey
 pub fn k_cf_proxy_password_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyPasswordKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyPasswordKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxytypenone
 pub fn k_cf_proxy_type_none() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyTypeNone").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyTypeNone").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxytypehttp
 pub fn k_cf_proxy_type_http() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyTypeHTTP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyTypeHTTP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxytypehttps
 pub fn k_cf_proxy_type_https() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyTypeHTTPS").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyTypeHTTPS").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxytypesocks
 pub fn k_cf_proxy_type_socks() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyTypeSOCKS").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyTypeSOCKS").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxytypeftp
 pub fn k_cf_proxy_type_ftp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyTypeFTP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyTypeFTP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxytypeautoconfigurationurl
 pub fn k_cf_proxy_type_auto_configuration_url() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyTypeAutoConfigurationURL").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyTypeAutoConfigurationURL").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxytypeautoconfigurationjavascript
 pub fn k_cf_proxy_type_auto_configuration_java_script() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyTypeAutoConfigurationJavaScript").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyTypeAutoConfigurationJavaScript").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfproxyautoconfigurationhttpresponsekey
 pub fn k_cf_proxy_auto_configuration_http_response_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFProxyAutoConfigurationHTTPResponseKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFProxyAutoConfigurationHTTPResponseKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesexceptionslist
 pub fn k_cf_network_proxies_exceptions_list() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesExceptionsList").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesExceptionsList").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesexcludesimplehostnames
 pub fn k_cf_network_proxies_exclude_simple_hostnames() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesExcludeSimpleHostnames").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesExcludeSimpleHostnames").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesftpenable
 pub fn k_cf_network_proxies_ftp_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesFTPEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesFTPEnable").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesftppassive
 pub fn k_cf_network_proxies_ftp_passive() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesFTPPassive").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesFTPPassive").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesftpport
 pub fn k_cf_network_proxies_ftp_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesFTPPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesFTPPort").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesftpproxy
 pub fn k_cf_network_proxies_ftp_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesFTPProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesFTPProxy").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesgopherenable
 pub fn k_cf_network_proxies_gopher_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesGopherEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesGopherEnable").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesgopherport
 pub fn k_cf_network_proxies_gopher_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesGopherPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesGopherPort").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesgopherproxy
 pub fn k_cf_network_proxies_gopher_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesGopherProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesGopherProxy").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxieshttpenable
 pub fn k_cf_network_proxies_http_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPEnable").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxieshttpport
 pub fn k_cf_network_proxies_http_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPPort").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxieshttpproxy
 pub fn k_cf_network_proxies_http_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPProxy").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxieshttpsenable
 pub fn k_cf_network_proxies_https_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPSEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPSEnable").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxieshttpsport
 pub fn k_cf_network_proxies_https_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPSPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPSPort").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxieshttpsproxy
 pub fn k_cf_network_proxies_https_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPSProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesHTTPSProxy").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesrtspenable
 pub fn k_cf_network_proxies_rtsp_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesRTSPEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesRTSPEnable").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesrtspport
 pub fn k_cf_network_proxies_rtsp_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesRTSPPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesRTSPPort").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesrtspproxy
 pub fn k_cf_network_proxies_rtsp_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesRTSPProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesRTSPProxy").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiessocksenable
 pub fn k_cf_network_proxies_socks_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesSOCKSEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesSOCKSEnable").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiessocksport
 pub fn k_cf_network_proxies_socks_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesSOCKSPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesSOCKSPort").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiessocksproxy
 pub fn k_cf_network_proxies_socks_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesSOCKSProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesSOCKSProxy").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesproxyautoconfigenable
 pub fn k_cf_network_proxies_proxy_auto_config_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesProxyAutoConfigEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesProxyAutoConfigEnable").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesproxyautoconfigurlstring
 pub fn k_cf_network_proxies_proxy_auto_config_url_string() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesProxyAutoConfigURLString").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesProxyAutoConfigURLString").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesproxyautoconfigjavascript
 pub fn k_cf_network_proxies_proxy_auto_config_java_script() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesProxyAutoConfigJavaScript").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesProxyAutoConfigJavaScript").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcfnetworkproxiesproxyautodiscoveryenable
 pub fn k_cf_network_proxies_proxy_auto_discovery_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFNetworkProxiesProxyAutoDiscoveryEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFNetworkProxiesProxyAutoDiscoveryEnable").as_ptr()))
 }
 
 ///|
 /// Method form of `cf_host_start_info_resolution`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhoststartinforesolution(_:_:_:)
-pub fn CFHost::start_info_resolution(
-  self : CFHost,
-  info : CFHostInfoType,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn CFHost::start_info_resolution(self : CFHost, info : CFHostInfoType) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   cf_host_start_info_resolution(self, info)
 }
 
 ///|
 /// Method form of `cf_host_get_addressing`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostgetaddressing(_:_:)
-pub fn CFHost::addressing(
-  self : CFHost,
-) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError {
+pub fn CFHost::addressing(self : CFHost) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError {
   cf_host_get_addressing(self)
 }
 
 ///|
 /// Method form of `cf_host_get_names`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostgetnames(_:_:)
-pub fn CFHost::names(
-  self : CFHost,
-) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError {
+pub fn CFHost::names(self : CFHost) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError {
   cf_host_get_names(self)
 }
 
 ///|
 /// Method form of `cf_host_get_reachability`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostgetreachability(_:_:)
-pub fn CFHost::reachability(
-  self : CFHost,
-) -> (@CoreFoundation.CFData, Bool) raise @Objc2Runtime.CocoaError {
+pub fn CFHost::reachability(self : CFHost) -> (@CoreFoundation.CFData, Bool) raise @Objc2Runtime.CocoaError {
   cf_host_get_reachability(self)
 }
 
 ///|
 /// Method form of `cf_host_cancel_info_resolution`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostcancelinforesolution(_:_:)
-pub fn CFHost::cancel_info_resolution(
-  self : CFHost,
-  info : CFHostInfoType,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn CFHost::cancel_info_resolution(self : CFHost, info : CFHostInfoType) -> Unit raise @Objc2Runtime.CocoaError {
   cf_host_cancel_info_resolution(self, info)
 }
 
 ///|
 /// Method form of `cf_host_set_client`.
-pub fn CFHost::set_client(
-  self : CFHost,
-  client_cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> Bool {
+pub fn CFHost::set_client(self : CFHost, client_cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> Bool {
   cf_host_set_client(self, client_cb, client_context)
 }
 
 ///|
 /// Method form of `cf_host_schedule_with_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] CFHost::schedule_with_run_loop(
-  self : CFHost,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CFHost::schedule_with_run_loop(self : CFHost, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   cf_host_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `cf_host_unschedule_from_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] CFHost::unschedule_from_run_loop(
-  self : CFHost,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CFHost::unschedule_from_run_loop(self : CFHost, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   cf_host_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
@@ -4877,20 +3255,14 @@ pub fn CFNetService::name(self : CFNetService) -> @CoreFoundation.CFString {
 ///|
 /// Method form of `cf_net_service_register_with_options`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceregisterwithoptions(_:_:_:)
-pub fn CFNetService::register_with_options(
-  self : CFNetService,
-  options : UInt64,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn CFNetService::register_with_options(self : CFNetService, options : UInt64) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   cf_net_service_register_with_options(self, options)
 }
 
 ///|
 /// Method form of `cf_net_service_resolve_with_timeout`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceresolvewithtimeout(_:_:_:)
-pub fn CFNetService::resolve_with_timeout(
-  self : CFNetService,
-  timeout : Double,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn CFNetService::resolve_with_timeout(self : CFNetService, timeout : Double) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   cf_net_service_resolve_with_timeout(self, timeout)
 }
 
@@ -4903,9 +3275,7 @@ pub fn CFNetService::cancel(self : CFNetService) -> Unit {
 ///|
 /// Method form of `cf_net_service_get_target_host`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegettargethost(_:)
-pub fn CFNetService::target_host(
-  self : CFNetService,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn CFNetService::target_host(self : CFNetService) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   cf_net_service_get_target_host(self)
 }
 
@@ -4918,59 +3288,40 @@ pub fn CFNetService::port_number(self : CFNetService) -> Int32 {
 ///|
 /// Method form of `cf_net_service_get_addressing`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegetaddressing(_:)
-pub fn CFNetService::addressing(
-  self : CFNetService,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+pub fn CFNetService::addressing(self : CFNetService) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
   cf_net_service_get_addressing(self)
 }
 
 ///|
 /// Method form of `cf_net_service_get_txt_data`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicegettxtdata(_:)
-pub fn CFNetService::txt_data(
-  self : CFNetService,
-) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError {
+pub fn CFNetService::txt_data(self : CFNetService) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError {
   cf_net_service_get_txt_data(self)
 }
 
 ///|
 /// Method form of `cf_net_service_set_txt_data`.
-pub fn[S : @CoreFoundation.AsCFData] CFNetService::set_txt_data(
-  self : CFNetService,
-  txt_record : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFData] CFNetService::set_txt_data(self : CFNetService, txt_record : S) -> Bool {
   let txt_record = txt_record.as_cfdata()
   cf_net_service_set_txt_data(self, txt_record)
 }
 
 ///|
 /// Method form of `cf_net_service_set_client`.
-pub fn CFNetService::set_client(
-  self : CFNetService,
-  client_cb : @Objc2Runtime.Ptr,
-  client_context : @Objc2Runtime.Ptr,
-) -> Bool {
+pub fn CFNetService::set_client(self : CFNetService, client_cb : @Objc2Runtime.Ptr, client_context : @Objc2Runtime.Ptr) -> Bool {
   cf_net_service_set_client(self, client_cb, client_context)
 }
 
 ///|
 /// Method form of `cf_net_service_schedule_with_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] CFNetService::schedule_with_run_loop(
-  self : CFNetService,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CFNetService::schedule_with_run_loop(self : CFNetService, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   cf_net_service_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `cf_net_service_unschedule_from_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] CFNetService::unschedule_from_run_loop(
-  self : CFNetService,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CFNetService::unschedule_from_run_loop(self : CFNetService, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   cf_net_service_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
@@ -4984,40 +3335,27 @@ pub fn CFNetServiceMonitor::invalidate(self : CFNetServiceMonitor) -> Unit {
 ///|
 /// Method form of `cf_net_service_monitor_start`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorstart(_:_:_:)
-pub fn CFNetServiceMonitor::start(
-  self : CFNetServiceMonitor,
-  record_type : CFNetServiceMonitorType,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn CFNetServiceMonitor::start(self : CFNetServiceMonitor, record_type : CFNetServiceMonitorType) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   cf_net_service_monitor_start(self, record_type)
 }
 
 ///|
 /// Method form of `cf_net_service_monitor_stop`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorstop(_:_:)
-pub fn CFNetServiceMonitor::stop(
-  self : CFNetServiceMonitor,
-) -> (Int64, Int32) raise @Objc2Runtime.CocoaError {
+pub fn CFNetServiceMonitor::stop(self : CFNetServiceMonitor) -> (Int64, Int32) raise @Objc2Runtime.CocoaError {
   cf_net_service_monitor_stop(self)
 }
 
 ///|
 /// Method form of `cf_net_service_monitor_schedule_with_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] CFNetServiceMonitor::schedule_with_run_loop(
-  self : CFNetServiceMonitor,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CFNetServiceMonitor::schedule_with_run_loop(self : CFNetServiceMonitor, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   cf_net_service_monitor_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `cf_net_service_monitor_unschedule_from_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] CFNetServiceMonitor::unschedule_from_run_loop(
-  self : CFNetServiceMonitor,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CFNetServiceMonitor::unschedule_from_run_loop(self : CFNetServiceMonitor, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   cf_net_service_monitor_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
@@ -5031,21 +3369,14 @@ pub fn CFNetServiceBrowser::invalidate(self : CFNetServiceBrowser) -> Unit {
 ///|
 /// Method form of `cf_net_service_browser_search_for_domains`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowsersearchfordomains(_:_:_:)
-pub fn CFNetServiceBrowser::search_for_domains(
-  self : CFNetServiceBrowser,
-  registration_domains : Bool,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn CFNetServiceBrowser::search_for_domains(self : CFNetServiceBrowser, registration_domains : Bool) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   cf_net_service_browser_search_for_domains(self, registration_domains)
 }
 
 ///|
 /// Method form of `cf_net_service_browser_search_for_services`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowsersearchforservices(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CFNetServiceBrowser::search_for_services(
-  self : CFNetServiceBrowser,
-  domain : S,
-  service_type : S2,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CFNetServiceBrowser::search_for_services(self : CFNetServiceBrowser, domain : S, service_type : S2) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let service_type = service_type.as_cfstring()
   cf_net_service_browser_search_for_services(self, domain, service_type)
@@ -5054,30 +3385,20 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CFNetSer
 ///|
 /// Method form of `cf_net_service_browser_stop_search`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowserstopsearch(_:_:)
-pub fn CFNetServiceBrowser::stop_search(
-  self : CFNetServiceBrowser,
-) -> (Int64, Int32) raise @Objc2Runtime.CocoaError {
+pub fn CFNetServiceBrowser::stop_search(self : CFNetServiceBrowser) -> (Int64, Int32) raise @Objc2Runtime.CocoaError {
   cf_net_service_browser_stop_search(self)
 }
 
 ///|
 /// Method form of `cf_net_service_browser_schedule_with_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] CFNetServiceBrowser::schedule_with_run_loop(
-  self : CFNetServiceBrowser,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CFNetServiceBrowser::schedule_with_run_loop(self : CFNetServiceBrowser, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   cf_net_service_browser_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `cf_net_service_browser_unschedule_from_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] CFNetServiceBrowser::unschedule_from_run_loop(
-  self : CFNetServiceBrowser,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CFNetServiceBrowser::unschedule_from_run_loop(self : CFNetServiceBrowser, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   cf_net_service_browser_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
@@ -5087,9 +3408,7 @@ pub fn[S : @CoreFoundation.AsCFString] CFNetServiceBrowser::unschedule_from_run_
 /// Deprecated on macOS 10.4; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceregister
-pub fn CFNetService::register(
-  self : CFNetService,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn CFNetService::register(self : CFNetService) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   cf_net_service_register(self)
 }
 
@@ -5098,9 +3417,7 @@ pub fn CFNetService::register(
 /// Deprecated on macOS 10.4; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceresolve
-pub fn CFNetService::resolve(
-  self : CFNetService,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn CFNetService::resolve(self : CFNetService) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   cf_net_service_resolve(self)
 }
 
@@ -5113,27 +3430,20 @@ pub fn CFHTTPMessage::is_request(self : CFHTTPMessage) -> Bool {
 ///|
 /// Method form of `cfhttp_message_copy_version`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyversion(_:)
-pub fn CFHTTPMessage::copy_version(
-  self : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPMessage::copy_version(self : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   cfhttp_message_copy_version(self)
 }
 
 ///|
 /// Method form of `cfhttp_message_copy_body`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopybody(_:)
-pub fn CFHTTPMessage::copy_body(
-  self : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPMessage::copy_body(self : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   cfhttp_message_copy_body(self)
 }
 
 ///|
 /// Method form of `cfhttp_message_set_body`.
-pub fn[S : @CoreFoundation.AsCFData] CFHTTPMessage::set_body(
-  self : CFHTTPMessage,
-  body_data : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFData] CFHTTPMessage::set_body(self : CFHTTPMessage, body_data : S) -> Unit {
   let body_data = body_data.as_cfdata()
   cfhttp_message_set_body(self, body_data)
 }
@@ -5141,10 +3451,7 @@ pub fn[S : @CoreFoundation.AsCFData] CFHTTPMessage::set_body(
 ///|
 /// Method form of `cfhttp_message_copy_header_field_value`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyheaderfieldvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CFHTTPMessage::copy_header_field_value(
-  self : CFHTTPMessage,
-  header_field : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] CFHTTPMessage::copy_header_field_value(self : CFHTTPMessage, header_field : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let header_field = header_field.as_cfstring()
   cfhttp_message_copy_header_field_value(self, header_field)
 }
@@ -5152,31 +3459,21 @@ pub fn[S : @CoreFoundation.AsCFString] CFHTTPMessage::copy_header_field_value(
 ///|
 /// Method form of `cfhttp_message_copy_all_header_fields`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyallheaderfields(_:)
-pub fn CFHTTPMessage::copy_all_header_fields(
-  self : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPMessage::copy_all_header_fields(self : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   cfhttp_message_copy_all_header_fields(self)
 }
 
 ///|
 /// Method form of `cfhttp_message_set_header_field_value`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagesetheaderfieldvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CFHTTPMessage::set_header_field_value(
-  self : CFHTTPMessage,
-  header_field : S,
-  value : @CoreFoundation.CFString?,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] CFHTTPMessage::set_header_field_value(self : CFHTTPMessage, header_field : S, value : @CoreFoundation.CFString?) -> Unit raise @Objc2Runtime.CocoaError {
   let header_field = header_field.as_cfstring()
   cfhttp_message_set_header_field_value(self, header_field, value)
 }
 
 ///|
 /// Method form of `cfhttp_message_append_bytes`.
-pub fn CFHTTPMessage::append_bytes(
-  self : CFHTTPMessage,
-  new_bytes : Bytes,
-  num_bytes : Int64,
-) -> Bool {
+pub fn CFHTTPMessage::append_bytes(self : CFHTTPMessage, new_bytes : Bytes, num_bytes : Int64) -> Bool {
   cfhttp_message_append_bytes(self, new_bytes, num_bytes)
 }
 
@@ -5189,47 +3486,31 @@ pub fn CFHTTPMessage::is_header_complete(self : CFHTTPMessage) -> Bool {
 ///|
 /// Method form of `cfhttp_message_copy_serialized_message`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyserializedmessage(_:)
-pub fn CFHTTPMessage::copy_serialized_message(
-  self : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPMessage::copy_serialized_message(self : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   cfhttp_message_copy_serialized_message(self)
 }
 
 ///|
 /// Method form of `cfhttp_message_copy_request_url`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyrequesturl(_:)
-pub fn CFHTTPMessage::copy_request_url(
-  self : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPMessage::copy_request_url(self : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
   cfhttp_message_copy_request_url(self)
 }
 
 ///|
 /// Method form of `cfhttp_message_copy_request_method`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyrequestmethod(_:)
-pub fn CFHTTPMessage::copy_request_method(
-  self : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPMessage::copy_request_method(self : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   cfhttp_message_copy_request_method(self)
 }
 
 ///|
 /// Method form of `cfhttp_message_add_authentication`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessageaddauthentication(_:_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CFHTTPMessage::add_authentication(
-  self : CFHTTPMessage,
-  authentication_failure_response : CFHTTPMessage?,
-  username : S,
-  password : S2,
-  authentication_scheme : @CoreFoundation.CFString?,
-  for_proxy : Bool,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CFHTTPMessage::add_authentication(self : CFHTTPMessage, authentication_failure_response : CFHTTPMessage?, username : S, password : S2, authentication_scheme : @CoreFoundation.CFString?, for_proxy : Bool) -> Bool raise @Objc2Runtime.CocoaError {
   let username = username.as_cfstring()
   let password = password.as_cfstring()
-  cfhttp_message_add_authentication(
-    self, authentication_failure_response, username, password, authentication_scheme,
-    for_proxy,
-  )
+  cfhttp_message_add_authentication(self, authentication_failure_response, username, password, authentication_scheme, for_proxy)
 }
 
 ///|
@@ -5241,58 +3522,40 @@ pub fn CFHTTPMessage::response_status_code(self : CFHTTPMessage) -> Int64 {
 ///|
 /// Method form of `cfhttp_message_copy_response_status_line`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecopyresponsestatusline(_:)
-pub fn CFHTTPMessage::copy_response_status_line(
-  self : CFHTTPMessage,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPMessage::copy_response_status_line(self : CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   cfhttp_message_copy_response_status_line(self)
 }
 
 ///|
 /// Method form of `cfhttp_authentication_is_valid`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationisvalid(_:_:)
-pub fn CFHTTPAuthentication::is_valid(
-  self : CFHTTPAuthentication,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPAuthentication::is_valid(self : CFHTTPAuthentication) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   cfhttp_authentication_is_valid(self)
 }
 
 ///|
 /// Method form of `cfhttp_authentication_applies_to_request`.
-pub fn CFHTTPAuthentication::applies_to_request(
-  self : CFHTTPAuthentication,
-  request : CFHTTPMessage,
-) -> Bool {
+pub fn CFHTTPAuthentication::applies_to_request(self : CFHTTPAuthentication, request : CFHTTPMessage) -> Bool {
   cfhttp_authentication_applies_to_request(self, request)
 }
 
 ///|
 /// Method form of `cfhttp_authentication_requires_ordered_requests`.
-pub fn CFHTTPAuthentication::requires_ordered_requests(
-  self : CFHTTPAuthentication,
-) -> Bool {
+pub fn CFHTTPAuthentication::requires_ordered_requests(self : CFHTTPAuthentication) -> Bool {
   cfhttp_authentication_requires_ordered_requests(self)
 }
 
 ///|
 /// Method form of `cfhttp_message_apply_credentials`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessageapplycredentials(_:_:_:_:_:)
-pub fn CFHTTPMessage::apply_credentials(
-  self : CFHTTPMessage,
-  auth : CFHTTPAuthentication,
-  username : @CoreFoundation.CFString?,
-  password : @CoreFoundation.CFString?,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPMessage::apply_credentials(self : CFHTTPMessage, auth : CFHTTPAuthentication, username : @CoreFoundation.CFString?, password : @CoreFoundation.CFString?) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   cfhttp_message_apply_credentials(self, auth, username, password)
 }
 
 ///|
 /// Method form of `cfhttp_message_apply_credential_dictionary`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessageapplycredentialdictionary(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] CFHTTPMessage::apply_credential_dictionary(
-  self : CFHTTPMessage,
-  auth : CFHTTPAuthentication,
-  dict : S,
-) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] CFHTTPMessage::apply_credential_dictionary(self : CFHTTPMessage, auth : CFHTTPAuthentication, dict : S) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError {
   let dict = dict.as_cfdictionary()
   cfhttp_message_apply_credential_dictionary(self, auth, dict)
 }
@@ -5300,69 +3563,52 @@ pub fn[S : @CoreFoundation.AsCFDictionary] CFHTTPMessage::apply_credential_dicti
 ///|
 /// Method form of `cfhttp_authentication_copy_realm`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationcopyrealm(_:)
-pub fn CFHTTPAuthentication::copy_realm(
-  self : CFHTTPAuthentication,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPAuthentication::copy_realm(self : CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   cfhttp_authentication_copy_realm(self)
 }
 
 ///|
 /// Method form of `cfhttp_authentication_copy_domains`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationcopydomains(_:)
-pub fn CFHTTPAuthentication::copy_domains(
-  self : CFHTTPAuthentication,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPAuthentication::copy_domains(self : CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   cfhttp_authentication_copy_domains(self)
 }
 
 ///|
 /// Method form of `cfhttp_authentication_copy_method`.
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationcopymethod(_:)
-pub fn CFHTTPAuthentication::copy_method(
-  self : CFHTTPAuthentication,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn CFHTTPAuthentication::copy_method(self : CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   cfhttp_authentication_copy_method(self)
 }
 
 ///|
 /// Method form of `cfhttp_authentication_requires_user_name_and_password`.
-pub fn CFHTTPAuthentication::requires_user_name_and_password(
-  self : CFHTTPAuthentication,
-) -> Bool {
+pub fn CFHTTPAuthentication::requires_user_name_and_password(self : CFHTTPAuthentication) -> Bool {
   cfhttp_authentication_requires_user_name_and_password(self)
 }
 
 ///|
 /// Method form of `cfhttp_authentication_requires_account_domain`.
-pub fn CFHTTPAuthentication::requires_account_domain(
-  self : CFHTTPAuthentication,
-) -> Bool {
+pub fn CFHTTPAuthentication::requires_account_domain(self : CFHTTPAuthentication) -> Bool {
   cfhttp_authentication_requires_account_domain(self)
 }
 
 ///|
 /// Method form of `cf_net_diagnostic_set_name`.
-pub fn[S : @CoreFoundation.AsCFString] CFNetDiagnostic::set_name(
-  self : CFNetDiagnostic,
-  name : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CFNetDiagnostic::set_name(self : CFNetDiagnostic, name : S) -> Unit {
   let name = name.as_cfstring()
   cf_net_diagnostic_set_name(self, name)
 }
 
 ///|
 /// Method form of `cf_net_diagnostic_diagnose_problem_interactively`.
-pub fn CFNetDiagnostic::diagnose_problem_interactively(
-  self : CFNetDiagnostic,
-) -> Int64 {
+pub fn CFNetDiagnostic::diagnose_problem_interactively(self : CFNetDiagnostic) -> Int64 {
   cf_net_diagnostic_diagnose_problem_interactively(self)
 }
 
 ///|
 /// Method form of `cf_net_diagnostic_copy_network_status_passively`.
-pub fn CFNetDiagnostic::copy_network_status_passively(
-  self : CFNetDiagnostic,
-) -> Int64 {
+pub fn CFNetDiagnostic::copy_network_status_passively(self : CFNetDiagnostic) -> Int64 {
   cf_net_diagnostic_copy_network_status_passively(self)
 }
 
@@ -5753,17 +3999,13 @@ pub fn cf_network_copy_proxies_for_url_available() -> Bool {
 ///|
 /// Whether `cf_network_copy_proxies_for_auto_configuration_script` is available on the running OS.
 pub fn cf_network_copy_proxies_for_auto_configuration_script_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"CFNetworkCopyProxiesForAutoConfigurationScript",
-  )
+  @Objc2Runtime.symbol_available(b"CFNetworkCopyProxiesForAutoConfigurationScript")
 }
 
 ///|
 /// Whether `cf_network_execute_proxy_auto_configuration_script` is available on the running OS.
 pub fn cf_network_execute_proxy_auto_configuration_script_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"CFNetworkExecuteProxyAutoConfigurationScript",
-  )
+  @Objc2Runtime.symbol_available(b"CFNetworkExecuteProxyAutoConfigurationScript")
 }
 
 ///|

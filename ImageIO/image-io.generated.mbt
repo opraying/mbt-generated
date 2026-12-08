@@ -2,298 +2,195 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 /// C enum `CGImageMetadataType`. Cases are `CGImageMetadataType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CGImageMetadataType(Int32)
+pub(all) struct CGImageMetadataType(Int)
 
-///|
 pub extend CGImageMetadataType with Eq::{equal, not_equal}
 
-///|
 pub extend CGImageMetadataType with Hash::{hash, hash_combine}
 
-///|
-pub extend CGImageMetadataType with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CGImageMetadataType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CGImageMetadataType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CGImageMetadataType with fn output(self, logger) {
+pub impl Show for CGImageMetadataType with output(self, logger) {
   logger.write_string("CGImageMetadataType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CGImageMetadataType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImageMetadataType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CGImageMetadataType with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImageMetadataType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CGImageMetadataType with from_raw(raw) {
   CGImageMetadataType(raw.to_int())
 }
 
-///|
 pub extend CGImageMetadataType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CGImageMetadataErrors`. Cases are `CGImageMetadataErrors::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CGImageMetadataErrors(Int32)
+pub(all) struct CGImageMetadataErrors(Int)
 
-///|
 pub extend CGImageMetadataErrors with Eq::{equal, not_equal}
 
-///|
 pub extend CGImageMetadataErrors with Hash::{hash, hash_combine}
 
-///|
-pub extend CGImageMetadataErrors with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CGImageMetadataErrors with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CGImageMetadataErrors with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CGImageMetadataErrors with fn output(self, logger) {
+pub impl Show for CGImageMetadataErrors with output(self, logger) {
   logger.write_string("CGImageMetadataErrors(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CGImageMetadataErrors with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImageMetadataErrors with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CGImageMetadataErrors with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImageMetadataErrors with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CGImageMetadataErrors with from_raw(raw) {
   CGImageMetadataErrors(raw.to_int())
 }
 
-///|
 pub extend CGImageMetadataErrors with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CGImageSourceStatus`. Cases are `CGImageSourceStatus::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CGImageSourceStatus(Int32)
+pub(all) struct CGImageSourceStatus(Int)
 
-///|
 pub extend CGImageSourceStatus with Eq::{equal, not_equal}
 
-///|
 pub extend CGImageSourceStatus with Hash::{hash, hash_combine}
 
-///|
-pub extend CGImageSourceStatus with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CGImageSourceStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CGImageSourceStatus with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CGImageSourceStatus with fn output(self, logger) {
+pub impl Show for CGImageSourceStatus with output(self, logger) {
   logger.write_string("CGImageSourceStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CGImageSourceStatus with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImageSourceStatus with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CGImageSourceStatus with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImageSourceStatus with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CGImageSourceStatus with from_raw(raw) {
   CGImageSourceStatus(raw.to_int())
 }
 
-///|
 pub extend CGImageSourceStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CGImagePropertyOrientation`. Cases are `CGImagePropertyOrientation::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CGImagePropertyOrientation(UInt32)
+pub(all) struct CGImagePropertyOrientation(UInt)
 
-///|
 pub extend CGImagePropertyOrientation with Eq::{equal, not_equal}
 
-///|
 pub extend CGImagePropertyOrientation with Hash::{hash, hash_combine}
 
-///|
-pub extend CGImagePropertyOrientation with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CGImagePropertyOrientation with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CGImagePropertyOrientation with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CGImagePropertyOrientation with fn output(self, logger) {
+pub impl Show for CGImagePropertyOrientation with output(self, logger) {
   logger.write_string("CGImagePropertyOrientation(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CGImagePropertyOrientation with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImagePropertyOrientation with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CGImagePropertyOrientation with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImagePropertyOrientation with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for CGImagePropertyOrientation with from_raw(raw) {
   CGImagePropertyOrientation(raw.to_int().reinterpret_as_uint())
 }
 
-///|
-pub extend CGImagePropertyOrientation with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend CGImagePropertyOrientation with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CGImagePropertyTGACompression`. Cases are `CGImagePropertyTGACompression::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CGImagePropertyTGACompression(UInt32)
+pub(all) struct CGImagePropertyTGACompression(UInt)
 
-///|
 pub extend CGImagePropertyTGACompression with Eq::{equal, not_equal}
 
-///|
 pub extend CGImagePropertyTGACompression with Hash::{hash, hash_combine}
 
-///|
-pub extend CGImagePropertyTGACompression with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CGImagePropertyTGACompression with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CGImagePropertyTGACompression with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CGImagePropertyTGACompression with fn output(self, logger) {
+pub impl Show for CGImagePropertyTGACompression with output(self, logger) {
   logger.write_string("CGImagePropertyTGACompression(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CGImagePropertyTGACompression with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImagePropertyTGACompression with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for CGImagePropertyTGACompression with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImagePropertyTGACompression with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for CGImagePropertyTGACompression with from_raw(raw) {
   CGImagePropertyTGACompression(raw.to_int().reinterpret_as_uint())
 }
 
-///|
-pub extend CGImagePropertyTGACompression with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend CGImagePropertyTGACompression with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CGImageAnimationStatus`. Cases are `CGImageAnimationStatus::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CGImageAnimationStatus(Int32)
+pub(all) struct CGImageAnimationStatus(Int)
 
-///|
 pub extend CGImageAnimationStatus with Eq::{equal, not_equal}
 
-///|
 pub extend CGImageAnimationStatus with Hash::{hash, hash_combine}
 
-///|
-pub extend CGImageAnimationStatus with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CGImageAnimationStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CGImageAnimationStatus with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CGImageAnimationStatus with fn output(self, logger) {
+pub impl Show for CGImageAnimationStatus with output(self, logger) {
   logger.write_string("CGImageAnimationStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CGImageAnimationStatus with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImageAnimationStatus with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CGImageAnimationStatus with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CGImageAnimationStatus with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CGImageAnimationStatus with from_raw(raw) {
   CGImageAnimationStatus(raw.to_int())
 }
 
-///|
 pub extend CGImageAnimationStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -332,9 +229,8 @@ pub fn CGImageMetadataType::invalid() -> CGImageMetadataType {
   CGImageMetadataType(kCGImageMetadataTypeInvalid)
 }
 
-///|
 /// Raw value of `CGImageMetadataType::invalid()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataTypeInvalid : Int32 = -1
+pub let kCGImageMetadataTypeInvalid : Int = -1
 
 ///|
 /// The default type for new tags.
@@ -346,9 +242,8 @@ pub fn CGImageMetadataType::default() -> CGImageMetadataType {
   CGImageMetadataType(kCGImageMetadataTypeDefault)
 }
 
-///|
 /// Raw value of `CGImageMetadataType::default()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataTypeDefault : Int32 = 0
+pub let kCGImageMetadataTypeDefault : Int = 0
 
 ///|
 /// A string value.
@@ -360,9 +255,8 @@ pub fn CGImageMetadataType::string() -> CGImageMetadataType {
   CGImageMetadataType(kCGImageMetadataTypeString)
 }
 
-///|
 /// Raw value of `CGImageMetadataType::string()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataTypeString : Int32 = 1
+pub let kCGImageMetadataTypeString : Int = 1
 
 ///|
 /// An array that doesn't preserve the order of items.
@@ -374,9 +268,8 @@ pub fn CGImageMetadataType::array_unordered() -> CGImageMetadataType {
   CGImageMetadataType(kCGImageMetadataTypeArrayUnordered)
 }
 
-///|
 /// Raw value of `CGImageMetadataType::array_unordered()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataTypeArrayUnordered : Int32 = 2
+pub let kCGImageMetadataTypeArrayUnordered : Int = 2
 
 ///|
 /// An array that preserves the order of items.
@@ -388,9 +281,8 @@ pub fn CGImageMetadataType::array_ordered() -> CGImageMetadataType {
   CGImageMetadataType(kCGImageMetadataTypeArrayOrdered)
 }
 
-///|
 /// Raw value of `CGImageMetadataType::array_ordered()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataTypeArrayOrdered : Int32 = 3
+pub let kCGImageMetadataTypeArrayOrdered : Int = 3
 
 ///|
 /// An ordered array, in which all elements are alternates for the same value.
@@ -402,9 +294,8 @@ pub fn CGImageMetadataType::alternate_array() -> CGImageMetadataType {
   CGImageMetadataType(kCGImageMetadataTypeAlternateArray)
 }
 
-///|
 /// Raw value of `CGImageMetadataType::alternate_array()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataTypeAlternateArray : Int32 = 4
+pub let kCGImageMetadataTypeAlternateArray : Int = 4
 
 ///|
 /// An alternate array, in which all elements are localized strings for the same value.
@@ -416,9 +307,8 @@ pub fn CGImageMetadataType::alternate_text() -> CGImageMetadataType {
   CGImageMetadataType(kCGImageMetadataTypeAlternateText)
 }
 
-///|
 /// Raw value of `CGImageMetadataType::alternate_text()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataTypeAlternateText : Int32 = 5
+pub let kCGImageMetadataTypeAlternateText : Int = 5
 
 ///|
 /// A collection of keys and values.
@@ -430,9 +320,8 @@ pub fn CGImageMetadataType::structure() -> CGImageMetadataType {
   CGImageMetadataType(kCGImageMetadataTypeStructure)
 }
 
-///|
 /// Raw value of `CGImageMetadataType::structure()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataTypeStructure : Int32 = 6
+pub let kCGImageMetadataTypeStructure : Int = 6
 
 ///|
 /// An error that indicates an unknown condition occurred.
@@ -442,9 +331,8 @@ pub fn CGImageMetadataErrors::unknown() -> CGImageMetadataErrors {
   CGImageMetadataErrors(kCGImageMetadataErrorUnknown)
 }
 
-///|
 /// Raw value of `CGImageMetadataErrors::unknown()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataErrorUnknown : Int32 = 0
+pub let kCGImageMetadataErrorUnknown : Int = 0
 
 ///|
 /// An error that indicates the metadata was in an unsupported format.
@@ -454,9 +342,8 @@ pub fn CGImageMetadataErrors::unsupported_format() -> CGImageMetadataErrors {
   CGImageMetadataErrors(kCGImageMetadataErrorUnsupportedFormat)
 }
 
-///|
 /// Raw value of `CGImageMetadataErrors::unsupported_format()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataErrorUnsupportedFormat : Int32 = 1
+pub let kCGImageMetadataErrorUnsupportedFormat : Int = 1
 
 ///|
 /// An error that indicates a parameter was malformed or contained invalid data.
@@ -466,9 +353,8 @@ pub fn CGImageMetadataErrors::bad_argument() -> CGImageMetadataErrors {
   CGImageMetadataErrors(kCGImageMetadataErrorBadArgument)
 }
 
-///|
 /// Raw value of `CGImageMetadataErrors::bad_argument()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataErrorBadArgument : Int32 = 2
+pub let kCGImageMetadataErrorBadArgument : Int = 2
 
 ///|
 /// An error that indicates an attempt to save conflicting metadata values.
@@ -478,9 +364,8 @@ pub fn CGImageMetadataErrors::conflicting_arguments() -> CGImageMetadataErrors {
   CGImageMetadataErrors(kCGImageMetadataErrorConflictingArguments)
 }
 
-///|
 /// Raw value of `CGImageMetadataErrors::conflicting_arguments()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataErrorConflictingArguments : Int32 = 3
+pub let kCGImageMetadataErrorConflictingArguments : Int = 3
 
 ///|
 /// An error that indicates an attempt to register a namespace with a prefix that is different than the namespace's existing prefix.
@@ -490,9 +375,8 @@ pub fn CGImageMetadataErrors::prefix_conflict() -> CGImageMetadataErrors {
   CGImageMetadataErrors(kCGImageMetadataErrorPrefixConflict)
 }
 
-///|
 /// Raw value of `CGImageMetadataErrors::prefix_conflict()` (usable as a `match` pattern on `.0`).
-pub let kCGImageMetadataErrorPrefixConflict : Int32 = 4
+pub let kCGImageMetadataErrorPrefixConflict : Int = 4
 
 ///|
 /// The end of the file occurred unexpectedly.
@@ -502,9 +386,8 @@ pub fn CGImageSourceStatus::status_unexpected_eof() -> CGImageSourceStatus {
   CGImageSourceStatus(kCGImageStatusUnexpectedEOF)
 }
 
-///|
 /// Raw value of `CGImageSourceStatus::status_unexpected_eof()` (usable as a `match` pattern on `.0`).
-pub let kCGImageStatusUnexpectedEOF : Int32 = -5
+pub let kCGImageStatusUnexpectedEOF : Int = -5
 
 ///|
 /// The data is not valid.
@@ -514,9 +397,8 @@ pub fn CGImageSourceStatus::status_invalid_data() -> CGImageSourceStatus {
   CGImageSourceStatus(kCGImageStatusInvalidData)
 }
 
-///|
 /// Raw value of `CGImageSourceStatus::status_invalid_data()` (usable as a `match` pattern on `.0`).
-pub let kCGImageStatusInvalidData : Int32 = -4
+pub let kCGImageStatusInvalidData : Int = -4
 
 ///|
 /// The image is an unknown type.
@@ -526,9 +408,8 @@ pub fn CGImageSourceStatus::status_unknown_type() -> CGImageSourceStatus {
   CGImageSourceStatus(kCGImageStatusUnknownType)
 }
 
-///|
 /// Raw value of `CGImageSourceStatus::status_unknown_type()` (usable as a `match` pattern on `.0`).
-pub let kCGImageStatusUnknownType : Int32 = -3
+pub let kCGImageStatusUnknownType : Int = -3
 
 ///|
 /// The image source is reading the header.
@@ -538,9 +419,8 @@ pub fn CGImageSourceStatus::status_reading_header() -> CGImageSourceStatus {
   CGImageSourceStatus(kCGImageStatusReadingHeader)
 }
 
-///|
 /// Raw value of `CGImageSourceStatus::status_reading_header()` (usable as a `match` pattern on `.0`).
-pub let kCGImageStatusReadingHeader : Int32 = -2
+pub let kCGImageStatusReadingHeader : Int = -2
 
 ///|
 /// The operation is not complete
@@ -550,9 +430,8 @@ pub fn CGImageSourceStatus::status_incomplete() -> CGImageSourceStatus {
   CGImageSourceStatus(kCGImageStatusIncomplete)
 }
 
-///|
 /// Raw value of `CGImageSourceStatus::status_incomplete()` (usable as a `match` pattern on `.0`).
-pub let kCGImageStatusIncomplete : Int32 = -1
+pub let kCGImageStatusIncomplete : Int = -1
 
 ///|
 /// The operation is complete.
@@ -562,9 +441,8 @@ pub fn CGImageSourceStatus::status_complete() -> CGImageSourceStatus {
   CGImageSourceStatus(kCGImageStatusComplete)
 }
 
-///|
 /// Raw value of `CGImageSourceStatus::status_complete()` (usable as a `match` pattern on `.0`).
-pub let kCGImageStatusComplete : Int32 = 0
+pub let kCGImageStatusComplete : Int = 0
 
 ///|
 /// The encoded image data matches the image's intended display orientation.
@@ -580,9 +458,8 @@ pub fn CGImagePropertyOrientation::up() -> CGImagePropertyOrientation {
   CGImagePropertyOrientation(kCGImagePropertyOrientationUp)
 }
 
-///|
 /// Raw value of `CGImagePropertyOrientation::up()` (usable as a `match` pattern on `.0`).
-pub let kCGImagePropertyOrientationUp : UInt32 = 1U
+pub let kCGImagePropertyOrientationUp : UInt = 1U
 
 ///|
 /// The encoded image data is horizontally flipped from the image's intended display orientation.
@@ -598,9 +475,8 @@ pub fn CGImagePropertyOrientation::up_mirrored() -> CGImagePropertyOrientation {
   CGImagePropertyOrientation(kCGImagePropertyOrientationUpMirrored)
 }
 
-///|
 /// Raw value of `CGImagePropertyOrientation::up_mirrored()` (usable as a `match` pattern on `.0`).
-pub let kCGImagePropertyOrientationUpMirrored : UInt32 = 2U
+pub let kCGImagePropertyOrientationUpMirrored : UInt = 2U
 
 ///|
 /// The encoded image data is rotated 180° from the image's intended display orientation.
@@ -616,9 +492,8 @@ pub fn CGImagePropertyOrientation::down() -> CGImagePropertyOrientation {
   CGImagePropertyOrientation(kCGImagePropertyOrientationDown)
 }
 
-///|
 /// Raw value of `CGImagePropertyOrientation::down()` (usable as a `match` pattern on `.0`).
-pub let kCGImagePropertyOrientationDown : UInt32 = 3U
+pub let kCGImagePropertyOrientationDown : UInt = 3U
 
 ///|
 /// The encoded image data is vertically flipped from the image's intended display orientation.
@@ -634,9 +509,8 @@ pub fn CGImagePropertyOrientation::down_mirrored() -> CGImagePropertyOrientation
   CGImagePropertyOrientation(kCGImagePropertyOrientationDownMirrored)
 }
 
-///|
 /// Raw value of `CGImagePropertyOrientation::down_mirrored()` (usable as a `match` pattern on `.0`).
-pub let kCGImagePropertyOrientationDownMirrored : UInt32 = 4U
+pub let kCGImagePropertyOrientationDownMirrored : UInt = 4U
 
 ///|
 /// The encoded image data is horizontally flipped and rotated 90° counter-clockwise from the image's intended display orientation.
@@ -652,9 +526,8 @@ pub fn CGImagePropertyOrientation::left_mirrored() -> CGImagePropertyOrientation
   CGImagePropertyOrientation(kCGImagePropertyOrientationLeftMirrored)
 }
 
-///|
 /// Raw value of `CGImagePropertyOrientation::left_mirrored()` (usable as a `match` pattern on `.0`).
-pub let kCGImagePropertyOrientationLeftMirrored : UInt32 = 5U
+pub let kCGImagePropertyOrientationLeftMirrored : UInt = 5U
 
 ///|
 /// The encoded image data is rotated 90° counter-clockwise from the image's intended display orientation.
@@ -670,9 +543,8 @@ pub fn CGImagePropertyOrientation::right() -> CGImagePropertyOrientation {
   CGImagePropertyOrientation(kCGImagePropertyOrientationRight)
 }
 
-///|
 /// Raw value of `CGImagePropertyOrientation::right()` (usable as a `match` pattern on `.0`).
-pub let kCGImagePropertyOrientationRight : UInt32 = 6U
+pub let kCGImagePropertyOrientationRight : UInt = 6U
 
 ///|
 /// The encoded image data is horizontally flipped and rotated 90° clockwise from the image's intended display orientation.
@@ -688,9 +560,8 @@ pub fn CGImagePropertyOrientation::right_mirrored() -> CGImagePropertyOrientatio
   CGImagePropertyOrientation(kCGImagePropertyOrientationRightMirrored)
 }
 
-///|
 /// Raw value of `CGImagePropertyOrientation::right_mirrored()` (usable as a `match` pattern on `.0`).
-pub let kCGImagePropertyOrientationRightMirrored : UInt32 = 7U
+pub let kCGImagePropertyOrientationRightMirrored : UInt = 7U
 
 ///|
 /// The encoded image data is rotated 90° clockwise from the image's intended display orientation.
@@ -706,9 +577,8 @@ pub fn CGImagePropertyOrientation::left() -> CGImagePropertyOrientation {
   CGImagePropertyOrientation(kCGImagePropertyOrientationLeft)
 }
 
-///|
 /// Raw value of `CGImagePropertyOrientation::left()` (usable as a `match` pattern on `.0`).
-pub let kCGImagePropertyOrientationLeft : UInt32 = 8U
+pub let kCGImagePropertyOrientationLeft : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagepropertytgacompression/tgacompressionnone
@@ -716,9 +586,8 @@ pub fn CGImagePropertyTGACompression::tga_compression_none() -> CGImagePropertyT
   CGImagePropertyTGACompression(kCGImageTGACompressionNone)
 }
 
-///|
 /// Raw value of `CGImagePropertyTGACompression::tga_compression_none()` (usable as a `match` pattern on `.0`).
-pub let kCGImageTGACompressionNone : UInt32 = 0U
+pub let kCGImageTGACompressionNone : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagepropertytgacompression/tgacompressionrle
@@ -726,9 +595,8 @@ pub fn CGImagePropertyTGACompression::tga_compression_rle() -> CGImagePropertyTG
   CGImagePropertyTGACompression(kCGImageTGACompressionRLE)
 }
 
-///|
 /// Raw value of `CGImagePropertyTGACompression::tga_compression_rle()` (usable as a `match` pattern on `.0`).
-pub let kCGImageTGACompressionRLE : UInt32 = 1U
+pub let kCGImageTGACompressionRLE : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimageanimationstatus/parametererror
@@ -736,9 +604,8 @@ pub fn CGImageAnimationStatus::parameter_error() -> CGImageAnimationStatus {
   CGImageAnimationStatus(kCGImageAnimationStatus_ParameterError)
 }
 
-///|
 /// Raw value of `CGImageAnimationStatus::parameter_error()` (usable as a `match` pattern on `.0`).
-pub let kCGImageAnimationStatus_ParameterError : Int32 = -22140
+pub let kCGImageAnimationStatus_ParameterError : Int = -22140
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimageanimationstatus/corruptinputimage
@@ -746,9 +613,8 @@ pub fn CGImageAnimationStatus::corrupt_input_image() -> CGImageAnimationStatus {
   CGImageAnimationStatus(kCGImageAnimationStatus_CorruptInputImage)
 }
 
-///|
 /// Raw value of `CGImageAnimationStatus::corrupt_input_image()` (usable as a `match` pattern on `.0`).
-pub let kCGImageAnimationStatus_CorruptInputImage : Int32 = -22141
+pub let kCGImageAnimationStatus_CorruptInputImage : Int = -22141
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimageanimationstatus/unsupportedformat
@@ -756,9 +622,8 @@ pub fn CGImageAnimationStatus::unsupported_format() -> CGImageAnimationStatus {
   CGImageAnimationStatus(kCGImageAnimationStatus_UnsupportedFormat)
 }
 
-///|
 /// Raw value of `CGImageAnimationStatus::unsupported_format()` (usable as a `match` pattern on `.0`).
-pub let kCGImageAnimationStatus_UnsupportedFormat : Int32 = -22142
+pub let kCGImageAnimationStatus_UnsupportedFormat : Int = -22142
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimageanimationstatus/incompleteinputimage
@@ -766,9 +631,8 @@ pub fn CGImageAnimationStatus::incomplete_input_image() -> CGImageAnimationStatu
   CGImageAnimationStatus(kCGImageAnimationStatus_IncompleteInputImage)
 }
 
-///|
 /// Raw value of `CGImageAnimationStatus::incomplete_input_image()` (usable as a `match` pattern on `.0`).
-pub let kCGImageAnimationStatus_IncompleteInputImage : Int32 = -22143
+pub let kCGImageAnimationStatus_IncompleteInputImage : Int = -22143
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimageanimationstatus/allocationfailure
@@ -776,45 +640,37 @@ pub fn CGImageAnimationStatus::allocation_failure() -> CGImageAnimationStatus {
   CGImageAnimationStatus(kCGImageAnimationStatus_AllocationFailure)
 }
 
-///|
 /// Raw value of `CGImageAnimationStatus::allocation_failure()` (usable as a `match` pattern on `.0`).
-pub let kCGImageAnimationStatus_AllocationFailure : Int32 = -22144
+pub let kCGImageAnimationStatus_AllocationFailure : Int = -22144
 
 ///|
 extern "C" fn objc2_ffi_cg_image_metadata_get_type_id() -> Int64 = "CGImageMetadataGetTypeID"
 
-///|
 /// Returns the type identifier for metadata objects.
 ///
 /// - Returns: The type identifier for ``CGImageMetadata`` and ``CGMutableImageMetadata`` objects.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatagettypeid()
 pub fn cg_image_metadata_get_type_id() -> UInt64 {
-  objc2_ffi_cg_image_metadata_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_cg_image_metadata_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_cg_image_metadata_create_mutable() -> CGMutableImageMetadata = "CGImageMetadataCreateMutable"
 
-///|
 /// Creates an empty, mutable image metdata opaque type.
 ///
 /// - Returns: A ``CGMutableImageMetadata`` object that contains no metadata information, or `NULL` if an error occurs. You are responsible for releasing the returned object.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacreatemutable()
-pub fn cg_image_metadata_create_mutable() -> @Objc2Runtime.CFRetained[
-  CGMutableImageMetadata,
-]? {
+pub fn cg_image_metadata_create_mutable() -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_create_mutable())
 }
 
 ///|
 #borrow(metadata)
-extern "C" fn objc2_ffi_cg_image_metadata_create_mutable_copy(
-  metadata : CGImageMetadata,
-) -> CGMutableImageMetadata = "CGImageMetadataCreateMutableCopy"
+extern "C" fn objc2_ffi_cg_image_metadata_create_mutable_copy(metadata : CGImageMetadata) -> CGMutableImageMetadata = "CGImageMetadataCreateMutableCopy"
 
-///|
 /// Creates a deep, mutable copy of the specified metadata information.
 ///
 /// - Parameters:
@@ -825,38 +681,26 @@ extern "C" fn objc2_ffi_cg_image_metadata_create_mutable_copy(
 /// Typically, you call this function before modifying the metadata information for an image. Use it to create a copy of the image's existing metadata information, and then add or modify that metadata before saving it with the image.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacreatemutablecopy(_:)
-pub fn cg_image_metadata_create_mutable_copy(
-  metadata : CGImageMetadata,
-) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_create_mutable_copy(metadata),
-  )
+pub fn cg_image_metadata_create_mutable_copy(metadata : CGImageMetadata) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_create_mutable_copy(metadata))
 }
 
 ///|
 extern "C" fn objc2_ffi_cg_image_metadata_tag_get_type_id() -> Int64 = "CGImageMetadataTagGetTypeID"
 
-///|
 /// Returns the type identifier for the image metadata tag opaque type
 ///
 /// - Returns: The type identifier for the ``CGImageMetadataTag`` opaque type.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatataggettypeid()
 pub fn cg_image_metadata_tag_get_type_id() -> UInt64 {
-  objc2_ffi_cg_image_metadata_tag_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_cg_image_metadata_tag_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(xmlns, prefix, name, value)
-extern "C" fn objc2_ffi_cg_image_metadata_tag_create(
-  xmlns : @CoreFoundation.CFString,
-  prefix : @CoreFoundation.CFString,
-  name : @CoreFoundation.CFString,
-  type_ : Int32,
-  value : CFType,
-) -> CGImageMetadataTag = "CGImageMetadataTagCreate"
+extern "C" fn objc2_ffi_cg_image_metadata_tag_create(xmlns : @CoreFoundation.CFString, prefix : @CoreFoundation.CFString, name : @CoreFoundation.CFString, type_ : Int32, value : CFType) -> CGImageMetadataTag = "CGImageMetadataTagCreate"
 
-///|
 /// Creates a new image metadata tag, and fills it with the specified information.
 ///
 /// - Parameters:
@@ -871,17 +715,7 @@ extern "C" fn objc2_ffi_cg_image_metadata_tag_create(
 /// - Returns: A new ``CGImageMetadataTag`` type, or `NULL` if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcreate(_:_:_:_:_:)
-pub fn[
-  S : @CoreFoundation.AsCFString,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @Objc2Runtime.IsCFType,
-] cg_image_metadata_tag_create(
-  xmlns : S,
-  prefix : @CoreFoundation.CFString?,
-  name : S2,
-  type_ : CGImageMetadataType,
-  value : S3,
-) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @Objc2Runtime.IsCFType] cg_image_metadata_tag_create(xmlns : S, prefix : @CoreFoundation.CFString?, name : S2, type_ : CGImageMetadataType, value : S3) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
   let xmlns = xmlns.as_cfstring()
   let name = name.as_cfstring()
   let value = value.as_cftype()
@@ -889,24 +723,13 @@ pub fn[
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_tag_create(
-      xmlns,
-      objc2_prefix_raw,
-      name,
-      @Objc2Runtime.enum_to_i32(type_),
-      value,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_tag_create(xmlns, objc2_prefix_raw, name, @Objc2Runtime.enum_to_i32(type_), value))
 }
 
 ///|
 #borrow(tag)
-extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_namespace(
-  tag : CGImageMetadataTag,
-) -> @CoreFoundation.CFString = "CGImageMetadataTagCopyNamespace"
+extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_namespace(tag : CGImageMetadataTag) -> @CoreFoundation.CFString = "CGImageMetadataTagCopyNamespace"
 
-///|
 /// Returns an immutable copy of the tag's XMP namespace.
 ///
 /// - Parameters:
@@ -917,21 +740,14 @@ extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_namespace(
 /// By convention, namespaces end with either a `/` or `#` character. For example, EXIF metadata uses the namespace `http://ns.adobe.com/exif/1.0/`. Custom namespaces must be a valid XML namespace.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopynamespace(_:)
-pub fn cg_image_metadata_tag_copy_namespace(
-  tag : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_tag_copy_namespace(tag),
-  )
+pub fn cg_image_metadata_tag_copy_namespace(tag : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_tag_copy_namespace(tag))
 }
 
 ///|
 #borrow(tag)
-extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_prefix(
-  tag : CGImageMetadataTag,
-) -> @CoreFoundation.CFString = "CGImageMetadataTagCopyPrefix"
+extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_prefix(tag : CGImageMetadataTag) -> @CoreFoundation.CFString = "CGImageMetadataTagCopyPrefix"
 
-///|
 /// Returns an immutable copy of the tag's prefix.
 ///
 /// - Parameters:
@@ -940,21 +756,14 @@ extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_prefix(
 /// - Returns: An immutable string that contains the tag's prefix. For example, EXIF metadata uses the prefix `exif`. You are responsible for releasing this string.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopyprefix(_:)
-pub fn cg_image_metadata_tag_copy_prefix(
-  tag : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_tag_copy_prefix(tag),
-  )
+pub fn cg_image_metadata_tag_copy_prefix(tag : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_tag_copy_prefix(tag))
 }
 
 ///|
 #borrow(tag)
-extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_name(
-  tag : CGImageMetadataTag,
-) -> @CoreFoundation.CFString = "CGImageMetadataTagCopyName"
+extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_name(tag : CGImageMetadataTag) -> @CoreFoundation.CFString = "CGImageMetadataTagCopyName"
 
-///|
 /// Returns an immutable copy of the tag's name.
 ///
 /// - Parameters:
@@ -963,21 +772,14 @@ extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_name(
 /// - Returns: A string that contains the tag's name. You are responsible for releasing this string.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopyname(_:)
-pub fn cg_image_metadata_tag_copy_name(
-  tag : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_tag_copy_name(tag),
-  )
+pub fn cg_image_metadata_tag_copy_name(tag : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_tag_copy_name(tag))
 }
 
 ///|
 #borrow(tag)
-extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_value(
-  tag : CGImageMetadataTag,
-) -> CFType = "CGImageMetadataTagCopyValue"
+extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_value(tag : CGImageMetadataTag) -> CFType = "CGImageMetadataTagCopyValue"
 
-///|
 /// Returns a shallow copy of the tag's value, which is suitable only for reading.
 ///
 /// - Parameters:
@@ -988,21 +790,14 @@ extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_value(
 /// Use this method to obtain the value when you want to use or display that value elsewhere. Any changes you make to the returned value don't change the contents of the metadata tag. To change the value, call ``CGImageMetadataSetValueWithPath(_:_:_:_:)`` or ``CGImageMetadataSetTagWithPath(_:_:_:_:)`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopyvalue(_:)
-pub fn cg_image_metadata_tag_copy_value(
-  tag : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[CFType]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_tag_copy_value(tag),
-  )
+pub fn cg_image_metadata_tag_copy_value(tag : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[CFType]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_tag_copy_value(tag))
 }
 
 ///|
 #borrow(tag)
-extern "C" fn objc2_ffi_cg_image_metadata_tag_get_type(
-  tag : CGImageMetadataTag,
-) -> Int32 = "CGImageMetadataTagGetType"
+extern "C" fn objc2_ffi_cg_image_metadata_tag_get_type(tag : CGImageMetadataTag) -> Int32 = "CGImageMetadataTagGetType"
 
-///|
 /// Returns the type of the metadata tag's value.
 ///
 /// - Parameters:
@@ -1013,21 +808,14 @@ extern "C" fn objc2_ffi_cg_image_metadata_tag_get_type(
 /// To get the value itself, call ``CGImageMetadataTagCopyValue(_:)``. Metadata tags store string, number, and Boolean values using the ``CGImageMetadataType/string`` type.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatataggettype(_:)
-pub fn cg_image_metadata_tag_get_type(
-  tag : CGImageMetadataTag,
-) -> CGImageMetadataType {
-  (
-    @Objc2Runtime.enum_from_i32(objc2_ffi_cg_image_metadata_tag_get_type(tag)) :
-    CGImageMetadataType)
+pub fn cg_image_metadata_tag_get_type(tag : CGImageMetadataTag) -> CGImageMetadataType {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_cg_image_metadata_tag_get_type(tag)) : CGImageMetadataType)
 }
 
 ///|
 #borrow(tag)
-extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_qualifiers(
-  tag : CGImageMetadataTag,
-) -> @CoreFoundation.CFArray = "CGImageMetadataTagCopyQualifiers"
+extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_qualifiers(tag : CGImageMetadataTag) -> @CoreFoundation.CFArray = "CGImageMetadataTagCopyQualifiers"
 
-///|
 /// Returns a shallow copy of the metadata tags that act as qualifiers for the current tag.
 ///
 /// - Parameters:
@@ -1038,21 +826,14 @@ extern "C" fn objc2_ffi_cg_image_metadata_tag_copy_qualifiers(
 /// XMP allows a metadata tag to contain supplemental tags that act as qualifiers on the content. For example, the `xml:lang` qualifier provides alternate text entries for the current tag. Each qualifier is a ``CGImageMetadataTag`` with its own namespace, prefix, name, and value.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopyqualifiers(_:)
-pub fn cg_image_metadata_tag_copy_qualifiers(
-  tag : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_tag_copy_qualifiers(tag),
-  )
+pub fn cg_image_metadata_tag_copy_qualifiers(tag : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_tag_copy_qualifiers(tag))
 }
 
 ///|
 #borrow(metadata)
-extern "C" fn objc2_ffi_cg_image_metadata_copy_tags(
-  metadata : CGImageMetadata,
-) -> @CoreFoundation.CFArray = "CGImageMetadataCopyTags"
+extern "C" fn objc2_ffi_cg_image_metadata_copy_tags(metadata : CGImageMetadata) -> @CoreFoundation.CFArray = "CGImageMetadataCopyTags"
 
-///|
 /// Returns an array of root-level metadata tags from the specified metadata object.
 ///
 /// - Parameters:
@@ -1061,23 +842,14 @@ extern "C" fn objc2_ffi_cg_image_metadata_copy_tags(
 /// - Returns: An array that contains a shallow copy of all root-level ``CGImageMetadataTag`` objects. This array contains only the root-level tags. It doesn't contain any nested tags.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacopytags(_:)
-pub fn cg_image_metadata_copy_tags(
-  metadata : CGImageMetadata,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_copy_tags(metadata),
-  )
+pub fn cg_image_metadata_copy_tags(metadata : CGImageMetadata) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_copy_tags(metadata))
 }
 
 ///|
 #borrow(metadata, parent, path)
-extern "C" fn objc2_ffi_cg_image_metadata_copy_tag_with_path(
-  metadata : CGImageMetadata,
-  parent : CGImageMetadataTag,
-  path : @CoreFoundation.CFString,
-) -> CGImageMetadataTag = "CGImageMetadataCopyTagWithPath"
+extern "C" fn objc2_ffi_cg_image_metadata_copy_tag_with_path(metadata : CGImageMetadata, parent : CGImageMetadataTag, path : @CoreFoundation.CFString) -> CGImageMetadataTag = "CGImageMetadataCopyTagWithPath"
 
-///|
 /// Searches for a specific metadata tag within a metadata collection.
 ///
 /// - Parameters:
@@ -1098,32 +870,19 @@ extern "C" fn objc2_ffi_cg_image_metadata_copy_tag_with_path(
 /// If a tag contains a custom prefix that is not already present in the metadata object, call ``CGImageMetadataRegisterNamespaceForPrefix(_:_:_:_:)`` to register that prefix before you search for it with this function.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacopytagwithpath(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_copy_tag_with_path(
-  metadata : CGImageMetadata,
-  parent : CGImageMetadataTag?,
-  path : S,
-) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
+pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_copy_tag_with_path(metadata : CGImageMetadata, parent : CGImageMetadataTag?, path : S) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
   let path = path.as_cfstring()
   let objc2_parent_raw = match parent {
     Some(v) => v
     None => null_cgimagemetadatatag()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_copy_tag_with_path(
-      metadata, objc2_parent_raw, path,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_copy_tag_with_path(metadata, objc2_parent_raw, path))
 }
 
 ///|
 #borrow(metadata, parent, path)
-extern "C" fn objc2_ffi_cg_image_metadata_copy_string_value_with_path(
-  metadata : CGImageMetadata,
-  parent : CGImageMetadataTag,
-  path : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "CGImageMetadataCopyStringValueWithPath"
+extern "C" fn objc2_ffi_cg_image_metadata_copy_string_value_with_path(metadata : CGImageMetadata, parent : CGImageMetadataTag, path : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "CGImageMetadataCopyStringValueWithPath"
 
-///|
 /// Searches the metadata for the specified tag, and returns its string value if it exists.
 ///
 /// - Parameters:
@@ -1142,21 +901,13 @@ extern "C" fn objc2_ffi_cg_image_metadata_copy_string_value_with_path(
 /// The XMP type of the property at the specified path must be ``CGImageMetadataType/string`` or ``CGImageMetadataType/alternateText``. If the property contains alternate text, this function returns the element with the `x-default` language qualifier.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacopystringvaluewithpath(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_copy_string_value_with_path(
-  metadata : CGImageMetadata,
-  parent : CGImageMetadataTag?,
-  path : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_copy_string_value_with_path(metadata : CGImageMetadata, parent : CGImageMetadataTag?, path : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   let path = path.as_cfstring()
   let objc2_parent_raw = match parent {
     Some(v) => v
     None => null_cgimagemetadatatag()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_copy_string_value_with_path(
-      metadata, objc2_parent_raw, path,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_copy_string_value_with_path(metadata, objc2_parent_raw, path))
 }
 
 ///|
@@ -1178,38 +929,22 @@ pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_copy_string_value_with_
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadataregisternamespaceforprefix(_:_:_:_:)
 #borrow(metadata, xmlns, prefix)
-extern "C" fn objc2_ce_cg_image_metadata_register_namespace_for_prefix(
-  metadata : CGMutableImageMetadata,
-  xmlns : @CoreFoundation.CFString,
-  prefix : @CoreFoundation.CFString,
-) -> Bool = "objc2_CGImageMetadataRegisterNamespaceForPrefix"
+extern "C" fn objc2_ce_cg_image_metadata_register_namespace_for_prefix(metadata : CGMutableImageMetadata, xmlns : @CoreFoundation.CFString, prefix : @CoreFoundation.CFString) -> Bool = "objc2_CGImageMetadataRegisterNamespaceForPrefix"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cg_image_metadata_register_namespace_for_prefix(
-  metadata : CGMutableImageMetadata,
-  xmlns : S,
-  prefix : S2,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cg_image_metadata_register_namespace_for_prefix(metadata : CGMutableImageMetadata, xmlns : S, prefix : S2) -> Bool raise @Objc2Runtime.CocoaError {
   let xmlns = xmlns.as_cfstring()
   let prefix = prefix.as_cfstring()
-  let objc2_v = objc2_ce_cg_image_metadata_register_namespace_for_prefix(
-    metadata, xmlns, prefix,
-  )
+  let objc2_v = objc2_ce_cg_image_metadata_register_namespace_for_prefix(metadata, xmlns, prefix)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(metadata, parent, path, tag)
-extern "C" fn objc2_ffi_cg_image_metadata_set_tag_with_path(
-  metadata : CGMutableImageMetadata,
-  parent : CGImageMetadataTag,
-  path : @CoreFoundation.CFString,
-  tag : CGImageMetadataTag,
-) -> Bool = "CGImageMetadataSetTagWithPath"
+extern "C" fn objc2_ffi_cg_image_metadata_set_tag_with_path(metadata : CGMutableImageMetadata, parent : CGImageMetadataTag, path : @CoreFoundation.CFString, tag : CGImageMetadataTag) -> Bool = "CGImageMetadataSetTagWithPath"
 
-///|
 /// Sets the tag at the specified path in the metadata object.
 ///
 /// - Parameters:
@@ -1229,32 +964,19 @@ extern "C" fn objc2_ffi_cg_image_metadata_set_tag_with_path(
 /// - Returns: `true` if the function saved the tag successfully, or `false` if it encountered a problem.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatasettagwithpath(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_set_tag_with_path(
-  metadata : CGMutableImageMetadata,
-  parent : CGImageMetadataTag?,
-  path : S,
-  tag : CGImageMetadataTag,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_set_tag_with_path(metadata : CGMutableImageMetadata, parent : CGImageMetadataTag?, path : S, tag : CGImageMetadataTag) -> Bool {
   let path = path.as_cfstring()
   let objc2_parent_raw = match parent {
     Some(v) => v
     None => null_cgimagemetadatatag()
   }
-  objc2_ffi_cg_image_metadata_set_tag_with_path(
-    metadata, objc2_parent_raw, path, tag,
-  )
+  objc2_ffi_cg_image_metadata_set_tag_with_path(metadata, objc2_parent_raw, path, tag)
 }
 
 ///|
 #borrow(metadata, parent, path, value)
-extern "C" fn objc2_ffi_cg_image_metadata_set_value_with_path(
-  metadata : CGMutableImageMetadata,
-  parent : CGImageMetadataTag,
-  path : @CoreFoundation.CFString,
-  value : CFType,
-) -> Bool = "CGImageMetadataSetValueWithPath"
+extern "C" fn objc2_ffi_cg_image_metadata_set_value_with_path(metadata : CGMutableImageMetadata, parent : CGImageMetadataTag, path : @CoreFoundation.CFString, value : CFType) -> Bool = "CGImageMetadataSetValueWithPath"
 
-///|
 /// Update the value of an existing metadata tag, or create a new tag using the specified information.
 ///
 /// - Parameters:
@@ -1276,32 +998,20 @@ extern "C" fn objc2_ffi_cg_image_metadata_set_value_with_path(
 /// If you specify a tag object in the `parent` parameter, this function modifies the children of that tag, which might create different references for those children. To fix the references, commit the changed parent back to the metadata object using the ``CGImageMetadataSetTagWithPath(_:_:_:_:)`` function. Pass the parent's full path string when calling that function; don't specify the parent using a parent object and relative path.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatasetvaluewithpath(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] cg_image_metadata_set_value_with_path(
-  metadata : CGMutableImageMetadata,
-  parent : CGImageMetadataTag?,
-  path : S,
-  value : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] cg_image_metadata_set_value_with_path(metadata : CGMutableImageMetadata, parent : CGImageMetadataTag?, path : S, value : S2) -> Bool {
   let path = path.as_cfstring()
   let value = value.as_cftype()
   let objc2_parent_raw = match parent {
     Some(v) => v
     None => null_cgimagemetadatatag()
   }
-  objc2_ffi_cg_image_metadata_set_value_with_path(
-    metadata, objc2_parent_raw, path, value,
-  )
+  objc2_ffi_cg_image_metadata_set_value_with_path(metadata, objc2_parent_raw, path, value)
 }
 
 ///|
 #borrow(metadata, parent, path)
-extern "C" fn objc2_ffi_cg_image_metadata_remove_tag_with_path(
-  metadata : CGMutableImageMetadata,
-  parent : CGImageMetadataTag,
-  path : @CoreFoundation.CFString,
-) -> Bool = "CGImageMetadataRemoveTagWithPath"
+extern "C" fn objc2_ffi_cg_image_metadata_remove_tag_with_path(metadata : CGMutableImageMetadata, parent : CGImageMetadataTag, path : @CoreFoundation.CFString) -> Bool = "CGImageMetadataRemoveTagWithPath"
 
-///|
 /// Removes the tag at the specified path from the metadata object.
 ///
 /// - Parameters:
@@ -1320,19 +1030,13 @@ extern "C" fn objc2_ffi_cg_image_metadata_remove_tag_with_path(
 /// - Returns: true if this function removed the tag, or false if it encountered a problem.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadataremovetagwithpath(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_remove_tag_with_path(
-  metadata : CGMutableImageMetadata,
-  parent : CGImageMetadataTag?,
-  path : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_remove_tag_with_path(metadata : CGMutableImageMetadata, parent : CGImageMetadataTag?, path : S) -> Bool {
   let path = path.as_cfstring()
   let objc2_parent_raw = match parent {
     Some(v) => v
     None => null_cgimagemetadatatag()
   }
-  objc2_ffi_cg_image_metadata_remove_tag_with_path(
-    metadata, objc2_parent_raw, path,
-  )
+  objc2_ffi_cg_image_metadata_remove_tag_with_path(metadata, objc2_parent_raw, path)
 }
 
 ///|
@@ -1357,38 +1061,17 @@ pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_remove_tag_with_path(
 /// You must not modify the tag information from your block. Instead, use your block only to read information from the tags. If you need to modify any tags, add those tags to a collection object and modify them after this function finishes its enumeration.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadataenumeratetagsusingblock(_:_:_:_:)
-pub fn cg_image_metadata_enumerate_tags_using_block(
-  metadata : CGImageMetadata,
-  root_path : @CoreFoundation.CFString?,
-  options : @CoreFoundation.CFDictionary?,
-  block : (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool,
-) -> Unit {
-  cg_image_metadata_enumerate_tags_using_block_raw(
-    metadata,
-    root_path,
-    options,
-    objc2_blk_bool_of_oCFString_oCGImageMetadataTag(block).unwrap(),
-  )
+pub fn cg_image_metadata_enumerate_tags_using_block(metadata : CGImageMetadata, root_path : @CoreFoundation.CFString?, options : @CoreFoundation.CFDictionary?, block : (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool) -> Unit {
+  cg_image_metadata_enumerate_tags_using_block_raw(metadata, root_path, options, objc2_blk_bool_of_oCFString_oCGImageMetadataTag(block).unwrap())
 }
 
 ///|
 #borrow(metadata, root_path, options, block)
-extern "C" fn objc2_ffi_cg_image_metadata_enumerate_tags_using_block(
-  metadata : CGImageMetadata,
-  root_path : @CoreFoundation.CFString,
-  options : @CoreFoundation.CFDictionary,
-  block : @Objc2Runtime.Block,
-) -> Unit = "objc2_CGImageMetadataEnumerateTagsUsingBlock"
+extern "C" fn objc2_ffi_cg_image_metadata_enumerate_tags_using_block(metadata : CGImageMetadata, root_path : @CoreFoundation.CFString, options : @CoreFoundation.CFDictionary, block : @Objc2Runtime.Block) -> Unit = "objc2_CGImageMetadataEnumerateTagsUsingBlock"
 
-///|
 /// Raw form of `cg_image_metadata_enumerate_tags_using_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn cg_image_metadata_enumerate_tags_using_block_raw(
-  metadata : CGImageMetadata,
-  root_path : @CoreFoundation.CFString?,
-  options : @CoreFoundation.CFDictionary?,
-  block : @Objc2Runtime.Block,
-) -> Unit {
+pub fn cg_image_metadata_enumerate_tags_using_block_raw(metadata : CGImageMetadata, root_path : @CoreFoundation.CFString?, options : @CoreFoundation.CFDictionary?, block : @Objc2Runtime.Block) -> Unit {
   let objc2_root_path_raw = match root_path {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
@@ -1397,20 +1080,13 @@ pub fn cg_image_metadata_enumerate_tags_using_block_raw(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_cg_image_metadata_enumerate_tags_using_block(
-    metadata, objc2_root_path_raw, objc2_options_raw, block,
-  )
+  objc2_ffi_cg_image_metadata_enumerate_tags_using_block(metadata, objc2_root_path_raw, objc2_options_raw, block)
 }
 
 ///|
 #borrow(metadata, dictionary_name, property_name)
-extern "C" fn objc2_ffi_cg_image_metadata_copy_tag_matching_image_property(
-  metadata : CGImageMetadata,
-  dictionary_name : @CoreFoundation.CFString,
-  property_name : @CoreFoundation.CFString,
-) -> CGImageMetadataTag = "CGImageMetadataCopyTagMatchingImageProperty"
+extern "C" fn objc2_ffi_cg_image_metadata_copy_tag_matching_image_property(metadata : CGImageMetadata, dictionary_name : @CoreFoundation.CFString, property_name : @CoreFoundation.CFString) -> CGImageMetadataTag = "CGImageMetadataCopyTagMatchingImageProperty"
 
-///|
 /// Searches for the specified image property and, if found, returns the corresponding tag object.
 ///
 /// - Parameters:
@@ -1425,28 +1101,15 @@ extern "C" fn objc2_ffi_cg_image_metadata_copy_tag_matching_image_property(
 /// When you request an EXIF or IPTC property, this function fills in the namespace, prefix, and XMP type information by copying information from an appropriate XMP type. For example, when you request the ``kCGImagePropertyExifDateTimeOriginal`` property, the function fills in the information using the `photoshop:DateTime` XMP tag. When this bridging occurs, property fields retain their XMP format, rather than the EXIF or IPTC format.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacopytagmatchingimageproperty(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cg_image_metadata_copy_tag_matching_image_property(
-  metadata : CGImageMetadata,
-  dictionary_name : S,
-  property_name : S2,
-) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cg_image_metadata_copy_tag_matching_image_property(metadata : CGImageMetadata, dictionary_name : S, property_name : S2) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
   let dictionary_name = dictionary_name.as_cfstring()
   let property_name = property_name.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_copy_tag_matching_image_property(
-      metadata, dictionary_name, property_name,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_copy_tag_matching_image_property(metadata, dictionary_name, property_name))
 }
 
 ///|
 #borrow(metadata, dictionary_name, property_name, value)
-extern "C" fn objc2_cfp_cg_image_metadata_set_value_matching_image_property(
-  metadata : CGMutableImageMetadata,
-  dictionary_name : @CoreFoundation.CFString,
-  property_name : @CoreFoundation.CFString,
-  value : CFType,
-) -> Bool = "CGImageMetadataSetValueMatchingImageProperty"
+extern "C" fn objc2_cfp_cg_image_metadata_set_value_matching_image_property(metadata : CGMutableImageMetadata, dictionary_name : @CoreFoundation.CFString, property_name : @CoreFoundation.CFString, value : CFType) -> Bool = "CGImageMetadataSetValueMatchingImageProperty"
 
 ///|
 /// Updates the value of the metadata tag assigned to the specified image property.
@@ -1464,32 +1127,17 @@ extern "C" fn objc2_cfp_cg_image_metadata_set_value_matching_image_property(
 /// If the metdata object doesn't contain the tag, this function creates it and populates it with appropriate XMP information.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatasetvaluematchingimageproperty(_:_:_:_:)
-pub fn[
-  S : @CoreFoundation.AsCFString,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @Objc2Runtime.IsCFType,
-] cg_image_metadata_set_value_matching_image_property(
-  metadata : CGMutableImageMetadata,
-  dictionary_name : S,
-  property_name : S2,
-  value : S3,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @Objc2Runtime.IsCFType] cg_image_metadata_set_value_matching_image_property(metadata : CGMutableImageMetadata, dictionary_name : S, property_name : S2, value : S3) -> Bool {
   let dictionary_name = dictionary_name.as_cfstring()
   let property_name = property_name.as_cfstring()
   let value = value.as_cftype()
-  objc2_cfp_cg_image_metadata_set_value_matching_image_property(
-    metadata, dictionary_name, property_name, value,
-  )
+  objc2_cfp_cg_image_metadata_set_value_matching_image_property(metadata, dictionary_name, property_name, value)
 }
 
 ///|
 #borrow(metadata, options)
-extern "C" fn objc2_ffi_cg_image_metadata_create_xmp_data(
-  metadata : CGImageMetadata,
-  options : @CoreFoundation.CFDictionary,
-) -> @CoreFoundation.CFData = "CGImageMetadataCreateXMPData"
+extern "C" fn objc2_ffi_cg_image_metadata_create_xmp_data(metadata : CGImageMetadata, options : @CoreFoundation.CFDictionary) -> @CoreFoundation.CFData = "CGImageMetadataCreateXMPData"
 
-///|
 /// Returns a data object that contains the metadata object's contents serialized into the XMP format.
 ///
 /// - Parameters:
@@ -1501,26 +1149,18 @@ extern "C" fn objc2_ffi_cg_image_metadata_create_xmp_data(
 /// Use this function to create sidecar files with metadata for image formats that don't support embedded XMP, or that you cannot edit due to other format restrictions. For example, use this function to create the data for proprietary RAW camera formats.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacreatexmpdata(_:_:)
-pub fn cg_image_metadata_create_xmp_data(
-  metadata : CGImageMetadata,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+pub fn cg_image_metadata_create_xmp_data(metadata : CGImageMetadata, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_create_xmp_data(metadata, objc2_options_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_create_xmp_data(metadata, objc2_options_raw))
 }
 
 ///|
 #borrow(data)
-extern "C" fn objc2_ffi_cg_image_metadata_create_from_xmp_data(
-  data : @CoreFoundation.CFData,
-) -> CGImageMetadata = "CGImageMetadataCreateFromXMPData"
+extern "C" fn objc2_ffi_cg_image_metadata_create_from_xmp_data(data : @CoreFoundation.CFData) -> CGImageMetadata = "CGImageMetadataCreateFromXMPData"
 
-///|
 /// Creates a collection of metadata tags from the specified XMP data.
 ///
 /// - Parameters:
@@ -1531,19 +1171,14 @@ extern "C" fn objc2_ffi_cg_image_metadata_create_from_xmp_data(
 /// Use this function to parse the raw XMP data from an image and build a parseable set of metadata tags. Use the returned object to enumerate the tags or search for individual tags within the collection.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacreatefromxmpdata(_:)
-pub fn[S : @CoreFoundation.AsCFData] cg_image_metadata_create_from_xmp_data(
-  data : S,
-) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
+pub fn[S : @CoreFoundation.AsCFData] cg_image_metadata_create_from_xmp_data(data : S) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
   let data = data.as_cfdata()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_metadata_create_from_xmp_data(data),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_metadata_create_from_xmp_data(data))
 }
 
 ///|
 extern "C" fn objc2_ffi_cg_image_source_get_type_id() -> Int64 = "CGImageSourceGetTypeID"
 
-///|
 /// Returns the unique type identifier of an image source opaque type.
 ///
 /// - Returns: Returns the Core Foundation type ID for an image source.
@@ -1552,13 +1187,12 @@ extern "C" fn objc2_ffi_cg_image_source_get_type_id() -> Int64 = "CGImageSourceG
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcegettypeid()
 pub fn cg_image_source_get_type_id() -> UInt64 {
-  objc2_ffi_cg_image_source_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_cg_image_source_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_cg_image_source_copy_type_identifiers() -> @CoreFoundation.CFArray = "CGImageSourceCopyTypeIdentifiers"
 
-///|
 /// Returns an array of uniform type identifiers that are supported for image sources.
 ///
 /// - Returns: Returns an array of the uniform type identifiers that are supported for image sources.
@@ -1566,22 +1200,14 @@ extern "C" fn objc2_ffi_cg_image_source_copy_type_identifiers() -> @CoreFoundati
 /// For a list of system-declared and third-party identifiers, see <doc://com.apple.documentation/documentation/uniformtypeidentifiers>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecopytypeidentifiers()
-pub fn cg_image_source_copy_type_identifiers() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFArray,
-]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_copy_type_identifiers(),
-  )
+pub fn cg_image_source_copy_type_identifiers() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_copy_type_identifiers())
 }
 
 ///|
 #borrow(provider, options)
-extern "C" fn objc2_ffi_cg_image_source_create_with_data_provider(
-  provider : @CoreGraphics.CGDataProvider,
-  options : @CoreFoundation.CFDictionary,
-) -> CGImageSource = "CGImageSourceCreateWithDataProvider"
+extern "C" fn objc2_ffi_cg_image_source_create_with_data_provider(provider : @CoreGraphics.CGDataProvider, options : @CoreFoundation.CFDictionary) -> CGImageSource = "CGImageSourceCreateWithDataProvider"
 
-///|
 /// Creates an image source that reads data from the specified data provider.
 ///
 /// - Parameters:
@@ -1591,29 +1217,18 @@ extern "C" fn objc2_ffi_cg_image_source_create_with_data_provider(
 /// - Returns: An image source. You're responsible for releasing this type using <doc://com.apple.documentation/documentation/corefoundation/cfrelease>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecreatewithdataprovider(_:_:)
-pub fn cg_image_source_create_with_data_provider(
-  provider : @CoreGraphics.CGDataProvider,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CGImageSource]? {
+pub fn cg_image_source_create_with_data_provider(provider : @CoreGraphics.CGDataProvider, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageSource]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_create_with_data_provider(
-      provider, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_create_with_data_provider(provider, objc2_options_raw))
 }
 
 ///|
 #borrow(data, options)
-extern "C" fn objc2_ffi_cg_image_source_create_with_data(
-  data : @CoreFoundation.CFData,
-  options : @CoreFoundation.CFDictionary,
-) -> CGImageSource = "CGImageSourceCreateWithData"
+extern "C" fn objc2_ffi_cg_image_source_create_with_data(data : @CoreFoundation.CFData, options : @CoreFoundation.CFDictionary) -> CGImageSource = "CGImageSourceCreateWithData"
 
-///|
 /// Creates an image source that reads from a Core Foundation data object.
 ///
 /// - Parameters:
@@ -1625,28 +1240,19 @@ extern "C" fn objc2_ffi_cg_image_source_create_with_data(
 /// - Returns: An image source. You're responsible for releasing this type using <doc://com.apple.documentation/documentation/corefoundation/cfrelease>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecreatewithdata(_:_:)
-pub fn[S : @CoreFoundation.AsCFData] cg_image_source_create_with_data(
-  data : S,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CGImageSource]? {
+pub fn[S : @CoreFoundation.AsCFData] cg_image_source_create_with_data(data : S, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageSource]? {
   let data = data.as_cfdata()
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_create_with_data(data, objc2_options_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_create_with_data(data, objc2_options_raw))
 }
 
 ///|
 #borrow(url, options)
-extern "C" fn objc2_ffi_cg_image_source_create_with_url(
-  url : @CoreFoundation.CFURL,
-  options : @CoreFoundation.CFDictionary,
-) -> CGImageSource = "CGImageSourceCreateWithURL"
+extern "C" fn objc2_ffi_cg_image_source_create_with_url(url : @CoreFoundation.CFURL, options : @CoreFoundation.CFDictionary) -> CGImageSource = "CGImageSourceCreateWithURL"
 
-///|
 /// Creates an image source that reads from a location specified by a URL.
 ///
 /// - Parameters:
@@ -1656,26 +1262,18 @@ extern "C" fn objc2_ffi_cg_image_source_create_with_url(
 /// - Returns: An image source. You're responsible for releasing this type using <doc://com.apple.documentation/documentation/corefoundation/cfrelease>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecreatewithurl(_:_:)
-pub fn cg_image_source_create_with_url(
-  url : @CoreFoundation.CFURL,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CGImageSource]? {
+pub fn cg_image_source_create_with_url(url : @CoreFoundation.CFURL, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageSource]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_create_with_url(url, objc2_options_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_create_with_url(url, objc2_options_raw))
 }
 
 ///|
 #borrow(isrc)
-extern "C" fn objc2_ffi_cg_image_source_get_type(
-  isrc : CGImageSource,
-) -> @CoreFoundation.CFString = "CGImageSourceGetType"
+extern "C" fn objc2_ffi_cg_image_source_get_type(isrc : CGImageSource) -> @CoreFoundation.CFString = "CGImageSourceGetType"
 
-///|
 /// Returns the uniform type identifier of the source container.
 ///
 /// - Parameters:
@@ -1688,9 +1286,7 @@ extern "C" fn objc2_ffi_cg_image_source_get_type(
 /// For a list of system-declared and third-party identifiers, see <doc://com.apple.documentation/documentation/uniformtypeidentifiers>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcegettype(_:)
-pub fn cg_image_source_get_type(
-  isrc : CGImageSource,
-) -> @CoreFoundation.CFString? {
+pub fn cg_image_source_get_type(isrc : CGImageSource) -> @CoreFoundation.CFString? {
   let objc2_r = objc2_ffi_cg_image_source_get_type(isrc)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -1701,11 +1297,8 @@ pub fn cg_image_source_get_type(
 
 ///|
 #borrow(isrc)
-extern "C" fn objc2_ffi_cg_image_source_get_count(
-  isrc : CGImageSource,
-) -> Int64 = "CGImageSourceGetCount"
+extern "C" fn objc2_ffi_cg_image_source_get_count(isrc : CGImageSource) -> Int64 = "CGImageSourceGetCount"
 
-///|
 /// Returns the number of images (not including thumbnails) in the image source.
 ///
 /// - Parameters:
@@ -1717,17 +1310,13 @@ extern "C" fn objc2_ffi_cg_image_source_get_count(
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcegetcount(_:)
 pub fn cg_image_source_get_count(isrc : CGImageSource) -> UInt64 {
-  objc2_ffi_cg_image_source_get_count(isrc).reinterpret_as_uint64()
+  (objc2_ffi_cg_image_source_get_count(isrc)).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(isrc, options)
-extern "C" fn objc2_ffi_cg_image_source_copy_properties(
-  isrc : CGImageSource,
-  options : @CoreFoundation.CFDictionary,
-) -> @CoreFoundation.CFDictionary = "CGImageSourceCopyProperties"
+extern "C" fn objc2_ffi_cg_image_source_copy_properties(isrc : CGImageSource, options : @CoreFoundation.CFDictionary) -> @CoreFoundation.CFDictionary = "CGImageSourceCopyProperties"
 
-///|
 /// Returns the properties of the image source.
 ///
 /// - Parameters:
@@ -1739,28 +1328,18 @@ extern "C" fn objc2_ffi_cg_image_source_copy_properties(
 /// These properties apply to the container in general but not necessarily to any individual image contained in the image source.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecopyproperties(_:_:)
-pub fn cg_image_source_copy_properties(
-  isrc : CGImageSource,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn cg_image_source_copy_properties(isrc : CGImageSource, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_copy_properties(isrc, objc2_options_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_copy_properties(isrc, objc2_options_raw))
 }
 
 ///|
 #borrow(isrc, options)
-extern "C" fn objc2_ffi_cg_image_source_copy_properties_at_index(
-  isrc : CGImageSource,
-  index : Int64,
-  options : @CoreFoundation.CFDictionary,
-) -> @CoreFoundation.CFDictionary = "CGImageSourceCopyPropertiesAtIndex"
+extern "C" fn objc2_ffi_cg_image_source_copy_properties_at_index(isrc : CGImageSource, index : Int64, options : @CoreFoundation.CFDictionary) -> @CoreFoundation.CFDictionary = "CGImageSourceCopyPropertiesAtIndex"
 
-///|
 /// Returns the properties of the image at a specified location in an image source.
 ///
 /// - Parameters:
@@ -1771,61 +1350,31 @@ extern "C" fn objc2_ffi_cg_image_source_copy_properties_at_index(
 /// - Returns: A dictionary that contains the properties associated with the image. See `CGImageProperties` for a list of properties that allowed in the dictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecopypropertiesatindex(_:_:_:)
-pub fn cg_image_source_copy_properties_at_index(
-  isrc : CGImageSource,
-  index : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn cg_image_source_copy_properties_at_index(isrc : CGImageSource, index : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_copy_properties_at_index(
-      isrc,
-      index.reinterpret_as_int64(),
-      objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_copy_properties_at_index(isrc, index.reinterpret_as_int64(), objc2_options_raw))
 }
 
 ///|
 #borrow(isrc, options)
-extern "C" fn objc2_ffi_cg_image_source_copy_metadata_at_index(
-  isrc : CGImageSource,
-  index : Int64,
-  options : @CoreFoundation.CFDictionary,
-) -> CGImageMetadata = "CGImageSourceCopyMetadataAtIndex"
+extern "C" fn objc2_ffi_cg_image_source_copy_metadata_at_index(isrc : CGImageSource, index : Int64, options : @CoreFoundation.CFDictionary) -> CGImageMetadata = "CGImageSourceCopyMetadataAtIndex"
 
-///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecopymetadataatindex(_:_:_:)
-pub fn cg_image_source_copy_metadata_at_index(
-  isrc : CGImageSource,
-  index : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
+pub fn cg_image_source_copy_metadata_at_index(isrc : CGImageSource, index : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_copy_metadata_at_index(
-      isrc,
-      index.reinterpret_as_int64(),
-      objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_copy_metadata_at_index(isrc, index.reinterpret_as_int64(), objc2_options_raw))
 }
 
 ///|
 #borrow(isrc, options)
-extern "C" fn objc2_ffi_cg_image_source_create_image_at_index(
-  isrc : CGImageSource,
-  index : Int64,
-  options : @CoreFoundation.CFDictionary,
-) -> @CoreGraphics.CGImage = "CGImageSourceCreateImageAtIndex"
+extern "C" fn objc2_ffi_cg_image_source_create_image_at_index(isrc : CGImageSource, index : Int64, options : @CoreFoundation.CFDictionary) -> @CoreGraphics.CGImage = "CGImageSourceCreateImageAtIndex"
 
-///|
 /// Creates an image object from the data at the specified index in an image source.
 ///
 /// - Parameters:
@@ -1836,52 +1385,27 @@ extern "C" fn objc2_ffi_cg_image_source_create_image_at_index(
 /// - Returns: The image at the specified index, or `NULL` if an error occurs. You're responsible for releasing the returned object using <doc://com.apple.documentation/documentation/coregraphics/cgimagerelease>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecreateimageatindex(_:_:_:)
-pub fn cg_image_source_create_image_at_index(
-  isrc : CGImageSource,
-  index : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? {
+pub fn cg_image_source_create_image_at_index(isrc : CGImageSource, index : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_create_image_at_index(
-      isrc,
-      index.reinterpret_as_int64(),
-      objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_create_image_at_index(isrc, index.reinterpret_as_int64(), objc2_options_raw))
 }
 
 ///|
 #borrow(isrc)
-extern "C" fn objc2_ffi_cg_image_source_remove_cache_at_index(
-  isrc : CGImageSource,
-  index : Int64,
-) -> Unit = "CGImageSourceRemoveCacheAtIndex"
+extern "C" fn objc2_ffi_cg_image_source_remove_cache_at_index(isrc : CGImageSource, index : Int64) -> Unit = "CGImageSourceRemoveCacheAtIndex"
 
-///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourceremovecacheatindex(_:_:)
-pub fn cg_image_source_remove_cache_at_index(
-  isrc : CGImageSource,
-  index : UInt64,
-) -> Unit {
-  objc2_ffi_cg_image_source_remove_cache_at_index(
-    isrc,
-    index.reinterpret_as_int64(),
-  )
+pub fn cg_image_source_remove_cache_at_index(isrc : CGImageSource, index : UInt64) -> Unit {
+  objc2_ffi_cg_image_source_remove_cache_at_index(isrc, index.reinterpret_as_int64())
 }
 
 ///|
 #borrow(isrc, options)
-extern "C" fn objc2_ffi_cg_image_source_create_thumbnail_at_index(
-  isrc : CGImageSource,
-  index : Int64,
-  options : @CoreFoundation.CFDictionary,
-) -> @CoreGraphics.CGImage = "CGImageSourceCreateThumbnailAtIndex"
+extern "C" fn objc2_ffi_cg_image_source_create_thumbnail_at_index(isrc : CGImageSource, index : Int64, options : @CoreFoundation.CFDictionary) -> @CoreGraphics.CGImage = "CGImageSourceCreateThumbnailAtIndex"
 
-///|
 /// Creates a thumbnail version of the image at the specified index in an image source.
 ///
 /// - Parameters:
@@ -1894,31 +1418,18 @@ extern "C" fn objc2_ffi_cg_image_source_create_thumbnail_at_index(
 /// If the image source is a PDF, this function creates a 72 dpi image of the PDF page specified by the index that you pass. You must, however, pass an options dictionary that contains either the ``kCGImageSourceCreateThumbnailFromImageIfAbsent`` or ``kCGImageSourceCreateThumbnailFromImageAlways`` keys, with the value of the key set to `true`.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecreatethumbnailatindex(_:_:_:)
-pub fn cg_image_source_create_thumbnail_at_index(
-  isrc : CGImageSource,
-  index : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? {
+pub fn cg_image_source_create_thumbnail_at_index(isrc : CGImageSource, index : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_create_thumbnail_at_index(
-      isrc,
-      index.reinterpret_as_int64(),
-      objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_create_thumbnail_at_index(isrc, index.reinterpret_as_int64(), objc2_options_raw))
 }
 
 ///|
 #borrow(options)
-extern "C" fn objc2_ffi_cg_image_source_create_incremental(
-  options : @CoreFoundation.CFDictionary,
-) -> CGImageSource = "CGImageSourceCreateIncremental"
+extern "C" fn objc2_ffi_cg_image_source_create_incremental(options : @CoreFoundation.CFDictionary) -> CGImageSource = "CGImageSourceCreateIncremental"
 
-///|
 /// Creates an empty image source that you can use to accumulate incremental image data.
 ///
 /// - Parameters:
@@ -1929,25 +1440,17 @@ extern "C" fn objc2_ffi_cg_image_source_create_incremental(
 /// This function creates an empty image source container, which you use to accumulate data downloaded in chunks from the network. To add new chunks of data to the image source, call the ``CGImageSourceUpdateDataProvider(_:_:_:)`` or ``CGImageSourceUpdateData(_:_:_:)`` functions.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecreateincremental(_:)
-pub fn cg_image_source_create_incremental(
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CGImageSource]? {
+pub fn cg_image_source_create_incremental(options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageSource]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_create_incremental(objc2_options_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_create_incremental(objc2_options_raw))
 }
 
 ///|
 #borrow(isrc, data)
-extern "C" fn objc2_cfp_cg_image_source_update_data(
-  isrc : CGImageSource,
-  data : @CoreFoundation.CFData,
-  final_ : Bool,
-) -> Unit = "CGImageSourceUpdateData"
+extern "C" fn objc2_cfp_cg_image_source_update_data(isrc : CGImageSource, data : @CoreFoundation.CFData, final_ : Bool) -> Unit = "CGImageSourceUpdateData"
 
 ///|
 /// Updates the data in an incremental image source.
@@ -1960,11 +1463,7 @@ extern "C" fn objc2_cfp_cg_image_source_update_data(
 /// This method updates the state of the image source and its contained images. Call this method one or more times to update the contents of an incremental data source. Each time you call the method, you must specify all of the accumulated image data, not just the new data you received.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourceupdatedata(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFData] cg_image_source_update_data(
-  isrc : CGImageSource,
-  data : S,
-  final_ : Bool,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFData] cg_image_source_update_data(isrc : CGImageSource, data : S, final_ : Bool) -> Unit {
   let data = data.as_cfdata()
   objc2_cfp_cg_image_source_update_data(isrc, data, final_)
 }
@@ -1979,19 +1478,12 @@ pub fn[S : @CoreFoundation.AsCFData] cg_image_source_update_data(
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourceupdatedataprovider(_:_:_:)
 #borrow(isrc, provider)
-pub extern "C" fn cg_image_source_update_data_provider(
-  isrc : CGImageSource,
-  provider : @CoreGraphics.CGDataProvider,
-  final_ : Bool,
-) -> Unit = "CGImageSourceUpdateDataProvider"
+pub extern "C" fn cg_image_source_update_data_provider(isrc : CGImageSource, provider : @CoreGraphics.CGDataProvider, final_ : Bool) -> Unit = "CGImageSourceUpdateDataProvider"
 
 ///|
 #borrow(isrc)
-extern "C" fn objc2_ffi_cg_image_source_get_status(
-  isrc : CGImageSource,
-) -> Int32 = "CGImageSourceGetStatus"
+extern "C" fn objc2_ffi_cg_image_source_get_status(isrc : CGImageSource) -> Int32 = "CGImageSourceGetStatus"
 
-///|
 /// Return the status of an image source.
 ///
 /// - Parameters:
@@ -2003,19 +1495,13 @@ extern "C" fn objc2_ffi_cg_image_source_get_status(
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcegetstatus(_:)
 pub fn cg_image_source_get_status(isrc : CGImageSource) -> CGImageSourceStatus {
-  (
-    @Objc2Runtime.enum_from_i32(objc2_ffi_cg_image_source_get_status(isrc)) :
-    CGImageSourceStatus)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_cg_image_source_get_status(isrc)) : CGImageSourceStatus)
 }
 
 ///|
 #borrow(isrc)
-extern "C" fn objc2_ffi_cg_image_source_get_status_at_index(
-  isrc : CGImageSource,
-  index : Int64,
-) -> Int32 = "CGImageSourceGetStatusAtIndex"
+extern "C" fn objc2_ffi_cg_image_source_get_status_at_index(isrc : CGImageSource, index : Int64) -> Int32 = "CGImageSourceGetStatusAtIndex"
 
-///|
 /// Returns the current status of an image at the specified location in the image source.
 ///
 /// - Parameters:
@@ -2027,26 +1513,14 @@ extern "C" fn objc2_ffi_cg_image_source_get_status_at_index(
 /// Status information is particularly informative for incremental image sources, but you may also use it on image sources that contain non-incremental data.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcegetstatusatindex(_:_:)
-pub fn cg_image_source_get_status_at_index(
-  isrc : CGImageSource,
-  index : UInt64,
-) -> CGImageSourceStatus {
-  (
-    @Objc2Runtime.enum_from_i32(
-      objc2_ffi_cg_image_source_get_status_at_index(
-        isrc,
-        index.reinterpret_as_int64(),
-      ),
-    ) : CGImageSourceStatus)
+pub fn cg_image_source_get_status_at_index(isrc : CGImageSource, index : UInt64) -> CGImageSourceStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_cg_image_source_get_status_at_index(isrc, index.reinterpret_as_int64())) : CGImageSourceStatus)
 }
 
 ///|
 #borrow(isrc)
-extern "C" fn objc2_ffi_cg_image_source_get_primary_image_index(
-  isrc : CGImageSource,
-) -> Int64 = "CGImageSourceGetPrimaryImageIndex"
+extern "C" fn objc2_ffi_cg_image_source_get_primary_image_index(isrc : CGImageSource) -> Int64 = "CGImageSourceGetPrimaryImageIndex"
 
-///|
 /// Returns the index of the primary image for an High Efficiency Image File Format (HEIF) image.
 ///
 /// - Parameters:
@@ -2056,18 +1530,13 @@ extern "C" fn objc2_ffi_cg_image_source_get_primary_image_index(
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcegetprimaryimageindex(_:)
 pub fn cg_image_source_get_primary_image_index(isrc : CGImageSource) -> UInt64 {
-  objc2_ffi_cg_image_source_get_primary_image_index(isrc).reinterpret_as_uint64()
+  (objc2_ffi_cg_image_source_get_primary_image_index(isrc)).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(isrc, auxiliary_image_data_type)
-extern "C" fn objc2_ffi_cg_image_source_copy_auxiliary_data_info_at_index(
-  isrc : CGImageSource,
-  index : Int64,
-  auxiliary_image_data_type : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFDictionary = "CGImageSourceCopyAuxiliaryDataInfoAtIndex"
+extern "C" fn objc2_ffi_cg_image_source_copy_auxiliary_data_info_at_index(isrc : CGImageSource, index : Int64, auxiliary_image_data_type : @CoreFoundation.CFString) -> @CoreFoundation.CFDictionary = "CGImageSourceCopyAuxiliaryDataInfoAtIndex"
 
-///|
 /// Returns auxiliary data, such as mattes and depth information, that accompany the image.
 ///
 /// - Parameters:
@@ -2078,19 +1547,9 @@ extern "C" fn objc2_ffi_cg_image_source_copy_auxiliary_data_info_at_index(
 /// - Returns: A dictionary that contains the auxiliary data, or `NULL` if an error occurs.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecopyauxiliarydatainfoatindex(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cg_image_source_copy_auxiliary_data_info_at_index(
-  isrc : CGImageSource,
-  index : UInt64,
-  auxiliary_image_data_type : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn[S : @CoreFoundation.AsCFString] cg_image_source_copy_auxiliary_data_info_at_index(isrc : CGImageSource, index : UInt64, auxiliary_image_data_type : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   let auxiliary_image_data_type = auxiliary_image_data_type.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_source_copy_auxiliary_data_info_at_index(
-      isrc,
-      index.reinterpret_as_int64(),
-      auxiliary_image_data_type,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_source_copy_auxiliary_data_info_at_index(isrc, index.reinterpret_as_int64(), auxiliary_image_data_type))
 }
 
 ///|
@@ -2112,48 +1571,29 @@ pub fn[S : @CoreFoundation.AsCFString] cg_image_source_copy_auxiliary_data_info_
 /// Since: macOS 14.2, iOS 17.2, tvOS 17.2, watchOS 10.2 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcesetallowabletypes(_:)
-pub fn[S : @CoreFoundation.AsCFArray] cg_image_source_set_allowable_types_status(
-  allowable_types : S,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFArray] cg_image_source_set_allowable_types_status(allowable_types : S) -> Int32 raise @Objc2Runtime.CocoaError {
   let allowable_types = allowable_types.as_cfarray()
-  @Objc2Runtime.require_symbol(
-    "cg_image_source_set_allowable_types_status", b"CGImageSourceSetAllowableTypes",
-  )
-  @Objc2Runtime.require_os(
-    "cg_image_source_set_allowable_types_status", 140200, 170200, 170200, 100200,
-    0, 170200,
-  )
+  @Objc2Runtime.require_symbol("cg_image_source_set_allowable_types_status", b"CGImageSourceSetAllowableTypes")
+  @Objc2Runtime.require_os("cg_image_source_set_allowable_types_status", 140200, 170200, 170200, 100200, 0, 170200)
   objc2_guarded_cg_image_source_set_allowable_types_status(allowable_types)
 }
 
 ///|
 #borrow(allowable_types)
-extern "C" fn objc2_guarded_cg_image_source_set_allowable_types_status(
-  allowable_types : @CoreFoundation.CFArray,
-) -> Int32 = "objc2_CGImageSourceSetAllowableTypes"
+extern "C" fn objc2_guarded_cg_image_source_set_allowable_types_status(allowable_types : @CoreFoundation.CFArray) -> Int32 = "objc2_CGImageSourceSetAllowableTypes"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cg_image_source_set_allowable_types_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFArray] cg_image_source_set_allowable_types(
-  allowable_types : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFArray] cg_image_source_set_allowable_types(allowable_types : S) -> Unit raise {
   let allowable_types = allowable_types.as_cfarray()
-  @Objc2Runtime.require_symbol(
-    "cg_image_source_set_allowable_types", b"CGImageSourceSetAllowableTypes",
-  )
-  @Objc2Runtime.require_os(
-    "cg_image_source_set_allowable_types", 140200, 170200, 170200, 100200, 0, 170200,
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cg_image_source_set_allowable_types_status(allowable_types),
-  )
+  @Objc2Runtime.require_symbol("cg_image_source_set_allowable_types", b"CGImageSourceSetAllowableTypes")
+  @Objc2Runtime.require_os("cg_image_source_set_allowable_types", 140200, 170200, 170200, 100200, 0, 170200)
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cg_image_source_set_allowable_types_status(allowable_types))
 }
 
 ///|
 extern "C" fn objc2_ffi_cg_image_destination_get_type_id() -> Int64 = "CGImageDestinationGetTypeID"
 
-///|
 /// Returns the unique type identifier of an image destination opaque type.
 ///
 /// - Returns: Returns the Core Foundation type ID for an image destination.
@@ -2162,36 +1602,25 @@ extern "C" fn objc2_ffi_cg_image_destination_get_type_id() -> Int64 = "CGImageDe
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationgettypeid()
 pub fn cg_image_destination_get_type_id() -> UInt64 {
-  objc2_ffi_cg_image_destination_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_cg_image_destination_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_cg_image_destination_copy_type_identifiers() -> @CoreFoundation.CFArray = "CGImageDestinationCopyTypeIdentifiers"
 
-///|
 /// Returns an array of the uniform type identifiers that are supported for image destinations.
 ///
 /// - Returns: Returns an array of the uniform type identifiers that image destinations support. For a list of system-declared and third-party identifiers, see <doc://com.apple.documentation/documentation/uniformtypeidentifiers>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationcopytypeidentifiers()
-pub fn cg_image_destination_copy_type_identifiers() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFArray,
-]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_destination_copy_type_identifiers(),
-  )
+pub fn cg_image_destination_copy_type_identifiers() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_destination_copy_type_identifiers())
 }
 
 ///|
 #borrow(consumer, type_, options)
-extern "C" fn objc2_ffi_cg_image_destination_create_with_data_consumer(
-  consumer : @CoreGraphics.CGDataConsumer,
-  type_ : @CoreFoundation.CFString,
-  count : Int64,
-  options : @CoreFoundation.CFDictionary,
-) -> CGImageDestination = "CGImageDestinationCreateWithDataConsumer"
+extern "C" fn objc2_ffi_cg_image_destination_create_with_data_consumer(consumer : @CoreGraphics.CGDataConsumer, type_ : @CoreFoundation.CFString, count : Int64, options : @CoreFoundation.CFDictionary) -> CGImageDestination = "CGImageDestinationCreateWithDataConsumer"
 
-///|
 /// Creates an image destination that writes to the specified data consumer.
 ///
 /// - Parameters:
@@ -2203,37 +1632,19 @@ extern "C" fn objc2_ffi_cg_image_destination_create_with_data_consumer(
 /// - Returns: An image destination, or `NULL` if an error occurs. You are responsible for releasing this object using <doc://com.apple.documentation/documentation/corefoundation/cfrelease>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationcreatewithdataconsumer(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cg_image_destination_create_with_data_consumer(
-  consumer : @CoreGraphics.CGDataConsumer,
-  type_ : S,
-  count : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
+pub fn[S : @CoreFoundation.AsCFString] cg_image_destination_create_with_data_consumer(consumer : @CoreGraphics.CGDataConsumer, type_ : S, count : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
   let type_ = type_.as_cfstring()
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_destination_create_with_data_consumer(
-      consumer,
-      type_,
-      count.reinterpret_as_int64(),
-      objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_destination_create_with_data_consumer(consumer, type_, count.reinterpret_as_int64(), objc2_options_raw))
 }
 
 ///|
 #borrow(data, type_, options)
-extern "C" fn objc2_ffi_cg_image_destination_create_with_data(
-  data : @CoreFoundation.CFMutableData,
-  type_ : @CoreFoundation.CFString,
-  count : Int64,
-  options : @CoreFoundation.CFDictionary,
-) -> CGImageDestination = "CGImageDestinationCreateWithData"
+extern "C" fn objc2_ffi_cg_image_destination_create_with_data(data : @CoreFoundation.CFMutableData, type_ : @CoreFoundation.CFString, count : Int64, options : @CoreFoundation.CFDictionary) -> CGImageDestination = "CGImageDestinationCreateWithData"
 
-///|
 /// Creates an image destination that writes to a Core Foundation mutable data object.
 ///
 /// - Parameters:
@@ -2245,37 +1656,19 @@ extern "C" fn objc2_ffi_cg_image_destination_create_with_data(
 /// - Returns: An image destination, or `NULL` if an error occurs. You are responsible for releasing this object using <doc://com.apple.documentation/documentation/corefoundation/cfrelease>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationcreatewithdata(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cg_image_destination_create_with_data(
-  data : @CoreFoundation.CFMutableData,
-  type_ : S,
-  count : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
+pub fn[S : @CoreFoundation.AsCFString] cg_image_destination_create_with_data(data : @CoreFoundation.CFMutableData, type_ : S, count : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
   let type_ = type_.as_cfstring()
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_destination_create_with_data(
-      data,
-      type_,
-      count.reinterpret_as_int64(),
-      objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_destination_create_with_data(data, type_, count.reinterpret_as_int64(), objc2_options_raw))
 }
 
 ///|
 #borrow(url, type_, options)
-extern "C" fn objc2_ffi_cg_image_destination_create_with_url(
-  url : @CoreFoundation.CFURL,
-  type_ : @CoreFoundation.CFString,
-  count : Int64,
-  options : @CoreFoundation.CFDictionary,
-) -> CGImageDestination = "CGImageDestinationCreateWithURL"
+extern "C" fn objc2_ffi_cg_image_destination_create_with_url(url : @CoreFoundation.CFURL, type_ : @CoreFoundation.CFString, count : Int64, options : @CoreFoundation.CFDictionary) -> CGImageDestination = "CGImageDestinationCreateWithURL"
 
-///|
 /// Creates an image destination that writes image data to the specified URL.
 ///
 /// - Parameters:
@@ -2287,35 +1680,19 @@ extern "C" fn objc2_ffi_cg_image_destination_create_with_url(
 /// - Returns: An image destination, or `NULL` if an error occurs. You are responsible for releasing this object using <doc://com.apple.documentation/documentation/corefoundation/cfrelease>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationcreatewithurl(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cg_image_destination_create_with_url(
-  url : @CoreFoundation.CFURL,
-  type_ : S,
-  count : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
+pub fn[S : @CoreFoundation.AsCFString] cg_image_destination_create_with_url(url : @CoreFoundation.CFURL, type_ : S, count : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
   let type_ = type_.as_cfstring()
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_image_destination_create_with_url(
-      url,
-      type_,
-      count.reinterpret_as_int64(),
-      objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_image_destination_create_with_url(url, type_, count.reinterpret_as_int64(), objc2_options_raw))
 }
 
 ///|
 #borrow(idst, properties)
-extern "C" fn objc2_ffi_cg_image_destination_set_properties(
-  idst : CGImageDestination,
-  properties : @CoreFoundation.CFDictionary,
-) -> Unit = "CGImageDestinationSetProperties"
+extern "C" fn objc2_ffi_cg_image_destination_set_properties(idst : CGImageDestination, properties : @CoreFoundation.CFDictionary) -> Unit = "CGImageDestinationSetProperties"
 
-///|
 /// Applies one or more properties to all images in an image destination.
 ///
 /// - Parameters:
@@ -2323,10 +1700,7 @@ extern "C" fn objc2_ffi_cg_image_destination_set_properties(
 ///   - properties: A dictionary that contains the properties to apply. For a list of possible values, see <doc:image-properties> and <doc:CGImageDestination/Configuring-the-Image-Behaviors>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationsetproperties(_:_:)
-pub fn cg_image_destination_set_properties(
-  idst : CGImageDestination,
-  properties : @CoreFoundation.CFDictionary?,
-) -> Unit {
+pub fn cg_image_destination_set_properties(idst : CGImageDestination, properties : @CoreFoundation.CFDictionary?) -> Unit {
   let objc2_properties_raw = match properties {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -2336,13 +1710,8 @@ pub fn cg_image_destination_set_properties(
 
 ///|
 #borrow(idst, image, properties)
-extern "C" fn objc2_ffi_cg_image_destination_add_image(
-  idst : CGImageDestination,
-  image : @CoreGraphics.CGImage,
-  properties : @CoreFoundation.CFDictionary,
-) -> Unit = "CGImageDestinationAddImage"
+extern "C" fn objc2_ffi_cg_image_destination_add_image(idst : CGImageDestination, image : @CoreGraphics.CGImage, properties : @CoreFoundation.CFDictionary) -> Unit = "CGImageDestinationAddImage"
 
-///|
 /// Adds an image to an image destination.
 ///
 /// - Parameters:
@@ -2353,11 +1722,7 @@ extern "C" fn objc2_ffi_cg_image_destination_add_image(
 /// The function logs an error if you add more images than what you specified when you created the image destination.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationaddimage(_:_:_:)
-pub fn cg_image_destination_add_image(
-  idst : CGImageDestination,
-  image : @CoreGraphics.CGImage,
-  properties : @CoreFoundation.CFDictionary?,
-) -> Unit {
+pub fn cg_image_destination_add_image(idst : CGImageDestination, image : @CoreGraphics.CGImage, properties : @CoreFoundation.CFDictionary?) -> Unit {
   let objc2_properties_raw = match properties {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -2367,14 +1732,8 @@ pub fn cg_image_destination_add_image(
 
 ///|
 #borrow(idst, isrc, properties)
-extern "C" fn objc2_ffi_cg_image_destination_add_image_from_source(
-  idst : CGImageDestination,
-  isrc : CGImageSource,
-  index : Int64,
-  properties : @CoreFoundation.CFDictionary,
-) -> Unit = "CGImageDestinationAddImageFromSource"
+extern "C" fn objc2_ffi_cg_image_destination_add_image_from_source(idst : CGImageDestination, isrc : CGImageSource, index : Int64, properties : @CoreFoundation.CFDictionary) -> Unit = "CGImageDestinationAddImageFromSource"
 
-///|
 /// Adds an image from an image source to an image destination.
 ///
 /// - Parameters:
@@ -2384,22 +1743,12 @@ extern "C" fn objc2_ffi_cg_image_destination_add_image_from_source(
 ///   - properties: An optional dictionary that specifies additional image property information. The added image automatically inherits the properties found in the image source. Use this dictionary to add properties to the image, or to modify one of the inherited properties. To remove an inherited property altogether, specify `NULL` for the property's value. For a list of possible values, see <doc:image-properties> and <doc:CGImageDestination/Configuring-the-Image-Behaviors>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationaddimagefromsource(_:_:_:_:)
-pub fn cg_image_destination_add_image_from_source(
-  idst : CGImageDestination,
-  isrc : CGImageSource,
-  index : UInt64,
-  properties : @CoreFoundation.CFDictionary?,
-) -> Unit {
+pub fn cg_image_destination_add_image_from_source(idst : CGImageDestination, isrc : CGImageSource, index : UInt64, properties : @CoreFoundation.CFDictionary?) -> Unit {
   let objc2_properties_raw = match properties {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_cg_image_destination_add_image_from_source(
-    idst,
-    isrc,
-    index.reinterpret_as_int64(),
-    objc2_properties_raw,
-  )
+  objc2_ffi_cg_image_destination_add_image_from_source(idst, isrc, index.reinterpret_as_int64(), objc2_properties_raw)
 }
 
 ///|
@@ -2414,27 +1763,14 @@ pub fn cg_image_destination_add_image_from_source(
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationfinalize(_:)
 #borrow(idst)
-pub extern "C" fn cg_image_destination_finalize(
-  idst : CGImageDestination,
-) -> Bool = "CGImageDestinationFinalize"
+pub extern "C" fn cg_image_destination_finalize(idst : CGImageDestination) -> Bool = "CGImageDestinationFinalize"
 
 ///|
 #borrow(idst, image, metadata, options)
-extern "C" fn objc2_ffi_cg_image_destination_add_image_and_metadata(
-  idst : CGImageDestination,
-  image : @CoreGraphics.CGImage,
-  metadata : CGImageMetadata,
-  options : @CoreFoundation.CFDictionary,
-) -> Unit = "CGImageDestinationAddImageAndMetadata"
+extern "C" fn objc2_ffi_cg_image_destination_add_image_and_metadata(idst : CGImageDestination, image : @CoreGraphics.CGImage, metadata : CGImageMetadata, options : @CoreFoundation.CFDictionary) -> Unit = "CGImageDestinationAddImageAndMetadata"
 
-///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationaddimageandmetadata(_:_:_:_:)
-pub fn cg_image_destination_add_image_and_metadata(
-  idst : CGImageDestination,
-  image : @CoreGraphics.CGImage,
-  metadata : CGImageMetadata?,
-  options : @CoreFoundation.CFDictionary?,
-) -> Unit {
+pub fn cg_image_destination_add_image_and_metadata(idst : CGImageDestination, image : @CoreGraphics.CGImage, metadata : CGImageMetadata?, options : @CoreFoundation.CFDictionary?) -> Unit {
   let objc2_metadata_raw = match metadata {
     Some(v) => v
     None => null_cgimagemetadata()
@@ -2443,58 +1779,35 @@ pub fn cg_image_destination_add_image_and_metadata(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_cg_image_destination_add_image_and_metadata(
-    idst, image, objc2_metadata_raw, objc2_options_raw,
-  )
+  objc2_ffi_cg_image_destination_add_image_and_metadata(idst, image, objc2_metadata_raw, objc2_options_raw)
 }
 
 ///|
 #borrow(idst, isrc, options)
-extern "C" fn objc2_ffi_cg_image_destination_copy_image_source(
-  idst : CGImageDestination,
-  isrc : CGImageSource,
-  options : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_CGImageDestinationCopyImageSource"
+extern "C" fn objc2_ffi_cg_image_destination_copy_image_source(idst : CGImageDestination, isrc : CGImageSource, options : @CoreFoundation.CFDictionary) -> Bool = "objc2_CGImageDestinationCopyImageSource"
 
-///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationcopyimagesource(_:_:_:_:)
-fn objc2_ce_cg_image_destination_copy_image_source(
-  idst : CGImageDestination,
-  isrc : CGImageSource,
-  options : @CoreFoundation.CFDictionary?,
-) -> Bool {
+fn objc2_ce_cg_image_destination_copy_image_source(idst : CGImageDestination, isrc : CGImageSource, options : @CoreFoundation.CFDictionary?) -> Bool {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_cg_image_destination_copy_image_source(
-    idst, isrc, objc2_options_raw,
-  )
+  objc2_ffi_cg_image_destination_copy_image_source(idst, isrc, objc2_options_raw)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationcopyimagesource(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn cg_image_destination_copy_image_source(
-  idst : CGImageDestination,
-  isrc : CGImageSource,
-  options : @CoreFoundation.CFDictionary?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  let objc2_v = objc2_ce_cg_image_destination_copy_image_source(
-    idst, isrc, options,
-  )
+pub fn cg_image_destination_copy_image_source(idst : CGImageDestination, isrc : CGImageSource, options : @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError {
+  let objc2_v = objc2_ce_cg_image_destination_copy_image_source(idst, isrc, options)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(idst, auxiliary_image_data_type, auxiliary_data_info_dictionary)
-extern "C" fn objc2_cfp_cg_image_destination_add_auxiliary_data_info(
-  idst : CGImageDestination,
-  auxiliary_image_data_type : @CoreFoundation.CFString,
-  auxiliary_data_info_dictionary : @CoreFoundation.CFDictionary,
-) -> Unit = "CGImageDestinationAddAuxiliaryDataInfo"
+extern "C" fn objc2_cfp_cg_image_destination_add_auxiliary_data_info(idst : CGImageDestination, auxiliary_image_data_type : @CoreFoundation.CFString, auxiliary_data_info_dictionary : @CoreFoundation.CFDictionary) -> Unit = "CGImageDestinationAddAuxiliaryDataInfo"
 
 ///|
 /// Sets the auxiliary data, such as mattes and depth information, that accompany the image.
@@ -2507,16 +1820,10 @@ extern "C" fn objc2_cfp_cg_image_destination_add_auxiliary_data_info(
 /// Call this method after you add an image to the image destination. This method adds the specified depth or matte information to the most recently added image.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationaddauxiliarydatainfo(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] cg_image_destination_add_auxiliary_data_info(
-  idst : CGImageDestination,
-  auxiliary_image_data_type : S,
-  auxiliary_data_info_dictionary : S2,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] cg_image_destination_add_auxiliary_data_info(idst : CGImageDestination, auxiliary_image_data_type : S, auxiliary_data_info_dictionary : S2) -> Unit {
   let auxiliary_image_data_type = auxiliary_image_data_type.as_cfstring()
   let auxiliary_data_info_dictionary = auxiliary_data_info_dictionary.as_cfdictionary()
-  objc2_cfp_cg_image_destination_add_auxiliary_data_info(
-    idst, auxiliary_image_data_type, auxiliary_data_info_dictionary,
-  )
+  objc2_cfp_cg_image_destination_add_auxiliary_data_info(idst, auxiliary_image_data_type, auxiliary_data_info_dictionary)
 }
 
 ///|
@@ -2532,36 +1839,17 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] cg_i
 /// The function executes the provided `block` for each frame of the animation. By default, the function uses the timing information contained in the image's metadata. This information includes the number of seconds between individual frames, and the number of times to loop the animation. For example, the function uses the ``kCGImagePropertyGIFDelayTime`` and ``kCGImagePropertyGIFLoopCount`` tags from a GIF file's metadata. To override the default timing information, provide the appropriate keys in the `options` dictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cganimateimageaturlwithblock(_:_:_:)
-pub fn cg_animate_image_at_url_with_block(
-  url : @CoreFoundation.CFURL,
-  options : @CoreFoundation.CFDictionary?,
-  block : (UInt64, @CoreGraphics.CGImage) -> Bool,
-) -> Unit raise @Objc2Runtime.StatusError {
-  cg_animate_image_at_url_with_block_raw(
-    url,
-    options,
-    objc2_blk_v_of_u64_oCGImage_stop(fn(objc2_b0, objc2_b1) {
-      block(objc2_b0.reinterpret_as_uint64(), objc2_b1)
-    }).unwrap(),
-  )
+pub fn cg_animate_image_at_url_with_block(url : @CoreFoundation.CFURL, options : @CoreFoundation.CFDictionary?, block : (UInt64, @CoreGraphics.CGImage) -> Bool) -> Unit raise @Objc2Runtime.StatusError {
+  cg_animate_image_at_url_with_block_raw(url, options, objc2_blk_v_of_u64_oCGImage_stop(fn(objc2_b0, objc2_b1) { block(objc2_b0.reinterpret_as_uint64(), objc2_b1) }).unwrap())
 }
 
 ///|
 #borrow(url, options, block)
-extern "C" fn objc2_ffi_cg_animate_image_at_url_with_block(
-  url : @CoreFoundation.CFURL,
-  options : @CoreFoundation.CFDictionary,
-  block : @Objc2Runtime.Block,
-) -> Int32 = "objc2_CGAnimateImageAtURLWithBlock"
+extern "C" fn objc2_ffi_cg_animate_image_at_url_with_block(url : @CoreFoundation.CFURL, options : @CoreFoundation.CFDictionary, block : @Objc2Runtime.Block) -> Int32 = "objc2_CGAnimateImageAtURLWithBlock"
 
-///|
 /// Raw form of `cg_animate_image_at_url_with_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn cg_animate_image_at_url_with_block_raw_status(
-  url : @CoreFoundation.CFURL,
-  options : @CoreFoundation.CFDictionary?,
-  block : @Objc2Runtime.Block,
-) -> Int32 {
+pub fn cg_animate_image_at_url_with_block_raw_status(url : @CoreFoundation.CFURL, options : @CoreFoundation.CFDictionary?, block : @Objc2Runtime.Block) -> Int32 {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -2574,15 +1862,8 @@ pub fn cg_animate_image_at_url_with_block_raw_status(
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cg_animate_image_at_url_with_block_raw_status` returns the raw code.
-pub fn cg_animate_image_at_url_with_block_raw(
-  url : @CoreFoundation.CFURL,
-  options : @CoreFoundation.CFDictionary?,
-  block : @Objc2Runtime.Block,
-) -> Unit raise @Objc2Runtime.StatusError {
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cg_animate_image_at_url_with_block_raw_status(url, options, block),
-  )
+pub fn cg_animate_image_at_url_with_block_raw(url : @CoreFoundation.CFURL, options : @CoreFoundation.CFDictionary?, block : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.StatusError {
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cg_animate_image_at_url_with_block_raw_status(url, options, block))
 }
 
 ///|
@@ -2598,37 +1879,18 @@ pub fn cg_animate_image_at_url_with_block_raw(
 /// The function executes the provided `block` for each frame of the animation. By default, the function uses the timing information contained in the image's metadata. This information includes the number of seconds between individual frames, and the number of times to loop the animation. For example, the function uses the ``kCGImagePropertyGIFDelayTime`` and ``kCGImagePropertyGIFLoopCount`` tags from a GIF image's metadata. To override the default timing information, provide the appropriate keys in the `options` dictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cganimateimagedatawithblock(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block(
-  data : S,
-  options : @CoreFoundation.CFDictionary?,
-  block : (UInt64, @CoreGraphics.CGImage) -> Bool,
-) -> Unit raise @Objc2Runtime.StatusError {
+pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block(data : S, options : @CoreFoundation.CFDictionary?, block : (UInt64, @CoreGraphics.CGImage) -> Bool) -> Unit raise @Objc2Runtime.StatusError {
   let data = data.as_cfdata()
-  cg_animate_image_data_with_block_raw(
-    data,
-    options,
-    objc2_blk_v_of_u64_oCGImage_stop(fn(objc2_b0, objc2_b1) {
-      block(objc2_b0.reinterpret_as_uint64(), objc2_b1)
-    }).unwrap(),
-  )
+  cg_animate_image_data_with_block_raw(data, options, objc2_blk_v_of_u64_oCGImage_stop(fn(objc2_b0, objc2_b1) { block(objc2_b0.reinterpret_as_uint64(), objc2_b1) }).unwrap())
 }
 
 ///|
 #borrow(data, options, block)
-extern "C" fn objc2_ffi_cg_animate_image_data_with_block(
-  data : @CoreFoundation.CFData,
-  options : @CoreFoundation.CFDictionary,
-  block : @Objc2Runtime.Block,
-) -> Int32 = "objc2_CGAnimateImageDataWithBlock"
+extern "C" fn objc2_ffi_cg_animate_image_data_with_block(data : @CoreFoundation.CFData, options : @CoreFoundation.CFDictionary, block : @Objc2Runtime.Block) -> Int32 = "objc2_CGAnimateImageDataWithBlock"
 
-///|
 /// Raw form of `cg_animate_image_data_with_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block_raw_status(
-  data : S,
-  options : @CoreFoundation.CFDictionary?,
-  block : @Objc2Runtime.Block,
-) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block_raw_status(data : S, options : @CoreFoundation.CFDictionary?, block : @Objc2Runtime.Block) -> Int32 {
   let data = data.as_cfdata()
   let objc2_options_raw = match options {
     Some(v) => v
@@ -2642,16 +1904,9 @@ pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block_raw_status
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cg_animate_image_data_with_block_raw_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block_raw(
-  data : S,
-  options : @CoreFoundation.CFDictionary?,
-  block : @Objc2Runtime.Block,
-) -> Unit raise @Objc2Runtime.StatusError {
+pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block_raw(data : S, options : @CoreFoundation.CFDictionary?, block : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.StatusError {
   let data = data.as_cfdata()
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cg_animate_image_data_with_block_raw_status(data, options, block),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cg_animate_image_data_with_block_raw_status(data, options, block))
 }
 
 ///|
@@ -2659,11 +1914,7 @@ pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespaceexif
 pub fn k_cg_image_metadata_namespace_exif() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceExif").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceExif").as_ptr()))
 }
 
 ///|
@@ -2671,11 +1922,7 @@ pub fn k_cg_image_metadata_namespace_exif() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespaceexifaux
 pub fn k_cg_image_metadata_namespace_exif_aux() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceExifAux").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceExifAux").as_ptr()))
 }
 
 ///|
@@ -2683,11 +1930,7 @@ pub fn k_cg_image_metadata_namespace_exif_aux() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespaceexifex
 pub fn k_cg_image_metadata_namespace_exif_ex() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceExifEX").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceExifEX").as_ptr()))
 }
 
 ///|
@@ -2695,11 +1938,7 @@ pub fn k_cg_image_metadata_namespace_exif_ex() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespacedublincore
 pub fn k_cg_image_metadata_namespace_dublin_core() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceDublinCore").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceDublinCore").as_ptr()))
 }
 
 ///|
@@ -2707,21 +1946,13 @@ pub fn k_cg_image_metadata_namespace_dublin_core() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespaceiptccore
 pub fn k_cg_image_metadata_namespace_iptc_core() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceIPTCCore").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceIPTCCore").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespaceiptcextension
 pub fn k_cg_image_metadata_namespace_iptc_extension() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceIPTCExtension").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceIPTCExtension").as_ptr()))
 }
 
 ///|
@@ -2729,11 +1960,7 @@ pub fn k_cg_image_metadata_namespace_iptc_extension() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespacephotoshop
 pub fn k_cg_image_metadata_namespace_photoshop() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespacePhotoshop").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespacePhotoshop").as_ptr()))
 }
 
 ///|
@@ -2741,11 +1968,7 @@ pub fn k_cg_image_metadata_namespace_photoshop() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespacetiff
 pub fn k_cg_image_metadata_namespace_tiff() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceTIFF").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceTIFF").as_ptr()))
 }
 
 ///|
@@ -2753,11 +1976,7 @@ pub fn k_cg_image_metadata_namespace_tiff() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespacexmpbasic
 pub fn k_cg_image_metadata_namespace_xmp_basic() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceXMPBasic").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceXMPBasic").as_ptr()))
 }
 
 ///|
@@ -2765,11 +1984,7 @@ pub fn k_cg_image_metadata_namespace_xmp_basic() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatanamespacexmprights
 pub fn k_cg_image_metadata_namespace_xmp_rights() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceXMPRights").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataNamespaceXMPRights").as_ptr()))
 }
 
 ///|
@@ -2777,11 +1992,7 @@ pub fn k_cg_image_metadata_namespace_xmp_rights() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixexif
 pub fn k_cg_image_metadata_prefix_exif() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixExif").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixExif").as_ptr()))
 }
 
 ///|
@@ -2789,11 +2000,7 @@ pub fn k_cg_image_metadata_prefix_exif() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixexifaux
 pub fn k_cg_image_metadata_prefix_exif_aux() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixExifAux").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixExifAux").as_ptr()))
 }
 
 ///|
@@ -2801,11 +2008,7 @@ pub fn k_cg_image_metadata_prefix_exif_aux() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixexifex
 pub fn k_cg_image_metadata_prefix_exif_ex() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixExifEX").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixExifEX").as_ptr()))
 }
 
 ///|
@@ -2813,11 +2016,7 @@ pub fn k_cg_image_metadata_prefix_exif_ex() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixdublincore
 pub fn k_cg_image_metadata_prefix_dublin_core() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixDublinCore").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixDublinCore").as_ptr()))
 }
 
 ///|
@@ -2825,21 +2024,13 @@ pub fn k_cg_image_metadata_prefix_dublin_core() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixiptccore
 pub fn k_cg_image_metadata_prefix_iptc_core() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixIPTCCore").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixIPTCCore").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixiptcextension
 pub fn k_cg_image_metadata_prefix_iptc_extension() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixIPTCExtension").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixIPTCExtension").as_ptr()))
 }
 
 ///|
@@ -2847,11 +2038,7 @@ pub fn k_cg_image_metadata_prefix_iptc_extension() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixphotoshop
 pub fn k_cg_image_metadata_prefix_photoshop() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixPhotoshop").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixPhotoshop").as_ptr()))
 }
 
 ///|
@@ -2859,11 +2046,7 @@ pub fn k_cg_image_metadata_prefix_photoshop() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixtiff
 pub fn k_cg_image_metadata_prefix_tiff() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixTIFF").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixTIFF").as_ptr()))
 }
 
 ///|
@@ -2871,11 +2054,7 @@ pub fn k_cg_image_metadata_prefix_tiff() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixxmpbasic
 pub fn k_cg_image_metadata_prefix_xmp_basic() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixXMPBasic").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixXMPBasic").as_ptr()))
 }
 
 ///|
@@ -2883,11 +2062,7 @@ pub fn k_cg_image_metadata_prefix_xmp_basic() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataprefixxmprights
 pub fn k_cg_image_metadata_prefix_xmp_rights() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixXMPRights").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataPrefixXMPRights").as_ptr()))
 }
 
 ///|
@@ -2899,11 +2074,7 @@ pub fn k_cg_image_metadata_prefix_xmp_rights() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadataenumeraterecursively
 pub fn k_cg_image_metadata_enumerate_recursively() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataEnumerateRecursively").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataEnumerateRecursively").as_ptr()))
 }
 
 ///|
@@ -2911,11 +2082,7 @@ pub fn k_cg_image_metadata_enumerate_recursively() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcferrordomaincgimagemetadata
 pub fn k_cf_error_domain_cg_image_metadata() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFErrorDomainCGImageMetadata").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFErrorDomainCGImageMetadata").as_ptr()))
 }
 
 ///|
@@ -2925,11 +2092,7 @@ pub fn k_cf_error_domain_cg_image_metadata() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcetypeidentifierhint
 pub fn k_cg_image_source_type_identifier_hint() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceTypeIdentifierHint").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceTypeIdentifierHint").as_ptr()))
 }
 
 ///|
@@ -2969,11 +2132,7 @@ pub fn k_cg_image_source_type_identifier_hint() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourceallowabletypes
 pub fn k_cg_image_source_allowable_types() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceAllowableTypes").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceAllowableTypes").as_ptr()))
 }
 
 ///|
@@ -2985,11 +2144,7 @@ pub fn k_cg_image_source_allowable_types() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourceshouldcache
 pub fn k_cg_image_source_should_cache() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceShouldCache").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceShouldCache").as_ptr()))
 }
 
 ///|
@@ -3001,11 +2156,7 @@ pub fn k_cg_image_source_should_cache() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourceshouldcacheimmediately
 pub fn k_cg_image_source_should_cache_immediately() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceShouldCacheImmediately").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceShouldCacheImmediately").as_ptr()))
 }
 
 ///|
@@ -3017,11 +2168,7 @@ pub fn k_cg_image_source_should_cache_immediately() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourceshouldallowfloat
 pub fn k_cg_image_source_should_allow_float() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceShouldAllowFloat").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceShouldAllowFloat").as_ptr()))
 }
 
 ///|
@@ -3055,11 +2202,7 @@ pub fn k_cg_image_source_should_allow_float() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourceprioritizequality
 pub fn k_cg_image_source_prioritize_quality() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourcePrioritizeQuality").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourcePrioritizeQuality").as_ptr()))
 }
 
 ///|
@@ -3073,11 +2216,7 @@ pub fn k_cg_image_source_prioritize_quality() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcecreatethumbnailfromimageifabsent
 pub fn k_cg_image_source_create_thumbnail_from_image_if_absent() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceCreateThumbnailFromImageIfAbsent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceCreateThumbnailFromImageIfAbsent").as_ptr()))
 }
 
 ///|
@@ -3091,11 +2230,7 @@ pub fn k_cg_image_source_create_thumbnail_from_image_if_absent() -> @CoreFoundat
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcecreatethumbnailfromimagealways
 pub fn k_cg_image_source_create_thumbnail_from_image_always() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceCreateThumbnailFromImageAlways").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceCreateThumbnailFromImageAlways").as_ptr()))
 }
 
 ///|
@@ -3105,11 +2240,7 @@ pub fn k_cg_image_source_create_thumbnail_from_image_always() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcethumbnailmaxpixelsize
 pub fn k_cg_image_source_thumbnail_max_pixel_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceThumbnailMaxPixelSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceThumbnailMaxPixelSize").as_ptr()))
 }
 
 ///|
@@ -3119,11 +2250,7 @@ pub fn k_cg_image_source_thumbnail_max_pixel_size() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcecreatethumbnailwithtransform
 pub fn k_cg_image_source_create_thumbnail_with_transform() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceCreateThumbnailWithTransform").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceCreateThumbnailWithTransform").as_ptr()))
 }
 
 ///|
@@ -3135,11 +2262,7 @@ pub fn k_cg_image_source_create_thumbnail_with_transform() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcesubsamplefactor
 pub fn k_cg_image_source_subsample_factor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceSubsampleFactor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceSubsampleFactor").as_ptr()))
 }
 
 ///|
@@ -3149,61 +2272,37 @@ pub fn k_cg_image_source_subsample_factor() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcedecoderequest
 pub fn k_cg_image_source_decode_request() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceDecodeRequest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceDecodeRequest").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcedecodetohdr
 pub fn k_cg_image_source_decode_to_hdr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceDecodeToHDR").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceDecodeToHDR").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcedecodetosdr
 pub fn k_cg_image_source_decode_to_sdr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceDecodeToSDR").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceDecodeToSDR").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcegenerateimagespecificlumascaling
 pub fn k_cg_image_source_generate_image_specific_luma_scaling() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceGenerateImageSpecificLumaScaling").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceGenerateImageSpecificLumaScaling").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagesourcedecoderequestoptions
 pub fn k_cg_image_source_decode_request_options() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageSourceDecodeRequestOptions").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageSourceDecodeRequestOptions").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgcomputehdrstats
 pub fn k_cg_compute_hdr_stats() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGComputeHDRStats").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGComputeHDRStats").as_ptr()))
 }
 
 ///|
@@ -3213,11 +2312,7 @@ pub fn k_cg_compute_hdr_stats() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationlossycompressionquality
 pub fn k_cg_image_destination_lossy_compression_quality() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationLossyCompressionQuality").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationLossyCompressionQuality").as_ptr()))
 }
 
 ///|
@@ -3227,11 +2322,7 @@ pub fn k_cg_image_destination_lossy_compression_quality() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationbackgroundcolor
 pub fn k_cg_image_destination_background_color() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationBackgroundColor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationBackgroundColor").as_ptr()))
 }
 
 ///|
@@ -3241,11 +2332,7 @@ pub fn k_cg_image_destination_background_color() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationimagemaxpixelsize
 pub fn k_cg_image_destination_image_max_pixel_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationImageMaxPixelSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationImageMaxPixelSize").as_ptr()))
 }
 
 ///|
@@ -3255,11 +2342,7 @@ pub fn k_cg_image_destination_image_max_pixel_size() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationembedthumbnail
 pub fn k_cg_image_destination_embed_thumbnail() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEmbedThumbnail").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEmbedThumbnail").as_ptr()))
 }
 
 ///|
@@ -3269,11 +2352,7 @@ pub fn k_cg_image_destination_embed_thumbnail() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationoptimizecolorforsharing
 pub fn k_cg_image_destination_optimize_color_for_sharing() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationOptimizeColorForSharing").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationOptimizeColorForSharing").as_ptr()))
 }
 
 ///|
@@ -3283,11 +2362,7 @@ pub fn k_cg_image_destination_optimize_color_for_sharing() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationpreservegainmap
 pub fn k_cg_image_destination_preserve_gain_map() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationPreserveGainMap").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationPreserveGainMap").as_ptr()))
 }
 
 ///|
@@ -3297,11 +2372,7 @@ pub fn k_cg_image_destination_preserve_gain_map() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationmetadata
 pub fn k_cg_image_destination_metadata() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationMetadata").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationMetadata").as_ptr()))
 }
 
 ///|
@@ -3313,11 +2384,7 @@ pub fn k_cg_image_destination_metadata() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationmergemetadata
 pub fn k_cg_image_destination_merge_metadata() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationMergeMetadata").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationMergeMetadata").as_ptr()))
 }
 
 ///|
@@ -3327,11 +2394,7 @@ pub fn k_cg_image_destination_merge_metadata() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatashouldexcludexmp
 pub fn k_cg_image_metadata_should_exclude_xmp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataShouldExcludeXMP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataShouldExcludeXMP").as_ptr()))
 }
 
 ///|
@@ -3341,11 +2404,7 @@ pub fn k_cg_image_metadata_should_exclude_xmp() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagemetadatashouldexcludegps
 pub fn k_cg_image_metadata_should_exclude_gps() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageMetadataShouldExcludeGPS").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageMetadataShouldExcludeGPS").as_ptr()))
 }
 
 ///|
@@ -3357,11 +2416,7 @@ pub fn k_cg_image_metadata_should_exclude_gps() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationdatetime
 pub fn k_cg_image_destination_date_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationDateTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationDateTime").as_ptr()))
 }
 
 ///|
@@ -3373,239 +2428,139 @@ pub fn k_cg_image_destination_date_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationorientation
 pub fn k_cg_image_destination_orientation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationOrientation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationOrientation").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyencoder
 pub fn k_cg_image_property_encoder() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyEncoder").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyEncoder").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyastcencoder
 pub fn k_cg_image_property_astc_encoder() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyASTCEncoder").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyASTCEncoder").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypvrencoder
 pub fn k_cg_image_property_pvr_encoder() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPVREncoder").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPVREncoder").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertybcencoder
 pub fn k_cg_image_property_bc_encoder() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyBCEncoder").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyBCEncoder").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertybcformat
 pub fn k_cg_image_property_bc_format() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyBCFormat").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyBCFormat").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyastcblocksize
 pub fn k_cg_image_property_astc_block_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyASTCBlockSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyASTCBlockSize").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyastcblocksize4x4
 pub fn k_cg_image_property_astc_block_size4x4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyASTCBlockSize4x4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyASTCBlockSize4x4").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyastcblocksize8x8
 pub fn k_cg_image_property_astc_block_size8x8() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyASTCBlockSize8x8").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyASTCBlockSize8x8").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencoderequest
 pub fn k_cg_image_destination_encode_request() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeRequest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeRequest").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodetosdr
 pub fn k_cg_image_destination_encode_to_sdr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeToSDR").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeToSDR").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodetoisohdr
 pub fn k_cg_image_destination_encode_to_isohdr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeToISOHDR").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeToISOHDR").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodetoisogainmap
 pub fn k_cg_image_destination_encode_to_iso_gainmap() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeToISOGainmap").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeToISOGainmap").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencoderequestoptions
 pub fn k_cg_image_destination_encode_request_options() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeRequestOptions").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeRequestOptions").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodebaseissdr
 pub fn k_cg_image_destination_encode_base_is_sdr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeBaseIsSDR").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeBaseIsSDR").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodetonemapmode
 pub fn k_cg_image_destination_encode_tonemap_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeTonemapMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeTonemapMode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodeisbaseimage
 pub fn k_cg_image_destination_encode_is_base_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeIsBaseImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeIsBaseImage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodebasecolorspace
 pub fn k_cg_image_destination_encode_base_color_space() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeBaseColorSpace").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeBaseColorSpace").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodebasepixelformatrequest
 pub fn k_cg_image_destination_encode_base_pixel_format_request() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImageDestinationEncodeBasePixelFormatRequest",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeBasePixelFormatRequest").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodegenerategainmapwithbaseimage
 pub fn k_cg_image_destination_encode_generate_gain_map_with_base_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImageDestinationEncodeGenerateGainMapWithBaseImage",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeGenerateGainMapWithBaseImage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodegainmappixelformatrequest
 pub fn k_cg_image_destination_encode_gain_map_pixel_format_request() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImageDestinationEncodeGainMapPixelFormatRequest",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeGainMapPixelFormatRequest").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodegainmapsubsamplefactor
 pub fn k_cg_image_destination_encode_gain_map_subsample_factor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImageDestinationEncodeGainMapSubsampleFactor",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeGainMapSubsampleFactor").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagedestinationencodealternatecolorspace
 pub fn k_cg_image_destination_encode_alternate_color_space() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeAlternateColorSpace").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageDestinationEncodeAlternateColorSpace").as_ptr()))
 }
 
 ///|
@@ -3615,11 +2570,7 @@ pub fn k_cg_image_destination_encode_alternate_color_space() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffdictionary
 pub fn k_cg_image_property_tiff_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFDictionary").as_ptr()))
 }
 
 ///|
@@ -3629,11 +2580,7 @@ pub fn k_cg_image_property_tiff_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygifdictionary
 pub fn k_cg_image_property_gif_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFDictionary").as_ptr()))
 }
 
 ///|
@@ -3643,21 +2590,13 @@ pub fn k_cg_image_property_gif_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyjfifdictionary
 pub fn k_cg_image_property_jfif_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFDictionary").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyheifdictionary
 pub fn k_cg_image_property_heif_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHEIFDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHEIFDictionary").as_ptr()))
 }
 
 ///|
@@ -3665,11 +2604,7 @@ pub fn k_cg_image_property_heif_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyheicsdictionary
 pub fn k_cg_image_property_heics_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSDictionary").as_ptr()))
 }
 
 ///|
@@ -3677,11 +2612,7 @@ pub fn k_cg_image_property_heics_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifdictionary
 pub fn k_cg_image_property_exif_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDictionary").as_ptr()))
 }
 
 ///|
@@ -3691,11 +2622,7 @@ pub fn k_cg_image_property_exif_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngdictionary
 pub fn k_cg_image_property_png_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGDictionary").as_ptr()))
 }
 
 ///|
@@ -3703,11 +2630,7 @@ pub fn k_cg_image_property_png_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcdictionary
 pub fn k_cg_image_property_iptc_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCDictionary").as_ptr()))
 }
 
 ///|
@@ -3715,11 +2638,7 @@ pub fn k_cg_image_property_iptc_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdictionary
 pub fn k_cg_image_property_gps_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDictionary").as_ptr()))
 }
 
 ///|
@@ -3727,11 +2646,7 @@ pub fn k_cg_image_property_gps_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyrawdictionary
 pub fn k_cg_image_property_raw_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyRawDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyRawDictionary").as_ptr()))
 }
 
 ///|
@@ -3741,11 +2656,7 @@ pub fn k_cg_image_property_raw_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffdictionary
 pub fn k_cg_image_property_ciff_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFDictionary").as_ptr()))
 }
 
 ///|
@@ -3753,11 +2664,7 @@ pub fn k_cg_image_property_ciff_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakercanondictionary
 pub fn k_cg_image_property_maker_canon_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonDictionary").as_ptr()))
 }
 
 ///|
@@ -3765,11 +2672,7 @@ pub fn k_cg_image_property_maker_canon_dictionary() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikondictionary
 pub fn k_cg_image_property_maker_nikon_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonDictionary").as_ptr()))
 }
 
 ///|
@@ -3777,11 +2680,7 @@ pub fn k_cg_image_property_maker_nikon_dictionary() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakerminoltadictionary
 pub fn k_cg_image_property_maker_minolta_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerMinoltaDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerMinoltaDictionary").as_ptr()))
 }
 
 ///|
@@ -3789,11 +2688,7 @@ pub fn k_cg_image_property_maker_minolta_dictionary() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakerfujidictionary
 pub fn k_cg_image_property_maker_fuji_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerFujiDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerFujiDictionary").as_ptr()))
 }
 
 ///|
@@ -3801,11 +2696,7 @@ pub fn k_cg_image_property_maker_fuji_dictionary() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakerolympusdictionary
 pub fn k_cg_image_property_maker_olympus_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerOlympusDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerOlympusDictionary").as_ptr()))
 }
 
 ///|
@@ -3813,11 +2704,7 @@ pub fn k_cg_image_property_maker_olympus_dictionary() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakerpentaxdictionary
 pub fn k_cg_image_property_maker_pentax_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerPentaxDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerPentaxDictionary").as_ptr()))
 }
 
 ///|
@@ -3827,11 +2714,7 @@ pub fn k_cg_image_property_maker_pentax_dictionary() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageproperty8bimdictionary
 pub fn k_cg_image_property8_bim_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageProperty8BIMDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageProperty8BIMDictionary").as_ptr()))
 }
 
 ///|
@@ -3841,11 +2724,7 @@ pub fn k_cg_image_property8_bim_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngdictionary
 pub fn k_cg_image_property_dng_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDictionary").as_ptr()))
 }
 
 ///|
@@ -3853,11 +2732,7 @@ pub fn k_cg_image_property_dng_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauxdictionary
 pub fn k_cg_image_property_exif_aux_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxDictionary").as_ptr()))
 }
 
 ///|
@@ -3865,11 +2740,7 @@ pub fn k_cg_image_property_exif_aux_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyopenexrdictionary
 pub fn k_cg_image_property_open_exr_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyOpenEXRDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyOpenEXRDictionary").as_ptr()))
 }
 
 ///|
@@ -3877,11 +2748,7 @@ pub fn k_cg_image_property_open_exr_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakerappledictionary
 pub fn k_cg_image_property_maker_apple_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerAppleDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerAppleDictionary").as_ptr()))
 }
 
 ///|
@@ -3891,11 +2758,7 @@ pub fn k_cg_image_property_maker_apple_dictionary() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyfilecontentsdictionary
 pub fn k_cg_image_property_file_contents_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyFileContentsDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyFileContentsDictionary").as_ptr()))
 }
 
 ///|
@@ -3903,31 +2766,19 @@ pub fn k_cg_image_property_file_contents_dictionary() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertywebpdictionary
 pub fn k_cg_image_property_web_p_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPDictionary").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyavisdictionary
 pub fn k_cg_image_property_avis_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyAVISDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyAVISDictionary").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytgadictionary
 pub fn k_cg_image_property_tga_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTGADictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTGADictionary").as_ptr()))
 }
 
 ///|
@@ -3937,11 +2788,7 @@ pub fn k_cg_image_property_tga_dictionary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyfilesize
 pub fn k_cg_image_property_file_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyFileSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyFileSize").as_ptr()))
 }
 
 ///|
@@ -3951,11 +2798,7 @@ pub fn k_cg_image_property_file_size() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypixelheight
 pub fn k_cg_image_property_pixel_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPixelHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPixelHeight").as_ptr()))
 }
 
 ///|
@@ -3965,11 +2808,7 @@ pub fn k_cg_image_property_pixel_height() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypixelwidth
 pub fn k_cg_image_property_pixel_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPixelWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPixelWidth").as_ptr()))
 }
 
 ///|
@@ -3979,11 +2818,7 @@ pub fn k_cg_image_property_pixel_width() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydpiheight
 pub fn k_cg_image_property_dpi_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDPIHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDPIHeight").as_ptr()))
 }
 
 ///|
@@ -3993,11 +2828,7 @@ pub fn k_cg_image_property_dpi_height() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydpiwidth
 pub fn k_cg_image_property_dpi_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDPIWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDPIWidth").as_ptr()))
 }
 
 ///|
@@ -4007,11 +2838,7 @@ pub fn k_cg_image_property_dpi_width() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydepth
 pub fn k_cg_image_property_depth() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDepth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDepth").as_ptr()))
 }
 
 ///|
@@ -4021,11 +2848,7 @@ pub fn k_cg_image_property_depth() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyorientation
 pub fn k_cg_image_property_orientation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyOrientation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyOrientation").as_ptr()))
 }
 
 ///|
@@ -4035,11 +2858,7 @@ pub fn k_cg_image_property_orientation() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyisfloat
 pub fn k_cg_image_property_is_float() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIsFloat").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIsFloat").as_ptr()))
 }
 
 ///|
@@ -4049,11 +2868,7 @@ pub fn k_cg_image_property_is_float() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyisindexed
 pub fn k_cg_image_property_is_indexed() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIsIndexed").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIsIndexed").as_ptr()))
 }
 
 ///|
@@ -4063,11 +2878,7 @@ pub fn k_cg_image_property_is_indexed() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyhasalpha
 pub fn k_cg_image_property_has_alpha() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHasAlpha").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHasAlpha").as_ptr()))
 }
 
 ///|
@@ -4079,11 +2890,7 @@ pub fn k_cg_image_property_has_alpha() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycolormodel
 pub fn k_cg_image_property_color_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModel").as_ptr()))
 }
 
 ///|
@@ -4093,11 +2900,7 @@ pub fn k_cg_image_property_color_model() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyprofilename
 pub fn k_cg_image_property_profile_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyProfileName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyProfileName").as_ptr()))
 }
 
 ///|
@@ -4105,11 +2908,7 @@ pub fn k_cg_image_property_profile_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyprimaryimage
 pub fn k_cg_image_property_primary_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPrimaryImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPrimaryImage").as_ptr()))
 }
 
 ///|
@@ -4119,11 +2918,7 @@ pub fn k_cg_image_property_primary_image() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycolormodelrgb
 pub fn k_cg_image_property_color_model_rgb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModelRGB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModelRGB").as_ptr()))
 }
 
 ///|
@@ -4133,11 +2928,7 @@ pub fn k_cg_image_property_color_model_rgb() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycolormodelgray
 pub fn k_cg_image_property_color_model_gray() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModelGray").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModelGray").as_ptr()))
 }
 
 ///|
@@ -4147,11 +2938,7 @@ pub fn k_cg_image_property_color_model_gray() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycolormodelcmyk
 pub fn k_cg_image_property_color_model_cmyk() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModelCMYK").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModelCMYK").as_ptr()))
 }
 
 ///|
@@ -4161,11 +2948,7 @@ pub fn k_cg_image_property_color_model_cmyk() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycolormodellab
 pub fn k_cg_image_property_color_model_lab() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModelLab").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyColorModelLab").as_ptr()))
 }
 
 ///|
@@ -4173,11 +2956,7 @@ pub fn k_cg_image_property_color_model_lab() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffcompression
 pub fn k_cg_image_property_tiff_compression() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFCompression").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFCompression").as_ptr()))
 }
 
 ///|
@@ -4185,11 +2964,7 @@ pub fn k_cg_image_property_tiff_compression() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffphotometricinterpretation
 pub fn k_cg_image_property_tiff_photometric_interpretation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFPhotometricInterpretation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFPhotometricInterpretation").as_ptr()))
 }
 
 ///|
@@ -4197,11 +2972,7 @@ pub fn k_cg_image_property_tiff_photometric_interpretation() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffdocumentname
 pub fn k_cg_image_property_tiff_document_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFDocumentName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFDocumentName").as_ptr()))
 }
 
 ///|
@@ -4209,11 +2980,7 @@ pub fn k_cg_image_property_tiff_document_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffimagedescription
 pub fn k_cg_image_property_tiff_image_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFImageDescription").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFImageDescription").as_ptr()))
 }
 
 ///|
@@ -4221,11 +2988,7 @@ pub fn k_cg_image_property_tiff_image_description() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffmake
 pub fn k_cg_image_property_tiff_make() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFMake").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFMake").as_ptr()))
 }
 
 ///|
@@ -4233,11 +2996,7 @@ pub fn k_cg_image_property_tiff_make() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffmodel
 pub fn k_cg_image_property_tiff_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFModel").as_ptr()))
 }
 
 ///|
@@ -4245,11 +3004,7 @@ pub fn k_cg_image_property_tiff_model() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytifforientation
 pub fn k_cg_image_property_tiff_orientation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFOrientation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFOrientation").as_ptr()))
 }
 
 ///|
@@ -4257,11 +3012,7 @@ pub fn k_cg_image_property_tiff_orientation() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffxresolution
 pub fn k_cg_image_property_tiffx_resolution() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFXResolution").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFXResolution").as_ptr()))
 }
 
 ///|
@@ -4269,31 +3020,19 @@ pub fn k_cg_image_property_tiffx_resolution() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffyresolution
 pub fn k_cg_image_property_tiffy_resolution() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFYResolution").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFYResolution").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffxposition
 pub fn k_cg_image_property_tiffx_position() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFXPosition").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFXPosition").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffyposition
 pub fn k_cg_image_property_tiffy_position() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFYPosition").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFYPosition").as_ptr()))
 }
 
 ///|
@@ -4301,11 +3040,7 @@ pub fn k_cg_image_property_tiffy_position() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffresolutionunit
 pub fn k_cg_image_property_tiff_resolution_unit() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFResolutionUnit").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFResolutionUnit").as_ptr()))
 }
 
 ///|
@@ -4313,11 +3048,7 @@ pub fn k_cg_image_property_tiff_resolution_unit() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffsoftware
 pub fn k_cg_image_property_tiff_software() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFSoftware").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFSoftware").as_ptr()))
 }
 
 ///|
@@ -4325,11 +3056,7 @@ pub fn k_cg_image_property_tiff_software() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytifftransferfunction
 pub fn k_cg_image_property_tiff_transfer_function() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFTransferFunction").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFTransferFunction").as_ptr()))
 }
 
 ///|
@@ -4337,11 +3064,7 @@ pub fn k_cg_image_property_tiff_transfer_function() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffdatetime
 pub fn k_cg_image_property_tiff_date_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFDateTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFDateTime").as_ptr()))
 }
 
 ///|
@@ -4349,11 +3072,7 @@ pub fn k_cg_image_property_tiff_date_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffartist
 pub fn k_cg_image_property_tiff_artist() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFArtist").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFArtist").as_ptr()))
 }
 
 ///|
@@ -4361,11 +3080,7 @@ pub fn k_cg_image_property_tiff_artist() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffhostcomputer
 pub fn k_cg_image_property_tiff_host_computer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFHostComputer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFHostComputer").as_ptr()))
 }
 
 ///|
@@ -4373,11 +3088,7 @@ pub fn k_cg_image_property_tiff_host_computer() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffcopyright
 pub fn k_cg_image_property_tiff_copyright() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFCopyright").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFCopyright").as_ptr()))
 }
 
 ///|
@@ -4385,11 +3096,7 @@ pub fn k_cg_image_property_tiff_copyright() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffwhitepoint
 pub fn k_cg_image_property_tiff_white_point() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFWhitePoint").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFWhitePoint").as_ptr()))
 }
 
 ///|
@@ -4397,31 +3104,19 @@ pub fn k_cg_image_property_tiff_white_point() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytiffprimarychromaticities
 pub fn k_cg_image_property_tiff_primary_chromaticities() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFPrimaryChromaticities").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFPrimaryChromaticities").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytifftilewidth
 pub fn k_cg_image_property_tiff_tile_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFTileWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFTileWidth").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytifftilelength
 pub fn k_cg_image_property_tiff_tile_length() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFTileLength").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTIFFTileLength").as_ptr()))
 }
 
 ///|
@@ -4429,11 +3124,7 @@ pub fn k_cg_image_property_tiff_tile_length() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyjfifversion
 pub fn k_cg_image_property_jfif_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFVersion").as_ptr()))
 }
 
 ///|
@@ -4441,11 +3132,7 @@ pub fn k_cg_image_property_jfif_version() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyjfifxdensity
 pub fn k_cg_image_property_jfifx_density() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFXDensity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFXDensity").as_ptr()))
 }
 
 ///|
@@ -4453,11 +3140,7 @@ pub fn k_cg_image_property_jfifx_density() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyjfifydensity
 pub fn k_cg_image_property_jfify_density() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFYDensity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFYDensity").as_ptr()))
 }
 
 ///|
@@ -4465,11 +3148,7 @@ pub fn k_cg_image_property_jfify_density() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyjfifdensityunit
 pub fn k_cg_image_property_jfif_density_unit() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFDensityUnit").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFDensityUnit").as_ptr()))
 }
 
 ///|
@@ -4477,11 +3156,7 @@ pub fn k_cg_image_property_jfif_density_unit() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyjfifisprogressive
 pub fn k_cg_image_property_jfif_is_progressive() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFIsProgressive").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyJFIFIsProgressive").as_ptr()))
 }
 
 ///|
@@ -4491,11 +3166,7 @@ pub fn k_cg_image_property_jfif_is_progressive() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyheicsloopcount
 pub fn k_cg_image_property_heics_loop_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSLoopCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSLoopCount").as_ptr()))
 }
 
 ///|
@@ -4505,11 +3176,7 @@ pub fn k_cg_image_property_heics_loop_count() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyheicsdelaytime
 pub fn k_cg_image_property_heics_delay_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSDelayTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSDelayTime").as_ptr()))
 }
 
 ///|
@@ -4519,11 +3186,7 @@ pub fn k_cg_image_property_heics_delay_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyheicsunclampeddelaytime
 pub fn k_cg_image_property_heics_unclamped_delay_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSUnclampedDelayTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSUnclampedDelayTime").as_ptr()))
 }
 
 ///|
@@ -4531,11 +3194,7 @@ pub fn k_cg_image_property_heics_unclamped_delay_time() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyheicscanvaspixelwidth
 pub fn k_cg_image_property_heics_canvas_pixel_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSCanvasPixelWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSCanvasPixelWidth").as_ptr()))
 }
 
 ///|
@@ -4543,11 +3202,7 @@ pub fn k_cg_image_property_heics_canvas_pixel_width() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyheicscanvaspixelheight
 pub fn k_cg_image_property_heics_canvas_pixel_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSCanvasPixelHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSCanvasPixelHeight").as_ptr()))
 }
 
 ///|
@@ -4557,11 +3212,7 @@ pub fn k_cg_image_property_heics_canvas_pixel_height() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyheicsframeinfoarray
 pub fn k_cg_image_property_heics_frame_info_array() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSFrameInfoArray").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHEICSFrameInfoArray").as_ptr()))
 }
 
 ///|
@@ -4569,11 +3220,7 @@ pub fn k_cg_image_property_heics_frame_info_array() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifexposuretime
 pub fn k_cg_image_property_exif_exposure_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureTime").as_ptr()))
 }
 
 ///|
@@ -4581,11 +3228,7 @@ pub fn k_cg_image_property_exif_exposure_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiffnumber
 pub fn k_cg_image_property_exif_f_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFNumber").as_ptr()))
 }
 
 ///|
@@ -4593,11 +3236,7 @@ pub fn k_cg_image_property_exif_f_number() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifexposureprogram
 pub fn k_cg_image_property_exif_exposure_program() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureProgram").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureProgram").as_ptr()))
 }
 
 ///|
@@ -4605,11 +3244,7 @@ pub fn k_cg_image_property_exif_exposure_program() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifspectralsensitivity
 pub fn k_cg_image_property_exif_spectral_sensitivity() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSpectralSensitivity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSpectralSensitivity").as_ptr()))
 }
 
 ///|
@@ -4617,11 +3252,7 @@ pub fn k_cg_image_property_exif_spectral_sensitivity() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifisospeedratings
 pub fn k_cg_image_property_exif_iso_speed_ratings() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifISOSpeedRatings").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifISOSpeedRatings").as_ptr()))
 }
 
 ///|
@@ -4629,11 +3260,7 @@ pub fn k_cg_image_property_exif_iso_speed_ratings() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifoecf
 pub fn k_cg_image_property_exif_oecf() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifOECF").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifOECF").as_ptr()))
 }
 
 ///|
@@ -4641,11 +3268,7 @@ pub fn k_cg_image_property_exif_oecf() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsensitivitytype
 pub fn k_cg_image_property_exif_sensitivity_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSensitivityType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSensitivityType").as_ptr()))
 }
 
 ///|
@@ -4653,11 +3276,7 @@ pub fn k_cg_image_property_exif_sensitivity_type() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifstandardoutputsensitivity
 pub fn k_cg_image_property_exif_standard_output_sensitivity() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifStandardOutputSensitivity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifStandardOutputSensitivity").as_ptr()))
 }
 
 ///|
@@ -4665,11 +3284,7 @@ pub fn k_cg_image_property_exif_standard_output_sensitivity() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifrecommendedexposureindex
 pub fn k_cg_image_property_exif_recommended_exposure_index() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifRecommendedExposureIndex").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifRecommendedExposureIndex").as_ptr()))
 }
 
 ///|
@@ -4677,11 +3292,7 @@ pub fn k_cg_image_property_exif_recommended_exposure_index() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifisospeed
 pub fn k_cg_image_property_exif_iso_speed() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifISOSpeed").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifISOSpeed").as_ptr()))
 }
 
 ///|
@@ -4689,11 +3300,7 @@ pub fn k_cg_image_property_exif_iso_speed() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifisospeedlatitudeyyy
 pub fn k_cg_image_property_exif_iso_speed_latitudeyyy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifISOSpeedLatitudeyyy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifISOSpeedLatitudeyyy").as_ptr()))
 }
 
 ///|
@@ -4701,11 +3308,7 @@ pub fn k_cg_image_property_exif_iso_speed_latitudeyyy() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifisospeedlatitudezzz
 pub fn k_cg_image_property_exif_iso_speed_latitudezzz() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifISOSpeedLatitudezzz").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifISOSpeedLatitudezzz").as_ptr()))
 }
 
 ///|
@@ -4713,11 +3316,7 @@ pub fn k_cg_image_property_exif_iso_speed_latitudezzz() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifversion
 pub fn k_cg_image_property_exif_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifVersion").as_ptr()))
 }
 
 ///|
@@ -4725,11 +3324,7 @@ pub fn k_cg_image_property_exif_version() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifdatetimeoriginal
 pub fn k_cg_image_property_exif_date_time_original() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDateTimeOriginal").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDateTimeOriginal").as_ptr()))
 }
 
 ///|
@@ -4737,41 +3332,25 @@ pub fn k_cg_image_property_exif_date_time_original() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifdatetimedigitized
 pub fn k_cg_image_property_exif_date_time_digitized() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDateTimeDigitized").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDateTimeDigitized").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifoffsettime
 pub fn k_cg_image_property_exif_offset_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifOffsetTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifOffsetTime").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifoffsettimeoriginal
 pub fn k_cg_image_property_exif_offset_time_original() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifOffsetTimeOriginal").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifOffsetTimeOriginal").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifoffsettimedigitized
 pub fn k_cg_image_property_exif_offset_time_digitized() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifOffsetTimeDigitized").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifOffsetTimeDigitized").as_ptr()))
 }
 
 ///|
@@ -4781,11 +3360,7 @@ pub fn k_cg_image_property_exif_offset_time_digitized() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifcomponentsconfiguration
 pub fn k_cg_image_property_exif_components_configuration() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifComponentsConfiguration").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifComponentsConfiguration").as_ptr()))
 }
 
 ///|
@@ -4793,11 +3368,7 @@ pub fn k_cg_image_property_exif_components_configuration() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifcompressedbitsperpixel
 pub fn k_cg_image_property_exif_compressed_bits_per_pixel() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCompressedBitsPerPixel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCompressedBitsPerPixel").as_ptr()))
 }
 
 ///|
@@ -4805,11 +3376,7 @@ pub fn k_cg_image_property_exif_compressed_bits_per_pixel() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifshutterspeedvalue
 pub fn k_cg_image_property_exif_shutter_speed_value() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifShutterSpeedValue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifShutterSpeedValue").as_ptr()))
 }
 
 ///|
@@ -4817,11 +3384,7 @@ pub fn k_cg_image_property_exif_shutter_speed_value() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifaperturevalue
 pub fn k_cg_image_property_exif_aperture_value() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifApertureValue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifApertureValue").as_ptr()))
 }
 
 ///|
@@ -4829,11 +3392,7 @@ pub fn k_cg_image_property_exif_aperture_value() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifbrightnessvalue
 pub fn k_cg_image_property_exif_brightness_value() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifBrightnessValue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifBrightnessValue").as_ptr()))
 }
 
 ///|
@@ -4841,11 +3400,7 @@ pub fn k_cg_image_property_exif_brightness_value() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifexposurebiasvalue
 pub fn k_cg_image_property_exif_exposure_bias_value() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureBiasValue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureBiasValue").as_ptr()))
 }
 
 ///|
@@ -4853,11 +3408,7 @@ pub fn k_cg_image_property_exif_exposure_bias_value() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifmaxaperturevalue
 pub fn k_cg_image_property_exif_max_aperture_value() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifMaxApertureValue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifMaxApertureValue").as_ptr()))
 }
 
 ///|
@@ -4865,11 +3416,7 @@ pub fn k_cg_image_property_exif_max_aperture_value() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsubjectdistance
 pub fn k_cg_image_property_exif_subject_distance() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubjectDistance").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubjectDistance").as_ptr()))
 }
 
 ///|
@@ -4877,11 +3424,7 @@ pub fn k_cg_image_property_exif_subject_distance() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifmeteringmode
 pub fn k_cg_image_property_exif_metering_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifMeteringMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifMeteringMode").as_ptr()))
 }
 
 ///|
@@ -4889,11 +3432,7 @@ pub fn k_cg_image_property_exif_metering_mode() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiflightsource
 pub fn k_cg_image_property_exif_light_source() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLightSource").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLightSource").as_ptr()))
 }
 
 ///|
@@ -4901,11 +3440,7 @@ pub fn k_cg_image_property_exif_light_source() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifflash
 pub fn k_cg_image_property_exif_flash() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFlash").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFlash").as_ptr()))
 }
 
 ///|
@@ -4913,11 +3448,7 @@ pub fn k_cg_image_property_exif_flash() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiffocallength
 pub fn k_cg_image_property_exif_focal_length() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalLength").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalLength").as_ptr()))
 }
 
 ///|
@@ -4925,11 +3456,7 @@ pub fn k_cg_image_property_exif_focal_length() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsubjectarea
 pub fn k_cg_image_property_exif_subject_area() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubjectArea").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubjectArea").as_ptr()))
 }
 
 ///|
@@ -4937,11 +3464,7 @@ pub fn k_cg_image_property_exif_subject_area() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifmakernote
 pub fn k_cg_image_property_exif_maker_note() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifMakerNote").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifMakerNote").as_ptr()))
 }
 
 ///|
@@ -4949,11 +3472,7 @@ pub fn k_cg_image_property_exif_maker_note() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifusercomment
 pub fn k_cg_image_property_exif_user_comment() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifUserComment").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifUserComment").as_ptr()))
 }
 
 ///|
@@ -4961,11 +3480,7 @@ pub fn k_cg_image_property_exif_user_comment() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsubsectime
 pub fn k_cg_image_property_exif_subsec_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubsecTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubsecTime").as_ptr()))
 }
 
 ///|
@@ -4973,11 +3488,7 @@ pub fn k_cg_image_property_exif_subsec_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsubsectimeoriginal
 pub fn k_cg_image_property_exif_subsec_time_original() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubsecTimeOriginal").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubsecTimeOriginal").as_ptr()))
 }
 
 ///|
@@ -4985,11 +3496,7 @@ pub fn k_cg_image_property_exif_subsec_time_original() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsubsectimedigitized
 pub fn k_cg_image_property_exif_subsec_time_digitized() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubsecTimeDigitized").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubsecTimeDigitized").as_ptr()))
 }
 
 ///|
@@ -4999,11 +3506,7 @@ pub fn k_cg_image_property_exif_subsec_time_digitized() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifflashpixversion
 pub fn k_cg_image_property_exif_flash_pix_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFlashPixVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFlashPixVersion").as_ptr()))
 }
 
 ///|
@@ -5011,11 +3514,7 @@ pub fn k_cg_image_property_exif_flash_pix_version() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifcolorspace
 pub fn k_cg_image_property_exif_color_space() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifColorSpace").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifColorSpace").as_ptr()))
 }
 
 ///|
@@ -5023,11 +3522,7 @@ pub fn k_cg_image_property_exif_color_space() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifpixelxdimension
 pub fn k_cg_image_property_exif_pixel_x_dimension() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifPixelXDimension").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifPixelXDimension").as_ptr()))
 }
 
 ///|
@@ -5035,11 +3530,7 @@ pub fn k_cg_image_property_exif_pixel_x_dimension() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifpixelydimension
 pub fn k_cg_image_property_exif_pixel_y_dimension() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifPixelYDimension").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifPixelYDimension").as_ptr()))
 }
 
 ///|
@@ -5047,11 +3538,7 @@ pub fn k_cg_image_property_exif_pixel_y_dimension() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifrelatedsoundfile
 pub fn k_cg_image_property_exif_related_sound_file() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifRelatedSoundFile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifRelatedSoundFile").as_ptr()))
 }
 
 ///|
@@ -5059,11 +3546,7 @@ pub fn k_cg_image_property_exif_related_sound_file() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifflashenergy
 pub fn k_cg_image_property_exif_flash_energy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFlashEnergy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFlashEnergy").as_ptr()))
 }
 
 ///|
@@ -5073,11 +3556,7 @@ pub fn k_cg_image_property_exif_flash_energy() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifspatialfrequencyresponse
 pub fn k_cg_image_property_exif_spatial_frequency_response() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSpatialFrequencyResponse").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSpatialFrequencyResponse").as_ptr()))
 }
 
 ///|
@@ -5085,11 +3564,7 @@ pub fn k_cg_image_property_exif_spatial_frequency_response() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiffocalplanexresolution
 pub fn k_cg_image_property_exif_focal_plane_x_resolution() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalPlaneXResolution").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalPlaneXResolution").as_ptr()))
 }
 
 ///|
@@ -5097,11 +3572,7 @@ pub fn k_cg_image_property_exif_focal_plane_x_resolution() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiffocalplaneyresolution
 pub fn k_cg_image_property_exif_focal_plane_y_resolution() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalPlaneYResolution").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalPlaneYResolution").as_ptr()))
 }
 
 ///|
@@ -5109,11 +3580,7 @@ pub fn k_cg_image_property_exif_focal_plane_y_resolution() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiffocalplaneresolutionunit
 pub fn k_cg_image_property_exif_focal_plane_resolution_unit() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalPlaneResolutionUnit").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalPlaneResolutionUnit").as_ptr()))
 }
 
 ///|
@@ -5121,11 +3588,7 @@ pub fn k_cg_image_property_exif_focal_plane_resolution_unit() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsubjectlocation
 pub fn k_cg_image_property_exif_subject_location() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubjectLocation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubjectLocation").as_ptr()))
 }
 
 ///|
@@ -5133,11 +3596,7 @@ pub fn k_cg_image_property_exif_subject_location() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifexposureindex
 pub fn k_cg_image_property_exif_exposure_index() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureIndex").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureIndex").as_ptr()))
 }
 
 ///|
@@ -5145,11 +3604,7 @@ pub fn k_cg_image_property_exif_exposure_index() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsensingmethod
 pub fn k_cg_image_property_exif_sensing_method() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSensingMethod").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSensingMethod").as_ptr()))
 }
 
 ///|
@@ -5157,11 +3612,7 @@ pub fn k_cg_image_property_exif_sensing_method() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiffilesource
 pub fn k_cg_image_property_exif_file_source() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFileSource").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFileSource").as_ptr()))
 }
 
 ///|
@@ -5169,11 +3620,7 @@ pub fn k_cg_image_property_exif_file_source() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifscenetype
 pub fn k_cg_image_property_exif_scene_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSceneType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSceneType").as_ptr()))
 }
 
 ///|
@@ -5181,11 +3628,7 @@ pub fn k_cg_image_property_exif_scene_type() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifcfapattern
 pub fn k_cg_image_property_exif_cfa_pattern() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCFAPattern").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCFAPattern").as_ptr()))
 }
 
 ///|
@@ -5193,11 +3636,7 @@ pub fn k_cg_image_property_exif_cfa_pattern() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifcustomrendered
 pub fn k_cg_image_property_exif_custom_rendered() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCustomRendered").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCustomRendered").as_ptr()))
 }
 
 ///|
@@ -5205,11 +3644,7 @@ pub fn k_cg_image_property_exif_custom_rendered() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifexposuremode
 pub fn k_cg_image_property_exif_exposure_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifExposureMode").as_ptr()))
 }
 
 ///|
@@ -5217,11 +3652,7 @@ pub fn k_cg_image_property_exif_exposure_mode() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifwhitebalance
 pub fn k_cg_image_property_exif_white_balance() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifWhiteBalance").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifWhiteBalance").as_ptr()))
 }
 
 ///|
@@ -5229,11 +3660,7 @@ pub fn k_cg_image_property_exif_white_balance() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifdigitalzoomratio
 pub fn k_cg_image_property_exif_digital_zoom_ratio() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDigitalZoomRatio").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDigitalZoomRatio").as_ptr()))
 }
 
 ///|
@@ -5241,11 +3668,7 @@ pub fn k_cg_image_property_exif_digital_zoom_ratio() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiffocallenin35mmfilm
 pub fn k_cg_image_property_exif_focal_len_in35mm_film() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalLenIn35mmFilm").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifFocalLenIn35mmFilm").as_ptr()))
 }
 
 ///|
@@ -5253,11 +3676,7 @@ pub fn k_cg_image_property_exif_focal_len_in35mm_film() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifscenecapturetype
 pub fn k_cg_image_property_exif_scene_capture_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSceneCaptureType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSceneCaptureType").as_ptr()))
 }
 
 ///|
@@ -5265,11 +3684,7 @@ pub fn k_cg_image_property_exif_scene_capture_type() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifgaincontrol
 pub fn k_cg_image_property_exif_gain_control() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifGainControl").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifGainControl").as_ptr()))
 }
 
 ///|
@@ -5277,11 +3692,7 @@ pub fn k_cg_image_property_exif_gain_control() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifcontrast
 pub fn k_cg_image_property_exif_contrast() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifContrast").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifContrast").as_ptr()))
 }
 
 ///|
@@ -5289,11 +3700,7 @@ pub fn k_cg_image_property_exif_contrast() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsaturation
 pub fn k_cg_image_property_exif_saturation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSaturation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSaturation").as_ptr()))
 }
 
 ///|
@@ -5301,11 +3708,7 @@ pub fn k_cg_image_property_exif_saturation() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsharpness
 pub fn k_cg_image_property_exif_sharpness() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSharpness").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSharpness").as_ptr()))
 }
 
 ///|
@@ -5313,11 +3716,7 @@ pub fn k_cg_image_property_exif_sharpness() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifdevicesettingdescription
 pub fn k_cg_image_property_exif_device_setting_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDeviceSettingDescription").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifDeviceSettingDescription").as_ptr()))
 }
 
 ///|
@@ -5325,11 +3724,7 @@ pub fn k_cg_image_property_exif_device_setting_description() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsubjectdistrange
 pub fn k_cg_image_property_exif_subject_dist_range() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubjectDistRange").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubjectDistRange").as_ptr()))
 }
 
 ///|
@@ -5337,11 +3732,7 @@ pub fn k_cg_image_property_exif_subject_dist_range() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifimageuniqueid
 pub fn k_cg_image_property_exif_image_unique_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifImageUniqueID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifImageUniqueID").as_ptr()))
 }
 
 ///|
@@ -5349,11 +3740,7 @@ pub fn k_cg_image_property_exif_image_unique_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifcameraownername
 pub fn k_cg_image_property_exif_camera_owner_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCameraOwnerName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCameraOwnerName").as_ptr()))
 }
 
 ///|
@@ -5361,11 +3748,7 @@ pub fn k_cg_image_property_exif_camera_owner_name() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifbodyserialnumber
 pub fn k_cg_image_property_exif_body_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifBodySerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifBodySerialNumber").as_ptr()))
 }
 
 ///|
@@ -5373,11 +3756,7 @@ pub fn k_cg_image_property_exif_body_serial_number() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiflensspecification
 pub fn k_cg_image_property_exif_lens_specification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLensSpecification").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLensSpecification").as_ptr()))
 }
 
 ///|
@@ -5385,11 +3764,7 @@ pub fn k_cg_image_property_exif_lens_specification() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiflensmake
 pub fn k_cg_image_property_exif_lens_make() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLensMake").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLensMake").as_ptr()))
 }
 
 ///|
@@ -5397,11 +3772,7 @@ pub fn k_cg_image_property_exif_lens_make() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiflensmodel
 pub fn k_cg_image_property_exif_lens_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLensModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLensModel").as_ptr()))
 }
 
 ///|
@@ -5409,11 +3780,7 @@ pub fn k_cg_image_property_exif_lens_model() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexiflensserialnumber
 pub fn k_cg_image_property_exif_lens_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLensSerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifLensSerialNumber").as_ptr()))
 }
 
 ///|
@@ -5421,21 +3788,13 @@ pub fn k_cg_image_property_exif_lens_serial_number() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifgamma
 pub fn k_cg_image_property_exif_gamma() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifGamma").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifGamma").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifcompositeimage
 pub fn k_cg_image_property_exif_composite_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCompositeImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifCompositeImage").as_ptr()))
 }
 
 ///|
@@ -5443,13 +3802,7 @@ pub fn k_cg_image_property_exif_composite_image() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsourceimagenumberofcompositeimage
 pub fn k_cg_image_property_exif_source_image_number_of_composite_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyExifSourceImageNumberOfCompositeImage",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSourceImageNumberOfCompositeImage").as_ptr()))
 }
 
 ///|
@@ -5457,13 +3810,7 @@ pub fn k_cg_image_property_exif_source_image_number_of_composite_image() -> @Cor
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsourceexposuretimesofcompositeimage
 pub fn k_cg_image_property_exif_source_exposure_times_of_composite_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyExifSourceExposureTimesOfCompositeImage",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSourceExposureTimesOfCompositeImage").as_ptr()))
 }
 
 ///|
@@ -5471,11 +3818,7 @@ pub fn k_cg_image_property_exif_source_exposure_times_of_composite_image() -> @C
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifsubsectimeorginal
 pub fn k_cg_image_property_exif_subsec_time_orginal() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubsecTimeOrginal").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifSubsecTimeOrginal").as_ptr()))
 }
 
 ///|
@@ -5483,11 +3826,7 @@ pub fn k_cg_image_property_exif_subsec_time_orginal() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauxlensinfo
 pub fn k_cg_image_property_exif_aux_lens_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxLensInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxLensInfo").as_ptr()))
 }
 
 ///|
@@ -5495,11 +3834,7 @@ pub fn k_cg_image_property_exif_aux_lens_info() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauxlensmodel
 pub fn k_cg_image_property_exif_aux_lens_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxLensModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxLensModel").as_ptr()))
 }
 
 ///|
@@ -5507,11 +3842,7 @@ pub fn k_cg_image_property_exif_aux_lens_model() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauxserialnumber
 pub fn k_cg_image_property_exif_aux_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxSerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxSerialNumber").as_ptr()))
 }
 
 ///|
@@ -5519,11 +3850,7 @@ pub fn k_cg_image_property_exif_aux_serial_number() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauxlensid
 pub fn k_cg_image_property_exif_aux_lens_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxLensID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxLensID").as_ptr()))
 }
 
 ///|
@@ -5531,11 +3858,7 @@ pub fn k_cg_image_property_exif_aux_lens_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauxlensserialnumber
 pub fn k_cg_image_property_exif_aux_lens_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxLensSerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxLensSerialNumber").as_ptr()))
 }
 
 ///|
@@ -5543,11 +3866,7 @@ pub fn k_cg_image_property_exif_aux_lens_serial_number() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauximagenumber
 pub fn k_cg_image_property_exif_aux_image_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxImageNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxImageNumber").as_ptr()))
 }
 
 ///|
@@ -5555,11 +3874,7 @@ pub fn k_cg_image_property_exif_aux_image_number() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauxflashcompensation
 pub fn k_cg_image_property_exif_aux_flash_compensation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxFlashCompensation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxFlashCompensation").as_ptr()))
 }
 
 ///|
@@ -5567,11 +3882,7 @@ pub fn k_cg_image_property_exif_aux_flash_compensation() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauxownername
 pub fn k_cg_image_property_exif_aux_owner_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxOwnerName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxOwnerName").as_ptr()))
 }
 
 ///|
@@ -5579,11 +3890,7 @@ pub fn k_cg_image_property_exif_aux_owner_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyexifauxfirmware
 pub fn k_cg_image_property_exif_aux_firmware() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxFirmware").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyExifAuxFirmware").as_ptr()))
 }
 
 ///|
@@ -5591,11 +3898,7 @@ pub fn k_cg_image_property_exif_aux_firmware() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygifloopcount
 pub fn k_cg_image_property_gif_loop_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFLoopCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFLoopCount").as_ptr()))
 }
 
 ///|
@@ -5605,11 +3908,7 @@ pub fn k_cg_image_property_gif_loop_count() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygifdelaytime
 pub fn k_cg_image_property_gif_delay_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFDelayTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFDelayTime").as_ptr()))
 }
 
 ///|
@@ -5617,11 +3916,7 @@ pub fn k_cg_image_property_gif_delay_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygifimagecolormap
 pub fn k_cg_image_property_gif_image_color_map() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFImageColorMap").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFImageColorMap").as_ptr()))
 }
 
 ///|
@@ -5631,11 +3926,7 @@ pub fn k_cg_image_property_gif_image_color_map() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygifhasglobalcolormap
 pub fn k_cg_image_property_gif_has_global_color_map() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFHasGlobalColorMap").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFHasGlobalColorMap").as_ptr()))
 }
 
 ///|
@@ -5645,11 +3936,7 @@ pub fn k_cg_image_property_gif_has_global_color_map() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygifunclampeddelaytime
 pub fn k_cg_image_property_gif_unclamped_delay_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFUnclampedDelayTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFUnclampedDelayTime").as_ptr()))
 }
 
 ///|
@@ -5657,11 +3944,7 @@ pub fn k_cg_image_property_gif_unclamped_delay_time() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygifcanvaspixelwidth
 pub fn k_cg_image_property_gif_canvas_pixel_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFCanvasPixelWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFCanvasPixelWidth").as_ptr()))
 }
 
 ///|
@@ -5669,11 +3952,7 @@ pub fn k_cg_image_property_gif_canvas_pixel_width() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygifcanvaspixelheight
 pub fn k_cg_image_property_gif_canvas_pixel_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFCanvasPixelHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFCanvasPixelHeight").as_ptr()))
 }
 
 ///|
@@ -5683,11 +3962,7 @@ pub fn k_cg_image_property_gif_canvas_pixel_height() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygifframeinfoarray
 pub fn k_cg_image_property_gif_frame_info_array() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFFrameInfoArray").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGIFFrameInfoArray").as_ptr()))
 }
 
 ///|
@@ -5695,11 +3970,7 @@ pub fn k_cg_image_property_gif_frame_info_array() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngauthor
 pub fn k_cg_image_property_png_author() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGAuthor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGAuthor").as_ptr()))
 }
 
 ///|
@@ -5707,11 +3978,7 @@ pub fn k_cg_image_property_png_author() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngchromaticities
 pub fn k_cg_image_property_png_chromaticities() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGChromaticities").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGChromaticities").as_ptr()))
 }
 
 ///|
@@ -5719,11 +3986,7 @@ pub fn k_cg_image_property_png_chromaticities() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngcomment
 pub fn k_cg_image_property_png_comment() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGComment").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGComment").as_ptr()))
 }
 
 ///|
@@ -5731,11 +3994,7 @@ pub fn k_cg_image_property_png_comment() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngcopyright
 pub fn k_cg_image_property_png_copyright() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGCopyright").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGCopyright").as_ptr()))
 }
 
 ///|
@@ -5743,11 +4002,7 @@ pub fn k_cg_image_property_png_copyright() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngcreationtime
 pub fn k_cg_image_property_png_creation_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGCreationTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGCreationTime").as_ptr()))
 }
 
 ///|
@@ -5755,11 +4010,7 @@ pub fn k_cg_image_property_png_creation_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngdescription
 pub fn k_cg_image_property_png_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGDescription").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGDescription").as_ptr()))
 }
 
 ///|
@@ -5767,11 +4018,7 @@ pub fn k_cg_image_property_png_description() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngdisclaimer
 pub fn k_cg_image_property_png_disclaimer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGDisclaimer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGDisclaimer").as_ptr()))
 }
 
 ///|
@@ -5779,11 +4026,7 @@ pub fn k_cg_image_property_png_disclaimer() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypnggamma
 pub fn k_cg_image_property_png_gamma() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGGamma").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGGamma").as_ptr()))
 }
 
 ///|
@@ -5791,11 +4034,7 @@ pub fn k_cg_image_property_png_gamma() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypnginterlacetype
 pub fn k_cg_image_property_png_interlace_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGInterlaceType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGInterlaceType").as_ptr()))
 }
 
 ///|
@@ -5803,11 +4042,7 @@ pub fn k_cg_image_property_png_interlace_type() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngmodificationtime
 pub fn k_cg_image_property_png_modification_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGModificationTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGModificationTime").as_ptr()))
 }
 
 ///|
@@ -5815,21 +4050,13 @@ pub fn k_cg_image_property_png_modification_time() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngsoftware
 pub fn k_cg_image_property_png_software() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGSoftware").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGSoftware").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngsource
 pub fn k_cg_image_property_png_source() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGSource").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGSource").as_ptr()))
 }
 
 ///|
@@ -5837,11 +4064,7 @@ pub fn k_cg_image_property_png_source() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngsrgbintent
 pub fn k_cg_image_property_pngs_rgb_intent() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGsRGBIntent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGsRGBIntent").as_ptr()))
 }
 
 ///|
@@ -5849,11 +4072,7 @@ pub fn k_cg_image_property_pngs_rgb_intent() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngtitle
 pub fn k_cg_image_property_png_title() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGTitle").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGTitle").as_ptr()))
 }
 
 ///|
@@ -5861,11 +4080,7 @@ pub fn k_cg_image_property_png_title() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngwarning
 pub fn k_cg_image_property_png_warning() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGWarning").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGWarning").as_ptr()))
 }
 
 ///|
@@ -5873,11 +4088,7 @@ pub fn k_cg_image_property_png_warning() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngxpixelspermeter
 pub fn k_cg_image_property_pngx_pixels_per_meter() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGXPixelsPerMeter").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGXPixelsPerMeter").as_ptr()))
 }
 
 ///|
@@ -5885,21 +4096,13 @@ pub fn k_cg_image_property_pngx_pixels_per_meter() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngypixelspermeter
 pub fn k_cg_image_property_pngy_pixels_per_meter() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGYPixelsPerMeter").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGYPixelsPerMeter").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngpixelsaspectratio
 pub fn k_cg_image_property_png_pixels_aspect_ratio() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGPixelsAspectRatio").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGPixelsAspectRatio").as_ptr()))
 }
 
 ///|
@@ -5909,11 +4112,7 @@ pub fn k_cg_image_property_png_pixels_aspect_ratio() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyapngloopcount
 pub fn k_cg_image_property_apng_loop_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGLoopCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGLoopCount").as_ptr()))
 }
 
 ///|
@@ -5923,11 +4122,7 @@ pub fn k_cg_image_property_apng_loop_count() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyapngdelaytime
 pub fn k_cg_image_property_apng_delay_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGDelayTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGDelayTime").as_ptr()))
 }
 
 ///|
@@ -5937,11 +4132,7 @@ pub fn k_cg_image_property_apng_delay_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyapngunclampeddelaytime
 pub fn k_cg_image_property_apng_unclamped_delay_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGUnclampedDelayTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGUnclampedDelayTime").as_ptr()))
 }
 
 ///|
@@ -5951,11 +4142,7 @@ pub fn k_cg_image_property_apng_unclamped_delay_time() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyapngframeinfoarray
 pub fn k_cg_image_property_apng_frame_info_array() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGFrameInfoArray").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGFrameInfoArray").as_ptr()))
 }
 
 ///|
@@ -5963,11 +4150,7 @@ pub fn k_cg_image_property_apng_frame_info_array() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyapngcanvaspixelwidth
 pub fn k_cg_image_property_apng_canvas_pixel_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGCanvasPixelWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGCanvasPixelWidth").as_ptr()))
 }
 
 ///|
@@ -5975,11 +4158,7 @@ pub fn k_cg_image_property_apng_canvas_pixel_width() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyapngcanvaspixelheight
 pub fn k_cg_image_property_apng_canvas_pixel_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGCanvasPixelHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyAPNGCanvasPixelHeight").as_ptr()))
 }
 
 ///|
@@ -5989,11 +4168,7 @@ pub fn k_cg_image_property_apng_canvas_pixel_height() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertywebploopcount
 pub fn k_cg_image_property_web_p_loop_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPLoopCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPLoopCount").as_ptr()))
 }
 
 ///|
@@ -6003,11 +4178,7 @@ pub fn k_cg_image_property_web_p_loop_count() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertywebpdelaytime
 pub fn k_cg_image_property_web_p_delay_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPDelayTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPDelayTime").as_ptr()))
 }
 
 ///|
@@ -6017,11 +4188,7 @@ pub fn k_cg_image_property_web_p_delay_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertywebpunclampeddelaytime
 pub fn k_cg_image_property_web_p_unclamped_delay_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPUnclampedDelayTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPUnclampedDelayTime").as_ptr()))
 }
 
 ///|
@@ -6031,11 +4198,7 @@ pub fn k_cg_image_property_web_p_unclamped_delay_time() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertywebpframeinfoarray
 pub fn k_cg_image_property_web_p_frame_info_array() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPFrameInfoArray").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPFrameInfoArray").as_ptr()))
 }
 
 ///|
@@ -6043,11 +4206,7 @@ pub fn k_cg_image_property_web_p_frame_info_array() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertywebpcanvaspixelwidth
 pub fn k_cg_image_property_web_p_canvas_pixel_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPCanvasPixelWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPCanvasPixelWidth").as_ptr()))
 }
 
 ///|
@@ -6055,11 +4214,7 @@ pub fn k_cg_image_property_web_p_canvas_pixel_width() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertywebpcanvaspixelheight
 pub fn k_cg_image_property_web_p_canvas_pixel_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPCanvasPixelHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyWebPCanvasPixelHeight").as_ptr()))
 }
 
 ///|
@@ -6067,11 +4222,7 @@ pub fn k_cg_image_property_web_p_canvas_pixel_height() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsversion
 pub fn k_cg_image_property_gps_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSVersion").as_ptr()))
 }
 
 ///|
@@ -6079,11 +4230,7 @@ pub fn k_cg_image_property_gps_version() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpslatituderef
 pub fn k_cg_image_property_gps_latitude_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSLatitudeRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSLatitudeRef").as_ptr()))
 }
 
 ///|
@@ -6091,11 +4238,7 @@ pub fn k_cg_image_property_gps_latitude_ref() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpslatitude
 pub fn k_cg_image_property_gps_latitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSLatitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSLatitude").as_ptr()))
 }
 
 ///|
@@ -6103,11 +4246,7 @@ pub fn k_cg_image_property_gps_latitude() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpslongituderef
 pub fn k_cg_image_property_gps_longitude_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSLongitudeRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSLongitudeRef").as_ptr()))
 }
 
 ///|
@@ -6115,11 +4254,7 @@ pub fn k_cg_image_property_gps_longitude_ref() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpslongitude
 pub fn k_cg_image_property_gps_longitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSLongitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSLongitude").as_ptr()))
 }
 
 ///|
@@ -6127,11 +4262,7 @@ pub fn k_cg_image_property_gps_longitude() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsaltituderef
 pub fn k_cg_image_property_gps_altitude_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSAltitudeRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSAltitudeRef").as_ptr()))
 }
 
 ///|
@@ -6139,11 +4270,7 @@ pub fn k_cg_image_property_gps_altitude_ref() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsaltitude
 pub fn k_cg_image_property_gps_altitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSAltitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSAltitude").as_ptr()))
 }
 
 ///|
@@ -6151,11 +4278,7 @@ pub fn k_cg_image_property_gps_altitude() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpstimestamp
 pub fn k_cg_image_property_gps_time_stamp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSTimeStamp").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSTimeStamp").as_ptr()))
 }
 
 ///|
@@ -6163,11 +4286,7 @@ pub fn k_cg_image_property_gps_time_stamp() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpssatellites
 pub fn k_cg_image_property_gps_satellites() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSSatellites").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSSatellites").as_ptr()))
 }
 
 ///|
@@ -6175,11 +4294,7 @@ pub fn k_cg_image_property_gps_satellites() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsstatus
 pub fn k_cg_image_property_gps_status() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSStatus").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSStatus").as_ptr()))
 }
 
 ///|
@@ -6187,11 +4302,7 @@ pub fn k_cg_image_property_gps_status() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsmeasuremode
 pub fn k_cg_image_property_gps_measure_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSMeasureMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSMeasureMode").as_ptr()))
 }
 
 ///|
@@ -6199,11 +4310,7 @@ pub fn k_cg_image_property_gps_measure_mode() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdop
 pub fn k_cg_image_property_gpsdop() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDOP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDOP").as_ptr()))
 }
 
 ///|
@@ -6211,11 +4318,7 @@ pub fn k_cg_image_property_gpsdop() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsspeedref
 pub fn k_cg_image_property_gps_speed_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSSpeedRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSSpeedRef").as_ptr()))
 }
 
 ///|
@@ -6223,11 +4326,7 @@ pub fn k_cg_image_property_gps_speed_ref() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsspeed
 pub fn k_cg_image_property_gps_speed() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSSpeed").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSSpeed").as_ptr()))
 }
 
 ///|
@@ -6235,11 +4334,7 @@ pub fn k_cg_image_property_gps_speed() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpstrackref
 pub fn k_cg_image_property_gps_track_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSTrackRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSTrackRef").as_ptr()))
 }
 
 ///|
@@ -6247,11 +4342,7 @@ pub fn k_cg_image_property_gps_track_ref() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpstrack
 pub fn k_cg_image_property_gps_track() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSTrack").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSTrack").as_ptr()))
 }
 
 ///|
@@ -6259,11 +4350,7 @@ pub fn k_cg_image_property_gps_track() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsimgdirectionref
 pub fn k_cg_image_property_gps_img_direction_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSImgDirectionRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSImgDirectionRef").as_ptr()))
 }
 
 ///|
@@ -6271,11 +4358,7 @@ pub fn k_cg_image_property_gps_img_direction_ref() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsimgdirection
 pub fn k_cg_image_property_gps_img_direction() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSImgDirection").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSImgDirection").as_ptr()))
 }
 
 ///|
@@ -6283,11 +4366,7 @@ pub fn k_cg_image_property_gps_img_direction() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsmapdatum
 pub fn k_cg_image_property_gps_map_datum() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSMapDatum").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSMapDatum").as_ptr()))
 }
 
 ///|
@@ -6295,11 +4374,7 @@ pub fn k_cg_image_property_gps_map_datum() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdestlatituderef
 pub fn k_cg_image_property_gps_dest_latitude_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestLatitudeRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestLatitudeRef").as_ptr()))
 }
 
 ///|
@@ -6307,11 +4382,7 @@ pub fn k_cg_image_property_gps_dest_latitude_ref() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdestlatitude
 pub fn k_cg_image_property_gps_dest_latitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestLatitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestLatitude").as_ptr()))
 }
 
 ///|
@@ -6319,11 +4390,7 @@ pub fn k_cg_image_property_gps_dest_latitude() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdestlongituderef
 pub fn k_cg_image_property_gps_dest_longitude_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestLongitudeRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestLongitudeRef").as_ptr()))
 }
 
 ///|
@@ -6331,11 +4398,7 @@ pub fn k_cg_image_property_gps_dest_longitude_ref() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdestlongitude
 pub fn k_cg_image_property_gps_dest_longitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestLongitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestLongitude").as_ptr()))
 }
 
 ///|
@@ -6343,11 +4406,7 @@ pub fn k_cg_image_property_gps_dest_longitude() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdestbearingref
 pub fn k_cg_image_property_gps_dest_bearing_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestBearingRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestBearingRef").as_ptr()))
 }
 
 ///|
@@ -6355,11 +4414,7 @@ pub fn k_cg_image_property_gps_dest_bearing_ref() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdestbearing
 pub fn k_cg_image_property_gps_dest_bearing() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestBearing").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestBearing").as_ptr()))
 }
 
 ///|
@@ -6367,11 +4422,7 @@ pub fn k_cg_image_property_gps_dest_bearing() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdestdistanceref
 pub fn k_cg_image_property_gps_dest_distance_ref() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestDistanceRef").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestDistanceRef").as_ptr()))
 }
 
 ///|
@@ -6379,11 +4430,7 @@ pub fn k_cg_image_property_gps_dest_distance_ref() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdestdistance
 pub fn k_cg_image_property_gps_dest_distance() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestDistance").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDestDistance").as_ptr()))
 }
 
 ///|
@@ -6391,11 +4438,7 @@ pub fn k_cg_image_property_gps_dest_distance() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsprocessingmethod
 pub fn k_cg_image_property_gps_processing_method() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSProcessingMethod").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSProcessingMethod").as_ptr()))
 }
 
 ///|
@@ -6403,11 +4446,7 @@ pub fn k_cg_image_property_gps_processing_method() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsareainformation
 pub fn k_cg_image_property_gps_area_information() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSAreaInformation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSAreaInformation").as_ptr()))
 }
 
 ///|
@@ -6415,11 +4454,7 @@ pub fn k_cg_image_property_gps_area_information() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdatestamp
 pub fn k_cg_image_property_gps_date_stamp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDateStamp").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDateStamp").as_ptr()))
 }
 
 ///|
@@ -6427,11 +4462,7 @@ pub fn k_cg_image_property_gps_date_stamp() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpsdifferental
 pub fn k_cg_image_property_gps_differental() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDifferental").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSDifferental").as_ptr()))
 }
 
 ///|
@@ -6439,11 +4470,7 @@ pub fn k_cg_image_property_gps_differental() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygpshpositioningerror
 pub fn k_cg_image_property_gpsh_positioning_error() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSHPositioningError").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGPSHPositioningError").as_ptr()))
 }
 
 ///|
@@ -6451,11 +4478,7 @@ pub fn k_cg_image_property_gpsh_positioning_error() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcobjecttypereference
 pub fn k_cg_image_property_iptc_object_type_reference() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCObjectTypeReference").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCObjectTypeReference").as_ptr()))
 }
 
 ///|
@@ -6463,11 +4486,7 @@ pub fn k_cg_image_property_iptc_object_type_reference() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcobjectattributereference
 pub fn k_cg_image_property_iptc_object_attribute_reference() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCObjectAttributeReference").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCObjectAttributeReference").as_ptr()))
 }
 
 ///|
@@ -6475,11 +4494,7 @@ pub fn k_cg_image_property_iptc_object_attribute_reference() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcobjectname
 pub fn k_cg_image_property_iptc_object_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCObjectName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCObjectName").as_ptr()))
 }
 
 ///|
@@ -6487,11 +4502,7 @@ pub fn k_cg_image_property_iptc_object_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptceditstatus
 pub fn k_cg_image_property_iptc_edit_status() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCEditStatus").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCEditStatus").as_ptr()))
 }
 
 ///|
@@ -6499,11 +4510,7 @@ pub fn k_cg_image_property_iptc_edit_status() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptceditorialupdate
 pub fn k_cg_image_property_iptc_editorial_update() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCEditorialUpdate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCEditorialUpdate").as_ptr()))
 }
 
 ///|
@@ -6511,11 +4518,7 @@ pub fn k_cg_image_property_iptc_editorial_update() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcurgency
 pub fn k_cg_image_property_iptc_urgency() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCUrgency").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCUrgency").as_ptr()))
 }
 
 ///|
@@ -6523,11 +4526,7 @@ pub fn k_cg_image_property_iptc_urgency() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcsubjectreference
 pub fn k_cg_image_property_iptc_subject_reference() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSubjectReference").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSubjectReference").as_ptr()))
 }
 
 ///|
@@ -6535,11 +4534,7 @@ pub fn k_cg_image_property_iptc_subject_reference() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccategory
 pub fn k_cg_image_property_iptc_category() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCategory").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCategory").as_ptr()))
 }
 
 ///|
@@ -6547,11 +4542,7 @@ pub fn k_cg_image_property_iptc_category() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcsupplementalcategory
 pub fn k_cg_image_property_iptc_supplemental_category() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSupplementalCategory").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSupplementalCategory").as_ptr()))
 }
 
 ///|
@@ -6559,11 +4550,7 @@ pub fn k_cg_image_property_iptc_supplemental_category() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcfixtureidentifier
 pub fn k_cg_image_property_iptc_fixture_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCFixtureIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCFixtureIdentifier").as_ptr()))
 }
 
 ///|
@@ -6571,11 +4558,7 @@ pub fn k_cg_image_property_iptc_fixture_identifier() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptckeywords
 pub fn k_cg_image_property_iptc_keywords() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCKeywords").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCKeywords").as_ptr()))
 }
 
 ///|
@@ -6583,11 +4566,7 @@ pub fn k_cg_image_property_iptc_keywords() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontentlocationcode
 pub fn k_cg_image_property_iptc_content_location_code() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContentLocationCode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContentLocationCode").as_ptr()))
 }
 
 ///|
@@ -6595,11 +4574,7 @@ pub fn k_cg_image_property_iptc_content_location_code() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontentlocationname
 pub fn k_cg_image_property_iptc_content_location_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContentLocationName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContentLocationName").as_ptr()))
 }
 
 ///|
@@ -6607,11 +4582,7 @@ pub fn k_cg_image_property_iptc_content_location_name() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcreleasedate
 pub fn k_cg_image_property_iptc_release_date() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReleaseDate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReleaseDate").as_ptr()))
 }
 
 ///|
@@ -6621,11 +4592,7 @@ pub fn k_cg_image_property_iptc_release_date() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcreleasetime
 pub fn k_cg_image_property_iptc_release_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReleaseTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReleaseTime").as_ptr()))
 }
 
 ///|
@@ -6633,11 +4600,7 @@ pub fn k_cg_image_property_iptc_release_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcexpirationdate
 pub fn k_cg_image_property_iptc_expiration_date() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExpirationDate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExpirationDate").as_ptr()))
 }
 
 ///|
@@ -6645,11 +4608,7 @@ pub fn k_cg_image_property_iptc_expiration_date() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcexpirationtime
 pub fn k_cg_image_property_iptc_expiration_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExpirationTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExpirationTime").as_ptr()))
 }
 
 ///|
@@ -6657,11 +4616,7 @@ pub fn k_cg_image_property_iptc_expiration_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcspecialinstructions
 pub fn k_cg_image_property_iptc_special_instructions() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSpecialInstructions").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSpecialInstructions").as_ptr()))
 }
 
 ///|
@@ -6669,11 +4624,7 @@ pub fn k_cg_image_property_iptc_special_instructions() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcactionadvised
 pub fn k_cg_image_property_iptc_action_advised() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCActionAdvised").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCActionAdvised").as_ptr()))
 }
 
 ///|
@@ -6681,11 +4632,7 @@ pub fn k_cg_image_property_iptc_action_advised() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcreferenceservice
 pub fn k_cg_image_property_iptc_reference_service() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReferenceService").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReferenceService").as_ptr()))
 }
 
 ///|
@@ -6693,11 +4640,7 @@ pub fn k_cg_image_property_iptc_reference_service() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcreferencedate
 pub fn k_cg_image_property_iptc_reference_date() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReferenceDate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReferenceDate").as_ptr()))
 }
 
 ///|
@@ -6705,11 +4648,7 @@ pub fn k_cg_image_property_iptc_reference_date() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcreferencenumber
 pub fn k_cg_image_property_iptc_reference_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReferenceNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCReferenceNumber").as_ptr()))
 }
 
 ///|
@@ -6717,11 +4656,7 @@ pub fn k_cg_image_property_iptc_reference_number() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcdatecreated
 pub fn k_cg_image_property_iptc_date_created() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCDateCreated").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCDateCreated").as_ptr()))
 }
 
 ///|
@@ -6729,11 +4664,7 @@ pub fn k_cg_image_property_iptc_date_created() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptctimecreated
 pub fn k_cg_image_property_iptc_time_created() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCTimeCreated").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCTimeCreated").as_ptr()))
 }
 
 ///|
@@ -6741,11 +4672,7 @@ pub fn k_cg_image_property_iptc_time_created() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcdigitalcreationdate
 pub fn k_cg_image_property_iptc_digital_creation_date() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCDigitalCreationDate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCDigitalCreationDate").as_ptr()))
 }
 
 ///|
@@ -6753,11 +4680,7 @@ pub fn k_cg_image_property_iptc_digital_creation_date() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcdigitalcreationtime
 pub fn k_cg_image_property_iptc_digital_creation_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCDigitalCreationTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCDigitalCreationTime").as_ptr()))
 }
 
 ///|
@@ -6765,11 +4688,7 @@ pub fn k_cg_image_property_iptc_digital_creation_time() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcoriginatingprogram
 pub fn k_cg_image_property_iptc_originating_program() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCOriginatingProgram").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCOriginatingProgram").as_ptr()))
 }
 
 ///|
@@ -6777,11 +4696,7 @@ pub fn k_cg_image_property_iptc_originating_program() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcprogramversion
 pub fn k_cg_image_property_iptc_program_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCProgramVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCProgramVersion").as_ptr()))
 }
 
 ///|
@@ -6789,11 +4704,7 @@ pub fn k_cg_image_property_iptc_program_version() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcobjectcycle
 pub fn k_cg_image_property_iptc_object_cycle() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCObjectCycle").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCObjectCycle").as_ptr()))
 }
 
 ///|
@@ -6801,11 +4712,7 @@ pub fn k_cg_image_property_iptc_object_cycle() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcbyline
 pub fn k_cg_image_property_iptc_byline() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCByline").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCByline").as_ptr()))
 }
 
 ///|
@@ -6813,11 +4720,7 @@ pub fn k_cg_image_property_iptc_byline() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcbylinetitle
 pub fn k_cg_image_property_iptc_byline_title() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCBylineTitle").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCBylineTitle").as_ptr()))
 }
 
 ///|
@@ -6825,11 +4728,7 @@ pub fn k_cg_image_property_iptc_byline_title() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccity
 pub fn k_cg_image_property_iptc_city() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCity").as_ptr()))
 }
 
 ///|
@@ -6837,11 +4736,7 @@ pub fn k_cg_image_property_iptc_city() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcsublocation
 pub fn k_cg_image_property_iptc_sub_location() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSubLocation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSubLocation").as_ptr()))
 }
 
 ///|
@@ -6849,11 +4744,7 @@ pub fn k_cg_image_property_iptc_sub_location() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcprovincestate
 pub fn k_cg_image_property_iptc_province_state() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCProvinceState").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCProvinceState").as_ptr()))
 }
 
 ///|
@@ -6861,11 +4752,7 @@ pub fn k_cg_image_property_iptc_province_state() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccountryprimarylocationcode
 pub fn k_cg_image_property_iptc_country_primary_location_code() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCountryPrimaryLocationCode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCountryPrimaryLocationCode").as_ptr()))
 }
 
 ///|
@@ -6873,11 +4760,7 @@ pub fn k_cg_image_property_iptc_country_primary_location_code() -> @CoreFoundati
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccountryprimarylocationname
 pub fn k_cg_image_property_iptc_country_primary_location_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCountryPrimaryLocationName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCountryPrimaryLocationName").as_ptr()))
 }
 
 ///|
@@ -6885,13 +4768,7 @@ pub fn k_cg_image_property_iptc_country_primary_location_name() -> @CoreFoundati
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcoriginaltransmissionreference
 pub fn k_cg_image_property_iptc_original_transmission_reference() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCOriginalTransmissionReference",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCOriginalTransmissionReference").as_ptr()))
 }
 
 ///|
@@ -6899,11 +4776,7 @@ pub fn k_cg_image_property_iptc_original_transmission_reference() -> @CoreFounda
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcheadline
 pub fn k_cg_image_property_iptc_headline() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCHeadline").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCHeadline").as_ptr()))
 }
 
 ///|
@@ -6911,11 +4784,7 @@ pub fn k_cg_image_property_iptc_headline() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccredit
 pub fn k_cg_image_property_iptc_credit() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCredit").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCredit").as_ptr()))
 }
 
 ///|
@@ -6923,11 +4792,7 @@ pub fn k_cg_image_property_iptc_credit() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcsource
 pub fn k_cg_image_property_iptc_source() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSource").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCSource").as_ptr()))
 }
 
 ///|
@@ -6935,11 +4800,7 @@ pub fn k_cg_image_property_iptc_source() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccopyrightnotice
 pub fn k_cg_image_property_iptc_copyright_notice() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCopyrightNotice").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCopyrightNotice").as_ptr()))
 }
 
 ///|
@@ -6947,11 +4808,7 @@ pub fn k_cg_image_property_iptc_copyright_notice() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontact
 pub fn k_cg_image_property_iptc_contact() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContact").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContact").as_ptr()))
 }
 
 ///|
@@ -6959,11 +4816,7 @@ pub fn k_cg_image_property_iptc_contact() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccaptionabstract
 pub fn k_cg_image_property_iptc_caption_abstract() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCaptionAbstract").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCaptionAbstract").as_ptr()))
 }
 
 ///|
@@ -6971,11 +4824,7 @@ pub fn k_cg_image_property_iptc_caption_abstract() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcwritereditor
 pub fn k_cg_image_property_iptc_writer_editor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCWriterEditor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCWriterEditor").as_ptr()))
 }
 
 ///|
@@ -6983,11 +4832,7 @@ pub fn k_cg_image_property_iptc_writer_editor() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcimagetype
 pub fn k_cg_image_property_iptc_image_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCImageType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCImageType").as_ptr()))
 }
 
 ///|
@@ -6995,11 +4840,7 @@ pub fn k_cg_image_property_iptc_image_type() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcimageorientation
 pub fn k_cg_image_property_iptc_image_orientation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCImageOrientation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCImageOrientation").as_ptr()))
 }
 
 ///|
@@ -7007,11 +4848,7 @@ pub fn k_cg_image_property_iptc_image_orientation() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptclanguageidentifier
 pub fn k_cg_image_property_iptc_language_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCLanguageIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCLanguageIdentifier").as_ptr()))
 }
 
 ///|
@@ -7019,11 +4856,7 @@ pub fn k_cg_image_property_iptc_language_identifier() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcstarrating
 pub fn k_cg_image_property_iptc_star_rating() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCStarRating").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCStarRating").as_ptr()))
 }
 
 ///|
@@ -7033,11 +4866,7 @@ pub fn k_cg_image_property_iptc_star_rating() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccreatorcontactinfo
 pub fn k_cg_image_property_iptc_creator_contact_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCreatorContactInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCCreatorContactInfo").as_ptr()))
 }
 
 ///|
@@ -7045,11 +4874,7 @@ pub fn k_cg_image_property_iptc_creator_contact_info() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcrightsusageterms
 pub fn k_cg_image_property_iptc_rights_usage_terms() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCRightsUsageTerms").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCRightsUsageTerms").as_ptr()))
 }
 
 ///|
@@ -7057,1859 +4882,1087 @@ pub fn k_cg_image_property_iptc_rights_usage_terms() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcscene
 pub fn k_cg_image_property_iptc_scene() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCScene").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCScene").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextaboutcvterm
 pub fn k_cg_image_property_iptc_ext_about_cv_term() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTerm").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTerm").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextaboutcvtermcvid
 pub fn k_cg_image_property_iptc_ext_about_cv_term_cv_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTermCvId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTermCvId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextaboutcvtermid
 pub fn k_cg_image_property_iptc_ext_about_cv_term_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTermId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTermId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextaboutcvtermname
 pub fn k_cg_image_property_iptc_ext_about_cv_term_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTermName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTermName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextaboutcvtermrefinedabout
 pub fn k_cg_image_property_iptc_ext_about_cv_term_refined_about() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTermRefinedAbout").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAboutCvTermRefinedAbout").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextaddlmodelinfo
 pub fn k_cg_image_property_iptc_ext_addl_model_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAddlModelInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAddlModelInfo").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkorobject
 pub fn k_cg_image_property_iptc_ext_artwork_or_object() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkOrObject").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkOrObject").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkcircadatecreated
 pub fn k_cg_image_property_iptc_ext_artwork_circa_date_created() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCircaDateCreated").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCircaDateCreated").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkcontentdescription
 pub fn k_cg_image_property_iptc_ext_artwork_content_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtArtworkContentDescription",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkContentDescription").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkcontributiondescription
 pub fn k_cg_image_property_iptc_ext_artwork_contribution_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtArtworkContributionDescription",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkContributionDescription").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkcopyrightnotice
 pub fn k_cg_image_property_iptc_ext_artwork_copyright_notice() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCopyrightNotice").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCopyrightNotice").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkcreator
 pub fn k_cg_image_property_iptc_ext_artwork_creator() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCreator").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCreator").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkcreatorid
 pub fn k_cg_image_property_iptc_ext_artwork_creator_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCreatorID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCreatorID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkcopyrightownerid
 pub fn k_cg_image_property_iptc_ext_artwork_copyright_owner_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCopyrightOwnerID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCopyrightOwnerID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkcopyrightownername
 pub fn k_cg_image_property_iptc_ext_artwork_copyright_owner_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtArtworkCopyrightOwnerName",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkCopyrightOwnerName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworklicensorid
 pub fn k_cg_image_property_iptc_ext_artwork_licensor_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkLicensorID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkLicensorID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworklicensorname
 pub fn k_cg_image_property_iptc_ext_artwork_licensor_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkLicensorName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkLicensorName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkdatecreated
 pub fn k_cg_image_property_iptc_ext_artwork_date_created() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkDateCreated").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkDateCreated").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkphysicaldescription
 pub fn k_cg_image_property_iptc_ext_artwork_physical_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtArtworkPhysicalDescription",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkPhysicalDescription").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworksource
 pub fn k_cg_image_property_iptc_ext_artwork_source() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkSource").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkSource").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworksourceinventoryno
 pub fn k_cg_image_property_iptc_ext_artwork_source_inventory_no() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtArtworkSourceInventoryNo",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkSourceInventoryNo").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworksourceinvurl
 pub fn k_cg_image_property_iptc_ext_artwork_source_inv_url() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkSourceInvURL").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkSourceInvURL").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworkstyleperiod
 pub fn k_cg_image_property_iptc_ext_artwork_style_period() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkStylePeriod").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkStylePeriod").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextartworktitle
 pub fn k_cg_image_property_iptc_ext_artwork_title() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkTitle").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtArtworkTitle").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextaudiobitrate
 pub fn k_cg_image_property_iptc_ext_audio_bitrate() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAudioBitrate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAudioBitrate").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextaudiobitratemode
 pub fn k_cg_image_property_iptc_ext_audio_bitrate_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAudioBitrateMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAudioBitrateMode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextaudiochannelcount
 pub fn k_cg_image_property_iptc_ext_audio_channel_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAudioChannelCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtAudioChannelCount").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcircadatecreated
 pub fn k_cg_image_property_iptc_ext_circa_date_created() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCircaDateCreated").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCircaDateCreated").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcontainerformat
 pub fn k_cg_image_property_iptc_ext_container_format() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContainerFormat").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContainerFormat").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcontainerformatidentifier
 pub fn k_cg_image_property_iptc_ext_container_format_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtContainerFormatIdentifier",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContainerFormatIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcontainerformatname
 pub fn k_cg_image_property_iptc_ext_container_format_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContainerFormatName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContainerFormatName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcontributor
 pub fn k_cg_image_property_iptc_ext_contributor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContributor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContributor").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcontributoridentifier
 pub fn k_cg_image_property_iptc_ext_contributor_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContributorIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContributorIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcontributorname
 pub fn k_cg_image_property_iptc_ext_contributor_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContributorName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContributorName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcontributorrole
 pub fn k_cg_image_property_iptc_ext_contributor_role() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContributorRole").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtContributorRole").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcopyrightyear
 pub fn k_cg_image_property_iptc_ext_copyright_year() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCopyrightYear").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCopyrightYear").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcreator
 pub fn k_cg_image_property_iptc_ext_creator() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCreator").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCreator").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcreatoridentifier
 pub fn k_cg_image_property_iptc_ext_creator_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCreatorIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCreatorIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcreatorname
 pub fn k_cg_image_property_iptc_ext_creator_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCreatorName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCreatorName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcreatorrole
 pub fn k_cg_image_property_iptc_ext_creator_role() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCreatorRole").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtCreatorRole").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextcontrolledvocabularyterm
 pub fn k_cg_image_property_iptc_ext_controlled_vocabulary_term() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtControlledVocabularyTerm",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtControlledVocabularyTerm").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdataonscreen
 pub fn k_cg_image_property_iptc_ext_data_on_screen() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreen").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreen").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdataonscreenregion
 pub fn k_cg_image_property_iptc_ext_data_on_screen_region() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegion").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdataonscreenregiond
 pub fn k_cg_image_property_iptc_ext_data_on_screen_region_d() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionD").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionD").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdataonscreenregionh
 pub fn k_cg_image_property_iptc_ext_data_on_screen_region_h() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionH").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionH").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdataonscreenregiontext
 pub fn k_cg_image_property_iptc_ext_data_on_screen_region_text() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionText").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionText").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdataonscreenregionunit
 pub fn k_cg_image_property_iptc_ext_data_on_screen_region_unit() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionUnit").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionUnit").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdataonscreenregionw
 pub fn k_cg_image_property_iptc_ext_data_on_screen_region_w() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionW").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionW").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdataonscreenregionx
 pub fn k_cg_image_property_iptc_ext_data_on_screen_region_x() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionX").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionX").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdataonscreenregiony
 pub fn k_cg_image_property_iptc_ext_data_on_screen_region_y() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionY").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDataOnScreenRegionY").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdigitalimageguid
 pub fn k_cg_image_property_iptc_ext_digital_image_guid() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDigitalImageGUID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDigitalImageGUID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdigitalsourcefiletype
 pub fn k_cg_image_property_iptc_ext_digital_source_file_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDigitalSourceFileType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDigitalSourceFileType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdigitalsourcetype
 pub fn k_cg_image_property_iptc_ext_digital_source_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDigitalSourceType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDigitalSourceType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdopesheet
 pub fn k_cg_image_property_iptc_ext_dopesheet() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDopesheet").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDopesheet").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdopesheetlink
 pub fn k_cg_image_property_iptc_ext_dopesheet_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDopesheetLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDopesheetLink").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdopesheetlinklink
 pub fn k_cg_image_property_iptc_ext_dopesheet_link_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDopesheetLinkLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDopesheetLinkLink").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextdopesheetlinklinkqualifier
 pub fn k_cg_image_property_iptc_ext_dopesheet_link_link_qualifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtDopesheetLinkLinkQualifier",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtDopesheetLinkLinkQualifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextembdencrightsexpr
 pub fn k_cg_image_property_iptc_ext_embd_enc_rights_expr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEmbdEncRightsExpr").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEmbdEncRightsExpr").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextembeddedencodedrightsexpr
 pub fn k_cg_image_property_iptc_ext_embedded_encoded_rights_expr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtEmbeddedEncodedRightsExpr",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEmbeddedEncodedRightsExpr").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextembeddedencodedrightsexprtype
 pub fn k_cg_image_property_iptc_ext_embedded_encoded_rights_expr_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtEmbeddedEncodedRightsExprType",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEmbeddedEncodedRightsExprType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextembeddedencodedrightsexprlangid
 pub fn k_cg_image_property_iptc_ext_embedded_encoded_rights_expr_lang_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtEmbeddedEncodedRightsExprLangID",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEmbeddedEncodedRightsExprLangID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextepisode
 pub fn k_cg_image_property_iptc_ext_episode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEpisode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEpisode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextepisodeidentifier
 pub fn k_cg_image_property_iptc_ext_episode_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEpisodeIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEpisodeIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextepisodename
 pub fn k_cg_image_property_iptc_ext_episode_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEpisodeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEpisodeName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextepisodenumber
 pub fn k_cg_image_property_iptc_ext_episode_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEpisodeNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEpisodeNumber").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextevent
 pub fn k_cg_image_property_iptc_ext_event() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEvent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtEvent").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextshownevent
 pub fn k_cg_image_property_iptc_ext_shown_event() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtShownEvent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtShownEvent").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextshowneventidentifier
 pub fn k_cg_image_property_iptc_ext_shown_event_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtShownEventIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtShownEventIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextshowneventname
 pub fn k_cg_image_property_iptc_ext_shown_event_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtShownEventName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtShownEventName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextexternalmetadatalink
 pub fn k_cg_image_property_iptc_ext_external_metadata_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtExternalMetadataLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtExternalMetadataLink").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextfeedidentifier
 pub fn k_cg_image_property_iptc_ext_feed_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtFeedIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtFeedIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextgenre
 pub fn k_cg_image_property_iptc_ext_genre() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenre").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenre").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextgenrecvid
 pub fn k_cg_image_property_iptc_ext_genre_cv_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenreCvId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenreCvId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextgenrecvtermid
 pub fn k_cg_image_property_iptc_ext_genre_cv_term_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenreCvTermId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenreCvTermId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextgenrecvtermname
 pub fn k_cg_image_property_iptc_ext_genre_cv_term_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenreCvTermName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenreCvTermName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextgenrecvtermrefinedabout
 pub fn k_cg_image_property_iptc_ext_genre_cv_term_refined_about() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenreCvTermRefinedAbout").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtGenreCvTermRefinedAbout").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextheadline
 pub fn k_cg_image_property_iptc_ext_headline() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtHeadline").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtHeadline").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextiptclastedited
 pub fn k_cg_image_property_iptc_ext_iptc_last_edited() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtIPTCLastEdited").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtIPTCLastEdited").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlinkedencrightsexpr
 pub fn k_cg_image_property_iptc_ext_linked_enc_rights_expr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLinkedEncRightsExpr").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLinkedEncRightsExpr").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlinkedencodedrightsexpr
 pub fn k_cg_image_property_iptc_ext_linked_encoded_rights_expr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLinkedEncodedRightsExpr").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLinkedEncodedRightsExpr").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlinkedencodedrightsexprtype
 pub fn k_cg_image_property_iptc_ext_linked_encoded_rights_expr_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtLinkedEncodedRightsExprType",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLinkedEncodedRightsExprType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlinkedencodedrightsexprlangid
 pub fn k_cg_image_property_iptc_ext_linked_encoded_rights_expr_lang_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtLinkedEncodedRightsExprLangID",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLinkedEncodedRightsExprLangID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationcreated
 pub fn k_cg_image_property_iptc_ext_location_created() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationCreated").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationCreated").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationcity
 pub fn k_cg_image_property_iptc_ext_location_city() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationCity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationCity").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationcountrycode
 pub fn k_cg_image_property_iptc_ext_location_country_code() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationCountryCode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationCountryCode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationcountryname
 pub fn k_cg_image_property_iptc_ext_location_country_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationCountryName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationCountryName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationgpsaltitude
 pub fn k_cg_image_property_iptc_ext_location_gps_altitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationGPSAltitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationGPSAltitude").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationgpslatitude
 pub fn k_cg_image_property_iptc_ext_location_gps_latitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationGPSLatitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationGPSLatitude").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationgpslongitude
 pub fn k_cg_image_property_iptc_ext_location_gps_longitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationGPSLongitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationGPSLongitude").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationidentifier
 pub fn k_cg_image_property_iptc_ext_location_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationlocationid
 pub fn k_cg_image_property_iptc_ext_location_location_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationLocationId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationLocationId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationlocationname
 pub fn k_cg_image_property_iptc_ext_location_location_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationLocationName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationLocationName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationprovincestate
 pub fn k_cg_image_property_iptc_ext_location_province_state() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationProvinceState").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationProvinceState").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationsublocation
 pub fn k_cg_image_property_iptc_ext_location_sublocation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationSublocation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationSublocation").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationworldregion
 pub fn k_cg_image_property_iptc_ext_location_world_region() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationWorldRegion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationWorldRegion").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextlocationshown
 pub fn k_cg_image_property_iptc_ext_location_shown() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationShown").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtLocationShown").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextmaxavailheight
 pub fn k_cg_image_property_iptc_ext_max_avail_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtMaxAvailHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtMaxAvailHeight").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextmaxavailwidth
 pub fn k_cg_image_property_iptc_ext_max_avail_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtMaxAvailWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtMaxAvailWidth").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextmodelage
 pub fn k_cg_image_property_iptc_ext_model_age() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtModelAge").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtModelAge").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextorganisationinimagecode
 pub fn k_cg_image_property_iptc_ext_organisation_in_image_code() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtOrganisationInImageCode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtOrganisationInImageCode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextorganisationinimagename
 pub fn k_cg_image_property_iptc_ext_organisation_in_image_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtOrganisationInImageName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtOrganisationInImageName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersonheard
 pub fn k_cg_image_property_iptc_ext_person_heard() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonHeard").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonHeard").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersonheardidentifier
 pub fn k_cg_image_property_iptc_ext_person_heard_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonHeardIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonHeardIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersonheardname
 pub fn k_cg_image_property_iptc_ext_person_heard_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonHeardName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonHeardName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimage
 pub fn k_cg_image_property_iptc_ext_person_in_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimagewdetails
 pub fn k_cg_image_property_iptc_ext_person_in_image_w_details() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageWDetails").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageWDetails").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimagecharacteristic
 pub fn k_cg_image_property_iptc_ext_person_in_image_characteristic() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtPersonInImageCharacteristic",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageCharacteristic").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimagecvtermcvid
 pub fn k_cg_image_property_iptc_ext_person_in_image_cv_term_cv_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageCvTermCvId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageCvTermCvId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimagecvtermid
 pub fn k_cg_image_property_iptc_ext_person_in_image_cv_term_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageCvTermId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageCvTermId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimagecvtermname
 pub fn k_cg_image_property_iptc_ext_person_in_image_cv_term_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageCvTermName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageCvTermName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimagecvtermrefinedabout
 pub fn k_cg_image_property_iptc_ext_person_in_image_cv_term_refined_about() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtPersonInImageCvTermRefinedAbout",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageCvTermRefinedAbout").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimagedescription
 pub fn k_cg_image_property_iptc_ext_person_in_image_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtPersonInImageDescription",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageDescription").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimageid
 pub fn k_cg_image_property_iptc_ext_person_in_image_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpersoninimagename
 pub fn k_cg_image_property_iptc_ext_person_in_image_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPersonInImageName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextproductinimage
 pub fn k_cg_image_property_iptc_ext_product_in_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtProductInImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtProductInImage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextproductinimagedescription
 pub fn k_cg_image_property_iptc_ext_product_in_image_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtProductInImageDescription",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtProductInImageDescription").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextproductinimagegtin
 pub fn k_cg_image_property_iptc_ext_product_in_image_gtin() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtProductInImageGTIN").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtProductInImageGTIN").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextproductinimagename
 pub fn k_cg_image_property_iptc_ext_product_in_image_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtProductInImageName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtProductInImageName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpublicationevent
 pub fn k_cg_image_property_iptc_ext_publication_event() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPublicationEvent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPublicationEvent").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpublicationeventdate
 pub fn k_cg_image_property_iptc_ext_publication_event_date() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPublicationEventDate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPublicationEventDate").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpublicationeventidentifier
 pub fn k_cg_image_property_iptc_ext_publication_event_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtPublicationEventIdentifier",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPublicationEventIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextpublicationeventname
 pub fn k_cg_image_property_iptc_ext_publication_event_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPublicationEventName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtPublicationEventName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextrating
 pub fn k_cg_image_property_iptc_ext_rating() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRating").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRating").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingratingregion
 pub fn k_cg_image_property_iptc_ext_rating_rating_region() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRatingRegion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRatingRegion").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregioncity
 pub fn k_cg_image_property_iptc_ext_rating_region_city() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionCity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionCity").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregioncountrycode
 pub fn k_cg_image_property_iptc_ext_rating_region_country_code() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionCountryCode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionCountryCode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregioncountryname
 pub fn k_cg_image_property_iptc_ext_rating_region_country_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionCountryName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionCountryName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregiongpsaltitude
 pub fn k_cg_image_property_iptc_ext_rating_region_gps_altitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionGPSAltitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionGPSAltitude").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregiongpslatitude
 pub fn k_cg_image_property_iptc_ext_rating_region_gps_latitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionGPSLatitude").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionGPSLatitude").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregiongpslongitude
 pub fn k_cg_image_property_iptc_ext_rating_region_gps_longitude() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtRatingRegionGPSLongitude",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionGPSLongitude").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregionidentifier
 pub fn k_cg_image_property_iptc_ext_rating_region_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregionlocationid
 pub fn k_cg_image_property_iptc_ext_rating_region_location_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionLocationId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionLocationId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregionlocationname
 pub fn k_cg_image_property_iptc_ext_rating_region_location_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtRatingRegionLocationName",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionLocationName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregionprovincestate
 pub fn k_cg_image_property_iptc_ext_rating_region_province_state() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtRatingRegionProvinceState",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionProvinceState").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregionsublocation
 pub fn k_cg_image_property_iptc_ext_rating_region_sublocation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionSublocation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionSublocation").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingregionworldregion
 pub fn k_cg_image_property_iptc_ext_rating_region_world_region() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionWorldRegion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingRegionWorldRegion").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingscalemaxvalue
 pub fn k_cg_image_property_iptc_ext_rating_scale_max_value() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingScaleMaxValue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingScaleMaxValue").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingscaleminvalue
 pub fn k_cg_image_property_iptc_ext_rating_scale_min_value() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingScaleMinValue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingScaleMinValue").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingsourcelink
 pub fn k_cg_image_property_iptc_ext_rating_source_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingSourceLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingSourceLink").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingvalue
 pub fn k_cg_image_property_iptc_ext_rating_value() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingValue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingValue").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextratingvaluelogolink
 pub fn k_cg_image_property_iptc_ext_rating_value_logo_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingValueLogoLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRatingValueLogoLink").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextregistryid
 pub fn k_cg_image_property_iptc_ext_registry_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRegistryID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRegistryID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextregistryentryrole
 pub fn k_cg_image_property_iptc_ext_registry_entry_role() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRegistryEntryRole").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRegistryEntryRole").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextregistryitemid
 pub fn k_cg_image_property_iptc_ext_registry_item_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRegistryItemID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRegistryItemID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextregistryorganisationid
 pub fn k_cg_image_property_iptc_ext_registry_organisation_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRegistryOrganisationID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtRegistryOrganisationID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextreleaseready
 pub fn k_cg_image_property_iptc_ext_release_ready() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtReleaseReady").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtReleaseReady").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextseason
 pub fn k_cg_image_property_iptc_ext_season() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeason").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeason").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextseasonidentifier
 pub fn k_cg_image_property_iptc_ext_season_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeasonIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeasonIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextseasonname
 pub fn k_cg_image_property_iptc_ext_season_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeasonName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeasonName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextseasonnumber
 pub fn k_cg_image_property_iptc_ext_season_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeasonNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeasonNumber").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextseries
 pub fn k_cg_image_property_iptc_ext_series() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeries").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeries").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextseriesidentifier
 pub fn k_cg_image_property_iptc_ext_series_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeriesIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeriesIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextseriesname
 pub fn k_cg_image_property_iptc_ext_series_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeriesName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSeriesName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextstorylineidentifier
 pub fn k_cg_image_property_iptc_ext_storyline_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtStorylineIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtStorylineIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextstreamready
 pub fn k_cg_image_property_iptc_ext_stream_ready() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtStreamReady").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtStreamReady").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextstyleperiod
 pub fn k_cg_image_property_iptc_ext_style_period() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtStylePeriod").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtStylePeriod").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextsupplychainsource
 pub fn k_cg_image_property_iptc_ext_supply_chain_source() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSupplyChainSource").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSupplyChainSource").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextsupplychainsourceidentifier
 pub fn k_cg_image_property_iptc_ext_supply_chain_source_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtSupplyChainSourceIdentifier",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSupplyChainSourceIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextsupplychainsourcename
 pub fn k_cg_image_property_iptc_ext_supply_chain_source_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSupplyChainSourceName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtSupplyChainSourceName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcexttemporalcoverage
 pub fn k_cg_image_property_iptc_ext_temporal_coverage() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTemporalCoverage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTemporalCoverage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcexttemporalcoveragefrom
 pub fn k_cg_image_property_iptc_ext_temporal_coverage_from() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTemporalCoverageFrom").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTemporalCoverageFrom").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcexttemporalcoverageto
 pub fn k_cg_image_property_iptc_ext_temporal_coverage_to() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTemporalCoverageTo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTemporalCoverageTo").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcexttranscript
 pub fn k_cg_image_property_iptc_ext_transcript() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTranscript").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTranscript").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcexttranscriptlink
 pub fn k_cg_image_property_iptc_ext_transcript_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTranscriptLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTranscriptLink").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcexttranscriptlinklink
 pub fn k_cg_image_property_iptc_ext_transcript_link_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTranscriptLinkLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTranscriptLinkLink").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcexttranscriptlinklinkqualifier
 pub fn k_cg_image_property_iptc_ext_transcript_link_link_qualifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtTranscriptLinkLinkQualifier",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtTranscriptLinkLinkQualifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextvideobitrate
 pub fn k_cg_image_property_iptc_ext_video_bitrate() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoBitrate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoBitrate").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextvideobitratemode
 pub fn k_cg_image_property_iptc_ext_video_bitrate_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoBitrateMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoBitrateMode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextvideodisplayaspectratio
 pub fn k_cg_image_property_iptc_ext_video_display_aspect_ratio() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoDisplayAspectRatio").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoDisplayAspectRatio").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextvideoencodingprofile
 pub fn k_cg_image_property_iptc_ext_video_encoding_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoEncodingProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoEncodingProfile").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextvideoshottype
 pub fn k_cg_image_property_iptc_ext_video_shot_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoShotType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoShotType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextvideoshottypeidentifier
 pub fn k_cg_image_property_iptc_ext_video_shot_type_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoShotTypeIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoShotTypeIdentifier").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextvideoshottypename
 pub fn k_cg_image_property_iptc_ext_video_shot_type_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoShotTypeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoShotTypeName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextvideostreamscount
 pub fn k_cg_image_property_iptc_ext_video_streams_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoStreamsCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVideoStreamsCount").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextvisualcolor
 pub fn k_cg_image_property_iptc_ext_visual_color() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVisualColor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtVisualColor").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextworkflowtag
 pub fn k_cg_image_property_iptc_ext_workflow_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtWorkflowTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtWorkflowTag").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextworkflowtagcvid
 pub fn k_cg_image_property_iptc_ext_workflow_tag_cv_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtWorkflowTagCvId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtWorkflowTagCvId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextworkflowtagcvtermid
 pub fn k_cg_image_property_iptc_ext_workflow_tag_cv_term_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtWorkflowTagCvTermId").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtWorkflowTagCvTermId").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextworkflowtagcvtermname
 pub fn k_cg_image_property_iptc_ext_workflow_tag_cv_term_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtWorkflowTagCvTermName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtWorkflowTagCvTermName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptcextworkflowtagcvtermrefinedabout
 pub fn k_cg_image_property_iptc_ext_workflow_tag_cv_term_refined_about() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyIPTCExtWorkflowTagCvTermRefinedAbout",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCExtWorkflowTagCvTermRefinedAbout").as_ptr()))
 }
 
 ///|
@@ -8917,11 +5970,7 @@ pub fn k_cg_image_property_iptc_ext_workflow_tag_cv_term_refined_about() -> @Cor
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontactinfocity
 pub fn k_cg_image_property_iptc_contact_info_city() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoCity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoCity").as_ptr()))
 }
 
 ///|
@@ -8929,11 +5978,7 @@ pub fn k_cg_image_property_iptc_contact_info_city() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontactinfocountry
 pub fn k_cg_image_property_iptc_contact_info_country() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoCountry").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoCountry").as_ptr()))
 }
 
 ///|
@@ -8941,11 +5986,7 @@ pub fn k_cg_image_property_iptc_contact_info_country() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontactinfoaddress
 pub fn k_cg_image_property_iptc_contact_info_address() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoAddress").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoAddress").as_ptr()))
 }
 
 ///|
@@ -8953,11 +5994,7 @@ pub fn k_cg_image_property_iptc_contact_info_address() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontactinfopostalcode
 pub fn k_cg_image_property_iptc_contact_info_postal_code() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoPostalCode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoPostalCode").as_ptr()))
 }
 
 ///|
@@ -8965,11 +6002,7 @@ pub fn k_cg_image_property_iptc_contact_info_postal_code() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontactinfostateprovince
 pub fn k_cg_image_property_iptc_contact_info_state_province() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoStateProvince").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoStateProvince").as_ptr()))
 }
 
 ///|
@@ -8977,11 +6010,7 @@ pub fn k_cg_image_property_iptc_contact_info_state_province() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontactinfoemails
 pub fn k_cg_image_property_iptc_contact_info_emails() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoEmails").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoEmails").as_ptr()))
 }
 
 ///|
@@ -8989,11 +6018,7 @@ pub fn k_cg_image_property_iptc_contact_info_emails() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontactinfophones
 pub fn k_cg_image_property_iptc_contact_info_phones() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoPhones").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoPhones").as_ptr()))
 }
 
 ///|
@@ -9001,11 +6026,7 @@ pub fn k_cg_image_property_iptc_contact_info_phones() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyiptccontactinfoweburls
 pub fn k_cg_image_property_iptc_contact_info_web_urls() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoWebURLs").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyIPTCContactInfoWebURLs").as_ptr()))
 }
 
 ///|
@@ -9013,11 +6034,7 @@ pub fn k_cg_image_property_iptc_contact_info_web_urls() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageproperty8bimlayernames
 pub fn k_cg_image_property8_bim_layer_names() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageProperty8BIMLayerNames").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageProperty8BIMLayerNames").as_ptr()))
 }
 
 ///|
@@ -9025,11 +6042,7 @@ pub fn k_cg_image_property8_bim_layer_names() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageproperty8bimversion
 pub fn k_cg_image_property8_bim_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageProperty8BIMVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageProperty8BIMVersion").as_ptr()))
 }
 
 ///|
@@ -9037,11 +6050,7 @@ pub fn k_cg_image_property8_bim_version() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngversion
 pub fn k_cg_image_property_dng_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGVersion").as_ptr()))
 }
 
 ///|
@@ -9049,11 +6058,7 @@ pub fn k_cg_image_property_dng_version() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngbackwardversion
 pub fn k_cg_image_property_dng_backward_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBackwardVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBackwardVersion").as_ptr()))
 }
 
 ///|
@@ -9061,11 +6066,7 @@ pub fn k_cg_image_property_dng_backward_version() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydnguniquecameramodel
 pub fn k_cg_image_property_dng_unique_camera_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGUniqueCameraModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGUniqueCameraModel").as_ptr()))
 }
 
 ///|
@@ -9073,11 +6074,7 @@ pub fn k_cg_image_property_dng_unique_camera_model() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydnglocalizedcameramodel
 pub fn k_cg_image_property_dng_localized_camera_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGLocalizedCameraModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGLocalizedCameraModel").as_ptr()))
 }
 
 ///|
@@ -9085,11 +6082,7 @@ pub fn k_cg_image_property_dng_localized_camera_model() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcameraserialnumber
 pub fn k_cg_image_property_dng_camera_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCameraSerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCameraSerialNumber").as_ptr()))
 }
 
 ///|
@@ -9097,11 +6090,7 @@ pub fn k_cg_image_property_dng_camera_serial_number() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydnglensinfo
 pub fn k_cg_image_property_dng_lens_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGLensInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGLensInfo").as_ptr()))
 }
 
 ///|
@@ -9109,11 +6098,7 @@ pub fn k_cg_image_property_dng_lens_info() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngblacklevel
 pub fn k_cg_image_property_dng_black_level() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBlackLevel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBlackLevel").as_ptr()))
 }
 
 ///|
@@ -9121,11 +6106,7 @@ pub fn k_cg_image_property_dng_black_level() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngwhitelevel
 pub fn k_cg_image_property_dng_white_level() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGWhiteLevel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGWhiteLevel").as_ptr()))
 }
 
 ///|
@@ -9133,11 +6114,7 @@ pub fn k_cg_image_property_dng_white_level() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcalibrationilluminant1
 pub fn k_cg_image_property_dng_calibration_illuminant1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCalibrationIlluminant1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCalibrationIlluminant1").as_ptr()))
 }
 
 ///|
@@ -9145,11 +6122,7 @@ pub fn k_cg_image_property_dng_calibration_illuminant1() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcalibrationilluminant2
 pub fn k_cg_image_property_dng_calibration_illuminant2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCalibrationIlluminant2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCalibrationIlluminant2").as_ptr()))
 }
 
 ///|
@@ -9157,11 +6130,7 @@ pub fn k_cg_image_property_dng_calibration_illuminant2() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcolormatrix1
 pub fn k_cg_image_property_dng_color_matrix1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGColorMatrix1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGColorMatrix1").as_ptr()))
 }
 
 ///|
@@ -9169,11 +6138,7 @@ pub fn k_cg_image_property_dng_color_matrix1() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcolormatrix2
 pub fn k_cg_image_property_dng_color_matrix2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGColorMatrix2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGColorMatrix2").as_ptr()))
 }
 
 ///|
@@ -9181,11 +6146,7 @@ pub fn k_cg_image_property_dng_color_matrix2() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcameracalibration1
 pub fn k_cg_image_property_dng_camera_calibration1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCameraCalibration1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCameraCalibration1").as_ptr()))
 }
 
 ///|
@@ -9193,11 +6154,7 @@ pub fn k_cg_image_property_dng_camera_calibration1() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcameracalibration2
 pub fn k_cg_image_property_dng_camera_calibration2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCameraCalibration2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCameraCalibration2").as_ptr()))
 }
 
 ///|
@@ -9205,11 +6162,7 @@ pub fn k_cg_image_property_dng_camera_calibration2() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngasshotneutral
 pub fn k_cg_image_property_dng_as_shot_neutral() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotNeutral").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotNeutral").as_ptr()))
 }
 
 ///|
@@ -9217,11 +6170,7 @@ pub fn k_cg_image_property_dng_as_shot_neutral() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngasshotwhitexy
 pub fn k_cg_image_property_dng_as_shot_white_xy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotWhiteXY").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotWhiteXY").as_ptr()))
 }
 
 ///|
@@ -9229,11 +6178,7 @@ pub fn k_cg_image_property_dng_as_shot_white_xy() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngbaselineexposure
 pub fn k_cg_image_property_dng_baseline_exposure() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBaselineExposure").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBaselineExposure").as_ptr()))
 }
 
 ///|
@@ -9241,11 +6186,7 @@ pub fn k_cg_image_property_dng_baseline_exposure() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngbaselinenoise
 pub fn k_cg_image_property_dng_baseline_noise() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBaselineNoise").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBaselineNoise").as_ptr()))
 }
 
 ///|
@@ -9253,11 +6194,7 @@ pub fn k_cg_image_property_dng_baseline_noise() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngbaselinesharpness
 pub fn k_cg_image_property_dng_baseline_sharpness() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBaselineSharpness").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBaselineSharpness").as_ptr()))
 }
 
 ///|
@@ -9265,11 +6202,7 @@ pub fn k_cg_image_property_dng_baseline_sharpness() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprivatedata
 pub fn k_cg_image_property_dng_private_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPrivateData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPrivateData").as_ptr()))
 }
 
 ///|
@@ -9277,11 +6210,7 @@ pub fn k_cg_image_property_dng_private_data() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcameracalibrationsignature
 pub fn k_cg_image_property_dng_camera_calibration_signature() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCameraCalibrationSignature").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCameraCalibrationSignature").as_ptr()))
 }
 
 ///|
@@ -9289,11 +6218,7 @@ pub fn k_cg_image_property_dng_camera_calibration_signature() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilecalibrationsignature
 pub fn k_cg_image_property_dng_profile_calibration_signature() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileCalibrationSignature").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileCalibrationSignature").as_ptr()))
 }
 
 ///|
@@ -9301,11 +6226,7 @@ pub fn k_cg_image_property_dng_profile_calibration_signature() -> @CoreFoundatio
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngnoiseprofile
 pub fn k_cg_image_property_dng_noise_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGNoiseProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGNoiseProfile").as_ptr()))
 }
 
 ///|
@@ -9313,11 +6234,7 @@ pub fn k_cg_image_property_dng_noise_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngwarprectilinear
 pub fn k_cg_image_property_dng_warp_rectilinear() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGWarpRectilinear").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGWarpRectilinear").as_ptr()))
 }
 
 ///|
@@ -9325,11 +6242,7 @@ pub fn k_cg_image_property_dng_warp_rectilinear() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngwarpfisheye
 pub fn k_cg_image_property_dng_warp_fisheye() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGWarpFisheye").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGWarpFisheye").as_ptr()))
 }
 
 ///|
@@ -9337,11 +6250,7 @@ pub fn k_cg_image_property_dng_warp_fisheye() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngfixvignetteradial
 pub fn k_cg_image_property_dng_fix_vignette_radial() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGFixVignetteRadial").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGFixVignetteRadial").as_ptr()))
 }
 
 ///|
@@ -9349,11 +6258,7 @@ pub fn k_cg_image_property_dng_fix_vignette_radial() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngactivearea
 pub fn k_cg_image_property_dng_active_area() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGActiveArea").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGActiveArea").as_ptr()))
 }
 
 ///|
@@ -9361,11 +6266,7 @@ pub fn k_cg_image_property_dng_active_area() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydnganalogbalance
 pub fn k_cg_image_property_dng_analog_balance() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAnalogBalance").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAnalogBalance").as_ptr()))
 }
 
 ///|
@@ -9373,11 +6274,7 @@ pub fn k_cg_image_property_dng_analog_balance() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngantialiasstrength
 pub fn k_cg_image_property_dng_anti_alias_strength() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAntiAliasStrength").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAntiAliasStrength").as_ptr()))
 }
 
 ///|
@@ -9385,11 +6282,7 @@ pub fn k_cg_image_property_dng_anti_alias_strength() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngasshoticcprofile
 pub fn k_cg_image_property_dng_as_shot_icc_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotICCProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotICCProfile").as_ptr()))
 }
 
 ///|
@@ -9397,11 +6290,7 @@ pub fn k_cg_image_property_dng_as_shot_icc_profile() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngasshotpreprofilematrix
 pub fn k_cg_image_property_dng_as_shot_pre_profile_matrix() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotPreProfileMatrix").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotPreProfileMatrix").as_ptr()))
 }
 
 ///|
@@ -9409,11 +6298,7 @@ pub fn k_cg_image_property_dng_as_shot_pre_profile_matrix() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngasshotprofilename
 pub fn k_cg_image_property_dng_as_shot_profile_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotProfileName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGAsShotProfileName").as_ptr()))
 }
 
 ///|
@@ -9421,11 +6306,7 @@ pub fn k_cg_image_property_dng_as_shot_profile_name() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngbaselineexposureoffset
 pub fn k_cg_image_property_dng_baseline_exposure_offset() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBaselineExposureOffset").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBaselineExposureOffset").as_ptr()))
 }
 
 ///|
@@ -9433,11 +6314,7 @@ pub fn k_cg_image_property_dng_baseline_exposure_offset() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngbayergreensplit
 pub fn k_cg_image_property_dng_bayer_green_split() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBayerGreenSplit").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBayerGreenSplit").as_ptr()))
 }
 
 ///|
@@ -9445,11 +6322,7 @@ pub fn k_cg_image_property_dng_bayer_green_split() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngbestqualityscale
 pub fn k_cg_image_property_dng_best_quality_scale() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBestQualityScale").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBestQualityScale").as_ptr()))
 }
 
 ///|
@@ -9457,11 +6330,7 @@ pub fn k_cg_image_property_dng_best_quality_scale() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngblackleveldeltah
 pub fn k_cg_image_property_dng_black_level_delta_h() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBlackLevelDeltaH").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBlackLevelDeltaH").as_ptr()))
 }
 
 ///|
@@ -9469,11 +6338,7 @@ pub fn k_cg_image_property_dng_black_level_delta_h() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngblackleveldeltav
 pub fn k_cg_image_property_dng_black_level_delta_v() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBlackLevelDeltaV").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBlackLevelDeltaV").as_ptr()))
 }
 
 ///|
@@ -9481,11 +6346,7 @@ pub fn k_cg_image_property_dng_black_level_delta_v() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngblacklevelrepeatdim
 pub fn k_cg_image_property_dng_black_level_repeat_dim() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBlackLevelRepeatDim").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGBlackLevelRepeatDim").as_ptr()))
 }
 
 ///|
@@ -9493,11 +6354,7 @@ pub fn k_cg_image_property_dng_black_level_repeat_dim() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcfalayout
 pub fn k_cg_image_property_dngcfa_layout() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCFALayout").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCFALayout").as_ptr()))
 }
 
 ///|
@@ -9505,11 +6362,7 @@ pub fn k_cg_image_property_dngcfa_layout() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcfaplanecolor
 pub fn k_cg_image_property_dngcfa_plane_color() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCFAPlaneColor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCFAPlaneColor").as_ptr()))
 }
 
 ///|
@@ -9517,11 +6370,7 @@ pub fn k_cg_image_property_dngcfa_plane_color() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngchromablurradius
 pub fn k_cg_image_property_dng_chroma_blur_radius() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGChromaBlurRadius").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGChromaBlurRadius").as_ptr()))
 }
 
 ///|
@@ -9529,11 +6378,7 @@ pub fn k_cg_image_property_dng_chroma_blur_radius() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcolorimetricreference
 pub fn k_cg_image_property_dng_colorimetric_reference() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGColorimetricReference").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGColorimetricReference").as_ptr()))
 }
 
 ///|
@@ -9541,11 +6386,7 @@ pub fn k_cg_image_property_dng_colorimetric_reference() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcurrenticcprofile
 pub fn k_cg_image_property_dng_current_icc_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCurrentICCProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCurrentICCProfile").as_ptr()))
 }
 
 ///|
@@ -9553,11 +6394,7 @@ pub fn k_cg_image_property_dng_current_icc_profile() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngcurrentpreprofilematrix
 pub fn k_cg_image_property_dng_current_pre_profile_matrix() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCurrentPreProfileMatrix").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGCurrentPreProfileMatrix").as_ptr()))
 }
 
 ///|
@@ -9565,11 +6402,7 @@ pub fn k_cg_image_property_dng_current_pre_profile_matrix() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngdefaultblackrender
 pub fn k_cg_image_property_dng_default_black_render() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultBlackRender").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultBlackRender").as_ptr()))
 }
 
 ///|
@@ -9577,11 +6410,7 @@ pub fn k_cg_image_property_dng_default_black_render() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngdefaultcroporigin
 pub fn k_cg_image_property_dng_default_crop_origin() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultCropOrigin").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultCropOrigin").as_ptr()))
 }
 
 ///|
@@ -9589,11 +6418,7 @@ pub fn k_cg_image_property_dng_default_crop_origin() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngdefaultcropsize
 pub fn k_cg_image_property_dng_default_crop_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultCropSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultCropSize").as_ptr()))
 }
 
 ///|
@@ -9601,11 +6426,7 @@ pub fn k_cg_image_property_dng_default_crop_size() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngdefaultscale
 pub fn k_cg_image_property_dng_default_scale() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultScale").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultScale").as_ptr()))
 }
 
 ///|
@@ -9613,11 +6434,7 @@ pub fn k_cg_image_property_dng_default_scale() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngdefaultusercrop
 pub fn k_cg_image_property_dng_default_user_crop() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultUserCrop").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGDefaultUserCrop").as_ptr()))
 }
 
 ///|
@@ -9625,11 +6442,7 @@ pub fn k_cg_image_property_dng_default_user_crop() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngextracameraprofiles
 pub fn k_cg_image_property_dng_extra_camera_profiles() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGExtraCameraProfiles").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGExtraCameraProfiles").as_ptr()))
 }
 
 ///|
@@ -9637,11 +6450,7 @@ pub fn k_cg_image_property_dng_extra_camera_profiles() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngforwardmatrix1
 pub fn k_cg_image_property_dng_forward_matrix1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGForwardMatrix1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGForwardMatrix1").as_ptr()))
 }
 
 ///|
@@ -9649,11 +6458,7 @@ pub fn k_cg_image_property_dng_forward_matrix1() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngforwardmatrix2
 pub fn k_cg_image_property_dng_forward_matrix2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGForwardMatrix2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGForwardMatrix2").as_ptr()))
 }
 
 ///|
@@ -9661,11 +6466,7 @@ pub fn k_cg_image_property_dng_forward_matrix2() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydnglinearizationtable
 pub fn k_cg_image_property_dng_linearization_table() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGLinearizationTable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGLinearizationTable").as_ptr()))
 }
 
 ///|
@@ -9673,11 +6474,7 @@ pub fn k_cg_image_property_dng_linearization_table() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydnglinearresponselimit
 pub fn k_cg_image_property_dng_linear_response_limit() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGLinearResponseLimit").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGLinearResponseLimit").as_ptr()))
 }
 
 ///|
@@ -9685,11 +6482,7 @@ pub fn k_cg_image_property_dng_linear_response_limit() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngmakernotesafety
 pub fn k_cg_image_property_dng_maker_note_safety() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGMakerNoteSafety").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGMakerNoteSafety").as_ptr()))
 }
 
 ///|
@@ -9697,11 +6490,7 @@ pub fn k_cg_image_property_dng_maker_note_safety() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngmaskedareas
 pub fn k_cg_image_property_dng_masked_areas() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGMaskedAreas").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGMaskedAreas").as_ptr()))
 }
 
 ///|
@@ -9709,11 +6498,7 @@ pub fn k_cg_image_property_dng_masked_areas() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngnewrawimagedigest
 pub fn k_cg_image_property_dng_new_raw_image_digest() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGNewRawImageDigest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGNewRawImageDigest").as_ptr()))
 }
 
 ///|
@@ -9721,11 +6506,7 @@ pub fn k_cg_image_property_dng_new_raw_image_digest() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngnoisereductionapplied
 pub fn k_cg_image_property_dng_noise_reduction_applied() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGNoiseReductionApplied").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGNoiseReductionApplied").as_ptr()))
 }
 
 ///|
@@ -9733,11 +6514,7 @@ pub fn k_cg_image_property_dng_noise_reduction_applied() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngopcodelist1
 pub fn k_cg_image_property_dng_opcode_list1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOpcodeList1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOpcodeList1").as_ptr()))
 }
 
 ///|
@@ -9745,11 +6522,7 @@ pub fn k_cg_image_property_dng_opcode_list1() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngopcodelist2
 pub fn k_cg_image_property_dng_opcode_list2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOpcodeList2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOpcodeList2").as_ptr()))
 }
 
 ///|
@@ -9757,11 +6530,7 @@ pub fn k_cg_image_property_dng_opcode_list2() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngopcodelist3
 pub fn k_cg_image_property_dng_opcode_list3() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOpcodeList3").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOpcodeList3").as_ptr()))
 }
 
 ///|
@@ -9769,13 +6538,7 @@ pub fn k_cg_image_property_dng_opcode_list3() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngoriginalbestqualityfinalsize
 pub fn k_cg_image_property_dng_original_best_quality_final_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImagePropertyDNGOriginalBestQualityFinalSize",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalBestQualityFinalSize").as_ptr()))
 }
 
 ///|
@@ -9783,11 +6546,7 @@ pub fn k_cg_image_property_dng_original_best_quality_final_size() -> @CoreFounda
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngoriginaldefaultcropsize
 pub fn k_cg_image_property_dng_original_default_crop_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalDefaultCropSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalDefaultCropSize").as_ptr()))
 }
 
 ///|
@@ -9795,11 +6554,7 @@ pub fn k_cg_image_property_dng_original_default_crop_size() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngoriginaldefaultfinalsize
 pub fn k_cg_image_property_dng_original_default_final_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalDefaultFinalSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalDefaultFinalSize").as_ptr()))
 }
 
 ///|
@@ -9807,11 +6562,7 @@ pub fn k_cg_image_property_dng_original_default_final_size() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngoriginalrawfiledata
 pub fn k_cg_image_property_dng_original_raw_file_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalRawFileData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalRawFileData").as_ptr()))
 }
 
 ///|
@@ -9819,11 +6570,7 @@ pub fn k_cg_image_property_dng_original_raw_file_data() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngoriginalrawfiledigest
 pub fn k_cg_image_property_dng_original_raw_file_digest() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalRawFileDigest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalRawFileDigest").as_ptr()))
 }
 
 ///|
@@ -9831,11 +6578,7 @@ pub fn k_cg_image_property_dng_original_raw_file_digest() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngoriginalrawfilename
 pub fn k_cg_image_property_dng_original_raw_file_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalRawFileName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGOriginalRawFileName").as_ptr()))
 }
 
 ///|
@@ -9843,11 +6586,7 @@ pub fn k_cg_image_property_dng_original_raw_file_name() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngpreviewapplicationname
 pub fn k_cg_image_property_dng_preview_application_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewApplicationName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewApplicationName").as_ptr()))
 }
 
 ///|
@@ -9855,11 +6594,7 @@ pub fn k_cg_image_property_dng_preview_application_name() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngpreviewapplicationversion
 pub fn k_cg_image_property_dng_preview_application_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewApplicationVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewApplicationVersion").as_ptr()))
 }
 
 ///|
@@ -9867,11 +6602,7 @@ pub fn k_cg_image_property_dng_preview_application_version() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngpreviewcolorspace
 pub fn k_cg_image_property_dng_preview_color_space() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewColorSpace").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewColorSpace").as_ptr()))
 }
 
 ///|
@@ -9879,11 +6610,7 @@ pub fn k_cg_image_property_dng_preview_color_space() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngpreviewdatetime
 pub fn k_cg_image_property_dng_preview_date_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewDateTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewDateTime").as_ptr()))
 }
 
 ///|
@@ -9891,11 +6618,7 @@ pub fn k_cg_image_property_dng_preview_date_time() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngpreviewsettingsdigest
 pub fn k_cg_image_property_dng_preview_settings_digest() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewSettingsDigest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewSettingsDigest").as_ptr()))
 }
 
 ///|
@@ -9903,11 +6626,7 @@ pub fn k_cg_image_property_dng_preview_settings_digest() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngpreviewsettingsname
 pub fn k_cg_image_property_dng_preview_settings_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewSettingsName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGPreviewSettingsName").as_ptr()))
 }
 
 ///|
@@ -9915,11 +6634,7 @@ pub fn k_cg_image_property_dng_preview_settings_name() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilecopyright
 pub fn k_cg_image_property_dng_profile_copyright() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileCopyright").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileCopyright").as_ptr()))
 }
 
 ///|
@@ -9927,11 +6642,7 @@ pub fn k_cg_image_property_dng_profile_copyright() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofileembedpolicy
 pub fn k_cg_image_property_dng_profile_embed_policy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileEmbedPolicy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileEmbedPolicy").as_ptr()))
 }
 
 ///|
@@ -9939,11 +6650,7 @@ pub fn k_cg_image_property_dng_profile_embed_policy() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilehuesatmapdata1
 pub fn k_cg_image_property_dng_profile_hue_sat_map_data1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileHueSatMapData1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileHueSatMapData1").as_ptr()))
 }
 
 ///|
@@ -9951,11 +6658,7 @@ pub fn k_cg_image_property_dng_profile_hue_sat_map_data1() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilehuesatmapdata2
 pub fn k_cg_image_property_dng_profile_hue_sat_map_data2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileHueSatMapData2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileHueSatMapData2").as_ptr()))
 }
 
 ///|
@@ -9963,11 +6666,7 @@ pub fn k_cg_image_property_dng_profile_hue_sat_map_data2() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilehuesatmapdims
 pub fn k_cg_image_property_dng_profile_hue_sat_map_dims() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileHueSatMapDims").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileHueSatMapDims").as_ptr()))
 }
 
 ///|
@@ -9975,11 +6674,7 @@ pub fn k_cg_image_property_dng_profile_hue_sat_map_dims() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilehuesatmapencoding
 pub fn k_cg_image_property_dng_profile_hue_sat_map_encoding() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileHueSatMapEncoding").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileHueSatMapEncoding").as_ptr()))
 }
 
 ///|
@@ -9987,11 +6682,7 @@ pub fn k_cg_image_property_dng_profile_hue_sat_map_encoding() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilelooktabledata
 pub fn k_cg_image_property_dng_profile_look_table_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileLookTableData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileLookTableData").as_ptr()))
 }
 
 ///|
@@ -9999,11 +6690,7 @@ pub fn k_cg_image_property_dng_profile_look_table_data() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilelooktabledims
 pub fn k_cg_image_property_dng_profile_look_table_dims() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileLookTableDims").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileLookTableDims").as_ptr()))
 }
 
 ///|
@@ -10011,11 +6698,7 @@ pub fn k_cg_image_property_dng_profile_look_table_dims() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilelooktableencoding
 pub fn k_cg_image_property_dng_profile_look_table_encoding() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileLookTableEncoding").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileLookTableEncoding").as_ptr()))
 }
 
 ///|
@@ -10023,11 +6706,7 @@ pub fn k_cg_image_property_dng_profile_look_table_encoding() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofilename
 pub fn k_cg_image_property_dng_profile_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileName").as_ptr()))
 }
 
 ///|
@@ -10035,11 +6714,7 @@ pub fn k_cg_image_property_dng_profile_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngprofiletonecurve
 pub fn k_cg_image_property_dng_profile_tone_curve() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileToneCurve").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGProfileToneCurve").as_ptr()))
 }
 
 ///|
@@ -10047,11 +6722,7 @@ pub fn k_cg_image_property_dng_profile_tone_curve() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngrawdatauniqueid
 pub fn k_cg_image_property_dng_raw_data_unique_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGRawDataUniqueID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGRawDataUniqueID").as_ptr()))
 }
 
 ///|
@@ -10059,11 +6730,7 @@ pub fn k_cg_image_property_dng_raw_data_unique_id() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngrawimagedigest
 pub fn k_cg_image_property_dng_raw_image_digest() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGRawImageDigest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGRawImageDigest").as_ptr()))
 }
 
 ///|
@@ -10071,11 +6738,7 @@ pub fn k_cg_image_property_dng_raw_image_digest() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngrawtopreviewgain
 pub fn k_cg_image_property_dng_raw_to_preview_gain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGRawToPreviewGain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGRawToPreviewGain").as_ptr()))
 }
 
 ///|
@@ -10083,11 +6746,7 @@ pub fn k_cg_image_property_dng_raw_to_preview_gain() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngreductionmatrix1
 pub fn k_cg_image_property_dng_reduction_matrix1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGReductionMatrix1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGReductionMatrix1").as_ptr()))
 }
 
 ///|
@@ -10095,11 +6754,7 @@ pub fn k_cg_image_property_dng_reduction_matrix1() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngreductionmatrix2
 pub fn k_cg_image_property_dng_reduction_matrix2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGReductionMatrix2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGReductionMatrix2").as_ptr()))
 }
 
 ///|
@@ -10107,11 +6762,7 @@ pub fn k_cg_image_property_dng_reduction_matrix2() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngrowinterleavefactor
 pub fn k_cg_image_property_dng_row_interleave_factor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGRowInterleaveFactor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGRowInterleaveFactor").as_ptr()))
 }
 
 ///|
@@ -10119,11 +6770,7 @@ pub fn k_cg_image_property_dng_row_interleave_factor() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngshadowscale
 pub fn k_cg_image_property_dng_shadow_scale() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGShadowScale").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGShadowScale").as_ptr()))
 }
 
 ///|
@@ -10131,11 +6778,7 @@ pub fn k_cg_image_property_dng_shadow_scale() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertydngsubtileblocksize
 pub fn k_cg_image_property_dng_sub_tile_block_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGSubTileBlockSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyDNGSubTileBlockSize").as_ptr()))
 }
 
 ///|
@@ -10143,11 +6786,7 @@ pub fn k_cg_image_property_dng_sub_tile_block_size() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffdescription
 pub fn k_cg_image_property_ciff_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFDescription").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFDescription").as_ptr()))
 }
 
 ///|
@@ -10155,11 +6794,7 @@ pub fn k_cg_image_property_ciff_description() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycifffirmware
 pub fn k_cg_image_property_ciff_firmware() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFFirmware").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFFirmware").as_ptr()))
 }
 
 ///|
@@ -10167,11 +6802,7 @@ pub fn k_cg_image_property_ciff_firmware() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffownername
 pub fn k_cg_image_property_ciff_owner_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFOwnerName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFOwnerName").as_ptr()))
 }
 
 ///|
@@ -10179,11 +6810,7 @@ pub fn k_cg_image_property_ciff_owner_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffimagename
 pub fn k_cg_image_property_ciff_image_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFImageName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFImageName").as_ptr()))
 }
 
 ///|
@@ -10191,11 +6818,7 @@ pub fn k_cg_image_property_ciff_image_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffimagefilename
 pub fn k_cg_image_property_ciff_image_file_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFImageFileName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFImageFileName").as_ptr()))
 }
 
 ///|
@@ -10203,11 +6826,7 @@ pub fn k_cg_image_property_ciff_image_file_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffreleasemethod
 pub fn k_cg_image_property_ciff_release_method() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFReleaseMethod").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFReleaseMethod").as_ptr()))
 }
 
 ///|
@@ -10215,11 +6834,7 @@ pub fn k_cg_image_property_ciff_release_method() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffreleasetiming
 pub fn k_cg_image_property_ciff_release_timing() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFReleaseTiming").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFReleaseTiming").as_ptr()))
 }
 
 ///|
@@ -10227,11 +6842,7 @@ pub fn k_cg_image_property_ciff_release_timing() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffrecordid
 pub fn k_cg_image_property_ciff_record_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFRecordID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFRecordID").as_ptr()))
 }
 
 ///|
@@ -10239,11 +6850,7 @@ pub fn k_cg_image_property_ciff_record_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffselftimingtime
 pub fn k_cg_image_property_ciff_self_timing_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFSelfTimingTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFSelfTimingTime").as_ptr()))
 }
 
 ///|
@@ -10251,11 +6858,7 @@ pub fn k_cg_image_property_ciff_self_timing_time() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffcameraserialnumber
 pub fn k_cg_image_property_ciff_camera_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFCameraSerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFCameraSerialNumber").as_ptr()))
 }
 
 ///|
@@ -10263,11 +6866,7 @@ pub fn k_cg_image_property_ciff_camera_serial_number() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffimageserialnumber
 pub fn k_cg_image_property_ciff_image_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFImageSerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFImageSerialNumber").as_ptr()))
 }
 
 ///|
@@ -10275,11 +6874,7 @@ pub fn k_cg_image_property_ciff_image_serial_number() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffcontinuousdrive
 pub fn k_cg_image_property_ciff_continuous_drive() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFContinuousDrive").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFContinuousDrive").as_ptr()))
 }
 
 ///|
@@ -10287,11 +6882,7 @@ pub fn k_cg_image_property_ciff_continuous_drive() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycifffocusmode
 pub fn k_cg_image_property_ciff_focus_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFFocusMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFFocusMode").as_ptr()))
 }
 
 ///|
@@ -10299,11 +6890,7 @@ pub fn k_cg_image_property_ciff_focus_mode() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffmeteringmode
 pub fn k_cg_image_property_ciff_metering_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFMeteringMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFMeteringMode").as_ptr()))
 }
 
 ///|
@@ -10311,11 +6898,7 @@ pub fn k_cg_image_property_ciff_metering_mode() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffshootingmode
 pub fn k_cg_image_property_ciff_shooting_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFShootingMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFShootingMode").as_ptr()))
 }
 
 ///|
@@ -10323,11 +6906,7 @@ pub fn k_cg_image_property_ciff_shooting_mode() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycifflensmodel
 pub fn k_cg_image_property_ciff_lens_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFLensModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFLensModel").as_ptr()))
 }
 
 ///|
@@ -10335,11 +6914,7 @@ pub fn k_cg_image_property_ciff_lens_model() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycifflensmaxmm
 pub fn k_cg_image_property_ciff_lens_max_mm() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFLensMaxMM").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFLensMaxMM").as_ptr()))
 }
 
 ///|
@@ -10347,11 +6922,7 @@ pub fn k_cg_image_property_ciff_lens_max_mm() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertycifflensminmm
 pub fn k_cg_image_property_ciff_lens_min_mm() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFLensMinMM").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFLensMinMM").as_ptr()))
 }
 
 ///|
@@ -10359,11 +6930,7 @@ pub fn k_cg_image_property_ciff_lens_min_mm() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffwhitebalanceindex
 pub fn k_cg_image_property_ciff_white_balance_index() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFWhiteBalanceIndex").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFWhiteBalanceIndex").as_ptr()))
 }
 
 ///|
@@ -10371,11 +6938,7 @@ pub fn k_cg_image_property_ciff_white_balance_index() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffflashexposurecomp
 pub fn k_cg_image_property_ciff_flash_exposure_comp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFFlashExposureComp").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFFlashExposureComp").as_ptr()))
 }
 
 ///|
@@ -10383,11 +6946,7 @@ pub fn k_cg_image_property_ciff_flash_exposure_comp() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyciffmeasuredev
 pub fn k_cg_image_property_ciff_measured_ev() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFMeasuredEV").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyCIFFMeasuredEV").as_ptr()))
 }
 
 ///|
@@ -10395,11 +6954,7 @@ pub fn k_cg_image_property_ciff_measured_ev() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonisosetting
 pub fn k_cg_image_property_maker_nikon_iso_setting() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonISOSetting").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonISOSetting").as_ptr()))
 }
 
 ///|
@@ -10407,11 +6962,7 @@ pub fn k_cg_image_property_maker_nikon_iso_setting() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikoncolormode
 pub fn k_cg_image_property_maker_nikon_color_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonColorMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonColorMode").as_ptr()))
 }
 
 ///|
@@ -10419,11 +6970,7 @@ pub fn k_cg_image_property_maker_nikon_color_mode() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonquality
 pub fn k_cg_image_property_maker_nikon_quality() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonQuality").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonQuality").as_ptr()))
 }
 
 ///|
@@ -10431,11 +6978,7 @@ pub fn k_cg_image_property_maker_nikon_quality() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonwhitebalancemode
 pub fn k_cg_image_property_maker_nikon_white_balance_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonWhiteBalanceMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonWhiteBalanceMode").as_ptr()))
 }
 
 ///|
@@ -10443,11 +6986,7 @@ pub fn k_cg_image_property_maker_nikon_white_balance_mode() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonsharpenmode
 pub fn k_cg_image_property_maker_nikon_sharpen_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonSharpenMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonSharpenMode").as_ptr()))
 }
 
 ///|
@@ -10455,11 +6994,7 @@ pub fn k_cg_image_property_maker_nikon_sharpen_mode() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonfocusmode
 pub fn k_cg_image_property_maker_nikon_focus_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonFocusMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonFocusMode").as_ptr()))
 }
 
 ///|
@@ -10467,11 +7002,7 @@ pub fn k_cg_image_property_maker_nikon_focus_mode() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonflashsetting
 pub fn k_cg_image_property_maker_nikon_flash_setting() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonFlashSetting").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonFlashSetting").as_ptr()))
 }
 
 ///|
@@ -10479,11 +7010,7 @@ pub fn k_cg_image_property_maker_nikon_flash_setting() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonisoselection
 pub fn k_cg_image_property_maker_nikon_iso_selection() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonISOSelection").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonISOSelection").as_ptr()))
 }
 
 ///|
@@ -10491,11 +7018,7 @@ pub fn k_cg_image_property_maker_nikon_iso_selection() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonflashexposurecomp
 pub fn k_cg_image_property_maker_nikon_flash_exposure_comp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonFlashExposureComp").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonFlashExposureComp").as_ptr()))
 }
 
 ///|
@@ -10503,11 +7026,7 @@ pub fn k_cg_image_property_maker_nikon_flash_exposure_comp() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonimageadjustment
 pub fn k_cg_image_property_maker_nikon_image_adjustment() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonImageAdjustment").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonImageAdjustment").as_ptr()))
 }
 
 ///|
@@ -10515,11 +7034,7 @@ pub fn k_cg_image_property_maker_nikon_image_adjustment() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonlensadapter
 pub fn k_cg_image_property_maker_nikon_lens_adapter() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonLensAdapter").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonLensAdapter").as_ptr()))
 }
 
 ///|
@@ -10527,11 +7042,7 @@ pub fn k_cg_image_property_maker_nikon_lens_adapter() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonlenstype
 pub fn k_cg_image_property_maker_nikon_lens_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonLensType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonLensType").as_ptr()))
 }
 
 ///|
@@ -10539,11 +7050,7 @@ pub fn k_cg_image_property_maker_nikon_lens_type() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonlensinfo
 pub fn k_cg_image_property_maker_nikon_lens_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonLensInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonLensInfo").as_ptr()))
 }
 
 ///|
@@ -10551,11 +7058,7 @@ pub fn k_cg_image_property_maker_nikon_lens_info() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonfocusdistance
 pub fn k_cg_image_property_maker_nikon_focus_distance() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonFocusDistance").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonFocusDistance").as_ptr()))
 }
 
 ///|
@@ -10563,11 +7066,7 @@ pub fn k_cg_image_property_maker_nikon_focus_distance() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikondigitalzoom
 pub fn k_cg_image_property_maker_nikon_digital_zoom() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonDigitalZoom").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonDigitalZoom").as_ptr()))
 }
 
 ///|
@@ -10575,11 +7074,7 @@ pub fn k_cg_image_property_maker_nikon_digital_zoom() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonshootingmode
 pub fn k_cg_image_property_maker_nikon_shooting_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonShootingMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonShootingMode").as_ptr()))
 }
 
 ///|
@@ -10587,11 +7082,7 @@ pub fn k_cg_image_property_maker_nikon_shooting_mode() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikoncameraserialnumber
 pub fn k_cg_image_property_maker_nikon_camera_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonCameraSerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonCameraSerialNumber").as_ptr()))
 }
 
 ///|
@@ -10599,11 +7090,7 @@ pub fn k_cg_image_property_maker_nikon_camera_serial_number() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakernikonshuttercount
 pub fn k_cg_image_property_maker_nikon_shutter_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonShutterCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerNikonShutterCount").as_ptr()))
 }
 
 ///|
@@ -10611,11 +7098,7 @@ pub fn k_cg_image_property_maker_nikon_shutter_count() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakercanonownername
 pub fn k_cg_image_property_maker_canon_owner_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonOwnerName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonOwnerName").as_ptr()))
 }
 
 ///|
@@ -10623,11 +7106,7 @@ pub fn k_cg_image_property_maker_canon_owner_name() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakercanoncameraserialnumber
 pub fn k_cg_image_property_maker_canon_camera_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonCameraSerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonCameraSerialNumber").as_ptr()))
 }
 
 ///|
@@ -10635,11 +7114,7 @@ pub fn k_cg_image_property_maker_canon_camera_serial_number() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakercanonimageserialnumber
 pub fn k_cg_image_property_maker_canon_image_serial_number() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonImageSerialNumber").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonImageSerialNumber").as_ptr()))
 }
 
 ///|
@@ -10647,11 +7122,7 @@ pub fn k_cg_image_property_maker_canon_image_serial_number() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakercanonflashexposurecomp
 pub fn k_cg_image_property_maker_canon_flash_exposure_comp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonFlashExposureComp").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonFlashExposureComp").as_ptr()))
 }
 
 ///|
@@ -10659,11 +7130,7 @@ pub fn k_cg_image_property_maker_canon_flash_exposure_comp() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakercanoncontinuousdrive
 pub fn k_cg_image_property_maker_canon_continuous_drive() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonContinuousDrive").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonContinuousDrive").as_ptr()))
 }
 
 ///|
@@ -10671,11 +7138,7 @@ pub fn k_cg_image_property_maker_canon_continuous_drive() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakercanonlensmodel
 pub fn k_cg_image_property_maker_canon_lens_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonLensModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonLensModel").as_ptr()))
 }
 
 ///|
@@ -10683,11 +7146,7 @@ pub fn k_cg_image_property_maker_canon_lens_model() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakercanonfirmware
 pub fn k_cg_image_property_maker_canon_firmware() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonFirmware").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonFirmware").as_ptr()))
 }
 
 ///|
@@ -10695,21 +7154,13 @@ pub fn k_cg_image_property_maker_canon_firmware() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertymakercanonaspectratioinfo
 pub fn k_cg_image_property_maker_canon_aspect_ratio_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonAspectRatioInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyMakerCanonAspectRatioInfo").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyopenexrcompression
 pub fn k_cg_image_property_open_exr_compression() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyOpenEXRCompression").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyOpenEXRCompression").as_ptr()))
 }
 
 ///|
@@ -10719,21 +7170,13 @@ pub fn k_cg_image_property_open_exr_compression() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyopenexraspectratio
 pub fn k_cg_image_property_open_exr_aspect_ratio() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyOpenEXRAspectRatio").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyOpenEXRAspectRatio").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertytgacompression
 pub fn k_cg_image_property_tga_compression() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyTGACompression").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyTGACompression").as_ptr()))
 }
 
 ///|
@@ -10743,21 +7186,13 @@ pub fn k_cg_image_property_tga_compression() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngcompressionfilter
 pub fn k_cg_image_property_png_compression_filter() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGCompressionFilter").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGCompressionFilter").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypngtransparency
 pub fn k_cg_image_property_png_transparency() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGTransparency").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPNGTransparency").as_ptr()))
 }
 
 ///|
@@ -10765,11 +7200,7 @@ pub fn k_cg_image_property_png_transparency() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypedepth
 pub fn k_cg_image_auxiliary_data_type_depth() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeDepth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeDepth").as_ptr()))
 }
 
 ///|
@@ -10777,11 +7208,7 @@ pub fn k_cg_image_auxiliary_data_type_depth() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypedisparity
 pub fn k_cg_image_auxiliary_data_type_disparity() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeDisparity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeDisparity").as_ptr()))
 }
 
 ///|
@@ -10789,11 +7216,7 @@ pub fn k_cg_image_auxiliary_data_type_disparity() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypeportraiteffectsmatte
 pub fn k_cg_image_auxiliary_data_type_portrait_effects_matte() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypePortraitEffectsMatte").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypePortraitEffectsMatte").as_ptr()))
 }
 
 ///|
@@ -10801,13 +7224,7 @@ pub fn k_cg_image_auxiliary_data_type_portrait_effects_matte() -> @CoreFoundatio
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypesemanticsegmentationskinmatte
 pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_skin_matte() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImageAuxiliaryDataTypeSemanticSegmentationSkinMatte",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeSemanticSegmentationSkinMatte").as_ptr()))
 }
 
 ///|
@@ -10815,13 +7232,7 @@ pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_skin_matte() -> @Cor
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypesemanticsegmentationhairmatte
 pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_hair_matte() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImageAuxiliaryDataTypeSemanticSegmentationHairMatte",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeSemanticSegmentationHairMatte").as_ptr()))
 }
 
 ///|
@@ -10829,13 +7240,7 @@ pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_hair_matte() -> @Cor
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypesemanticsegmentationteethmatte
 pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_teeth_matte() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImageAuxiliaryDataTypeSemanticSegmentationTeethMatte",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeSemanticSegmentationTeethMatte").as_ptr()))
 }
 
 ///|
@@ -10843,13 +7248,7 @@ pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_teeth_matte() -> @Co
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypesemanticsegmentationglassesmatte
 pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_glasses_matte() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImageAuxiliaryDataTypeSemanticSegmentationGlassesMatte",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeSemanticSegmentationGlassesMatte").as_ptr()))
 }
 
 ///|
@@ -10857,13 +7256,7 @@ pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_glasses_matte() -> @
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypesemanticsegmentationskymatte
 pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_sky_matte() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCGImageAuxiliaryDataTypeSemanticSegmentationSkyMatte",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeSemanticSegmentationSkyMatte").as_ptr()))
 }
 
 ///|
@@ -10871,21 +7264,13 @@ pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_sky_matte() -> @Core
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypehdrgainmap
 pub fn k_cg_image_auxiliary_data_type_hdr_gain_map() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeHDRGainMap").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeHDRGainMap").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatatypeisogainmap
 pub fn k_cg_image_auxiliary_data_type_iso_gain_map() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeISOGainMap").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataTypeISOGainMap").as_ptr()))
 }
 
 ///|
@@ -10895,11 +7280,7 @@ pub fn k_cg_image_auxiliary_data_type_iso_gain_map() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatainfodata
 pub fn k_cg_image_auxiliary_data_info_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataInfoData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataInfoData").as_ptr()))
 }
 
 ///|
@@ -10909,11 +7290,7 @@ pub fn k_cg_image_auxiliary_data_info_data() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatainfodatadescription
 pub fn k_cg_image_auxiliary_data_info_data_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataInfoDataDescription").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataInfoDataDescription").as_ptr()))
 }
 
 ///|
@@ -10923,21 +7300,13 @@ pub fn k_cg_image_auxiliary_data_info_data_description() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatainfometadata
 pub fn k_cg_image_auxiliary_data_info_metadata() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataInfoMetadata").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataInfoMetadata").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageauxiliarydatainfocolorspace
 pub fn k_cg_image_auxiliary_data_info_color_space() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataInfoColorSpace").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAuxiliaryDataInfoColorSpace").as_ptr()))
 }
 
 ///|
@@ -10947,11 +7316,7 @@ pub fn k_cg_image_auxiliary_data_info_color_space() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyimagecount
 pub fn k_cg_image_property_image_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyImageCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyImageCount").as_ptr()))
 }
 
 ///|
@@ -10961,11 +7326,7 @@ pub fn k_cg_image_property_image_count() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertywidth
 pub fn k_cg_image_property_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyWidth").as_ptr()))
 }
 
 ///|
@@ -10975,11 +7336,7 @@ pub fn k_cg_image_property_width() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyheight
 pub fn k_cg_image_property_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyHeight").as_ptr()))
 }
 
 ///|
@@ -10989,11 +7346,7 @@ pub fn k_cg_image_property_height() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertybytesperrow
 pub fn k_cg_image_property_bytes_per_row() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyBytesPerRow").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyBytesPerRow").as_ptr()))
 }
 
 ///|
@@ -11003,11 +7356,7 @@ pub fn k_cg_image_property_bytes_per_row() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertynamedcolorspace
 pub fn k_cg_image_property_named_color_space() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyNamedColorSpace").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyNamedColorSpace").as_ptr()))
 }
 
 ///|
@@ -11017,11 +7366,7 @@ pub fn k_cg_image_property_named_color_space() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertypixelformat
 pub fn k_cg_image_property_pixel_format() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyPixelFormat").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyPixelFormat").as_ptr()))
 }
 
 ///|
@@ -11031,21 +7376,13 @@ pub fn k_cg_image_property_pixel_format() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyimages
 pub fn k_cg_image_property_images() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyImages").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyImages").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertythumbnailimages
 pub fn k_cg_image_property_thumbnail_images() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyThumbnailImages").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyThumbnailImages").as_ptr()))
 }
 
 ///|
@@ -11055,11 +7392,7 @@ pub fn k_cg_image_property_thumbnail_images() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyauxiliarydata
 pub fn k_cg_image_property_auxiliary_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyAuxiliaryData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyAuxiliaryData").as_ptr()))
 }
 
 ///|
@@ -11069,371 +7402,223 @@ pub fn k_cg_image_property_auxiliary_data() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyauxiliarydatatype
 pub fn k_cg_image_property_auxiliary_data_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyAuxiliaryDataType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyAuxiliaryDataType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertyimageindex
 pub fn k_cg_image_property_image_index() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyImageIndex").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyImageIndex").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroups
 pub fn k_cg_image_property_groups() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroups").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroups").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupindex
 pub fn k_cg_image_property_group_index() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupIndex").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupIndex").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygrouptype
 pub fn k_cg_image_property_group_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygrouptypestereopair
 pub fn k_cg_image_property_group_type_stereo_pair() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupTypeStereoPair").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupTypeStereoPair").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygrouptypealternate
 pub fn k_cg_image_property_group_type_alternate() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupTypeAlternate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupTypeAlternate").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimagesalternate
 pub fn k_cg_image_property_group_images_alternate() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImagesAlternate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImagesAlternate").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimageindexleft
 pub fn k_cg_image_property_group_image_index_left() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIndexLeft").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIndexLeft").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimageindexright
 pub fn k_cg_image_property_group_image_index_right() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIndexRight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIndexRight").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimageindexmonoscopic
 pub fn k_cg_image_property_group_image_index_monoscopic() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIndexMonoscopic").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIndexMonoscopic").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimageisleftimage
 pub fn k_cg_image_property_group_image_is_left_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIsLeftImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIsLeftImage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimageisrightimage
 pub fn k_cg_image_property_group_image_is_right_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIsRightImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIsRightImage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimageismonoscopicimage
 pub fn k_cg_image_property_group_image_is_monoscopic_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIsMonoscopicImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIsMonoscopicImage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimageisalternateimage
 pub fn k_cg_image_property_group_image_is_alternate_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIsAlternateImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageIsAlternateImage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimagebaseline
 pub fn k_cg_image_property_group_image_baseline() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageBaseline").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageBaseline").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimagedisparityadjustment
 pub fn k_cg_image_property_group_image_disparity_adjustment() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageDisparityAdjustment").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageDisparityAdjustment").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupimagestereoaggressors
 pub fn k_cg_image_property_group_image_stereo_aggressors() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageStereoAggressors").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupImageStereoAggressors").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiostereoaggressors_type
 pub fn k_iio_stereo_aggressors_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOStereoAggressors_Type").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOStereoAggressors_Type").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiostereoaggressors_subtypeuri
 pub fn k_iio_stereo_aggressors_sub_type_uri() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOStereoAggressors_SubTypeURI").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOStereoAggressors_SubTypeURI").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiostereoaggressors_severity
 pub fn k_iio_stereo_aggressors_severity() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOStereoAggressors_Severity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOStereoAggressors_Severity").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimagepropertygroupmonoscopicimagelocation
 pub fn k_cg_image_property_group_monoscopic_image_location() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupMonoscopicImageLocation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImagePropertyGroupMonoscopicImageLocation").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiomonoscopicimagelocation_unspecified
 pub fn k_iio_monoscopic_image_location_unspecified() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOMonoscopicImageLocation_Unspecified").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOMonoscopicImageLocation_Unspecified").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiomonoscopicimagelocation_left
 pub fn k_iio_monoscopic_image_location_left() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOMonoscopicImageLocation_Left").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOMonoscopicImageLocation_Left").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiomonoscopicimagelocation_right
 pub fn k_iio_monoscopic_image_location_right() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOMonoscopicImageLocation_Right").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOMonoscopicImageLocation_Right").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiomonoscopicimagelocation_center
 pub fn k_iio_monoscopic_image_location_center() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOMonoscopicImageLocation_Center").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOMonoscopicImageLocation_Center").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiometadata_cameraextrinsicskey
 pub fn k_iio_metadata_camera_extrinsics_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOMetadata_CameraExtrinsicsKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOMetadata_CameraExtrinsicsKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiocameraextrinsics_coordinatesystemid
 pub fn k_iio_camera_extrinsics_coordinate_system_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOCameraExtrinsics_CoordinateSystemID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOCameraExtrinsics_CoordinateSystemID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiocameraextrinsics_position
 pub fn k_iio_camera_extrinsics_position() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOCameraExtrinsics_Position").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOCameraExtrinsics_Position").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiocameraextrinsics_rotation
 pub fn k_iio_camera_extrinsics_rotation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOCameraExtrinsics_Rotation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOCameraExtrinsics_Rotation").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiometadata_cameramodelkey
 pub fn k_iio_metadata_camera_model_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOMetadata_CameraModelKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOMetadata_CameraModelKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiocameramodel_modeltype
 pub fn k_iio_camera_model_model_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOCameraModel_ModelType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOCameraModel_ModelType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiocameramodeltype_simplifiedpinhole
 pub fn k_iio_camera_model_type_simplified_pinhole() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOCameraModelType_SimplifiedPinhole").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOCameraModelType_SimplifiedPinhole").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiocameramodeltype_genericpinhole
 pub fn k_iio_camera_model_type_generic_pinhole() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOCameraModelType_GenericPinhole").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOCameraModelType_GenericPinhole").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kiiocameramodel_intrinsics
 pub fn k_iio_camera_model_intrinsics() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kIIOCameraModel_Intrinsics").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kIIOCameraModel_Intrinsics").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageproviderpreferredtilewidth
 pub fn k_cg_image_provider_preferred_tile_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageProviderPreferredTileWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageProviderPreferredTileWidth").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageproviderpreferredtileheight
 pub fn k_cg_image_provider_preferred_tile_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageProviderPreferredTileHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageProviderPreferredTileHeight").as_ptr()))
 }
 
 ///|
@@ -11443,11 +7628,7 @@ pub fn k_cg_image_provider_preferred_tile_height() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageanimationstartindex
 pub fn k_cg_image_animation_start_index() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAnimationStartIndex").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAnimationStartIndex").as_ptr()))
 }
 
 ///|
@@ -11457,11 +7638,7 @@ pub fn k_cg_image_animation_start_index() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageanimationdelaytime
 pub fn k_cg_image_animation_delay_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAnimationDelayTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAnimationDelayTime").as_ptr()))
 }
 
 ///|
@@ -11473,59 +7650,33 @@ pub fn k_cg_image_animation_delay_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/kcgimageanimationloopcount
 pub fn k_cg_image_animation_loop_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCGImageAnimationLoopCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCGImageAnimationLoopCount").as_ptr()))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_bool_of_oCFString_oCGImageMetadataTag_ffi(
-  invoke : FuncRef[
-    (
-      (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool,
-      @CoreFoundation.CFString,
-      CGImageMetadataTag,
-    ) -> Int32,
-  ],
+  invoke : FuncRef[(((@CoreFoundation.CFString, CGImageMetadataTag) -> Bool), @CoreFoundation.CFString, CGImageMetadataTag) -> Int],
   closure : (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool,
 ) -> @Objc2Runtime.NullableObject = "objc2_image_io_blk_bool_of_oCFString_oCGImageMetadataTag"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_bool_of_oCFString_oCGImageMetadataTag(
-  f : (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_bool_of_oCFString_oCGImageMetadataTag_ffi(
-      fn(g, x0, x1) { if g(x0, x1) { 1 } else { 0 } },
-      f,
-    ),
-  )
+fn objc2_blk_bool_of_oCFString_oCGImageMetadataTag(f : (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_bool_of_oCFString_oCGImageMetadataTag_ffi(fn(g, x0, x1) { if g(x0, x1) { 1 } else { 0 } }, f))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_u64_oCGImage_stop_ffi(
-  invoke : FuncRef[
-    ((Int64, @CoreGraphics.CGImage) -> Bool, Int64, @CoreGraphics.CGImage) -> Int32,
-  ],
+  invoke : FuncRef[(((Int64, @CoreGraphics.CGImage) -> Bool), Int64, @CoreGraphics.CGImage) -> Int],
   closure : (Int64, @CoreGraphics.CGImage) -> Bool,
 ) -> @Objc2Runtime.NullableObject = "objc2_image_io_blk_v_of_u64_oCGImage_stop"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_u64_oCGImage_stop(
-  f : (Int64, @CoreGraphics.CGImage) -> Bool,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_v_of_u64_oCGImage_stop_ffi(
-      fn(g, x0, x1) { if g(x0, x1) { 1 } else { 0 } },
-      f,
-    ),
-  )
+fn objc2_blk_v_of_u64_oCGImage_stop(f : (Int64, @CoreGraphics.CGImage) -> Bool) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_v_of_u64_oCGImage_stop_ffi(fn(g, x0, x1) { if g(x0, x1) { 1 } else { 0 } }, f))
 }
 
 ///|
@@ -11540,9 +7691,7 @@ fn objc2_blk_v_of_u64_oCGImage_stop(
 /// Typically, you call this function before modifying the metadata information for an image. Use it to create a copy of the image's existing metadata information, and then add or modify that metadata before saving it with the image.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacreatemutablecopy(_:)
-pub fn CGImageMetadata::create_mutable_copy(
-  self : CGImageMetadata,
-) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]? {
+pub fn CGImageMetadata::create_mutable_copy(self : CGImageMetadata) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]? {
   cg_image_metadata_create_mutable_copy(self)
 }
 
@@ -11558,9 +7707,7 @@ pub fn CGImageMetadata::create_mutable_copy(
 /// By convention, namespaces end with either a `/` or `#` character. For example, EXIF metadata uses the namespace `http://ns.adobe.com/exif/1.0/`. Custom namespaces must be a valid XML namespace.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopynamespace(_:)
-pub fn CGImageMetadataTag::copy_namespace(
-  self : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn CGImageMetadataTag::copy_namespace(self : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   cg_image_metadata_tag_copy_namespace(self)
 }
 
@@ -11574,9 +7721,7 @@ pub fn CGImageMetadataTag::copy_namespace(
 /// - Returns: An immutable string that contains the tag's prefix. For example, EXIF metadata uses the prefix `exif`. You are responsible for releasing this string.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopyprefix(_:)
-pub fn CGImageMetadataTag::copy_prefix(
-  self : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn CGImageMetadataTag::copy_prefix(self : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   cg_image_metadata_tag_copy_prefix(self)
 }
 
@@ -11590,9 +7735,7 @@ pub fn CGImageMetadataTag::copy_prefix(
 /// - Returns: A string that contains the tag's name. You are responsible for releasing this string.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopyname(_:)
-pub fn CGImageMetadataTag::copy_name(
-  self : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn CGImageMetadataTag::copy_name(self : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   cg_image_metadata_tag_copy_name(self)
 }
 
@@ -11608,9 +7751,7 @@ pub fn CGImageMetadataTag::copy_name(
 /// Use this method to obtain the value when you want to use or display that value elsewhere. Any changes you make to the returned value don't change the contents of the metadata tag. To change the value, call ``CGImageMetadataSetValueWithPath(_:_:_:_:)`` or ``CGImageMetadataSetTagWithPath(_:_:_:_:)`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopyvalue(_:)
-pub fn CGImageMetadataTag::copy_value(
-  self : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn CGImageMetadataTag::copy_value(self : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[CFType]? {
   cg_image_metadata_tag_copy_value(self)
 }
 
@@ -11626,9 +7767,7 @@ pub fn CGImageMetadataTag::copy_value(
 /// To get the value itself, call ``CGImageMetadataTagCopyValue(_:)``. Metadata tags store string, number, and Boolean values using the ``CGImageMetadataType/string`` type.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatataggettype(_:)
-pub fn CGImageMetadataTag::get_type(
-  self : CGImageMetadataTag,
-) -> CGImageMetadataType {
+pub fn CGImageMetadataTag::get_type(self : CGImageMetadataTag) -> CGImageMetadataType {
   cg_image_metadata_tag_get_type(self)
 }
 
@@ -11644,9 +7783,7 @@ pub fn CGImageMetadataTag::get_type(
 /// XMP allows a metadata tag to contain supplemental tags that act as qualifiers on the content. For example, the `xml:lang` qualifier provides alternate text entries for the current tag. Each qualifier is a ``CGImageMetadataTag`` with its own namespace, prefix, name, and value.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatatagcopyqualifiers(_:)
-pub fn CGImageMetadataTag::copy_qualifiers(
-  self : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn CGImageMetadataTag::copy_qualifiers(self : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   cg_image_metadata_tag_copy_qualifiers(self)
 }
 
@@ -11660,9 +7797,7 @@ pub fn CGImageMetadataTag::copy_qualifiers(
 /// - Returns: An array that contains a shallow copy of all root-level ``CGImageMetadataTag`` objects. This array contains only the root-level tags. It doesn't contain any nested tags.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacopytags(_:)
-pub fn CGImageMetadata::copy_tags(
-  self : CGImageMetadata,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn CGImageMetadata::copy_tags(self : CGImageMetadata) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   cg_image_metadata_copy_tags(self)
 }
 
@@ -11688,11 +7823,7 @@ pub fn CGImageMetadata::copy_tags(
 /// If a tag contains a custom prefix that is not already present in the metadata object, call ``CGImageMetadataRegisterNamespaceForPrefix(_:_:_:_:)`` to register that prefix before you search for it with this function.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacopytagwithpath(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CGImageMetadata::copy_tag_with_path(
-  self : CGImageMetadata,
-  parent : CGImageMetadataTag?,
-  path : S,
-) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
+pub fn[S : @CoreFoundation.AsCFString] CGImageMetadata::copy_tag_with_path(self : CGImageMetadata, parent : CGImageMetadataTag?, path : S) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
   let path = path.as_cfstring()
   cg_image_metadata_copy_tag_with_path(self, parent, path)
 }
@@ -11717,11 +7848,7 @@ pub fn[S : @CoreFoundation.AsCFString] CGImageMetadata::copy_tag_with_path(
 /// The XMP type of the property at the specified path must be ``CGImageMetadataType/string`` or ``CGImageMetadataType/alternateText``. If the property contains alternate text, this function returns the element with the `x-default` language qualifier.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacopystringvaluewithpath(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CGImageMetadata::copy_string_value_with_path(
-  self : CGImageMetadata,
-  parent : CGImageMetadataTag?,
-  path : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn[S : @CoreFoundation.AsCFString] CGImageMetadata::copy_string_value_with_path(self : CGImageMetadata, parent : CGImageMetadataTag?, path : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   let path = path.as_cfstring()
   cg_image_metadata_copy_string_value_with_path(self, parent, path)
 }
@@ -11749,12 +7876,7 @@ pub fn[S : @CoreFoundation.AsCFString] CGImageMetadata::copy_string_value_with_p
 /// You must not modify the tag information from your block. Instead, use your block only to read information from the tags. If you need to modify any tags, add those tags to a collection object and modify them after this function finishes its enumeration.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadataenumeratetagsusingblock(_:_:_:_:)
-pub fn CGImageMetadata::enumerate_tags_using_block(
-  self : CGImageMetadata,
-  root_path : @CoreFoundation.CFString?,
-  options : @CoreFoundation.CFDictionary?,
-  block : (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool,
-) -> Unit {
+pub fn CGImageMetadata::enumerate_tags_using_block(self : CGImageMetadata, root_path : @CoreFoundation.CFString?, options : @CoreFoundation.CFDictionary?, block : (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool) -> Unit {
   cg_image_metadata_enumerate_tags_using_block(self, root_path, options, block)
 }
 
@@ -11762,15 +7884,8 @@ pub fn CGImageMetadata::enumerate_tags_using_block(
 /// Method form of `cg_image_metadata_enumerate_tags_using_block_raw`.
 /// Raw form of `cg_image_metadata_enumerate_tags_using_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn CGImageMetadata::enumerate_tags_using_block_raw(
-  self : CGImageMetadata,
-  root_path : @CoreFoundation.CFString?,
-  options : @CoreFoundation.CFDictionary?,
-  block : @Objc2Runtime.Block,
-) -> Unit {
-  cg_image_metadata_enumerate_tags_using_block_raw(
-    self, root_path, options, block,
-  )
+pub fn CGImageMetadata::enumerate_tags_using_block_raw(self : CGImageMetadata, root_path : @CoreFoundation.CFString?, options : @CoreFoundation.CFDictionary?, block : @Objc2Runtime.Block) -> Unit {
+  cg_image_metadata_enumerate_tags_using_block_raw(self, root_path, options, block)
 }
 
 ///|
@@ -11789,16 +7904,10 @@ pub fn CGImageMetadata::enumerate_tags_using_block_raw(
 /// When you request an EXIF or IPTC property, this function fills in the namespace, prefix, and XMP type information by copying information from an appropriate XMP type. For example, when you request the ``kCGImagePropertyExifDateTimeOriginal`` property, the function fills in the information using the `photoshop:DateTime` XMP tag. When this bridging occurs, property fields retain their XMP format, rather than the EXIF or IPTC format.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacopytagmatchingimageproperty(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CGImageMetadata::copy_tag_matching_image_property(
-  self : CGImageMetadata,
-  dictionary_name : S,
-  property_name : S2,
-) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CGImageMetadata::copy_tag_matching_image_property(self : CGImageMetadata, dictionary_name : S, property_name : S2) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
   let dictionary_name = dictionary_name.as_cfstring()
   let property_name = property_name.as_cfstring()
-  cg_image_metadata_copy_tag_matching_image_property(
-    self, dictionary_name, property_name,
-  )
+  cg_image_metadata_copy_tag_matching_image_property(self, dictionary_name, property_name)
 }
 
 ///|
@@ -11814,10 +7923,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CGImageM
 /// Use this function to create sidecar files with metadata for image formats that don't support embedded XMP, or that you cannot edit due to other format restrictions. For example, use this function to create the data for proprietary RAW camera formats.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagemetadatacreatexmpdata(_:_:)
-pub fn CGImageMetadata::create_xmp_data(
-  self : CGImageMetadata,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+pub fn CGImageMetadata::create_xmp_data(self : CGImageMetadata, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
   cg_image_metadata_create_xmp_data(self, options)
 }
 
@@ -11835,9 +7941,7 @@ pub fn CGImageMetadata::create_xmp_data(
 /// For a list of system-declared and third-party identifiers, see <doc://com.apple.documentation/documentation/uniformtypeidentifiers>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcegettype(_:)
-pub fn CGImageSource::get_type(
-  self : CGImageSource,
-) -> @CoreFoundation.CFString? {
+pub fn CGImageSource::get_type(self : CGImageSource) -> @CoreFoundation.CFString? {
   cg_image_source_get_type(self)
 }
 
@@ -11870,10 +7974,7 @@ pub fn CGImageSource::count(self : CGImageSource) -> UInt64 {
 /// These properties apply to the container in general but not necessarily to any individual image contained in the image source.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecopyproperties(_:_:)
-pub fn CGImageSource::copy_properties(
-  self : CGImageSource,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn CGImageSource::copy_properties(self : CGImageSource, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   cg_image_source_copy_properties(self, options)
 }
 
@@ -11889,22 +7990,14 @@ pub fn CGImageSource::copy_properties(
 /// - Returns: A dictionary that contains the properties associated with the image. See `CGImageProperties` for a list of properties that allowed in the dictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecopypropertiesatindex(_:_:_:)
-pub fn CGImageSource::copy_properties_at_index(
-  self : CGImageSource,
-  index : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn CGImageSource::copy_properties_at_index(self : CGImageSource, index : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   cg_image_source_copy_properties_at_index(self, index, options)
 }
 
 ///|
 /// Method form of `cg_image_source_copy_metadata_at_index`.
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecopymetadataatindex(_:_:_:)
-pub fn CGImageSource::copy_metadata_at_index(
-  self : CGImageSource,
-  index : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
+pub fn CGImageSource::copy_metadata_at_index(self : CGImageSource, index : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
   cg_image_source_copy_metadata_at_index(self, index, options)
 }
 
@@ -11920,21 +8013,14 @@ pub fn CGImageSource::copy_metadata_at_index(
 /// - Returns: The image at the specified index, or `NULL` if an error occurs. You're responsible for releasing the returned object using <doc://com.apple.documentation/documentation/coregraphics/cgimagerelease>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecreateimageatindex(_:_:_:)
-pub fn CGImageSource::create_image_at_index(
-  self : CGImageSource,
-  index : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? {
+pub fn CGImageSource::create_image_at_index(self : CGImageSource, index : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? {
   cg_image_source_create_image_at_index(self, index, options)
 }
 
 ///|
 /// Method form of `cg_image_source_remove_cache_at_index`.
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourceremovecacheatindex(_:_:)
-pub fn CGImageSource::remove_cache_at_index(
-  self : CGImageSource,
-  index : UInt64,
-) -> Unit {
+pub fn CGImageSource::remove_cache_at_index(self : CGImageSource, index : UInt64) -> Unit {
   cg_image_source_remove_cache_at_index(self, index)
 }
 
@@ -11952,32 +8038,20 @@ pub fn CGImageSource::remove_cache_at_index(
 /// If the image source is a PDF, this function creates a 72 dpi image of the PDF page specified by the index that you pass. You must, however, pass an options dictionary that contains either the ``kCGImageSourceCreateThumbnailFromImageIfAbsent`` or ``kCGImageSourceCreateThumbnailFromImageAlways`` keys, with the value of the key set to `true`.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecreatethumbnailatindex(_:_:_:)
-pub fn CGImageSource::create_thumbnail_at_index(
-  self : CGImageSource,
-  index : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? {
+pub fn CGImageSource::create_thumbnail_at_index(self : CGImageSource, index : UInt64, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? {
   cg_image_source_create_thumbnail_at_index(self, index, options)
 }
 
 ///|
 /// Method form of `cg_image_source_update_data`.
-pub fn[S : @CoreFoundation.AsCFData] CGImageSource::update_data(
-  self : CGImageSource,
-  data : S,
-  final_ : Bool,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFData] CGImageSource::update_data(self : CGImageSource, data : S, final_ : Bool) -> Unit {
   let data = data.as_cfdata()
   cg_image_source_update_data(self, data, final_)
 }
 
 ///|
 /// Method form of `cg_image_source_update_data_provider`.
-pub fn CGImageSource::update_data_provider(
-  self : CGImageSource,
-  provider : @CoreGraphics.CGDataProvider,
-  final_ : Bool,
-) -> Unit {
+pub fn CGImageSource::update_data_provider(self : CGImageSource, provider : @CoreGraphics.CGDataProvider, final_ : Bool) -> Unit {
   cg_image_source_update_data_provider(self, provider, final_)
 }
 
@@ -12010,10 +8084,7 @@ pub fn CGImageSource::status(self : CGImageSource) -> CGImageSourceStatus {
 /// Status information is particularly informative for incremental image sources, but you may also use it on image sources that contain non-incremental data.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcegetstatusatindex(_:_:)
-pub fn CGImageSource::status_at_index(
-  self : CGImageSource,
-  index : UInt64,
-) -> CGImageSourceStatus {
+pub fn CGImageSource::status_at_index(self : CGImageSource, index : UInt64) -> CGImageSourceStatus {
   cg_image_source_get_status_at_index(self, index)
 }
 
@@ -12043,15 +8114,9 @@ pub fn CGImageSource::primary_image_index(self : CGImageSource) -> UInt64 {
 /// - Returns: A dictionary that contains the auxiliary data, or `NULL` if an error occurs.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagesourcecopyauxiliarydatainfoatindex(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CGImageSource::copy_auxiliary_data_info_at_index(
-  self : CGImageSource,
-  index : UInt64,
-  auxiliary_image_data_type : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn[S : @CoreFoundation.AsCFString] CGImageSource::copy_auxiliary_data_info_at_index(self : CGImageSource, index : UInt64, auxiliary_image_data_type : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   let auxiliary_image_data_type = auxiliary_image_data_type.as_cfstring()
-  cg_image_source_copy_auxiliary_data_info_at_index(
-    self, index, auxiliary_image_data_type,
-  )
+  cg_image_source_copy_auxiliary_data_info_at_index(self, index, auxiliary_image_data_type)
 }
 
 ///|
@@ -12063,10 +8128,7 @@ pub fn[S : @CoreFoundation.AsCFString] CGImageSource::copy_auxiliary_data_info_a
 ///   - properties: A dictionary that contains the properties to apply. For a list of possible values, see <doc:image-properties> and <doc:CGImageDestination/Configuring-the-Image-Behaviors>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationsetproperties(_:_:)
-pub fn CGImageDestination::set_properties(
-  self : CGImageDestination,
-  properties : @CoreFoundation.CFDictionary?,
-) -> Unit {
+pub fn CGImageDestination::set_properties(self : CGImageDestination, properties : @CoreFoundation.CFDictionary?) -> Unit {
   cg_image_destination_set_properties(self, properties)
 }
 
@@ -12082,11 +8144,7 @@ pub fn CGImageDestination::set_properties(
 /// The function logs an error if you add more images than what you specified when you created the image destination.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationaddimage(_:_:_:)
-pub fn CGImageDestination::add_image(
-  self : CGImageDestination,
-  image : @CoreGraphics.CGImage,
-  properties : @CoreFoundation.CFDictionary?,
-) -> Unit {
+pub fn CGImageDestination::add_image(self : CGImageDestination, image : @CoreGraphics.CGImage, properties : @CoreFoundation.CFDictionary?) -> Unit {
   cg_image_destination_add_image(self, image, properties)
 }
 
@@ -12101,12 +8159,7 @@ pub fn CGImageDestination::add_image(
 ///   - properties: An optional dictionary that specifies additional image property information. The added image automatically inherits the properties found in the image source. Use this dictionary to add properties to the image, or to modify one of the inherited properties. To remove an inherited property altogether, specify `NULL` for the property's value. For a list of possible values, see <doc:image-properties> and <doc:CGImageDestination/Configuring-the-Image-Behaviors>.
 ///
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationaddimagefromsource(_:_:_:_:)
-pub fn CGImageDestination::add_image_from_source(
-  self : CGImageDestination,
-  isrc : CGImageSource,
-  index : UInt64,
-  properties : @CoreFoundation.CFDictionary?,
-) -> Unit {
+pub fn CGImageDestination::add_image_from_source(self : CGImageDestination, isrc : CGImageSource, index : UInt64, properties : @CoreFoundation.CFDictionary?) -> Unit {
   cg_image_destination_add_image_from_source(self, isrc, index, properties)
 }
 
@@ -12119,12 +8172,7 @@ pub fn CGImageDestination::finalize(self : CGImageDestination) -> Bool {
 ///|
 /// Method form of `cg_image_destination_add_image_and_metadata`.
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationaddimageandmetadata(_:_:_:_:)
-pub fn CGImageDestination::add_image_and_metadata(
-  self : CGImageDestination,
-  image : @CoreGraphics.CGImage,
-  metadata : CGImageMetadata?,
-  options : @CoreFoundation.CFDictionary?,
-) -> Unit {
+pub fn CGImageDestination::add_image_and_metadata(self : CGImageDestination, image : @CoreGraphics.CGImage, metadata : CGImageMetadata?, options : @CoreFoundation.CFDictionary?) -> Unit {
   cg_image_destination_add_image_and_metadata(self, image, metadata, options)
 }
 
@@ -12133,38 +8181,26 @@ pub fn CGImageDestination::add_image_and_metadata(
 /// Docs: https://developer.apple.com/documentation/imageio/cgimagedestinationcopyimagesource(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn CGImageDestination::copy_image_source(
-  self : CGImageDestination,
-  isrc : CGImageSource,
-  options : @CoreFoundation.CFDictionary?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn CGImageDestination::copy_image_source(self : CGImageDestination, isrc : CGImageSource, options : @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError {
   cg_image_destination_copy_image_source(self, isrc, options)
 }
 
 ///|
 /// Method form of `cg_image_destination_add_auxiliary_data_info`.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] CGImageDestination::add_auxiliary_data_info(
-  self : CGImageDestination,
-  auxiliary_image_data_type : S,
-  auxiliary_data_info_dictionary : S2,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] CGImageDestination::add_auxiliary_data_info(self : CGImageDestination, auxiliary_image_data_type : S, auxiliary_data_info_dictionary : S2) -> Unit {
   let auxiliary_image_data_type = auxiliary_image_data_type.as_cfstring()
   let auxiliary_data_info_dictionary = auxiliary_data_info_dictionary.as_cfdictionary()
-  cg_image_destination_add_auxiliary_data_info(
-    self, auxiliary_image_data_type, auxiliary_data_info_dictionary,
-  )
+  cg_image_destination_add_auxiliary_data_info(self, auxiliary_image_data_type, auxiliary_data_info_dictionary)
 }
 
 ///|
 /// Whether `cg_image_source_set_allowable_types_status` is available on the running OS.
 pub fn cg_image_source_set_allowable_types_status_available() -> Bool {
-  @Objc2Runtime.os_available(140200, 170200, 170200, 100200, 0, 170200) &&
-  @Objc2Runtime.symbol_available(b"CGImageSourceSetAllowableTypes")
+  @Objc2Runtime.os_available(140200, 170200, 170200, 100200, 0, 170200) && @Objc2Runtime.symbol_available(b"CGImageSourceSetAllowableTypes")
 }
 
 ///|
 /// Whether `cg_image_source_set_allowable_types` is available on the running OS.
 pub fn cg_image_source_set_allowable_types_available() -> Bool {
-  @Objc2Runtime.os_available(140200, 170200, 170200, 100200, 0, 170200) &&
-  @Objc2Runtime.symbol_available(b"CGImageSourceSetAllowableTypes")
+  @Objc2Runtime.os_available(140200, 170200, 170200, 100200, 0, 170200) && @Objc2Runtime.symbol_available(b"CGImageSourceSetAllowableTypes")
 }

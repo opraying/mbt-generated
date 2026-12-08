@@ -2,7 +2,6 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 pub enum SCPreferencesNotification {}
 
 ///|
@@ -12,327 +11,263 @@ pub enum SCNetworkReachabilityFlags {}
 /// C enum `SCNetworkConnectionStatus`. Cases are `SCNetworkConnectionStatus::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct SCNetworkConnectionStatus(Int32)
+pub(all) struct SCNetworkConnectionStatus(Int)
 
-///|
 pub extend SCNetworkConnectionStatus with Eq::{equal, not_equal}
 
-///|
 pub extend SCNetworkConnectionStatus with Hash::{hash, hash_combine}
 
-///|
-pub extend SCNetworkConnectionStatus with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend SCNetworkConnectionStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend SCNetworkConnectionStatus with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for SCNetworkConnectionStatus with fn output(self, logger) {
+pub impl Show for SCNetworkConnectionStatus with output(self, logger) {
   logger.write_string("SCNetworkConnectionStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend SCNetworkConnectionStatus with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for SCNetworkConnectionStatus with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for SCNetworkConnectionStatus with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for SCNetworkConnectionStatus with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for SCNetworkConnectionStatus with from_raw(raw) {
   SCNetworkConnectionStatus(raw.to_int())
 }
 
-///|
-pub extend SCNetworkConnectionStatus with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend SCNetworkConnectionStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `SCNetworkConnectionPPPStatus`. Cases are `SCNetworkConnectionPPPStatus::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct SCNetworkConnectionPPPStatus(Int32)
+pub(all) struct SCNetworkConnectionPPPStatus(Int)
 
-///|
 pub extend SCNetworkConnectionPPPStatus with Eq::{equal, not_equal}
 
-///|
 pub extend SCNetworkConnectionPPPStatus with Hash::{hash, hash_combine}
 
-///|
-pub extend SCNetworkConnectionPPPStatus with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend SCNetworkConnectionPPPStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend SCNetworkConnectionPPPStatus with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for SCNetworkConnectionPPPStatus with fn output(self, logger) {
+pub impl Show for SCNetworkConnectionPPPStatus with output(self, logger) {
   logger.write_string("SCNetworkConnectionPPPStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend SCNetworkConnectionPPPStatus with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for SCNetworkConnectionPPPStatus with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for SCNetworkConnectionPPPStatus with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for SCNetworkConnectionPPPStatus with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for SCNetworkConnectionPPPStatus with from_raw(raw) {
   SCNetworkConnectionPPPStatus(raw.to_int())
 }
 
-///|
-pub extend SCNetworkConnectionPPPStatus with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend SCNetworkConnectionPPPStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusok
-pub let kSCStatusOK : UInt32 = 0U
+pub let kSCStatusOK : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusfailed
-pub let kSCStatusFailed : UInt32 = 1001U
+pub let kSCStatusFailed : UInt = 1001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusinvalidargument
-pub let kSCStatusInvalidArgument : UInt32 = 1002U
+pub let kSCStatusInvalidArgument : UInt = 1002U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusaccesserror
-pub let kSCStatusAccessError : UInt32 = 1003U
+pub let kSCStatusAccessError : UInt = 1003U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusnokey
-pub let kSCStatusNoKey : UInt32 = 1004U
+pub let kSCStatusNoKey : UInt = 1004U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatuskeyexists
-pub let kSCStatusKeyExists : UInt32 = 1005U
+pub let kSCStatusKeyExists : UInt = 1005U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatuslocked
-pub let kSCStatusLocked : UInt32 = 1006U
+pub let kSCStatusLocked : UInt = 1006U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusneedlock
-pub let kSCStatusNeedLock : UInt32 = 1007U
+pub let kSCStatusNeedLock : UInt = 1007U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusnostoresession
-pub let kSCStatusNoStoreSession : UInt32 = 2001U
+pub let kSCStatusNoStoreSession : UInt = 2001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusnostoreserver
-pub let kSCStatusNoStoreServer : UInt32 = 2002U
+pub let kSCStatusNoStoreServer : UInt = 2002U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusnotifieractive
-pub let kSCStatusNotifierActive : UInt32 = 2003U
+pub let kSCStatusNotifierActive : UInt = 2003U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusnoprefssession
-pub let kSCStatusNoPrefsSession : UInt32 = 3001U
+pub let kSCStatusNoPrefsSession : UInt = 3001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusprefsbusy
-pub let kSCStatusPrefsBusy : UInt32 = 3002U
+pub let kSCStatusPrefsBusy : UInt = 3002U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusnoconfigfile
-pub let kSCStatusNoConfigFile : UInt32 = 3003U
+pub let kSCStatusNoConfigFile : UInt = 3003U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusnolink
-pub let kSCStatusNoLink : UInt32 = 3004U
+pub let kSCStatusNoLink : UInt = 3004U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusstale
-pub let kSCStatusStale : UInt32 = 3005U
+pub let kSCStatusStale : UInt = 3005U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusmaxlink
-pub let kSCStatusMaxLink : UInt32 = 3006U
+pub let kSCStatusMaxLink : UInt = 3006U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusreachabilityunknown
-pub let kSCStatusReachabilityUnknown : UInt32 = 4001U
+pub let kSCStatusReachabilityUnknown : UInt = 4001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusconnectionnoservice
-pub let kSCStatusConnectionNoService : UInt32 = 5001U
+pub let kSCStatusConnectionNoService : UInt = 5001U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscstatusconnectionignore
-pub let kSCStatusConnectionIgnore : UInt32 = 5002U
+pub let kSCStatusConnectionIgnore : UInt = 5002U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesnotification/commit
-pub fn SCPreferencesNotification::commit() -> @Objc2Runtime.Bitflags[
-  SCPreferencesNotification,
-] {
+pub fn SCPreferencesNotification::commit() -> @Objc2Runtime.Bitflags[SCPreferencesNotification] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesnotification/apply
-pub fn SCPreferencesNotification::apply() -> @Objc2Runtime.Bitflags[
-  SCPreferencesNotification,
-] {
+pub fn SCPreferencesNotification::apply() -> @Objc2Runtime.Bitflags[SCPreferencesNotification] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscbondstatusok
-pub let kSCBondStatusOK : UInt32 = 0U
+pub let kSCBondStatusOK : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscbondstatuslinkinvalid
-pub let kSCBondStatusLinkInvalid : UInt32 = 1U
+pub let kSCBondStatusLinkInvalid : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscbondstatusnopartner
-pub let kSCBondStatusNoPartner : UInt32 = 2U
+pub let kSCBondStatusNoPartner : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscbondstatusnotinactivegroup
-pub let kSCBondStatusNotInActiveGroup : UInt32 = 3U
+pub let kSCBondStatusNotInActiveGroup : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscbondstatusunknown
-pub let kSCBondStatusUnknown : UInt32 = 999U
+pub let kSCBondStatusUnknown : UInt = 999U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkflagstransientconnection
-pub let kSCNetworkFlagsTransientConnection : UInt32 = 1U
+pub let kSCNetworkFlagsTransientConnection : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkflagsreachable
-pub let kSCNetworkFlagsReachable : UInt32 = 2U
+pub let kSCNetworkFlagsReachable : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkflagsconnectionrequired
-pub let kSCNetworkFlagsConnectionRequired : UInt32 = 4U
+pub let kSCNetworkFlagsConnectionRequired : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkflagsconnectionautomatic
-pub let kSCNetworkFlagsConnectionAutomatic : UInt32 = 8U
+pub let kSCNetworkFlagsConnectionAutomatic : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkflagsinterventionrequired
-pub let kSCNetworkFlagsInterventionRequired : UInt32 = 16U
+pub let kSCNetworkFlagsInterventionRequired : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkflagsislocaladdress
-pub let kSCNetworkFlagsIsLocalAddress : UInt32 = 65536U
+pub let kSCNetworkFlagsIsLocalAddress : UInt = 65536U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkflagsisdirect
-pub let kSCNetworkFlagsIsDirect : UInt32 = 131072U
+pub let kSCNetworkFlagsIsDirect : UInt = 131072U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/transientconnection
-pub fn SCNetworkReachabilityFlags::transient_connection() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::transient_connection() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/reachable
-pub fn SCNetworkReachabilityFlags::reachable() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::reachable() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/connectionrequired
-pub fn SCNetworkReachabilityFlags::connection_required() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::connection_required() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(4L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/connectionontraffic
-pub fn SCNetworkReachabilityFlags::connection_on_traffic() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::connection_on_traffic() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(8L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/interventionrequired
-pub fn SCNetworkReachabilityFlags::intervention_required() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::intervention_required() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(16L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/connectionondemand
-pub fn SCNetworkReachabilityFlags::connection_on_demand() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::connection_on_demand() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(32L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/islocaladdress
-pub fn SCNetworkReachabilityFlags::is_local_address() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::is_local_address() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(65536L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/isdirect
-pub fn SCNetworkReachabilityFlags::is_direct() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::is_direct() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(131072L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/iswwan
-pub fn SCNetworkReachabilityFlags::is_wwan() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::is_wwan() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(262144L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityflags/connectionautomatic
-pub fn SCNetworkReachabilityFlags::connection_automatic() -> @Objc2Runtime.Bitflags[
-  SCNetworkReachabilityFlags,
-] {
+pub fn SCNetworkReachabilityFlags::connection_automatic() -> @Objc2Runtime.Bitflags[SCNetworkReachabilityFlags] {
   @Objc2Runtime.Bitflags::new(8L)
 }
 
@@ -342,9 +277,8 @@ pub fn SCNetworkConnectionStatus::invalid() -> SCNetworkConnectionStatus {
   SCNetworkConnectionStatus(kSCNetworkConnectionInvalid)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionStatus::invalid()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionInvalid : Int32 = -1
+pub let kSCNetworkConnectionInvalid : Int = -1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionstatus/disconnected
@@ -352,9 +286,8 @@ pub fn SCNetworkConnectionStatus::disconnected() -> SCNetworkConnectionStatus {
   SCNetworkConnectionStatus(kSCNetworkConnectionDisconnected)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionStatus::disconnected()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionDisconnected : Int32 = 0
+pub let kSCNetworkConnectionDisconnected : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionstatus/connecting
@@ -362,9 +295,8 @@ pub fn SCNetworkConnectionStatus::connecting() -> SCNetworkConnectionStatus {
   SCNetworkConnectionStatus(kSCNetworkConnectionConnecting)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionStatus::connecting()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionConnecting : Int32 = 1
+pub let kSCNetworkConnectionConnecting : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionstatus/connected
@@ -372,9 +304,8 @@ pub fn SCNetworkConnectionStatus::connected() -> SCNetworkConnectionStatus {
   SCNetworkConnectionStatus(kSCNetworkConnectionConnected)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionStatus::connected()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionConnected : Int32 = 2
+pub let kSCNetworkConnectionConnected : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionstatus/disconnecting
@@ -382,9 +313,8 @@ pub fn SCNetworkConnectionStatus::disconnecting() -> SCNetworkConnectionStatus {
   SCNetworkConnectionStatus(kSCNetworkConnectionDisconnecting)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionStatus::disconnecting()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionDisconnecting : Int32 = 3
+pub let kSCNetworkConnectionDisconnecting : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/disconnected
@@ -392,9 +322,8 @@ pub fn SCNetworkConnectionPPPStatus::disconnected() -> SCNetworkConnectionPPPSta
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPDisconnected)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::disconnected()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPDisconnected : Int32 = 0
+pub let kSCNetworkConnectionPPPDisconnected : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/initializing
@@ -402,9 +331,8 @@ pub fn SCNetworkConnectionPPPStatus::initializing() -> SCNetworkConnectionPPPSta
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPInitializing)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::initializing()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPInitializing : Int32 = 1
+pub let kSCNetworkConnectionPPPInitializing : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/connectinglink
@@ -412,9 +340,8 @@ pub fn SCNetworkConnectionPPPStatus::connecting_link() -> SCNetworkConnectionPPP
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPConnectingLink)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::connecting_link()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPConnectingLink : Int32 = 2
+pub let kSCNetworkConnectionPPPConnectingLink : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/dialontraffic
@@ -422,9 +349,8 @@ pub fn SCNetworkConnectionPPPStatus::dial_on_traffic() -> SCNetworkConnectionPPP
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPDialOnTraffic)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::dial_on_traffic()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPDialOnTraffic : Int32 = 3
+pub let kSCNetworkConnectionPPPDialOnTraffic : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/negotiatinglink
@@ -432,9 +358,8 @@ pub fn SCNetworkConnectionPPPStatus::negotiating_link() -> SCNetworkConnectionPP
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPNegotiatingLink)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::negotiating_link()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPNegotiatingLink : Int32 = 4
+pub let kSCNetworkConnectionPPPNegotiatingLink : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/authenticating
@@ -442,9 +367,8 @@ pub fn SCNetworkConnectionPPPStatus::authenticating() -> SCNetworkConnectionPPPS
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPAuthenticating)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::authenticating()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPAuthenticating : Int32 = 5
+pub let kSCNetworkConnectionPPPAuthenticating : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/waitingforcallback
@@ -452,9 +376,8 @@ pub fn SCNetworkConnectionPPPStatus::waiting_for_call_back() -> SCNetworkConnect
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPWaitingForCallBack)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::waiting_for_call_back()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPWaitingForCallBack : Int32 = 6
+pub let kSCNetworkConnectionPPPWaitingForCallBack : Int = 6
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/negotiatingnetwork
@@ -462,9 +385,8 @@ pub fn SCNetworkConnectionPPPStatus::negotiating_network() -> SCNetworkConnectio
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPNegotiatingNetwork)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::negotiating_network()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPNegotiatingNetwork : Int32 = 7
+pub let kSCNetworkConnectionPPPNegotiatingNetwork : Int = 7
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/connected
@@ -472,9 +394,8 @@ pub fn SCNetworkConnectionPPPStatus::connected() -> SCNetworkConnectionPPPStatus
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPConnected)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::connected()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPConnected : Int32 = 8
+pub let kSCNetworkConnectionPPPConnected : Int = 8
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/terminating
@@ -482,9 +403,8 @@ pub fn SCNetworkConnectionPPPStatus::terminating() -> SCNetworkConnectionPPPStat
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPTerminating)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::terminating()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPTerminating : Int32 = 9
+pub let kSCNetworkConnectionPPPTerminating : Int = 9
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/disconnectinglink
@@ -492,9 +412,8 @@ pub fn SCNetworkConnectionPPPStatus::disconnecting_link() -> SCNetworkConnection
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPDisconnectingLink)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::disconnecting_link()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPDisconnectingLink : Int32 = 10
+pub let kSCNetworkConnectionPPPDisconnectingLink : Int = 10
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/holdinglinkoff
@@ -502,9 +421,8 @@ pub fn SCNetworkConnectionPPPStatus::holding_link_off() -> SCNetworkConnectionPP
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPHoldingLinkOff)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::holding_link_off()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPHoldingLinkOff : Int32 = 11
+pub let kSCNetworkConnectionPPPHoldingLinkOff : Int = 11
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/suspended
@@ -512,9 +430,8 @@ pub fn SCNetworkConnectionPPPStatus::suspended() -> SCNetworkConnectionPPPStatus
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPSuspended)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::suspended()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPSuspended : Int32 = 12
+pub let kSCNetworkConnectionPPPSuspended : Int = 12
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionpppstatus/waitingforredial
@@ -522,34 +439,24 @@ pub fn SCNetworkConnectionPPPStatus::waiting_for_redial() -> SCNetworkConnection
   SCNetworkConnectionPPPStatus(kSCNetworkConnectionPPPWaitingForRedial)
 }
 
-///|
 /// Raw value of `SCNetworkConnectionPPPStatus::waiting_for_redial()` (usable as a `match` pattern on `.0`).
-pub let kSCNetworkConnectionPPPWaitingForRedial : Int32 = 13
+pub let kSCNetworkConnectionPPPWaitingForRedial : Int = 13
 
 ///|
 extern "C" fn objc2_ffi_sc_dynamic_store_get_type_id() -> Int64 = "objc2_SCDynamicStoreGetTypeID"
 
-///|
 /// Returns the type identifier of all SCDynamicStore instances.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoregettypeid()
 pub fn sc_dynamic_store_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_get_type_id", b"SCDynamicStoreGetTypeID",
-  )
-  objc2_ffi_sc_dynamic_store_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("sc_dynamic_store_get_type_id", b"SCDynamicStoreGetTypeID")
+  (objc2_ffi_sc_dynamic_store_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, name, callout, context)
-extern "C" fn objc2_ffi_sc_dynamic_store_create(
-  allocator : @CoreFoundation.CFAllocator,
-  name : @CoreFoundation.CFString,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> SCDynamicStore = "objc2_SCDynamicStoreCreate"
+extern "C" fn objc2_ffi_sc_dynamic_store_create(allocator : @CoreFoundation.CFAllocator, name : @CoreFoundation.CFString, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> SCDynamicStore = "objc2_SCDynamicStoreCreate"
 
-///|
 /// Creates a new session used to interact with the dynamic
 ///   store maintained by the System Configuration server.
 ///
@@ -571,38 +478,20 @@ extern "C" fn objc2_ffi_sc_dynamic_store_create(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecreate(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  name : S,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_create(allocator? : @CoreFoundation.CFAllocator, name : S, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_create", b"SCDynamicStoreCreate",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_create", b"SCDynamicStoreCreate")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_create(
-      objc2_allocator_raw, name, callout, context,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_create(objc2_allocator_raw, name, callout, context))
 }
 
 ///|
 #borrow(allocator, name, store_options, callout, context)
-extern "C" fn objc2_ffi_sc_dynamic_store_create_with_options(
-  allocator : @CoreFoundation.CFAllocator,
-  name : @CoreFoundation.CFString,
-  store_options : @CoreFoundation.CFDictionary,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> SCDynamicStore = "objc2_SCDynamicStoreCreateWithOptions"
+extern "C" fn objc2_ffi_sc_dynamic_store_create_with_options(allocator : @CoreFoundation.CFAllocator, name : @CoreFoundation.CFString, store_options : @CoreFoundation.CFDictionary, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> SCDynamicStore = "objc2_SCDynamicStoreCreateWithOptions"
 
-///|
 /// Creates a new session used to interact with the dynamic
 ///   store maintained by the System Configuration server.
 ///
@@ -644,17 +533,9 @@ extern "C" fn objc2_ffi_sc_dynamic_store_create_with_options(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecreatewithoptions(_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_create_with_options(
-  allocator? : @CoreFoundation.CFAllocator,
-  name : S,
-  store_options : @CoreFoundation.CFDictionary?,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_create_with_options(allocator? : @CoreFoundation.CFAllocator, name : S, store_options : @CoreFoundation.CFDictionary?, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_create_with_options", b"SCDynamicStoreCreateWithOptions",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_create_with_options", b"SCDynamicStoreCreateWithOptions")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -663,22 +544,13 @@ pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_create_with_options(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_create_with_options(
-      objc2_allocator_raw, name, objc2_store_options_raw, callout, context,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_create_with_options(objc2_allocator_raw, name, objc2_store_options_raw, callout, context))
 }
 
 ///|
 #borrow(allocator, store)
-extern "C" fn objc2_ffi_sc_dynamic_store_create_run_loop_source(
-  allocator : @CoreFoundation.CFAllocator,
-  store : SCDynamicStore,
-  order : Int64,
-) -> @CoreFoundation.CFRunLoopSource = "objc2_SCDynamicStoreCreateRunLoopSource"
+extern "C" fn objc2_ffi_sc_dynamic_store_create_run_loop_source(allocator : @CoreFoundation.CFAllocator, store : SCDynamicStore, order : Int64) -> @CoreFoundation.CFRunLoopSource = "objc2_SCDynamicStoreCreateRunLoopSource"
 
-///|
 /// Creates a CFRunLoopSource object that can be added to the
 ///   application's run loop.  All dynamic store notifications are
 ///   delivered using this run loop source.
@@ -703,33 +575,19 @@ extern "C" fn objc2_ffi_sc_dynamic_store_create_run_loop_source(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecreaterunloopsource(_:_:_:)
-pub fn sc_dynamic_store_create_run_loop_source(
-  allocator? : @CoreFoundation.CFAllocator,
-  store : SCDynamicStore,
-  order : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_create_run_loop_source", b"SCDynamicStoreCreateRunLoopSource",
-  )
+pub fn sc_dynamic_store_create_run_loop_source(allocator? : @CoreFoundation.CFAllocator, store : SCDynamicStore, order : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_create_run_loop_source", b"SCDynamicStoreCreateRunLoopSource")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_create_run_loop_source(
-      objc2_allocator_raw, store, order,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_create_run_loop_source(objc2_allocator_raw, store, order))
 }
 
 ///|
 #borrow(store, queue)
-extern "C" fn objc2_ffi_sc_dynamic_store_set_dispatch_queue(
-  store : SCDynamicStore,
-  queue : Object,
-) -> Bool = "objc2_SCDynamicStoreSetDispatchQueue"
+extern "C" fn objc2_ffi_sc_dynamic_store_set_dispatch_queue(store : SCDynamicStore, queue : Object) -> Bool = "objc2_SCDynamicStoreSetDispatchQueue"
 
-///|
 /// Initiates notifications for the Notification
 ///   Keys in store to the callback contained in store.
 ///
@@ -741,27 +599,15 @@ extern "C" fn objc2_ffi_sc_dynamic_store_set_dispatch_queue(
 /// Returns: Returns TRUE on success, FALSE on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoresetdispatchqueue(_:_:)
-pub fn sc_dynamic_store_set_dispatch_queue(
-  store : SCDynamicStore,
-  queue : @Dispatch.DispatchQueue?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_set_dispatch_queue", b"SCDynamicStoreSetDispatchQueue",
-  )
-  objc2_ffi_sc_dynamic_store_set_dispatch_queue(
-    store,
-    @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })),
-  )
+pub fn sc_dynamic_store_set_dispatch_queue(store : SCDynamicStore, queue : @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_set_dispatch_queue", b"SCDynamicStoreSetDispatchQueue")
+  objc2_ffi_sc_dynamic_store_set_dispatch_queue(store, @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })))
 }
 
 ///|
 #borrow(store, pattern)
-extern "C" fn objc2_ffi_sc_dynamic_store_copy_key_list(
-  store : SCDynamicStore,
-  pattern : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFArray = "objc2_SCDynamicStoreCopyKeyList"
+extern "C" fn objc2_ffi_sc_dynamic_store_copy_key_list(store : SCDynamicStore, pattern : @CoreFoundation.CFString) -> @CoreFoundation.CFArray = "objc2_SCDynamicStoreCopyKeyList"
 
-///|
 /// Returns an array of CFString keys representing the
 ///   current dynamic store entries that match a specified pattern.
 ///
@@ -775,32 +621,20 @@ extern "C" fn objc2_ffi_sc_dynamic_store_copy_key_list(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopykeylist(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_copy_key_list(
-  store : SCDynamicStore?,
-  pattern : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_copy_key_list(store : SCDynamicStore?, pattern : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let pattern = pattern.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_copy_key_list", b"SCDynamicStoreCopyKeyList",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_copy_key_list", b"SCDynamicStoreCopyKeyList")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_copy_key_list(objc2_store_raw, pattern),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_copy_key_list(objc2_store_raw, pattern))
 }
 
 ///|
 #borrow(store, key, value)
-extern "C" fn objc2_ffi_sc_dynamic_store_add_value(
-  store : SCDynamicStore,
-  key : @CoreFoundation.CFString,
-  value : CFType,
-) -> Bool = "objc2_SCDynamicStoreAddValue"
+extern "C" fn objc2_ffi_sc_dynamic_store_add_value(store : SCDynamicStore, key : @CoreFoundation.CFString, value : CFType) -> Bool = "objc2_SCDynamicStoreAddValue"
 
-///|
 /// Adds the key-value pair to the dynamic store if no
 ///   such key already exists.
 ///
@@ -813,16 +647,10 @@ extern "C" fn objc2_ffi_sc_dynamic_store_add_value(
 ///   present in the dynamic store or if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoreaddvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_store_add_value(
-  store : SCDynamicStore?,
-  key : S,
-  value : S2,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_store_add_value(store : SCDynamicStore?, key : S, value : S2) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
   let value = value.as_cftype()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_add_value", b"SCDynamicStoreAddValue",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_add_value", b"SCDynamicStoreAddValue")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
@@ -832,11 +660,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_s
 
 ///|
 #borrow(store, key, value)
-extern "C" fn objc2_cfp_sc_dynamic_store_add_temporary_value(
-  store : SCDynamicStore,
-  key : @CoreFoundation.CFString,
-  value : CFType,
-) -> Bool = "objc2_SCDynamicStoreAddTemporaryValue"
+extern "C" fn objc2_cfp_sc_dynamic_store_add_temporary_value(store : SCDynamicStore, key : @CoreFoundation.CFString, value : CFType) -> Bool = "objc2_SCDynamicStoreAddTemporaryValue"
 
 ///|
 /// Temporarily adds the key-value pair to the dynamic store
@@ -853,11 +677,7 @@ extern "C" fn objc2_cfp_sc_dynamic_store_add_temporary_value(
 ///   present in the dynamic store or if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoreaddtemporaryvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_store_add_temporary_value(
-  store : SCDynamicStore,
-  key : S,
-  value : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_store_add_temporary_value(store : SCDynamicStore, key : S, value : S2) -> Bool {
   let key = key.as_cfstring()
   let value = value.as_cftype()
   objc2_cfp_sc_dynamic_store_add_temporary_value(store, key, value)
@@ -865,12 +685,8 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_s
 
 ///|
 #borrow(store, key)
-extern "C" fn objc2_ffi_sc_dynamic_store_copy_value(
-  store : SCDynamicStore,
-  key : @CoreFoundation.CFString,
-) -> CFType = "objc2_SCDynamicStoreCopyValue"
+extern "C" fn objc2_ffi_sc_dynamic_store_copy_value(store : SCDynamicStore, key : @CoreFoundation.CFString) -> CFType = "objc2_SCDynamicStoreCopyValue"
 
-///|
 /// Gets the value of the specified key from the dynamic store.
 ///
 /// Parameters:
@@ -882,32 +698,20 @@ extern "C" fn objc2_ffi_sc_dynamic_store_copy_value(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopyvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_copy_value(
-  store : SCDynamicStore?,
-  key : S,
-) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_copy_value(store : SCDynamicStore?, key : S) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_copy_value", b"SCDynamicStoreCopyValue",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_copy_value", b"SCDynamicStoreCopyValue")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_copy_value(objc2_store_raw, key),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_copy_value(objc2_store_raw, key))
 }
 
 ///|
 #borrow(store, keys, patterns)
-extern "C" fn objc2_ffi_sc_dynamic_store_copy_multiple(
-  store : SCDynamicStore,
-  keys : @CoreFoundation.CFArray,
-  patterns : @CoreFoundation.CFArray,
-) -> @CoreFoundation.CFDictionary = "objc2_SCDynamicStoreCopyMultiple"
+extern "C" fn objc2_ffi_sc_dynamic_store_copy_multiple(store : SCDynamicStore, keys : @CoreFoundation.CFArray, patterns : @CoreFoundation.CFArray) -> @CoreFoundation.CFDictionary = "objc2_SCDynamicStoreCopyMultiple"
 
-///|
 /// Gets the values of multiple keys in the dynamic store.
 ///
 /// Parameters:
@@ -923,14 +727,8 @@ extern "C" fn objc2_ffi_sc_dynamic_store_copy_multiple(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopymultiple(_:_:_:)
-pub fn sc_dynamic_store_copy_multiple(
-  store : SCDynamicStore?,
-  keys : @CoreFoundation.CFArray?,
-  patterns : @CoreFoundation.CFArray?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_copy_multiple", b"SCDynamicStoreCopyMultiple",
-  )
+pub fn sc_dynamic_store_copy_multiple(store : SCDynamicStore?, keys : @CoreFoundation.CFArray?, patterns : @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_copy_multiple", b"SCDynamicStoreCopyMultiple")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
@@ -943,22 +741,13 @@ pub fn sc_dynamic_store_copy_multiple(
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_copy_multiple(
-      objc2_store_raw, objc2_keys_raw, objc2_patterns_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_copy_multiple(objc2_store_raw, objc2_keys_raw, objc2_patterns_raw))
 }
 
 ///|
 #borrow(store, key, value)
-extern "C" fn objc2_ffi_sc_dynamic_store_set_value(
-  store : SCDynamicStore,
-  key : @CoreFoundation.CFString,
-  value : CFType,
-) -> Bool = "objc2_SCDynamicStoreSetValue"
+extern "C" fn objc2_ffi_sc_dynamic_store_set_value(store : SCDynamicStore, key : @CoreFoundation.CFString, value : CFType) -> Bool = "objc2_SCDynamicStoreSetValue"
 
-///|
 /// Adds or replaces a value in the dynamic store for
 ///   the specified key.
 ///
@@ -970,16 +759,10 @@ extern "C" fn objc2_ffi_sc_dynamic_store_set_value(
 /// Returns: Returns TRUE if the key was updated; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoresetvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_store_set_value(
-  store : SCDynamicStore?,
-  key : S,
-  value : S2,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_store_set_value(store : SCDynamicStore?, key : S, value : S2) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
   let value = value.as_cftype()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_set_value", b"SCDynamicStoreSetValue",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_set_value", b"SCDynamicStoreSetValue")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
@@ -989,14 +772,8 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_s
 
 ///|
 #borrow(store, keys_to_set, keys_to_remove, keys_to_notify)
-extern "C" fn objc2_ffi_sc_dynamic_store_set_multiple(
-  store : SCDynamicStore,
-  keys_to_set : @CoreFoundation.CFDictionary,
-  keys_to_remove : @CoreFoundation.CFArray,
-  keys_to_notify : @CoreFoundation.CFArray,
-) -> Bool = "objc2_SCDynamicStoreSetMultiple"
+extern "C" fn objc2_ffi_sc_dynamic_store_set_multiple(store : SCDynamicStore, keys_to_set : @CoreFoundation.CFDictionary, keys_to_remove : @CoreFoundation.CFArray, keys_to_notify : @CoreFoundation.CFArray) -> Bool = "objc2_SCDynamicStoreSetMultiple"
 
-///|
 /// Updates multiple values in the dynamic store.
 ///
 /// Parameters:
@@ -1008,15 +785,8 @@ extern "C" fn objc2_ffi_sc_dynamic_store_set_multiple(
 /// Returns: Returns TRUE if the dynamic store updates were successful; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoresetmultiple(_:_:_:_:)
-pub fn sc_dynamic_store_set_multiple(
-  store : SCDynamicStore?,
-  keys_to_set : @CoreFoundation.CFDictionary?,
-  keys_to_remove : @CoreFoundation.CFArray?,
-  keys_to_notify : @CoreFoundation.CFArray?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_set_multiple", b"SCDynamicStoreSetMultiple",
-  )
+pub fn sc_dynamic_store_set_multiple(store : SCDynamicStore?, keys_to_set : @CoreFoundation.CFDictionary?, keys_to_remove : @CoreFoundation.CFArray?, keys_to_notify : @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_set_multiple", b"SCDynamicStoreSetMultiple")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
@@ -1033,19 +803,13 @@ pub fn sc_dynamic_store_set_multiple(
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  objc2_ffi_sc_dynamic_store_set_multiple(
-    objc2_store_raw, objc2_keys_to_set_raw, objc2_keys_to_remove_raw, objc2_keys_to_notify_raw,
-  )
+  objc2_ffi_sc_dynamic_store_set_multiple(objc2_store_raw, objc2_keys_to_set_raw, objc2_keys_to_remove_raw, objc2_keys_to_notify_raw)
 }
 
 ///|
 #borrow(store, key)
-extern "C" fn objc2_ffi_sc_dynamic_store_remove_value(
-  store : SCDynamicStore,
-  key : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCDynamicStoreRemoveValue"
+extern "C" fn objc2_ffi_sc_dynamic_store_remove_value(store : SCDynamicStore, key : @CoreFoundation.CFString) -> Bool = "objc2_SCDynamicStoreRemoveValue"
 
-///|
 /// Removes the value of the specified key from the
 ///   dynamic store.
 ///
@@ -1057,14 +821,9 @@ extern "C" fn objc2_ffi_sc_dynamic_store_remove_value(
 ///   located or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoreremovevalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_remove_value(
-  store : SCDynamicStore?,
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_remove_value(store : SCDynamicStore?, key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_remove_value", b"SCDynamicStoreRemoveValue",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_remove_value", b"SCDynamicStoreRemoveValue")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
@@ -1074,12 +833,8 @@ pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_remove_value(
 
 ///|
 #borrow(store, key)
-extern "C" fn objc2_ffi_sc_dynamic_store_notify_value(
-  store : SCDynamicStore,
-  key : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCDynamicStoreNotifyValue"
+extern "C" fn objc2_ffi_sc_dynamic_store_notify_value(store : SCDynamicStore, key : @CoreFoundation.CFString) -> Bool = "objc2_SCDynamicStoreNotifyValue"
 
-///|
 /// Triggers a notification to be delivered for the
 ///   specified key in the dynamic store.
 ///
@@ -1092,14 +847,9 @@ extern "C" fn objc2_ffi_sc_dynamic_store_notify_value(
 /// Returns: Returns TRUE if the notification was processed; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorenotifyvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_notify_value(
-  store : SCDynamicStore?,
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_notify_value(store : SCDynamicStore?, key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_notify_value", b"SCDynamicStoreNotifyValue",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_notify_value", b"SCDynamicStoreNotifyValue")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
@@ -1109,13 +859,8 @@ pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_notify_value(
 
 ///|
 #borrow(store, keys, patterns)
-extern "C" fn objc2_ffi_sc_dynamic_store_set_notification_keys(
-  store : SCDynamicStore,
-  keys : @CoreFoundation.CFArray,
-  patterns : @CoreFoundation.CFArray,
-) -> Bool = "objc2_SCDynamicStoreSetNotificationKeys"
+extern "C" fn objc2_ffi_sc_dynamic_store_set_notification_keys(store : SCDynamicStore, keys : @CoreFoundation.CFArray, patterns : @CoreFoundation.CFArray) -> Bool = "objc2_SCDynamicStoreSetNotificationKeys"
 
-///|
 /// Specifies a set of specific keys and key patterns
 ///   that should be monitored for changes.
 ///
@@ -1130,14 +875,8 @@ extern "C" fn objc2_ffi_sc_dynamic_store_set_notification_keys(
 ///   updated; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoresetnotificationkeys(_:_:_:)
-pub fn sc_dynamic_store_set_notification_keys(
-  store : SCDynamicStore,
-  keys : @CoreFoundation.CFArray?,
-  patterns : @CoreFoundation.CFArray?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_set_notification_keys", b"SCDynamicStoreSetNotificationKeys",
-  )
+pub fn sc_dynamic_store_set_notification_keys(store : SCDynamicStore, keys : @CoreFoundation.CFArray?, patterns : @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_set_notification_keys", b"SCDynamicStoreSetNotificationKeys")
   let objc2_keys_raw = match keys {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
@@ -1146,18 +885,13 @@ pub fn sc_dynamic_store_set_notification_keys(
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  objc2_ffi_sc_dynamic_store_set_notification_keys(
-    store, objc2_keys_raw, objc2_patterns_raw,
-  )
+  objc2_ffi_sc_dynamic_store_set_notification_keys(store, objc2_keys_raw, objc2_patterns_raw)
 }
 
 ///|
 #borrow(store)
-extern "C" fn objc2_ffi_sc_dynamic_store_copy_notified_keys(
-  store : SCDynamicStore,
-) -> @CoreFoundation.CFArray = "objc2_SCDynamicStoreCopyNotifiedKeys"
+extern "C" fn objc2_ffi_sc_dynamic_store_copy_notified_keys(store : SCDynamicStore) -> @CoreFoundation.CFArray = "objc2_SCDynamicStoreCopyNotifiedKeys"
 
-///|
 /// Returns an array of CFString keys representing the
 ///   dynamic store entries that have changed since this
 ///   function was last called.  If possible, your application should
@@ -1172,26 +906,15 @@ extern "C" fn objc2_ffi_sc_dynamic_store_copy_notified_keys(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopynotifiedkeys(_:)
-pub fn sc_dynamic_store_copy_notified_keys(
-  store : SCDynamicStore,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_copy_notified_keys", b"SCDynamicStoreCopyNotifiedKeys",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_copy_notified_keys(store),
-  )
+pub fn sc_dynamic_store_copy_notified_keys(store : SCDynamicStore) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_copy_notified_keys", b"SCDynamicStoreCopyNotifiedKeys")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_copy_notified_keys(store))
 }
 
 ///|
 #borrow(allocator, domain, entity)
-extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_global_entity(
-  allocator : @CoreFoundation.CFAllocator,
-  domain : @CoreFoundation.CFString,
-  entity : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkGlobalEntity"
+extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_global_entity(allocator : @CoreFoundation.CFAllocator, domain : @CoreFoundation.CFString, entity : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkGlobalEntity"
 
-///|
 /// Creates a dynamic store key that can be used to access
 ///   a specific global (as opposed to a per-service or per-interface)
 ///   network configuration entity.
@@ -1211,35 +934,21 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_global_entity(
 /// Returns: Returns a string containing the formatted key.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatenetworkglobalentity(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_global_entity(
-  allocator? : @CoreFoundation.CFAllocator,
-  domain : S,
-  entity : S2,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_global_entity(allocator? : @CoreFoundation.CFAllocator, domain : S, entity : S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let entity = entity.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_key_create_network_global_entity", b"SCDynamicStoreKeyCreateNetworkGlobalEntity",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_key_create_network_global_entity", b"SCDynamicStoreKeyCreateNetworkGlobalEntity")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_network_global_entity(
-      objc2_allocator_raw, domain, entity,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_key_create_network_global_entity(objc2_allocator_raw, domain, entity))
 }
 
 ///|
 #borrow(allocator, domain)
-extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface(
-  allocator : @CoreFoundation.CFAllocator,
-  domain : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkInterface"
+extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface(allocator : @CoreFoundation.CFAllocator, domain : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkInterface"
 
-///|
 /// Creates a dynamic store key that can be used to access
 ///   the network interface configuration information stored in
 ///   the dynamic store.
@@ -1257,35 +966,20 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface(
 /// Returns: Returns a string containing the formatted key.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatenetworkinterface(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface(
-  allocator? : @CoreFoundation.CFAllocator,
-  domain : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface(allocator? : @CoreFoundation.CFAllocator, domain : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_key_create_network_interface", b"SCDynamicStoreKeyCreateNetworkInterface",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_key_create_network_interface", b"SCDynamicStoreKeyCreateNetworkInterface")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_network_interface(
-      objc2_allocator_raw, domain,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_key_create_network_interface(objc2_allocator_raw, domain))
 }
 
 ///|
 #borrow(allocator, domain, ifname, entity)
-extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface_entity(
-  allocator : @CoreFoundation.CFAllocator,
-  domain : @CoreFoundation.CFString,
-  ifname : @CoreFoundation.CFString,
-  entity : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkInterfaceEntity"
+extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface_entity(allocator : @CoreFoundation.CFAllocator, domain : @CoreFoundation.CFString, ifname : @CoreFoundation.CFString, entity : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkInterfaceEntity"
 
-///|
 /// Creates a dynamic store key that can be used to access
 ///   the per-interface network configuration information stored in
 ///   the dynamic store.
@@ -1307,17 +1001,10 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface_entity(
 /// Returns: Returns a string containing the formatted key.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatenetworkinterfaceentity(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface_entity(
-  allocator? : @CoreFoundation.CFAllocator,
-  domain : S,
-  ifname : S2,
-  entity : @CoreFoundation.CFString?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface_entity(allocator? : @CoreFoundation.CFAllocator, domain : S, ifname : S2, entity : @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let ifname = ifname.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_key_create_network_interface_entity", b"SCDynamicStoreKeyCreateNetworkInterfaceEntity",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_key_create_network_interface_entity", b"SCDynamicStoreKeyCreateNetworkInterfaceEntity")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -1326,23 +1013,13 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynam
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_network_interface_entity(
-      objc2_allocator_raw, domain, ifname, objc2_entity_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_key_create_network_interface_entity(objc2_allocator_raw, domain, ifname, objc2_entity_raw))
 }
 
 ///|
 #borrow(allocator, domain, service_id, entity)
-extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_service_entity(
-  allocator : @CoreFoundation.CFAllocator,
-  domain : @CoreFoundation.CFString,
-  service_id : @CoreFoundation.CFString,
-  entity : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkServiceEntity"
+extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_service_entity(allocator : @CoreFoundation.CFAllocator, domain : @CoreFoundation.CFString, service_id : @CoreFoundation.CFString, entity : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkServiceEntity"
 
-///|
 /// Creates a dynamic store key that can be used to access
 ///   the per-service network configuration information stored in
 ///   the dynamic store.
@@ -1364,17 +1041,10 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_service_entity(
 /// Returns: Returns a string containing the formatted key.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatenetworkserviceentity(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_service_entity(
-  allocator? : @CoreFoundation.CFAllocator,
-  domain : S,
-  service_id : S2,
-  entity : @CoreFoundation.CFString?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_service_entity(allocator? : @CoreFoundation.CFAllocator, domain : S, service_id : S2, entity : @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let service_id = service_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_key_create_network_service_entity", b"SCDynamicStoreKeyCreateNetworkServiceEntity",
-  )
+  @Objc2Runtime.require_symbol("sc_dynamic_store_key_create_network_service_entity", b"SCDynamicStoreKeyCreateNetworkServiceEntity")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -1383,20 +1053,13 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynam
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_network_service_entity(
-      objc2_allocator_raw, domain, service_id, objc2_entity_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_key_create_network_service_entity(objc2_allocator_raw, domain, service_id, objc2_entity_raw))
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_sc_dynamic_store_key_create_computer_name(
-  allocator : @CoreFoundation.CFAllocator,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateComputerName"
+extern "C" fn objc2_ffi_sc_dynamic_store_key_create_computer_name(allocator : @CoreFoundation.CFAllocator) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateComputerName"
 
-///|
 /// Creates a key that can be used in conjuntion with
 ///   SCDynamicStoreSetNotificationKeys function to receive
 ///   notifications when the current computer name changes.
@@ -1412,28 +1075,19 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_computer_name(
 ///   host name.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatecomputername(_:)
-pub fn sc_dynamic_store_key_create_computer_name(
-  allocator? : @CoreFoundation.CFAllocator,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_key_create_computer_name", b"SCDynamicStoreKeyCreateComputerName",
-  )
+pub fn sc_dynamic_store_key_create_computer_name(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_key_create_computer_name", b"SCDynamicStoreKeyCreateComputerName")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_computer_name(objc2_allocator_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_key_create_computer_name(objc2_allocator_raw))
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_sc_dynamic_store_key_create_console_user(
-  allocator : @CoreFoundation.CFAllocator,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateConsoleUser"
+extern "C" fn objc2_ffi_sc_dynamic_store_key_create_console_user(allocator : @CoreFoundation.CFAllocator) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateConsoleUser"
 
-///|
 /// Creates a key that can be used in conjunction with
 ///   SCDynamicStoreSetNotificationKeys function to receive
 ///   notifications when the current console user changes.
@@ -1448,28 +1102,19 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_console_user(
 /// Returns: Returns a notification string for the current console user.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreateconsoleuser(_:)
-pub fn sc_dynamic_store_key_create_console_user(
-  allocator? : @CoreFoundation.CFAllocator,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_key_create_console_user", b"SCDynamicStoreKeyCreateConsoleUser",
-  )
+pub fn sc_dynamic_store_key_create_console_user(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_key_create_console_user", b"SCDynamicStoreKeyCreateConsoleUser")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_console_user(objc2_allocator_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_key_create_console_user(objc2_allocator_raw))
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_sc_dynamic_store_key_create_host_names(
-  allocator : @CoreFoundation.CFAllocator,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateHostNames"
+extern "C" fn objc2_ffi_sc_dynamic_store_key_create_host_names(allocator : @CoreFoundation.CFAllocator) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateHostNames"
 
-///|
 /// Creates a key that can be used in conjunction with the
 ///   SCDynamicStoreSetNotificationKeys function to receive
 ///   notifications when the HostNames entity changes.  The
@@ -1485,28 +1130,19 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_host_names(
 /// Returns: Returns a notification string for the HostNames entity.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatehostnames(_:)
-pub fn sc_dynamic_store_key_create_host_names(
-  allocator? : @CoreFoundation.CFAllocator,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_key_create_host_names", b"SCDynamicStoreKeyCreateHostNames",
-  )
+pub fn sc_dynamic_store_key_create_host_names(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_key_create_host_names", b"SCDynamicStoreKeyCreateHostNames")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_host_names(objc2_allocator_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_key_create_host_names(objc2_allocator_raw))
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_sc_dynamic_store_key_create_location(
-  allocator : @CoreFoundation.CFAllocator,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateLocation"
+extern "C" fn objc2_ffi_sc_dynamic_store_key_create_location(allocator : @CoreFoundation.CFAllocator) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateLocation"
 
-///|
 /// Creates a key that can be used in conjunction with the
 ///   SCDynamicStoreSetNotificationKeys function to receive
 ///   notifications when the location identifier changes.
@@ -1522,28 +1158,19 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_location(
 ///   identifier.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatelocation(_:)
-pub fn sc_dynamic_store_key_create_location(
-  allocator? : @CoreFoundation.CFAllocator,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_key_create_location", b"SCDynamicStoreKeyCreateLocation",
-  )
+pub fn sc_dynamic_store_key_create_location(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_key_create_location", b"SCDynamicStoreKeyCreateLocation")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_location(objc2_allocator_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_key_create_location(objc2_allocator_raw))
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_sc_dynamic_store_key_create_proxies(
-  allocator : @CoreFoundation.CFAllocator,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateProxies"
+extern "C" fn objc2_ffi_sc_dynamic_store_key_create_proxies(allocator : @CoreFoundation.CFAllocator) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateProxies"
 
-///|
 /// Creates a key that can be used in conjunction with
 ///   the SCDynamicStoreSetNotificationKeys function to receive
 ///   notifications when the current network proxy settings
@@ -1559,29 +1186,19 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_proxies(
 /// Returns: Returns a notification string for the current proxy settings.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreateproxies(_:)
-pub fn sc_dynamic_store_key_create_proxies(
-  allocator? : @CoreFoundation.CFAllocator,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_key_create_proxies", b"SCDynamicStoreKeyCreateProxies",
-  )
+pub fn sc_dynamic_store_key_create_proxies(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_key_create_proxies", b"SCDynamicStoreKeyCreateProxies")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_proxies(objc2_allocator_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_key_create_proxies(objc2_allocator_raw))
 }
 
 ///|
 #borrow(store, name_encoding)
-extern "C" fn objc2_ffi_sc_dynamic_store_copy_computer_name(
-  store : SCDynamicStore,
-  name_encoding : Bytes,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreCopyComputerName"
+extern "C" fn objc2_ffi_sc_dynamic_store_copy_computer_name(store : SCDynamicStore, name_encoding : Bytes) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreCopyComputerName"
 
-///|
 /// Gets the current computer name.
 ///
 /// Parameters:
@@ -1597,33 +1214,21 @@ extern "C" fn objc2_ffi_sc_dynamic_store_copy_computer_name(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopycomputername(_:_:)
-pub fn sc_dynamic_store_copy_computer_name(
-  store : SCDynamicStore?,
-  name_encoding : Ref[UInt32]?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_copy_computer_name", b"SCDynamicStoreCopyComputerName",
-  )
+pub fn sc_dynamic_store_copy_computer_name(store : SCDynamicStore?, name_encoding : Ref[UInt]?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_copy_computer_name", b"SCDynamicStoreCopyComputerName")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
   }
   let objc2_name_encoding_buf = @Objc2Runtime.ref_opt_u32_buf(name_encoding)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_name_encoding_buf, name_encoding)
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_copy_computer_name(
-      objc2_store_raw, objc2_name_encoding_buf,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_copy_computer_name(objc2_store_raw, objc2_name_encoding_buf))
 }
 
 ///|
 #borrow(store)
-extern "C" fn objc2_ffi_sc_dynamic_store_copy_console_user(
-  store : SCDynamicStore,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreCopyConsoleUser"
+extern "C" fn objc2_ffi_sc_dynamic_store_copy_console_user(store : SCDynamicStore) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreCopyConsoleUser"
 
-///|
 /// Gets the name, user ID, and group ID of the currently
 ///   logged-in user.
 ///
@@ -1648,31 +1253,20 @@ extern "C" fn objc2_ffi_sc_dynamic_store_copy_console_user(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopyconsoleuser(_:_:_:)
-pub fn sc_dynamic_store_copy_console_user(
-  store : SCDynamicStore?,
-) -> (@CoreFoundation.CFString, UInt32, UInt32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_copy_console_user", b"SCDynamicStoreCopyConsoleUser",
-  )
+pub fn sc_dynamic_store_copy_console_user(store : SCDynamicStore?) -> (@CoreFoundation.CFString, UInt, UInt) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_copy_console_user", b"SCDynamicStoreCopyConsoleUser")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
   }
   let objc2_r = objc2_ffi_sc_dynamic_store_copy_console_user(objc2_store_raw)
-  (
-    objc2_r,
-    @Objc2Runtime.lane_i32(0).reinterpret_as_uint(),
-    @Objc2Runtime.lane_i32(1).reinterpret_as_uint(),
-  )
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(1)).reinterpret_as_uint())
 }
 
 ///|
 #borrow(store)
-extern "C" fn objc2_ffi_sc_dynamic_store_copy_local_host_name(
-  store : SCDynamicStore,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreCopyLocalHostName"
+extern "C" fn objc2_ffi_sc_dynamic_store_copy_local_host_name(store : SCDynamicStore) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreCopyLocalHostName"
 
-///|
 /// Gets the current local host name.
 ///
 /// Parameters:
@@ -1685,28 +1279,19 @@ extern "C" fn objc2_ffi_sc_dynamic_store_copy_local_host_name(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopylocalhostname(_:)
-pub fn sc_dynamic_store_copy_local_host_name(
-  store : SCDynamicStore?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_copy_local_host_name", b"SCDynamicStoreCopyLocalHostName",
-  )
+pub fn sc_dynamic_store_copy_local_host_name(store : SCDynamicStore?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_copy_local_host_name", b"SCDynamicStoreCopyLocalHostName")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_copy_local_host_name(objc2_store_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_copy_local_host_name(objc2_store_raw))
 }
 
 ///|
 #borrow(store)
-extern "C" fn objc2_ffi_sc_dynamic_store_copy_location(
-  store : SCDynamicStore,
-) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreCopyLocation"
+extern "C" fn objc2_ffi_sc_dynamic_store_copy_location(store : SCDynamicStore) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreCopyLocation"
 
-///|
 /// Gets the current location identifier.
 ///
 /// Parameters:
@@ -1720,28 +1305,19 @@ extern "C" fn objc2_ffi_sc_dynamic_store_copy_location(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopylocation(_:)
-pub fn sc_dynamic_store_copy_location(
-  store : SCDynamicStore?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_copy_location", b"SCDynamicStoreCopyLocation",
-  )
+pub fn sc_dynamic_store_copy_location(store : SCDynamicStore?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_copy_location", b"SCDynamicStoreCopyLocation")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_copy_location(objc2_store_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_copy_location(objc2_store_raw))
 }
 
 ///|
 #borrow(store)
-extern "C" fn objc2_ffi_sc_dynamic_store_copy_proxies(
-  store : SCDynamicStore,
-) -> @CoreFoundation.CFDictionary = "objc2_SCDynamicStoreCopyProxies"
+extern "C" fn objc2_ffi_sc_dynamic_store_copy_proxies(store : SCDynamicStore) -> @CoreFoundation.CFDictionary = "objc2_SCDynamicStoreCopyProxies"
 
-///|
 /// Gets the current internet proxy settings.
 ///   The returned proxy settings dictionary includes:
 ///
@@ -1785,44 +1361,30 @@ extern "C" fn objc2_ffi_sc_dynamic_store_copy_proxies(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopyproxies(_:)
-pub fn sc_dynamic_store_copy_proxies(
-  store : SCDynamicStore?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_dynamic_store_copy_proxies", b"SCDynamicStoreCopyProxies",
-  )
+pub fn sc_dynamic_store_copy_proxies(store : SCDynamicStore?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_dynamic_store_copy_proxies", b"SCDynamicStoreCopyProxies")
   let objc2_store_raw = match store {
     Some(v) => v
     None => null_scdynamicstore()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_copy_proxies(objc2_store_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_dynamic_store_copy_proxies(objc2_store_raw))
 }
 
 ///|
 extern "C" fn objc2_ffi_sc_preferences_get_type_id() -> Int64 = "objc2_SCPreferencesGetTypeID"
 
-///|
 /// Returns the type identifier of all SCPreferences instances.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesgettypeid()
 pub fn sc_preferences_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_get_type_id", b"SCPreferencesGetTypeID",
-  )
-  objc2_ffi_sc_preferences_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("sc_preferences_get_type_id", b"SCPreferencesGetTypeID")
+  (objc2_ffi_sc_preferences_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, name, prefs_id)
-extern "C" fn objc2_ffi_sc_preferences_create(
-  allocator : @CoreFoundation.CFAllocator,
-  name : @CoreFoundation.CFString,
-  prefs_id : @CoreFoundation.CFString,
-) -> SCPreferences = "objc2_SCPreferencesCreate"
+extern "C" fn objc2_ffi_sc_preferences_create(allocator : @CoreFoundation.CFAllocator, name : @CoreFoundation.CFString, prefs_id : @CoreFoundation.CFString) -> SCPreferences = "objc2_SCPreferencesCreate"
 
-///|
 /// Initiates access to the per-system set of configuration
 ///   preferences.
 ///
@@ -1842,11 +1404,7 @@ extern "C" fn objc2_ffi_sc_preferences_create(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencescreate(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  name : S,
-  prefs_id : @CoreFoundation.CFString?,
-) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create(allocator? : @CoreFoundation.CFAllocator, name : S, prefs_id : @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("sc_preferences_create", b"SCPreferencesCreate")
   let objc2_allocator_raw = match allocator {
@@ -1857,23 +1415,13 @@ pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create(
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_preferences_create(
-      objc2_allocator_raw, name, objc2_prefs_id_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_preferences_create(objc2_allocator_raw, name, objc2_prefs_id_raw))
 }
 
 ///|
 #borrow(allocator, name, prefs_id, authorization)
-extern "C" fn objc2_ffi_sc_preferences_create_with_authorization(
-  allocator : @CoreFoundation.CFAllocator,
-  name : @CoreFoundation.CFString,
-  prefs_id : @CoreFoundation.CFString,
-  authorization : @Security.Authorization,
-) -> SCPreferences = "objc2_SCPreferencesCreateWithAuthorization"
+extern "C" fn objc2_ffi_sc_preferences_create_with_authorization(allocator : @CoreFoundation.CFAllocator, name : @CoreFoundation.CFString, prefs_id : @CoreFoundation.CFString, authorization : @Security.Authorization) -> SCPreferences = "objc2_SCPreferencesCreateWithAuthorization"
 
-///|
 /// Initiates access to the per-system set of configuration
 ///   preferences.
 ///
@@ -1896,16 +1444,9 @@ extern "C" fn objc2_ffi_sc_preferences_create_with_authorization(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencescreatewithauthorization(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create_with_authorization(
-  allocator? : @CoreFoundation.CFAllocator,
-  name : S,
-  prefs_id : @CoreFoundation.CFString?,
-  authorization : @Security.Authorization?,
-) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create_with_authorization(allocator? : @CoreFoundation.CFAllocator, name : S, prefs_id : @CoreFoundation.CFString?, authorization : @Security.Authorization?) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_create_with_authorization", b"SCPreferencesCreateWithAuthorization",
-  )
+  @Objc2Runtime.require_symbol("sc_preferences_create_with_authorization", b"SCPreferencesCreateWithAuthorization")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -1918,11 +1459,7 @@ pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create_with_authorization(
     Some(v) => v
     None => @Security.null_authorization()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_preferences_create_with_authorization(
-      objc2_allocator_raw, name, objc2_prefs_id_raw, objc2_authorization_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_preferences_create_with_authorization(objc2_allocator_raw, name, objc2_prefs_id_raw, objc2_authorization_raw))
 }
 
 ///|
@@ -1944,10 +1481,7 @@ pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create_with_authorization(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferenceslock(_:_:)
 #borrow(prefs)
-pub extern "C" fn sc_preferences_lock(
-  prefs : SCPreferences,
-  wait : Bool,
-) -> Bool = "objc2_SCPreferencesLock"
+pub extern "C" fn sc_preferences_lock(prefs : SCPreferences, wait : Bool) -> Bool = "objc2_SCPreferencesLock"
 
 ///|
 /// Commits changes made to the configuration preferences to
@@ -2005,11 +1539,8 @@ pub extern "C" fn sc_preferences_unlock(prefs : SCPreferences) -> Bool = "objc2_
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_sc_preferences_get_signature(
-  prefs : SCPreferences,
-) -> @CoreFoundation.CFData = "objc2_SCPreferencesGetSignature"
+extern "C" fn objc2_ffi_sc_preferences_get_signature(prefs : SCPreferences) -> @CoreFoundation.CFData = "objc2_SCPreferencesGetSignature"
 
-///|
 /// Returns a sequence of bytes that can be used to determine
 ///   if the saved configuration preferences have changed.
 ///
@@ -2020,12 +1551,8 @@ extern "C" fn objc2_ffi_sc_preferences_get_signature(
 ///   preferences at the time of the call to the SCPreferencesCreate function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesgetsignature(_:)
-pub fn sc_preferences_get_signature(
-  prefs : SCPreferences,
-) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_get_signature", b"SCPreferencesGetSignature",
-  )
+pub fn sc_preferences_get_signature(prefs : SCPreferences) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_preferences_get_signature", b"SCPreferencesGetSignature")
   let objc2_r = objc2_ffi_sc_preferences_get_signature(prefs)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -2036,11 +1563,8 @@ pub fn sc_preferences_get_signature(
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_sc_preferences_copy_key_list(
-  prefs : SCPreferences,
-) -> @CoreFoundation.CFArray = "objc2_SCPreferencesCopyKeyList"
+extern "C" fn objc2_ffi_sc_preferences_copy_key_list(prefs : SCPreferences) -> @CoreFoundation.CFArray = "objc2_SCPreferencesCopyKeyList"
 
-///|
 /// Returns an array of currently defined preference keys.
 ///
 /// Parameters:
@@ -2050,23 +1574,15 @@ extern "C" fn objc2_ffi_sc_preferences_copy_key_list(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencescopykeylist(_:)
-pub fn sc_preferences_copy_key_list(
-  prefs : SCPreferences,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_copy_key_list", b"SCPreferencesCopyKeyList",
-  )
+pub fn sc_preferences_copy_key_list(prefs : SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_preferences_copy_key_list", b"SCPreferencesCopyKeyList")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_preferences_copy_key_list(prefs))
 }
 
 ///|
 #borrow(prefs, key)
-extern "C" fn objc2_ffi_sc_preferences_get_value(
-  prefs : SCPreferences,
-  key : @CoreFoundation.CFString,
-) -> CFType = "objc2_SCPreferencesGetValue"
+extern "C" fn objc2_ffi_sc_preferences_get_value(prefs : SCPreferences, key : @CoreFoundation.CFString) -> CFType = "objc2_SCPreferencesGetValue"
 
-///|
 /// Returns the data associated with a preference key.
 ///
 ///   This function retrieves data associated with the specified
@@ -2083,14 +1599,9 @@ extern "C" fn objc2_ffi_sc_preferences_get_value(
 ///   NULL if no value was located.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesgetvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_get_value(
-  prefs : SCPreferences,
-  key : S,
-) -> CFType? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_get_value(prefs : SCPreferences, key : S) -> CFType? raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_get_value", b"SCPreferencesGetValue",
-  )
+  @Objc2Runtime.require_symbol("sc_preferences_get_value", b"SCPreferencesGetValue")
   let objc2_r = objc2_ffi_sc_preferences_get_value(prefs, key)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -2101,11 +1612,7 @@ pub fn[S : @CoreFoundation.AsCFString] sc_preferences_get_value(
 
 ///|
 #borrow(prefs, key, value)
-extern "C" fn objc2_cfp_sc_preferences_add_value(
-  prefs : SCPreferences,
-  key : @CoreFoundation.CFString,
-  value : CFType,
-) -> Bool = "objc2_SCPreferencesAddValue"
+extern "C" fn objc2_cfp_sc_preferences_add_value(prefs : SCPreferences, key : @CoreFoundation.CFString, value : CFType) -> Bool = "objc2_SCPreferencesAddValue"
 
 ///|
 /// Adds data for a preference key.
@@ -2125,11 +1632,7 @@ extern "C" fn objc2_cfp_sc_preferences_add_value(
 ///   if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesaddvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_preferences_add_value(
-  prefs : SCPreferences,
-  key : S,
-  value : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_preferences_add_value(prefs : SCPreferences, key : S, value : S2) -> Bool {
   let key = key.as_cfstring()
   let value = value.as_cftype()
   objc2_cfp_sc_preferences_add_value(prefs, key, value)
@@ -2137,11 +1640,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_preferenc
 
 ///|
 #borrow(prefs, key, value)
-extern "C" fn objc2_cfp_sc_preferences_set_value(
-  prefs : SCPreferences,
-  key : @CoreFoundation.CFString,
-  value : CFType,
-) -> Bool = "objc2_SCPreferencesSetValue"
+extern "C" fn objc2_cfp_sc_preferences_set_value(prefs : SCPreferences, key : @CoreFoundation.CFString, value : CFType) -> Bool = "objc2_SCPreferencesSetValue"
 
 ///|
 /// Updates the data associated with a preference key.
@@ -2160,11 +1659,7 @@ extern "C" fn objc2_cfp_sc_preferences_set_value(
 ///   FALSE if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencessetvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_preferences_set_value(
-  prefs : SCPreferences,
-  key : S,
-  value : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_preferences_set_value(prefs : SCPreferences, key : S, value : S2) -> Bool {
   let key = key.as_cfstring()
   let value = value.as_cftype()
   objc2_cfp_sc_preferences_set_value(prefs, key, value)
@@ -2172,10 +1667,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_preferenc
 
 ///|
 #borrow(prefs, key)
-extern "C" fn objc2_cfp_sc_preferences_remove_value(
-  prefs : SCPreferences,
-  key : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCPreferencesRemoveValue"
+extern "C" fn objc2_cfp_sc_preferences_remove_value(prefs : SCPreferences, key : @CoreFoundation.CFString) -> Bool = "objc2_SCPreferencesRemoveValue"
 
 ///|
 /// Removes the data associated with a preference key.
@@ -2192,10 +1684,7 @@ extern "C" fn objc2_cfp_sc_preferences_remove_value(
 ///   FALSE if the key did not exist or if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesremovevalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_remove_value(
-  prefs : SCPreferences,
-  key : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_remove_value(prefs : SCPreferences, key : S) -> Bool {
   let key = key.as_cfstring()
   objc2_cfp_sc_preferences_remove_value(prefs, key)
 }
@@ -2217,19 +1706,11 @@ pub fn[S : @CoreFoundation.AsCFString] sc_preferences_remove_value(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencessetcallback(_:_:_:)
 #borrow(prefs, callout, context)
-pub extern "C" fn sc_preferences_set_callback(
-  prefs : SCPreferences,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_SCPreferencesSetCallback"
+pub extern "C" fn sc_preferences_set_callback(prefs : SCPreferences, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Bool = "objc2_SCPreferencesSetCallback"
 
 ///|
 #borrow(prefs, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_sc_preferences_schedule_with_run_loop(
-  prefs : SCPreferences,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCPreferencesScheduleWithRunLoop"
+extern "C" fn objc2_cfp_sc_preferences_schedule_with_run_loop(prefs : SCPreferences, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Bool = "objc2_SCPreferencesScheduleWithRunLoop"
 
 ///|
 /// Schedule commit and apply notifications for the specified
@@ -2247,24 +1728,14 @@ extern "C" fn objc2_cfp_sc_preferences_schedule_with_run_loop(
 ///   FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesschedulewithrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_schedule_with_run_loop(
-  prefs : SCPreferences,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_schedule_with_run_loop(prefs : SCPreferences, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_sc_preferences_schedule_with_run_loop(
-    prefs, run_loop, run_loop_mode,
-  )
+  objc2_cfp_sc_preferences_schedule_with_run_loop(prefs, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(prefs, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_sc_preferences_unschedule_from_run_loop(
-  prefs : SCPreferences,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCPreferencesUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_sc_preferences_unschedule_from_run_loop(prefs : SCPreferences, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Bool = "objc2_SCPreferencesUnscheduleFromRunLoop"
 
 ///|
 /// Unschedule commit and apply notifications for the specified
@@ -2282,25 +1753,15 @@ extern "C" fn objc2_cfp_sc_preferences_unschedule_from_run_loop(
 ///   FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesunschedulefromrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_unschedule_from_run_loop(
-  prefs : SCPreferences,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_unschedule_from_run_loop(prefs : SCPreferences, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_sc_preferences_unschedule_from_run_loop(
-    prefs, run_loop, run_loop_mode,
-  )
+  objc2_cfp_sc_preferences_unschedule_from_run_loop(prefs, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(prefs, queue)
-extern "C" fn objc2_ffi_sc_preferences_set_dispatch_queue(
-  prefs : SCPreferences,
-  queue : Object,
-) -> Bool = "objc2_SCPreferencesSetDispatchQueue"
+extern "C" fn objc2_ffi_sc_preferences_set_dispatch_queue(prefs : SCPreferences, queue : Object) -> Bool = "objc2_SCPreferencesSetDispatchQueue"
 
-///|
 /// Schedule commit and apply notifications for the specified
 ///   preferences session.
 ///
@@ -2312,17 +1773,9 @@ extern "C" fn objc2_ffi_sc_preferences_set_dispatch_queue(
 ///   FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencessetdispatchqueue(_:_:)
-pub fn sc_preferences_set_dispatch_queue(
-  prefs : SCPreferences,
-  queue : @Dispatch.DispatchQueue?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_set_dispatch_queue", b"SCPreferencesSetDispatchQueue",
-  )
-  objc2_ffi_sc_preferences_set_dispatch_queue(
-    prefs,
-    @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })),
-  )
+pub fn sc_preferences_set_dispatch_queue(prefs : SCPreferences, queue : @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_preferences_set_dispatch_queue", b"SCPreferencesSetDispatchQueue")
+  objc2_ffi_sc_preferences_set_dispatch_queue(prefs, @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })))
 }
 
 ///|
@@ -2343,12 +1796,8 @@ pub extern "C" fn sc_preferences_synchronize(prefs : SCPreferences) -> Unit = "o
 
 ///|
 #borrow(prefs, prefix)
-extern "C" fn objc2_ffi_sc_preferences_path_create_unique_child(
-  prefs : SCPreferences,
-  prefix : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_SCPreferencesPathCreateUniqueChild"
+extern "C" fn objc2_ffi_sc_preferences_path_create_unique_child(prefs : SCPreferences, prefix : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_SCPreferencesPathCreateUniqueChild"
 
-///|
 /// Creates a new path component within the dictionary
 ///   hierarchy.
 ///
@@ -2360,27 +1809,16 @@ extern "C" fn objc2_ffi_sc_preferences_path_create_unique_child(
 ///   if the specified path does not exist.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencespathcreateuniquechild(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_create_unique_child(
-  prefs : SCPreferences,
-  prefix : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_create_unique_child(prefs : SCPreferences, prefix : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let prefix = prefix.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_path_create_unique_child", b"SCPreferencesPathCreateUniqueChild",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_preferences_path_create_unique_child(prefs, prefix),
-  )
+  @Objc2Runtime.require_symbol("sc_preferences_path_create_unique_child", b"SCPreferencesPathCreateUniqueChild")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_preferences_path_create_unique_child(prefs, prefix))
 }
 
 ///|
 #borrow(prefs, path)
-extern "C" fn objc2_ffi_sc_preferences_path_get_value(
-  prefs : SCPreferences,
-  path : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFDictionary = "objc2_SCPreferencesPathGetValue"
+extern "C" fn objc2_ffi_sc_preferences_path_get_value(prefs : SCPreferences, path : @CoreFoundation.CFString) -> @CoreFoundation.CFDictionary = "objc2_SCPreferencesPathGetValue"
 
-///|
 /// Returns the dictionary associated with the specified
 ///   path.
 ///
@@ -2392,14 +1830,9 @@ extern "C" fn objc2_ffi_sc_preferences_path_get_value(
 ///   if the path does not exist.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencespathgetvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_get_value(
-  prefs : SCPreferences,
-  path : S,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_get_value(prefs : SCPreferences, path : S) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   let path = path.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_path_get_value", b"SCPreferencesPathGetValue",
-  )
+  @Objc2Runtime.require_symbol("sc_preferences_path_get_value", b"SCPreferencesPathGetValue")
   let objc2_r = objc2_ffi_sc_preferences_path_get_value(prefs, path)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -2410,12 +1843,8 @@ pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_get_value(
 
 ///|
 #borrow(prefs, path)
-extern "C" fn objc2_ffi_sc_preferences_path_get_link(
-  prefs : SCPreferences,
-  path : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_SCPreferencesPathGetLink"
+extern "C" fn objc2_ffi_sc_preferences_path_get_link(prefs : SCPreferences, path : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_SCPreferencesPathGetLink"
 
-///|
 /// Returns the link (if one exists) associated with the
 ///   specified path.
 ///
@@ -2427,14 +1856,9 @@ extern "C" fn objc2_ffi_sc_preferences_path_get_link(
 ///   if the path is not a link or does not exist.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencespathgetlink(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_get_link(
-  prefs : SCPreferences,
-  path : S,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_get_link(prefs : SCPreferences, path : S) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   let path = path.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_path_get_link", b"SCPreferencesPathGetLink",
-  )
+  @Objc2Runtime.require_symbol("sc_preferences_path_get_link", b"SCPreferencesPathGetLink")
   let objc2_r = objc2_ffi_sc_preferences_path_get_link(prefs, path)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -2445,11 +1869,7 @@ pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_get_link(
 
 ///|
 #borrow(prefs, path, value)
-extern "C" fn objc2_cfp_sc_preferences_path_set_value(
-  prefs : SCPreferences,
-  path : @CoreFoundation.CFString,
-  value : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_SCPreferencesPathSetValue"
+extern "C" fn objc2_cfp_sc_preferences_path_set_value(prefs : SCPreferences, path : @CoreFoundation.CFString, value : @CoreFoundation.CFDictionary) -> Bool = "objc2_SCPreferencesPathSetValue"
 
 ///|
 /// Associates a dictionary with the specified path.
@@ -2463,11 +1883,7 @@ extern "C" fn objc2_cfp_sc_preferences_path_set_value(
 /// Returns: Returns TRUE if successful; FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencespathsetvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sc_preferences_path_set_value(
-  prefs : SCPreferences,
-  path : S,
-  value : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sc_preferences_path_set_value(prefs : SCPreferences, path : S, value : S2) -> Bool {
   let path = path.as_cfstring()
   let value = value.as_cfdictionary()
   objc2_cfp_sc_preferences_path_set_value(prefs, path, value)
@@ -2475,11 +1891,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sc_p
 
 ///|
 #borrow(prefs, path, link)
-extern "C" fn objc2_cfp_sc_preferences_path_set_link(
-  prefs : SCPreferences,
-  path : @CoreFoundation.CFString,
-  link : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCPreferencesPathSetLink"
+extern "C" fn objc2_cfp_sc_preferences_path_set_link(prefs : SCPreferences, path : @CoreFoundation.CFString, link : @CoreFoundation.CFString) -> Bool = "objc2_SCPreferencesPathSetLink"
 
 ///|
 /// Associates a link to a second dictionary at the
@@ -2494,11 +1906,7 @@ extern "C" fn objc2_cfp_sc_preferences_path_set_link(
 /// Returns: Returns TRUE if successful; FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencespathsetlink(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_preferences_path_set_link(
-  prefs : SCPreferences,
-  path : S,
-  link : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_preferences_path_set_link(prefs : SCPreferences, path : S, link : S2) -> Bool {
   let path = path.as_cfstring()
   let link = link.as_cfstring()
   objc2_cfp_sc_preferences_path_set_link(prefs, path, link)
@@ -2506,10 +1914,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_prefe
 
 ///|
 #borrow(prefs, path)
-extern "C" fn objc2_cfp_sc_preferences_path_remove_value(
-  prefs : SCPreferences,
-  path : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCPreferencesPathRemoveValue"
+extern "C" fn objc2_cfp_sc_preferences_path_remove_value(prefs : SCPreferences, path : @CoreFoundation.CFString) -> Bool = "objc2_SCPreferencesPathRemoveValue"
 
 ///|
 /// Removes the data associated with the specified path.
@@ -2521,23 +1926,15 @@ extern "C" fn objc2_cfp_sc_preferences_path_remove_value(
 /// Returns: Returns TRUE if successful; FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencespathremovevalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_remove_value(
-  prefs : SCPreferences,
-  path : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_remove_value(prefs : SCPreferences, path : S) -> Bool {
   let path = path.as_cfstring()
   objc2_cfp_sc_preferences_path_remove_value(prefs, path)
 }
 
 ///|
 #borrow(prefs, name)
-extern "C" fn objc2_ffi_sc_preferences_set_computer_name(
-  prefs : SCPreferences,
-  name : @CoreFoundation.CFString,
-  name_encoding : Int32,
-) -> Bool = "objc2_SCPreferencesSetComputerName"
+extern "C" fn objc2_ffi_sc_preferences_set_computer_name(prefs : SCPreferences, name : @CoreFoundation.CFString, name_encoding : Int32) -> Bool = "objc2_SCPreferencesSetComputerName"
 
-///|
 /// Updates the computer name preference.
 ///
 ///   Note: To commit these changes to permanent storage you must
@@ -2553,33 +1950,19 @@ extern "C" fn objc2_ffi_sc_preferences_set_computer_name(
 /// Returns: Returns TRUE if successful; FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencessetcomputername(_:_:_:)
-pub fn sc_preferences_set_computer_name(
-  prefs : SCPreferences,
-  name : @CoreFoundation.CFString?,
-  name_encoding : UInt32,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_set_computer_name", b"SCPreferencesSetComputerName",
-  )
+pub fn sc_preferences_set_computer_name(prefs : SCPreferences, name : @CoreFoundation.CFString?, name_encoding : UInt) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_preferences_set_computer_name", b"SCPreferencesSetComputerName")
   let objc2_name_raw = match name {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_sc_preferences_set_computer_name(
-    prefs,
-    objc2_name_raw,
-    name_encoding.reinterpret_as_int(),
-  )
+  objc2_ffi_sc_preferences_set_computer_name(prefs, objc2_name_raw, name_encoding.reinterpret_as_int())
 }
 
 ///|
 #borrow(prefs, name)
-extern "C" fn objc2_ffi_sc_preferences_set_local_host_name(
-  prefs : SCPreferences,
-  name : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCPreferencesSetLocalHostName"
+extern "C" fn objc2_ffi_sc_preferences_set_local_host_name(prefs : SCPreferences, name : @CoreFoundation.CFString) -> Bool = "objc2_SCPreferencesSetLocalHostName"
 
-///|
 /// Updates the local host name.
 ///
 ///   Note: To commit these changes to permanent storage you must
@@ -2597,13 +1980,8 @@ extern "C" fn objc2_ffi_sc_preferences_set_local_host_name(
 /// Returns: Returns TRUE if successful; FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencessetlocalhostname(_:_:)
-pub fn sc_preferences_set_local_host_name(
-  prefs : SCPreferences,
-  name : @CoreFoundation.CFString?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_preferences_set_local_host_name", b"SCPreferencesSetLocalHostName",
-  )
+pub fn sc_preferences_set_local_host_name(prefs : SCPreferences, name : @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_preferences_set_local_host_name", b"SCPreferencesSetLocalHostName")
   let objc2_name_raw = match name {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
@@ -2614,43 +1992,32 @@ pub fn sc_preferences_set_local_host_name(
 ///|
 extern "C" fn objc2_ffi_sc_network_interface_get_type_id() -> Int64 = "objc2_SCNetworkInterfaceGetTypeID"
 
-///|
 /// Returns the type identifier of all SCNetworkInterface instances.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegettypeid()
 pub fn sc_network_interface_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_get_type_id", b"SCNetworkInterfaceGetTypeID",
-  )
-  objc2_ffi_sc_network_interface_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("sc_network_interface_get_type_id", b"SCNetworkInterfaceGetTypeID")
+  (objc2_ffi_sc_network_interface_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_sc_network_interface_copy_all() -> @CoreFoundation.CFArray = "objc2_SCNetworkInterfaceCopyAll"
 
-///|
 /// Returns all network capable interfaces on the system.
 ///
 /// Returns: The list of interfaces on the system.
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacecopyall()
-pub fn sc_network_interface_copy_all() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFArray,
-]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_copy_all", b"SCNetworkInterfaceCopyAll",
-  )
+pub fn sc_network_interface_copy_all() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_copy_all", b"SCNetworkInterfaceCopyAll")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_interface_copy_all())
 }
 
 ///|
 #borrow(interface)
-extern "C" fn objc2_ffi_sc_network_interface_get_supported_interface_types(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFArray = "objc2_SCNetworkInterfaceGetSupportedInterfaceTypes"
+extern "C" fn objc2_ffi_sc_network_interface_get_supported_interface_types(interface : SCNetworkInterface) -> @CoreFoundation.CFArray = "objc2_SCNetworkInterfaceGetSupportedInterfaceTypes"
 
-///|
 /// Identify all of the network interface types (e.g. PPP) that
 ///   can be layered on top of this interface.
 ///
@@ -2661,15 +2028,9 @@ extern "C" fn objc2_ffi_sc_network_interface_get_supported_interface_types(
 ///   NULL if no interface types are supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetsupportedinterfacetypes(_:)
-pub fn sc_network_interface_get_supported_interface_types(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_get_supported_interface_types", b"SCNetworkInterfaceGetSupportedInterfaceTypes",
-  )
-  let objc2_r = objc2_ffi_sc_network_interface_get_supported_interface_types(
-    interface,
-  )
+pub fn sc_network_interface_get_supported_interface_types(interface : SCNetworkInterface) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_get_supported_interface_types", b"SCNetworkInterfaceGetSupportedInterfaceTypes")
+  let objc2_r = objc2_ffi_sc_network_interface_get_supported_interface_types(interface)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -2679,11 +2040,8 @@ pub fn sc_network_interface_get_supported_interface_types(
 
 ///|
 #borrow(interface)
-extern "C" fn objc2_ffi_sc_network_interface_get_supported_protocol_types(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFArray = "objc2_SCNetworkInterfaceGetSupportedProtocolTypes"
+extern "C" fn objc2_ffi_sc_network_interface_get_supported_protocol_types(interface : SCNetworkInterface) -> @CoreFoundation.CFArray = "objc2_SCNetworkInterfaceGetSupportedProtocolTypes"
 
-///|
 /// Identify all of the network protocol types (e.g. IPv4, IPv6) that
 ///   can be layered on top of this interface.
 ///
@@ -2694,15 +2052,9 @@ extern "C" fn objc2_ffi_sc_network_interface_get_supported_protocol_types(
 ///   NULL if no protocol types are supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetsupportedprotocoltypes(_:)
-pub fn sc_network_interface_get_supported_protocol_types(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_get_supported_protocol_types", b"SCNetworkInterfaceGetSupportedProtocolTypes",
-  )
-  let objc2_r = objc2_ffi_sc_network_interface_get_supported_protocol_types(
-    interface,
-  )
+pub fn sc_network_interface_get_supported_protocol_types(interface : SCNetworkInterface) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_get_supported_protocol_types", b"SCNetworkInterfaceGetSupportedProtocolTypes")
+  let objc2_r = objc2_ffi_sc_network_interface_get_supported_protocol_types(interface)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -2712,12 +2064,8 @@ pub fn sc_network_interface_get_supported_protocol_types(
 
 ///|
 #borrow(interface, interface_type)
-extern "C" fn objc2_ffi_sc_network_interface_create_with_interface(
-  interface : SCNetworkInterface,
-  interface_type : @CoreFoundation.CFString,
-) -> SCNetworkInterface = "objc2_SCNetworkInterfaceCreateWithInterface"
+extern "C" fn objc2_ffi_sc_network_interface_create_with_interface(interface : SCNetworkInterface, interface_type : @CoreFoundation.CFString) -> SCNetworkInterface = "objc2_SCNetworkInterfaceCreateWithInterface"
 
-///|
 /// Create a new network interface layered on top of another.  For
 ///   example, this function would be used to create a "PPP" interface
 ///   on top of a "modem".
@@ -2731,28 +2079,16 @@ extern "C" fn objc2_ffi_sc_network_interface_create_with_interface(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacecreatewithinterface(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_create_with_interface(
-  interface : SCNetworkInterface,
-  interface_type : S,
-) -> @Objc2Runtime.CFRetained[SCNetworkInterface]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_create_with_interface(interface : SCNetworkInterface, interface_type : S) -> @Objc2Runtime.CFRetained[SCNetworkInterface]? raise @Objc2Runtime.CocoaError {
   let interface_type = interface_type.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_create_with_interface", b"SCNetworkInterfaceCreateWithInterface",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_interface_create_with_interface(
-      interface, interface_type,
-    ),
-  )
+  @Objc2Runtime.require_symbol("sc_network_interface_create_with_interface", b"SCNetworkInterfaceCreateWithInterface")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_interface_create_with_interface(interface, interface_type))
 }
 
 ///|
 #borrow(interface)
-extern "C" fn objc2_ffi_sc_network_interface_get_bsd_name(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkInterfaceGetBSDName"
+extern "C" fn objc2_ffi_sc_network_interface_get_bsd_name(interface : SCNetworkInterface) -> @CoreFoundation.CFString = "objc2_SCNetworkInterfaceGetBSDName"
 
-///|
 /// Returns the BSD interface (en0) or device name (modem)
 ///   for the interface.
 ///
@@ -2763,12 +2099,8 @@ extern "C" fn objc2_ffi_sc_network_interface_get_bsd_name(
 ///   NULL if no BSD name is available.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetbsdname(_:)
-pub fn sc_network_interface_get_bsd_name(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_get_bsd_name", b"SCNetworkInterfaceGetBSDName",
-  )
+pub fn sc_network_interface_get_bsd_name(interface : SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_get_bsd_name", b"SCNetworkInterfaceGetBSDName")
   let objc2_r = objc2_ffi_sc_network_interface_get_bsd_name(interface)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -2779,11 +2111,8 @@ pub fn sc_network_interface_get_bsd_name(
 
 ///|
 #borrow(interface)
-extern "C" fn objc2_ffi_sc_network_interface_get_configuration(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkInterfaceGetConfiguration"
+extern "C" fn objc2_ffi_sc_network_interface_get_configuration(interface : SCNetworkInterface) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkInterfaceGetConfiguration"
 
-///|
 /// Returns the configuration settings associated with a interface.
 ///
 /// Parameters:
@@ -2794,12 +2123,8 @@ extern "C" fn objc2_ffi_sc_network_interface_get_configuration(
 ///   or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetconfiguration(_:)
-pub fn sc_network_interface_get_configuration(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_get_configuration", b"SCNetworkInterfaceGetConfiguration",
-  )
+pub fn sc_network_interface_get_configuration(interface : SCNetworkInterface) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_get_configuration", b"SCNetworkInterfaceGetConfiguration")
   let objc2_r = objc2_ffi_sc_network_interface_get_configuration(interface)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -2810,12 +2135,8 @@ pub fn sc_network_interface_get_configuration(
 
 ///|
 #borrow(interface, extended_type)
-extern "C" fn objc2_ffi_sc_network_interface_get_extended_configuration(
-  interface : SCNetworkInterface,
-  extended_type : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkInterfaceGetExtendedConfiguration"
+extern "C" fn objc2_ffi_sc_network_interface_get_extended_configuration(interface : SCNetworkInterface, extended_type : @CoreFoundation.CFString) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkInterfaceGetExtendedConfiguration"
 
-///|
 /// Returns the configuration settings associated with a interface.
 ///
 /// Parameters:
@@ -2827,17 +2148,10 @@ extern "C" fn objc2_ffi_sc_network_interface_get_extended_configuration(
 ///   or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetextendedconfiguration(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_get_extended_configuration(
-  interface : SCNetworkInterface,
-  extended_type : S,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_get_extended_configuration(interface : SCNetworkInterface, extended_type : S) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   let extended_type = extended_type.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_get_extended_configuration", b"SCNetworkInterfaceGetExtendedConfiguration",
-  )
-  let objc2_r = objc2_ffi_sc_network_interface_get_extended_configuration(
-    interface, extended_type,
-  )
+  @Objc2Runtime.require_symbol("sc_network_interface_get_extended_configuration", b"SCNetworkInterfaceGetExtendedConfiguration")
+  let objc2_r = objc2_ffi_sc_network_interface_get_extended_configuration(interface, extended_type)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -2847,11 +2161,8 @@ pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_get_extended_configu
 
 ///|
 #borrow(interface)
-extern "C" fn objc2_ffi_sc_network_interface_get_hardware_address_string(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkInterfaceGetHardwareAddressString"
+extern "C" fn objc2_ffi_sc_network_interface_get_hardware_address_string(interface : SCNetworkInterface) -> @CoreFoundation.CFString = "objc2_SCNetworkInterfaceGetHardwareAddressString"
 
-///|
 /// Returns a displayable link layer address for the interface.
 ///
 /// Parameters:
@@ -2860,15 +2171,9 @@ extern "C" fn objc2_ffi_sc_network_interface_get_hardware_address_string(
 /// Returns: A string representing the hardware (MAC) address for the interface.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegethardwareaddressstring(_:)
-pub fn sc_network_interface_get_hardware_address_string(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_get_hardware_address_string", b"SCNetworkInterfaceGetHardwareAddressString",
-  )
-  let objc2_r = objc2_ffi_sc_network_interface_get_hardware_address_string(
-    interface,
-  )
+pub fn sc_network_interface_get_hardware_address_string(interface : SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_get_hardware_address_string", b"SCNetworkInterfaceGetHardwareAddressString")
+  let objc2_r = objc2_ffi_sc_network_interface_get_hardware_address_string(interface)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -2887,17 +2192,12 @@ pub fn sc_network_interface_get_hardware_address_string(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetinterface(_:)
 #borrow(interface)
-pub extern "C" fn sc_network_interface_get_interface(
-  interface : SCNetworkInterface,
-) -> SCNetworkInterface = "objc2_SCNetworkInterfaceGetInterface"
+pub extern "C" fn sc_network_interface_get_interface(interface : SCNetworkInterface) -> SCNetworkInterface = "objc2_SCNetworkInterfaceGetInterface"
 
 ///|
 #borrow(interface)
-extern "C" fn objc2_ffi_sc_network_interface_get_interface_type(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkInterfaceGetInterfaceType"
+extern "C" fn objc2_ffi_sc_network_interface_get_interface_type(interface : SCNetworkInterface) -> @CoreFoundation.CFString = "objc2_SCNetworkInterfaceGetInterfaceType"
 
-///|
 /// Returns the associated network interface type.
 ///
 /// Parameters:
@@ -2906,12 +2206,8 @@ extern "C" fn objc2_ffi_sc_network_interface_get_interface_type(
 /// Returns: The interface type.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetinterfacetype(_:)
-pub fn sc_network_interface_get_interface_type(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_get_interface_type", b"SCNetworkInterfaceGetInterfaceType",
-  )
+pub fn sc_network_interface_get_interface_type(interface : SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_get_interface_type", b"SCNetworkInterfaceGetInterfaceType")
   let objc2_r = objc2_ffi_sc_network_interface_get_interface_type(interface)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -2922,11 +2218,8 @@ pub fn sc_network_interface_get_interface_type(
 
 ///|
 #borrow(interface)
-extern "C" fn objc2_ffi_sc_network_interface_get_localized_display_name(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkInterfaceGetLocalizedDisplayName"
+extern "C" fn objc2_ffi_sc_network_interface_get_localized_display_name(interface : SCNetworkInterface) -> @CoreFoundation.CFString = "objc2_SCNetworkInterfaceGetLocalizedDisplayName"
 
-///|
 /// Returns the localized name (e.g. "Ethernet", "FireWire") for
 ///   the interface.
 ///
@@ -2937,15 +2230,9 @@ extern "C" fn objc2_ffi_sc_network_interface_get_localized_display_name(
 ///   NULL if no name is available.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetlocalizeddisplayname(_:)
-pub fn sc_network_interface_get_localized_display_name(
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_get_localized_display_name", b"SCNetworkInterfaceGetLocalizedDisplayName",
-  )
-  let objc2_r = objc2_ffi_sc_network_interface_get_localized_display_name(
-    interface,
-  )
+pub fn sc_network_interface_get_localized_display_name(interface : SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_get_localized_display_name", b"SCNetworkInterfaceGetLocalizedDisplayName")
+  let objc2_r = objc2_ffi_sc_network_interface_get_localized_display_name(interface)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -2955,12 +2242,8 @@ pub fn sc_network_interface_get_localized_display_name(
 
 ///|
 #borrow(interface, config)
-extern "C" fn objc2_ffi_sc_network_interface_set_configuration(
-  interface : SCNetworkInterface,
-  config : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_SCNetworkInterfaceSetConfiguration"
+extern "C" fn objc2_ffi_sc_network_interface_set_configuration(interface : SCNetworkInterface, config : @CoreFoundation.CFDictionary) -> Bool = "objc2_SCNetworkInterfaceSetConfiguration"
 
-///|
 /// Stores the configuration settings for the interface.
 ///
 /// Parameters:
@@ -2970,13 +2253,8 @@ extern "C" fn objc2_ffi_sc_network_interface_set_configuration(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacesetconfiguration(_:_:)
-pub fn sc_network_interface_set_configuration(
-  interface : SCNetworkInterface,
-  config : @CoreFoundation.CFDictionary?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_set_configuration", b"SCNetworkInterfaceSetConfiguration",
-  )
+pub fn sc_network_interface_set_configuration(interface : SCNetworkInterface, config : @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_set_configuration", b"SCNetworkInterfaceSetConfiguration")
   let objc2_config_raw = match config {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -2986,13 +2264,8 @@ pub fn sc_network_interface_set_configuration(
 
 ///|
 #borrow(interface, extended_type, config)
-extern "C" fn objc2_ffi_sc_network_interface_set_extended_configuration(
-  interface : SCNetworkInterface,
-  extended_type : @CoreFoundation.CFString,
-  config : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_SCNetworkInterfaceSetExtendedConfiguration"
+extern "C" fn objc2_ffi_sc_network_interface_set_extended_configuration(interface : SCNetworkInterface, extended_type : @CoreFoundation.CFString, config : @CoreFoundation.CFDictionary) -> Bool = "objc2_SCNetworkInterfaceSetExtendedConfiguration"
 
-///|
 /// Stores the configuration settings for the interface.
 ///
 /// Parameters:
@@ -3002,42 +2275,24 @@ extern "C" fn objc2_ffi_sc_network_interface_set_extended_configuration(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacesetextendedconfiguration(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_set_extended_configuration(
-  interface : SCNetworkInterface,
-  extended_type : S,
-  config : @CoreFoundation.CFDictionary?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_set_extended_configuration(interface : SCNetworkInterface, extended_type : S, config : @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError {
   let extended_type = extended_type.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_set_extended_configuration", b"SCNetworkInterfaceSetExtendedConfiguration",
-  )
+  @Objc2Runtime.require_symbol("sc_network_interface_set_extended_configuration", b"SCNetworkInterfaceSetExtendedConfiguration")
   let objc2_config_raw = match config {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_sc_network_interface_set_extended_configuration(
-    interface, extended_type, objc2_config_raw,
-  )
+  objc2_ffi_sc_network_interface_set_extended_configuration(interface, extended_type, objc2_config_raw)
 }
 
 ///|
 #borrow(interface)
-extern "C" fn objc2_multi_sc_network_interface_copy_media_options(
-  interface : SCNetworkInterface,
-  filter : Bool,
-) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkInterfaceCopyMediaOptions"
+extern "C" fn objc2_multi_sc_network_interface_copy_media_options(interface : SCNetworkInterface, filter : Bool) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkInterfaceCopyMediaOptions"
 
-///|
-extern "C" fn objc2_lane_sc_network_interface_copy_media_options_1(
-  idx : Int32,
-) -> @CoreFoundation.CFDictionary = "objc2_lane_ptr"
+extern "C" fn objc2_lane_sc_network_interface_copy_media_options_1(idx : Int) -> @CoreFoundation.CFDictionary = "objc2_lane_ptr"
 
-///|
-extern "C" fn objc2_lane_sc_network_interface_copy_media_options_2(
-  idx : Int32,
-) -> @CoreFoundation.CFArray = "objc2_lane_ptr"
+extern "C" fn objc2_lane_sc_network_interface_copy_media_options_2(idx : Int) -> @CoreFoundation.CFArray = "objc2_lane_ptr"
 
-///|
 /// For the specified network interface, returns information
 ///   about the currently requested media options, the active media
 ///   options, and the media options which are available.
@@ -3060,38 +2315,16 @@ extern "C" fn objc2_lane_sc_network_interface_copy_media_options_2(
 /// Returns: TRUE if requested information has been returned.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacecopymediaoptions(_:_:_:_:_:)
-pub fn sc_network_interface_copy_media_options(
-  interface : SCNetworkInterface,
-  filter : Bool,
-) -> (
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?,
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?,
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?,
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_copy_media_options", b"SCNetworkInterfaceCopyMediaOptions",
-  )
-  let r0 = objc2_multi_sc_network_interface_copy_media_options(
-    interface, filter,
-  )
-  (
-    @Objc2Runtime.CFRetained::adopt(r0),
-    @Objc2Runtime.CFRetained::adopt(
-      objc2_lane_sc_network_interface_copy_media_options_1(1),
-    ),
-    @Objc2Runtime.CFRetained::adopt(
-      objc2_lane_sc_network_interface_copy_media_options_2(2),
-    ),
-  )
+pub fn sc_network_interface_copy_media_options(interface : SCNetworkInterface, filter : Bool) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_copy_media_options", b"SCNetworkInterfaceCopyMediaOptions")
+  let r0 = objc2_multi_sc_network_interface_copy_media_options(interface, filter)
+  (@Objc2Runtime.CFRetained::adopt(r0), @Objc2Runtime.CFRetained::adopt(objc2_lane_sc_network_interface_copy_media_options_1(1)), @Objc2Runtime.CFRetained::adopt(objc2_lane_sc_network_interface_copy_media_options_2(2)))
 }
 
 ///|
 #borrow(available)
-extern "C" fn objc2_ffi_sc_network_interface_copy_media_sub_types(
-  available : @CoreFoundation.CFArray,
-) -> @CoreFoundation.CFArray = "objc2_SCNetworkInterfaceCopyMediaSubTypes"
+extern "C" fn objc2_ffi_sc_network_interface_copy_media_sub_types(available : @CoreFoundation.CFArray) -> @CoreFoundation.CFArray = "objc2_SCNetworkInterfaceCopyMediaSubTypes"
 
-///|
 /// For the provided interface configuration options, return a list
 ///   of available media subtypes.
 ///
@@ -3103,26 +2336,16 @@ extern "C" fn objc2_ffi_sc_network_interface_copy_media_sub_types(
 ///   100baseTX, etc).  NULL if no subtypes are available.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacecopymediasubtypes(_:)
-pub fn[S : @CoreFoundation.AsCFArray] sc_network_interface_copy_media_sub_types(
-  available : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFArray] sc_network_interface_copy_media_sub_types(available : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let available = available.as_cfarray()
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_copy_media_sub_types", b"SCNetworkInterfaceCopyMediaSubTypes",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_interface_copy_media_sub_types(available),
-  )
+  @Objc2Runtime.require_symbol("sc_network_interface_copy_media_sub_types", b"SCNetworkInterfaceCopyMediaSubTypes")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_interface_copy_media_sub_types(available))
 }
 
 ///|
 #borrow(available, sub_type)
-extern "C" fn objc2_ffi_sc_network_interface_copy_media_sub_type_options(
-  available : @CoreFoundation.CFArray,
-  sub_type : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFArray = "objc2_SCNetworkInterfaceCopyMediaSubTypeOptions"
+extern "C" fn objc2_ffi_sc_network_interface_copy_media_sub_type_options(available : @CoreFoundation.CFArray, sub_type : @CoreFoundation.CFString) -> @CoreFoundation.CFArray = "objc2_SCNetworkInterfaceCopyMediaSubTypeOptions"
 
-///|
 /// For the provided interface configuration options and specific
 ///   subtype, return a list of available media options.
 ///
@@ -3136,29 +2359,17 @@ extern "C" fn objc2_ffi_sc_network_interface_copy_media_sub_type_options(
 ///   <full-duplex,flow-control>).  NULL if no options are available.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacecopymediasubtypeoptions(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFString] sc_network_interface_copy_media_sub_type_options(
-  available : S,
-  sub_type : S2,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFString] sc_network_interface_copy_media_sub_type_options(available : S, sub_type : S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let available = available.as_cfarray()
   let sub_type = sub_type.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_copy_media_sub_type_options", b"SCNetworkInterfaceCopyMediaSubTypeOptions",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_interface_copy_media_sub_type_options(
-      available, sub_type,
-    ),
-  )
+  @Objc2Runtime.require_symbol("sc_network_interface_copy_media_sub_type_options", b"SCNetworkInterfaceCopyMediaSubTypeOptions")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_interface_copy_media_sub_type_options(available, sub_type))
 }
 
 ///|
 #borrow(interface)
-extern "C" fn objc2_ffi_sc_network_interface_copy_mtu(
-  interface : SCNetworkInterface,
-) -> Bool = "objc2_SCNetworkInterfaceCopyMTU"
+extern "C" fn objc2_ffi_sc_network_interface_copy_mtu(interface : SCNetworkInterface) -> Bool = "objc2_SCNetworkInterfaceCopyMTU"
 
-///|
 /// For the specified network interface, returns information
 ///   about the currently MTU setting and the range of allowable
 ///   values.
@@ -3177,30 +2388,16 @@ extern "C" fn objc2_ffi_sc_network_interface_copy_mtu(
 /// Returns: TRUE if requested information has been returned.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacecopymtu(_:_:_:_:)
-pub fn sc_network_interface_copy_mtu(
-  interface : SCNetworkInterface,
-) -> (Bool, Int32, Int32, Int32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_copy_mtu", b"SCNetworkInterfaceCopyMTU",
-  )
+pub fn sc_network_interface_copy_mtu(interface : SCNetworkInterface) -> (Bool, Int32, Int32, Int32) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_copy_mtu", b"SCNetworkInterfaceCopyMTU")
   let objc2_r = objc2_ffi_sc_network_interface_copy_mtu(interface)
-  (
-    objc2_r,
-    @Objc2Runtime.lane_i32(0),
-    @Objc2Runtime.lane_i32(1),
-    @Objc2Runtime.lane_i32(2),
-  )
+  (objc2_r, @Objc2Runtime.lane_i32(0), @Objc2Runtime.lane_i32(1), @Objc2Runtime.lane_i32(2))
 }
 
 ///|
 #borrow(interface, subtype, options)
-extern "C" fn objc2_ffi_sc_network_interface_set_media_options(
-  interface : SCNetworkInterface,
-  subtype : @CoreFoundation.CFString,
-  options : @CoreFoundation.CFArray,
-) -> Bool = "objc2_SCNetworkInterfaceSetMediaOptions"
+extern "C" fn objc2_ffi_sc_network_interface_set_media_options(interface : SCNetworkInterface, subtype : @CoreFoundation.CFString, options : @CoreFoundation.CFArray) -> Bool = "objc2_SCNetworkInterfaceSetMediaOptions"
 
-///|
 /// For the specified network interface, sets the requested
 ///   media subtype and options.
 ///
@@ -3214,14 +2411,8 @@ extern "C" fn objc2_ffi_sc_network_interface_set_media_options(
 /// Returns: TRUE if the configuration was updated; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacesetmediaoptions(_:_:_:)
-pub fn sc_network_interface_set_media_options(
-  interface : SCNetworkInterface,
-  subtype : @CoreFoundation.CFString?,
-  options : @CoreFoundation.CFArray?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_interface_set_media_options", b"SCNetworkInterfaceSetMediaOptions",
-  )
+pub fn sc_network_interface_set_media_options(interface : SCNetworkInterface, subtype : @CoreFoundation.CFString?, options : @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_interface_set_media_options", b"SCNetworkInterfaceSetMediaOptions")
   let objc2_subtype_raw = match subtype {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
@@ -3230,9 +2421,7 @@ pub fn sc_network_interface_set_media_options(
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  objc2_ffi_sc_network_interface_set_media_options(
-    interface, objc2_subtype_raw, objc2_options_raw,
-  )
+  objc2_ffi_sc_network_interface_set_media_options(interface, objc2_subtype_raw, objc2_options_raw)
 }
 
 ///|
@@ -3248,10 +2437,7 @@ pub fn sc_network_interface_set_media_options(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacesetmtu(_:_:)
 #borrow(interface)
-pub extern "C" fn sc_network_interface_set_mtu(
-  interface : SCNetworkInterface,
-  mtu : Int32,
-) -> Bool = "objc2_SCNetworkInterfaceSetMTU"
+pub extern "C" fn sc_network_interface_set_mtu(interface : SCNetworkInterface, mtu : Int32) -> Bool = "objc2_SCNetworkInterfaceSetMTU"
 
 ///|
 /// Sends a notification to interested network configuration
@@ -3277,17 +2463,12 @@ pub extern "C" fn sc_network_interface_set_mtu(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfaceforceconfigurationrefresh(_:)
 #borrow(interface)
-pub extern "C" fn sc_network_interface_force_configuration_refresh(
-  interface : SCNetworkInterface,
-) -> Bool = "objc2_SCNetworkInterfaceForceConfigurationRefresh"
+pub extern "C" fn sc_network_interface_force_configuration_refresh(interface : SCNetworkInterface) -> Bool = "objc2_SCNetworkInterfaceForceConfigurationRefresh"
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_sc_bond_interface_copy_all(
-  prefs : SCPreferences,
-) -> @CoreFoundation.CFArray = "objc2_SCBondInterfaceCopyAll"
+extern "C" fn objc2_ffi_sc_bond_interface_copy_all(prefs : SCPreferences) -> @CoreFoundation.CFArray = "objc2_SCBondInterfaceCopyAll"
 
-///|
 /// Returns all Ethernet Bond interfaces on the system.
 ///
 /// Parameters:
@@ -3297,22 +2478,15 @@ extern "C" fn objc2_ffi_sc_bond_interface_copy_all(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacecopyall(_:)
-pub fn sc_bond_interface_copy_all(
-  prefs : SCPreferences,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_bond_interface_copy_all", b"SCBondInterfaceCopyAll",
-  )
+pub fn sc_bond_interface_copy_all(prefs : SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_bond_interface_copy_all", b"SCBondInterfaceCopyAll")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_bond_interface_copy_all(prefs))
 }
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_sc_bond_interface_copy_available_member_interfaces(
-  prefs : SCPreferences,
-) -> @CoreFoundation.CFArray = "objc2_SCBondInterfaceCopyAvailableMemberInterfaces"
+extern "C" fn objc2_ffi_sc_bond_interface_copy_available_member_interfaces(prefs : SCPreferences) -> @CoreFoundation.CFArray = "objc2_SCBondInterfaceCopyAvailableMemberInterfaces"
 
-///|
 /// Returns all network capable devices on the system
 ///   that can be added to an Ethernet Bond interface.
 ///
@@ -3323,24 +2497,15 @@ extern "C" fn objc2_ffi_sc_bond_interface_copy_available_member_interfaces(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacecopyavailablememberinterfaces(_:)
-pub fn sc_bond_interface_copy_available_member_interfaces(
-  prefs : SCPreferences,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_bond_interface_copy_available_member_interfaces", b"SCBondInterfaceCopyAvailableMemberInterfaces",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_bond_interface_copy_available_member_interfaces(prefs),
-  )
+pub fn sc_bond_interface_copy_available_member_interfaces(prefs : SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_bond_interface_copy_available_member_interfaces", b"SCBondInterfaceCopyAvailableMemberInterfaces")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_bond_interface_copy_available_member_interfaces(prefs))
 }
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_sc_bond_interface_create(
-  prefs : SCPreferences,
-) -> SCBondInterface = "objc2_SCBondInterfaceCreate"
+extern "C" fn objc2_ffi_sc_bond_interface_create(prefs : SCPreferences) -> SCBondInterface = "objc2_SCBondInterfaceCreate"
 
-///|
 /// Create a new SCBondInterface interface.
 ///
 /// Parameters:
@@ -3350,12 +2515,8 @@ extern "C" fn objc2_ffi_sc_bond_interface_create(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacecreate(_:)
-pub fn sc_bond_interface_create(
-  prefs : SCPreferences,
-) -> @Objc2Runtime.CFRetained[SCBondInterface]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_bond_interface_create", b"SCBondInterfaceCreate",
-  )
+pub fn sc_bond_interface_create(prefs : SCPreferences) -> @Objc2Runtime.CFRetained[SCBondInterface]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_bond_interface_create", b"SCBondInterfaceCreate")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_bond_interface_create(prefs))
 }
 
@@ -3373,11 +2534,8 @@ pub extern "C" fn sc_bond_interface_remove(bond : SCBondInterface) -> Bool = "ob
 
 ///|
 #borrow(bond)
-extern "C" fn objc2_ffi_sc_bond_interface_get_member_interfaces(
-  bond : SCBondInterface,
-) -> @CoreFoundation.CFArray = "objc2_SCBondInterfaceGetMemberInterfaces"
+extern "C" fn objc2_ffi_sc_bond_interface_get_member_interfaces(bond : SCBondInterface) -> @CoreFoundation.CFArray = "objc2_SCBondInterfaceGetMemberInterfaces"
 
-///|
 /// Returns the member interfaces for the specified Ethernet Bond interface.
 ///
 /// Parameters:
@@ -3386,12 +2544,8 @@ extern "C" fn objc2_ffi_sc_bond_interface_get_member_interfaces(
 /// Returns: The list of interfaces.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacegetmemberinterfaces(_:)
-pub fn sc_bond_interface_get_member_interfaces(
-  bond : SCBondInterface,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_bond_interface_get_member_interfaces", b"SCBondInterfaceGetMemberInterfaces",
-  )
+pub fn sc_bond_interface_get_member_interfaces(bond : SCBondInterface) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_bond_interface_get_member_interfaces", b"SCBondInterfaceGetMemberInterfaces")
   let objc2_r = objc2_ffi_sc_bond_interface_get_member_interfaces(bond)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3402,11 +2556,8 @@ pub fn sc_bond_interface_get_member_interfaces(
 
 ///|
 #borrow(bond)
-extern "C" fn objc2_ffi_sc_bond_interface_get_options(
-  bond : SCBondInterface,
-) -> @CoreFoundation.CFDictionary = "objc2_SCBondInterfaceGetOptions"
+extern "C" fn objc2_ffi_sc_bond_interface_get_options(bond : SCBondInterface) -> @CoreFoundation.CFDictionary = "objc2_SCBondInterfaceGetOptions"
 
-///|
 /// Returns the configuration settings associated with a Ethernet Bond interface.
 ///
 /// Parameters:
@@ -3416,12 +2567,8 @@ extern "C" fn objc2_ffi_sc_bond_interface_get_options(
 ///   NULL if no changes to the default configuration have been saved.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacegetoptions(_:)
-pub fn sc_bond_interface_get_options(
-  bond : SCBondInterface,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_bond_interface_get_options", b"SCBondInterfaceGetOptions",
-  )
+pub fn sc_bond_interface_get_options(bond : SCBondInterface) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_bond_interface_get_options", b"SCBondInterfaceGetOptions")
   let objc2_r = objc2_ffi_sc_bond_interface_get_options(bond)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3432,10 +2579,7 @@ pub fn sc_bond_interface_get_options(
 
 ///|
 #borrow(bond, members)
-extern "C" fn objc2_cfp_sc_bond_interface_set_member_interfaces(
-  bond : SCBondInterface,
-  members : @CoreFoundation.CFArray,
-) -> Bool = "objc2_SCBondInterfaceSetMemberInterfaces"
+extern "C" fn objc2_cfp_sc_bond_interface_set_member_interfaces(bond : SCBondInterface, members : @CoreFoundation.CFArray) -> Bool = "objc2_SCBondInterfaceSetMemberInterfaces"
 
 ///|
 /// Sets the member interfaces for the specified Ethernet Bond interface.
@@ -3447,20 +2591,14 @@ extern "C" fn objc2_cfp_sc_bond_interface_set_member_interfaces(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacesetmemberinterfaces(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] sc_bond_interface_set_member_interfaces(
-  bond : SCBondInterface,
-  members : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFArray] sc_bond_interface_set_member_interfaces(bond : SCBondInterface, members : S) -> Bool {
   let members = members.as_cfarray()
   objc2_cfp_sc_bond_interface_set_member_interfaces(bond, members)
 }
 
 ///|
 #borrow(bond, new_name)
-extern "C" fn objc2_cfp_sc_bond_interface_set_localized_display_name(
-  bond : SCBondInterface,
-  new_name : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCBondInterfaceSetLocalizedDisplayName"
+extern "C" fn objc2_cfp_sc_bond_interface_set_localized_display_name(bond : SCBondInterface, new_name : @CoreFoundation.CFString) -> Bool = "objc2_SCBondInterfaceSetLocalizedDisplayName"
 
 ///|
 /// Sets the localized display name for the specified Ethernet Bond interface.
@@ -3472,20 +2610,14 @@ extern "C" fn objc2_cfp_sc_bond_interface_set_localized_display_name(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacesetlocalizeddisplayname(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_bond_interface_set_localized_display_name(
-  bond : SCBondInterface,
-  new_name : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_bond_interface_set_localized_display_name(bond : SCBondInterface, new_name : S) -> Bool {
   let new_name = new_name.as_cfstring()
   objc2_cfp_sc_bond_interface_set_localized_display_name(bond, new_name)
 }
 
 ///|
 #borrow(bond, new_options)
-extern "C" fn objc2_cfp_sc_bond_interface_set_options(
-  bond : SCBondInterface,
-  new_options : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_SCBondInterfaceSetOptions"
+extern "C" fn objc2_cfp_sc_bond_interface_set_options(bond : SCBondInterface, new_options : @CoreFoundation.CFDictionary) -> Bool = "objc2_SCBondInterfaceSetOptions"
 
 ///|
 /// Sets the configuration settings for the specified Ethernet Bond interface.
@@ -3497,21 +2629,15 @@ extern "C" fn objc2_cfp_sc_bond_interface_set_options(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacesetoptions(_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] sc_bond_interface_set_options(
-  bond : SCBondInterface,
-  new_options : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFDictionary] sc_bond_interface_set_options(bond : SCBondInterface, new_options : S) -> Bool {
   let new_options = new_options.as_cfdictionary()
   objc2_cfp_sc_bond_interface_set_options(bond, new_options)
 }
 
 ///|
 #borrow(bond)
-extern "C" fn objc2_ffi_sc_bond_interface_copy_status(
-  bond : SCBondInterface,
-) -> SCBondStatus = "objc2_SCBondInterfaceCopyStatus"
+extern "C" fn objc2_ffi_sc_bond_interface_copy_status(bond : SCBondInterface) -> SCBondStatus = "objc2_SCBondInterfaceCopyStatus"
 
-///|
 /// Returns the status of the specified Ethernet Bond interface.
 ///
 /// Parameters:
@@ -3521,36 +2647,26 @@ extern "C" fn objc2_ffi_sc_bond_interface_copy_status(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacecopystatus(_:)
-pub fn sc_bond_interface_copy_status(
-  bond : SCBondInterface,
-) -> @Objc2Runtime.CFRetained[SCBondStatus]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_bond_interface_copy_status", b"SCBondInterfaceCopyStatus",
-  )
+pub fn sc_bond_interface_copy_status(bond : SCBondInterface) -> @Objc2Runtime.CFRetained[SCBondStatus]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_bond_interface_copy_status", b"SCBondInterfaceCopyStatus")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_bond_interface_copy_status(bond))
 }
 
 ///|
 extern "C" fn objc2_ffi_sc_bond_status_get_type_id() -> Int64 = "objc2_SCBondStatusGetTypeID"
 
-///|
 /// Returns the type identifier of all SCBondStatus instances.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondstatusgettypeid()
 pub fn sc_bond_status_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_bond_status_get_type_id", b"SCBondStatusGetTypeID",
-  )
-  objc2_ffi_sc_bond_status_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("sc_bond_status_get_type_id", b"SCBondStatusGetTypeID")
+  (objc2_ffi_sc_bond_status_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(bond_status)
-extern "C" fn objc2_ffi_sc_bond_status_get_member_interfaces(
-  bond_status : SCBondStatus,
-) -> @CoreFoundation.CFArray = "objc2_SCBondStatusGetMemberInterfaces"
+extern "C" fn objc2_ffi_sc_bond_status_get_member_interfaces(bond_status : SCBondStatus) -> @CoreFoundation.CFArray = "objc2_SCBondStatusGetMemberInterfaces"
 
-///|
 /// Returns the member interfaces that are represented with the
 ///   Ethernet Bond interface.
 ///
@@ -3560,12 +2676,8 @@ extern "C" fn objc2_ffi_sc_bond_status_get_member_interfaces(
 /// Returns: The list of interfaces.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondstatusgetmemberinterfaces(_:)
-pub fn sc_bond_status_get_member_interfaces(
-  bond_status : SCBondStatus,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_bond_status_get_member_interfaces", b"SCBondStatusGetMemberInterfaces",
-  )
+pub fn sc_bond_status_get_member_interfaces(bond_status : SCBondStatus) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_bond_status_get_member_interfaces", b"SCBondStatusGetMemberInterfaces")
   let objc2_r = objc2_ffi_sc_bond_status_get_member_interfaces(bond_status)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3576,12 +2688,8 @@ pub fn sc_bond_status_get_member_interfaces(
 
 ///|
 #borrow(bond_status, interface)
-extern "C" fn objc2_ffi_sc_bond_status_get_interface_status(
-  bond_status : SCBondStatus,
-  interface : SCNetworkInterface,
-) -> @CoreFoundation.CFDictionary = "objc2_SCBondStatusGetInterfaceStatus"
+extern "C" fn objc2_ffi_sc_bond_status_get_interface_status(bond_status : SCBondStatus, interface : SCNetworkInterface) -> @CoreFoundation.CFDictionary = "objc2_SCBondStatusGetInterfaceStatus"
 
-///|
 /// Returns the status of a specific member interface of an
 ///   Ethernet Bond or the status of the bond as a whole.
 ///
@@ -3597,20 +2705,13 @@ extern "C" fn objc2_ffi_sc_bond_status_get_interface_status(
 ///       then the bond should be operational.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondstatusgetinterfacestatus(_:_:)
-pub fn sc_bond_status_get_interface_status(
-  bond_status : SCBondStatus,
-  interface : SCNetworkInterface?,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_bond_status_get_interface_status", b"SCBondStatusGetInterfaceStatus",
-  )
+pub fn sc_bond_status_get_interface_status(bond_status : SCBondStatus, interface : SCNetworkInterface?) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_bond_status_get_interface_status", b"SCBondStatusGetInterfaceStatus")
   let objc2_interface_raw = match interface {
     Some(v) => v
     None => null_scnetworkinterface()
   }
-  let objc2_r = objc2_ffi_sc_bond_status_get_interface_status(
-    bond_status, objc2_interface_raw,
-  )
+  let objc2_r = objc2_ffi_sc_bond_status_get_interface_status(bond_status, objc2_interface_raw)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -3620,30 +2721,22 @@ pub fn sc_bond_status_get_interface_status(
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_scvlan_interface_copy_all(
-  prefs : SCPreferences,
-) -> @CoreFoundation.CFArray = "objc2_SCVLANInterfaceCopyAll"
+extern "C" fn objc2_ffi_scvlan_interface_copy_all(prefs : SCPreferences) -> @CoreFoundation.CFArray = "objc2_SCVLANInterfaceCopyAll"
 
-///|
 /// Returns all VLAN interfaces on the system.
 ///
 /// Returns: The list of VLAN interfaces on the system.
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacecopyall(_:)
-pub fn scvlan_interface_copy_all(
-  prefs : SCPreferences,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "scvlan_interface_copy_all", b"SCVLANInterfaceCopyAll",
-  )
+pub fn scvlan_interface_copy_all(prefs : SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("scvlan_interface_copy_all", b"SCVLANInterfaceCopyAll")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_scvlan_interface_copy_all(prefs))
 }
 
 ///|
 extern "C" fn objc2_ffi_scvlan_interface_copy_available_physical_interfaces() -> @CoreFoundation.CFArray = "objc2_SCVLANInterfaceCopyAvailablePhysicalInterfaces"
 
-///|
 /// Returns the network capable devices on the system
 ///   that can be associated with a VLAN interface.
 ///
@@ -3651,26 +2744,15 @@ extern "C" fn objc2_ffi_scvlan_interface_copy_available_physical_interfaces() ->
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacecopyavailablephysicalinterfaces()
-pub fn scvlan_interface_copy_available_physical_interfaces() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFArray,
-]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "scvlan_interface_copy_available_physical_interfaces", b"SCVLANInterfaceCopyAvailablePhysicalInterfaces",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_scvlan_interface_copy_available_physical_interfaces(),
-  )
+pub fn scvlan_interface_copy_available_physical_interfaces() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("scvlan_interface_copy_available_physical_interfaces", b"SCVLANInterfaceCopyAvailablePhysicalInterfaces")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_scvlan_interface_copy_available_physical_interfaces())
 }
 
 ///|
 #borrow(prefs, physical, tag)
-extern "C" fn objc2_ffi_scvlan_interface_create(
-  prefs : SCPreferences,
-  physical : SCNetworkInterface,
-  tag : @CoreFoundation.CFNumber,
-) -> SCVLANInterface = "objc2_SCVLANInterfaceCreate"
+extern "C" fn objc2_ffi_scvlan_interface_create(prefs : SCPreferences, physical : SCNetworkInterface, tag : @CoreFoundation.CFNumber) -> SCVLANInterface = "objc2_SCVLANInterfaceCreate"
 
-///|
 /// Create a new SCVLANInterface interface.
 ///
 /// Parameters:
@@ -3684,17 +2766,9 @@ extern "C" fn objc2_ffi_scvlan_interface_create(
 /// Note: the tag must be in the range (1 <= tag <= 4094)
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacecreate(_:_:_:)
-pub fn scvlan_interface_create(
-  prefs : SCPreferences,
-  physical : SCNetworkInterface,
-  tag : @CoreFoundation.CFNumber,
-) -> @Objc2Runtime.CFRetained[SCVLANInterface]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "scvlan_interface_create", b"SCVLANInterfaceCreate",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_scvlan_interface_create(prefs, physical, tag),
-  )
+pub fn scvlan_interface_create(prefs : SCPreferences, physical : SCNetworkInterface, tag : @CoreFoundation.CFNumber) -> @Objc2Runtime.CFRetained[SCVLANInterface]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("scvlan_interface_create", b"SCVLANInterfaceCreate")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_scvlan_interface_create(prefs, physical, tag))
 }
 
 ///|
@@ -3719,17 +2793,12 @@ pub extern "C" fn scvlan_interface_remove(vlan : SCVLANInterface) -> Bool = "obj
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacegetphysicalinterface(_:)
 #borrow(vlan)
-pub extern "C" fn scvlan_interface_get_physical_interface(
-  vlan : SCVLANInterface,
-) -> SCNetworkInterface = "objc2_SCVLANInterfaceGetPhysicalInterface"
+pub extern "C" fn scvlan_interface_get_physical_interface(vlan : SCVLANInterface) -> SCNetworkInterface = "objc2_SCVLANInterfaceGetPhysicalInterface"
 
 ///|
 #borrow(vlan)
-extern "C" fn objc2_ffi_scvlan_interface_get_tag(
-  vlan : SCVLANInterface,
-) -> @CoreFoundation.CFNumber = "objc2_SCVLANInterfaceGetTag"
+extern "C" fn objc2_ffi_scvlan_interface_get_tag(vlan : SCVLANInterface) -> @CoreFoundation.CFNumber = "objc2_SCVLANInterfaceGetTag"
 
-///|
 /// Returns the tag for the specified VLAN interface.
 ///
 /// Parameters:
@@ -3738,12 +2807,8 @@ extern "C" fn objc2_ffi_scvlan_interface_get_tag(
 /// Returns: The tag.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacegettag(_:)
-pub fn scvlan_interface_get_tag(
-  vlan : SCVLANInterface,
-) -> @CoreFoundation.CFNumber? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "scvlan_interface_get_tag", b"SCVLANInterfaceGetTag",
-  )
+pub fn scvlan_interface_get_tag(vlan : SCVLANInterface) -> @CoreFoundation.CFNumber? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("scvlan_interface_get_tag", b"SCVLANInterfaceGetTag")
   let objc2_r = objc2_ffi_scvlan_interface_get_tag(vlan)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3754,11 +2819,8 @@ pub fn scvlan_interface_get_tag(
 
 ///|
 #borrow(vlan)
-extern "C" fn objc2_ffi_scvlan_interface_get_options(
-  vlan : SCVLANInterface,
-) -> @CoreFoundation.CFDictionary = "objc2_SCVLANInterfaceGetOptions"
+extern "C" fn objc2_ffi_scvlan_interface_get_options(vlan : SCVLANInterface) -> @CoreFoundation.CFDictionary = "objc2_SCVLANInterfaceGetOptions"
 
-///|
 /// Returns the configuration settings associated with the VLAN interface.
 ///
 /// Parameters:
@@ -3768,12 +2830,8 @@ extern "C" fn objc2_ffi_scvlan_interface_get_options(
 ///   NULL if no changes to the default configuration have been saved.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacegetoptions(_:)
-pub fn scvlan_interface_get_options(
-  vlan : SCVLANInterface,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "scvlan_interface_get_options", b"SCVLANInterfaceGetOptions",
-  )
+pub fn scvlan_interface_get_options(vlan : SCVLANInterface) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("scvlan_interface_get_options", b"SCVLANInterfaceGetOptions")
   let objc2_r = objc2_ffi_scvlan_interface_get_options(vlan)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3796,18 +2854,11 @@ pub fn scvlan_interface_get_options(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacesetphysicalinterfaceandtag(_:_:_:)
 #borrow(vlan, physical, tag)
-pub extern "C" fn scvlan_interface_set_physical_interface_and_tag(
-  vlan : SCVLANInterface,
-  physical : SCNetworkInterface,
-  tag : @CoreFoundation.CFNumber,
-) -> Bool = "objc2_SCVLANInterfaceSetPhysicalInterfaceAndTag"
+pub extern "C" fn scvlan_interface_set_physical_interface_and_tag(vlan : SCVLANInterface, physical : SCNetworkInterface, tag : @CoreFoundation.CFNumber) -> Bool = "objc2_SCVLANInterfaceSetPhysicalInterfaceAndTag"
 
 ///|
 #borrow(vlan, new_name)
-extern "C" fn objc2_cfp_scvlan_interface_set_localized_display_name(
-  vlan : SCVLANInterface,
-  new_name : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCVLANInterfaceSetLocalizedDisplayName"
+extern "C" fn objc2_cfp_scvlan_interface_set_localized_display_name(vlan : SCVLANInterface, new_name : @CoreFoundation.CFString) -> Bool = "objc2_SCVLANInterfaceSetLocalizedDisplayName"
 
 ///|
 /// Sets the localized display name for the specified VLAN interface.
@@ -3819,20 +2870,14 @@ extern "C" fn objc2_cfp_scvlan_interface_set_localized_display_name(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacesetlocalizeddisplayname(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] scvlan_interface_set_localized_display_name(
-  vlan : SCVLANInterface,
-  new_name : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] scvlan_interface_set_localized_display_name(vlan : SCVLANInterface, new_name : S) -> Bool {
   let new_name = new_name.as_cfstring()
   objc2_cfp_scvlan_interface_set_localized_display_name(vlan, new_name)
 }
 
 ///|
 #borrow(vlan, new_options)
-extern "C" fn objc2_cfp_scvlan_interface_set_options(
-  vlan : SCVLANInterface,
-  new_options : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_SCVLANInterfaceSetOptions"
+extern "C" fn objc2_cfp_scvlan_interface_set_options(vlan : SCVLANInterface, new_options : @CoreFoundation.CFDictionary) -> Bool = "objc2_SCVLANInterfaceSetOptions"
 
 ///|
 /// Sets the configuration settings for the specified VLAN interface.
@@ -3844,10 +2889,7 @@ extern "C" fn objc2_cfp_scvlan_interface_set_options(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacesetoptions(_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] scvlan_interface_set_options(
-  vlan : SCVLANInterface,
-  new_options : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFDictionary] scvlan_interface_set_options(vlan : SCVLANInterface, new_options : S) -> Bool {
   let new_options = new_options.as_cfdictionary()
   objc2_cfp_scvlan_interface_set_options(vlan, new_options)
 }
@@ -3855,24 +2897,18 @@ pub fn[S : @CoreFoundation.AsCFDictionary] scvlan_interface_set_options(
 ///|
 extern "C" fn objc2_ffi_sc_network_protocol_get_type_id() -> Int64 = "objc2_SCNetworkProtocolGetTypeID"
 
-///|
 /// Returns the type identifier of all SCNetworkProtocol instances.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkprotocolgettypeid()
 pub fn sc_network_protocol_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_protocol_get_type_id", b"SCNetworkProtocolGetTypeID",
-  )
-  objc2_ffi_sc_network_protocol_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("sc_network_protocol_get_type_id", b"SCNetworkProtocolGetTypeID")
+  (objc2_ffi_sc_network_protocol_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(protocol)
-extern "C" fn objc2_ffi_sc_network_protocol_get_configuration(
-  protocol : SCNetworkProtocol,
-) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkProtocolGetConfiguration"
+extern "C" fn objc2_ffi_sc_network_protocol_get_configuration(protocol : SCNetworkProtocol) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkProtocolGetConfiguration"
 
-///|
 /// Returns the configuration settings associated with the protocol.
 ///
 /// Parameters:
@@ -3883,12 +2919,8 @@ extern "C" fn objc2_ffi_sc_network_protocol_get_configuration(
 ///   or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkprotocolgetconfiguration(_:)
-pub fn sc_network_protocol_get_configuration(
-  protocol : SCNetworkProtocol,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_protocol_get_configuration", b"SCNetworkProtocolGetConfiguration",
-  )
+pub fn sc_network_protocol_get_configuration(protocol : SCNetworkProtocol) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_protocol_get_configuration", b"SCNetworkProtocolGetConfiguration")
   let objc2_r = objc2_ffi_sc_network_protocol_get_configuration(protocol)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3907,17 +2939,12 @@ pub fn sc_network_protocol_get_configuration(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkprotocolgetenabled(_:)
 #borrow(protocol)
-pub extern "C" fn sc_network_protocol_get_enabled(
-  protocol : SCNetworkProtocol,
-) -> Bool = "objc2_SCNetworkProtocolGetEnabled"
+pub extern "C" fn sc_network_protocol_get_enabled(protocol : SCNetworkProtocol) -> Bool = "objc2_SCNetworkProtocolGetEnabled"
 
 ///|
 #borrow(protocol)
-extern "C" fn objc2_ffi_sc_network_protocol_get_protocol_type(
-  protocol : SCNetworkProtocol,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkProtocolGetProtocolType"
+extern "C" fn objc2_ffi_sc_network_protocol_get_protocol_type(protocol : SCNetworkProtocol) -> @CoreFoundation.CFString = "objc2_SCNetworkProtocolGetProtocolType"
 
-///|
 /// Returns the associated network protocol type.
 ///
 /// Parameters:
@@ -3926,12 +2953,8 @@ extern "C" fn objc2_ffi_sc_network_protocol_get_protocol_type(
 /// Returns: The protocol type.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkprotocolgetprotocoltype(_:)
-pub fn sc_network_protocol_get_protocol_type(
-  protocol : SCNetworkProtocol,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_protocol_get_protocol_type", b"SCNetworkProtocolGetProtocolType",
-  )
+pub fn sc_network_protocol_get_protocol_type(protocol : SCNetworkProtocol) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_protocol_get_protocol_type", b"SCNetworkProtocolGetProtocolType")
   let objc2_r = objc2_ffi_sc_network_protocol_get_protocol_type(protocol)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3942,12 +2965,8 @@ pub fn sc_network_protocol_get_protocol_type(
 
 ///|
 #borrow(protocol, config)
-extern "C" fn objc2_ffi_sc_network_protocol_set_configuration(
-  protocol : SCNetworkProtocol,
-  config : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_SCNetworkProtocolSetConfiguration"
+extern "C" fn objc2_ffi_sc_network_protocol_set_configuration(protocol : SCNetworkProtocol, config : @CoreFoundation.CFDictionary) -> Bool = "objc2_SCNetworkProtocolSetConfiguration"
 
-///|
 /// Stores the configuration settings for the protocol.
 ///
 /// Parameters:
@@ -3957,13 +2976,8 @@ extern "C" fn objc2_ffi_sc_network_protocol_set_configuration(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkprotocolsetconfiguration(_:_:)
-pub fn sc_network_protocol_set_configuration(
-  protocol : SCNetworkProtocol,
-  config : @CoreFoundation.CFDictionary?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_protocol_set_configuration", b"SCNetworkProtocolSetConfiguration",
-  )
+pub fn sc_network_protocol_set_configuration(protocol : SCNetworkProtocol, config : @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_protocol_set_configuration", b"SCNetworkProtocolSetConfiguration")
   let objc2_config_raw = match config {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -3982,31 +2996,22 @@ pub fn sc_network_protocol_set_configuration(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkprotocolsetenabled(_:_:)
 #borrow(protocol)
-pub extern "C" fn sc_network_protocol_set_enabled(
-  protocol : SCNetworkProtocol,
-  enabled : Bool,
-) -> Bool = "objc2_SCNetworkProtocolSetEnabled"
+pub extern "C" fn sc_network_protocol_set_enabled(protocol : SCNetworkProtocol, enabled : Bool) -> Bool = "objc2_SCNetworkProtocolSetEnabled"
 
 ///|
 extern "C" fn objc2_ffi_sc_network_service_get_type_id() -> Int64 = "objc2_SCNetworkServiceGetTypeID"
 
-///|
 /// Returns the type identifier of all SCNetworkService instances.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicegettypeid()
 pub fn sc_network_service_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_service_get_type_id", b"SCNetworkServiceGetTypeID",
-  )
-  objc2_ffi_sc_network_service_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("sc_network_service_get_type_id", b"SCNetworkServiceGetTypeID")
+  (objc2_ffi_sc_network_service_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(service, protocol_type)
-extern "C" fn objc2_cfp_sc_network_service_add_protocol_type(
-  service : SCNetworkService,
-  protocol_type : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCNetworkServiceAddProtocolType"
+extern "C" fn objc2_cfp_sc_network_service_add_protocol_type(service : SCNetworkService, protocol_type : @CoreFoundation.CFString) -> Bool = "objc2_SCNetworkServiceAddProtocolType"
 
 ///|
 /// Adds a network protocol of the specified type to the
@@ -4022,21 +3027,15 @@ extern "C" fn objc2_cfp_sc_network_service_add_protocol_type(
 ///   protocol was already present or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkserviceaddprotocoltype(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_service_add_protocol_type(
-  service : SCNetworkService,
-  protocol_type : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_service_add_protocol_type(service : SCNetworkService, protocol_type : S) -> Bool {
   let protocol_type = protocol_type.as_cfstring()
   objc2_cfp_sc_network_service_add_protocol_type(service, protocol_type)
 }
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_sc_network_service_copy_all(
-  prefs : SCPreferences,
-) -> @CoreFoundation.CFArray = "objc2_SCNetworkServiceCopyAll"
+extern "C" fn objc2_ffi_sc_network_service_copy_all(prefs : SCPreferences) -> @CoreFoundation.CFArray = "objc2_SCNetworkServiceCopyAll"
 
-///|
 /// Returns all available network services for the specified preferences.
 ///
 /// Parameters:
@@ -4046,22 +3045,15 @@ extern "C" fn objc2_ffi_sc_network_service_copy_all(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicecopyall(_:)
-pub fn sc_network_service_copy_all(
-  prefs : SCPreferences,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_service_copy_all", b"SCNetworkServiceCopyAll",
-  )
+pub fn sc_network_service_copy_all(prefs : SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_service_copy_all", b"SCNetworkServiceCopyAll")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_service_copy_all(prefs))
 }
 
 ///|
 #borrow(service)
-extern "C" fn objc2_ffi_sc_network_service_copy_protocols(
-  service : SCNetworkService,
-) -> @CoreFoundation.CFArray = "objc2_SCNetworkServiceCopyProtocols"
+extern "C" fn objc2_ffi_sc_network_service_copy_protocols(service : SCNetworkService) -> @CoreFoundation.CFArray = "objc2_SCNetworkServiceCopyProtocols"
 
-///|
 /// Returns all network protocols associated with the service.
 ///
 /// Parameters:
@@ -4071,25 +3063,15 @@ extern "C" fn objc2_ffi_sc_network_service_copy_protocols(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicecopyprotocols(_:)
-pub fn sc_network_service_copy_protocols(
-  service : SCNetworkService,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_service_copy_protocols", b"SCNetworkServiceCopyProtocols",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_service_copy_protocols(service),
-  )
+pub fn sc_network_service_copy_protocols(service : SCNetworkService) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_service_copy_protocols", b"SCNetworkServiceCopyProtocols")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_service_copy_protocols(service))
 }
 
 ///|
 #borrow(prefs, interface)
-extern "C" fn objc2_ffi_sc_network_service_create(
-  prefs : SCPreferences,
-  interface : SCNetworkInterface,
-) -> SCNetworkService = "objc2_SCNetworkServiceCreate"
+extern "C" fn objc2_ffi_sc_network_service_create(prefs : SCPreferences, interface : SCNetworkInterface) -> SCNetworkService = "objc2_SCNetworkServiceCreate"
 
-///|
 /// Create a new network service for the specified interface in the
 ///   configuration.
 ///
@@ -4100,26 +3082,15 @@ extern "C" fn objc2_ffi_sc_network_service_create(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicecreate(_:_:)
-pub fn sc_network_service_create(
-  prefs : SCPreferences,
-  interface : SCNetworkInterface,
-) -> @Objc2Runtime.CFRetained[SCNetworkService]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_service_create", b"SCNetworkServiceCreate",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_service_create(prefs, interface),
-  )
+pub fn sc_network_service_create(prefs : SCPreferences, interface : SCNetworkInterface) -> @Objc2Runtime.CFRetained[SCNetworkService]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_service_create", b"SCNetworkServiceCreate")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_service_create(prefs, interface))
 }
 
 ///|
 #borrow(prefs, service_id)
-extern "C" fn objc2_ffi_sc_network_service_copy(
-  prefs : SCPreferences,
-  service_id : @CoreFoundation.CFString,
-) -> SCNetworkService = "objc2_SCNetworkServiceCopy"
+extern "C" fn objc2_ffi_sc_network_service_copy(prefs : SCPreferences, service_id : @CoreFoundation.CFString) -> SCNetworkService = "objc2_SCNetworkServiceCopy"
 
-///|
 /// Returns the network service with the specified identifier.
 ///
 /// Parameters:
@@ -4132,17 +3103,10 @@ extern "C" fn objc2_ffi_sc_network_service_copy(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicecopy(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_service_copy(
-  prefs : SCPreferences,
-  service_id : S,
-) -> @Objc2Runtime.CFRetained[SCNetworkService]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_service_copy(prefs : SCPreferences, service_id : S) -> @Objc2Runtime.CFRetained[SCNetworkService]? raise @Objc2Runtime.CocoaError {
   let service_id = service_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_network_service_copy", b"SCNetworkServiceCopy",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_service_copy(prefs, service_id),
-  )
+  @Objc2Runtime.require_symbol("sc_network_service_copy", b"SCNetworkServiceCopy")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_service_copy(prefs, service_id))
 }
 
 ///|
@@ -4158,9 +3122,7 @@ pub fn[S : @CoreFoundation.AsCFString] sc_network_service_copy(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkserviceestablishdefaultconfiguration(_:)
 #borrow(service)
-pub extern "C" fn sc_network_service_establish_default_configuration(
-  service : SCNetworkService,
-) -> Bool = "objc2_SCNetworkServiceEstablishDefaultConfiguration"
+pub extern "C" fn sc_network_service_establish_default_configuration(service : SCNetworkService) -> Bool = "objc2_SCNetworkServiceEstablishDefaultConfiguration"
 
 ///|
 /// Returns whether this service has been enabled.
@@ -4172,9 +3134,7 @@ pub extern "C" fn sc_network_service_establish_default_configuration(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicegetenabled(_:)
 #borrow(service)
-pub extern "C" fn sc_network_service_get_enabled(
-  service : SCNetworkService,
-) -> Bool = "objc2_SCNetworkServiceGetEnabled"
+pub extern "C" fn sc_network_service_get_enabled(service : SCNetworkService) -> Bool = "objc2_SCNetworkServiceGetEnabled"
 
 ///|
 /// Returns the network interface associated with the service.
@@ -4187,17 +3147,12 @@ pub extern "C" fn sc_network_service_get_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicegetinterface(_:)
 #borrow(service)
-pub extern "C" fn sc_network_service_get_interface(
-  service : SCNetworkService,
-) -> SCNetworkInterface = "objc2_SCNetworkServiceGetInterface"
+pub extern "C" fn sc_network_service_get_interface(service : SCNetworkService) -> SCNetworkInterface = "objc2_SCNetworkServiceGetInterface"
 
 ///|
 #borrow(service)
-extern "C" fn objc2_ffi_sc_network_service_get_name(
-  service : SCNetworkService,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkServiceGetName"
+extern "C" fn objc2_ffi_sc_network_service_get_name(service : SCNetworkService) -> @CoreFoundation.CFString = "objc2_SCNetworkServiceGetName"
 
-///|
 /// Returns the [user specified] name associated with the service.
 ///
 /// Parameters:
@@ -4206,12 +3161,8 @@ extern "C" fn objc2_ffi_sc_network_service_get_name(
 /// Returns: The [user specified] name.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicegetname(_:)
-pub fn sc_network_service_get_name(
-  service : SCNetworkService,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_service_get_name", b"SCNetworkServiceGetName",
-  )
+pub fn sc_network_service_get_name(service : SCNetworkService) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_service_get_name", b"SCNetworkServiceGetName")
   let objc2_r = objc2_ffi_sc_network_service_get_name(service)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -4222,12 +3173,8 @@ pub fn sc_network_service_get_name(
 
 ///|
 #borrow(service, protocol_type)
-extern "C" fn objc2_ffi_sc_network_service_copy_protocol(
-  service : SCNetworkService,
-  protocol_type : @CoreFoundation.CFString,
-) -> SCNetworkProtocol = "objc2_SCNetworkServiceCopyProtocol"
+extern "C" fn objc2_ffi_sc_network_service_copy_protocol(service : SCNetworkService, protocol_type : @CoreFoundation.CFString) -> SCNetworkProtocol = "objc2_SCNetworkServiceCopyProtocol"
 
-///|
 /// Returns the network protocol of the specified type for
 ///   the service.
 ///
@@ -4239,26 +3186,16 @@ extern "C" fn objc2_ffi_sc_network_service_copy_protocol(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicecopyprotocol(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_service_copy_protocol(
-  service : SCNetworkService,
-  protocol_type : S,
-) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_service_copy_protocol(service : SCNetworkService, protocol_type : S) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? raise @Objc2Runtime.CocoaError {
   let protocol_type = protocol_type.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_network_service_copy_protocol", b"SCNetworkServiceCopyProtocol",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_service_copy_protocol(service, protocol_type),
-  )
+  @Objc2Runtime.require_symbol("sc_network_service_copy_protocol", b"SCNetworkServiceCopyProtocol")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_service_copy_protocol(service, protocol_type))
 }
 
 ///|
 #borrow(service)
-extern "C" fn objc2_ffi_sc_network_service_get_service_id(
-  service : SCNetworkService,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkServiceGetServiceID"
+extern "C" fn objc2_ffi_sc_network_service_get_service_id(service : SCNetworkService) -> @CoreFoundation.CFString = "objc2_SCNetworkServiceGetServiceID"
 
-///|
 /// Returns the identifier for the service.
 ///
 /// Parameters:
@@ -4267,12 +3204,8 @@ extern "C" fn objc2_ffi_sc_network_service_get_service_id(
 /// Returns: The service identifier.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicegetserviceid(_:)
-pub fn sc_network_service_get_service_id(
-  service : SCNetworkService,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_service_get_service_id", b"SCNetworkServiceGetServiceID",
-  )
+pub fn sc_network_service_get_service_id(service : SCNetworkService) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_service_get_service_id", b"SCNetworkServiceGetServiceID")
   let objc2_r = objc2_ffi_sc_network_service_get_service_id(service)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -4295,10 +3228,7 @@ pub extern "C" fn sc_network_service_remove(service : SCNetworkService) -> Bool 
 
 ///|
 #borrow(service, protocol_type)
-extern "C" fn objc2_cfp_sc_network_service_remove_protocol_type(
-  service : SCNetworkService,
-  protocol_type : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCNetworkServiceRemoveProtocolType"
+extern "C" fn objc2_cfp_sc_network_service_remove_protocol_type(service : SCNetworkService, protocol_type : @CoreFoundation.CFString) -> Bool = "objc2_SCNetworkServiceRemoveProtocolType"
 
 ///|
 /// Removes the network protocol of the specified type from the service.
@@ -4311,10 +3241,7 @@ extern "C" fn objc2_cfp_sc_network_service_remove_protocol_type(
 ///   protocol was not configured or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkserviceremoveprotocoltype(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_service_remove_protocol_type(
-  service : SCNetworkService,
-  protocol_type : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_service_remove_protocol_type(service : SCNetworkService, protocol_type : S) -> Bool {
   let protocol_type = protocol_type.as_cfstring()
   objc2_cfp_sc_network_service_remove_protocol_type(service, protocol_type)
 }
@@ -4330,19 +3257,12 @@ pub fn[S : @CoreFoundation.AsCFString] sc_network_service_remove_protocol_type(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicesetenabled(_:_:)
 #borrow(service)
-pub extern "C" fn sc_network_service_set_enabled(
-  service : SCNetworkService,
-  enabled : Bool,
-) -> Bool = "objc2_SCNetworkServiceSetEnabled"
+pub extern "C" fn sc_network_service_set_enabled(service : SCNetworkService, enabled : Bool) -> Bool = "objc2_SCNetworkServiceSetEnabled"
 
 ///|
 #borrow(service, name)
-extern "C" fn objc2_ffi_sc_network_service_set_name(
-  service : SCNetworkService,
-  name : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCNetworkServiceSetName"
+extern "C" fn objc2_ffi_sc_network_service_set_name(service : SCNetworkService, name : @CoreFoundation.CFString) -> Bool = "objc2_SCNetworkServiceSetName"
 
-///|
 /// Stores the [user specified] name for the service.
 ///
 /// Parameters:
@@ -4357,13 +3277,8 @@ extern "C" fn objc2_ffi_sc_network_service_set_name(
 /// same string.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicesetname(_:_:)
-pub fn sc_network_service_set_name(
-  service : SCNetworkService,
-  name : @CoreFoundation.CFString?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_service_set_name", b"SCNetworkServiceSetName",
-  )
+pub fn sc_network_service_set_name(service : SCNetworkService, name : @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_service_set_name", b"SCNetworkServiceSetName")
   let objc2_name_raw = match name {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
@@ -4374,15 +3289,12 @@ pub fn sc_network_service_set_name(
 ///|
 extern "C" fn objc2_ffi_sc_network_set_get_type_id() -> Int64 = "objc2_SCNetworkSetGetTypeID"
 
-///|
 /// Returns the type identifier of all SCNetworkSet instances.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetgettypeid()
 pub fn sc_network_set_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_set_get_type_id", b"SCNetworkSetGetTypeID",
-  )
-  objc2_ffi_sc_network_set_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("sc_network_set_get_type_id", b"SCNetworkSetGetTypeID")
+  (objc2_ffi_sc_network_set_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
@@ -4402,10 +3314,7 @@ pub fn sc_network_set_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetaddservice(_:_:)
 #borrow(set, service)
-pub extern "C" fn sc_network_set_add_service(
-  set : SCNetworkSet,
-  service : SCNetworkService,
-) -> Bool = "objc2_SCNetworkSetAddService"
+pub extern "C" fn sc_network_set_add_service(set : SCNetworkSet, service : SCNetworkService) -> Bool = "objc2_SCNetworkSetAddService"
 
 ///|
 /// Checks if an interface is represented by at least one
@@ -4419,18 +3328,12 @@ pub extern "C" fn sc_network_set_add_service(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetcontainsinterface(_:_:)
 #borrow(set, interface)
-pub extern "C" fn sc_network_set_contains_interface(
-  set : SCNetworkSet,
-  interface : SCNetworkInterface,
-) -> Bool = "objc2_SCNetworkSetContainsInterface"
+pub extern "C" fn sc_network_set_contains_interface(set : SCNetworkSet, interface : SCNetworkInterface) -> Bool = "objc2_SCNetworkSetContainsInterface"
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_sc_network_set_copy_all(
-  prefs : SCPreferences,
-) -> @CoreFoundation.CFArray = "objc2_SCNetworkSetCopyAll"
+extern "C" fn objc2_ffi_sc_network_set_copy_all(prefs : SCPreferences) -> @CoreFoundation.CFArray = "objc2_SCNetworkSetCopyAll"
 
-///|
 /// Returns all available sets for the specified preferences.
 ///
 /// Parameters:
@@ -4440,22 +3343,15 @@ extern "C" fn objc2_ffi_sc_network_set_copy_all(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetcopyall(_:)
-pub fn sc_network_set_copy_all(
-  prefs : SCPreferences,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_set_copy_all", b"SCNetworkSetCopyAll",
-  )
+pub fn sc_network_set_copy_all(prefs : SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_set_copy_all", b"SCNetworkSetCopyAll")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_set_copy_all(prefs))
 }
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_sc_network_set_copy_current(
-  prefs : SCPreferences,
-) -> SCNetworkSet = "objc2_SCNetworkSetCopyCurrent"
+extern "C" fn objc2_ffi_sc_network_set_copy_current(prefs : SCPreferences) -> SCNetworkSet = "objc2_SCNetworkSetCopyCurrent"
 
-///|
 /// Returns the "current" set.
 ///
 /// Parameters:
@@ -4464,22 +3360,15 @@ extern "C" fn objc2_ffi_sc_network_set_copy_current(
 /// Returns: The current set; NULL if no current set has been defined.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetcopycurrent(_:)
-pub fn sc_network_set_copy_current(
-  prefs : SCPreferences,
-) -> @Objc2Runtime.CFRetained[SCNetworkSet]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_set_copy_current", b"SCNetworkSetCopyCurrent",
-  )
+pub fn sc_network_set_copy_current(prefs : SCPreferences) -> @Objc2Runtime.CFRetained[SCNetworkSet]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_set_copy_current", b"SCNetworkSetCopyCurrent")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_set_copy_current(prefs))
 }
 
 ///|
 #borrow(set)
-extern "C" fn objc2_ffi_sc_network_set_copy_services(
-  set : SCNetworkSet,
-) -> @CoreFoundation.CFArray = "objc2_SCNetworkSetCopyServices"
+extern "C" fn objc2_ffi_sc_network_set_copy_services(set : SCNetworkSet) -> @CoreFoundation.CFArray = "objc2_SCNetworkSetCopyServices"
 
-///|
 /// Returns all network services associated with the set.
 ///
 /// Parameters:
@@ -4489,22 +3378,15 @@ extern "C" fn objc2_ffi_sc_network_set_copy_services(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetcopyservices(_:)
-pub fn sc_network_set_copy_services(
-  set : SCNetworkSet,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_set_copy_services", b"SCNetworkSetCopyServices",
-  )
+pub fn sc_network_set_copy_services(set : SCNetworkSet) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_set_copy_services", b"SCNetworkSetCopyServices")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_set_copy_services(set))
 }
 
 ///|
 #borrow(prefs)
-extern "C" fn objc2_ffi_sc_network_set_create(
-  prefs : SCPreferences,
-) -> SCNetworkSet = "objc2_SCNetworkSetCreate"
+extern "C" fn objc2_ffi_sc_network_set_create(prefs : SCPreferences) -> SCNetworkSet = "objc2_SCNetworkSetCreate"
 
-///|
 /// Create a new set in the configuration.
 ///
 /// Parameters:
@@ -4514,21 +3396,15 @@ extern "C" fn objc2_ffi_sc_network_set_create(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetcreate(_:)
-pub fn sc_network_set_create(
-  prefs : SCPreferences,
-) -> @Objc2Runtime.CFRetained[SCNetworkSet]? raise @Objc2Runtime.CocoaError {
+pub fn sc_network_set_create(prefs : SCPreferences) -> @Objc2Runtime.CFRetained[SCNetworkSet]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sc_network_set_create", b"SCNetworkSetCreate")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_set_create(prefs))
 }
 
 ///|
 #borrow(prefs, set_id)
-extern "C" fn objc2_ffi_sc_network_set_copy(
-  prefs : SCPreferences,
-  set_id : @CoreFoundation.CFString,
-) -> SCNetworkSet = "objc2_SCNetworkSetCopy"
+extern "C" fn objc2_ffi_sc_network_set_copy(prefs : SCPreferences, set_id : @CoreFoundation.CFString) -> SCNetworkSet = "objc2_SCNetworkSetCopy"
 
-///|
 /// Returns the set with the specified identifier.
 ///
 /// Parameters:
@@ -4541,10 +3417,7 @@ extern "C" fn objc2_ffi_sc_network_set_copy(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetcopy(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_set_copy(
-  prefs : SCPreferences,
-  set_id : S,
-) -> @Objc2Runtime.CFRetained[SCNetworkSet]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_set_copy(prefs : SCPreferences, set_id : S) -> @Objc2Runtime.CFRetained[SCNetworkSet]? raise @Objc2Runtime.CocoaError {
   let set_id = set_id.as_cfstring()
   @Objc2Runtime.require_symbol("sc_network_set_copy", b"SCNetworkSetCopy")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_set_copy(prefs, set_id))
@@ -4552,11 +3425,8 @@ pub fn[S : @CoreFoundation.AsCFString] sc_network_set_copy(
 
 ///|
 #borrow(set)
-extern "C" fn objc2_ffi_sc_network_set_get_name(
-  set : SCNetworkSet,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkSetGetName"
+extern "C" fn objc2_ffi_sc_network_set_get_name(set : SCNetworkSet) -> @CoreFoundation.CFString = "objc2_SCNetworkSetGetName"
 
-///|
 /// Returns the [user specified] name associated with the set.
 ///
 /// Parameters:
@@ -4565,12 +3435,8 @@ extern "C" fn objc2_ffi_sc_network_set_get_name(
 /// Returns: The [user specified] name.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetgetname(_:)
-pub fn sc_network_set_get_name(
-  set : SCNetworkSet,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_set_get_name", b"SCNetworkSetGetName",
-  )
+pub fn sc_network_set_get_name(set : SCNetworkSet) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_set_get_name", b"SCNetworkSetGetName")
   let objc2_r = objc2_ffi_sc_network_set_get_name(set)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -4581,11 +3447,8 @@ pub fn sc_network_set_get_name(
 
 ///|
 #borrow(set)
-extern "C" fn objc2_ffi_sc_network_set_get_set_id(
-  set : SCNetworkSet,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkSetGetSetID"
+extern "C" fn objc2_ffi_sc_network_set_get_set_id(set : SCNetworkSet) -> @CoreFoundation.CFString = "objc2_SCNetworkSetGetSetID"
 
-///|
 /// Returns the identifier for the set.
 ///
 /// Parameters:
@@ -4594,12 +3457,8 @@ extern "C" fn objc2_ffi_sc_network_set_get_set_id(
 /// Returns: The set identifier.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetgetsetid(_:)
-pub fn sc_network_set_get_set_id(
-  set : SCNetworkSet,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_set_get_set_id", b"SCNetworkSetGetSetID",
-  )
+pub fn sc_network_set_get_set_id(set : SCNetworkSet) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_set_get_set_id", b"SCNetworkSetGetSetID")
   let objc2_r = objc2_ffi_sc_network_set_get_set_id(set)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -4610,11 +3469,8 @@ pub fn sc_network_set_get_set_id(
 
 ///|
 #borrow(set)
-extern "C" fn objc2_ffi_sc_network_set_get_service_order(
-  set : SCNetworkSet,
-) -> @CoreFoundation.CFArray = "objc2_SCNetworkSetGetServiceOrder"
+extern "C" fn objc2_ffi_sc_network_set_get_service_order(set : SCNetworkSet) -> @CoreFoundation.CFArray = "objc2_SCNetworkSetGetServiceOrder"
 
-///|
 /// Returns the [user specified] ordering of network services
 ///   within the set.
 ///
@@ -4627,12 +3483,8 @@ extern "C" fn objc2_ffi_sc_network_set_get_service_order(
 ///   was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetgetserviceorder(_:)
-pub fn sc_network_set_get_service_order(
-  set : SCNetworkSet,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_set_get_service_order", b"SCNetworkSetGetServiceOrder",
-  )
+pub fn sc_network_set_get_service_order(set : SCNetworkSet) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_set_get_service_order", b"SCNetworkSetGetServiceOrder")
   let objc2_r = objc2_ffi_sc_network_set_get_service_order(set)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -4665,10 +3517,7 @@ pub extern "C" fn sc_network_set_remove(set : SCNetworkSet) -> Bool = "objc2_SCN
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetremoveservice(_:_:)
 #borrow(set, service)
-pub extern "C" fn sc_network_set_remove_service(
-  set : SCNetworkSet,
-  service : SCNetworkService,
-) -> Bool = "objc2_SCNetworkSetRemoveService"
+pub extern "C" fn sc_network_set_remove_service(set : SCNetworkSet, service : SCNetworkService) -> Bool = "objc2_SCNetworkSetRemoveService"
 
 ///|
 /// Specifies the set that should be the "current" set.
@@ -4685,12 +3534,8 @@ pub extern "C" fn sc_network_set_set_current(set : SCNetworkSet) -> Bool = "objc
 
 ///|
 #borrow(set, name)
-extern "C" fn objc2_ffi_sc_network_set_set_name(
-  set : SCNetworkSet,
-  name : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCNetworkSetSetName"
+extern "C" fn objc2_ffi_sc_network_set_set_name(set : SCNetworkSet, name : @CoreFoundation.CFString) -> Bool = "objc2_SCNetworkSetSetName"
 
-///|
 /// Stores the [user specified] name for the set.
 ///
 /// Parameters:
@@ -4704,13 +3549,8 @@ extern "C" fn objc2_ffi_sc_network_set_set_name(
 /// you attemp to name two sets with the same string.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetsetname(_:_:)
-pub fn sc_network_set_set_name(
-  set : SCNetworkSet,
-  name : @CoreFoundation.CFString?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_set_set_name", b"SCNetworkSetSetName",
-  )
+pub fn sc_network_set_set_name(set : SCNetworkSet, name : @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_set_set_name", b"SCNetworkSetSetName")
   let objc2_name_raw = match name {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
@@ -4720,10 +3560,7 @@ pub fn sc_network_set_set_name(
 
 ///|
 #borrow(set, new_order)
-extern "C" fn objc2_cfp_sc_network_set_set_service_order(
-  set : SCNetworkSet,
-  new_order : @CoreFoundation.CFArray,
-) -> Bool = "objc2_SCNetworkSetSetServiceOrder"
+extern "C" fn objc2_cfp_sc_network_set_set_service_order(set : SCNetworkSet, new_order : @CoreFoundation.CFArray) -> Bool = "objc2_SCNetworkSetSetServiceOrder"
 
 ///|
 /// Stores the [user specified] ordering of network services for the set.
@@ -4735,38 +3572,15 @@ extern "C" fn objc2_cfp_sc_network_set_set_service_order(
 /// Returns: TRUE if the new service order was saved; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetsetserviceorder(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] sc_network_set_set_service_order(
-  set : SCNetworkSet,
-  new_order : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFArray] sc_network_set_set_service_order(set : SCNetworkSet, new_order : S) -> Bool {
   let new_order = new_order.as_cfarray()
   objc2_cfp_sc_network_set_set_service_order(set, new_order)
 }
 
 ///|
 #borrow(flags)
-extern "C" fn objc2_ffi_sc_network_check_reachability_by_address(
-  address_f0 : Int32,
-  address_f1 : Int32,
-  address_f2 : Int32,
-  address_f3 : Int32,
-  address_f4 : Int32,
-  address_f5 : Int32,
-  address_f6 : Int32,
-  address_f7 : Int32,
-  address_f8 : Int32,
-  address_f9 : Int32,
-  address_f10 : Int32,
-  address_f11 : Int32,
-  address_f12 : Int32,
-  address_f13 : Int32,
-  address_f14 : Int32,
-  address_f15 : Int32,
-  addrlen : Int32,
-  flags : Bytes,
-) -> Bool = "objc2_SCNetworkCheckReachabilityByAddress"
+extern "C" fn objc2_ffi_sc_network_check_reachability_by_address(address_f0 : Int32, address_f1 : Int32, address_f2 : Int32, address_f3 : Int32, address_f4 : Int32, address_f5 : Int32, address_f6 : Int32, address_f7 : Int32, address_f8 : Int32, address_f9 : Int32, address_f10 : Int32, address_f11 : Int32, address_f12 : Int32, address_f13 : Int32, address_f14 : Int32, address_f15 : Int32, addrlen : Int32, flags : Bytes) -> Bool = "objc2_SCNetworkCheckReachabilityByAddress"
 
-///|
 /// Determines if the given network address is
 ///     reachable using the current network configuration.
 ///
@@ -4795,61 +3609,15 @@ extern "C" fn objc2_ffi_sc_network_check_reachability_by_address(
 /// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkcheckreachabilitybyaddress
-pub fn sc_network_check_reachability_by_address(
-  address : (
-    Byte,
-    Byte,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-  ),
-  addrlen : UInt32,
-  flags : Bytes,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_check_reachability_by_address", b"SCNetworkCheckReachabilityByAddress",
-  )
-  objc2_ffi_sc_network_check_reachability_by_address(
-    address.0.to_int(),
-    address.1.to_int(),
-    address.2,
-    address.3,
-    address.4,
-    address.5,
-    address.6,
-    address.7,
-    address.8,
-    address.9,
-    address.10,
-    address.11,
-    address.12,
-    address.13,
-    address.14,
-    address.15,
-    addrlen.reinterpret_as_int(),
-    flags,
-  )
+pub fn sc_network_check_reachability_by_address(address : (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32), addrlen : UInt, flags : Bytes) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_check_reachability_by_address", b"SCNetworkCheckReachabilityByAddress")
+  objc2_ffi_sc_network_check_reachability_by_address(address.0.to_int(), address.1.to_int(), address.2, address.3, address.4, address.5, address.6, address.7, address.8, address.9, address.10, address.11, address.12, address.13, address.14, address.15, addrlen.reinterpret_as_int(), flags)
 }
 
 ///|
 #borrow(nodename, flags)
-extern "C" fn objc2_ffi_sc_network_check_reachability_by_name(
-  nodename : Bytes,
-  flags : Bytes,
-) -> Bool = "objc2_SCNetworkCheckReachabilityByName"
+extern "C" fn objc2_ffi_sc_network_check_reachability_by_name(nodename : Bytes, flags : Bytes) -> Bool = "objc2_SCNetworkCheckReachabilityByName"
 
-///|
 /// Determines if the given network host or node name is
 ///     reachable using the current network configuration.
 ///
@@ -4879,24 +3647,14 @@ extern "C" fn objc2_ffi_sc_network_check_reachability_by_name(
 /// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkcheckreachabilitybyname
-pub fn sc_network_check_reachability_by_name(
-  nodename : String,
-  flags : Bytes,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_check_reachability_by_name", b"SCNetworkCheckReachabilityByName",
-  )
-  objc2_ffi_sc_network_check_reachability_by_name(
-    @Objc2Runtime.cstring(nodename),
-    flags,
-  )
+pub fn sc_network_check_reachability_by_name(nodename : String, flags : Bytes) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_check_reachability_by_name", b"SCNetworkCheckReachabilityByName")
+  objc2_ffi_sc_network_check_reachability_by_name(@Objc2Runtime.cstring(nodename), flags)
 }
 
 ///|
 #borrow(if_name)
-extern "C" fn objc2_cfp_sc_network_interface_refresh_configuration(
-  if_name : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCNetworkInterfaceRefreshConfiguration"
+extern "C" fn objc2_cfp_sc_network_interface_refresh_configuration(if_name : @CoreFoundation.CFString) -> Bool = "objc2_SCNetworkInterfaceRefreshConfiguration"
 
 ///|
 /// Sends a notification to interested configuration agents
@@ -4916,36 +3674,15 @@ extern "C" fn objc2_cfp_sc_network_interface_refresh_configuration(
 /// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacerefreshconfiguration
-pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_refresh_configuration(
-  if_name : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_refresh_configuration(if_name : S) -> Bool {
   let if_name = if_name.as_cfstring()
   objc2_cfp_sc_network_interface_refresh_configuration(if_name)
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_sc_network_reachability_create_with_address(
-  allocator : @CoreFoundation.CFAllocator,
-  address_f0 : Int32,
-  address_f1 : Int32,
-  address_f2 : Int32,
-  address_f3 : Int32,
-  address_f4 : Int32,
-  address_f5 : Int32,
-  address_f6 : Int32,
-  address_f7 : Int32,
-  address_f8 : Int32,
-  address_f9 : Int32,
-  address_f10 : Int32,
-  address_f11 : Int32,
-  address_f12 : Int32,
-  address_f13 : Int32,
-  address_f14 : Int32,
-  address_f15 : Int32,
-) -> SCNetworkReachability = "objc2_SCNetworkReachabilityCreateWithAddress"
+extern "C" fn objc2_ffi_sc_network_reachability_create_with_address(allocator : @CoreFoundation.CFAllocator, address_f0 : Int32, address_f1 : Int32, address_f2 : Int32, address_f3 : Int32, address_f4 : Int32, address_f5 : Int32, address_f6 : Int32, address_f7 : Int32, address_f8 : Int32, address_f9 : Int32, address_f10 : Int32, address_f11 : Int32, address_f12 : Int32, address_f13 : Int32, address_f14 : Int32, address_f15 : Int32) -> SCNetworkReachability = "objc2_SCNetworkReachabilityCreateWithAddress"
 
-///|
 /// Creates a reference to the specified network
 ///   address.  This reference can be used later to monitor the
 ///   reachability of the target host.
@@ -4960,95 +3697,18 @@ extern "C" fn objc2_ffi_sc_network_reachability_create_with_address(
 /// Deprecated on visionOS 1.0; still current on the other platforms. Deprecated in macOS 14.4, iOS 17.4, tvOS 17.4, newer than the minimum OS (no warning while older systems are supported). Use Use URLSession or NWConnection to create connections that dynamically handle changing networks. Use NWPathMonitor to enumerate available network interfaces. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitycreatewithaddress(_:_:)
-pub fn sc_network_reachability_create_with_address(
-  allocator? : @CoreFoundation.CFAllocator,
-  address : (
-    Byte,
-    Byte,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-  ),
-) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
+pub fn sc_network_reachability_create_with_address(allocator? : @CoreFoundation.CFAllocator, address : (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_reachability_create_with_address(
-      objc2_allocator_raw,
-      address.0.to_int(),
-      address.1.to_int(),
-      address.2,
-      address.3,
-      address.4,
-      address.5,
-      address.6,
-      address.7,
-      address.8,
-      address.9,
-      address.10,
-      address.11,
-      address.12,
-      address.13,
-      address.14,
-      address.15,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_reachability_create_with_address(objc2_allocator_raw, address.0.to_int(), address.1.to_int(), address.2, address.3, address.4, address.5, address.6, address.7, address.8, address.9, address.10, address.11, address.12, address.13, address.14, address.15))
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_sc_network_reachability_create_with_address_pair(
-  allocator : @CoreFoundation.CFAllocator,
-  local_address_some : Bool,
-  local_address_f0 : Int32,
-  local_address_f1 : Int32,
-  local_address_f2 : Int32,
-  local_address_f3 : Int32,
-  local_address_f4 : Int32,
-  local_address_f5 : Int32,
-  local_address_f6 : Int32,
-  local_address_f7 : Int32,
-  local_address_f8 : Int32,
-  local_address_f9 : Int32,
-  local_address_f10 : Int32,
-  local_address_f11 : Int32,
-  local_address_f12 : Int32,
-  local_address_f13 : Int32,
-  local_address_f14 : Int32,
-  local_address_f15 : Int32,
-  remote_address_some : Bool,
-  remote_address_f0 : Int32,
-  remote_address_f1 : Int32,
-  remote_address_f2 : Int32,
-  remote_address_f3 : Int32,
-  remote_address_f4 : Int32,
-  remote_address_f5 : Int32,
-  remote_address_f6 : Int32,
-  remote_address_f7 : Int32,
-  remote_address_f8 : Int32,
-  remote_address_f9 : Int32,
-  remote_address_f10 : Int32,
-  remote_address_f11 : Int32,
-  remote_address_f12 : Int32,
-  remote_address_f13 : Int32,
-  remote_address_f14 : Int32,
-  remote_address_f15 : Int32,
-) -> SCNetworkReachability = "objc2_SCNetworkReachabilityCreateWithAddressPair"
+extern "C" fn objc2_ffi_sc_network_reachability_create_with_address_pair(allocator : @CoreFoundation.CFAllocator, local_address_some : Bool, local_address_f0 : Int32, local_address_f1 : Int32, local_address_f2 : Int32, local_address_f3 : Int32, local_address_f4 : Int32, local_address_f5 : Int32, local_address_f6 : Int32, local_address_f7 : Int32, local_address_f8 : Int32, local_address_f9 : Int32, local_address_f10 : Int32, local_address_f11 : Int32, local_address_f12 : Int32, local_address_f13 : Int32, local_address_f14 : Int32, local_address_f15 : Int32, remote_address_some : Bool, remote_address_f0 : Int32, remote_address_f1 : Int32, remote_address_f2 : Int32, remote_address_f3 : Int32, remote_address_f4 : Int32, remote_address_f5 : Int32, remote_address_f6 : Int32, remote_address_f7 : Int32, remote_address_f8 : Int32, remote_address_f9 : Int32, remote_address_f10 : Int32, remote_address_f11 : Int32, remote_address_f12 : Int32, remote_address_f13 : Int32, remote_address_f14 : Int32, remote_address_f15 : Int32) -> SCNetworkReachability = "objc2_SCNetworkReachabilityCreateWithAddressPair"
 
-///|
 /// Creates a reference to the specified network
 ///   address.  This reference can be used later to monitor the
 ///   reachability of the target host.
@@ -5066,154 +3726,26 @@ extern "C" fn objc2_ffi_sc_network_reachability_create_with_address_pair(
 /// Deprecated on visionOS 1.0; still current on the other platforms. Deprecated in macOS 14.4, iOS 17.4, tvOS 17.4, newer than the minimum OS (no warning while older systems are supported). Use Use URLSession or NWConnection to create connections that dynamically handle changing networks. Use NWPathMonitor to enumerate available network interfaces. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitycreatewithaddresspair(_:_:_:)
-pub fn sc_network_reachability_create_with_address_pair(
-  allocator? : @CoreFoundation.CFAllocator,
-  local_address : (
-    Byte,
-    Byte,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-  )?,
-  remote_address : (
-    Byte,
-    Byte,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-    Int32,
-  )?,
-) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
+pub fn sc_network_reachability_create_with_address_pair(allocator? : @CoreFoundation.CFAllocator, local_address : (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?, remote_address : (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  let (
-    objc2_local_address_some,
-    local_address_f0,
-    local_address_f1,
-    local_address_f2,
-    local_address_f3,
-    local_address_f4,
-    local_address_f5,
-    local_address_f6,
-    local_address_f7,
-    local_address_f8,
-    local_address_f9,
-    local_address_f10,
-    local_address_f11,
-    local_address_f12,
-    local_address_f13,
-    local_address_f14,
-    local_address_f15,
-  ) = match local_address {
-    Some(objc2_s) =>
-      (
-        true,
-        objc2_s.0.to_int(),
-        objc2_s.1.to_int(),
-        objc2_s.2,
-        objc2_s.3,
-        objc2_s.4,
-        objc2_s.5,
-        objc2_s.6,
-        objc2_s.7,
-        objc2_s.8,
-        objc2_s.9,
-        objc2_s.10,
-        objc2_s.11,
-        objc2_s.12,
-        objc2_s.13,
-        objc2_s.14,
-        objc2_s.15,
-      )
+  let (objc2_local_address_some, local_address_f0, local_address_f1, local_address_f2, local_address_f3, local_address_f4, local_address_f5, local_address_f6, local_address_f7, local_address_f8, local_address_f9, local_address_f10, local_address_f11, local_address_f12, local_address_f13, local_address_f14, local_address_f15) = match local_address {
+    Some(objc2_s) => (true, objc2_s.0.to_int(), objc2_s.1.to_int(), objc2_s.2, objc2_s.3, objc2_s.4, objc2_s.5, objc2_s.6, objc2_s.7, objc2_s.8, objc2_s.9, objc2_s.10, objc2_s.11, objc2_s.12, objc2_s.13, objc2_s.14, objc2_s.15)
     None => (false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
   }
-  let (
-    objc2_remote_address_some,
-    remote_address_f0,
-    remote_address_f1,
-    remote_address_f2,
-    remote_address_f3,
-    remote_address_f4,
-    remote_address_f5,
-    remote_address_f6,
-    remote_address_f7,
-    remote_address_f8,
-    remote_address_f9,
-    remote_address_f10,
-    remote_address_f11,
-    remote_address_f12,
-    remote_address_f13,
-    remote_address_f14,
-    remote_address_f15,
-  ) = match remote_address {
-    Some(objc2_s) =>
-      (
-        true,
-        objc2_s.0.to_int(),
-        objc2_s.1.to_int(),
-        objc2_s.2,
-        objc2_s.3,
-        objc2_s.4,
-        objc2_s.5,
-        objc2_s.6,
-        objc2_s.7,
-        objc2_s.8,
-        objc2_s.9,
-        objc2_s.10,
-        objc2_s.11,
-        objc2_s.12,
-        objc2_s.13,
-        objc2_s.14,
-        objc2_s.15,
-      )
+  let (objc2_remote_address_some, remote_address_f0, remote_address_f1, remote_address_f2, remote_address_f3, remote_address_f4, remote_address_f5, remote_address_f6, remote_address_f7, remote_address_f8, remote_address_f9, remote_address_f10, remote_address_f11, remote_address_f12, remote_address_f13, remote_address_f14, remote_address_f15) = match remote_address {
+    Some(objc2_s) => (true, objc2_s.0.to_int(), objc2_s.1.to_int(), objc2_s.2, objc2_s.3, objc2_s.4, objc2_s.5, objc2_s.6, objc2_s.7, objc2_s.8, objc2_s.9, objc2_s.10, objc2_s.11, objc2_s.12, objc2_s.13, objc2_s.14, objc2_s.15)
     None => (false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_reachability_create_with_address_pair(
-      objc2_allocator_raw, objc2_local_address_some, local_address_f0, local_address_f1,
-      local_address_f2, local_address_f3, local_address_f4, local_address_f5, local_address_f6,
-      local_address_f7, local_address_f8, local_address_f9, local_address_f10, local_address_f11,
-      local_address_f12, local_address_f13, local_address_f14, local_address_f15,
-      objc2_remote_address_some, remote_address_f0, remote_address_f1, remote_address_f2,
-      remote_address_f3, remote_address_f4, remote_address_f5, remote_address_f6,
-      remote_address_f7, remote_address_f8, remote_address_f9, remote_address_f10,
-      remote_address_f11, remote_address_f12, remote_address_f13, remote_address_f14,
-      remote_address_f15,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_reachability_create_with_address_pair(objc2_allocator_raw, objc2_local_address_some, local_address_f0, local_address_f1, local_address_f2, local_address_f3, local_address_f4, local_address_f5, local_address_f6, local_address_f7, local_address_f8, local_address_f9, local_address_f10, local_address_f11, local_address_f12, local_address_f13, local_address_f14, local_address_f15, objc2_remote_address_some, remote_address_f0, remote_address_f1, remote_address_f2, remote_address_f3, remote_address_f4, remote_address_f5, remote_address_f6, remote_address_f7, remote_address_f8, remote_address_f9, remote_address_f10, remote_address_f11, remote_address_f12, remote_address_f13, remote_address_f14, remote_address_f15))
 }
 
 ///|
 #borrow(allocator, nodename)
-extern "C" fn objc2_ffi_sc_network_reachability_create_with_name(
-  allocator : @CoreFoundation.CFAllocator,
-  nodename : Bytes,
-) -> SCNetworkReachability = "SCNetworkReachabilityCreateWithName"
+extern "C" fn objc2_ffi_sc_network_reachability_create_with_name(allocator : @CoreFoundation.CFAllocator, nodename : Bytes) -> SCNetworkReachability = "SCNetworkReachabilityCreateWithName"
 
-///|
 /// Creates a reference to the specified network host or node
 ///   name.  This reference can be used later to monitor the
 ///   reachability of the target host.
@@ -5230,26 +3762,17 @@ extern "C" fn objc2_ffi_sc_network_reachability_create_with_name(
 /// Deprecated on visionOS 1.0; still current on the other platforms. Deprecated in macOS 14.4, iOS 17.4, tvOS 17.4, newer than the minimum OS (no warning while older systems are supported). Use Use URLSession or NWConnection to create connections that dynamically handle changing networks. Use NWPathMonitor to enumerate available network interfaces. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitycreatewithname(_:_:)
-pub fn sc_network_reachability_create_with_name(
-  allocator? : @CoreFoundation.CFAllocator,
-  nodename : String,
-) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
+pub fn sc_network_reachability_create_with_name(allocator? : @CoreFoundation.CFAllocator, nodename : String) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_reachability_create_with_name(
-      objc2_allocator_raw,
-      @Objc2Runtime.cstring(nodename),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_reachability_create_with_name(objc2_allocator_raw, @Objc2Runtime.cstring(nodename)))
 }
 
 ///|
 extern "C" fn objc2_ffi_sc_network_reachability_get_type_id() -> Int64 = "SCNetworkReachabilityGetTypeID"
 
-///|
 /// Returns the type identifier of all SCNetworkReachability
 ///   instances.
 ///
@@ -5257,7 +3780,7 @@ extern "C" fn objc2_ffi_sc_network_reachability_get_type_id() -> Int64 = "SCNetw
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitygettypeid()
 pub fn sc_network_reachability_get_type_id() -> UInt64 {
-  objc2_ffi_sc_network_reachability_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_sc_network_reachability_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
@@ -5278,10 +3801,7 @@ pub fn sc_network_reachability_get_type_id() -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitygetflags(_:_:)
 #borrow(target, flags)
-pub extern "C" fn sc_network_reachability_get_flags(
-  target : SCNetworkReachability,
-  flags : Bytes,
-) -> Bool = "objc2_SCNetworkReachabilityGetFlags"
+pub extern "C" fn sc_network_reachability_get_flags(target : SCNetworkReachability, flags : Bytes) -> Bool = "objc2_SCNetworkReachabilityGetFlags"
 
 ///|
 /// Assigns a client to a target, which receives callbacks
@@ -5302,19 +3822,11 @@ pub extern "C" fn sc_network_reachability_get_flags(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitysetcallback(_:_:_:)
 #borrow(target, callout, context)
-pub extern "C" fn sc_network_reachability_set_callback(
-  target : SCNetworkReachability,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> Bool = "SCNetworkReachabilitySetCallback"
+pub extern "C" fn sc_network_reachability_set_callback(target : SCNetworkReachability, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Bool = "SCNetworkReachabilitySetCallback"
 
 ///|
 #borrow(target, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_sc_network_reachability_schedule_with_run_loop(
-  target : SCNetworkReachability,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Bool = "SCNetworkReachabilityScheduleWithRunLoop"
+extern "C" fn objc2_cfp_sc_network_reachability_schedule_with_run_loop(target : SCNetworkReachability, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Bool = "SCNetworkReachabilityScheduleWithRunLoop"
 
 ///|
 /// Schedules the given target with the given run loop and mode.
@@ -5333,24 +3845,14 @@ extern "C" fn objc2_cfp_sc_network_reachability_schedule_with_run_loop(
 /// Deprecated on visionOS 1.0; still current on the other platforms. Deprecated in macOS 14.4, iOS 17.4, tvOS 17.4, newer than the minimum OS (no warning while older systems are supported). Use Use URLSession or NWConnection to create connections that dynamically handle changing networks. Use NWPathMonitor to enumerate available network interfaces. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityschedulewithrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_schedule_with_run_loop(
-  target : SCNetworkReachability,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_schedule_with_run_loop(target : SCNetworkReachability, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_sc_network_reachability_schedule_with_run_loop(
-    target, run_loop, run_loop_mode,
-  )
+  objc2_cfp_sc_network_reachability_schedule_with_run_loop(target, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(target, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_sc_network_reachability_unschedule_from_run_loop(
-  target : SCNetworkReachability,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Bool = "SCNetworkReachabilityUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_sc_network_reachability_unschedule_from_run_loop(target : SCNetworkReachability, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Bool = "SCNetworkReachabilityUnscheduleFromRunLoop"
 
 ///|
 /// Unschedules the given target from the given run loop
@@ -5370,25 +3872,15 @@ extern "C" fn objc2_cfp_sc_network_reachability_unschedule_from_run_loop(
 /// Deprecated on visionOS 1.0; still current on the other platforms. Deprecated in macOS 14.4, iOS 17.4, tvOS 17.4, newer than the minimum OS (no warning while older systems are supported). Use Use URLSession or NWConnection to create connections that dynamically handle changing networks. Use NWPathMonitor to enumerate available network interfaces. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityunschedulefromrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_unschedule_from_run_loop(
-  target : SCNetworkReachability,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_unschedule_from_run_loop(target : SCNetworkReachability, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_sc_network_reachability_unschedule_from_run_loop(
-    target, run_loop, run_loop_mode,
-  )
+  objc2_cfp_sc_network_reachability_unschedule_from_run_loop(target, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(target, queue)
-extern "C" fn objc2_ffi_sc_network_reachability_set_dispatch_queue(
-  target : SCNetworkReachability,
-  queue : Object,
-) -> Bool = "objc2_SCNetworkReachabilitySetDispatchQueue"
+extern "C" fn objc2_ffi_sc_network_reachability_set_dispatch_queue(target : SCNetworkReachability, queue : Object) -> Bool = "objc2_SCNetworkReachabilitySetDispatchQueue"
 
-///|
 /// Schedule or unschedule callbacks for the given target on the given
 ///   dispatch queue.
 ///
@@ -5404,43 +3896,28 @@ extern "C" fn objc2_ffi_sc_network_reachability_set_dispatch_queue(
 /// Deprecated on visionOS 1.0; still current on the other platforms. Deprecated in macOS 14.4, iOS 17.4, tvOS 17.4, newer than the minimum OS (no warning while older systems are supported). Use Use URLSession or NWConnection to create connections that dynamically handle changing networks. Use NWPathMonitor to enumerate available network interfaces. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitysetdispatchqueue(_:_:)
-pub fn sc_network_reachability_set_dispatch_queue(
-  target : SCNetworkReachability,
-  queue : @Dispatch.DispatchQueue?,
-) -> Bool {
-  objc2_ffi_sc_network_reachability_set_dispatch_queue(
-    target,
-    @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })),
-  )
+pub fn sc_network_reachability_set_dispatch_queue(target : SCNetworkReachability, queue : @Dispatch.DispatchQueue?) -> Bool {
+  objc2_ffi_sc_network_reachability_set_dispatch_queue(target, @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })))
 }
 
 ///|
 extern "C" fn objc2_ffi_sc_network_connection_get_type_id() -> Int64 = "objc2_SCNetworkConnectionGetTypeID"
 
-///|
 /// Returns the type identifier of all SCNetworkConnection
 ///   instances.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectiongettypeid()
 pub fn sc_network_connection_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_get_type_id", b"SCNetworkConnectionGetTypeID",
-  )
-  objc2_ffi_sc_network_connection_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("sc_network_connection_get_type_id", b"SCNetworkConnectionGetTypeID")
+  (objc2_ffi_sc_network_connection_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(selection_options)
-extern "C" fn objc2_multi_sc_network_connection_copy_user_preferences(
-  selection_options : @CoreFoundation.CFDictionary,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkConnectionCopyUserPreferences"
+extern "C" fn objc2_multi_sc_network_connection_copy_user_preferences(selection_options : @CoreFoundation.CFDictionary) -> @CoreFoundation.CFString = "objc2_SCNetworkConnectionCopyUserPreferences"
 
-///|
-extern "C" fn objc2_lane_sc_network_connection_copy_user_preferences_1(
-  idx : Int32,
-) -> @CoreFoundation.CFDictionary = "objc2_lane_ptr"
+extern "C" fn objc2_lane_sc_network_connection_copy_user_preferences_1(idx : Int) -> @CoreFoundation.CFDictionary = "objc2_lane_ptr"
 
-///|
 /// Provides the default service ID and a dictionary of user
 ///   options for the connection.  Applications can use the
 ///   returned serviceID and userOptions values to open a
@@ -5458,40 +3935,20 @@ extern "C" fn objc2_lane_sc_network_connection_copy_user_preferences_1(
 ///   FALSE if the function was unable to retrieve a service to dial.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncopyuserpreferences(_:_:_:)
-pub fn sc_network_connection_copy_user_preferences(
-  selection_options : @CoreFoundation.CFDictionary?,
-) -> (
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?,
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?,
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_copy_user_preferences", b"SCNetworkConnectionCopyUserPreferences",
-  )
+pub fn sc_network_connection_copy_user_preferences(selection_options : @CoreFoundation.CFDictionary?) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFString]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_connection_copy_user_preferences", b"SCNetworkConnectionCopyUserPreferences")
   let objc2_selection_options_raw = match selection_options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  let r0 = objc2_multi_sc_network_connection_copy_user_preferences(
-    objc2_selection_options_raw,
-  )
-  (
-    @Objc2Runtime.CFRetained::adopt(r0),
-    @Objc2Runtime.CFRetained::adopt(
-      objc2_lane_sc_network_connection_copy_user_preferences_1(1),
-    ),
-  )
+  let r0 = objc2_multi_sc_network_connection_copy_user_preferences(objc2_selection_options_raw)
+  (@Objc2Runtime.CFRetained::adopt(r0), @Objc2Runtime.CFRetained::adopt(objc2_lane_sc_network_connection_copy_user_preferences_1(1)))
 }
 
 ///|
 #borrow(allocator, service_id, callout, context)
-extern "C" fn objc2_ffi_sc_network_connection_create_with_service_id(
-  allocator : @CoreFoundation.CFAllocator,
-  service_id : @CoreFoundation.CFString,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> SCNetworkConnection = "objc2_SCNetworkConnectionCreateWithServiceID"
+extern "C" fn objc2_ffi_sc_network_connection_create_with_service_id(allocator : @CoreFoundation.CFAllocator, service_id : @CoreFoundation.CFString, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> SCNetworkConnection = "objc2_SCNetworkConnectionCreateWithServiceID"
 
-///|
 /// Creates a new connection reference to use for getting
 ///   the status or for connecting or disconnecting the associated
 ///   service.
@@ -5515,34 +3972,20 @@ extern "C" fn objc2_ffi_sc_network_connection_create_with_service_id(
 /// Returns: Returns a reference to the new SCNetworkConnection.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncreatewithserviceid(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_create_with_service_id(
-  allocator? : @CoreFoundation.CFAllocator,
-  service_id : S,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_create_with_service_id(allocator? : @CoreFoundation.CFAllocator, service_id : S, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? raise @Objc2Runtime.CocoaError {
   let service_id = service_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_create_with_service_id", b"SCNetworkConnectionCreateWithServiceID",
-  )
+  @Objc2Runtime.require_symbol("sc_network_connection_create_with_service_id", b"SCNetworkConnectionCreateWithServiceID")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_connection_create_with_service_id(
-      objc2_allocator_raw, service_id, callout, context,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_connection_create_with_service_id(objc2_allocator_raw, service_id, callout, context))
 }
 
 ///|
 #borrow(connection)
-extern "C" fn objc2_ffi_sc_network_connection_copy_service_id(
-  connection : SCNetworkConnection,
-) -> @CoreFoundation.CFString = "objc2_SCNetworkConnectionCopyServiceID"
+extern "C" fn objc2_ffi_sc_network_connection_copy_service_id(connection : SCNetworkConnection) -> @CoreFoundation.CFString = "objc2_SCNetworkConnectionCopyServiceID"
 
-///|
 /// Returns the service ID associated with the SCNetworkConnection.
 ///
 /// Parameters:
@@ -5551,24 +3994,15 @@ extern "C" fn objc2_ffi_sc_network_connection_copy_service_id(
 /// Returns: Returns the service ID associated with the SCNetworkConnection.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncopyserviceid(_:)
-pub fn sc_network_connection_copy_service_id(
-  connection : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_copy_service_id", b"SCNetworkConnectionCopyServiceID",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_connection_copy_service_id(connection),
-  )
+pub fn sc_network_connection_copy_service_id(connection : SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_connection_copy_service_id", b"SCNetworkConnectionCopyServiceID")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_connection_copy_service_id(connection))
 }
 
 ///|
 #borrow(connection)
-extern "C" fn objc2_ffi_sc_network_connection_get_status(
-  connection : SCNetworkConnection,
-) -> Int32 = "objc2_SCNetworkConnectionGetStatus"
+extern "C" fn objc2_ffi_sc_network_connection_get_status(connection : SCNetworkConnection) -> Int32 = "objc2_SCNetworkConnectionGetStatus"
 
-///|
 /// Returns the status of the SCNetworkConnection.
 ///     A status is one of the following values:
 /// <pre>
@@ -5587,25 +4021,15 @@ extern "C" fn objc2_ffi_sc_network_connection_get_status(
 /// Returns: Returns the status value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectiongetstatus(_:)
-pub fn sc_network_connection_get_status(
-  connection : SCNetworkConnection,
-) -> SCNetworkConnectionStatus raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_get_status", b"SCNetworkConnectionGetStatus",
-  )
-  (
-    @Objc2Runtime.enum_from_i32(
-      objc2_ffi_sc_network_connection_get_status(connection),
-    ) : SCNetworkConnectionStatus)
+pub fn sc_network_connection_get_status(connection : SCNetworkConnection) -> SCNetworkConnectionStatus raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_connection_get_status", b"SCNetworkConnectionGetStatus")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sc_network_connection_get_status(connection)) : SCNetworkConnectionStatus)
 }
 
 ///|
 #borrow(connection)
-extern "C" fn objc2_ffi_sc_network_connection_copy_extended_status(
-  connection : SCNetworkConnection,
-) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkConnectionCopyExtendedStatus"
+extern "C" fn objc2_ffi_sc_network_connection_copy_extended_status(connection : SCNetworkConnection) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkConnectionCopyExtendedStatus"
 
-///|
 /// Returns the extended status of the connection.
 ///     An extended status dictionary contains specific dictionaries
 ///     describing the status for each subcomponent of the service.
@@ -5649,24 +4073,15 @@ extern "C" fn objc2_ffi_sc_network_connection_copy_extended_status(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncopyextendedstatus(_:)
-pub fn sc_network_connection_copy_extended_status(
-  connection : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_copy_extended_status", b"SCNetworkConnectionCopyExtendedStatus",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_connection_copy_extended_status(connection),
-  )
+pub fn sc_network_connection_copy_extended_status(connection : SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_connection_copy_extended_status", b"SCNetworkConnectionCopyExtendedStatus")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_connection_copy_extended_status(connection))
 }
 
 ///|
 #borrow(connection)
-extern "C" fn objc2_ffi_sc_network_connection_copy_statistics(
-  connection : SCNetworkConnection,
-) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkConnectionCopyStatistics"
+extern "C" fn objc2_ffi_sc_network_connection_copy_statistics(connection : SCNetworkConnection) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkConnectionCopyStatistics"
 
-///|
 /// Returns the statistics of the SCNetworkConnection.
 ///     A statistic dictionary contains specific dictionaries
 ///     with statistics for each subcomponent of the service.
@@ -5704,26 +4119,15 @@ extern "C" fn objc2_ffi_sc_network_connection_copy_statistics(
 ///     If NULL is returned, the error can be retrieved using the SCError function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncopystatistics(_:)
-pub fn sc_network_connection_copy_statistics(
-  connection : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_copy_statistics", b"SCNetworkConnectionCopyStatistics",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_connection_copy_statistics(connection),
-  )
+pub fn sc_network_connection_copy_statistics(connection : SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_connection_copy_statistics", b"SCNetworkConnectionCopyStatistics")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_connection_copy_statistics(connection))
 }
 
 ///|
 #borrow(connection, user_options)
-extern "C" fn objc2_ffi_sc_network_connection_start(
-  connection : SCNetworkConnection,
-  user_options : @CoreFoundation.CFDictionary,
-  linger : Bool,
-) -> Bool = "objc2_SCNetworkConnectionStart"
+extern "C" fn objc2_ffi_sc_network_connection_start(connection : SCNetworkConnection, user_options : @CoreFoundation.CFDictionary, linger : Bool) -> Bool = "objc2_SCNetworkConnectionStart"
 
-///|
 /// Starts the connection for the SCNetworkConnection.
 ///   The connection process is asynchronous and the function will
 ///   return immediately.  The connection status can be obtained
@@ -5767,21 +4171,13 @@ extern "C" fn objc2_ffi_sc_network_connection_start(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionstart(_:_:_:)
-pub fn sc_network_connection_start(
-  connection : SCNetworkConnection,
-  user_options : @CoreFoundation.CFDictionary?,
-  linger : Bool,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_start", b"SCNetworkConnectionStart",
-  )
+pub fn sc_network_connection_start(connection : SCNetworkConnection, user_options : @CoreFoundation.CFDictionary?, linger : Bool) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_connection_start", b"SCNetworkConnectionStart")
   let objc2_user_options_raw = match user_options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_sc_network_connection_start(
-    connection, objc2_user_options_raw, linger,
-  )
+  objc2_ffi_sc_network_connection_start(connection, objc2_user_options_raw, linger)
 }
 
 ///|
@@ -5807,18 +4203,12 @@ pub fn sc_network_connection_start(
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionstop(_:_:)
 #borrow(connection)
-pub extern "C" fn sc_network_connection_stop(
-  connection : SCNetworkConnection,
-  force_disconnect : Bool,
-) -> Bool = "objc2_SCNetworkConnectionStop"
+pub extern "C" fn sc_network_connection_stop(connection : SCNetworkConnection, force_disconnect : Bool) -> Bool = "objc2_SCNetworkConnectionStop"
 
 ///|
 #borrow(connection)
-extern "C" fn objc2_ffi_sc_network_connection_copy_user_options(
-  connection : SCNetworkConnection,
-) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkConnectionCopyUserOptions"
+extern "C" fn objc2_ffi_sc_network_connection_copy_user_options(connection : SCNetworkConnection) -> @CoreFoundation.CFDictionary = "objc2_SCNetworkConnectionCopyUserOptions"
 
-///|
 /// Copies the user options used to start the connection.
 ///   This is a mechanism a client can use to retrieve the user options
 ///   previously passed to the SCNetworkConnectionStart function.
@@ -5831,24 +4221,14 @@ extern "C" fn objc2_ffi_sc_network_connection_copy_user_options(
 ///   If NULL is returned, the error can be retrieved using the SCError function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncopyuseroptions(_:)
-pub fn sc_network_connection_copy_user_options(
-  connection : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_copy_user_options", b"SCNetworkConnectionCopyUserOptions",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_network_connection_copy_user_options(connection),
-  )
+pub fn sc_network_connection_copy_user_options(connection : SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_connection_copy_user_options", b"SCNetworkConnectionCopyUserOptions")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sc_network_connection_copy_user_options(connection))
 }
 
 ///|
 #borrow(connection, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_sc_network_connection_schedule_with_run_loop(
-  connection : SCNetworkConnection,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCNetworkConnectionScheduleWithRunLoop"
+extern "C" fn objc2_cfp_sc_network_connection_schedule_with_run_loop(connection : SCNetworkConnection, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Bool = "objc2_SCNetworkConnectionScheduleWithRunLoop"
 
 ///|
 /// Schedules a connection with the run loop.
@@ -5863,24 +4243,14 @@ extern "C" fn objc2_cfp_sc_network_connection_schedule_with_run_loop(
 ///   The error can be retrieved using the SCError function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionschedulewithrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_schedule_with_run_loop(
-  connection : SCNetworkConnection,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_schedule_with_run_loop(connection : SCNetworkConnection, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_sc_network_connection_schedule_with_run_loop(
-    connection, run_loop, run_loop_mode,
-  )
+  objc2_cfp_sc_network_connection_schedule_with_run_loop(connection, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(connection, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_sc_network_connection_unschedule_from_run_loop(
-  connection : SCNetworkConnection,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : @CoreFoundation.CFString,
-) -> Bool = "objc2_SCNetworkConnectionUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_sc_network_connection_unschedule_from_run_loop(connection : SCNetworkConnection, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Bool = "objc2_SCNetworkConnectionUnscheduleFromRunLoop"
 
 ///|
 /// Unschedules a connection from the run loop.
@@ -5895,25 +4265,15 @@ extern "C" fn objc2_cfp_sc_network_connection_unschedule_from_run_loop(
 ///   The error can be retrieved using the SCError function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionunschedulefromrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_unschedule_from_run_loop(
-  connection : SCNetworkConnection,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_unschedule_from_run_loop(connection : SCNetworkConnection, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_sc_network_connection_unschedule_from_run_loop(
-    connection, run_loop, run_loop_mode,
-  )
+  objc2_cfp_sc_network_connection_unschedule_from_run_loop(connection, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(connection, queue)
-extern "C" fn objc2_ffi_sc_network_connection_set_dispatch_queue(
-  connection : SCNetworkConnection,
-  queue : Object,
-) -> Bool = "objc2_SCNetworkConnectionSetDispatchQueue"
+extern "C" fn objc2_ffi_sc_network_connection_set_dispatch_queue(connection : SCNetworkConnection, queue : Object) -> Bool = "objc2_SCNetworkConnectionSetDispatchQueue"
 
-///|
 /// Caller provides a dispatch queue on which the callback contained in connection will run.
 ///
 /// Parameters:
@@ -5926,23 +4286,14 @@ extern "C" fn objc2_ffi_sc_network_connection_set_dispatch_queue(
 ///   The error can be retrieved using the SCError function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionsetdispatchqueue(_:_:)
-pub fn sc_network_connection_set_dispatch_queue(
-  connection : SCNetworkConnection,
-  queue : @Dispatch.DispatchQueue?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "sc_network_connection_set_dispatch_queue", b"SCNetworkConnectionSetDispatchQueue",
-  )
-  objc2_ffi_sc_network_connection_set_dispatch_queue(
-    connection,
-    @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })),
-  )
+pub fn sc_network_connection_set_dispatch_queue(connection : SCNetworkConnection, queue : @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("sc_network_connection_set_dispatch_queue", b"SCNetworkConnectionSetDispatchQueue")
+  objc2_ffi_sc_network_connection_set_dispatch_queue(connection, @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })))
 }
 
 ///|
 extern "C" fn objc2_ffi_sc_copy_last_error() -> @CoreFoundation.CFError = "SCCopyLastError"
 
-///|
 /// Returns the most recent status or error code generated
 ///   as the result of calling a System Configuration framework API.
 ///
@@ -5978,11 +4329,7 @@ pub extern "C" fn sc_error_string(status : Int32) -> Bytes = "objc2_SCErrorStrin
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstoreusesessionkeys
 pub fn k_sc_dynamic_store_use_session_keys() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStoreUseSessionKeys").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStoreUseSessionKeys").as_ptr()))
 }
 
 ///|
@@ -5990,21 +4337,13 @@ pub fn k_sc_dynamic_store_use_session_keys() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscresvlink-swift.var
 pub fn k_sc_resv_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCResvLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCResvLink").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscresvinactive-swift.var
 pub fn k_sc_resv_inactive() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCResvInactive").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCResvInactive").as_ptr()))
 }
 
 ///|
@@ -6012,11 +4351,7 @@ pub fn k_sc_resv_inactive() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropinterfacename-swift.var
 pub fn k_sc_prop_interface_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropInterfaceName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropInterfaceName").as_ptr()))
 }
 
 ///|
@@ -6024,11 +4359,7 @@ pub fn k_sc_prop_interface_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropmacaddress-swift.var
 pub fn k_sc_prop_mac_address() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropMACAddress").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropMACAddress").as_ptr()))
 }
 
 ///|
@@ -6036,11 +4367,7 @@ pub fn k_sc_prop_mac_address() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropuserdefinedname-swift.var
 pub fn k_sc_prop_user_defined_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropUserDefinedName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropUserDefinedName").as_ptr()))
 }
 
 ///|
@@ -6048,11 +4375,7 @@ pub fn k_sc_prop_user_defined_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropversion-swift.var
 pub fn k_sc_prop_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropVersion").as_ptr()))
 }
 
 ///|
@@ -6060,11 +4383,7 @@ pub fn k_sc_prop_version() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscprefcurrentset-swift.var
 pub fn k_sc_pref_current_set() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPrefCurrentSet").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPrefCurrentSet").as_ptr()))
 }
 
 ///|
@@ -6072,11 +4391,7 @@ pub fn k_sc_pref_current_set() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscprefnetworkservices-swift.var
 pub fn k_sc_pref_network_services() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPrefNetworkServices").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPrefNetworkServices").as_ptr()))
 }
 
 ///|
@@ -6084,11 +4399,7 @@ pub fn k_sc_pref_network_services() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscprefsets-swift.var
 pub fn k_sc_pref_sets() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPrefSets").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPrefSets").as_ptr()))
 }
 
 ///|
@@ -6096,91 +4407,55 @@ pub fn k_sc_pref_sets() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscprefsystem-swift.var
 pub fn k_sc_pref_system() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPrefSystem").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPrefSystem").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/ksccompnetwork-swift.var
 pub fn k_sc_comp_network() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCCompNetwork").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCCompNetwork").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/ksccompservice-swift.var
 pub fn k_sc_comp_service() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCCompService").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCCompService").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/ksccompglobal-swift.var
 pub fn k_sc_comp_global() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCCompGlobal").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCCompGlobal").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/ksccomphostnames-swift.var
 pub fn k_sc_comp_host_names() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCCompHostNames").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCCompHostNames").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/ksccompinterface-swift.var
 pub fn k_sc_comp_interface() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCCompInterface").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCCompInterface").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/ksccompsystem-swift.var
 pub fn k_sc_comp_system() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCCompSystem").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCCompSystem").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/ksccompusers-swift.var
 pub fn k_sc_comp_users() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCCompUsers").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCCompUsers").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/ksccompanyregex-swift.var
 pub fn k_sc_comp_any_regex() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCCompAnyRegex").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCCompAnyRegex").as_ptr()))
 }
 
 ///|
@@ -6188,11 +4463,7 @@ pub fn k_sc_comp_any_regex() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetairport-swift.var
 pub fn k_sc_ent_net_air_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetAirPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetAirPort").as_ptr()))
 }
 
 ///|
@@ -6200,11 +4471,7 @@ pub fn k_sc_ent_net_air_port() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetdhcp-swift.var
 pub fn k_sc_ent_net_dhcp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetDHCP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetDHCP").as_ptr()))
 }
 
 ///|
@@ -6212,11 +4479,7 @@ pub fn k_sc_ent_net_dhcp() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetdns-swift.var
 pub fn k_sc_ent_net_dns() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetDNS").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetDNS").as_ptr()))
 }
 
 ///|
@@ -6224,11 +4487,7 @@ pub fn k_sc_ent_net_dns() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetethernet-swift.var
 pub fn k_sc_ent_net_ethernet() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetEthernet").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetEthernet").as_ptr()))
 }
 
 ///|
@@ -6236,11 +4495,7 @@ pub fn k_sc_ent_net_ethernet() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetfirewire-swift.var
 pub fn k_sc_ent_net_fire_wire() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetFireWire").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetFireWire").as_ptr()))
 }
 
 ///|
@@ -6248,11 +4503,7 @@ pub fn k_sc_ent_net_fire_wire() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetinterface-swift.var
 pub fn k_sc_ent_net_interface() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetInterface").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetInterface").as_ptr()))
 }
 
 ///|
@@ -6260,11 +4511,7 @@ pub fn k_sc_ent_net_interface() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetipsec-swift.var
 pub fn k_sc_ent_net_ip_sec() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetIPSec").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetIPSec").as_ptr()))
 }
 
 ///|
@@ -6272,11 +4519,7 @@ pub fn k_sc_ent_net_ip_sec() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetipv4-swift.var
 pub fn k_sc_ent_net_i_pv4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetIPv4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetIPv4").as_ptr()))
 }
 
 ///|
@@ -6284,11 +4527,7 @@ pub fn k_sc_ent_net_i_pv4() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetipv6-swift.var
 pub fn k_sc_ent_net_i_pv6() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetIPv6").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetIPv6").as_ptr()))
 }
 
 ///|
@@ -6296,11 +4535,7 @@ pub fn k_sc_ent_net_i_pv6() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetl2tp-swift.var
 pub fn k_sc_ent_net_l2_tp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetL2TP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetL2TP").as_ptr()))
 }
 
 ///|
@@ -6308,11 +4543,7 @@ pub fn k_sc_ent_net_l2_tp() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetlink-swift.var
 pub fn k_sc_ent_net_link() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetLink").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetLink").as_ptr()))
 }
 
 ///|
@@ -6320,11 +4551,7 @@ pub fn k_sc_ent_net_link() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetmodem-swift.var
 pub fn k_sc_ent_net_modem() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetModem").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetModem").as_ptr()))
 }
 
 ///|
@@ -6332,11 +4559,7 @@ pub fn k_sc_ent_net_modem() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetppp-swift.var
 pub fn k_sc_ent_net_ppp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetPPP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetPPP").as_ptr()))
 }
 
 ///|
@@ -6344,11 +4567,7 @@ pub fn k_sc_ent_net_ppp() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetpppoe-swift.var
 pub fn k_sc_ent_net_pp_po_e() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetPPPoE").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetPPPoE").as_ptr()))
 }
 
 ///|
@@ -6356,11 +4575,7 @@ pub fn k_sc_ent_net_pp_po_e() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetpppserial-swift.var
 pub fn k_sc_ent_net_ppp_serial() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetPPPSerial").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetPPPSerial").as_ptr()))
 }
 
 ///|
@@ -6368,11 +4583,7 @@ pub fn k_sc_ent_net_ppp_serial() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetpptp-swift.var
 pub fn k_sc_ent_net_pptp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetPPTP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetPPTP").as_ptr()))
 }
 
 ///|
@@ -6380,11 +4591,7 @@ pub fn k_sc_ent_net_pptp() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetproxies-swift.var
 pub fn k_sc_ent_net_proxies() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetProxies").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetProxies").as_ptr()))
 }
 
 ///|
@@ -6392,11 +4599,7 @@ pub fn k_sc_ent_net_proxies() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnetsmb-swift.var
 pub fn k_sc_ent_net_smb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNetSMB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNetSMB").as_ptr()))
 }
 
 ///|
@@ -6404,11 +4607,7 @@ pub fn k_sc_ent_net_smb() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentnet6to4-swift.var
 pub fn k_sc_ent_net6to4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntNet6to4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntNet6to4").as_ptr()))
 }
 
 ///|
@@ -6416,11 +4615,7 @@ pub fn k_sc_ent_net6to4() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetoverrideprimary-swift.var
 pub fn k_sc_prop_net_override_primary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetOverridePrimary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetOverridePrimary").as_ptr()))
 }
 
 ///|
@@ -6428,11 +4623,7 @@ pub fn k_sc_prop_net_override_primary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetserviceorder-swift.var
 pub fn k_sc_prop_net_service_order() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetServiceOrder").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetServiceOrder").as_ptr()))
 }
 
 ///|
@@ -6440,11 +4631,7 @@ pub fn k_sc_prop_net_service_order() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppoverrideprimary-swift.var
 pub fn k_sc_prop_net_ppp_override_primary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPOverridePrimary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPOverridePrimary").as_ptr()))
 }
 
 ///|
@@ -6452,11 +4639,7 @@ pub fn k_sc_prop_net_ppp_override_primary() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetinterfaces-swift.var
 pub fn k_sc_prop_net_interfaces() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetInterfaces").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetInterfaces").as_ptr()))
 }
 
 ///|
@@ -6464,11 +4647,7 @@ pub fn k_sc_prop_net_interfaces() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetlocalhostname-swift.var
 pub fn k_sc_prop_net_local_host_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetLocalHostName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetLocalHostName").as_ptr()))
 }
 
 ///|
@@ -6476,11 +4655,7 @@ pub fn k_sc_prop_net_local_host_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetairportallownetcreation-c.var
 pub fn k_sc_prop_net_air_port_allow_net_creation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetAirPortAllowNetCreation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetAirPortAllowNetCreation").as_ptr()))
 }
 
 ///|
@@ -6488,11 +4663,7 @@ pub fn k_sc_prop_net_air_port_allow_net_creation() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetairportauthpassword-c.var
 pub fn k_sc_prop_net_air_port_auth_password() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetAirPortAuthPassword").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetAirPortAuthPassword").as_ptr()))
 }
 
 ///|
@@ -6500,11 +4671,7 @@ pub fn k_sc_prop_net_air_port_auth_password() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetairportauthpasswordencryption-c.var
 pub fn k_sc_prop_net_air_port_auth_password_encryption() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetAirPortAuthPasswordEncryption").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetAirPortAuthPasswordEncryption").as_ptr()))
 }
 
 ///|
@@ -6512,11 +4679,7 @@ pub fn k_sc_prop_net_air_port_auth_password_encryption() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetairportjoinmode-c.var
 pub fn k_sc_prop_net_air_port_join_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetAirPortJoinMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetAirPortJoinMode").as_ptr()))
 }
 
 ///|
@@ -6524,11 +4687,7 @@ pub fn k_sc_prop_net_air_port_join_mode() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetairportpowerenabled-c.var
 pub fn k_sc_prop_net_air_port_power_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetAirPortPowerEnabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetAirPortPowerEnabled").as_ptr()))
 }
 
 ///|
@@ -6536,11 +4695,7 @@ pub fn k_sc_prop_net_air_port_power_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetairportpreferrednetwork-c.var
 pub fn k_sc_prop_net_air_port_preferred_network() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetAirPortPreferredNetwork").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetAirPortPreferredNetwork").as_ptr()))
 }
 
 ///|
@@ -6548,71 +4703,43 @@ pub fn k_sc_prop_net_air_port_preferred_network() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetairportsavepasswords-c.var
 pub fn k_sc_prop_net_air_port_save_passwords() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetAirPortSavePasswords").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetAirPortSavePasswords").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetairportjoinmodeautomatic-c.var
 pub fn k_sc_val_net_air_port_join_mode_automatic() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModeAutomatic").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModeAutomatic").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetairportjoinmodepreferred-c.var
 pub fn k_sc_val_net_air_port_join_mode_preferred() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModePreferred").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModePreferred").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetairportjoinmoderanked-c.var
 pub fn k_sc_val_net_air_port_join_mode_ranked() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModeRanked").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModeRanked").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetairportjoinmoderecent-c.var
 pub fn k_sc_val_net_air_port_join_mode_recent() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModeRecent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModeRecent").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetairportjoinmodestrongest-c.var
 pub fn k_sc_val_net_air_port_join_mode_strongest() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModeStrongest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetAirPortJoinModeStrongest").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetairportauthpasswordencryptionkeychain-c.var
 pub fn k_sc_val_net_air_port_auth_password_encryption_keychain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetAirPortAuthPasswordEncryptionKeychain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetAirPortAuthPasswordEncryptionKeychain").as_ptr()))
 }
 
 ///|
@@ -6620,11 +4747,7 @@ pub fn k_sc_val_net_air_port_auth_password_encryption_keychain() -> @CoreFoundat
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnsdomainname-swift.var
 pub fn k_sc_prop_net_dns_domain_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSDomainName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSDomainName").as_ptr()))
 }
 
 ///|
@@ -6632,11 +4755,7 @@ pub fn k_sc_prop_net_dns_domain_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnsoptions-swift.var
 pub fn k_sc_prop_net_dns_options() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSOptions").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSOptions").as_ptr()))
 }
 
 ///|
@@ -6644,11 +4763,7 @@ pub fn k_sc_prop_net_dns_options() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnssearchdomains-swift.var
 pub fn k_sc_prop_net_dns_search_domains() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSSearchDomains").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSSearchDomains").as_ptr()))
 }
 
 ///|
@@ -6656,11 +4771,7 @@ pub fn k_sc_prop_net_dns_search_domains() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnssearchorder-swift.var
 pub fn k_sc_prop_net_dns_search_order() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSSearchOrder").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSSearchOrder").as_ptr()))
 }
 
 ///|
@@ -6668,11 +4779,7 @@ pub fn k_sc_prop_net_dns_search_order() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnsserveraddresses-swift.var
 pub fn k_sc_prop_net_dns_server_addresses() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSServerAddresses").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSServerAddresses").as_ptr()))
 }
 
 ///|
@@ -6680,11 +4787,7 @@ pub fn k_sc_prop_net_dns_server_addresses() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnsserverport-swift.var
 pub fn k_sc_prop_net_dns_server_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSServerPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSServerPort").as_ptr()))
 }
 
 ///|
@@ -6692,11 +4795,7 @@ pub fn k_sc_prop_net_dns_server_port() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnsservertimeout-swift.var
 pub fn k_sc_prop_net_dns_server_timeout() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSServerTimeout").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSServerTimeout").as_ptr()))
 }
 
 ///|
@@ -6704,11 +4803,7 @@ pub fn k_sc_prop_net_dns_server_timeout() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnssortlist-swift.var
 pub fn k_sc_prop_net_dns_sort_list() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSSortList").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSSortList").as_ptr()))
 }
 
 ///|
@@ -6716,11 +4811,7 @@ pub fn k_sc_prop_net_dns_sort_list() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnssupplementalmatchdomains-swift.var
 pub fn k_sc_prop_net_dns_supplemental_match_domains() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSSupplementalMatchDomains").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSSupplementalMatchDomains").as_ptr()))
 }
 
 ///|
@@ -6728,11 +4819,7 @@ pub fn k_sc_prop_net_dns_supplemental_match_domains() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetdnssupplementalmatchorders-swift.var
 pub fn k_sc_prop_net_dns_supplemental_match_orders() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetDNSSupplementalMatchOrders").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetDNSSupplementalMatchOrders").as_ptr()))
 }
 
 ///|
@@ -6740,11 +4827,7 @@ pub fn k_sc_prop_net_dns_supplemental_match_orders() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetethernetmediasubtype-swift.var
 pub fn k_sc_prop_net_ethernet_media_sub_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetEthernetMediaSubType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetEthernetMediaSubType").as_ptr()))
 }
 
 ///|
@@ -6752,11 +4835,7 @@ pub fn k_sc_prop_net_ethernet_media_sub_type() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetethernetmediaoptions-swift.var
 pub fn k_sc_prop_net_ethernet_media_options() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetEthernetMediaOptions").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetEthernetMediaOptions").as_ptr()))
 }
 
 ///|
@@ -6764,11 +4843,7 @@ pub fn k_sc_prop_net_ethernet_media_options() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetethernetmtu-swift.var
 pub fn k_sc_prop_net_ethernet_mtu() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetEthernetMTU").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetEthernetMTU").as_ptr()))
 }
 
 ///|
@@ -6776,11 +4851,7 @@ pub fn k_sc_prop_net_ethernet_mtu() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetinterfacedevicename-swift.var
 pub fn k_sc_prop_net_interface_device_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceDeviceName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceDeviceName").as_ptr()))
 }
 
 ///|
@@ -6788,11 +4859,7 @@ pub fn k_sc_prop_net_interface_device_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetinterfacehardware-swift.var
 pub fn k_sc_prop_net_interface_hardware() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceHardware").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceHardware").as_ptr()))
 }
 
 ///|
@@ -6800,11 +4867,7 @@ pub fn k_sc_prop_net_interface_hardware() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetinterfacetype-swift.var
 pub fn k_sc_prop_net_interface_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceType").as_ptr()))
 }
 
 ///|
@@ -6812,11 +4875,7 @@ pub fn k_sc_prop_net_interface_type() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetinterfacesubtype-swift.var
 pub fn k_sc_prop_net_interface_sub_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceSubType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceSubType").as_ptr()))
 }
 
 ///|
@@ -6824,101 +4883,61 @@ pub fn k_sc_prop_net_interface_sub_type() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetinterfacesupportsmodemonhold-swift.var
 pub fn k_sc_prop_net_interface_supports_modem_on_hold() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceSupportsModemOnHold").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetInterfaceSupportsModemOnHold").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetinterfacetypeethernet-swift.var
 pub fn k_sc_val_net_interface_type_ethernet() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetInterfaceTypeEthernet").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetInterfaceTypeEthernet").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetinterfacetypefirewire-swift.var
 pub fn k_sc_val_net_interface_type_fire_wire() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetInterfaceTypeFireWire").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetInterfaceTypeFireWire").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetinterfacetypeppp-swift.var
 pub fn k_sc_val_net_interface_type_ppp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetInterfaceTypePPP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetInterfaceTypePPP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetinterfacetype6to4-swift.var
 pub fn k_sc_val_net_interface_type6to4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetInterfaceType6to4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetInterfaceType6to4").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetinterfacetypeipsec-swift.var
 pub fn k_sc_val_net_interface_type_ip_sec() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetInterfaceTypeIPSec").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetInterfaceTypeIPSec").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetinterfacesubtypepppoe-swift.var
 pub fn k_sc_val_net_interface_sub_type_pp_po_e() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetInterfaceSubTypePPPoE").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetInterfaceSubTypePPPoE").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetinterfacesubtypepppserial-swift.var
 pub fn k_sc_val_net_interface_sub_type_ppp_serial() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetInterfaceSubTypePPPSerial").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetInterfaceSubTypePPPSerial").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetinterfacesubtypepptp-swift.var
 pub fn k_sc_val_net_interface_sub_type_pptp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetInterfaceSubTypePPTP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetInterfaceSubTypePPTP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetinterfacesubtypel2tp-swift.var
 pub fn k_sc_val_net_interface_sub_type_l2_tp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetInterfaceSubTypeL2TP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetInterfaceSubTypeL2TP").as_ptr()))
 }
 
 ///|
@@ -6926,11 +4945,7 @@ pub fn k_sc_val_net_interface_sub_type_l2_tp() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecauthenticationmethod-swift.var
 pub fn k_sc_prop_net_ip_sec_authentication_method() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecAuthenticationMethod").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecAuthenticationMethod").as_ptr()))
 }
 
 ///|
@@ -6938,11 +4953,7 @@ pub fn k_sc_prop_net_ip_sec_authentication_method() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipseclocalcertificate-swift.var
 pub fn k_sc_prop_net_ip_sec_local_certificate() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecLocalCertificate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecLocalCertificate").as_ptr()))
 }
 
 ///|
@@ -6950,11 +4961,7 @@ pub fn k_sc_prop_net_ip_sec_local_certificate() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipseclocalidentifier-swift.var
 pub fn k_sc_prop_net_ip_sec_local_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecLocalIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecLocalIdentifier").as_ptr()))
 }
 
 ///|
@@ -6962,11 +4969,7 @@ pub fn k_sc_prop_net_ip_sec_local_identifier() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipseclocalidentifiertype-swift.var
 pub fn k_sc_prop_net_ip_sec_local_identifier_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecLocalIdentifierType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecLocalIdentifierType").as_ptr()))
 }
 
 ///|
@@ -6974,11 +4977,7 @@ pub fn k_sc_prop_net_ip_sec_local_identifier_type() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecsharedsecret-swift.var
 pub fn k_sc_prop_net_ip_sec_shared_secret() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecSharedSecret").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecSharedSecret").as_ptr()))
 }
 
 ///|
@@ -6986,11 +4985,7 @@ pub fn k_sc_prop_net_ip_sec_shared_secret() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecsharedsecretencryption-swift.var
 pub fn k_sc_prop_net_ip_sec_shared_secret_encryption() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecSharedSecretEncryption").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecSharedSecretEncryption").as_ptr()))
 }
 
 ///|
@@ -6998,11 +4993,7 @@ pub fn k_sc_prop_net_ip_sec_shared_secret_encryption() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecconnecttime-swift.var
 pub fn k_sc_prop_net_ip_sec_connect_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecConnectTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecConnectTime").as_ptr()))
 }
 
 ///|
@@ -7010,11 +5001,7 @@ pub fn k_sc_prop_net_ip_sec_connect_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecremoteaddress-swift.var
 pub fn k_sc_prop_net_ip_sec_remote_address() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecRemoteAddress").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecRemoteAddress").as_ptr()))
 }
 
 ///|
@@ -7022,11 +5009,7 @@ pub fn k_sc_prop_net_ip_sec_remote_address() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecstatus-swift.var
 pub fn k_sc_prop_net_ip_sec_status() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecStatus").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecStatus").as_ptr()))
 }
 
 ///|
@@ -7034,11 +5017,7 @@ pub fn k_sc_prop_net_ip_sec_status() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecxauthenabled-swift.var
 pub fn k_sc_prop_net_ip_sec_x_auth_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecXAuthEnabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecXAuthEnabled").as_ptr()))
 }
 
 ///|
@@ -7046,11 +5025,7 @@ pub fn k_sc_prop_net_ip_sec_x_auth_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecxauthname-swift.var
 pub fn k_sc_prop_net_ip_sec_x_auth_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecXAuthName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecXAuthName").as_ptr()))
 }
 
 ///|
@@ -7058,11 +5033,7 @@ pub fn k_sc_prop_net_ip_sec_x_auth_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecxauthpassword-swift.var
 pub fn k_sc_prop_net_ip_sec_x_auth_password() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecXAuthPassword").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecXAuthPassword").as_ptr()))
 }
 
 ///|
@@ -7070,81 +5041,49 @@ pub fn k_sc_prop_net_ip_sec_x_auth_password() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipsecxauthpasswordencryption-swift.var
 pub fn k_sc_prop_net_ip_sec_x_auth_password_encryption() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPSecXAuthPasswordEncryption").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPSecXAuthPasswordEncryption").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipsecauthenticationmethodsharedsecret-swift.var
 pub fn k_sc_val_net_ip_sec_authentication_method_shared_secret() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPSecAuthenticationMethodSharedSecret").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPSecAuthenticationMethodSharedSecret").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipsecauthenticationmethodcertificate-swift.var
 pub fn k_sc_val_net_ip_sec_authentication_method_certificate() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPSecAuthenticationMethodCertificate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPSecAuthenticationMethodCertificate").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipsecauthenticationmethodhybrid-swift.var
 pub fn k_sc_val_net_ip_sec_authentication_method_hybrid() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPSecAuthenticationMethodHybrid").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPSecAuthenticationMethodHybrid").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipseclocalidentifiertypekeyid-swift.var
 pub fn k_sc_val_net_ip_sec_local_identifier_type_key_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPSecLocalIdentifierTypeKeyID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPSecLocalIdentifierTypeKeyID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipsecsharedsecretencryptionkeychain-swift.var
 pub fn k_sc_val_net_ip_sec_shared_secret_encryption_keychain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPSecSharedSecretEncryptionKeychain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPSecSharedSecretEncryptionKeychain").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipsecxauthpasswordencryptionkeychain-swift.var
 pub fn k_sc_val_net_ip_sec_x_auth_password_encryption_keychain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPSecXAuthPasswordEncryptionKeychain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPSecXAuthPasswordEncryptionKeychain").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipsecxauthpasswordencryptionprompt-swift.var
 pub fn k_sc_val_net_ip_sec_x_auth_password_encryption_prompt() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPSecXAuthPasswordEncryptionPrompt").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPSecXAuthPasswordEncryptionPrompt").as_ptr()))
 }
 
 ///|
@@ -7152,11 +5091,7 @@ pub fn k_sc_val_net_ip_sec_x_auth_password_encryption_prompt() -> @CoreFoundatio
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv4addresses-swift.var
 pub fn k_sc_prop_net_i_pv4_addresses() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv4Addresses").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv4Addresses").as_ptr()))
 }
 
 ///|
@@ -7164,11 +5099,7 @@ pub fn k_sc_prop_net_i_pv4_addresses() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv4configmethod-swift.var
 pub fn k_sc_prop_net_i_pv4_config_method() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv4ConfigMethod").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv4ConfigMethod").as_ptr()))
 }
 
 ///|
@@ -7176,11 +5107,7 @@ pub fn k_sc_prop_net_i_pv4_config_method() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv4dhcpclientid-swift.var
 pub fn k_sc_prop_net_i_pv4_dhcp_client_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv4DHCPClientID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv4DHCPClientID").as_ptr()))
 }
 
 ///|
@@ -7188,11 +5115,7 @@ pub fn k_sc_prop_net_i_pv4_dhcp_client_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv4router-swift.var
 pub fn k_sc_prop_net_i_pv4_router() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv4Router").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv4Router").as_ptr()))
 }
 
 ///|
@@ -7200,11 +5123,7 @@ pub fn k_sc_prop_net_i_pv4_router() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv4subnetmasks-swift.var
 pub fn k_sc_prop_net_i_pv4_subnet_masks() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv4SubnetMasks").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv4SubnetMasks").as_ptr()))
 }
 
 ///|
@@ -7212,11 +5131,7 @@ pub fn k_sc_prop_net_i_pv4_subnet_masks() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv4destaddresses-swift.var
 pub fn k_sc_prop_net_i_pv4_dest_addresses() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv4DestAddresses").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv4DestAddresses").as_ptr()))
 }
 
 ///|
@@ -7224,81 +5139,49 @@ pub fn k_sc_prop_net_i_pv4_dest_addresses() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv4broadcastaddresses-swift.var
 pub fn k_sc_prop_net_i_pv4_broadcast_addresses() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv4BroadcastAddresses").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv4BroadcastAddresses").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv4configmethodautomatic-swift.var
 pub fn k_sc_val_net_i_pv4_config_method_automatic() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodAutomatic").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodAutomatic").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv4configmethodbootp-swift.var
 pub fn k_sc_val_net_i_pv4_config_method_bootp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodBOOTP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodBOOTP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv4configmethoddhcp-swift.var
 pub fn k_sc_val_net_i_pv4_config_method_dhcp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodDHCP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodDHCP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv4configmethodinform-swift.var
 pub fn k_sc_val_net_i_pv4_config_method_inform() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodINFORM").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodINFORM").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv4configmethodlinklocal-swift.var
 pub fn k_sc_val_net_i_pv4_config_method_link_local() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodLinkLocal").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodLinkLocal").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv4configmethodmanual-swift.var
 pub fn k_sc_val_net_i_pv4_config_method_manual() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodManual").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodManual").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv4configmethodppp-swift.var
 pub fn k_sc_val_net_i_pv4_config_method_ppp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodPPP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv4ConfigMethodPPP").as_ptr()))
 }
 
 ///|
@@ -7306,11 +5189,7 @@ pub fn k_sc_val_net_i_pv4_config_method_ppp() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv6addresses-swift.var
 pub fn k_sc_prop_net_i_pv6_addresses() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv6Addresses").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv6Addresses").as_ptr()))
 }
 
 ///|
@@ -7318,11 +5197,7 @@ pub fn k_sc_prop_net_i_pv6_addresses() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv6configmethod-swift.var
 pub fn k_sc_prop_net_i_pv6_config_method() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv6ConfigMethod").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv6ConfigMethod").as_ptr()))
 }
 
 ///|
@@ -7330,11 +5205,7 @@ pub fn k_sc_prop_net_i_pv6_config_method() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv6destaddresses-swift.var
 pub fn k_sc_prop_net_i_pv6_dest_addresses() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv6DestAddresses").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv6DestAddresses").as_ptr()))
 }
 
 ///|
@@ -7342,11 +5213,7 @@ pub fn k_sc_prop_net_i_pv6_dest_addresses() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv6flags-swift.var
 pub fn k_sc_prop_net_i_pv6_flags() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv6Flags").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv6Flags").as_ptr()))
 }
 
 ///|
@@ -7354,11 +5221,7 @@ pub fn k_sc_prop_net_i_pv6_flags() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv6prefixlength-swift.var
 pub fn k_sc_prop_net_i_pv6_prefix_length() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv6PrefixLength").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv6PrefixLength").as_ptr()))
 }
 
 ///|
@@ -7366,61 +5229,37 @@ pub fn k_sc_prop_net_i_pv6_prefix_length() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetipv6router-swift.var
 pub fn k_sc_prop_net_i_pv6_router() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetIPv6Router").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetIPv6Router").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv6configmethodautomatic-swift.var
 pub fn k_sc_val_net_i_pv6_config_method_automatic() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethodAutomatic").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethodAutomatic").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv6configmethodlinklocal-swift.var
 pub fn k_sc_val_net_i_pv6_config_method_link_local() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethodLinkLocal").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethodLinkLocal").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv6configmethodmanual-swift.var
 pub fn k_sc_val_net_i_pv6_config_method_manual() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethodManual").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethodManual").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv6configmethodrouteradvertisement-swift.var
 pub fn k_sc_val_net_i_pv6_config_method_router_advertisement() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethodRouterAdvertisement").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethodRouterAdvertisement").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetipv6configmethod6to4-swift.var
 pub fn k_sc_val_net_i_pv6_config_method6to4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethod6to4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetIPv6ConfigMethod6to4").as_ptr()))
 }
 
 ///|
@@ -7428,11 +5267,7 @@ pub fn k_sc_val_net_i_pv6_config_method6to4() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnet6to4relay-swift.var
 pub fn k_sc_prop_net6to4_relay() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNet6to4Relay").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNet6to4Relay").as_ptr()))
 }
 
 ///|
@@ -7440,11 +5275,7 @@ pub fn k_sc_prop_net6to4_relay() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetlinkactive-swift.var
 pub fn k_sc_prop_net_link_active() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetLinkActive").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetLinkActive").as_ptr()))
 }
 
 ///|
@@ -7452,11 +5283,7 @@ pub fn k_sc_prop_net_link_active() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetlinkdetaching-swift.var
 pub fn k_sc_prop_net_link_detaching() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetLinkDetaching").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetLinkDetaching").as_ptr()))
 }
 
 ///|
@@ -7464,11 +5291,7 @@ pub fn k_sc_prop_net_link_detaching() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemaccesspointname-swift.var
 pub fn k_sc_prop_net_modem_access_point_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemAccessPointName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemAccessPointName").as_ptr()))
 }
 
 ///|
@@ -7476,11 +5299,7 @@ pub fn k_sc_prop_net_modem_access_point_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemconnectionpersonality-swift.var
 pub fn k_sc_prop_net_modem_connection_personality() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemConnectionPersonality").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemConnectionPersonality").as_ptr()))
 }
 
 ///|
@@ -7488,11 +5307,7 @@ pub fn k_sc_prop_net_modem_connection_personality() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemconnectionscript-swift.var
 pub fn k_sc_prop_net_modem_connection_script() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemConnectionScript").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemConnectionScript").as_ptr()))
 }
 
 ///|
@@ -7500,11 +5315,7 @@ pub fn k_sc_prop_net_modem_connection_script() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemconnectspeed-swift.var
 pub fn k_sc_prop_net_modem_connect_speed() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemConnectSpeed").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemConnectSpeed").as_ptr()))
 }
 
 ///|
@@ -7512,11 +5323,7 @@ pub fn k_sc_prop_net_modem_connect_speed() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemdatacompression-swift.var
 pub fn k_sc_prop_net_modem_data_compression() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemDataCompression").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemDataCompression").as_ptr()))
 }
 
 ///|
@@ -7524,11 +5331,7 @@ pub fn k_sc_prop_net_modem_data_compression() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemdevicecontextid-swift.var
 pub fn k_sc_prop_net_modem_device_context_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemDeviceContextID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemDeviceContextID").as_ptr()))
 }
 
 ///|
@@ -7536,11 +5339,7 @@ pub fn k_sc_prop_net_modem_device_context_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemdevicemodel-swift.var
 pub fn k_sc_prop_net_modem_device_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemDeviceModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemDeviceModel").as_ptr()))
 }
 
 ///|
@@ -7548,11 +5347,7 @@ pub fn k_sc_prop_net_modem_device_model() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemdevicevendor-swift.var
 pub fn k_sc_prop_net_modem_device_vendor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemDeviceVendor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemDeviceVendor").as_ptr()))
 }
 
 ///|
@@ -7560,11 +5355,7 @@ pub fn k_sc_prop_net_modem_device_vendor() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemdialmode-swift.var
 pub fn k_sc_prop_net_modem_dial_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemDialMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemDialMode").as_ptr()))
 }
 
 ///|
@@ -7572,11 +5363,7 @@ pub fn k_sc_prop_net_modem_dial_mode() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemerrorcorrection-swift.var
 pub fn k_sc_prop_net_modem_error_correction() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemErrorCorrection").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemErrorCorrection").as_ptr()))
 }
 
 ///|
@@ -7584,11 +5371,7 @@ pub fn k_sc_prop_net_modem_error_correction() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemholdcallwaitingaudiblealert-swift.var
 pub fn k_sc_prop_net_modem_hold_call_waiting_audible_alert() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldCallWaitingAudibleAlert").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldCallWaitingAudibleAlert").as_ptr()))
 }
 
 ///|
@@ -7596,11 +5379,7 @@ pub fn k_sc_prop_net_modem_hold_call_waiting_audible_alert() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemholddisconnectonanswer-swift.var
 pub fn k_sc_prop_net_modem_hold_disconnect_on_answer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldDisconnectOnAnswer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldDisconnectOnAnswer").as_ptr()))
 }
 
 ///|
@@ -7608,11 +5387,7 @@ pub fn k_sc_prop_net_modem_hold_disconnect_on_answer() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemholdenabled-swift.var
 pub fn k_sc_prop_net_modem_hold_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldEnabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldEnabled").as_ptr()))
 }
 
 ///|
@@ -7620,11 +5395,7 @@ pub fn k_sc_prop_net_modem_hold_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemholdreminder-swift.var
 pub fn k_sc_prop_net_modem_hold_reminder() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldReminder").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldReminder").as_ptr()))
 }
 
 ///|
@@ -7632,11 +5403,7 @@ pub fn k_sc_prop_net_modem_hold_reminder() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemholdremindertime-swift.var
 pub fn k_sc_prop_net_modem_hold_reminder_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldReminderTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemHoldReminderTime").as_ptr()))
 }
 
 ///|
@@ -7644,11 +5411,7 @@ pub fn k_sc_prop_net_modem_hold_reminder_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemnote-swift.var
 pub fn k_sc_prop_net_modem_note() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemNote").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemNote").as_ptr()))
 }
 
 ///|
@@ -7656,11 +5419,7 @@ pub fn k_sc_prop_net_modem_note() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodempulsedial-swift.var
 pub fn k_sc_prop_net_modem_pulse_dial() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemPulseDial").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemPulseDial").as_ptr()))
 }
 
 ///|
@@ -7668,11 +5427,7 @@ pub fn k_sc_prop_net_modem_pulse_dial() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemspeaker-swift.var
 pub fn k_sc_prop_net_modem_speaker() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemSpeaker").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemSpeaker").as_ptr()))
 }
 
 ///|
@@ -7680,41 +5435,25 @@ pub fn k_sc_prop_net_modem_speaker() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetmodemspeed-swift.var
 pub fn k_sc_prop_net_modem_speed() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetModemSpeed").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetModemSpeed").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetmodemdialmodeignoredialtone-swift.var
 pub fn k_sc_val_net_modem_dial_mode_ignore_dial_tone() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetModemDialModeIgnoreDialTone").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetModemDialModeIgnoreDialTone").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetmodemdialmodemanual-swift.var
 pub fn k_sc_val_net_modem_dial_mode_manual() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetModemDialModeManual").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetModemDialModeManual").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetmodemdialmodewaitfordialtone-swift.var
 pub fn k_sc_val_net_modem_dial_mode_wait_for_dial_tone() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetModemDialModeWaitForDialTone").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetModemDialModeWaitForDialTone").as_ptr()))
 }
 
 ///|
@@ -7722,11 +5461,7 @@ pub fn k_sc_val_net_modem_dial_mode_wait_for_dial_tone() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppacspenabled-swift.var
 pub fn k_sc_prop_net_pppacsp_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPACSPEnabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPACSPEnabled").as_ptr()))
 }
 
 ///|
@@ -7734,11 +5469,7 @@ pub fn k_sc_prop_net_pppacsp_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppconnecttime-swift.var
 pub fn k_sc_prop_net_ppp_connect_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPConnectTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPConnectTime").as_ptr()))
 }
 
 ///|
@@ -7746,11 +5477,7 @@ pub fn k_sc_prop_net_ppp_connect_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppdevicelastcause-swift.var
 pub fn k_sc_prop_net_ppp_device_last_cause() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPDeviceLastCause").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPDeviceLastCause").as_ptr()))
 }
 
 ///|
@@ -7758,11 +5485,7 @@ pub fn k_sc_prop_net_ppp_device_last_cause() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppdialondemand-swift.var
 pub fn k_sc_prop_net_ppp_dial_on_demand() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPDialOnDemand").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPDialOnDemand").as_ptr()))
 }
 
 ///|
@@ -7770,11 +5493,7 @@ pub fn k_sc_prop_net_ppp_dial_on_demand() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppdisconnectonfastuserswitch-swift.var
 pub fn k_sc_prop_net_ppp_disconnect_on_fast_user_switch() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnFastUserSwitch").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnFastUserSwitch").as_ptr()))
 }
 
 ///|
@@ -7782,11 +5501,7 @@ pub fn k_sc_prop_net_ppp_disconnect_on_fast_user_switch() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppdisconnectonidle-swift.var
 pub fn k_sc_prop_net_ppp_disconnect_on_idle() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnIdle").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnIdle").as_ptr()))
 }
 
 ///|
@@ -7794,11 +5509,7 @@ pub fn k_sc_prop_net_ppp_disconnect_on_idle() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppdisconnectonidletimer-swift.var
 pub fn k_sc_prop_net_ppp_disconnect_on_idle_timer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnIdleTimer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnIdleTimer").as_ptr()))
 }
 
 ///|
@@ -7806,11 +5517,7 @@ pub fn k_sc_prop_net_ppp_disconnect_on_idle_timer() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppdisconnectonlogout-swift.var
 pub fn k_sc_prop_net_ppp_disconnect_on_logout() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnLogout").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnLogout").as_ptr()))
 }
 
 ///|
@@ -7818,11 +5525,7 @@ pub fn k_sc_prop_net_ppp_disconnect_on_logout() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppdisconnectonsleep-swift.var
 pub fn k_sc_prop_net_ppp_disconnect_on_sleep() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnSleep").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectOnSleep").as_ptr()))
 }
 
 ///|
@@ -7830,11 +5533,7 @@ pub fn k_sc_prop_net_ppp_disconnect_on_sleep() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppdisconnecttime-swift.var
 pub fn k_sc_prop_net_ppp_disconnect_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPDisconnectTime").as_ptr()))
 }
 
 ///|
@@ -7842,11 +5541,7 @@ pub fn k_sc_prop_net_ppp_disconnect_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppidlereminder-swift.var
 pub fn k_sc_prop_net_ppp_idle_reminder() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPIdleReminder").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPIdleReminder").as_ptr()))
 }
 
 ///|
@@ -7854,11 +5549,7 @@ pub fn k_sc_prop_net_ppp_idle_reminder() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppidleremindertimer-swift.var
 pub fn k_sc_prop_net_ppp_idle_reminder_timer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPIdleReminderTimer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPIdleReminderTimer").as_ptr()))
 }
 
 ///|
@@ -7866,11 +5557,7 @@ pub fn k_sc_prop_net_ppp_idle_reminder_timer() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplastcause-swift.var
 pub fn k_sc_prop_net_ppp_last_cause() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLastCause").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLastCause").as_ptr()))
 }
 
 ///|
@@ -7878,11 +5565,7 @@ pub fn k_sc_prop_net_ppp_last_cause() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplogfile-swift.var
 pub fn k_sc_prop_net_ppp_logfile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLogfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLogfile").as_ptr()))
 }
 
 ///|
@@ -7890,11 +5573,7 @@ pub fn k_sc_prop_net_ppp_logfile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppplugins-swift.var
 pub fn k_sc_prop_net_ppp_plugins() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPPlugins").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPPlugins").as_ptr()))
 }
 
 ///|
@@ -7902,11 +5581,7 @@ pub fn k_sc_prop_net_ppp_plugins() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppretryconnecttime-swift.var
 pub fn k_sc_prop_net_ppp_retry_connect_time() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPRetryConnectTime").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPRetryConnectTime").as_ptr()))
 }
 
 ///|
@@ -7914,11 +5589,7 @@ pub fn k_sc_prop_net_ppp_retry_connect_time() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppsessiontimer-swift.var
 pub fn k_sc_prop_net_ppp_session_timer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPSessionTimer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPSessionTimer").as_ptr()))
 }
 
 ///|
@@ -7926,11 +5597,7 @@ pub fn k_sc_prop_net_ppp_session_timer() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppstatus-swift.var
 pub fn k_sc_prop_net_ppp_status() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPStatus").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPStatus").as_ptr()))
 }
 
 ///|
@@ -7938,11 +5605,7 @@ pub fn k_sc_prop_net_ppp_status() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppusesessiontimer-swift.var
 pub fn k_sc_prop_net_ppp_use_session_timer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPUseSessionTimer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPUseSessionTimer").as_ptr()))
 }
 
 ///|
@@ -7950,11 +5613,7 @@ pub fn k_sc_prop_net_ppp_use_session_timer() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppverboselogging-swift.var
 pub fn k_sc_prop_net_ppp_verbose_logging() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPVerboseLogging").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPVerboseLogging").as_ptr()))
 }
 
 ///|
@@ -7962,11 +5621,7 @@ pub fn k_sc_prop_net_ppp_verbose_logging() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppautheapplugins-swift.var
 pub fn k_sc_prop_net_ppp_auth_eap_plugins() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthEAPPlugins").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthEAPPlugins").as_ptr()))
 }
 
 ///|
@@ -7974,11 +5629,7 @@ pub fn k_sc_prop_net_ppp_auth_eap_plugins() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppauthname-swift.var
 pub fn k_sc_prop_net_ppp_auth_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthName").as_ptr()))
 }
 
 ///|
@@ -7986,11 +5637,7 @@ pub fn k_sc_prop_net_ppp_auth_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppauthpassword-swift.var
 pub fn k_sc_prop_net_ppp_auth_password() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthPassword").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthPassword").as_ptr()))
 }
 
 ///|
@@ -7998,11 +5645,7 @@ pub fn k_sc_prop_net_ppp_auth_password() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppauthpasswordencryption-swift.var
 pub fn k_sc_prop_net_ppp_auth_password_encryption() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthPasswordEncryption").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthPasswordEncryption").as_ptr()))
 }
 
 ///|
@@ -8010,11 +5653,7 @@ pub fn k_sc_prop_net_ppp_auth_password_encryption() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppauthprompt-swift.var
 pub fn k_sc_prop_net_ppp_auth_prompt() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthPrompt").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthPrompt").as_ptr()))
 }
 
 ///|
@@ -8022,31 +5661,19 @@ pub fn k_sc_prop_net_ppp_auth_prompt() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppauthprotocol-swift.var
 pub fn k_sc_prop_net_ppp_auth_protocol() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthProtocol").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPAuthProtocol").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetpppauthpasswordencryptionkeychain-swift.var
 pub fn k_sc_val_net_ppp_auth_password_encryption_keychain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthPasswordEncryptionKeychain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthPasswordEncryptionKeychain").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetpppauthpasswordencryptiontoken-swift.var
 pub fn k_sc_val_net_ppp_auth_password_encryption_token() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthPasswordEncryptionToken").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthPasswordEncryptionToken").as_ptr()))
 }
 
 ///|
@@ -8054,11 +5681,7 @@ pub fn k_sc_val_net_ppp_auth_password_encryption_token() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetpppauthpromptbefore-swift.var
 pub fn k_sc_val_net_ppp_auth_prompt_before() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthPromptBefore").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthPromptBefore").as_ptr()))
 }
 
 ///|
@@ -8066,11 +5689,7 @@ pub fn k_sc_val_net_ppp_auth_prompt_before() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetpppauthpromptafter-swift.var
 pub fn k_sc_val_net_ppp_auth_prompt_after() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthPromptAfter").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthPromptAfter").as_ptr()))
 }
 
 ///|
@@ -8078,11 +5697,7 @@ pub fn k_sc_val_net_ppp_auth_prompt_after() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetpppauthprotocolchap-swift.var
 pub fn k_sc_val_net_ppp_auth_protocol_chap() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolCHAP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolCHAP").as_ptr()))
 }
 
 ///|
@@ -8090,11 +5705,7 @@ pub fn k_sc_val_net_ppp_auth_protocol_chap() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetpppauthprotocoleap-swift.var
 pub fn k_sc_val_net_ppp_auth_protocol_eap() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolEAP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolEAP").as_ptr()))
 }
 
 ///|
@@ -8102,11 +5713,7 @@ pub fn k_sc_val_net_ppp_auth_protocol_eap() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetpppauthprotocolmschap1-swift.var
 pub fn k_sc_val_net_ppp_auth_protocol_mschap1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolMSCHAP1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolMSCHAP1").as_ptr()))
 }
 
 ///|
@@ -8114,11 +5721,7 @@ pub fn k_sc_val_net_ppp_auth_protocol_mschap1() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetpppauthprotocolmschap2-swift.var
 pub fn k_sc_val_net_ppp_auth_protocol_mschap2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolMSCHAP2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolMSCHAP2").as_ptr()))
 }
 
 ///|
@@ -8126,11 +5729,7 @@ pub fn k_sc_val_net_ppp_auth_protocol_mschap2() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetpppauthprotocolpap-swift.var
 pub fn k_sc_val_net_ppp_auth_protocol_pap() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolPAP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetPPPAuthProtocolPAP").as_ptr()))
 }
 
 ///|
@@ -8138,11 +5737,7 @@ pub fn k_sc_val_net_ppp_auth_protocol_pap() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppcommalternateremoteaddress-swift.var
 pub fn k_sc_prop_net_ppp_comm_alternate_remote_address() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommAlternateRemoteAddress").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommAlternateRemoteAddress").as_ptr()))
 }
 
 ///|
@@ -8150,11 +5745,7 @@ pub fn k_sc_prop_net_ppp_comm_alternate_remote_address() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppcommconnectdelay-swift.var
 pub fn k_sc_prop_net_ppp_comm_connect_delay() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommConnectDelay").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommConnectDelay").as_ptr()))
 }
 
 ///|
@@ -8162,11 +5753,7 @@ pub fn k_sc_prop_net_ppp_comm_connect_delay() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppcommdisplayterminalwindow-swift.var
 pub fn k_sc_prop_net_ppp_comm_display_terminal_window() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommDisplayTerminalWindow").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommDisplayTerminalWindow").as_ptr()))
 }
 
 ///|
@@ -8174,11 +5761,7 @@ pub fn k_sc_prop_net_ppp_comm_display_terminal_window() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppcommredialcount-swift.var
 pub fn k_sc_prop_net_ppp_comm_redial_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommRedialCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommRedialCount").as_ptr()))
 }
 
 ///|
@@ -8186,11 +5769,7 @@ pub fn k_sc_prop_net_ppp_comm_redial_count() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppcommredialenabled-swift.var
 pub fn k_sc_prop_net_ppp_comm_redial_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommRedialEnabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommRedialEnabled").as_ptr()))
 }
 
 ///|
@@ -8198,11 +5777,7 @@ pub fn k_sc_prop_net_ppp_comm_redial_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppcommredialinterval-swift.var
 pub fn k_sc_prop_net_ppp_comm_redial_interval() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommRedialInterval").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommRedialInterval").as_ptr()))
 }
 
 ///|
@@ -8210,11 +5785,7 @@ pub fn k_sc_prop_net_ppp_comm_redial_interval() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppcommremoteaddress-swift.var
 pub fn k_sc_prop_net_ppp_comm_remote_address() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommRemoteAddress").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommRemoteAddress").as_ptr()))
 }
 
 ///|
@@ -8222,11 +5793,7 @@ pub fn k_sc_prop_net_ppp_comm_remote_address() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppcommterminalscript-swift.var
 pub fn k_sc_prop_net_ppp_comm_terminal_script() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommTerminalScript").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommTerminalScript").as_ptr()))
 }
 
 ///|
@@ -8234,11 +5801,7 @@ pub fn k_sc_prop_net_ppp_comm_terminal_script() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppcommuseterminalscript-swift.var
 pub fn k_sc_prop_net_ppp_comm_use_terminal_script() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommUseTerminalScript").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCommUseTerminalScript").as_ptr()))
 }
 
 ///|
@@ -8246,11 +5809,7 @@ pub fn k_sc_prop_net_ppp_comm_use_terminal_script() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppccpenabled-swift.var
 pub fn k_sc_prop_net_pppccp_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCCPEnabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCCPEnabled").as_ptr()))
 }
 
 ///|
@@ -8258,11 +5817,7 @@ pub fn k_sc_prop_net_pppccp_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppccpmppe40enabled-swift.var
 pub fn k_sc_prop_net_pppccpmppe40_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCCPMPPE40Enabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCCPMPPE40Enabled").as_ptr()))
 }
 
 ///|
@@ -8270,11 +5825,7 @@ pub fn k_sc_prop_net_pppccpmppe40_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppccpmppe128enabled-swift.var
 pub fn k_sc_prop_net_pppccpmppe128_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPCCPMPPE128Enabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPCCPMPPE128Enabled").as_ptr()))
 }
 
 ///|
@@ -8282,11 +5833,7 @@ pub fn k_sc_prop_net_pppccpmppe128_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppipcpcompressionvj-swift.var
 pub fn k_sc_prop_net_pppipcp_compression_vj() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPIPCPCompressionVJ").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPIPCPCompressionVJ").as_ptr()))
 }
 
 ///|
@@ -8294,11 +5841,7 @@ pub fn k_sc_prop_net_pppipcp_compression_vj() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetpppipcpusepeerdns-swift.var
 pub fn k_sc_prop_net_pppipcp_use_peer_dns() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPIPCPUsePeerDNS").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPIPCPUsePeerDNS").as_ptr()))
 }
 
 ///|
@@ -8306,11 +5849,7 @@ pub fn k_sc_prop_net_pppipcp_use_peer_dns() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplcpechoenabled-swift.var
 pub fn k_sc_prop_net_ppplcp_echo_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPEchoEnabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPEchoEnabled").as_ptr()))
 }
 
 ///|
@@ -8318,11 +5857,7 @@ pub fn k_sc_prop_net_ppplcp_echo_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplcpechofailure-swift.var
 pub fn k_sc_prop_net_ppplcp_echo_failure() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPEchoFailure").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPEchoFailure").as_ptr()))
 }
 
 ///|
@@ -8330,11 +5865,7 @@ pub fn k_sc_prop_net_ppplcp_echo_failure() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplcpechointerval-swift.var
 pub fn k_sc_prop_net_ppplcp_echo_interval() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPEchoInterval").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPEchoInterval").as_ptr()))
 }
 
 ///|
@@ -8342,11 +5873,7 @@ pub fn k_sc_prop_net_ppplcp_echo_interval() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplcpcompressionacfield-swift.var
 pub fn k_sc_prop_net_ppplcp_compression_ac_field() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPCompressionACField").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPCompressionACField").as_ptr()))
 }
 
 ///|
@@ -8354,11 +5881,7 @@ pub fn k_sc_prop_net_ppplcp_compression_ac_field() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplcpcompressionpfield-swift.var
 pub fn k_sc_prop_net_ppplcp_compression_p_field() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPCompressionPField").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPCompressionPField").as_ptr()))
 }
 
 ///|
@@ -8366,11 +5889,7 @@ pub fn k_sc_prop_net_ppplcp_compression_p_field() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplcpmru-swift.var
 pub fn k_sc_prop_net_ppplcpmru() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPMRU").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPMRU").as_ptr()))
 }
 
 ///|
@@ -8378,11 +5897,7 @@ pub fn k_sc_prop_net_ppplcpmru() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplcpmtu-swift.var
 pub fn k_sc_prop_net_ppplcpmtu() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPMTU").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPMTU").as_ptr()))
 }
 
 ///|
@@ -8390,11 +5905,7 @@ pub fn k_sc_prop_net_ppplcpmtu() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplcpreceiveaccm-swift.var
 pub fn k_sc_prop_net_ppplcp_receive_accm() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPReceiveACCM").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPReceiveACCM").as_ptr()))
 }
 
 ///|
@@ -8402,11 +5913,7 @@ pub fn k_sc_prop_net_ppplcp_receive_accm() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetppplcptransmitaccm-swift.var
 pub fn k_sc_prop_net_ppplcp_transmit_accm() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPTransmitACCM").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetPPPLCPTransmitACCM").as_ptr()))
 }
 
 ///|
@@ -8414,11 +5921,7 @@ pub fn k_sc_prop_net_ppplcp_transmit_accm() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetl2tpipsecsharedsecret-swift.var
 pub fn k_sc_prop_net_l2_tpip_sec_shared_secret() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetL2TPIPSecSharedSecret").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetL2TPIPSecSharedSecret").as_ptr()))
 }
 
 ///|
@@ -8426,11 +5929,7 @@ pub fn k_sc_prop_net_l2_tpip_sec_shared_secret() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetl2tpipsecsharedsecretencryption-swift.var
 pub fn k_sc_prop_net_l2_tpip_sec_shared_secret_encryption() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetL2TPIPSecSharedSecretEncryption").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetL2TPIPSecSharedSecretEncryption").as_ptr()))
 }
 
 ///|
@@ -8438,43 +5937,25 @@ pub fn k_sc_prop_net_l2_tpip_sec_shared_secret_encryption() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetl2tptransport-swift.var
 pub fn k_sc_prop_net_l2_tp_transport() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetL2TPTransport").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetL2TPTransport").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetl2tpipsecsharedsecretencryptionkeychain-swift.var
 pub fn k_sc_val_net_l2_tpip_sec_shared_secret_encryption_keychain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kSCValNetL2TPIPSecSharedSecretEncryptionKeychain",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetL2TPIPSecSharedSecretEncryptionKeychain").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetl2tptransportip-swift.var
 pub fn k_sc_val_net_l2_tp_transport_ip() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetL2TPTransportIP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetL2TPTransportIP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetl2tptransportipsec-swift.var
 pub fn k_sc_val_net_l2_tp_transport_ip_sec() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetL2TPTransportIPSec").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetL2TPTransportIPSec").as_ptr()))
 }
 
 ///|
@@ -8482,11 +5963,7 @@ pub fn k_sc_val_net_l2_tp_transport_ip_sec() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesexceptionslist-swift.var
 pub fn k_sc_prop_net_proxies_exceptions_list() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesExceptionsList").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesExceptionsList").as_ptr()))
 }
 
 ///|
@@ -8494,11 +5971,7 @@ pub fn k_sc_prop_net_proxies_exceptions_list() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesexcludesimplehostnames-swift.var
 pub fn k_sc_prop_net_proxies_exclude_simple_hostnames() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesExcludeSimpleHostnames").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesExcludeSimpleHostnames").as_ptr()))
 }
 
 ///|
@@ -8506,11 +5979,7 @@ pub fn k_sc_prop_net_proxies_exclude_simple_hostnames() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesftpenable-swift.var
 pub fn k_sc_prop_net_proxies_ftp_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPEnable").as_ptr()))
 }
 
 ///|
@@ -8518,11 +5987,7 @@ pub fn k_sc_prop_net_proxies_ftp_enable() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesftppassive-swift.var
 pub fn k_sc_prop_net_proxies_ftp_passive() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPPassive").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPPassive").as_ptr()))
 }
 
 ///|
@@ -8530,11 +5995,7 @@ pub fn k_sc_prop_net_proxies_ftp_passive() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesftpport-swift.var
 pub fn k_sc_prop_net_proxies_ftp_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPPort").as_ptr()))
 }
 
 ///|
@@ -8542,11 +6003,7 @@ pub fn k_sc_prop_net_proxies_ftp_port() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesftpproxy-swift.var
 pub fn k_sc_prop_net_proxies_ftp_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPProxy").as_ptr()))
 }
 
 ///|
@@ -8554,11 +6011,7 @@ pub fn k_sc_prop_net_proxies_ftp_proxy() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesftpuser-swift.var
 pub fn k_sc_prop_net_proxies_ftp_user() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPUser").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesFTPUser").as_ptr()))
 }
 
 ///|
@@ -8566,11 +6019,7 @@ pub fn k_sc_prop_net_proxies_ftp_user() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesgopherenable-swift.var
 pub fn k_sc_prop_net_proxies_gopher_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesGopherEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesGopherEnable").as_ptr()))
 }
 
 ///|
@@ -8578,11 +6027,7 @@ pub fn k_sc_prop_net_proxies_gopher_enable() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesgopherport-swift.var
 pub fn k_sc_prop_net_proxies_gopher_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesGopherPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesGopherPort").as_ptr()))
 }
 
 ///|
@@ -8590,11 +6035,7 @@ pub fn k_sc_prop_net_proxies_gopher_port() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesgopherproxy-swift.var
 pub fn k_sc_prop_net_proxies_gopher_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesGopherProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesGopherProxy").as_ptr()))
 }
 
 ///|
@@ -8602,11 +6043,7 @@ pub fn k_sc_prop_net_proxies_gopher_proxy() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesgopheruser-swift.var
 pub fn k_sc_prop_net_proxies_gopher_user() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesGopherUser").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesGopherUser").as_ptr()))
 }
 
 ///|
@@ -8614,11 +6051,7 @@ pub fn k_sc_prop_net_proxies_gopher_user() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxieshttpenable-swift.var
 pub fn k_sc_prop_net_proxies_http_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPEnable").as_ptr()))
 }
 
 ///|
@@ -8626,11 +6059,7 @@ pub fn k_sc_prop_net_proxies_http_enable() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxieshttpport-swift.var
 pub fn k_sc_prop_net_proxies_http_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPPort").as_ptr()))
 }
 
 ///|
@@ -8638,11 +6067,7 @@ pub fn k_sc_prop_net_proxies_http_port() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxieshttpproxy-swift.var
 pub fn k_sc_prop_net_proxies_http_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPProxy").as_ptr()))
 }
 
 ///|
@@ -8650,11 +6075,7 @@ pub fn k_sc_prop_net_proxies_http_proxy() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxieshttpuser-swift.var
 pub fn k_sc_prop_net_proxies_http_user() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPUser").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPUser").as_ptr()))
 }
 
 ///|
@@ -8662,11 +6083,7 @@ pub fn k_sc_prop_net_proxies_http_user() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxieshttpsenable-swift.var
 pub fn k_sc_prop_net_proxies_https_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPSEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPSEnable").as_ptr()))
 }
 
 ///|
@@ -8674,11 +6091,7 @@ pub fn k_sc_prop_net_proxies_https_enable() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxieshttpsport-swift.var
 pub fn k_sc_prop_net_proxies_https_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPSPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPSPort").as_ptr()))
 }
 
 ///|
@@ -8686,11 +6099,7 @@ pub fn k_sc_prop_net_proxies_https_port() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxieshttpsproxy-swift.var
 pub fn k_sc_prop_net_proxies_https_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPSProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPSProxy").as_ptr()))
 }
 
 ///|
@@ -8698,11 +6107,7 @@ pub fn k_sc_prop_net_proxies_https_proxy() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxieshttpsuser-swift.var
 pub fn k_sc_prop_net_proxies_https_user() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPSUser").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesHTTPSUser").as_ptr()))
 }
 
 ///|
@@ -8710,11 +6115,7 @@ pub fn k_sc_prop_net_proxies_https_user() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesrtspenable-swift.var
 pub fn k_sc_prop_net_proxies_rtsp_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesRTSPEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesRTSPEnable").as_ptr()))
 }
 
 ///|
@@ -8722,11 +6123,7 @@ pub fn k_sc_prop_net_proxies_rtsp_enable() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesrtspport-swift.var
 pub fn k_sc_prop_net_proxies_rtsp_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesRTSPPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesRTSPPort").as_ptr()))
 }
 
 ///|
@@ -8734,11 +6131,7 @@ pub fn k_sc_prop_net_proxies_rtsp_port() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesrtspproxy-swift.var
 pub fn k_sc_prop_net_proxies_rtsp_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesRTSPProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesRTSPProxy").as_ptr()))
 }
 
 ///|
@@ -8746,11 +6139,7 @@ pub fn k_sc_prop_net_proxies_rtsp_proxy() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesrtspuser-swift.var
 pub fn k_sc_prop_net_proxies_rtsp_user() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesRTSPUser").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesRTSPUser").as_ptr()))
 }
 
 ///|
@@ -8758,11 +6147,7 @@ pub fn k_sc_prop_net_proxies_rtsp_user() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiessocksenable-swift.var
 pub fn k_sc_prop_net_proxies_socks_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesSOCKSEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesSOCKSEnable").as_ptr()))
 }
 
 ///|
@@ -8770,11 +6155,7 @@ pub fn k_sc_prop_net_proxies_socks_enable() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiessocksport-swift.var
 pub fn k_sc_prop_net_proxies_socks_port() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesSOCKSPort").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesSOCKSPort").as_ptr()))
 }
 
 ///|
@@ -8782,11 +6163,7 @@ pub fn k_sc_prop_net_proxies_socks_port() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiessocksproxy-swift.var
 pub fn k_sc_prop_net_proxies_socks_proxy() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesSOCKSProxy").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesSOCKSProxy").as_ptr()))
 }
 
 ///|
@@ -8794,11 +6171,7 @@ pub fn k_sc_prop_net_proxies_socks_proxy() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiessocksuser-swift.var
 pub fn k_sc_prop_net_proxies_socks_user() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesSOCKSUser").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesSOCKSUser").as_ptr()))
 }
 
 ///|
@@ -8806,11 +6179,7 @@ pub fn k_sc_prop_net_proxies_socks_user() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesproxyautoconfigenable-swift.var
 pub fn k_sc_prop_net_proxies_proxy_auto_config_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesProxyAutoConfigEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesProxyAutoConfigEnable").as_ptr()))
 }
 
 ///|
@@ -8818,11 +6187,7 @@ pub fn k_sc_prop_net_proxies_proxy_auto_config_enable() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesproxyautoconfigjavascript-swift.var
 pub fn k_sc_prop_net_proxies_proxy_auto_config_java_script() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesProxyAutoConfigJavaScript").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesProxyAutoConfigJavaScript").as_ptr()))
 }
 
 ///|
@@ -8830,11 +6195,7 @@ pub fn k_sc_prop_net_proxies_proxy_auto_config_java_script() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesproxyautoconfigurlstring-swift.var
 pub fn k_sc_prop_net_proxies_proxy_auto_config_url_string() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesProxyAutoConfigURLString").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesProxyAutoConfigURLString").as_ptr()))
 }
 
 ///|
@@ -8842,11 +6203,7 @@ pub fn k_sc_prop_net_proxies_proxy_auto_config_url_string() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetproxiesproxyautodiscoveryenable-swift.var
 pub fn k_sc_prop_net_proxies_proxy_auto_discovery_enable() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetProxiesProxyAutoDiscoveryEnable").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetProxiesProxyAutoDiscoveryEnable").as_ptr()))
 }
 
 ///|
@@ -8854,11 +6211,7 @@ pub fn k_sc_prop_net_proxies_proxy_auto_discovery_enable() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetsmbnetbiosname-swift.var
 pub fn k_sc_prop_net_smb_net_bios_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetSMBNetBIOSName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetSMBNetBIOSName").as_ptr()))
 }
 
 ///|
@@ -8866,11 +6219,7 @@ pub fn k_sc_prop_net_smb_net_bios_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetsmbnetbiosnodetype-swift.var
 pub fn k_sc_prop_net_smb_net_bios_node_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetSMBNetBIOSNodeType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetSMBNetBIOSNodeType").as_ptr()))
 }
 
 ///|
@@ -8878,11 +6227,7 @@ pub fn k_sc_prop_net_smb_net_bios_node_type() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetsmbnetbiosscope-c.var
 pub fn k_sc_prop_net_smb_net_bios_scope() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetSMBNetBIOSScope").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetSMBNetBIOSScope").as_ptr()))
 }
 
 ///|
@@ -8890,11 +6235,7 @@ pub fn k_sc_prop_net_smb_net_bios_scope() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetsmbwinsaddresses-swift.var
 pub fn k_sc_prop_net_smbwins_addresses() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetSMBWINSAddresses").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetSMBWINSAddresses").as_ptr()))
 }
 
 ///|
@@ -8902,61 +6243,37 @@ pub fn k_sc_prop_net_smbwins_addresses() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropnetsmbworkgroup-swift.var
 pub fn k_sc_prop_net_smb_workgroup() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropNetSMBWorkgroup").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropNetSMBWorkgroup").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetsmbnetbiosnodetypebroadcast-swift.var
 pub fn k_sc_val_net_smb_net_bios_node_type_broadcast() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetSMBNetBIOSNodeTypeBroadcast").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetSMBNetBIOSNodeTypeBroadcast").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetsmbnetbiosnodetypepeer-swift.var
 pub fn k_sc_val_net_smb_net_bios_node_type_peer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetSMBNetBIOSNodeTypePeer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetSMBNetBIOSNodeTypePeer").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetsmbnetbiosnodetypemixed-swift.var
 pub fn k_sc_val_net_smb_net_bios_node_type_mixed() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetSMBNetBIOSNodeTypeMixed").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetSMBNetBIOSNodeTypeMixed").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscvalnetsmbnetbiosnodetypehybrid-swift.var
 pub fn k_sc_val_net_smb_net_bios_node_type_hybrid() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCValNetSMBNetBIOSNodeTypeHybrid").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCValNetSMBNetBIOSNodeTypeHybrid").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscentusersconsoleuser-swift.var
 pub fn k_sc_ent_users_console_user() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCEntUsersConsoleUser").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCEntUsersConsoleUser").as_ptr()))
 }
 
 ///|
@@ -8964,11 +6281,7 @@ pub fn k_sc_ent_users_console_user() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropsystemcomputername-swift.var
 pub fn k_sc_prop_system_computer_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropSystemComputerName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropSystemComputerName").as_ptr()))
 }
 
 ///|
@@ -8976,61 +6289,37 @@ pub fn k_sc_prop_system_computer_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropsystemcomputernameencoding-swift.var
 pub fn k_sc_prop_system_computer_name_encoding() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropSystemComputerNameEncoding").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropSystemComputerNameEncoding").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstoredomainfile-swift.var
 pub fn k_sc_dynamic_store_domain_file() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainFile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainFile").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstoredomainplugin-swift.var
 pub fn k_sc_dynamic_store_domain_plugin() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainPlugin").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainPlugin").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstoredomainsetup-swift.var
 pub fn k_sc_dynamic_store_domain_setup() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainSetup").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainSetup").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstoredomainstate-swift.var
 pub fn k_sc_dynamic_store_domain_state() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainState").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainState").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstoredomainprefs-swift.var
 pub fn k_sc_dynamic_store_domain_prefs() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainPrefs").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStoreDomainPrefs").as_ptr()))
 }
 
 ///|
@@ -9038,21 +6327,13 @@ pub fn k_sc_dynamic_store_domain_prefs() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstorepropsetupcurrentset-swift.var
 pub fn k_sc_dynamic_store_prop_setup_current_set() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStorePropSetupCurrentSet").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStorePropSetupCurrentSet").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstorepropsetuplastupdated-swift.var
 pub fn k_sc_dynamic_store_prop_setup_last_updated() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStorePropSetupLastUpdated").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStorePropSetupLastUpdated").as_ptr()))
 }
 
 ///|
@@ -9060,11 +6341,7 @@ pub fn k_sc_dynamic_store_prop_setup_last_updated() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstorepropnetinterfaces-swift.var
 pub fn k_sc_dynamic_store_prop_net_interfaces() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStorePropNetInterfaces").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStorePropNetInterfaces").as_ptr()))
 }
 
 ///|
@@ -9072,11 +6349,7 @@ pub fn k_sc_dynamic_store_prop_net_interfaces() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstorepropnetprimaryinterface-swift.var
 pub fn k_sc_dynamic_store_prop_net_primary_interface() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStorePropNetPrimaryInterface").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStorePropNetPrimaryInterface").as_ptr()))
 }
 
 ///|
@@ -9084,11 +6357,7 @@ pub fn k_sc_dynamic_store_prop_net_primary_interface() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstorepropnetprimaryservice-swift.var
 pub fn k_sc_dynamic_store_prop_net_primary_service() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStorePropNetPrimaryService").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStorePropNetPrimaryService").as_ptr()))
 }
 
 ///|
@@ -9096,11 +6365,7 @@ pub fn k_sc_dynamic_store_prop_net_primary_service() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstorepropnetserviceids-swift.var
 pub fn k_sc_dynamic_store_prop_net_service_ids() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCDynamicStorePropNetServiceIDs").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCDynamicStorePropNetServiceIDs").as_ptr()))
 }
 
 ///|
@@ -9108,11 +6373,7 @@ pub fn k_sc_dynamic_store_prop_net_service_ids() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropusersconsoleusername-c.var
 pub fn k_sc_prop_users_console_user_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropUsersConsoleUserName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropUsersConsoleUserName").as_ptr()))
 }
 
 ///|
@@ -9120,11 +6381,7 @@ pub fn k_sc_prop_users_console_user_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropusersconsoleuseruid-c.var
 pub fn k_sc_prop_users_console_user_uid() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropUsersConsoleUserUID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropUsersConsoleUserUID").as_ptr()))
 }
 
 ///|
@@ -9132,171 +6389,103 @@ pub fn k_sc_prop_users_console_user_uid() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscpropusersconsoleusergid-c.var
 pub fn k_sc_prop_users_console_user_gid() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCPropUsersConsoleUserGID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCPropUsersConsoleUserGID").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetype6to4
 pub fn k_sc_network_interface_type6to4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceType6to4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceType6to4").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypebluetooth
 pub fn k_sc_network_interface_type_bluetooth() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeBluetooth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeBluetooth").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypebond
 pub fn k_sc_network_interface_type_bond() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeBond").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeBond").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypeethernet
 pub fn k_sc_network_interface_type_ethernet() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeEthernet").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeEthernet").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypefirewire
 pub fn k_sc_network_interface_type_fire_wire() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeFireWire").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeFireWire").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypeieee80211
 pub fn k_sc_network_interface_type_ieee80211() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeIEEE80211").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeIEEE80211").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypeipsec
 pub fn k_sc_network_interface_type_ip_sec() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeIPSec").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeIPSec").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypeirda
 pub fn k_sc_network_interface_type_ir_da() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeIrDA").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeIrDA").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypel2tp
 pub fn k_sc_network_interface_type_l2_tp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeL2TP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeL2TP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypemodem
 pub fn k_sc_network_interface_type_modem() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeModem").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeModem").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypeppp
 pub fn k_sc_network_interface_type_ppp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypePPP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypePPP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypepptp
 pub fn k_sc_network_interface_type_pptp() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypePPTP").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypePPTP").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypeserial
 pub fn k_sc_network_interface_type_serial() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeSerial").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeSerial").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypevlan
 pub fn k_sc_network_interface_type_vlan() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeVLAN").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeVLAN").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypewwan
 pub fn k_sc_network_interface_type_wwan() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeWWAN").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeWWAN").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfacetypeipv4
 pub fn k_sc_network_interface_type_i_pv4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeIPv4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceTypeIPv4").as_ptr()))
 }
 
 ///|
@@ -9306,91 +6495,55 @@ pub fn k_sc_network_interface_type_i_pv4() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkinterfaceipv4
 pub fn k_sc_network_interface_i_pv4() -> SCNetworkInterface? {
-  adopt_scnetworkinterface(
-    SCNetworkInterface::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceIPv4").as_ptr(),
-    ),
-  )
+  adopt_scnetworkinterface(SCNetworkInterface::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkInterfaceIPv4").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscbondstatusdeviceaggregationstatus
 pub fn k_sc_bond_status_device_aggregation_status() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCBondStatusDeviceAggregationStatus").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCBondStatusDeviceAggregationStatus").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscbondstatusdevicecollecting
 pub fn k_sc_bond_status_device_collecting() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCBondStatusDeviceCollecting").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCBondStatusDeviceCollecting").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscbondstatusdevicedistributing
 pub fn k_sc_bond_status_device_distributing() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCBondStatusDeviceDistributing").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCBondStatusDeviceDistributing").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkprotocoltypedns
 pub fn k_sc_network_protocol_type_dns() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeDNS").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeDNS").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkprotocoltypeipv4
 pub fn k_sc_network_protocol_type_i_pv4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeIPv4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeIPv4").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkprotocoltypeipv6
 pub fn k_sc_network_protocol_type_i_pv6() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeIPv6").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeIPv6").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkprotocoltypeproxies
 pub fn k_sc_network_protocol_type_proxies() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeProxies").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeProxies").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscnetworkprotocoltypesmb
 pub fn k_sc_network_protocol_type_smb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeSMB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSCNetworkProtocolTypeSMB").as_ptr()))
 }
 
 ///|
@@ -9399,11 +6552,7 @@ pub fn k_sc_network_protocol_type_smb() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kcferrordomainsystemconfiguration
 pub fn k_cf_error_domain_system_configuration() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCFErrorDomainSystemConfiguration").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFErrorDomainSystemConfiguration").as_ptr()))
 }
 
 ///|
@@ -9419,10 +6568,7 @@ pub fn k_cf_error_domain_system_configuration() -> @CoreFoundation.CFString? {
 /// Returns: Returns TRUE on success, FALSE on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoresetdispatchqueue(_:_:)
-pub fn SCDynamicStore::set_dispatch_queue(
-  self : SCDynamicStore,
-  queue : @Dispatch.DispatchQueue?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCDynamicStore::set_dispatch_queue(self : SCDynamicStore, queue : @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_dynamic_store_set_dispatch_queue(self, queue)
 }
 
@@ -9441,10 +6587,7 @@ pub fn SCDynamicStore::set_dispatch_queue(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopykeylist(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::copy_key_list(
-  self : SCDynamicStore,
-  pattern : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::copy_key_list(self : SCDynamicStore, pattern : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let pattern = pattern.as_cfstring()
   sc_dynamic_store_copy_key_list(Some(self), pattern)
 }
@@ -9463,11 +6606,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::copy_key_list(
 ///   present in the dynamic store or if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoreaddvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicStore::add_value(
-  self : SCDynamicStore,
-  key : S,
-  value : S2,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicStore::add_value(self : SCDynamicStore, key : S, value : S2) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
   let value = value.as_cftype()
   sc_dynamic_store_add_value(Some(self), key, value)
@@ -9475,11 +6614,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicSto
 
 ///|
 /// Method form of `sc_dynamic_store_add_temporary_value`.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicStore::add_temporary_value(
-  self : SCDynamicStore,
-  key : S,
-  value : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicStore::add_temporary_value(self : SCDynamicStore, key : S, value : S2) -> Bool {
   let key = key.as_cfstring()
   let value = value.as_cftype()
   sc_dynamic_store_add_temporary_value(self, key, value)
@@ -9498,10 +6633,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicSto
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopyvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::copy_value(
-  self : SCDynamicStore,
-  key : S,
-) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::copy_value(self : SCDynamicStore, key : S) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
   sc_dynamic_store_copy_value(Some(self), key)
 }
@@ -9523,11 +6655,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::copy_value(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopymultiple(_:_:_:)
-pub fn SCDynamicStore::copy_multiple(
-  self : SCDynamicStore,
-  keys : @CoreFoundation.CFArray?,
-  patterns : @CoreFoundation.CFArray?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn SCDynamicStore::copy_multiple(self : SCDynamicStore, keys : @CoreFoundation.CFArray?, patterns : @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   sc_dynamic_store_copy_multiple(Some(self), keys, patterns)
 }
 
@@ -9544,11 +6672,7 @@ pub fn SCDynamicStore::copy_multiple(
 /// Returns: Returns TRUE if the key was updated; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoresetvalue(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicStore::set_value(
-  self : SCDynamicStore,
-  key : S,
-  value : S2,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicStore::set_value(self : SCDynamicStore, key : S, value : S2) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
   let value = value.as_cftype()
   sc_dynamic_store_set_value(Some(self), key, value)
@@ -9567,18 +6691,8 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicSto
 /// Returns: Returns TRUE if the dynamic store updates were successful; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoresetmultiple(_:_:_:_:)
-pub fn SCDynamicStore::set_multiple(
-  self : SCDynamicStore,
-  keys_to_set : @CoreFoundation.CFDictionary?,
-  keys_to_remove : @CoreFoundation.CFArray?,
-  keys_to_notify : @CoreFoundation.CFArray?,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  sc_dynamic_store_set_multiple(
-    Some(self),
-    keys_to_set,
-    keys_to_remove,
-    keys_to_notify,
-  )
+pub fn SCDynamicStore::set_multiple(self : SCDynamicStore, keys_to_set : @CoreFoundation.CFDictionary?, keys_to_remove : @CoreFoundation.CFArray?, keys_to_notify : @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError {
+  sc_dynamic_store_set_multiple(Some(self), keys_to_set, keys_to_remove, keys_to_notify)
 }
 
 ///|
@@ -9594,10 +6708,7 @@ pub fn SCDynamicStore::set_multiple(
 ///   located or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoreremovevalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::remove_value(
-  self : SCDynamicStore,
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::remove_value(self : SCDynamicStore, key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
   sc_dynamic_store_remove_value(Some(self), key)
 }
@@ -9616,10 +6727,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::remove_value(
 /// Returns: Returns TRUE if the notification was processed; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorenotifyvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::notify_value(
-  self : SCDynamicStore,
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::notify_value(self : SCDynamicStore, key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
   sc_dynamic_store_notify_value(Some(self), key)
 }
@@ -9640,11 +6748,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::notify_value(
 ///   updated; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstoresetnotificationkeys(_:_:_:)
-pub fn SCDynamicStore::set_notification_keys(
-  self : SCDynamicStore,
-  keys : @CoreFoundation.CFArray?,
-  patterns : @CoreFoundation.CFArray?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCDynamicStore::set_notification_keys(self : SCDynamicStore, keys : @CoreFoundation.CFArray?, patterns : @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_dynamic_store_set_notification_keys(self, keys, patterns)
 }
 
@@ -9664,9 +6768,7 @@ pub fn SCDynamicStore::set_notification_keys(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopynotifiedkeys(_:)
-pub fn SCDynamicStore::copy_notified_keys(
-  self : SCDynamicStore,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn SCDynamicStore::copy_notified_keys(self : SCDynamicStore) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   sc_dynamic_store_copy_notified_keys(self)
 }
 
@@ -9687,10 +6789,7 @@ pub fn SCDynamicStore::copy_notified_keys(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopycomputername(_:_:)
-pub fn SCDynamicStore::copy_computer_name(
-  self : SCDynamicStore,
-  name_encoding : Ref[UInt32]?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn SCDynamicStore::copy_computer_name(self : SCDynamicStore, name_encoding : Ref[UInt]?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   sc_dynamic_store_copy_computer_name(Some(self), name_encoding)
 }
 
@@ -9720,9 +6819,7 @@ pub fn SCDynamicStore::copy_computer_name(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopyconsoleuser(_:_:_:)
-pub fn SCDynamicStore::copy_console_user(
-  self : SCDynamicStore,
-) -> (@CoreFoundation.CFString, UInt32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn SCDynamicStore::copy_console_user(self : SCDynamicStore) -> (@CoreFoundation.CFString, UInt, UInt) raise @Objc2Runtime.CocoaError {
   sc_dynamic_store_copy_console_user(Some(self))
 }
 
@@ -9740,9 +6837,7 @@ pub fn SCDynamicStore::copy_console_user(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopylocalhostname(_:)
-pub fn SCDynamicStore::copy_local_host_name(
-  self : SCDynamicStore,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn SCDynamicStore::copy_local_host_name(self : SCDynamicStore) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   sc_dynamic_store_copy_local_host_name(Some(self))
 }
 
@@ -9761,9 +6856,7 @@ pub fn SCDynamicStore::copy_local_host_name(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopylocation(_:)
-pub fn SCDynamicStore::copy_location(
-  self : SCDynamicStore,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn SCDynamicStore::copy_location(self : SCDynamicStore) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   sc_dynamic_store_copy_location(Some(self))
 }
 
@@ -9812,9 +6905,7 @@ pub fn SCDynamicStore::copy_location(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecopyproxies(_:)
-pub fn SCDynamicStore::copy_proxies(
-  self : SCDynamicStore,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn SCDynamicStore::copy_proxies(self : SCDynamicStore) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   sc_dynamic_store_copy_proxies(Some(self))
 }
 
@@ -9854,9 +6945,7 @@ pub fn SCPreferences::unlock(self : SCPreferences) -> Bool {
 ///   preferences at the time of the call to the SCPreferencesCreate function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesgetsignature(_:)
-pub fn SCPreferences::signature(
-  self : SCPreferences,
-) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError {
+pub fn SCPreferences::signature(self : SCPreferences) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError {
   sc_preferences_get_signature(self)
 }
 
@@ -9871,9 +6960,7 @@ pub fn SCPreferences::signature(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencescopykeylist(_:)
-pub fn SCPreferences::copy_key_list(
-  self : SCPreferences,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn SCPreferences::copy_key_list(self : SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   sc_preferences_copy_key_list(self)
 }
 
@@ -9895,21 +6982,14 @@ pub fn SCPreferences::copy_key_list(
 ///   NULL if no value was located.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencesgetvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCPreferences::value(
-  self : SCPreferences,
-  key : S,
-) -> CFType? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::value(self : SCPreferences, key : S) -> CFType? raise @Objc2Runtime.CocoaError {
   let key = key.as_cfstring()
   sc_preferences_get_value(self, key)
 }
 
 ///|
 /// Method form of `sc_preferences_add_value`.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCPreferences::add_value(
-  self : SCPreferences,
-  key : S,
-  value : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCPreferences::add_value(self : SCPreferences, key : S, value : S2) -> Bool {
   let key = key.as_cfstring()
   let value = value.as_cftype()
   sc_preferences_add_value(self, key, value)
@@ -9917,11 +6997,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCPreference
 
 ///|
 /// Method form of `sc_preferences_set_value`.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCPreferences::set_value(
-  self : SCPreferences,
-  key : S,
-  value : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCPreferences::set_value(self : SCPreferences, key : S, value : S2) -> Bool {
   let key = key.as_cfstring()
   let value = value.as_cftype()
   sc_preferences_set_value(self, key, value)
@@ -9929,42 +7005,27 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCPreference
 
 ///|
 /// Method form of `sc_preferences_remove_value`.
-pub fn[S : @CoreFoundation.AsCFString] SCPreferences::remove_value(
-  self : SCPreferences,
-  key : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::remove_value(self : SCPreferences, key : S) -> Bool {
   let key = key.as_cfstring()
   sc_preferences_remove_value(self, key)
 }
 
 ///|
 /// Method form of `sc_preferences_set_callback`.
-pub fn SCPreferences::set_callback(
-  self : SCPreferences,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> Bool {
+pub fn SCPreferences::set_callback(self : SCPreferences, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Bool {
   sc_preferences_set_callback(self, callout, context)
 }
 
 ///|
 /// Method form of `sc_preferences_schedule_with_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] SCPreferences::schedule_with_run_loop(
-  self : SCPreferences,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::schedule_with_run_loop(self : SCPreferences, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
   sc_preferences_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `sc_preferences_unschedule_from_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] SCPreferences::unschedule_from_run_loop(
-  self : SCPreferences,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::unschedule_from_run_loop(self : SCPreferences, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
   sc_preferences_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
@@ -9982,10 +7043,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCPreferences::unschedule_from_run_loop(
 ///   FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencessetdispatchqueue(_:_:)
-pub fn SCPreferences::set_dispatch_queue(
-  self : SCPreferences,
-  queue : @Dispatch.DispatchQueue?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCPreferences::set_dispatch_queue(self : SCPreferences, queue : @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_preferences_set_dispatch_queue(self, queue)
 }
 
@@ -10008,10 +7066,7 @@ pub fn SCPreferences::synchronize(self : SCPreferences) -> Unit {
 ///   if the specified path does not exist.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencespathcreateuniquechild(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_create_unique_child(
-  self : SCPreferences,
-  prefix : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_create_unique_child(self : SCPreferences, prefix : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   let prefix = prefix.as_cfstring()
   sc_preferences_path_create_unique_child(self, prefix)
 }
@@ -10029,10 +7084,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_create_unique_child(
 ///   if the path does not exist.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencespathgetvalue(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_get_value(
-  self : SCPreferences,
-  path : S,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_get_value(self : SCPreferences, path : S) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   let path = path.as_cfstring()
   sc_preferences_path_get_value(self, path)
 }
@@ -10050,21 +7102,14 @@ pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_get_value(
 ///   if the path is not a link or does not exist.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencespathgetlink(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_get_link(
-  self : SCPreferences,
-  path : S,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_get_link(self : SCPreferences, path : S) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   let path = path.as_cfstring()
   sc_preferences_path_get_link(self, path)
 }
 
 ///|
 /// Method form of `sc_preferences_path_set_value`.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] SCPreferences::path_set_value(
-  self : SCPreferences,
-  path : S,
-  value : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] SCPreferences::path_set_value(self : SCPreferences, path : S, value : S2) -> Bool {
   let path = path.as_cfstring()
   let value = value.as_cfdictionary()
   sc_preferences_path_set_value(self, path, value)
@@ -10072,11 +7117,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] SCPr
 
 ///|
 /// Method form of `sc_preferences_path_set_link`.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] SCPreferences::path_set_link(
-  self : SCPreferences,
-  path : S,
-  link : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] SCPreferences::path_set_link(self : SCPreferences, path : S, link : S2) -> Bool {
   let path = path.as_cfstring()
   let link = link.as_cfstring()
   sc_preferences_path_set_link(self, path, link)
@@ -10084,10 +7125,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] SCPrefer
 
 ///|
 /// Method form of `sc_preferences_path_remove_value`.
-pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_remove_value(
-  self : SCPreferences,
-  path : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_remove_value(self : SCPreferences, path : S) -> Bool {
   let path = path.as_cfstring()
   sc_preferences_path_remove_value(self, path)
 }
@@ -10109,11 +7147,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_remove_value(
 /// Returns: Returns TRUE if successful; FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencessetcomputername(_:_:_:)
-pub fn SCPreferences::set_computer_name(
-  self : SCPreferences,
-  name : @CoreFoundation.CFString?,
-  name_encoding : UInt32,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCPreferences::set_computer_name(self : SCPreferences, name : @CoreFoundation.CFString?, name_encoding : UInt) -> Bool raise @Objc2Runtime.CocoaError {
   sc_preferences_set_computer_name(self, name, name_encoding)
 }
 
@@ -10136,10 +7170,7 @@ pub fn SCPreferences::set_computer_name(
 /// Returns: Returns TRUE if successful; FALSE otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencessetlocalhostname(_:_:)
-pub fn SCPreferences::set_local_host_name(
-  self : SCPreferences,
-  name : @CoreFoundation.CFString?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCPreferences::set_local_host_name(self : SCPreferences, name : @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_preferences_set_local_host_name(self, name)
 }
 
@@ -10155,9 +7186,7 @@ pub fn SCPreferences::set_local_host_name(
 ///   NULL if no interface types are supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetsupportedinterfacetypes(_:)
-pub fn SCNetworkInterface::supported_interface_types(
-  self : SCNetworkInterface,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::supported_interface_types(self : SCNetworkInterface) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
   sc_network_interface_get_supported_interface_types(self)
 }
 
@@ -10173,9 +7202,7 @@ pub fn SCNetworkInterface::supported_interface_types(
 ///   NULL if no protocol types are supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetsupportedprotocoltypes(_:)
-pub fn SCNetworkInterface::supported_protocol_types(
-  self : SCNetworkInterface,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::supported_protocol_types(self : SCNetworkInterface) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
   sc_network_interface_get_supported_protocol_types(self)
 }
 
@@ -10194,10 +7221,7 @@ pub fn SCNetworkInterface::supported_protocol_types(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacecreatewithinterface(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::create_with_interface(
-  self : SCNetworkInterface,
-  interface_type : S,
-) -> @Objc2Runtime.CFRetained[SCNetworkInterface]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::create_with_interface(self : SCNetworkInterface, interface_type : S) -> @Objc2Runtime.CFRetained[SCNetworkInterface]? raise @Objc2Runtime.CocoaError {
   let interface_type = interface_type.as_cfstring()
   sc_network_interface_create_with_interface(self, interface_type)
 }
@@ -10214,9 +7238,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::create_with_interface
 ///   NULL if no BSD name is available.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetbsdname(_:)
-pub fn SCNetworkInterface::bsd_name(
-  self : SCNetworkInterface,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::bsd_name(self : SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   sc_network_interface_get_bsd_name(self)
 }
 
@@ -10232,9 +7254,7 @@ pub fn SCNetworkInterface::bsd_name(
 ///   or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetconfiguration(_:)
-pub fn SCNetworkInterface::configuration(
-  self : SCNetworkInterface,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::configuration(self : SCNetworkInterface) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   sc_network_interface_get_configuration(self)
 }
 
@@ -10251,10 +7271,7 @@ pub fn SCNetworkInterface::configuration(
 ///   or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetextendedconfiguration(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::extended_configuration(
-  self : SCNetworkInterface,
-  extended_type : S,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::extended_configuration(self : SCNetworkInterface, extended_type : S) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   let extended_type = extended_type.as_cfstring()
   sc_network_interface_get_extended_configuration(self, extended_type)
 }
@@ -10269,17 +7286,13 @@ pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::extended_configuratio
 /// Returns: A string representing the hardware (MAC) address for the interface.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegethardwareaddressstring(_:)
-pub fn SCNetworkInterface::hardware_address_string(
-  self : SCNetworkInterface,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::hardware_address_string(self : SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   sc_network_interface_get_hardware_address_string(self)
 }
 
 ///|
 /// Method form of `sc_network_interface_get_interface`.
-pub fn SCNetworkInterface::interface(
-  self : SCNetworkInterface,
-) -> SCNetworkInterface {
+pub fn SCNetworkInterface::interface(self : SCNetworkInterface) -> SCNetworkInterface {
   sc_network_interface_get_interface(self)
 }
 
@@ -10293,9 +7306,7 @@ pub fn SCNetworkInterface::interface(
 /// Returns: The interface type.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetinterfacetype(_:)
-pub fn SCNetworkInterface::interface_type(
-  self : SCNetworkInterface,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::interface_type(self : SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   sc_network_interface_get_interface_type(self)
 }
 
@@ -10311,9 +7322,7 @@ pub fn SCNetworkInterface::interface_type(
 ///   NULL if no name is available.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacegetlocalizeddisplayname(_:)
-pub fn SCNetworkInterface::localized_display_name(
-  self : SCNetworkInterface,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::localized_display_name(self : SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   sc_network_interface_get_localized_display_name(self)
 }
 
@@ -10328,10 +7337,7 @@ pub fn SCNetworkInterface::localized_display_name(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacesetconfiguration(_:_:)
-pub fn SCNetworkInterface::set_configuration(
-  self : SCNetworkInterface,
-  config : @CoreFoundation.CFDictionary?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::set_configuration(self : SCNetworkInterface, config : @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_network_interface_set_configuration(self, config)
 }
 
@@ -10346,11 +7352,7 @@ pub fn SCNetworkInterface::set_configuration(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacesetextendedconfiguration(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::set_extended_configuration(
-  self : SCNetworkInterface,
-  extended_type : S,
-  config : @CoreFoundation.CFDictionary?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::set_extended_configuration(self : SCNetworkInterface, extended_type : S, config : @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError {
   let extended_type = extended_type.as_cfstring()
   sc_network_interface_set_extended_configuration(self, extended_type, config)
 }
@@ -10379,14 +7381,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::set_extended_configur
 /// Returns: TRUE if requested information has been returned.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacecopymediaoptions(_:_:_:_:_:)
-pub fn SCNetworkInterface::copy_media_options(
-  self : SCNetworkInterface,
-  filter : Bool,
-) -> (
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?,
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?,
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?,
-) raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::copy_media_options(self : SCNetworkInterface, filter : Bool) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?) raise @Objc2Runtime.CocoaError {
   sc_network_interface_copy_media_options(self, filter)
 }
 
@@ -10410,9 +7405,7 @@ pub fn SCNetworkInterface::copy_media_options(
 /// Returns: TRUE if requested information has been returned.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacecopymtu(_:_:_:_:)
-pub fn SCNetworkInterface::copy_mtu(
-  self : SCNetworkInterface,
-) -> (Bool, Int32, Int32, Int32) raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::copy_mtu(self : SCNetworkInterface) -> (Bool, Int32, Int32, Int32) raise @Objc2Runtime.CocoaError {
   sc_network_interface_copy_mtu(self)
 }
 
@@ -10431,28 +7424,19 @@ pub fn SCNetworkInterface::copy_mtu(
 /// Returns: TRUE if the configuration was updated; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacesetmediaoptions(_:_:_:)
-pub fn SCNetworkInterface::set_media_options(
-  self : SCNetworkInterface,
-  subtype : @CoreFoundation.CFString?,
-  options : @CoreFoundation.CFArray?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkInterface::set_media_options(self : SCNetworkInterface, subtype : @CoreFoundation.CFString?, options : @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_network_interface_set_media_options(self, subtype, options)
 }
 
 ///|
 /// Method form of `sc_network_interface_set_mtu`.
-pub fn SCNetworkInterface::set_mtu(
-  self : SCNetworkInterface,
-  mtu : Int32,
-) -> Bool {
+pub fn SCNetworkInterface::set_mtu(self : SCNetworkInterface, mtu : Int32) -> Bool {
   sc_network_interface_set_mtu(self, mtu)
 }
 
 ///|
 /// Method form of `sc_network_interface_force_configuration_refresh`.
-pub fn SCNetworkInterface::force_configuration_refresh(
-  self : SCNetworkInterface,
-) -> Bool {
+pub fn SCNetworkInterface::force_configuration_refresh(self : SCNetworkInterface) -> Bool {
   sc_network_interface_force_configuration_refresh(self)
 }
 
@@ -10472,9 +7456,7 @@ pub fn SCBondInterface::remove(self : SCBondInterface) -> Bool {
 /// Returns: The list of interfaces.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacegetmemberinterfaces(_:)
-pub fn SCBondInterface::member_interfaces(
-  self : SCBondInterface,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+pub fn SCBondInterface::member_interfaces(self : SCBondInterface) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
   sc_bond_interface_get_member_interfaces(self)
 }
 
@@ -10489,38 +7471,27 @@ pub fn SCBondInterface::member_interfaces(
 ///   NULL if no changes to the default configuration have been saved.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacegetoptions(_:)
-pub fn SCBondInterface::options(
-  self : SCBondInterface,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn SCBondInterface::options(self : SCBondInterface) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   sc_bond_interface_get_options(self)
 }
 
 ///|
 /// Method form of `sc_bond_interface_set_member_interfaces`.
-pub fn[S : @CoreFoundation.AsCFArray] SCBondInterface::set_member_interfaces(
-  self : SCBondInterface,
-  members : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFArray] SCBondInterface::set_member_interfaces(self : SCBondInterface, members : S) -> Bool {
   let members = members.as_cfarray()
   sc_bond_interface_set_member_interfaces(self, members)
 }
 
 ///|
 /// Method form of `sc_bond_interface_set_localized_display_name`.
-pub fn[S : @CoreFoundation.AsCFString] SCBondInterface::set_localized_display_name(
-  self : SCBondInterface,
-  new_name : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCBondInterface::set_localized_display_name(self : SCBondInterface, new_name : S) -> Bool {
   let new_name = new_name.as_cfstring()
   sc_bond_interface_set_localized_display_name(self, new_name)
 }
 
 ///|
 /// Method form of `sc_bond_interface_set_options`.
-pub fn[S : @CoreFoundation.AsCFDictionary] SCBondInterface::set_options(
-  self : SCBondInterface,
-  new_options : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFDictionary] SCBondInterface::set_options(self : SCBondInterface, new_options : S) -> Bool {
   let new_options = new_options.as_cfdictionary()
   sc_bond_interface_set_options(self, new_options)
 }
@@ -10536,9 +7507,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] SCBondInterface::set_options(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondinterfacecopystatus(_:)
-pub fn SCBondInterface::copy_status(
-  self : SCBondInterface,
-) -> @Objc2Runtime.CFRetained[SCBondStatus]? raise @Objc2Runtime.CocoaError {
+pub fn SCBondInterface::copy_status(self : SCBondInterface) -> @Objc2Runtime.CFRetained[SCBondStatus]? raise @Objc2Runtime.CocoaError {
   sc_bond_interface_copy_status(self)
 }
 
@@ -10553,9 +7522,7 @@ pub fn SCBondInterface::copy_status(
 /// Returns: The list of interfaces.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondstatusgetmemberinterfaces(_:)
-pub fn SCBondStatus::member_interfaces(
-  self : SCBondStatus,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+pub fn SCBondStatus::member_interfaces(self : SCBondStatus) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
   sc_bond_status_get_member_interfaces(self)
 }
 
@@ -10576,10 +7543,7 @@ pub fn SCBondStatus::member_interfaces(
 ///       then the bond should be operational.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scbondstatusgetinterfacestatus(_:_:)
-pub fn SCBondStatus::interface_status(
-  self : SCBondStatus,
-  interface : SCNetworkInterface?,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn SCBondStatus::interface_status(self : SCBondStatus, interface : SCNetworkInterface?) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   sc_bond_status_get_interface_status(self, interface)
 }
 
@@ -10591,9 +7555,7 @@ pub fn SCVLANInterface::remove(self : SCVLANInterface) -> Bool {
 
 ///|
 /// Method form of `scvlan_interface_get_physical_interface`.
-pub fn SCVLANInterface::physical_interface(
-  self : SCVLANInterface,
-) -> SCNetworkInterface {
+pub fn SCVLANInterface::physical_interface(self : SCVLANInterface) -> SCNetworkInterface {
   scvlan_interface_get_physical_interface(self)
 }
 
@@ -10607,9 +7569,7 @@ pub fn SCVLANInterface::physical_interface(
 /// Returns: The tag.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacegettag(_:)
-pub fn SCVLANInterface::tag(
-  self : SCVLANInterface,
-) -> @CoreFoundation.CFNumber? raise @Objc2Runtime.CocoaError {
+pub fn SCVLANInterface::tag(self : SCVLANInterface) -> @CoreFoundation.CFNumber? raise @Objc2Runtime.CocoaError {
   scvlan_interface_get_tag(self)
 }
 
@@ -10624,38 +7584,26 @@ pub fn SCVLANInterface::tag(
 ///   NULL if no changes to the default configuration have been saved.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scvlaninterfacegetoptions(_:)
-pub fn SCVLANInterface::options(
-  self : SCVLANInterface,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn SCVLANInterface::options(self : SCVLANInterface) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   scvlan_interface_get_options(self)
 }
 
 ///|
 /// Method form of `scvlan_interface_set_physical_interface_and_tag`.
-pub fn SCVLANInterface::set_physical_interface_and_tag(
-  self : SCVLANInterface,
-  physical : SCNetworkInterface,
-  tag : @CoreFoundation.CFNumber,
-) -> Bool {
+pub fn SCVLANInterface::set_physical_interface_and_tag(self : SCVLANInterface, physical : SCNetworkInterface, tag : @CoreFoundation.CFNumber) -> Bool {
   scvlan_interface_set_physical_interface_and_tag(self, physical, tag)
 }
 
 ///|
 /// Method form of `scvlan_interface_set_localized_display_name`.
-pub fn[S : @CoreFoundation.AsCFString] SCVLANInterface::set_localized_display_name(
-  self : SCVLANInterface,
-  new_name : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCVLANInterface::set_localized_display_name(self : SCVLANInterface, new_name : S) -> Bool {
   let new_name = new_name.as_cfstring()
   scvlan_interface_set_localized_display_name(self, new_name)
 }
 
 ///|
 /// Method form of `scvlan_interface_set_options`.
-pub fn[S : @CoreFoundation.AsCFDictionary] SCVLANInterface::set_options(
-  self : SCVLANInterface,
-  new_options : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFDictionary] SCVLANInterface::set_options(self : SCVLANInterface, new_options : S) -> Bool {
   let new_options = new_options.as_cfdictionary()
   scvlan_interface_set_options(self, new_options)
 }
@@ -10672,9 +7620,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] SCVLANInterface::set_options(
 ///   or an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkprotocolgetconfiguration(_:)
-pub fn SCNetworkProtocol::configuration(
-  self : SCNetworkProtocol,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkProtocol::configuration(self : SCNetworkProtocol) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   sc_network_protocol_get_configuration(self)
 }
 
@@ -10694,9 +7640,7 @@ pub fn SCNetworkProtocol::enabled(self : SCNetworkProtocol) -> Bool {
 /// Returns: The protocol type.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkprotocolgetprotocoltype(_:)
-pub fn SCNetworkProtocol::protocol_type(
-  self : SCNetworkProtocol,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkProtocol::protocol_type(self : SCNetworkProtocol) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   sc_network_protocol_get_protocol_type(self)
 }
 
@@ -10711,28 +7655,19 @@ pub fn SCNetworkProtocol::protocol_type(
 /// Returns: TRUE if the configuration was stored; FALSE if an error was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkprotocolsetconfiguration(_:_:)
-pub fn SCNetworkProtocol::set_configuration(
-  self : SCNetworkProtocol,
-  config : @CoreFoundation.CFDictionary?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkProtocol::set_configuration(self : SCNetworkProtocol, config : @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_network_protocol_set_configuration(self, config)
 }
 
 ///|
 /// Method form of `sc_network_protocol_set_enabled`.
-pub fn SCNetworkProtocol::set_enabled(
-  self : SCNetworkProtocol,
-  enabled : Bool,
-) -> Bool {
+pub fn SCNetworkProtocol::set_enabled(self : SCNetworkProtocol, enabled : Bool) -> Bool {
   sc_network_protocol_set_enabled(self, enabled)
 }
 
 ///|
 /// Method form of `sc_network_service_add_protocol_type`.
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::add_protocol_type(
-  self : SCNetworkService,
-  protocol_type : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::add_protocol_type(self : SCNetworkService, protocol_type : S) -> Bool {
   let protocol_type = protocol_type.as_cfstring()
   sc_network_service_add_protocol_type(self, protocol_type)
 }
@@ -10748,17 +7683,13 @@ pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::add_protocol_type(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicecopyprotocols(_:)
-pub fn SCNetworkService::copy_protocols(
-  self : SCNetworkService,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkService::copy_protocols(self : SCNetworkService) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   sc_network_service_copy_protocols(self)
 }
 
 ///|
 /// Method form of `sc_network_service_establish_default_configuration`.
-pub fn SCNetworkService::establish_default_configuration(
-  self : SCNetworkService,
-) -> Bool {
+pub fn SCNetworkService::establish_default_configuration(self : SCNetworkService) -> Bool {
   sc_network_service_establish_default_configuration(self)
 }
 
@@ -10770,9 +7701,7 @@ pub fn SCNetworkService::enabled(self : SCNetworkService) -> Bool {
 
 ///|
 /// Method form of `sc_network_service_get_interface`.
-pub fn SCNetworkService::interface(
-  self : SCNetworkService,
-) -> SCNetworkInterface {
+pub fn SCNetworkService::interface(self : SCNetworkService) -> SCNetworkInterface {
   sc_network_service_get_interface(self)
 }
 
@@ -10786,9 +7715,7 @@ pub fn SCNetworkService::interface(
 /// Returns: The [user specified] name.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicegetname(_:)
-pub fn SCNetworkService::name(
-  self : SCNetworkService,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkService::name(self : SCNetworkService) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   sc_network_service_get_name(self)
 }
 
@@ -10805,10 +7732,7 @@ pub fn SCNetworkService::name(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicecopyprotocol(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::copy_protocol(
-  self : SCNetworkService,
-  protocol_type : S,
-) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::copy_protocol(self : SCNetworkService, protocol_type : S) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? raise @Objc2Runtime.CocoaError {
   let protocol_type = protocol_type.as_cfstring()
   sc_network_service_copy_protocol(self, protocol_type)
 }
@@ -10823,9 +7747,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::copy_protocol(
 /// Returns: The service identifier.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicegetserviceid(_:)
-pub fn SCNetworkService::service_id(
-  self : SCNetworkService,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkService::service_id(self : SCNetworkService) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   sc_network_service_get_service_id(self)
 }
 
@@ -10837,20 +7759,14 @@ pub fn SCNetworkService::remove(self : SCNetworkService) -> Bool {
 
 ///|
 /// Method form of `sc_network_service_remove_protocol_type`.
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::remove_protocol_type(
-  self : SCNetworkService,
-  protocol_type : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::remove_protocol_type(self : SCNetworkService, protocol_type : S) -> Bool {
   let protocol_type = protocol_type.as_cfstring()
   sc_network_service_remove_protocol_type(self, protocol_type)
 }
 
 ///|
 /// Method form of `sc_network_service_set_enabled`.
-pub fn SCNetworkService::set_enabled(
-  self : SCNetworkService,
-  enabled : Bool,
-) -> Bool {
+pub fn SCNetworkService::set_enabled(self : SCNetworkService, enabled : Bool) -> Bool {
   sc_network_service_set_enabled(self, enabled)
 }
 
@@ -10870,28 +7786,19 @@ pub fn SCNetworkService::set_enabled(
 /// same string.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkservicesetname(_:_:)
-pub fn SCNetworkService::set_name(
-  self : SCNetworkService,
-  name : @CoreFoundation.CFString?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkService::set_name(self : SCNetworkService, name : @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_network_service_set_name(self, name)
 }
 
 ///|
 /// Method form of `sc_network_set_add_service`.
-pub fn SCNetworkSet::add_service(
-  self : SCNetworkSet,
-  service : SCNetworkService,
-) -> Bool {
+pub fn SCNetworkSet::add_service(self : SCNetworkSet, service : SCNetworkService) -> Bool {
   sc_network_set_add_service(self, service)
 }
 
 ///|
 /// Method form of `sc_network_set_contains_interface`.
-pub fn SCNetworkSet::contains_interface(
-  self : SCNetworkSet,
-  interface : SCNetworkInterface,
-) -> Bool {
+pub fn SCNetworkSet::contains_interface(self : SCNetworkSet, interface : SCNetworkInterface) -> Bool {
   sc_network_set_contains_interface(self, interface)
 }
 
@@ -10906,9 +7813,7 @@ pub fn SCNetworkSet::contains_interface(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetcopyservices(_:)
-pub fn SCNetworkSet::copy_services(
-  self : SCNetworkSet,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkSet::copy_services(self : SCNetworkSet) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   sc_network_set_copy_services(self)
 }
 
@@ -10922,9 +7827,7 @@ pub fn SCNetworkSet::copy_services(
 /// Returns: The [user specified] name.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetgetname(_:)
-pub fn SCNetworkSet::name(
-  self : SCNetworkSet,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkSet::name(self : SCNetworkSet) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   sc_network_set_get_name(self)
 }
 
@@ -10938,9 +7841,7 @@ pub fn SCNetworkSet::name(
 /// Returns: The set identifier.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetgetsetid(_:)
-pub fn SCNetworkSet::set_id(
-  self : SCNetworkSet,
-) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkSet::set_id(self : SCNetworkSet) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   sc_network_set_get_set_id(self)
 }
 
@@ -10958,9 +7859,7 @@ pub fn SCNetworkSet::set_id(
 ///   was encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetgetserviceorder(_:)
-pub fn SCNetworkSet::service_order(
-  self : SCNetworkSet,
-) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkSet::service_order(self : SCNetworkSet) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
   sc_network_set_get_service_order(self)
 }
 
@@ -10972,10 +7871,7 @@ pub fn SCNetworkSet::remove(self : SCNetworkSet) -> Bool {
 
 ///|
 /// Method form of `sc_network_set_remove_service`.
-pub fn SCNetworkSet::remove_service(
-  self : SCNetworkSet,
-  service : SCNetworkService,
-) -> Bool {
+pub fn SCNetworkSet::remove_service(self : SCNetworkSet, service : SCNetworkService) -> Bool {
   sc_network_set_remove_service(self, service)
 }
 
@@ -11000,64 +7896,41 @@ pub fn SCNetworkSet::set_current(self : SCNetworkSet) -> Bool {
 /// you attemp to name two sets with the same string.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworksetsetname(_:_:)
-pub fn SCNetworkSet::set_name(
-  self : SCNetworkSet,
-  name : @CoreFoundation.CFString?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkSet::set_name(self : SCNetworkSet, name : @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_network_set_set_name(self, name)
 }
 
 ///|
 /// Method form of `sc_network_set_set_service_order`.
-pub fn[S : @CoreFoundation.AsCFArray] SCNetworkSet::set_service_order(
-  self : SCNetworkSet,
-  new_order : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFArray] SCNetworkSet::set_service_order(self : SCNetworkSet, new_order : S) -> Bool {
   let new_order = new_order.as_cfarray()
   sc_network_set_set_service_order(self, new_order)
 }
 
 ///|
 /// Method form of `sc_network_reachability_get_flags`.
-pub fn SCNetworkReachability::flags(
-  self : SCNetworkReachability,
-  flags : Bytes,
-) -> Bool {
+pub fn SCNetworkReachability::flags(self : SCNetworkReachability, flags : Bytes) -> Bool {
   sc_network_reachability_get_flags(self, flags)
 }
 
 ///|
 /// Method form of `sc_network_reachability_set_callback`.
-pub fn SCNetworkReachability::set_callback(
-  self : SCNetworkReachability,
-  callout : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> Bool {
+pub fn SCNetworkReachability::set_callback(self : SCNetworkReachability, callout : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Bool {
   sc_network_reachability_set_callback(self, callout, context)
 }
 
 ///|
 /// Method form of `sc_network_reachability_schedule_with_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::schedule_with_run_loop(
-  self : SCNetworkReachability,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::schedule_with_run_loop(self : SCNetworkReachability, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
   sc_network_reachability_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `sc_network_reachability_unschedule_from_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::unschedule_from_run_loop(
-  self : SCNetworkReachability,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::unschedule_from_run_loop(self : SCNetworkReachability, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  sc_network_reachability_unschedule_from_run_loop(
-    self, run_loop, run_loop_mode,
-  )
+  sc_network_reachability_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
@@ -11077,10 +7950,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::unschedule_from_ru
 /// Deprecated on visionOS 1.0; still current on the other platforms. Deprecated in macOS 14.4, iOS 17.4, tvOS 17.4, newer than the minimum OS (no warning while older systems are supported). Use Use URLSession or NWConnection to create connections that dynamically handle changing networks. Use NWPathMonitor to enumerate available network interfaces. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitysetdispatchqueue(_:_:)
-pub fn SCNetworkReachability::set_dispatch_queue(
-  self : SCNetworkReachability,
-  queue : @Dispatch.DispatchQueue?,
-) -> Bool {
+pub fn SCNetworkReachability::set_dispatch_queue(self : SCNetworkReachability, queue : @Dispatch.DispatchQueue?) -> Bool {
   sc_network_reachability_set_dispatch_queue(self, queue)
 }
 
@@ -11094,9 +7964,7 @@ pub fn SCNetworkReachability::set_dispatch_queue(
 /// Returns: Returns the service ID associated with the SCNetworkConnection.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncopyserviceid(_:)
-pub fn SCNetworkConnection::copy_service_id(
-  self : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkConnection::copy_service_id(self : SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   sc_network_connection_copy_service_id(self)
 }
 
@@ -11120,9 +7988,7 @@ pub fn SCNetworkConnection::copy_service_id(
 /// Returns: Returns the status value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectiongetstatus(_:)
-pub fn SCNetworkConnection::status(
-  self : SCNetworkConnection,
-) -> SCNetworkConnectionStatus raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkConnection::status(self : SCNetworkConnection) -> SCNetworkConnectionStatus raise @Objc2Runtime.CocoaError {
   sc_network_connection_get_status(self)
 }
 
@@ -11171,9 +8037,7 @@ pub fn SCNetworkConnection::status(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncopyextendedstatus(_:)
-pub fn SCNetworkConnection::copy_extended_status(
-  self : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkConnection::copy_extended_status(self : SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   sc_network_connection_copy_extended_status(self)
 }
 
@@ -11216,9 +8080,7 @@ pub fn SCNetworkConnection::copy_extended_status(
 ///     If NULL is returned, the error can be retrieved using the SCError function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncopystatistics(_:)
-pub fn SCNetworkConnection::copy_statistics(
-  self : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkConnection::copy_statistics(self : SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   sc_network_connection_copy_statistics(self)
 }
 
@@ -11267,20 +8129,13 @@ pub fn SCNetworkConnection::copy_statistics(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionstart(_:_:_:)
-pub fn SCNetworkConnection::start(
-  self : SCNetworkConnection,
-  user_options : @CoreFoundation.CFDictionary?,
-  linger : Bool,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkConnection::start(self : SCNetworkConnection, user_options : @CoreFoundation.CFDictionary?, linger : Bool) -> Bool raise @Objc2Runtime.CocoaError {
   sc_network_connection_start(self, user_options, linger)
 }
 
 ///|
 /// Method form of `sc_network_connection_stop`.
-pub fn SCNetworkConnection::stop(
-  self : SCNetworkConnection,
-  force_disconnect : Bool,
-) -> Bool {
+pub fn SCNetworkConnection::stop(self : SCNetworkConnection, force_disconnect : Bool) -> Bool {
   sc_network_connection_stop(self, force_disconnect)
 }
 
@@ -11298,30 +8153,20 @@ pub fn SCNetworkConnection::stop(
 ///   If NULL is returned, the error can be retrieved using the SCError function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncopyuseroptions(_:)
-pub fn SCNetworkConnection::copy_user_options(
-  self : SCNetworkConnection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkConnection::copy_user_options(self : SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   sc_network_connection_copy_user_options(self)
 }
 
 ///|
 /// Method form of `sc_network_connection_schedule_with_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkConnection::schedule_with_run_loop(
-  self : SCNetworkConnection,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkConnection::schedule_with_run_loop(self : SCNetworkConnection, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
   sc_network_connection_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `sc_network_connection_unschedule_from_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] SCNetworkConnection::unschedule_from_run_loop(
-  self : SCNetworkConnection,
-  run_loop : @CoreFoundation.CFRunLoop,
-  run_loop_mode : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkConnection::unschedule_from_run_loop(self : SCNetworkConnection, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Bool {
   let run_loop_mode = run_loop_mode.as_cfstring()
   sc_network_connection_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
@@ -11340,10 +8185,7 @@ pub fn[S : @CoreFoundation.AsCFString] SCNetworkConnection::unschedule_from_run_
 ///   The error can be retrieved using the SCError function.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectionsetdispatchqueue(_:_:)
-pub fn SCNetworkConnection::set_dispatch_queue(
-  self : SCNetworkConnection,
-  queue : @Dispatch.DispatchQueue?,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn SCNetworkConnection::set_dispatch_queue(self : SCNetworkConnection, queue : @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError {
   sc_network_connection_set_dispatch_queue(self, queue)
 }
 
@@ -11452,9 +8294,7 @@ pub fn sc_dynamic_store_key_create_network_interface_available() -> Bool {
 ///|
 /// Whether `sc_dynamic_store_key_create_network_interface_entity` is available on the running OS.
 pub fn sc_dynamic_store_key_create_network_interface_entity_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"SCDynamicStoreKeyCreateNetworkInterfaceEntity",
-  )
+  @Objc2Runtime.symbol_available(b"SCDynamicStoreKeyCreateNetworkInterfaceEntity")
 }
 
 ///|
@@ -11610,9 +8450,7 @@ pub fn sc_network_interface_copy_all_available() -> Bool {
 ///|
 /// Whether `sc_network_interface_get_supported_interface_types` is available on the running OS.
 pub fn sc_network_interface_get_supported_interface_types_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"SCNetworkInterfaceGetSupportedInterfaceTypes",
-  )
+  @Objc2Runtime.symbol_available(b"SCNetworkInterfaceGetSupportedInterfaceTypes")
 }
 
 ///|
@@ -11714,9 +8552,7 @@ pub fn sc_bond_interface_copy_all_available() -> Bool {
 ///|
 /// Whether `sc_bond_interface_copy_available_member_interfaces` is available on the running OS.
 pub fn sc_bond_interface_copy_available_member_interfaces_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"SCBondInterfaceCopyAvailableMemberInterfaces",
-  )
+  @Objc2Runtime.symbol_available(b"SCBondInterfaceCopyAvailableMemberInterfaces")
 }
 
 ///|
@@ -11770,9 +8606,7 @@ pub fn scvlan_interface_copy_all_available() -> Bool {
 ///|
 /// Whether `scvlan_interface_copy_available_physical_interfaces` is available on the running OS.
 pub fn scvlan_interface_copy_available_physical_interfaces_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"SCVLANInterfaceCopyAvailablePhysicalInterfaces",
-  )
+  @Objc2Runtime.symbol_available(b"SCVLANInterfaceCopyAvailablePhysicalInterfaces")
 }
 
 ///|

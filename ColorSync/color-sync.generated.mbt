@@ -2,98 +2,67 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 /// C enum `ColorSyncDataDepth`. Cases are `ColorSyncDataDepth::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct ColorSyncDataDepth(UInt32)
+pub(all) struct ColorSyncDataDepth(UInt)
 
-///|
 pub extend ColorSyncDataDepth with Eq::{equal, not_equal}
 
-///|
 pub extend ColorSyncDataDepth with Hash::{hash, hash_combine}
 
-///|
-pub extend ColorSyncDataDepth with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend ColorSyncDataDepth with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend ColorSyncDataDepth with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for ColorSyncDataDepth with fn output(self, logger) {
+pub impl Show for ColorSyncDataDepth with output(self, logger) {
   logger.write_string("ColorSyncDataDepth(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend ColorSyncDataDepth with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for ColorSyncDataDepth with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for ColorSyncDataDepth with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for ColorSyncDataDepth with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for ColorSyncDataDepth with from_raw(raw) {
   ColorSyncDataDepth(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend ColorSyncDataDepth with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `ColorSyncAlphaInfo`. Cases are `ColorSyncAlphaInfo::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct ColorSyncAlphaInfo(UInt32)
+pub(all) struct ColorSyncAlphaInfo(UInt)
 
-///|
 pub extend ColorSyncAlphaInfo with Eq::{equal, not_equal}
 
-///|
 pub extend ColorSyncAlphaInfo with Hash::{hash, hash_combine}
 
-///|
-pub extend ColorSyncAlphaInfo with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend ColorSyncAlphaInfo with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend ColorSyncAlphaInfo with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for ColorSyncAlphaInfo with fn output(self, logger) {
+pub impl Show for ColorSyncAlphaInfo with output(self, logger) {
   logger.write_string("ColorSyncAlphaInfo(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend ColorSyncAlphaInfo with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for ColorSyncAlphaInfo with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for ColorSyncAlphaInfo with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for ColorSyncAlphaInfo with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for ColorSyncAlphaInfo with from_raw(raw) {
   ColorSyncAlphaInfo(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend ColorSyncAlphaInfo with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -124,9 +93,8 @@ pub fn ColorSyncDataDepth::sync1_bit_gamut() -> ColorSyncDataDepth {
   ColorSyncDataDepth(kColorSync1BitGamut)
 }
 
-///|
 /// Raw value of `ColorSyncDataDepth::sync1_bit_gamut()` (usable as a `match` pattern on `.0`).
-pub let kColorSync1BitGamut : UInt32 = 1U
+pub let kColorSync1BitGamut : UInt = 1U
 
 ///|
 /// 8-bit integer components.
@@ -136,9 +104,8 @@ pub fn ColorSyncDataDepth::sync8_bit_integer() -> ColorSyncDataDepth {
   ColorSyncDataDepth(kColorSync8BitInteger)
 }
 
-///|
 /// Raw value of `ColorSyncDataDepth::sync8_bit_integer()` (usable as a `match` pattern on `.0`).
-pub let kColorSync8BitInteger : UInt32 = 2U
+pub let kColorSync8BitInteger : UInt = 2U
 
 ///|
 /// 16-bit integer components.
@@ -148,9 +115,8 @@ pub fn ColorSyncDataDepth::sync16_bit_integer() -> ColorSyncDataDepth {
   ColorSyncDataDepth(kColorSync16BitInteger)
 }
 
-///|
 /// Raw value of `ColorSyncDataDepth::sync16_bit_integer()` (usable as a `match` pattern on `.0`).
-pub let kColorSync16BitInteger : UInt32 = 3U
+pub let kColorSync16BitInteger : UInt = 3U
 
 ///|
 /// 16-bit floating-point (half-float) components.
@@ -160,9 +126,8 @@ pub fn ColorSyncDataDepth::sync16_bit_float() -> ColorSyncDataDepth {
   ColorSyncDataDepth(kColorSync16BitFloat)
 }
 
-///|
 /// Raw value of `ColorSyncDataDepth::sync16_bit_float()` (usable as a `match` pattern on `.0`).
-pub let kColorSync16BitFloat : UInt32 = 4U
+pub let kColorSync16BitFloat : UInt = 4U
 
 ///|
 /// 32-bit integer components.
@@ -172,9 +137,8 @@ pub fn ColorSyncDataDepth::sync32_bit_integer() -> ColorSyncDataDepth {
   ColorSyncDataDepth(kColorSync32BitInteger)
 }
 
-///|
 /// Raw value of `ColorSyncDataDepth::sync32_bit_integer()` (usable as a `match` pattern on `.0`).
-pub let kColorSync32BitInteger : UInt32 = 5U
+pub let kColorSync32BitInteger : UInt = 5U
 
 ///|
 /// 32-bit named-color index values.
@@ -184,9 +148,8 @@ pub fn ColorSyncDataDepth::sync32_bit_named_color_index() -> ColorSyncDataDepth 
   ColorSyncDataDepth(kColorSync32BitNamedColorIndex)
 }
 
-///|
 /// Raw value of `ColorSyncDataDepth::sync32_bit_named_color_index()` (usable as a `match` pattern on `.0`).
-pub let kColorSync32BitNamedColorIndex : UInt32 = 6U
+pub let kColorSync32BitNamedColorIndex : UInt = 6U
 
 ///|
 /// 32-bit floating-point components.
@@ -196,9 +159,8 @@ pub fn ColorSyncDataDepth::sync32_bit_float() -> ColorSyncDataDepth {
   ColorSyncDataDepth(kColorSync32BitFloat)
 }
 
-///|
 /// Raw value of `ColorSyncDataDepth::sync32_bit_float()` (usable as a `match` pattern on `.0`).
-pub let kColorSync32BitFloat : UInt32 = 7U
+pub let kColorSync32BitFloat : UInt = 7U
 
 ///|
 /// 10-bit integer components.
@@ -208,9 +170,8 @@ pub fn ColorSyncDataDepth::sync10_bit_integer() -> ColorSyncDataDepth {
   ColorSyncDataDepth(kColorSync10BitInteger)
 }
 
-///|
 /// Raw value of `ColorSyncDataDepth::sync10_bit_integer()` (usable as a `match` pattern on `.0`).
-pub let kColorSync10BitInteger : UInt32 = 8U
+pub let kColorSync10BitInteger : UInt = 8U
 
 ///|
 /// There is no alpha channel. For example, RGB.
@@ -220,9 +181,8 @@ pub fn ColorSyncAlphaInfo::none() -> ColorSyncAlphaInfo {
   ColorSyncAlphaInfo(kColorSyncAlphaNone)
 }
 
-///|
 /// Raw value of `ColorSyncAlphaInfo::none()` (usable as a `match` pattern on `.0`).
-pub let kColorSyncAlphaNone : UInt32 = 0U
+pub let kColorSyncAlphaNone : UInt = 0U
 
 ///|
 /// The alpha component is stored last and the color components are premultiplied by it. For example, premultiplied RGBA.
@@ -232,9 +192,8 @@ pub fn ColorSyncAlphaInfo::premultiplied_last() -> ColorSyncAlphaInfo {
   ColorSyncAlphaInfo(kColorSyncAlphaPremultipliedLast)
 }
 
-///|
 /// Raw value of `ColorSyncAlphaInfo::premultiplied_last()` (usable as a `match` pattern on `.0`).
-pub let kColorSyncAlphaPremultipliedLast : UInt32 = 1U
+pub let kColorSyncAlphaPremultipliedLast : UInt = 1U
 
 ///|
 /// The alpha component is stored first and the color components are premultiplied by it. For example, premultiplied ARGB.
@@ -244,9 +203,8 @@ pub fn ColorSyncAlphaInfo::premultiplied_first() -> ColorSyncAlphaInfo {
   ColorSyncAlphaInfo(kColorSyncAlphaPremultipliedFirst)
 }
 
-///|
 /// Raw value of `ColorSyncAlphaInfo::premultiplied_first()` (usable as a `match` pattern on `.0`).
-pub let kColorSyncAlphaPremultipliedFirst : UInt32 = 2U
+pub let kColorSyncAlphaPremultipliedFirst : UInt = 2U
 
 ///|
 /// The alpha component is stored last and is not premultiplied. For example, non-premultiplied RGBA.
@@ -256,9 +214,8 @@ pub fn ColorSyncAlphaInfo::last() -> ColorSyncAlphaInfo {
   ColorSyncAlphaInfo(kColorSyncAlphaLast)
 }
 
-///|
 /// Raw value of `ColorSyncAlphaInfo::last()` (usable as a `match` pattern on `.0`).
-pub let kColorSyncAlphaLast : UInt32 = 3U
+pub let kColorSyncAlphaLast : UInt = 3U
 
 ///|
 /// The alpha component is stored first and is not premultiplied. For example, non-premultiplied ARGB.
@@ -268,9 +225,8 @@ pub fn ColorSyncAlphaInfo::first() -> ColorSyncAlphaInfo {
   ColorSyncAlphaInfo(kColorSyncAlphaFirst)
 }
 
-///|
 /// Raw value of `ColorSyncAlphaInfo::first()` (usable as a `match` pattern on `.0`).
-pub let kColorSyncAlphaFirst : UInt32 = 4U
+pub let kColorSyncAlphaFirst : UInt = 4U
 
 ///|
 /// There is no alpha channel; the least significant bits are ignored. For example, RGBX.
@@ -280,9 +236,8 @@ pub fn ColorSyncAlphaInfo::none_skip_last() -> ColorSyncAlphaInfo {
   ColorSyncAlphaInfo(kColorSyncAlphaNoneSkipLast)
 }
 
-///|
 /// Raw value of `ColorSyncAlphaInfo::none_skip_last()` (usable as a `match` pattern on `.0`).
-pub let kColorSyncAlphaNoneSkipLast : UInt32 = 5U
+pub let kColorSyncAlphaNoneSkipLast : UInt = 5U
 
 ///|
 /// There is no alpha channel; the most significant bits are ignored. For example, XRGB.
@@ -292,72 +247,67 @@ pub fn ColorSyncAlphaInfo::none_skip_first() -> ColorSyncAlphaInfo {
   ColorSyncAlphaInfo(kColorSyncAlphaNoneSkipFirst)
 }
 
-///|
 /// Raw value of `ColorSyncAlphaInfo::none_skip_first()` (usable as a `match` pattern on `.0`).
-pub let kColorSyncAlphaNoneSkipFirst : UInt32 = 6U
+pub let kColorSyncAlphaNoneSkipFirst : UInt = 6U
 
 ///|
 /// The mask for extracting the ``ColorSyncAlphaInfo`` value from a ``ColorSyncDataLayout``.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncalphainfomask
-pub let kColorSyncAlphaInfoMask : UInt32 = 31U
+pub let kColorSyncAlphaInfoMask : UInt = 31U
 
 ///|
 /// The mask for extracting the byte-order value from a ``ColorSyncDataLayout``.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncbyteordermask
-pub let kColorSyncByteOrderMask : UInt32 = 28672U
+pub let kColorSyncByteOrderMask : UInt = 28672U
 
 ///|
 /// The default (host) byte order.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncbyteorderdefault
-pub let kColorSyncByteOrderDefault : UInt32 = 0U
+pub let kColorSyncByteOrderDefault : UInt = 0U
 
 ///|
 /// 16-bit, little-endian byte order.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncbyteorder16little
-pub let kColorSyncByteOrder16Little : UInt32 = 4096U
+pub let kColorSyncByteOrder16Little : UInt = 4096U
 
 ///|
 /// 32-bit, little-endian byte order.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncbyteorder32little
-pub let kColorSyncByteOrder32Little : UInt32 = 8192U
+pub let kColorSyncByteOrder32Little : UInt = 8192U
 
 ///|
 /// 16-bit, big-endian byte order.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncbyteorder16big
-pub let kColorSyncByteOrder16Big : UInt32 = 12288U
+pub let kColorSyncByteOrder16Big : UInt = 12288U
 
 ///|
 /// 32-bit, big-endian byte order.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncbyteorder32big
-pub let kColorSyncByteOrder32Big : UInt32 = 16384U
+pub let kColorSyncByteOrder32Big : UInt = 16384U
 
 ///|
 extern "C" fn objc2_ffi_color_sync_profile_get_type_id() -> Int64 = "ColorSyncProfileGetTypeID"
 
-///|
 /// Returns the unique identifier for the ColorSync profile opaque type.
 ///
 /// - Returns: The `CFTypeID` for `ColorSyncProfile` objects.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilegettypeid()
 pub fn color_sync_profile_get_type_id() -> UInt64 {
-  objc2_ffi_color_sync_profile_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_color_sync_profile_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(data)
-extern "C" fn objc2_ffi_color_sync_profile_create(
-  data : @CoreFoundation.CFData,
-) -> ColorSyncProfile = "objc2_ColorSyncProfileCreate"
+extern "C" fn objc2_ffi_color_sync_profile_create(data : @CoreFoundation.CFData) -> ColorSyncProfile = "objc2_ColorSyncProfileCreate"
 
-///|
 /// Creates a profile from ICC profile data.
 ///
 /// - Parameters:
@@ -366,9 +316,7 @@ extern "C" fn objc2_ffi_color_sync_profile_create(
 /// - Returns: A new profile, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreate(_:_:)
-fn objc2_ce_color_sync_profile_create(
-  data : @CoreFoundation.CFData,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
+fn objc2_ce_color_sync_profile_create(data : @CoreFoundation.CFData) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create(data))
 }
 
@@ -383,9 +331,7 @@ fn objc2_ce_color_sync_profile_create(
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreate(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_create(
-  data : S,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_create(data : S) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
   let data = data.as_cfdata()
   let objc2_v = objc2_ce_color_sync_profile_create(data)
   @Objc2Runtime.check_cferror()
@@ -394,11 +340,8 @@ pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_create(
 
 ///|
 #borrow(url)
-extern "C" fn objc2_ffi_color_sync_profile_create_with_url(
-  url : @CoreFoundation.CFURL,
-) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateWithURL"
+extern "C" fn objc2_ffi_color_sync_profile_create_with_url(url : @CoreFoundation.CFURL) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateWithURL"
 
-///|
 /// Creates a profile from ICC profile data at a URL.
 ///
 /// - Parameters:
@@ -407,12 +350,8 @@ extern "C" fn objc2_ffi_color_sync_profile_create_with_url(
 /// - Returns: A new profile, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatewithurl(_:_:)
-fn objc2_ce_color_sync_profile_create_with_url(
-  url : @CoreFoundation.CFURL,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_with_url(url),
-  )
+fn objc2_ce_color_sync_profile_create_with_url(url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_with_url(url))
 }
 
 ///|
@@ -426,9 +365,7 @@ fn objc2_ce_color_sync_profile_create_with_url(
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatewithurl(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_profile_create_with_url(
-  url : @CoreFoundation.CFURL,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
+pub fn color_sync_profile_create_with_url(url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
   let objc2_v = objc2_ce_color_sync_profile_create_with_url(url)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -436,12 +373,8 @@ pub fn color_sync_profile_create_with_url(
 
 ///|
 #borrow(url, options)
-extern "C" fn objc2_ffi_color_sync_profile_create_with_url_and_options(
-  url : @CoreFoundation.CFURL,
-  options : @CoreFoundation.CFDictionary,
-) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateWithURLAndOptions"
+extern "C" fn objc2_ffi_color_sync_profile_create_with_url_and_options(url : @CoreFoundation.CFURL, options : @CoreFoundation.CFDictionary) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateWithURLAndOptions"
 
-///|
 /// Creates a profile from ICC profile data at a URL, using the given options.
 ///
 /// - Parameters:
@@ -453,19 +386,12 @@ extern "C" fn objc2_ffi_color_sync_profile_create_with_url_and_options(
 /// Since: macOS 26.1, iOS 26.1, tvOS 26.1, watchOS 26.0, visionOS 26.1 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatewithurlandoptions(_:_:_:)
-fn objc2_ce_color_sync_profile_create_with_url_and_options(
-  url : @CoreFoundation.CFURL,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
+fn objc2_ce_color_sync_profile_create_with_url_and_options(url : @CoreFoundation.CFURL, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_with_url_and_options(
-      url, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_with_url_and_options(url, objc2_options_raw))
 }
 
 ///|
@@ -482,80 +408,47 @@ fn objc2_ce_color_sync_profile_create_with_url_and_options(
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatewithurlandoptions(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_profile_create_with_url_and_options(
-  url : @CoreFoundation.CFURL,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_create_with_url_and_options", b"ColorSyncProfileCreateWithURLAndOptions",
-  )
-  @Objc2Runtime.require_os(
-    "color_sync_profile_create_with_url_and_options", 260100, 260100, 260100, 260000,
-    260100, 260100,
-  )
-  let objc2_v = objc2_ce_color_sync_profile_create_with_url_and_options(
-    url, options,
-  )
+pub fn color_sync_profile_create_with_url_and_options(url : @CoreFoundation.CFURL, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_create_with_url_and_options", b"ColorSyncProfileCreateWithURLAndOptions")
+  @Objc2Runtime.require_os("color_sync_profile_create_with_url_and_options", 260100, 260100, 260100, 260000, 260100, 260100)
+  let objc2_v = objc2_ce_color_sync_profile_create_with_url_and_options(url, options)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(name)
-extern "C" fn objc2_ffi_color_sync_profile_create_with_name(
-  name : @CoreFoundation.CFString,
-) -> ColorSyncProfile = "ColorSyncProfileCreateWithName"
+extern "C" fn objc2_ffi_color_sync_profile_create_with_name(name : @CoreFoundation.CFString) -> ColorSyncProfile = "ColorSyncProfileCreateWithName"
 
-///|
 /// Creates a profile from a predefined profile name.
 ///
 /// - Parameter name: The predefined profile name.
 /// - Returns: A new profile, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatewithname(_:)
-pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_create_with_name(
-  name : S,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
+pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_create_with_name(name : S) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
   let name = name.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_with_name(name),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_with_name(name))
 }
 
 ///|
-extern "C" fn objc2_ffi_color_sync_profile_create_with_display_id(
-  display_id : Int32,
-) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateWithDisplayID"
+extern "C" fn objc2_ffi_color_sync_profile_create_with_display_id(display_id : Int32) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateWithDisplayID"
 
-///|
 /// Creates a profile for the specified display.
 ///
 /// - Parameter displayID: The system-wide unique display ID (defined by IOKit); pass `0` for the main display.
 /// - Returns: A new profile, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatewithdisplayid(_:)
-pub fn color_sync_profile_create_with_display_id(
-  display_id : UInt32,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_create_with_display_id", b"ColorSyncProfileCreateWithDisplayID",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_with_display_id(
-      display_id.reinterpret_as_int(),
-    ),
-  )
+pub fn color_sync_profile_create_with_display_id(display_id : UInt) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_create_with_display_id", b"ColorSyncProfileCreateWithDisplayID")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_with_display_id(display_id.reinterpret_as_int()))
 }
 
 ///|
 #borrow(device_class, device_id, profile_id)
-extern "C" fn objc2_ffi_color_sync_profile_create_device_profile(
-  device_class : @CoreFoundation.CFString,
-  device_id : @CoreFoundation.CFUUID,
-  profile_id : CFType,
-) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateDeviceProfile"
+extern "C" fn objc2_ffi_color_sync_profile_create_device_profile(device_class : @CoreFoundation.CFString, device_id : @CoreFoundation.CFUUID, profile_id : CFType) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateDeviceProfile"
 
-///|
 /// Creates a profile for a device registered with ColorSync.
 ///
 /// See `ColorSyncDevice.h` for more information on `deviceClass`, `deviceID`, and `profileID`.
@@ -567,67 +460,43 @@ extern "C" fn objc2_ffi_color_sync_profile_create_device_profile(
 /// - Returns: A new profile, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatedeviceprofile(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] color_sync_profile_create_device_profile(
-  device_class : S,
-  device_id : @CoreFoundation.CFUUID,
-  profile_id : S2,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] color_sync_profile_create_device_profile(device_class : S, device_id : @CoreFoundation.CFUUID, profile_id : S2) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
   let device_class = device_class.as_cfstring()
   let profile_id = profile_id.as_cftype()
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_create_device_profile", b"ColorSyncProfileCreateDeviceProfile",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_device_profile(
-      device_class, device_id, profile_id,
-    ),
-  )
+  @Objc2Runtime.require_symbol("color_sync_profile_create_device_profile", b"ColorSyncProfileCreateDeviceProfile")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_device_profile(device_class, device_id, profile_id))
 }
 
 ///|
 extern "C" fn objc2_ffi_color_sync_profile_create_mutable() -> ColorSyncMutableProfile = "ColorSyncProfileCreateMutable"
 
-///|
 /// Creates an empty mutable profile.
 ///
 /// - Returns: An empty mutable profile, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatemutable()
-pub fn color_sync_profile_create_mutable() -> @Objc2Runtime.CFRetained[
-  ColorSyncMutableProfile,
-]? {
+pub fn color_sync_profile_create_mutable() -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_mutable())
 }
 
 ///|
 #borrow(prof)
-extern "C" fn objc2_ffi_color_sync_profile_create_mutable_copy(
-  prof : ColorSyncProfile,
-) -> ColorSyncMutableProfile = "ColorSyncProfileCreateMutableCopy"
+extern "C" fn objc2_ffi_color_sync_profile_create_mutable_copy(prof : ColorSyncProfile) -> ColorSyncMutableProfile = "ColorSyncProfileCreateMutableCopy"
 
-///|
 /// Creates a mutable copy of a profile.
 ///
 /// - Parameter prof: The profile whose data the function copies into the new mutable profile.
 /// - Returns: A new mutable profile, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatemutablecopy(_:)
-pub fn color_sync_profile_create_mutable_copy(
-  prof : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_mutable_copy(prof),
-  )
+pub fn color_sync_profile_create_mutable_copy(prof : ColorSyncProfile) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_mutable_copy(prof))
 }
 
 ///|
 #borrow(profile_info, options)
-extern "C" fn objc2_ffi_color_sync_profile_create_link(
-  profile_info : @CoreFoundation.CFArray,
-  options : @CoreFoundation.CFDictionary,
-) -> ColorSyncProfile = "ColorSyncProfileCreateLink"
+extern "C" fn objc2_ffi_color_sync_profile_create_link(profile_info : @CoreFoundation.CFArray, options : @CoreFoundation.CFDictionary) -> ColorSyncProfile = "ColorSyncProfileCreateLink"
 
-///|
 /// Creates a device link profile from an array of profiles.
 ///
 /// Each dictionary in `profileInfo` contains a profile object and information on the usage of the
@@ -647,18 +516,13 @@ extern "C" fn objc2_ffi_color_sync_profile_create_link(
 /// - Returns: A new profile, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatelink(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] color_sync_profile_create_link(
-  profile_info : S,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
+pub fn[S : @CoreFoundation.AsCFArray] color_sync_profile_create_link(profile_info : S, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
   let profile_info = profile_info.as_cfarray()
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_link(profile_info, objc2_options_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_link(profile_info, objc2_options_raw))
 }
 
 ///|
@@ -672,15 +536,11 @@ pub fn[S : @CoreFoundation.AsCFArray] color_sync_profile_create_link(
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileverify(_:_:_:)
 #borrow(prof)
-extern "C" fn objc2_ce_color_sync_profile_verify(
-  prof : ColorSyncProfile,
-) -> Bool = "objc2_ColorSyncProfileVerify"
+extern "C" fn objc2_ce_color_sync_profile_verify(prof : ColorSyncProfile) -> Bool = "objc2_ColorSyncProfileVerify"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_profile_verify(
-  prof : ColorSyncProfile,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn color_sync_profile_verify(prof : ColorSyncProfile) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_v = objc2_ce_color_sync_profile_verify(prof)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -691,18 +551,14 @@ pub fn color_sync_profile_verify(
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileiswidegamut(_:)
 #borrow(a0)
-pub extern "C" fn color_sync_profile_is_wide_gamut(
-  a0 : ColorSyncProfile,
-) -> Bool = "ColorSyncProfileIsWideGamut"
+pub extern "C" fn color_sync_profile_is_wide_gamut(a0 : ColorSyncProfile) -> Bool = "ColorSyncProfileIsWideGamut"
 
 ///|
 /// Returns a Boolean value indicating whether the profile is matrix-based.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileismatrixbased(_:)
 #borrow(a0)
-pub extern "C" fn color_sync_profile_is_matrix_based(
-  a0 : ColorSyncProfile,
-) -> Bool = "ColorSyncProfileIsMatrixBased"
+pub extern "C" fn color_sync_profile_is_matrix_based(a0 : ColorSyncProfile) -> Bool = "ColorSyncProfileIsMatrixBased"
 
 ///|
 /// Returns a Boolean value indicating whether the profile uses ITU BT.2100 PQ transfer functions.
@@ -716,9 +572,7 @@ pub extern "C" fn color_sync_profile_is_pq_based(a0 : ColorSyncProfile) -> Bool 
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileishlgbased(_:)
 #borrow(a0)
-pub extern "C" fn color_sync_profile_is_hlg_based(
-  a0 : ColorSyncProfile,
-) -> Bool = "ColorSyncProfileIsHLGBased"
+pub extern "C" fn color_sync_profile_is_hlg_based(a0 : ColorSyncProfile) -> Bool = "ColorSyncProfileIsHLGBased"
 
 ///|
 /// Estimates the gamma of the profile for the specified display.
@@ -729,9 +583,7 @@ pub extern "C" fn color_sync_profile_is_hlg_based(
 /// - Returns: A non-zero value on success, or `0.0` in case of error.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileestimategammawithdisplayid(_:_:)
-extern "C" fn objc2_ce_color_sync_profile_estimate_gamma_with_display_id(
-  display_id : Int32,
-) -> Double = "objc2_ColorSyncProfileEstimateGammaWithDisplayID"
+extern "C" fn objc2_ce_color_sync_profile_estimate_gamma_with_display_id(display_id : Int32) -> Double = "objc2_ColorSyncProfileEstimateGammaWithDisplayID"
 
 ///|
 /// Estimates the gamma of the profile for the specified display.
@@ -744,73 +596,32 @@ extern "C" fn objc2_ce_color_sync_profile_estimate_gamma_with_display_id(
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileestimategammawithdisplayid(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_profile_estimate_gamma_with_display_id(
-  display_id : Int32,
-) -> Double raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_estimate_gamma_with_display_id", b"ColorSyncProfileEstimateGammaWithDisplayID",
-  )
-  let objc2_v = objc2_ce_color_sync_profile_estimate_gamma_with_display_id(
-    display_id,
-  )
+pub fn color_sync_profile_estimate_gamma_with_display_id(display_id : Int32) -> Double raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_estimate_gamma_with_display_id", b"ColorSyncProfileEstimateGammaWithDisplayID")
+  let objc2_v = objc2_ce_color_sync_profile_estimate_gamma_with_display_id(display_id)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(profile)
-extern "C" fn objc2_ffi_color_sync_profile_get_display_transfer_formula_from_vcgt(
-  profile : ColorSyncProfile,
-) -> Bool = "objc2_ColorSyncProfileGetDisplayTransferFormulaFromVCGT"
+extern "C" fn objc2_ffi_color_sync_profile_get_display_transfer_formula_from_vcgt(profile : ColorSyncProfile) -> Bool = "objc2_ColorSyncProfileGetDisplayTransferFormulaFromVCGT"
 
-///|
 /// Converts the profile's `vcgt` tag to formula components used by `CGSetDisplayTransferByFormula`.
 ///
 /// The function performs this conversion only if a `vcgt` tag exists in the profile and the conversion is possible.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilegetdisplaytransferformulafromvcgt(_:_:_:_:_:_:_:_:_:_:)
-pub fn color_sync_profile_get_display_transfer_formula_from_vcgt(
-  profile : ColorSyncProfile,
-) -> (
-  Bool,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_get_display_transfer_formula_from_vcgt", b"ColorSyncProfileGetDisplayTransferFormulaFromVCGT",
-  )
-  let objc2_r = objc2_ffi_color_sync_profile_get_display_transfer_formula_from_vcgt(
-    profile,
-  )
-  (
-    objc2_r,
-    @Objc2Runtime.lane_f64(0),
-    @Objc2Runtime.lane_f64(1),
-    @Objc2Runtime.lane_f64(2),
-    @Objc2Runtime.lane_f64(3),
-    @Objc2Runtime.lane_f64(4),
-    @Objc2Runtime.lane_f64(5),
-    @Objc2Runtime.lane_f64(6),
-    @Objc2Runtime.lane_f64(7),
-    @Objc2Runtime.lane_f64(8),
-  )
+pub fn color_sync_profile_get_display_transfer_formula_from_vcgt(profile : ColorSyncProfile) -> (Bool, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_get_display_transfer_formula_from_vcgt", b"ColorSyncProfileGetDisplayTransferFormulaFromVCGT")
+  let objc2_r = objc2_ffi_color_sync_profile_get_display_transfer_formula_from_vcgt(profile)
+  (objc2_r, @Objc2Runtime.lane_f64(0), @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8))
 }
 
 ///|
 #borrow(profile, n_samples_per_channel)
-extern "C" fn objc2_ffi_color_sync_profile_create_display_transfer_tables_from_vcgt(
-  profile : ColorSyncProfile,
-  n_samples_per_channel : Bytes,
-) -> @CoreFoundation.CFData = "objc2_ColorSyncProfileCreateDisplayTransferTablesFromVCGT"
+extern "C" fn objc2_ffi_color_sync_profile_create_display_transfer_tables_from_vcgt(profile : ColorSyncProfile, n_samples_per_channel : Bytes) -> @CoreFoundation.CFData = "objc2_ColorSyncProfileCreateDisplayTransferTablesFromVCGT"
 
-///|
 /// Creates display transfer tables from the profile's `vcgt` tag.
 ///
 /// Creates three tables of floats (a red table, a green table, and a blue table), each of size
@@ -819,18 +630,9 @@ extern "C" fn objc2_ffi_color_sync_profile_create_display_transfer_tables_from_v
 /// uses these tables.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatedisplaytransfertablesfromvcgt(_:_:)
-pub fn color_sync_profile_create_display_transfer_tables_from_vcgt(
-  profile : ColorSyncProfile,
-  n_samples_per_channel : Bytes,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_create_display_transfer_tables_from_vcgt", b"ColorSyncProfileCreateDisplayTransferTablesFromVCGT",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_display_transfer_tables_from_vcgt(
-      profile, n_samples_per_channel,
-    ),
-  )
+pub fn color_sync_profile_create_display_transfer_tables_from_vcgt(profile : ColorSyncProfile, n_samples_per_channel : Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_create_display_transfer_tables_from_vcgt", b"ColorSyncProfileCreateDisplayTransferTablesFromVCGT")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_display_transfer_tables_from_vcgt(profile, n_samples_per_channel))
 }
 
 ///|
@@ -845,87 +647,38 @@ pub fn color_sync_profile_create_display_transfer_tables_from_vcgt(
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileestimategamma(_:_:)
 #borrow(prof)
-extern "C" fn objc2_ce_color_sync_profile_estimate_gamma(
-  prof : ColorSyncProfile,
-) -> Double = "objc2_ColorSyncProfileEstimateGamma"
+extern "C" fn objc2_ce_color_sync_profile_estimate_gamma(prof : ColorSyncProfile) -> Double = "objc2_ColorSyncProfileEstimateGamma"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_profile_estimate_gamma(
-  prof : ColorSyncProfile,
-) -> Double raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_estimate_gamma", b"ColorSyncProfileEstimateGamma",
-  )
-  @Objc2Runtime.require_os(
-    "color_sync_profile_estimate_gamma", 0, 260100, 260100, 260000, 260100, 260100,
-  )
+pub fn color_sync_profile_estimate_gamma(prof : ColorSyncProfile) -> Double raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_estimate_gamma", b"ColorSyncProfileEstimateGamma")
+  @Objc2Runtime.require_os("color_sync_profile_estimate_gamma", 0, 260100, 260100, 260000, 260100, 260100)
   let objc2_v = objc2_ce_color_sync_profile_estimate_gamma(prof)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
-#borrow(prof)
-extern "C" fn objc2_pack_color_sync_profile_get_md5(
-  prof : ColorSyncProfile,
-) -> Int32 = "objc2_ColorSyncProfileGetMD5_pack"
 
-///|
+#borrow(prof)
+extern "C" fn objc2_pack_color_sync_profile_get_md5(prof : ColorSyncProfile) -> Int32 = "objc2_ColorSyncProfileGetMD5_pack"
+
 /// Returns the MD5 digest for a profile.
 ///
 /// - Parameter prof: The profile to compute the digest for.
 /// - Returns: The MD5 digest for the profile, calculated as defined by the ICC specification, or a "zero" signature (filled with zeros) in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilegetmd5(_:)
-pub fn color_sync_profile_get_md5(
-  prof : ColorSyncProfile,
-) -> (
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-) {
+pub fn color_sync_profile_get_md5(prof : ColorSyncProfile) -> (Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte) {
   let objc2_v0 = objc2_pack_color_sync_profile_get_md5(prof)
-  (
-    objc2_v0.to_byte(),
-    @Objc2Runtime.lane_i32(1).to_byte(),
-    @Objc2Runtime.lane_i32(2).to_byte(),
-    @Objc2Runtime.lane_i32(3).to_byte(),
-    @Objc2Runtime.lane_i32(4).to_byte(),
-    @Objc2Runtime.lane_i32(5).to_byte(),
-    @Objc2Runtime.lane_i32(6).to_byte(),
-    @Objc2Runtime.lane_i32(7).to_byte(),
-    @Objc2Runtime.lane_i32(8).to_byte(),
-    @Objc2Runtime.lane_i32(9).to_byte(),
-    @Objc2Runtime.lane_i32(10).to_byte(),
-    @Objc2Runtime.lane_i32(11).to_byte(),
-    @Objc2Runtime.lane_i32(12).to_byte(),
-    @Objc2Runtime.lane_i32(13).to_byte(),
-    @Objc2Runtime.lane_i32(14).to_byte(),
-    @Objc2Runtime.lane_i32(15).to_byte(),
-  )
+  ((objc2_v0).to_byte(), (@Objc2Runtime.lane_i32(1)).to_byte(), (@Objc2Runtime.lane_i32(2)).to_byte(), (@Objc2Runtime.lane_i32(3)).to_byte(), (@Objc2Runtime.lane_i32(4)).to_byte(), (@Objc2Runtime.lane_i32(5)).to_byte(), (@Objc2Runtime.lane_i32(6)).to_byte(), (@Objc2Runtime.lane_i32(7)).to_byte(), (@Objc2Runtime.lane_i32(8)).to_byte(), (@Objc2Runtime.lane_i32(9)).to_byte(), (@Objc2Runtime.lane_i32(10)).to_byte(), (@Objc2Runtime.lane_i32(11)).to_byte(), (@Objc2Runtime.lane_i32(12)).to_byte(), (@Objc2Runtime.lane_i32(13)).to_byte(), (@Objc2Runtime.lane_i32(14)).to_byte(), (@Objc2Runtime.lane_i32(15)).to_byte())
 }
 
 ///|
 #borrow(prof)
-extern "C" fn objc2_ffi_color_sync_profile_copy_data(
-  prof : ColorSyncProfile,
-) -> @CoreFoundation.CFData = "objc2_ColorSyncProfileCopyData"
+extern "C" fn objc2_ffi_color_sync_profile_copy_data(prof : ColorSyncProfile) -> @CoreFoundation.CFData = "objc2_ColorSyncProfileCopyData"
 
-///|
 /// Copies the flattened data from a profile.
 ///
 /// - Parameters:
@@ -934,9 +687,7 @@ extern "C" fn objc2_ffi_color_sync_profile_copy_data(
 /// - Returns: The profile data on success, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopydata(_:_:)
-fn objc2_ce_color_sync_profile_copy_data(
-  prof : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+fn objc2_ce_color_sync_profile_copy_data(prof : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_copy_data(prof))
 }
 
@@ -951,9 +702,7 @@ fn objc2_ce_color_sync_profile_copy_data(
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopydata(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_profile_copy_data(
-  prof : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+pub fn color_sync_profile_copy_data(prof : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   let objc2_v = objc2_ce_color_sync_profile_copy_data(prof)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -969,15 +718,11 @@ pub fn color_sync_profile_copy_data(
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilegeturl(_:_:)
 #borrow(prof)
-extern "C" fn objc2_ce_color_sync_profile_get_url(
-  prof : ColorSyncProfile,
-) -> @CoreFoundation.CFURL = "objc2_ColorSyncProfileGetURL"
+extern "C" fn objc2_ce_color_sync_profile_get_url(prof : ColorSyncProfile) -> @CoreFoundation.CFURL = "objc2_ColorSyncProfileGetURL"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_profile_get_url(
-  prof : ColorSyncProfile,
-) -> @CoreFoundation.CFURL raise @Objc2Runtime.CocoaError {
+pub fn color_sync_profile_get_url(prof : ColorSyncProfile) -> @CoreFoundation.CFURL raise @Objc2Runtime.CocoaError {
   let objc2_v = objc2_ce_color_sync_profile_get_url(prof)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -985,31 +730,21 @@ pub fn color_sync_profile_get_url(
 
 ///|
 #borrow(prof)
-extern "C" fn objc2_ffi_color_sync_profile_copy_header(
-  prof : ColorSyncProfile,
-) -> @CoreFoundation.CFData = "ColorSyncProfileCopyHeader"
+extern "C" fn objc2_ffi_color_sync_profile_copy_header(prof : ColorSyncProfile) -> @CoreFoundation.CFData = "ColorSyncProfileCopyHeader"
 
-///|
 /// Copies the header from a profile.
 ///
 /// - Parameter prof: The profile to copy the header from.
 /// - Returns: The profile header (in host endianness), or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopyheader(_:)
-pub fn color_sync_profile_copy_header(
-  prof : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_copy_header(prof),
-  )
+pub fn color_sync_profile_copy_header(prof : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_copy_header(prof))
 }
 
 ///|
 #borrow(prof, header)
-extern "C" fn objc2_cfp_color_sync_profile_set_header(
-  prof : ColorSyncMutableProfile,
-  header : @CoreFoundation.CFData,
-) -> Unit = "ColorSyncProfileSetHeader"
+extern "C" fn objc2_cfp_color_sync_profile_set_header(prof : ColorSyncMutableProfile, header : @CoreFoundation.CFData) -> Unit = "ColorSyncProfileSetHeader"
 
 ///|
 /// Sets the header of a mutable profile.
@@ -1019,62 +754,42 @@ extern "C" fn objc2_cfp_color_sync_profile_set_header(
 ///   - header: The header data (must be in host endianness).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilesetheader(_:_:)
-pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_set_header(
-  prof : ColorSyncMutableProfile,
-  header : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_set_header(prof : ColorSyncMutableProfile, header : S) -> Unit {
   let header = header.as_cfdata()
   objc2_cfp_color_sync_profile_set_header(prof, header)
 }
 
 ///|
 #borrow(prof)
-extern "C" fn objc2_ffi_color_sync_profile_copy_description_string(
-  prof : ColorSyncProfile,
-) -> @CoreFoundation.CFString = "ColorSyncProfileCopyDescriptionString"
+extern "C" fn objc2_ffi_color_sync_profile_copy_description_string(prof : ColorSyncProfile) -> @CoreFoundation.CFString = "ColorSyncProfileCopyDescriptionString"
 
-///|
 /// Copies the localized description string of a profile.
 ///
 /// - Parameter prof: The profile to copy the description string from.
 /// - Returns: The profile description, localized to the current locale.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopydescriptionstring(_:)
-pub fn color_sync_profile_copy_description_string(
-  prof : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_copy_description_string(prof),
-  )
+pub fn color_sync_profile_copy_description_string(prof : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_copy_description_string(prof))
 }
 
 ///|
 #borrow(prof)
-extern "C" fn objc2_ffi_color_sync_profile_copy_tag_signatures(
-  prof : ColorSyncProfile,
-) -> @CoreFoundation.CFArray = "ColorSyncProfileCopyTagSignatures"
+extern "C" fn objc2_ffi_color_sync_profile_copy_tag_signatures(prof : ColorSyncProfile) -> @CoreFoundation.CFArray = "ColorSyncProfileCopyTagSignatures"
 
-///|
 /// Copies the tag signatures of a profile.
 ///
 /// - Parameter prof: The profile to copy tag signatures from.
 /// - Returns: An array with the signatures (`CFStringRef`) of the tags in the profile.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopytagsignatures(_:)
-pub fn color_sync_profile_copy_tag_signatures(
-  prof : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_copy_tag_signatures(prof),
-  )
+pub fn color_sync_profile_copy_tag_signatures(prof : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_copy_tag_signatures(prof))
 }
 
 ///|
 #borrow(prof, signature)
-extern "C" fn objc2_cfp_color_sync_profile_contains_tag(
-  prof : ColorSyncProfile,
-  signature : @CoreFoundation.CFString,
-) -> Bool = "ColorSyncProfileContainsTag"
+extern "C" fn objc2_cfp_color_sync_profile_contains_tag(prof : ColorSyncProfile, signature : @CoreFoundation.CFString) -> Bool = "ColorSyncProfileContainsTag"
 
 ///|
 /// Returns a Boolean value indicating whether a profile contains a given tag.
@@ -1085,22 +800,15 @@ extern "C" fn objc2_cfp_color_sync_profile_contains_tag(
 /// - Returns: `true` if the tag exists; otherwise, `false`.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecontainstag(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_contains_tag(
-  prof : ColorSyncProfile,
-  signature : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_contains_tag(prof : ColorSyncProfile, signature : S) -> Bool {
   let signature = signature.as_cfstring()
   objc2_cfp_color_sync_profile_contains_tag(prof, signature)
 }
 
 ///|
 #borrow(prof, signature)
-extern "C" fn objc2_ffi_color_sync_profile_copy_tag(
-  prof : ColorSyncProfile,
-  signature : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFData = "ColorSyncProfileCopyTag"
+extern "C" fn objc2_ffi_color_sync_profile_copy_tag(prof : ColorSyncProfile, signature : @CoreFoundation.CFString) -> @CoreFoundation.CFData = "ColorSyncProfileCopyTag"
 
-///|
 /// Copies a tag from a profile.
 ///
 /// - Parameters:
@@ -1109,23 +817,14 @@ extern "C" fn objc2_ffi_color_sync_profile_copy_tag(
 /// - Returns: The tag data, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopytag(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_copy_tag(
-  prof : ColorSyncProfile,
-  signature : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_copy_tag(prof : ColorSyncProfile, signature : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
   let signature = signature.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_copy_tag(prof, signature),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_copy_tag(prof, signature))
 }
 
 ///|
 #borrow(prof, signature, data)
-extern "C" fn objc2_cfp_color_sync_profile_set_tag(
-  prof : ColorSyncMutableProfile,
-  signature : @CoreFoundation.CFString,
-  data : @CoreFoundation.CFData,
-) -> Unit = "ColorSyncProfileSetTag"
+extern "C" fn objc2_cfp_color_sync_profile_set_tag(prof : ColorSyncMutableProfile, signature : @CoreFoundation.CFString, data : @CoreFoundation.CFData) -> Unit = "ColorSyncProfileSetTag"
 
 ///|
 /// Sets a tag in a mutable profile.
@@ -1136,11 +835,7 @@ extern "C" fn objc2_cfp_color_sync_profile_set_tag(
 ///   - data: The tag data.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilesettag(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] color_sync_profile_set_tag(
-  prof : ColorSyncMutableProfile,
-  signature : S,
-  data : S2,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] color_sync_profile_set_tag(prof : ColorSyncMutableProfile, signature : S, data : S2) -> Unit {
   let signature = signature.as_cfstring()
   let data = data.as_cfdata()
   objc2_cfp_color_sync_profile_set_tag(prof, signature, data)
@@ -1148,10 +843,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] color_sync
 
 ///|
 #borrow(prof, signature)
-extern "C" fn objc2_cfp_color_sync_profile_remove_tag(
-  prof : ColorSyncMutableProfile,
-  signature : @CoreFoundation.CFString,
-) -> Unit = "ColorSyncProfileRemoveTag"
+extern "C" fn objc2_cfp_color_sync_profile_remove_tag(prof : ColorSyncMutableProfile, signature : @CoreFoundation.CFString) -> Unit = "ColorSyncProfileRemoveTag"
 
 ///|
 /// Removes a tag from a mutable profile.
@@ -1161,23 +853,15 @@ extern "C" fn objc2_cfp_color_sync_profile_remove_tag(
 ///   - signature: The signature of the tag to remove.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileremovetag(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_remove_tag(
-  prof : ColorSyncMutableProfile,
-  signature : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_remove_tag(prof : ColorSyncMutableProfile, signature : S) -> Unit {
   let signature = signature.as_cfstring()
   objc2_cfp_color_sync_profile_remove_tag(prof, signature)
 }
 
 ///|
 #borrow(call_back, seed, user_info)
-extern "C" fn objc2_ffi_color_sync_iterate_installed_profiles(
-  call_back : @Objc2Runtime.Ptr,
-  seed : Bytes,
-  user_info : @Objc2Runtime.Ptr,
-) -> Unit = "objc2_ColorSyncIterateInstalledProfiles"
+extern "C" fn objc2_ffi_color_sync_iterate_installed_profiles(call_back : @Objc2Runtime.Ptr, seed : Bytes, user_info : @Objc2Runtime.Ptr) -> Unit = "objc2_ColorSyncIterateInstalledProfiles"
 
-///|
 /// Iterates over the installed profiles.
 ///
 /// When called for the first time, this function returns only system profiles, because profile
@@ -1197,16 +881,10 @@ extern "C" fn objc2_ffi_color_sync_iterate_installed_profiles(
 ///   - error: On failure, a pointer to an error describing the problem. Optional.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynciterateinstalledprofiles(_:_:_:_:)
-fn objc2_ce_color_sync_iterate_installed_profiles(
-  call_back : @Objc2Runtime.Ptr,
-  seed : Ref[UInt32]?,
-  user_info : @Objc2Runtime.Ptr,
-) -> Unit {
+fn objc2_ce_color_sync_iterate_installed_profiles(call_back : @Objc2Runtime.Ptr, seed : Ref[UInt]?, user_info : @Objc2Runtime.Ptr) -> Unit {
   let objc2_seed_buf = @Objc2Runtime.ref_opt_u32_buf(seed)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_seed_buf, seed)
-  objc2_ffi_color_sync_iterate_installed_profiles(
-    call_back, objc2_seed_buf, user_info,
-  )
+  objc2_ffi_color_sync_iterate_installed_profiles(call_back, objc2_seed_buf, user_info)
 }
 
 ///|
@@ -1231,28 +909,16 @@ fn objc2_ce_color_sync_iterate_installed_profiles(
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynciterateinstalledprofiles(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_iterate_installed_profiles(
-  call_back : @Objc2Runtime.Ptr,
-  seed : Ref[UInt32]?,
-  user_info : @Objc2Runtime.Ptr,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  let objc2_v = objc2_ce_color_sync_iterate_installed_profiles(
-    call_back, seed, user_info,
-  )
+pub fn color_sync_iterate_installed_profiles(call_back : @Objc2Runtime.Ptr, seed : Ref[UInt]?, user_info : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+  let objc2_v = objc2_ce_color_sync_iterate_installed_profiles(call_back, seed, user_info)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
 
 ///|
 #borrow(call_back, seed, user_info, options)
-extern "C" fn objc2_ffi_color_sync_iterate_installed_profiles_with_options(
-  call_back : @Objc2Runtime.Ptr,
-  seed : Bytes,
-  user_info : @Objc2Runtime.Ptr,
-  options : @CoreFoundation.CFDictionary,
-) -> Unit = "objc2_ColorSyncIterateInstalledProfilesWithOptions"
+extern "C" fn objc2_ffi_color_sync_iterate_installed_profiles_with_options(call_back : @Objc2Runtime.Ptr, seed : Bytes, user_info : @Objc2Runtime.Ptr, options : @CoreFoundation.CFDictionary) -> Unit = "objc2_ColorSyncIterateInstalledProfilesWithOptions"
 
-///|
 /// Iterates over the installed profiles, using the given options.
 ///
 /// - Parameters:
@@ -1263,21 +929,14 @@ extern "C" fn objc2_ffi_color_sync_iterate_installed_profiles_with_options(
 ///   - error: On failure, a pointer to an error describing the problem. Optional.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynciterateinstalledprofileswithoptions(_:_:_:_:_:)
-fn objc2_ce_color_sync_iterate_installed_profiles_with_options(
-  call_back : @Objc2Runtime.Ptr,
-  seed : Ref[UInt32]?,
-  user_info : @Objc2Runtime.Ptr,
-  options : @CoreFoundation.CFDictionary?,
-) -> Unit {
+fn objc2_ce_color_sync_iterate_installed_profiles_with_options(call_back : @Objc2Runtime.Ptr, seed : Ref[UInt]?, user_info : @Objc2Runtime.Ptr, options : @CoreFoundation.CFDictionary?) -> Unit {
   let objc2_seed_buf = @Objc2Runtime.ref_opt_u32_buf(seed)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_seed_buf, seed)
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_color_sync_iterate_installed_profiles_with_options(
-    call_back, objc2_seed_buf, user_info, objc2_options_raw,
-  )
+  objc2_ffi_color_sync_iterate_installed_profiles_with_options(call_back, objc2_seed_buf, user_info, objc2_options_raw)
 }
 
 ///|
@@ -1293,18 +952,9 @@ fn objc2_ce_color_sync_iterate_installed_profiles_with_options(
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynciterateinstalledprofileswithoptions(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_iterate_installed_profiles_with_options(
-  call_back : @Objc2Runtime.Ptr,
-  seed : Ref[UInt32]?,
-  user_info : @Objc2Runtime.Ptr,
-  options : @CoreFoundation.CFDictionary?,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_iterate_installed_profiles_with_options", b"ColorSyncIterateInstalledProfilesWithOptions",
-  )
-  let objc2_v = objc2_ce_color_sync_iterate_installed_profiles_with_options(
-    call_back, seed, user_info, options,
-  )
+pub fn color_sync_iterate_installed_profiles_with_options(call_back : @Objc2Runtime.Ptr, seed : Ref[UInt]?, user_info : @Objc2Runtime.Ptr, options : @CoreFoundation.CFDictionary?) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_iterate_installed_profiles_with_options", b"ColorSyncIterateInstalledProfilesWithOptions")
+  let objc2_v = objc2_ce_color_sync_iterate_installed_profiles_with_options(call_back, seed, user_info, options)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -1334,24 +984,14 @@ pub fn color_sync_iterate_installed_profiles_with_options(
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileinstall(_:_:_:_:)
 #borrow(profile, domain, subpath)
-extern "C" fn objc2_ce_color_sync_profile_install(
-  profile : ColorSyncProfile,
-  domain : @CoreFoundation.CFString,
-  subpath : @CoreFoundation.CFString,
-) -> Bool = "objc2_ColorSyncProfileInstall"
+extern "C" fn objc2_ce_color_sync_profile_install(profile : ColorSyncProfile, domain : @CoreFoundation.CFString, subpath : @CoreFoundation.CFString) -> Bool = "objc2_ColorSyncProfileInstall"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] color_sync_profile_install(
-  profile : ColorSyncProfile,
-  domain : S,
-  subpath : S2,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] color_sync_profile_install(profile : ColorSyncProfile, domain : S, subpath : S2) -> Bool raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let subpath = subpath.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_install", b"ColorSyncProfileInstall",
-  )
+  @Objc2Runtime.require_symbol("color_sync_profile_install", b"ColorSyncProfileInstall")
   let objc2_v = objc2_ce_color_sync_profile_install(profile, domain, subpath)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -1374,18 +1014,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] color_sy
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofileuninstall(_:_:)
 #borrow(profile)
-extern "C" fn objc2_ce_color_sync_profile_uninstall(
-  profile : ColorSyncProfile,
-) -> Bool = "objc2_ColorSyncProfileUninstall"
+extern "C" fn objc2_ce_color_sync_profile_uninstall(profile : ColorSyncProfile) -> Bool = "objc2_ColorSyncProfileUninstall"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn color_sync_profile_uninstall(
-  profile : ColorSyncProfile,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_uninstall", b"ColorSyncProfileUninstall",
-  )
+pub fn color_sync_profile_uninstall(profile : ColorSyncProfile) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_uninstall", b"ColorSyncProfileUninstall")
   let objc2_v = objc2_ce_color_sync_profile_uninstall(profile)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -1393,13 +1027,8 @@ pub fn color_sync_profile_uninstall(
 
 ///|
 #borrow(profile, data, options)
-extern "C" fn objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata(
-  profile : ColorSyncProfile,
-  data : @CoreFoundation.CFData,
-  options : @CoreFoundation.CFDictionary,
-) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveMetadata"
+extern "C" fn objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata(profile : ColorSyncProfile, data : @CoreFoundation.CFData, options : @CoreFoundation.CFDictionary) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveMetadata"
 
-///|
 /// Returns a copy of a profile with the supplied Headroom Adaptive Gain Curve
 /// data embedded as an HAGC tag.
 ///
@@ -1415,38 +1044,21 @@ extern "C" fn objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_ga
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatecopywithheadroomadaptivegaincurvemetadata
-pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata(
-  profile : ColorSyncProfile,
-  data : S,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata(profile : ColorSyncProfile, data : S, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
   let data = data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata",
-    b"ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveMetadata",
-  )
-  @Objc2Runtime.require_os(
-    "color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata",
-    270000, 270000, 270000, 270000, 270000, 270000,
-  )
+  @Objc2Runtime.require_symbol("color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata", b"ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveMetadata")
+  @Objc2Runtime.require_os("color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata", 270000, 270000, 270000, 270000, 270000, 270000)
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata(
-      profile, data, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata(profile, data, objc2_options_raw))
 }
 
 ///|
 #borrow(profile)
-extern "C" fn objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_metadata(
-  profile : ColorSyncProfile,
-) -> @CoreFoundation.CFData = "objc2_ColorSyncProfileCopyHeadroomAdaptiveGainCurveMetadata"
+extern "C" fn objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_metadata(profile : ColorSyncProfile) -> @CoreFoundation.CFData = "objc2_ColorSyncProfileCopyHeadroomAdaptiveGainCurveMetadata"
 
-///|
 /// Returns a copy of the raw Headroom Adaptive Gain Curve data embedded in a profile.
 ///
 /// - Parameter profile: The profile to read the HAGC tag from.
@@ -1456,31 +1068,16 @@ extern "C" fn objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_met
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopyheadroomadaptivegaincurvemetadata
-pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_metadata(
-  profile : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_copy_headroom_adaptive_gain_curve_metadata", b"ColorSyncProfileCopyHeadroomAdaptiveGainCurveMetadata",
-  )
-  @Objc2Runtime.require_os(
-    "color_sync_profile_copy_headroom_adaptive_gain_curve_metadata", 270000, 270000,
-    270000, 270000, 270000, 270000,
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_metadata(
-      profile,
-    ),
-  )
+pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_metadata(profile : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_copy_headroom_adaptive_gain_curve_metadata", b"ColorSyncProfileCopyHeadroomAdaptiveGainCurveMetadata")
+  @Objc2Runtime.require_os("color_sync_profile_copy_headroom_adaptive_gain_curve_metadata", 270000, 270000, 270000, 270000, 270000, 270000)
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_metadata(profile))
 }
 
 ///|
 #borrow(profile, info)
-extern "C" fn objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary(
-  profile : ColorSyncProfile,
-  info : @CoreFoundation.CFDictionary,
-) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveInfoDictionary"
+extern "C" fn objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary(profile : ColorSyncProfile, info : @CoreFoundation.CFDictionary) -> ColorSyncProfile = "objc2_ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveInfoDictionary"
 
-///|
 /// Returns a copy of a profile with an HAGC tag synthesized from an info dictionary.
 ///
 /// - Parameters:
@@ -1495,33 +1092,17 @@ extern "C" fn objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_ga
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatecopywithheadroomadaptivegaincurveinfodictionary
-pub fn[S : @CoreFoundation.AsCFDictionary] color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary(
-  profile : ColorSyncProfile,
-  info : S,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary(profile : ColorSyncProfile, info : S) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
   let info = info.as_cfdictionary()
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary",
-    b"ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveInfoDictionary",
-  )
-  @Objc2Runtime.require_os(
-    "color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary",
-    270000, 270000, 270000, 270000, 270000, 270000,
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary(
-      profile, info,
-    ),
-  )
+  @Objc2Runtime.require_symbol("color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary", b"ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveInfoDictionary")
+  @Objc2Runtime.require_os("color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary", 270000, 270000, 270000, 270000, 270000, 270000)
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary(profile, info))
 }
 
 ///|
 #borrow(profile)
-extern "C" fn objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary(
-  profile : ColorSyncProfile,
-) -> @CoreFoundation.CFDictionary = "objc2_ColorSyncProfileCopyHeadroomAdaptiveGainCurveInfoDictionary"
+extern "C" fn objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary(profile : ColorSyncProfile) -> @CoreFoundation.CFDictionary = "objc2_ColorSyncProfileCopyHeadroomAdaptiveGainCurveInfoDictionary"
 
-///|
 /// Returns a dictionary describing the Headroom Adaptive Gain Curve decoded from a profile.
 ///
 /// - Parameter profile: The profile to decode the HAGC tag from.
@@ -1532,21 +1113,10 @@ extern "C" fn objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_inf
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopyheadroomadaptivegaincurveinfodictionary
-pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary(
-  profile : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary", b"ColorSyncProfileCopyHeadroomAdaptiveGainCurveInfoDictionary",
-  )
-  @Objc2Runtime.require_os(
-    "color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary", 270000,
-    270000, 270000, 270000, 270000, 270000,
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary(
-      profile,
-    ),
-  )
+pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary(profile : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary", b"ColorSyncProfileCopyHeadroomAdaptiveGainCurveInfoDictionary")
+  @Objc2Runtime.require_os("color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary", 270000, 270000, 270000, 270000, 270000, 270000)
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary(profile))
 }
 
 ///|
@@ -1558,48 +1128,32 @@ pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary(
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecontainsheadroomadaptivegaincurve(_:)
-pub fn color_sync_profile_contains_headroom_adaptive_gain_curve(
-  profile : ColorSyncProfile,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_profile_contains_headroom_adaptive_gain_curve", b"ColorSyncProfileContainsHeadroomAdaptiveGainCurve",
-  )
-  @Objc2Runtime.require_os(
-    "color_sync_profile_contains_headroom_adaptive_gain_curve", 270000, 270000, 270000,
-    270000, 270000, 270000,
-  )
-  objc2_guarded_color_sync_profile_contains_headroom_adaptive_gain_curve(
-    profile,
-  )
+pub fn color_sync_profile_contains_headroom_adaptive_gain_curve(profile : ColorSyncProfile) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_profile_contains_headroom_adaptive_gain_curve", b"ColorSyncProfileContainsHeadroomAdaptiveGainCurve")
+  @Objc2Runtime.require_os("color_sync_profile_contains_headroom_adaptive_gain_curve", 270000, 270000, 270000, 270000, 270000, 270000)
+  objc2_guarded_color_sync_profile_contains_headroom_adaptive_gain_curve(profile)
 }
 
 ///|
 #borrow(profile)
-extern "C" fn objc2_guarded_color_sync_profile_contains_headroom_adaptive_gain_curve(
-  profile : ColorSyncProfile,
-) -> Bool = "objc2_ColorSyncProfileContainsHeadroomAdaptiveGainCurve"
+extern "C" fn objc2_guarded_color_sync_profile_contains_headroom_adaptive_gain_curve(profile : ColorSyncProfile) -> Bool = "objc2_ColorSyncProfileContainsHeadroomAdaptiveGainCurve"
 
 ///|
 extern "C" fn objc2_ffi_color_sync_transform_get_type_id() -> Int64 = "ColorSyncTransformGetTypeID"
 
-///|
 /// Returns the type identifier for the `ColorSyncTransform` opaque type.
 ///
 /// - Returns: The `CFTypeID` for `ColorSyncTransform` objects.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformgettypeid()
 pub fn color_sync_transform_get_type_id() -> UInt64 {
-  objc2_ffi_color_sync_transform_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_color_sync_transform_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(profile_sequence, options)
-extern "C" fn objc2_ffi_color_sync_transform_create(
-  profile_sequence : @CoreFoundation.CFArray,
-  options : @CoreFoundation.CFDictionary,
-) -> ColorSyncTransform = "ColorSyncTransformCreate"
+extern "C" fn objc2_ffi_color_sync_transform_create(profile_sequence : @CoreFoundation.CFArray, options : @CoreFoundation.CFDictionary) -> ColorSyncTransform = "ColorSyncTransformCreate"
 
-///|
 /// Creates a color transform from a sequence of profiles.
 ///
 /// Each dictionary in `profileSequence` contains a profile object and information on the
@@ -1621,10 +1175,7 @@ extern "C" fn objc2_ffi_color_sync_transform_create(
 /// - Returns: A new ``ColorSyncTransformRef``, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformcreate(_:_:)
-pub fn color_sync_transform_create(
-  profile_sequence : @CoreFoundation.CFArray?,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[ColorSyncTransform]? {
+pub fn color_sync_transform_create(profile_sequence : @CoreFoundation.CFArray?, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncTransform]? {
   let objc2_profile_sequence_raw = match profile_sequence {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
@@ -1633,22 +1184,13 @@ pub fn color_sync_transform_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_transform_create(
-      objc2_profile_sequence_raw, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_transform_create(objc2_profile_sequence_raw, objc2_options_raw))
 }
 
 ///|
 #borrow(transform, key, options)
-extern "C" fn objc2_ffi_color_sync_transform_copy_property(
-  transform : ColorSyncTransform,
-  key : CFType,
-  options : @CoreFoundation.CFDictionary,
-) -> CFType = "ColorSyncTransformCopyProperty"
+extern "C" fn objc2_ffi_color_sync_transform_copy_property(transform : ColorSyncTransform, key : CFType, options : @CoreFoundation.CFDictionary) -> CFType = "ColorSyncTransformCopyProperty"
 
-///|
 /// Copies a property from a color transform.
 ///
 /// - Parameters:
@@ -1657,32 +1199,19 @@ extern "C" fn objc2_ffi_color_sync_transform_copy_property(
 ///   - options: A dictionary with additional options.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformcopyproperty(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] color_sync_transform_copy_property(
-  transform : ColorSyncTransform,
-  key : S,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn[S : @Objc2Runtime.IsCFType] color_sync_transform_copy_property(transform : ColorSyncTransform, key : S, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CFType]? {
   let key = key.as_cftype()
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_transform_copy_property(
-      transform, key, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_transform_copy_property(transform, key, objc2_options_raw))
 }
 
 ///|
 #borrow(transform, key, property)
-extern "C" fn objc2_ffi_color_sync_transform_set_property(
-  transform : ColorSyncTransform,
-  key : CFType,
-  property : CFType,
-) -> Unit = "ColorSyncTransformSetProperty"
+extern "C" fn objc2_ffi_color_sync_transform_set_property(transform : ColorSyncTransform, key : CFType, property : CFType) -> Unit = "ColorSyncTransformSetProperty"
 
-///|
 /// Sets a property on a color transform.
 ///
 /// - Parameters:
@@ -1691,36 +1220,25 @@ extern "C" fn objc2_ffi_color_sync_transform_set_property(
 ///   - property: The `CFTypeRef` to set as the property.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformsetproperty(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] color_sync_transform_set_property(
-  transform : ColorSyncTransform,
-  key : S,
-  property : CFType?,
-) -> Unit {
+pub fn[S : @Objc2Runtime.IsCFType] color_sync_transform_set_property(transform : ColorSyncTransform, key : S, property : CFType?) -> Unit {
   let key = key.as_cftype()
   let objc2_property_raw = match property {
     Some(v) => v
     None => @Objc2Runtime.null_cftype()
   }
-  objc2_ffi_color_sync_transform_set_property(
-    transform, key, objc2_property_raw,
-  )
+  objc2_ffi_color_sync_transform_set_property(transform, key, objc2_property_raw)
 }
 
 ///|
 #borrow(transform)
-extern "C" fn objc2_ffi_color_sync_transform_get_profile_sequence(
-  transform : ColorSyncTransform,
-) -> @CoreFoundation.CFArray = "ColorSyncTransformGetProfileSequence"
+extern "C" fn objc2_ffi_color_sync_transform_get_profile_sequence(transform : ColorSyncTransform) -> @CoreFoundation.CFArray = "ColorSyncTransformGetProfileSequence"
 
-///|
 /// Returns the profile sequence used to create a color transform.
 ///
 /// - Parameter transform: The transform from which to get the profile sequence used to create the transform.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformgetprofilesequence(_:)
-pub fn color_sync_transform_get_profile_sequence(
-  transform : ColorSyncTransform,
-) -> @CoreFoundation.CFArray? {
+pub fn color_sync_transform_get_profile_sequence(transform : ColorSyncTransform) -> @CoreFoundation.CFArray? {
   let objc2_r = objc2_ffi_color_sync_transform_get_profile_sequence(transform)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -1731,22 +1249,8 @@ pub fn color_sync_transform_get_profile_sequence(
 
 ///|
 #borrow(transform, dst, src, options)
-extern "C" fn objc2_ffi_color_sync_transform_convert(
-  transform : ColorSyncTransform,
-  width : Int64,
-  height : Int64,
-  dst : Bytes,
-  dst_depth : Int32,
-  dst_layout : Int32,
-  dst_bytes_per_row : Int64,
-  src : Bytes,
-  src_depth : Int32,
-  src_layout : Int32,
-  src_bytes_per_row : Int64,
-  options : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_ColorSyncTransformConvert"
+extern "C" fn objc2_ffi_color_sync_transform_convert(transform : ColorSyncTransform, width : Int64, height : Int64, dst : Bytes, dst_depth : Int32, dst_layout : Int32, dst_bytes_per_row : Int64, src : Bytes, src_depth : Int32, src_layout : Int32, src_bytes_per_row : Int64, options : @CoreFoundation.CFDictionary) -> Bool = "objc2_ColorSyncTransformConvert"
 
-///|
 /// Converts color data from a source layout to a destination layout using a color transform.
 ///
 /// Use this function with care for performance reasons. Color conversions are computationally
@@ -1773,48 +1277,18 @@ extern "C" fn objc2_ffi_color_sync_transform_convert(
 /// - Returns: `true` if the conversion succeeds, or `false` otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformconvert(_:_:_:_:_:_:_:_:_:_:_:_:)
-pub fn color_sync_transform_convert(
-  transform : ColorSyncTransform,
-  width : UInt64,
-  height : UInt64,
-  dst : Bytes,
-  dst_depth : ColorSyncDataDepth,
-  dst_layout : UInt32,
-  dst_bytes_per_row : UInt64,
-  src : Bytes,
-  src_depth : ColorSyncDataDepth,
-  src_layout : UInt32,
-  src_bytes_per_row : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> Bool {
+pub fn color_sync_transform_convert(transform : ColorSyncTransform, width : UInt64, height : UInt64, dst : Bytes, dst_depth : ColorSyncDataDepth, dst_layout : UInt, dst_bytes_per_row : UInt64, src : Bytes, src_depth : ColorSyncDataDepth, src_layout : UInt, src_bytes_per_row : UInt64, options : @CoreFoundation.CFDictionary?) -> Bool {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_color_sync_transform_convert(
-    transform,
-    width.reinterpret_as_int64(),
-    height.reinterpret_as_int64(),
-    dst,
-    @Objc2Runtime.enum_to_i32(dst_depth),
-    dst_layout.reinterpret_as_int(),
-    dst_bytes_per_row.reinterpret_as_int64(),
-    src,
-    @Objc2Runtime.enum_to_i32(src_depth),
-    src_layout.reinterpret_as_int(),
-    src_bytes_per_row.reinterpret_as_int64(),
-    objc2_options_raw,
-  )
+  objc2_ffi_color_sync_transform_convert(transform, width.reinterpret_as_int64(), height.reinterpret_as_int64(), dst, @Objc2Runtime.enum_to_i32(dst_depth), dst_layout.reinterpret_as_int(), dst_bytes_per_row.reinterpret_as_int64(), src, @Objc2Runtime.enum_to_i32(src_depth), src_layout.reinterpret_as_int(), src_bytes_per_row.reinterpret_as_int64(), objc2_options_raw)
 }
 
 ///|
 #borrow(profile_sequence, options)
-extern "C" fn objc2_ffi_color_sync_create_code_fragment(
-  profile_sequence : @CoreFoundation.CFArray,
-  options : @CoreFoundation.CFDictionary,
-) -> CFType = "ColorSyncCreateCodeFragment"
+extern "C" fn objc2_ffi_color_sync_create_code_fragment(profile_sequence : @CoreFoundation.CFArray, options : @CoreFoundation.CFDictionary) -> CFType = "ColorSyncCreateCodeFragment"
 
-///|
 /// Creates a code fragment from a sequence of profiles.
 ///
 /// Each dictionary in `profileSequence` contains a profile object and information on the
@@ -1837,69 +1311,49 @@ extern "C" fn objc2_ffi_color_sync_create_code_fragment(
 /// - Returns: A `CFTypeRef` representing a ColorSync code fragment, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynccreatecodefragment(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFDictionary] color_sync_create_code_fragment(
-  profile_sequence : S,
-  options : S2,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFDictionary] color_sync_create_code_fragment(profile_sequence : S, options : S2) -> @Objc2Runtime.CFRetained[CFType]? {
   let profile_sequence = profile_sequence.as_cfarray()
   let options = options.as_cfdictionary()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_create_code_fragment(profile_sequence, options),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_create_code_fragment(profile_sequence, options))
 }
 
 ///|
 extern "C" fn objc2_ffi_color_sync_cmm_get_type_id() -> Int64 = "objc2_ColorSyncCMMGetTypeID"
 
-///|
 /// Returns the `CFTypeID` for `ColorSyncCMM`s.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynccmmgettypeid()
 pub fn color_sync_cmm_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_cmm_get_type_id", b"ColorSyncCMMGetTypeID",
-  )
-  objc2_ffi_color_sync_cmm_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("color_sync_cmm_get_type_id", b"ColorSyncCMMGetTypeID")
+  (objc2_ffi_color_sync_cmm_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(cmm_bundle)
-extern "C" fn objc2_ffi_color_sync_cmm_create(
-  cmm_bundle : @CoreFoundation.CFBundle,
-) -> ColorSyncCMM = "objc2_ColorSyncCMMCreate"
+extern "C" fn objc2_ffi_color_sync_cmm_create(cmm_bundle : @CoreFoundation.CFBundle) -> ColorSyncCMM = "objc2_ColorSyncCMMCreate"
 
-///|
 /// Creates a CMM object from a CMM bundle.
 ///
 /// - Parameter cmmBundle: The bundle containing the CMM.
 /// - Returns: A new ``ColorSyncCMMRef``, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynccmmcreate(_:)
-pub fn color_sync_cmm_create(
-  cmm_bundle : @CoreFoundation.CFBundle,
-) -> @Objc2Runtime.CFRetained[ColorSyncCMM]? raise @Objc2Runtime.CocoaError {
+pub fn color_sync_cmm_create(cmm_bundle : @CoreFoundation.CFBundle) -> @Objc2Runtime.CFRetained[ColorSyncCMM]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("color_sync_cmm_create", b"ColorSyncCMMCreate")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_cmm_create(cmm_bundle))
 }
 
 ///|
 #borrow(a0)
-extern "C" fn objc2_ffi_color_sync_cmm_get_bundle(
-  a0 : ColorSyncCMM,
-) -> @CoreFoundation.CFBundle = "objc2_ColorSyncCMMGetBundle"
+extern "C" fn objc2_ffi_color_sync_cmm_get_bundle(a0 : ColorSyncCMM) -> @CoreFoundation.CFBundle = "objc2_ColorSyncCMMGetBundle"
 
-///|
 /// Returns the bundle associated with a CMM.
 ///
 /// - Returns: The `CFBundleRef` for the CMM, or `NULL` for the built-in Apple CMM.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynccmmgetbundle(_:)
-pub fn color_sync_cmm_get_bundle(
-  a0 : ColorSyncCMM,
-) -> @CoreFoundation.CFBundle? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_cmm_get_bundle", b"ColorSyncCMMGetBundle",
-  )
+pub fn color_sync_cmm_get_bundle(a0 : ColorSyncCMM) -> @CoreFoundation.CFBundle? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_cmm_get_bundle", b"ColorSyncCMMGetBundle")
   let objc2_r = objc2_ffi_color_sync_cmm_get_bundle(a0)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -1910,11 +1364,8 @@ pub fn color_sync_cmm_get_bundle(
 
 ///|
 #borrow(a0)
-extern "C" fn objc2_ffi_color_sync_cmm_copy_localized_name(
-  a0 : ColorSyncCMM,
-) -> @CoreFoundation.CFString = "objc2_ColorSyncCMMCopyLocalizedName"
+extern "C" fn objc2_ffi_color_sync_cmm_copy_localized_name(a0 : ColorSyncCMM) -> @CoreFoundation.CFString = "objc2_ColorSyncCMMCopyLocalizedName"
 
-///|
 /// Copies the localized name of a CMM.
 ///
 /// Use this function to get the name of the built-in CMM.
@@ -1922,24 +1373,15 @@ extern "C" fn objc2_ffi_color_sync_cmm_copy_localized_name(
 /// - Returns: The localized name of the CMM.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynccmmcopylocalizedname(_:)
-pub fn color_sync_cmm_copy_localized_name(
-  a0 : ColorSyncCMM,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_cmm_copy_localized_name", b"ColorSyncCMMCopyLocalizedName",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_cmm_copy_localized_name(a0),
-  )
+pub fn color_sync_cmm_copy_localized_name(a0 : ColorSyncCMM) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_cmm_copy_localized_name", b"ColorSyncCMMCopyLocalizedName")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_cmm_copy_localized_name(a0))
 }
 
 ///|
 #borrow(a0)
-extern "C" fn objc2_ffi_color_sync_cmm_copy_cmm_identifier(
-  a0 : ColorSyncCMM,
-) -> @CoreFoundation.CFString = "objc2_ColorSyncCMMCopyCMMIdentifier"
+extern "C" fn objc2_ffi_color_sync_cmm_copy_cmm_identifier(a0 : ColorSyncCMM) -> @CoreFoundation.CFString = "objc2_ColorSyncCMMCopyCMMIdentifier"
 
-///|
 /// Copies the identifier of a CMM.
 ///
 /// Use this function to get the identifier of the built-in CMM.
@@ -1947,15 +1389,9 @@ extern "C" fn objc2_ffi_color_sync_cmm_copy_cmm_identifier(
 /// - Returns: The identifier of the CMM.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynccmmcopycmmidentifier(_:)
-pub fn color_sync_cmm_copy_cmm_identifier(
-  a0 : ColorSyncCMM,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "color_sync_cmm_copy_cmm_identifier", b"ColorSyncCMMCopyCMMIdentifier",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_cmm_copy_cmm_identifier(a0),
-  )
+pub fn color_sync_cmm_copy_cmm_identifier(a0 : ColorSyncCMM) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("color_sync_cmm_copy_cmm_identifier", b"ColorSyncCMMCopyCMMIdentifier")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_cmm_copy_cmm_identifier(a0))
 }
 
 ///|
@@ -1967,18 +1403,11 @@ pub fn color_sync_cmm_copy_cmm_identifier(
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynciterateinstalledcmms(_:_:)
 #borrow(call_back, user_info)
-pub extern "C" fn color_sync_iterate_installed_cmms(
-  call_back : @Objc2Runtime.Ptr,
-  user_info : @Objc2Runtime.Ptr,
-) -> Unit = "objc2_ColorSyncIterateInstalledCMMs"
+pub extern "C" fn color_sync_iterate_installed_cmms(call_back : @Objc2Runtime.Ptr, user_info : @Objc2Runtime.Ptr) -> Unit = "objc2_ColorSyncIterateInstalledCMMs"
 
 ///|
 #borrow(device_class, device_id, device_info)
-extern "C" fn objc2_cfp_color_sync_register_device(
-  device_class : @CoreFoundation.CFString,
-  device_id : @CoreFoundation.CFUUID,
-  device_info : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_ColorSyncRegisterDevice"
+extern "C" fn objc2_cfp_color_sync_register_device(device_class : @CoreFoundation.CFString, device_id : @CoreFoundation.CFUUID, device_info : @CoreFoundation.CFDictionary) -> Bool = "objc2_ColorSyncRegisterDevice"
 
 ///|
 /// Registers a device of the given class with ColorSync.
@@ -2024,11 +1453,7 @@ extern "C" fn objc2_cfp_color_sync_register_device(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncregisterdevice(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] color_sync_register_device(
-  device_class : S,
-  device_id : @CoreFoundation.CFUUID,
-  device_info : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] color_sync_register_device(device_class : S, device_id : @CoreFoundation.CFUUID, device_info : S2) -> Bool {
   let device_class = device_class.as_cfstring()
   let device_info = device_info.as_cfdictionary()
   objc2_cfp_color_sync_register_device(device_class, device_id, device_info)
@@ -2036,10 +1461,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] colo
 
 ///|
 #borrow(device_class, device_id)
-extern "C" fn objc2_cfp_color_sync_unregister_device(
-  device_class : @CoreFoundation.CFString,
-  device_id : @CoreFoundation.CFUUID,
-) -> Bool = "objc2_ColorSyncUnregisterDevice"
+extern "C" fn objc2_cfp_color_sync_unregister_device(device_class : @CoreFoundation.CFString, device_id : @CoreFoundation.CFUUID) -> Bool = "objc2_ColorSyncUnregisterDevice"
 
 ///|
 /// Unregisters a device of the given class and identifier.
@@ -2050,21 +1472,14 @@ extern "C" fn objc2_cfp_color_sync_unregister_device(
 /// - Returns: `true` on success and `false` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncunregisterdevice(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] color_sync_unregister_device(
-  device_class : S,
-  device_id : @CoreFoundation.CFUUID,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] color_sync_unregister_device(device_class : S, device_id : @CoreFoundation.CFUUID) -> Bool {
   let device_class = device_class.as_cfstring()
   objc2_cfp_color_sync_unregister_device(device_class, device_id)
 }
 
 ///|
 #borrow(device_class, device_id, profile_info)
-extern "C" fn objc2_cfp_color_sync_device_set_custom_profiles(
-  device_class : @CoreFoundation.CFString,
-  device_id : @CoreFoundation.CFUUID,
-  profile_info : @CoreFoundation.CFDictionary,
-) -> Bool = "objc2_ColorSyncDeviceSetCustomProfiles"
+extern "C" fn objc2_cfp_color_sync_device_set_custom_profiles(device_class : @CoreFoundation.CFString, device_id : @CoreFoundation.CFUUID, profile_info : @CoreFoundation.CFDictionary) -> Bool = "objc2_ColorSyncDeviceSetCustomProfiles"
 
 ///|
 /// Sets custom profiles for a device in lieu of its factory profiles.
@@ -2098,26 +1513,16 @@ extern "C" fn objc2_cfp_color_sync_device_set_custom_profiles(
 /// - Returns: `true` on success and `false` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncdevicesetcustomprofiles(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] color_sync_device_set_custom_profiles(
-  device_class : S,
-  device_id : @CoreFoundation.CFUUID,
-  profile_info : S2,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] color_sync_device_set_custom_profiles(device_class : S, device_id : @CoreFoundation.CFUUID, profile_info : S2) -> Bool {
   let device_class = device_class.as_cfstring()
   let profile_info = profile_info.as_cfdictionary()
-  objc2_cfp_color_sync_device_set_custom_profiles(
-    device_class, device_id, profile_info,
-  )
+  objc2_cfp_color_sync_device_set_custom_profiles(device_class, device_id, profile_info)
 }
 
 ///|
 #borrow(device_class, dev_id)
-extern "C" fn objc2_ffi_color_sync_device_copy_device_info(
-  device_class : @CoreFoundation.CFString,
-  dev_id : @CoreFoundation.CFUUID,
-) -> @CoreFoundation.CFDictionary = "objc2_ColorSyncDeviceCopyDeviceInfo"
+extern "C" fn objc2_ffi_color_sync_device_copy_device_info(device_class : @CoreFoundation.CFString, dev_id : @CoreFoundation.CFUUID) -> @CoreFoundation.CFDictionary = "objc2_ColorSyncDeviceCopyDeviceInfo"
 
-///|
 /// Copies information about a device, resolved for the current host and current user.
 ///
 /// Returns a dictionary with the following keys and values resolved for the current host and
@@ -2149,17 +1554,10 @@ extern "C" fn objc2_ffi_color_sync_device_copy_device_info(
 /// - Returns: A dictionary describing the device, or `NULL` if no matching device is registered.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncdevicecopydeviceinfo(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] color_sync_device_copy_device_info(
-  device_class : S,
-  dev_id : @CoreFoundation.CFUUID,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] color_sync_device_copy_device_info(device_class : S, dev_id : @CoreFoundation.CFUUID) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   let device_class = device_class.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "color_sync_device_copy_device_info", b"ColorSyncDeviceCopyDeviceInfo",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_color_sync_device_copy_device_info(device_class, dev_id),
-  )
+  @Objc2Runtime.require_symbol("color_sync_device_copy_device_info", b"ColorSyncDeviceCopyDeviceInfo")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_color_sync_device_copy_device_info(device_class, dev_id))
 }
 
 ///|
@@ -2171,52 +1569,30 @@ pub fn[S : @CoreFoundation.AsCFString] color_sync_device_copy_device_info(
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynciteratedeviceprofiles(_:_:)
 #borrow(call_back, user_info)
-pub extern "C" fn color_sync_iterate_device_profiles(
-  call_back : @Objc2Runtime.Ptr,
-  user_info : @Objc2Runtime.Ptr,
-) -> Unit = "objc2_ColorSyncIterateDeviceProfiles"
+pub extern "C" fn color_sync_iterate_device_profiles(call_back : @Objc2Runtime.Ptr, user_info : @Objc2Runtime.Ptr) -> Unit = "objc2_ColorSyncIterateDeviceProfiles"
 
 ///|
-extern "C" fn objc2_ffi_cg_display_create_uuid_from_display_id(
-  display_id : Int32,
-) -> @CoreFoundation.CFUUID = "objc2_CGDisplayCreateUUIDFromDisplayID"
+extern "C" fn objc2_ffi_cg_display_create_uuid_from_display_id(display_id : Int32) -> @CoreFoundation.CFUUID = "objc2_CGDisplayCreateUUIDFromDisplayID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/colorsync/cgdisplaycreateuuidfromdisplayid(_:)
-pub fn cg_display_create_uuid_from_display_id(
-  display_id : UInt32,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFUUID]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cg_display_create_uuid_from_display_id", b"CGDisplayCreateUUIDFromDisplayID",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_display_create_uuid_from_display_id(
-      display_id.reinterpret_as_int(),
-    ),
-  )
+pub fn cg_display_create_uuid_from_display_id(display_id : UInt) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFUUID]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cg_display_create_uuid_from_display_id", b"CGDisplayCreateUUIDFromDisplayID")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_display_create_uuid_from_display_id(display_id.reinterpret_as_int()))
 }
 
 ///|
 #borrow(uuid)
-extern "C" fn objc2_ffi_cg_display_get_display_id_from_uuid(
-  uuid : @CoreFoundation.CFUUID,
-) -> Int32 = "objc2_CGDisplayGetDisplayIDFromUUID"
+extern "C" fn objc2_ffi_cg_display_get_display_id_from_uuid(uuid : @CoreFoundation.CFUUID) -> Int32 = "objc2_CGDisplayGetDisplayIDFromUUID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/colorsync/cgdisplaygetdisplayidfromuuid(_:)
-pub fn cg_display_get_display_id_from_uuid(
-  uuid : @CoreFoundation.CFUUID,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cg_display_get_display_id_from_uuid", b"CGDisplayGetDisplayIDFromUUID",
-  )
-  objc2_ffi_cg_display_get_display_id_from_uuid(uuid).reinterpret_as_uint()
+pub fn cg_display_get_display_id_from_uuid(uuid : @CoreFoundation.CFUUID) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cg_display_get_display_id_from_uuid", b"CGDisplayGetDisplayIDFromUUID")
+  (objc2_ffi_cg_display_get_display_id_from_uuid(uuid)).reinterpret_as_uint()
 }
 
 ///|
 extern "C" fn objc2_ffi_color_sync_api_version() -> Int32 = "ColorSyncAPIVersion"
 
-///|
 /// Returns the version of the ColorSync API.
 ///
 /// - Returns: The API version as a binary-coded decimal `uint32_t`. From most to least
@@ -2224,8 +1600,8 @@ extern "C" fn objc2_ffi_color_sync_api_version() -> Int32 = "ColorSyncAPIVersion
 ///   version, and API version — that is, `(major << 24) | (minor << 16) | (dot << 8) | (apiVersion & 0xFF)`.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncapiversion()
-pub fn color_sync_api_version() -> UInt32 {
-  objc2_ffi_color_sync_api_version().reinterpret_as_uint()
+pub fn color_sync_api_version() -> UInt {
+  (objc2_ffi_color_sync_api_version()).reinterpret_as_uint()
 }
 
 ///|
@@ -2233,11 +1609,7 @@ pub fn color_sync_api_version() -> UInt32 {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncgenericgrayprofile
 pub fn k_color_sync_generic_gray_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncGenericGrayProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncGenericGrayProfile").as_ptr()))
 }
 
 ///|
@@ -2245,11 +1617,7 @@ pub fn k_color_sync_generic_gray_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncgenericgraygamma22profile
 pub fn k_color_sync_generic_gray_gamma22_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncGenericGrayGamma22Profile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncGenericGrayGamma22Profile").as_ptr()))
 }
 
 ///|
@@ -2257,11 +1625,7 @@ pub fn k_color_sync_generic_gray_gamma22_profile() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncgenericrgbprofile
 pub fn k_color_sync_generic_rgb_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncGenericRGBProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncGenericRGBProfile").as_ptr()))
 }
 
 ///|
@@ -2269,11 +1633,7 @@ pub fn k_color_sync_generic_rgb_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncgenericcmykprofile
 pub fn k_color_sync_generic_cmyk_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncGenericCMYKProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncGenericCMYKProfile").as_ptr()))
 }
 
 ///|
@@ -2281,11 +1641,7 @@ pub fn k_color_sync_generic_cmyk_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdisplayp3profile
 pub fn k_color_sync_display_p3_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDisplayP3Profile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDisplayP3Profile").as_ptr()))
 }
 
 ///|
@@ -2293,11 +1649,7 @@ pub fn k_color_sync_display_p3_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsrgbprofile
 pub fn k_color_sync_srgb_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSRGBProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSRGBProfile").as_ptr()))
 }
 
 ///|
@@ -2305,11 +1657,7 @@ pub fn k_color_sync_srgb_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncadobergb1998profile
 pub fn k_color_sync_adobe_rgb1998_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncAdobeRGB1998Profile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncAdobeRGB1998Profile").as_ptr()))
 }
 
 ///|
@@ -2317,11 +1665,7 @@ pub fn k_color_sync_adobe_rgb1998_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncgenericlabprofile
 pub fn k_color_sync_generic_lab_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncGenericLabProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncGenericLabProfile").as_ptr()))
 }
 
 ///|
@@ -2329,11 +1673,7 @@ pub fn k_color_sync_generic_lab_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncgenericxyzprofile
 pub fn k_color_sync_generic_xyz_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncGenericXYZProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncGenericXYZProfile").as_ptr()))
 }
 
 ///|
@@ -2341,11 +1681,7 @@ pub fn k_color_sync_generic_xyz_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncacescglinearprofile
 pub fn k_color_sync_acescg_linear_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncACESCGLinearProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncACESCGLinearProfile").as_ptr()))
 }
 
 ///|
@@ -2353,11 +1689,7 @@ pub fn k_color_sync_acescg_linear_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdcip3profile
 pub fn k_color_sync_dcip3_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDCIP3Profile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDCIP3Profile").as_ptr()))
 }
 
 ///|
@@ -2365,11 +1697,7 @@ pub fn k_color_sync_dcip3_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncitur709profile
 pub fn k_color_sync_itur709_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncITUR709Profile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncITUR709Profile").as_ptr()))
 }
 
 ///|
@@ -2377,11 +1705,7 @@ pub fn k_color_sync_itur709_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncitur2020profile
 pub fn k_color_sync_itur2020_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncITUR2020Profile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncITUR2020Profile").as_ptr()))
 }
 
 ///|
@@ -2389,11 +1713,7 @@ pub fn k_color_sync_itur2020_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncrommrgbprofile
 pub fn k_color_sync_rommrgb_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncROMMRGBProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncROMMRGBProfile").as_ptr()))
 }
 
 ///|
@@ -2401,11 +1721,7 @@ pub fn k_color_sync_rommrgb_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncwebsafecolorsprofile
 pub fn k_color_sync_web_safe_colors_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncWebSafeColorsProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncWebSafeColorsProfile").as_ptr()))
 }
 
 ///|
@@ -2413,11 +1729,7 @@ pub fn k_color_sync_web_safe_colors_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofileheader
 pub fn k_color_sync_profile_header() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileHeader").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileHeader").as_ptr()))
 }
 
 ///|
@@ -2425,11 +1737,7 @@ pub fn k_color_sync_profile_header() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofileclass
 pub fn k_color_sync_profile_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileClass").as_ptr()))
 }
 
 ///|
@@ -2437,11 +1745,7 @@ pub fn k_color_sync_profile_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofilecolorspace
 pub fn k_color_sync_profile_color_space() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileColorSpace").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileColorSpace").as_ptr()))
 }
 
 ///|
@@ -2449,11 +1753,7 @@ pub fn k_color_sync_profile_color_space() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofilepcs
 pub fn k_color_sync_profile_pcs() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfilePCS").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfilePCS").as_ptr()))
 }
 
 ///|
@@ -2461,11 +1761,7 @@ pub fn k_color_sync_profile_pcs() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofileurl
 pub fn k_color_sync_profile_url() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileURL").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileURL").as_ptr()))
 }
 
 ///|
@@ -2473,11 +1769,7 @@ pub fn k_color_sync_profile_url() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofiledescription
 pub fn k_color_sync_profile_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileDescription").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileDescription").as_ptr()))
 }
 
 ///|
@@ -2485,11 +1777,7 @@ pub fn k_color_sync_profile_description() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofilemd5digest
 pub fn k_color_sync_profile_md5_digest() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileMD5Digest").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileMD5Digest").as_ptr()))
 }
 
 ///|
@@ -2497,11 +1785,7 @@ pub fn k_color_sync_profile_md5_digest() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofileisvalid
 pub fn k_color_sync_profile_is_valid() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileIsValid").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileIsValid").as_ptr()))
 }
 
 ///|
@@ -2509,11 +1793,7 @@ pub fn k_color_sync_profile_is_valid() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigatob0tag
 pub fn k_color_sync_sig_a_to_b0_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigAToB0Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigAToB0Tag").as_ptr()))
 }
 
 ///|
@@ -2521,11 +1801,7 @@ pub fn k_color_sync_sig_a_to_b0_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigatob1tag
 pub fn k_color_sync_sig_a_to_b1_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigAToB1Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigAToB1Tag").as_ptr()))
 }
 
 ///|
@@ -2533,11 +1809,7 @@ pub fn k_color_sync_sig_a_to_b1_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigatob2tag
 pub fn k_color_sync_sig_a_to_b2_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigAToB2Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigAToB2Tag").as_ptr()))
 }
 
 ///|
@@ -2545,11 +1817,7 @@ pub fn k_color_sync_sig_a_to_b2_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigbtoa0tag
 pub fn k_color_sync_sig_b_to_a0_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigBToA0Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigBToA0Tag").as_ptr()))
 }
 
 ///|
@@ -2557,11 +1825,7 @@ pub fn k_color_sync_sig_b_to_a0_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigbtoa1tag
 pub fn k_color_sync_sig_b_to_a1_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigBToA1Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigBToA1Tag").as_ptr()))
 }
 
 ///|
@@ -2569,11 +1833,7 @@ pub fn k_color_sync_sig_b_to_a1_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigbtoa2tag
 pub fn k_color_sync_sig_b_to_a2_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigBToA2Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigBToA2Tag").as_ptr()))
 }
 
 ///|
@@ -2581,11 +1841,7 @@ pub fn k_color_sync_sig_b_to_a2_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigcmykdata
 pub fn k_color_sync_sig_cmyk_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigCmykData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigCmykData").as_ptr()))
 }
 
 ///|
@@ -2593,11 +1849,7 @@ pub fn k_color_sync_sig_cmyk_data() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsiggraydata
 pub fn k_color_sync_sig_gray_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigGrayData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigGrayData").as_ptr()))
 }
 
 ///|
@@ -2605,11 +1857,7 @@ pub fn k_color_sync_sig_gray_data() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsiglabdata
 pub fn k_color_sync_sig_lab_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigLabData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigLabData").as_ptr()))
 }
 
 ///|
@@ -2617,11 +1865,7 @@ pub fn k_color_sync_sig_lab_data() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigrgbdata
 pub fn k_color_sync_sig_rgb_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigRgbData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigRgbData").as_ptr()))
 }
 
 ///|
@@ -2629,11 +1873,7 @@ pub fn k_color_sync_sig_rgb_data() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigxyzdata
 pub fn k_color_sync_sig_xyz_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigXYZData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigXYZData").as_ptr()))
 }
 
 ///|
@@ -2641,11 +1881,7 @@ pub fn k_color_sync_sig_xyz_data() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigabstractclass
 pub fn k_color_sync_sig_abstract_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigAbstractClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigAbstractClass").as_ptr()))
 }
 
 ///|
@@ -2653,11 +1889,7 @@ pub fn k_color_sync_sig_abstract_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigbluetrctag
 pub fn k_color_sync_sig_blue_trc_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigBlueTRCTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigBlueTRCTag").as_ptr()))
 }
 
 ///|
@@ -2665,11 +1897,7 @@ pub fn k_color_sync_sig_blue_trc_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigbluecoloranttag
 pub fn k_color_sync_sig_blue_colorant_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigBlueColorantTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigBlueColorantTag").as_ptr()))
 }
 
 ///|
@@ -2677,11 +1905,7 @@ pub fn k_color_sync_sig_blue_colorant_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigmediablackpointtag
 pub fn k_color_sync_sig_media_black_point_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigMediaBlackPointTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigMediaBlackPointTag").as_ptr()))
 }
 
 ///|
@@ -2689,11 +1913,7 @@ pub fn k_color_sync_sig_media_black_point_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigcopyrighttag
 pub fn k_color_sync_sig_copyright_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigCopyrightTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigCopyrightTag").as_ptr()))
 }
 
 ///|
@@ -2701,11 +1921,7 @@ pub fn k_color_sync_sig_copyright_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigprofiledescriptiontag
 pub fn k_color_sync_sig_profile_description_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigProfileDescriptionTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigProfileDescriptionTag").as_ptr()))
 }
 
 ///|
@@ -2713,11 +1929,7 @@ pub fn k_color_sync_sig_profile_description_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigdevicemodeldesctag
 pub fn k_color_sync_sig_device_model_desc_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigDeviceModelDescTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigDeviceModelDescTag").as_ptr()))
 }
 
 ///|
@@ -2725,11 +1937,7 @@ pub fn k_color_sync_sig_device_model_desc_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigdevicemfgdesctag
 pub fn k_color_sync_sig_device_mfg_desc_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigDeviceMfgDescTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigDeviceMfgDescTag").as_ptr()))
 }
 
 ///|
@@ -2737,11 +1945,7 @@ pub fn k_color_sync_sig_device_mfg_desc_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsiggreentrctag
 pub fn k_color_sync_sig_green_trc_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigGreenTRCTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigGreenTRCTag").as_ptr()))
 }
 
 ///|
@@ -2749,11 +1953,7 @@ pub fn k_color_sync_sig_green_trc_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsiggreencoloranttag
 pub fn k_color_sync_sig_green_colorant_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigGreenColorantTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigGreenColorantTag").as_ptr()))
 }
 
 ///|
@@ -2761,11 +1961,7 @@ pub fn k_color_sync_sig_green_colorant_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsiggamuttag
 pub fn k_color_sync_sig_gamut_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigGamutTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigGamutTag").as_ptr()))
 }
 
 ///|
@@ -2773,11 +1969,7 @@ pub fn k_color_sync_sig_gamut_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsiggraytrctag
 pub fn k_color_sync_sig_gray_trc_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigGrayTRCTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigGrayTRCTag").as_ptr()))
 }
 
 ///|
@@ -2785,11 +1977,7 @@ pub fn k_color_sync_sig_gray_trc_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsiglinkclass
 pub fn k_color_sync_sig_link_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigLinkClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigLinkClass").as_ptr()))
 }
 
 ///|
@@ -2797,11 +1985,7 @@ pub fn k_color_sync_sig_link_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigdisplayclass
 pub fn k_color_sync_sig_display_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigDisplayClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigDisplayClass").as_ptr()))
 }
 
 ///|
@@ -2809,11 +1993,7 @@ pub fn k_color_sync_sig_display_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsignamedcolor2tag
 pub fn k_color_sync_sig_named_color2_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigNamedColor2Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigNamedColor2Tag").as_ptr()))
 }
 
 ///|
@@ -2821,11 +2001,7 @@ pub fn k_color_sync_sig_named_color2_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsignamedcolorclass
 pub fn k_color_sync_sig_named_color_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigNamedColorClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigNamedColorClass").as_ptr()))
 }
 
 ///|
@@ -2833,11 +2009,7 @@ pub fn k_color_sync_sig_named_color_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigpreview0tag
 pub fn k_color_sync_sig_preview0_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigPreview0Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigPreview0Tag").as_ptr()))
 }
 
 ///|
@@ -2845,11 +2017,7 @@ pub fn k_color_sync_sig_preview0_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigpreview1tag
 pub fn k_color_sync_sig_preview1_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigPreview1Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigPreview1Tag").as_ptr()))
 }
 
 ///|
@@ -2857,11 +2025,7 @@ pub fn k_color_sync_sig_preview1_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigpreview2tag
 pub fn k_color_sync_sig_preview2_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigPreview2Tag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigPreview2Tag").as_ptr()))
 }
 
 ///|
@@ -2869,11 +2033,7 @@ pub fn k_color_sync_sig_preview2_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigoutputclass
 pub fn k_color_sync_sig_output_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigOutputClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigOutputClass").as_ptr()))
 }
 
 ///|
@@ -2881,11 +2041,7 @@ pub fn k_color_sync_sig_output_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigprofilesequencedesctag
 pub fn k_color_sync_sig_profile_sequence_desc_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigProfileSequenceDescTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigProfileSequenceDescTag").as_ptr()))
 }
 
 ///|
@@ -2893,11 +2049,7 @@ pub fn k_color_sync_sig_profile_sequence_desc_tag() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigredtrctag
 pub fn k_color_sync_sig_red_trc_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigRedTRCTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigRedTRCTag").as_ptr()))
 }
 
 ///|
@@ -2905,11 +2057,7 @@ pub fn k_color_sync_sig_red_trc_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigredcoloranttag
 pub fn k_color_sync_sig_red_colorant_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigRedColorantTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigRedColorantTag").as_ptr()))
 }
 
 ///|
@@ -2917,11 +2065,7 @@ pub fn k_color_sync_sig_red_colorant_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsiginputclass
 pub fn k_color_sync_sig_input_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigInputClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigInputClass").as_ptr()))
 }
 
 ///|
@@ -2929,11 +2073,7 @@ pub fn k_color_sync_sig_input_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigcolorspaceclass
 pub fn k_color_sync_sig_color_space_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigColorSpaceClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigColorSpaceClass").as_ptr()))
 }
 
 ///|
@@ -2941,11 +2081,7 @@ pub fn k_color_sync_sig_color_space_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigtechnologytag
 pub fn k_color_sync_sig_technology_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigTechnologyTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigTechnologyTag").as_ptr()))
 }
 
 ///|
@@ -2953,11 +2089,7 @@ pub fn k_color_sync_sig_technology_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigviewingconditionstag
 pub fn k_color_sync_sig_viewing_conditions_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigViewingConditionsTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigViewingConditionsTag").as_ptr()))
 }
 
 ///|
@@ -2965,11 +2097,7 @@ pub fn k_color_sync_sig_viewing_conditions_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigviewingconddesctag
 pub fn k_color_sync_sig_viewing_cond_desc_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigViewingCondDescTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigViewingCondDescTag").as_ptr()))
 }
 
 ///|
@@ -2977,11 +2105,7 @@ pub fn k_color_sync_sig_viewing_cond_desc_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncsigmediawhitepointtag
 pub fn k_color_sync_sig_media_white_point_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncSigMediaWhitePointTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncSigMediaWhitePointTag").as_ptr()))
 }
 
 ///|
@@ -2991,11 +2115,7 @@ pub fn k_color_sync_sig_media_white_point_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofilecomputerdomain
 pub fn k_color_sync_profile_computer_domain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileComputerDomain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileComputerDomain").as_ptr()))
 }
 
 ///|
@@ -3005,11 +2125,7 @@ pub fn k_color_sync_profile_computer_domain() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofileuserdomain
 pub fn k_color_sync_profile_user_domain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileUserDomain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileUserDomain").as_ptr()))
 }
 
 ///|
@@ -3017,11 +2133,7 @@ pub fn k_color_sync_profile_user_domain() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdonotsubstituteprofiles
 pub fn k_color_sync_do_not_substitute_profiles() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDoNotSubstituteProfiles").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDoNotSubstituteProfiles").as_ptr()))
 }
 
 ///|
@@ -3029,11 +2141,7 @@ pub fn k_color_sync_do_not_substitute_profiles() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofilecacheseed
 pub fn k_color_sync_profile_cache_seed() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileCacheSeed").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileCacheSeed").as_ptr()))
 }
 
 ///|
@@ -3041,11 +2149,7 @@ pub fn k_color_sync_profile_cache_seed() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncwaitforcachereply
 pub fn k_color_sync_wait_for_cache_reply() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncWaitForCacheReply").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncWaitForCacheReply").as_ptr()))
 }
 
 ///|
@@ -3054,13 +2158,7 @@ pub fn k_color_sync_wait_for_cache_reply() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncheadroomadaptivegaincurveapplicationversion
 pub fn k_color_sync_headroom_adaptive_gain_curve_application_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kColorSyncHeadroomAdaptiveGainCurveApplicationVersion",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncHeadroomAdaptiveGainCurveApplicationVersion").as_ptr()))
 }
 
 ///|
@@ -3072,13 +2170,7 @@ pub fn k_color_sync_headroom_adaptive_gain_curve_application_version() -> @CoreF
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncheadroomadaptivegaincurvecolorvolumetransform
 pub fn k_color_sync_headroom_adaptive_gain_curve_color_volume_transform() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kColorSyncHeadroomAdaptiveGainCurveColorVolumeTransform",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncHeadroomAdaptiveGainCurveColorVolumeTransform").as_ptr()))
 }
 
 ///|
@@ -3090,11 +2182,7 @@ pub fn k_color_sync_headroom_adaptive_gain_curve_color_volume_transform() -> @Co
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccustomhdrreferencewhite
 pub fn k_color_sync_custom_hdr_reference_white() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCustomHDRReferenceWhite").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCustomHDRReferenceWhite").as_ptr()))
 }
 
 ///|
@@ -3107,11 +2195,7 @@ pub fn k_color_sync_custom_hdr_reference_white() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncheadroomadaptivetonemappinginfo
 pub fn k_color_sync_headroom_adaptive_tone_mapping_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncHeadroomAdaptiveToneMappingInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncHeadroomAdaptiveToneMappingInfo").as_ptr()))
 }
 
 ///|
@@ -3120,11 +2204,7 @@ pub fn k_color_sync_headroom_adaptive_tone_mapping_info() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncbaselineheadroomstops
 pub fn k_color_sync_baseline_headroom_stops() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncBaselineHeadroomStops").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncBaselineHeadroomStops").as_ptr()))
 }
 
 ///|
@@ -3136,11 +2216,7 @@ pub fn k_color_sync_baseline_headroom_stops() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncheadroomadaptivegaincurveinfo
 pub fn k_color_sync_headroom_adaptive_gain_curve_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncHeadroomAdaptiveGainCurveInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncHeadroomAdaptiveGainCurveInfo").as_ptr()))
 }
 
 ///|
@@ -3150,11 +2226,7 @@ pub fn k_color_sync_headroom_adaptive_gain_curve_info() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncalternatecurvecount
 pub fn k_color_sync_alternate_curve_count() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncAlternateCurveCount").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncAlternateCurveCount").as_ptr()))
 }
 
 ///|
@@ -3165,11 +2237,7 @@ pub fn k_color_sync_alternate_curve_count() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncalternategaincurveinfo
 pub fn k_color_sync_alternate_gain_curve_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncAlternateGainCurveInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncAlternateGainCurveInfo").as_ptr()))
 }
 
 ///|
@@ -3183,11 +2251,7 @@ pub fn k_color_sync_alternate_gain_curve_info() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncgaincurvechromaticities
 pub fn k_color_sync_gain_curve_chromaticities() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncGainCurveChromaticities").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncGainCurveChromaticities").as_ptr()))
 }
 
 ///|
@@ -3198,11 +2262,7 @@ pub fn k_color_sync_gain_curve_chromaticities() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccommoncomponentmixing
 pub fn k_color_sync_common_component_mixing() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCommonComponentMixing").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCommonComponentMixing").as_ptr()))
 }
 
 ///|
@@ -3213,11 +2273,7 @@ pub fn k_color_sync_common_component_mixing() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccommoncurveparameters
 pub fn k_color_sync_common_curve_parameters() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCommonCurveParameters").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCommonCurveParameters").as_ptr()))
 }
 
 ///|
@@ -3227,11 +2283,7 @@ pub fn k_color_sync_common_curve_parameters() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncalternatecurveheadroomstops
 pub fn k_color_sync_alternate_curve_headroom_stops() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncAlternateCurveHeadroomStops").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncAlternateCurveHeadroomStops").as_ptr()))
 }
 
 ///|
@@ -3247,11 +2299,7 @@ pub fn k_color_sync_alternate_curve_headroom_stops() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccomponentmix
 pub fn k_color_sync_component_mix() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncComponentMix").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncComponentMix").as_ptr()))
 }
 
 ///|
@@ -3264,11 +2312,7 @@ pub fn k_color_sync_component_mix() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccomponentcoefficients
 pub fn k_color_sync_component_coefficients() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncComponentCoefficients").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncComponentCoefficients").as_ptr()))
 }
 
 ///|
@@ -3276,11 +2320,7 @@ pub fn k_color_sync_component_coefficients() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccoefficientred
 pub fn k_color_sync_coefficient_red() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCoefficientRed").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCoefficientRed").as_ptr()))
 }
 
 ///|
@@ -3288,11 +2328,7 @@ pub fn k_color_sync_coefficient_red() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccoefficientgreen
 pub fn k_color_sync_coefficient_green() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCoefficientGreen").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCoefficientGreen").as_ptr()))
 }
 
 ///|
@@ -3300,11 +2336,7 @@ pub fn k_color_sync_coefficient_green() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccoefficientblue
 pub fn k_color_sync_coefficient_blue() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCoefficientBlue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCoefficientBlue").as_ptr()))
 }
 
 ///|
@@ -3312,11 +2344,7 @@ pub fn k_color_sync_coefficient_blue() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccoefficientmaxrgb
 pub fn k_color_sync_coefficient_max_rgb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCoefficientMaxRGB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCoefficientMaxRGB").as_ptr()))
 }
 
 ///|
@@ -3324,11 +2352,7 @@ pub fn k_color_sync_coefficient_max_rgb() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccoefficientminrgb
 pub fn k_color_sync_coefficient_min_rgb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCoefficientMinRGB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCoefficientMinRGB").as_ptr()))
 }
 
 ///|
@@ -3336,11 +2360,7 @@ pub fn k_color_sync_coefficient_min_rgb() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccoefficientcomponent
 pub fn k_color_sync_coefficient_component() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCoefficientComponent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCoefficientComponent").as_ptr()))
 }
 
 ///|
@@ -3350,11 +2370,7 @@ pub fn k_color_sync_coefficient_component() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncmaxcontrolpointindex
 pub fn k_color_sync_max_control_point_index() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncMaxControlPointIndex").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncMaxControlPointIndex").as_ptr()))
 }
 
 ///|
@@ -3368,11 +2384,7 @@ pub fn k_color_sync_max_control_point_index() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncinterpolateslopes
 pub fn k_color_sync_interpolate_slopes() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncInterpolateSlopes").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncInterpolateSlopes").as_ptr()))
 }
 
 ///|
@@ -3384,11 +2396,7 @@ pub fn k_color_sync_interpolate_slopes() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccontrolpointsx
 pub fn k_color_sync_control_points_x() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncControlPointsX").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncControlPointsX").as_ptr()))
 }
 
 ///|
@@ -3400,11 +2408,7 @@ pub fn k_color_sync_control_points_x() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccontrolpointsy
 pub fn k_color_sync_control_points_y() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncControlPointsY").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncControlPointsY").as_ptr()))
 }
 
 ///|
@@ -3413,11 +2417,7 @@ pub fn k_color_sync_control_points_y() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccontrolpointslopes
 pub fn k_color_sync_control_point_slopes() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncControlPointSlopes").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncControlPointSlopes").as_ptr()))
 }
 
 ///|
@@ -3425,11 +2425,7 @@ pub fn k_color_sync_control_point_slopes() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofile
 pub fn k_color_sync_profile() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfile").as_ptr()))
 }
 
 ///|
@@ -3437,11 +2433,7 @@ pub fn k_color_sync_profile() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncrenderingintent
 pub fn k_color_sync_rendering_intent() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntent").as_ptr()))
 }
 
 ///|
@@ -3449,11 +2441,7 @@ pub fn k_color_sync_rendering_intent() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncrenderingintentperceptual
 pub fn k_color_sync_rendering_intent_perceptual() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentPerceptual").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentPerceptual").as_ptr()))
 }
 
 ///|
@@ -3461,11 +2449,7 @@ pub fn k_color_sync_rendering_intent_perceptual() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncrenderingintentrelative
 pub fn k_color_sync_rendering_intent_relative() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentRelative").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentRelative").as_ptr()))
 }
 
 ///|
@@ -3473,11 +2457,7 @@ pub fn k_color_sync_rendering_intent_relative() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncrenderingintentsaturation
 pub fn k_color_sync_rendering_intent_saturation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentSaturation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentSaturation").as_ptr()))
 }
 
 ///|
@@ -3485,11 +2465,7 @@ pub fn k_color_sync_rendering_intent_saturation() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncrenderingintentabsolute
 pub fn k_color_sync_rendering_intent_absolute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentAbsolute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentAbsolute").as_ptr()))
 }
 
 ///|
@@ -3497,11 +2473,7 @@ pub fn k_color_sync_rendering_intent_absolute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncrenderingintentuseprofileheader
 pub fn k_color_sync_rendering_intent_use_profile_header() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentUseProfileHeader").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncRenderingIntentUseProfileHeader").as_ptr()))
 }
 
 ///|
@@ -3509,11 +2481,7 @@ pub fn k_color_sync_rendering_intent_use_profile_header() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformtag
 pub fn k_color_sync_transform_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformTag").as_ptr()))
 }
 
 ///|
@@ -3521,11 +2489,7 @@ pub fn k_color_sync_transform_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformdevicetopcs
 pub fn k_color_sync_transform_device_to_pcs() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformDeviceToPCS").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformDeviceToPCS").as_ptr()))
 }
 
 ///|
@@ -3533,11 +2497,7 @@ pub fn k_color_sync_transform_device_to_pcs() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformpcstopcs
 pub fn k_color_sync_transform_pcs_to_pcs() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformPCSToPCS").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformPCSToPCS").as_ptr()))
 }
 
 ///|
@@ -3545,11 +2505,7 @@ pub fn k_color_sync_transform_pcs_to_pcs() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformpcstodevice
 pub fn k_color_sync_transform_pcs_to_device() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformPCSToDevice").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformPCSToDevice").as_ptr()))
 }
 
 ///|
@@ -3557,11 +2513,7 @@ pub fn k_color_sync_transform_pcs_to_device() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformdevicetodevice
 pub fn k_color_sync_transform_device_to_device() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformDeviceToDevice").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformDeviceToDevice").as_ptr()))
 }
 
 ///|
@@ -3569,11 +2521,7 @@ pub fn k_color_sync_transform_device_to_device() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformgamutcheck
 pub fn k_color_sync_transform_gamut_check() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformGamutCheck").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformGamutCheck").as_ptr()))
 }
 
 ///|
@@ -3581,11 +2529,7 @@ pub fn k_color_sync_transform_gamut_check() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncblackpointcompensation
 pub fn k_color_sync_black_point_compensation() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncBlackPointCompensation").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncBlackPointCompensation").as_ptr()))
 }
 
 ///|
@@ -3593,11 +2537,7 @@ pub fn k_color_sync_black_point_compensation() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncextendedrange
 pub fn k_color_sync_extended_range() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncExtendedRange").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncExtendedRange").as_ptr()))
 }
 
 ///|
@@ -3605,11 +2545,7 @@ pub fn k_color_sync_extended_range() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynchdrderivative
 pub fn k_color_sync_hdr_derivative() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncHDRDerivative").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncHDRDerivative").as_ptr()))
 }
 
 ///|
@@ -3617,11 +2553,7 @@ pub fn k_color_sync_hdr_derivative() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncpqderivative
 pub fn k_color_sync_pq_derivative() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncPQDerivative").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncPQDerivative").as_ptr()))
 }
 
 ///|
@@ -3629,11 +2561,7 @@ pub fn k_color_sync_pq_derivative() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynchlgderivative
 pub fn k_color_sync_hlg_derivative() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncHLGDerivative").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncHLGDerivative").as_ptr()))
 }
 
 ///|
@@ -3641,11 +2569,7 @@ pub fn k_color_sync_hlg_derivative() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncpreferredcmm
 pub fn k_color_sync_preferred_cmm() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncPreferredCMM").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncPreferredCMM").as_ptr()))
 }
 
 ///|
@@ -3653,11 +2577,7 @@ pub fn k_color_sync_preferred_cmm() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconvertquality
 pub fn k_color_sync_convert_quality() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConvertQuality").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConvertQuality").as_ptr()))
 }
 
 ///|
@@ -3665,11 +2585,7 @@ pub fn k_color_sync_convert_quality() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncbestquality
 pub fn k_color_sync_best_quality() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncBestQuality").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncBestQuality").as_ptr()))
 }
 
 ///|
@@ -3677,11 +2593,7 @@ pub fn k_color_sync_best_quality() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncnormalquality
 pub fn k_color_sync_normal_quality() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncNormalQuality").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncNormalQuality").as_ptr()))
 }
 
 ///|
@@ -3689,11 +2601,7 @@ pub fn k_color_sync_normal_quality() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdraftquality
 pub fn k_color_sync_draft_quality() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDraftQuality").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDraftQuality").as_ptr()))
 }
 
 ///|
@@ -3701,11 +2609,7 @@ pub fn k_color_sync_draft_quality() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconvertuseextendedrange
 pub fn k_color_sync_convert_use_extended_range() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConvertUseExtendedRange").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConvertUseExtendedRange").as_ptr()))
 }
 
 ///|
@@ -3713,11 +2617,7 @@ pub fn k_color_sync_convert_use_extended_range() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransforminfo
 pub fn k_color_sync_transform_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformInfo").as_ptr()))
 }
 
 ///|
@@ -3725,11 +2625,7 @@ pub fn k_color_sync_transform_info() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformcreator
 pub fn k_color_sync_transform_creator() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformCreator").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformCreator").as_ptr()))
 }
 
 ///|
@@ -3737,11 +2633,7 @@ pub fn k_color_sync_transform_creator() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformsrcspace
 pub fn k_color_sync_transform_src_space() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformSrcSpace").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformSrcSpace").as_ptr()))
 }
 
 ///|
@@ -3749,11 +2641,7 @@ pub fn k_color_sync_transform_src_space() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformdstspace
 pub fn k_color_sync_transform_dst_space() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformDstSpace").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformDstSpace").as_ptr()))
 }
 
 ///|
@@ -3761,11 +2649,7 @@ pub fn k_color_sync_transform_dst_space() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformcodefragmenttype
 pub fn k_color_sync_transform_code_fragment_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformCodeFragmentType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformCodeFragmentType").as_ptr()))
 }
 
 ///|
@@ -3773,11 +2657,7 @@ pub fn k_color_sync_transform_code_fragment_type() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformcodefragmentmd5
 pub fn k_color_sync_transform_code_fragment_md5() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformCodeFragmentMD5").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformCodeFragmentMD5").as_ptr()))
 }
 
 ///|
@@ -3785,11 +2665,7 @@ pub fn k_color_sync_transform_code_fragment_md5() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformfullconversiondata
 pub fn k_color_sync_transform_full_conversion_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformFullConversionData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformFullConversionData").as_ptr()))
 }
 
 ///|
@@ -3797,11 +2673,7 @@ pub fn k_color_sync_transform_full_conversion_data() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformsimplifiedconversiondata
 pub fn k_color_sync_transform_simplified_conversion_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformSimplifiedConversionData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformSimplifiedConversionData").as_ptr()))
 }
 
 ///|
@@ -3809,11 +2681,7 @@ pub fn k_color_sync_transform_simplified_conversion_data() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformparametricconversiondata
 pub fn k_color_sync_transform_parametric_conversion_data() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformParametricConversionData").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformParametricConversionData").as_ptr()))
 }
 
 ///|
@@ -3821,11 +2689,7 @@ pub fn k_color_sync_transform_parametric_conversion_data() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformprofilesequnce
 pub fn k_color_sync_transform_profile_sequnce() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformProfileSequnce").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformProfileSequnce").as_ptr()))
 }
 
 ///|
@@ -3833,11 +2697,7 @@ pub fn k_color_sync_transform_profile_sequnce() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynctransformuseitu709oetf
 pub fn k_color_sync_transform_use_itu709_oetf() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncTransformUseITU709OETF").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncTransformUseITU709OETF").as_ptr()))
 }
 
 ///|
@@ -3845,11 +2705,7 @@ pub fn k_color_sync_transform_use_itu709_oetf() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionmatrix
 pub fn k_color_sync_conversion_matrix() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionMatrix").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionMatrix").as_ptr()))
 }
 
 ///|
@@ -3857,11 +2713,7 @@ pub fn k_color_sync_conversion_matrix() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionparamcurve0
 pub fn k_color_sync_conversion_param_curve0() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve0").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve0").as_ptr()))
 }
 
 ///|
@@ -3869,11 +2721,7 @@ pub fn k_color_sync_conversion_param_curve0() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionparamcurve1
 pub fn k_color_sync_conversion_param_curve1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve1").as_ptr()))
 }
 
 ///|
@@ -3881,11 +2729,7 @@ pub fn k_color_sync_conversion_param_curve1() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionparamcurve2
 pub fn k_color_sync_conversion_param_curve2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve2").as_ptr()))
 }
 
 ///|
@@ -3893,11 +2737,7 @@ pub fn k_color_sync_conversion_param_curve2() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionparamcurve3
 pub fn k_color_sync_conversion_param_curve3() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve3").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve3").as_ptr()))
 }
 
 ///|
@@ -3905,11 +2745,7 @@ pub fn k_color_sync_conversion_param_curve3() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionparamcurve4
 pub fn k_color_sync_conversion_param_curve4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionParamCurve4").as_ptr()))
 }
 
 ///|
@@ -3917,11 +2753,7 @@ pub fn k_color_sync_conversion_param_curve4() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversion1dlut
 pub fn k_color_sync_conversion1_d_lut() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversion1DLut").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversion1DLut").as_ptr()))
 }
 
 ///|
@@ -3929,11 +2761,7 @@ pub fn k_color_sync_conversion1_d_lut() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversiongridpoints
 pub fn k_color_sync_conversion_grid_points() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionGridPoints").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionGridPoints").as_ptr()))
 }
 
 ///|
@@ -3941,11 +2769,7 @@ pub fn k_color_sync_conversion_grid_points() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionchannelid
 pub fn k_color_sync_conversion_channel_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionChannelID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionChannelID").as_ptr()))
 }
 
 ///|
@@ -3953,11 +2777,7 @@ pub fn k_color_sync_conversion_channel_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversion3dlut
 pub fn k_color_sync_conversion3_d_lut() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversion3DLut").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversion3DLut").as_ptr()))
 }
 
 ///|
@@ -3965,11 +2785,7 @@ pub fn k_color_sync_conversion3_d_lut() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionndlut
 pub fn k_color_sync_conversion_nd_lut() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionNDLut").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionNDLut").as_ptr()))
 }
 
 ///|
@@ -3977,11 +2793,7 @@ pub fn k_color_sync_conversion_nd_lut() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversioninpchan
 pub fn k_color_sync_conversion_inp_chan() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionInpChan").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionInpChan").as_ptr()))
 }
 
 ///|
@@ -3989,11 +2801,7 @@ pub fn k_color_sync_conversion_inp_chan() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionoutchan
 pub fn k_color_sync_conversion_out_chan() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionOutChan").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionOutChan").as_ptr()))
 }
 
 ///|
@@ -4001,11 +2809,7 @@ pub fn k_color_sync_conversion_out_chan() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncconversionbpc
 pub fn k_color_sync_conversion_bpc() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncConversionBPC").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncConversionBPC").as_ptr()))
 }
 
 ///|
@@ -4013,11 +2817,7 @@ pub fn k_color_sync_conversion_bpc() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncfixedpointrange
 pub fn k_color_sync_fixed_point_range() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncFixedPointRange").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncFixedPointRange").as_ptr()))
 }
 
 ///|
@@ -4025,11 +2825,7 @@ pub fn k_color_sync_fixed_point_range() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcmminitializelinkprofileprocname
 pub fn k_cmm_initialize_link_profile_proc_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCMMInitializeLinkProfileProcName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCMMInitializeLinkProfileProcName").as_ptr()))
 }
 
 ///|
@@ -4037,11 +2833,7 @@ pub fn k_cmm_initialize_link_profile_proc_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcmminitializetransformprocname
 pub fn k_cmm_initialize_transform_proc_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCMMInitializeTransformProcName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCMMInitializeTransformProcName").as_ptr()))
 }
 
 ///|
@@ -4049,11 +2841,7 @@ pub fn k_cmm_initialize_transform_proc_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcmmapplytransformprocname
 pub fn k_cmm_apply_transform_proc_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCMMApplyTransformProcName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCMMApplyTransformProcName").as_ptr()))
 }
 
 ///|
@@ -4061,11 +2849,7 @@ pub fn k_cmm_apply_transform_proc_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcmmcreatetransformpropertyprocname
 pub fn k_cmm_create_transform_property_proc_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCMMCreateTransformPropertyProcName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCMMCreateTransformPropertyProcName").as_ptr()))
 }
 
 ///|
@@ -4073,11 +2857,7 @@ pub fn k_cmm_create_transform_property_proc_name() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceid
 pub fn k_color_sync_device_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceID").as_ptr()))
 }
 
 ///|
@@ -4085,11 +2865,7 @@ pub fn k_color_sync_device_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceclass
 pub fn k_color_sync_device_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceClass").as_ptr()))
 }
 
 ///|
@@ -4099,11 +2875,7 @@ pub fn k_color_sync_device_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccameradeviceclass
 pub fn k_color_sync_camera_device_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCameraDeviceClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCameraDeviceClass").as_ptr()))
 }
 
 ///|
@@ -4113,11 +2885,7 @@ pub fn k_color_sync_camera_device_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdisplaydeviceclass
 pub fn k_color_sync_display_device_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDisplayDeviceClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDisplayDeviceClass").as_ptr()))
 }
 
 ///|
@@ -4127,11 +2895,7 @@ pub fn k_color_sync_display_device_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprinterdeviceclass
 pub fn k_color_sync_printer_device_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncPrinterDeviceClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncPrinterDeviceClass").as_ptr()))
 }
 
 ///|
@@ -4141,11 +2905,7 @@ pub fn k_color_sync_printer_device_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncscannerdeviceclass
 pub fn k_color_sync_scanner_device_class() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncScannerDeviceClass").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncScannerDeviceClass").as_ptr()))
 }
 
 ///|
@@ -4153,11 +2913,7 @@ pub fn k_color_sync_scanner_device_class() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceprofileurl
 pub fn k_color_sync_device_profile_url() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileURL").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileURL").as_ptr()))
 }
 
 ///|
@@ -4165,11 +2921,7 @@ pub fn k_color_sync_device_profile_url() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdevicedescription
 pub fn k_color_sync_device_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceDescription").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceDescription").as_ptr()))
 }
 
 ///|
@@ -4177,11 +2929,7 @@ pub fn k_color_sync_device_description() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdevicedescriptions
 pub fn k_color_sync_device_descriptions() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceDescriptions").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceDescriptions").as_ptr()))
 }
 
 ///|
@@ -4189,11 +2937,7 @@ pub fn k_color_sync_device_descriptions() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncfactoryprofiles
 pub fn k_color_sync_factory_profiles() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncFactoryProfiles").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncFactoryProfiles").as_ptr()))
 }
 
 ///|
@@ -4201,11 +2945,7 @@ pub fn k_color_sync_factory_profiles() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsynccustomprofiles
 pub fn k_color_sync_custom_profiles() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncCustomProfiles").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncCustomProfiles").as_ptr()))
 }
 
 ///|
@@ -4213,11 +2953,7 @@ pub fn k_color_sync_custom_profiles() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdevicemodedescription
 pub fn k_color_sync_device_mode_description() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceModeDescription").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceModeDescription").as_ptr()))
 }
 
 ///|
@@ -4225,11 +2961,7 @@ pub fn k_color_sync_device_mode_description() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdevicemodedescriptions
 pub fn k_color_sync_device_mode_descriptions() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceModeDescriptions").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceModeDescriptions").as_ptr()))
 }
 
 ///|
@@ -4237,11 +2969,7 @@ pub fn k_color_sync_device_mode_descriptions() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdevicedefaultprofileid
 pub fn k_color_sync_device_default_profile_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceDefaultProfileID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceDefaultProfileID").as_ptr()))
 }
 
 ///|
@@ -4249,11 +2977,7 @@ pub fn k_color_sync_device_default_profile_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdevicehostscope
 pub fn k_color_sync_device_host_scope() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceHostScope").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceHostScope").as_ptr()))
 }
 
 ///|
@@ -4261,11 +2985,7 @@ pub fn k_color_sync_device_host_scope() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceuserscope
 pub fn k_color_sync_device_user_scope() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceUserScope").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceUserScope").as_ptr()))
 }
 
 ///|
@@ -4273,11 +2993,7 @@ pub fn k_color_sync_device_user_scope() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofilehostscope
 pub fn k_color_sync_profile_host_scope() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileHostScope").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileHostScope").as_ptr()))
 }
 
 ///|
@@ -4285,11 +3001,7 @@ pub fn k_color_sync_profile_host_scope() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofileuserscope
 pub fn k_color_sync_profile_user_scope() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileUserScope").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileUserScope").as_ptr()))
 }
 
 ///|
@@ -4297,11 +3009,7 @@ pub fn k_color_sync_profile_user_scope() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceprofileisfactory
 pub fn k_color_sync_device_profile_is_factory() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileIsFactory").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileIsFactory").as_ptr()))
 }
 
 ///|
@@ -4309,11 +3017,7 @@ pub fn k_color_sync_device_profile_is_factory() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceprofileisdefault
 pub fn k_color_sync_device_profile_is_default() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileIsDefault").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileIsDefault").as_ptr()))
 }
 
 ///|
@@ -4321,11 +3025,7 @@ pub fn k_color_sync_device_profile_is_default() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceprofileiscurrent
 pub fn k_color_sync_device_profile_is_current() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileIsCurrent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileIsCurrent").as_ptr()))
 }
 
 ///|
@@ -4333,11 +3033,7 @@ pub fn k_color_sync_device_profile_is_current() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceprofileid
 pub fn k_color_sync_device_profile_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfileID").as_ptr()))
 }
 
 ///|
@@ -4345,11 +3041,7 @@ pub fn k_color_sync_device_profile_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceregisterednotification
 pub fn k_color_sync_device_registered_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceRegisteredNotification").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceRegisteredNotification").as_ptr()))
 }
 
 ///|
@@ -4357,11 +3049,7 @@ pub fn k_color_sync_device_registered_notification() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceunregisterednotification
 pub fn k_color_sync_device_unregistered_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceUnregisteredNotification").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceUnregisteredNotification").as_ptr()))
 }
 
 ///|
@@ -4369,11 +3057,7 @@ pub fn k_color_sync_device_unregistered_notification() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdeviceprofilesnotification
 pub fn k_color_sync_device_profiles_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfilesNotification").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDeviceProfilesNotification").as_ptr()))
 }
 
 ///|
@@ -4381,11 +3065,7 @@ pub fn k_color_sync_device_profiles_notification() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncdisplaydeviceprofilesnotification
 pub fn k_color_sync_display_device_profiles_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncDisplayDeviceProfilesNotification").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncDisplayDeviceProfilesNotification").as_ptr()))
 }
 
 ///|
@@ -4393,11 +3073,7 @@ pub fn k_color_sync_display_device_profiles_notification() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncprofilerepositorychangenotification
 pub fn k_color_sync_profile_repository_change_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncProfileRepositoryChangeNotification").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncProfileRepositoryChangeNotification").as_ptr()))
 }
 
 ///|
@@ -4405,11 +3081,7 @@ pub fn k_color_sync_profile_repository_change_notification() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/kcolorsyncregistrationupdatewindowserver
 pub fn k_color_sync_registration_update_window_server() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kColorSyncRegistrationUpdateWindowServer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kColorSyncRegistrationUpdateWindowServer").as_ptr()))
 }
 
 ///|
@@ -4420,18 +3092,14 @@ pub fn k_color_sync_registration_update_window_server() -> @CoreFoundation.CFStr
 /// - Returns: A new mutable profile, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatemutablecopy(_:)
-pub fn ColorSyncProfile::create_mutable_copy(
-  self : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]? {
+pub fn ColorSyncProfile::create_mutable_copy(self : ColorSyncProfile) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]? {
   color_sync_profile_create_mutable_copy(self)
 }
 
 ///|
 /// Method form of `color_sync_profile_verify`.
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ColorSyncProfile::verify(
-  self : ColorSyncProfile,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncProfile::verify(self : ColorSyncProfile) -> Bool raise @Objc2Runtime.CocoaError {
   color_sync_profile_verify(self)
 }
 
@@ -4466,20 +3134,7 @@ pub fn ColorSyncProfile::is_hlg_based(self : ColorSyncProfile) -> Bool {
 /// The function performs this conversion only if a `vcgt` tag exists in the profile and the conversion is possible.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilegetdisplaytransferformulafromvcgt(_:_:_:_:_:_:_:_:_:_:)
-pub fn ColorSyncProfile::display_transfer_formula_from_vcgt(
-  self : ColorSyncProfile,
-) -> (
-  Bool,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-  Double,
-) raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncProfile::display_transfer_formula_from_vcgt(self : ColorSyncProfile) -> (Bool, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   color_sync_profile_get_display_transfer_formula_from_vcgt(self)
 }
 
@@ -4493,21 +3148,14 @@ pub fn ColorSyncProfile::display_transfer_formula_from_vcgt(
 /// uses these tables.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatedisplaytransfertablesfromvcgt(_:_:)
-pub fn ColorSyncProfile::create_display_transfer_tables_from_vcgt(
-  self : ColorSyncProfile,
-  n_samples_per_channel : Bytes,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
-  color_sync_profile_create_display_transfer_tables_from_vcgt(
-    self, n_samples_per_channel,
-  )
+pub fn ColorSyncProfile::create_display_transfer_tables_from_vcgt(self : ColorSyncProfile, n_samples_per_channel : Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+  color_sync_profile_create_display_transfer_tables_from_vcgt(self, n_samples_per_channel)
 }
 
 ///|
 /// Method form of `color_sync_profile_estimate_gamma`.
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ColorSyncProfile::estimate_gamma(
-  self : ColorSyncProfile,
-) -> Double raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncProfile::estimate_gamma(self : ColorSyncProfile) -> Double raise @Objc2Runtime.CocoaError {
   color_sync_profile_estimate_gamma(self)
 }
 
@@ -4519,26 +3167,7 @@ pub fn ColorSyncProfile::estimate_gamma(
 /// - Returns: The MD5 digest for the profile, calculated as defined by the ICC specification, or a "zero" signature (filled with zeros) in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilegetmd5(_:)
-pub fn ColorSyncProfile::md5(
-  self : ColorSyncProfile,
-) -> (
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-  Byte,
-) {
+pub fn ColorSyncProfile::md5(self : ColorSyncProfile) -> (Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte) {
   color_sync_profile_get_md5(self)
 }
 
@@ -4554,18 +3183,14 @@ pub fn ColorSyncProfile::md5(
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopydata(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ColorSyncProfile::copy_data(
-  self : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncProfile::copy_data(self : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   color_sync_profile_copy_data(self)
 }
 
 ///|
 /// Method form of `color_sync_profile_get_url`.
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ColorSyncProfile::url(
-  self : ColorSyncProfile,
-) -> @CoreFoundation.CFURL raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncProfile::url(self : ColorSyncProfile) -> @CoreFoundation.CFURL raise @Objc2Runtime.CocoaError {
   color_sync_profile_get_url(self)
 }
 
@@ -4577,9 +3202,7 @@ pub fn ColorSyncProfile::url(
 /// - Returns: The profile header (in host endianness), or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopyheader(_:)
-pub fn ColorSyncProfile::copy_header(
-  self : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+pub fn ColorSyncProfile::copy_header(self : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
   color_sync_profile_copy_header(self)
 }
 
@@ -4591,9 +3214,7 @@ pub fn ColorSyncProfile::copy_header(
 /// - Returns: The profile description, localized to the current locale.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopydescriptionstring(_:)
-pub fn ColorSyncProfile::copy_description_string(
-  self : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn ColorSyncProfile::copy_description_string(self : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   color_sync_profile_copy_description_string(self)
 }
 
@@ -4605,18 +3226,13 @@ pub fn ColorSyncProfile::copy_description_string(
 /// - Returns: An array with the signatures (`CFStringRef`) of the tags in the profile.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopytagsignatures(_:)
-pub fn ColorSyncProfile::copy_tag_signatures(
-  self : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn ColorSyncProfile::copy_tag_signatures(self : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   color_sync_profile_copy_tag_signatures(self)
 }
 
 ///|
 /// Method form of `color_sync_profile_contains_tag`.
-pub fn[S : @CoreFoundation.AsCFString] ColorSyncProfile::contains_tag(
-  self : ColorSyncProfile,
-  signature : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] ColorSyncProfile::contains_tag(self : ColorSyncProfile, signature : S) -> Bool {
   let signature = signature.as_cfstring()
   color_sync_profile_contains_tag(self, signature)
 }
@@ -4631,10 +3247,7 @@ pub fn[S : @CoreFoundation.AsCFString] ColorSyncProfile::contains_tag(
 /// - Returns: The tag data, or `NULL` in case of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopytag(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ColorSyncProfile::copy_tag(
-  self : ColorSyncProfile,
-  signature : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+pub fn[S : @CoreFoundation.AsCFString] ColorSyncProfile::copy_tag(self : ColorSyncProfile, signature : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
   let signature = signature.as_cfstring()
   color_sync_profile_copy_tag(self, signature)
 }
@@ -4642,11 +3255,7 @@ pub fn[S : @CoreFoundation.AsCFString] ColorSyncProfile::copy_tag(
 ///|
 /// Method form of `color_sync_profile_install`.
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ColorSyncProfile::install(
-  self : ColorSyncProfile,
-  domain : S,
-  subpath : S2,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ColorSyncProfile::install(self : ColorSyncProfile, domain : S, subpath : S2) -> Bool raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let subpath = subpath.as_cfstring()
   color_sync_profile_install(self, domain, subpath)
@@ -4655,9 +3264,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ColorSyn
 ///|
 /// Method form of `color_sync_profile_uninstall`.
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ColorSyncProfile::uninstall(
-  self : ColorSyncProfile,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncProfile::uninstall(self : ColorSyncProfile) -> Bool raise @Objc2Runtime.CocoaError {
   color_sync_profile_uninstall(self)
 }
 
@@ -4678,15 +3285,9 @@ pub fn ColorSyncProfile::uninstall(
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatecopywithheadroomadaptivegaincurvemetadata
-pub fn[S : @CoreFoundation.AsCFData] ColorSyncProfile::create_copy_with_headroom_adaptive_gain_curve_metadata(
-  self : ColorSyncProfile,
-  data : S,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] ColorSyncProfile::create_copy_with_headroom_adaptive_gain_curve_metadata(self : ColorSyncProfile, data : S, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
   let data = data.as_cfdata()
-  color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata(
-    self, data, options,
-  )
+  color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata(self, data, options)
 }
 
 ///|
@@ -4700,9 +3301,7 @@ pub fn[S : @CoreFoundation.AsCFData] ColorSyncProfile::create_copy_with_headroom
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopyheadroomadaptivegaincurvemetadata
-pub fn ColorSyncProfile::copy_headroom_adaptive_gain_curve_metadata(
-  self : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncProfile::copy_headroom_adaptive_gain_curve_metadata(self : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   color_sync_profile_copy_headroom_adaptive_gain_curve_metadata(self)
 }
 
@@ -4722,14 +3321,9 @@ pub fn ColorSyncProfile::copy_headroom_adaptive_gain_curve_metadata(
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecreatecopywithheadroomadaptivegaincurveinfodictionary
-pub fn[S : @CoreFoundation.AsCFDictionary] ColorSyncProfile::create_copy_with_headroom_adaptive_gain_curve_info_dictionary(
-  self : ColorSyncProfile,
-  info : S,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] ColorSyncProfile::create_copy_with_headroom_adaptive_gain_curve_info_dictionary(self : ColorSyncProfile, info : S) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError {
   let info = info.as_cfdictionary()
-  color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary(
-    self, info,
-  )
+  color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary(self, info)
 }
 
 ///|
@@ -4744,9 +3338,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] ColorSyncProfile::create_copy_with_he
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecopyheadroomadaptivegaincurveinfodictionary
-pub fn ColorSyncProfile::copy_headroom_adaptive_gain_curve_info_dictionary(
-  self : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncProfile::copy_headroom_adaptive_gain_curve_info_dictionary(self : ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary(self)
 }
 
@@ -4760,9 +3352,7 @@ pub fn ColorSyncProfile::copy_headroom_adaptive_gain_curve_info_dictionary(
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsyncprofilecontainsheadroomadaptivegaincurve(_:)
-pub fn ColorSyncProfile::contains_headroom_adaptive_gain_curve(
-  self : ColorSyncProfile,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncProfile::contains_headroom_adaptive_gain_curve(self : ColorSyncProfile) -> Bool raise @Objc2Runtime.CocoaError {
   color_sync_profile_contains_headroom_adaptive_gain_curve(self)
 }
 
@@ -4776,11 +3366,7 @@ pub fn ColorSyncProfile::contains_headroom_adaptive_gain_curve(
 ///   - options: A dictionary with additional options.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformcopyproperty(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] ColorSyncTransform::copy_property(
-  self : ColorSyncTransform,
-  key : S,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn[S : @Objc2Runtime.IsCFType] ColorSyncTransform::copy_property(self : ColorSyncTransform, key : S, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CFType]? {
   let key = key.as_cftype()
   color_sync_transform_copy_property(self, key, options)
 }
@@ -4795,11 +3381,7 @@ pub fn[S : @Objc2Runtime.IsCFType] ColorSyncTransform::copy_property(
 ///   - property: The `CFTypeRef` to set as the property.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformsetproperty(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] ColorSyncTransform::set_property(
-  self : ColorSyncTransform,
-  key : S,
-  property : CFType?,
-) -> Unit {
+pub fn[S : @Objc2Runtime.IsCFType] ColorSyncTransform::set_property(self : ColorSyncTransform, key : S, property : CFType?) -> Unit {
   let key = key.as_cftype()
   color_sync_transform_set_property(self, key, property)
 }
@@ -4811,9 +3393,7 @@ pub fn[S : @Objc2Runtime.IsCFType] ColorSyncTransform::set_property(
 /// - Parameter transform: The transform from which to get the profile sequence used to create the transform.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformgetprofilesequence(_:)
-pub fn ColorSyncTransform::profile_sequence(
-  self : ColorSyncTransform,
-) -> @CoreFoundation.CFArray? {
+pub fn ColorSyncTransform::profile_sequence(self : ColorSyncTransform) -> @CoreFoundation.CFArray? {
   color_sync_transform_get_profile_sequence(self)
 }
 
@@ -4845,24 +3425,8 @@ pub fn ColorSyncTransform::profile_sequence(
 /// - Returns: `true` if the conversion succeeds, or `false` otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynctransformconvert(_:_:_:_:_:_:_:_:_:_:_:_:)
-pub fn ColorSyncTransform::convert(
-  self : ColorSyncTransform,
-  width : UInt64,
-  height : UInt64,
-  dst : Bytes,
-  dst_depth : ColorSyncDataDepth,
-  dst_layout : UInt32,
-  dst_bytes_per_row : UInt64,
-  src : Bytes,
-  src_depth : ColorSyncDataDepth,
-  src_layout : UInt32,
-  src_bytes_per_row : UInt64,
-  options : @CoreFoundation.CFDictionary?,
-) -> Bool {
-  color_sync_transform_convert(
-    self, width, height, dst, dst_depth, dst_layout, dst_bytes_per_row, src, src_depth,
-    src_layout, src_bytes_per_row, options,
-  )
+pub fn ColorSyncTransform::convert(self : ColorSyncTransform, width : UInt64, height : UInt64, dst : Bytes, dst_depth : ColorSyncDataDepth, dst_layout : UInt, dst_bytes_per_row : UInt64, src : Bytes, src_depth : ColorSyncDataDepth, src_layout : UInt, src_bytes_per_row : UInt64, options : @CoreFoundation.CFDictionary?) -> Bool {
+  color_sync_transform_convert(self, width, height, dst, dst_depth, dst_layout, dst_bytes_per_row, src, src_depth, src_layout, src_bytes_per_row, options)
 }
 
 ///|
@@ -4872,9 +3436,7 @@ pub fn ColorSyncTransform::convert(
 /// - Returns: The `CFBundleRef` for the CMM, or `NULL` for the built-in Apple CMM.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynccmmgetbundle(_:)
-pub fn ColorSyncCMM::bundle(
-  self : ColorSyncCMM,
-) -> @CoreFoundation.CFBundle? raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncCMM::bundle(self : ColorSyncCMM) -> @CoreFoundation.CFBundle? raise @Objc2Runtime.CocoaError {
   color_sync_cmm_get_bundle(self)
 }
 
@@ -4887,9 +3449,7 @@ pub fn ColorSyncCMM::bundle(
 /// - Returns: The localized name of the CMM.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynccmmcopylocalizedname(_:)
-pub fn ColorSyncCMM::copy_localized_name(
-  self : ColorSyncCMM,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncCMM::copy_localized_name(self : ColorSyncCMM) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   color_sync_cmm_copy_localized_name(self)
 }
 
@@ -4902,17 +3462,14 @@ pub fn ColorSyncCMM::copy_localized_name(
 /// - Returns: The identifier of the CMM.
 ///
 /// Docs: https://developer.apple.com/documentation/colorsync/colorsynccmmcopycmmidentifier(_:)
-pub fn ColorSyncCMM::copy_cmm_identifier(
-  self : ColorSyncCMM,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn ColorSyncCMM::copy_cmm_identifier(self : ColorSyncCMM) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   color_sync_cmm_copy_cmm_identifier(self)
 }
 
 ///|
 /// Whether `color_sync_profile_create_with_url_and_options` is available on the running OS.
 pub fn color_sync_profile_create_with_url_and_options_available() -> Bool {
-  @Objc2Runtime.os_available(260100, 260100, 260100, 260000, 260100, 260100) &&
-  @Objc2Runtime.symbol_available(b"ColorSyncProfileCreateWithURLAndOptions")
+  @Objc2Runtime.os_available(260100, 260100, 260100, 260000, 260100, 260100) && @Objc2Runtime.symbol_available(b"ColorSyncProfileCreateWithURLAndOptions")
 }
 
 ///|
@@ -4936,32 +3493,25 @@ pub fn color_sync_profile_estimate_gamma_with_display_id_available() -> Bool {
 ///|
 /// Whether `color_sync_profile_get_display_transfer_formula_from_vcgt` is available on the running OS.
 pub fn color_sync_profile_get_display_transfer_formula_from_vcgt_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ColorSyncProfileGetDisplayTransferFormulaFromVCGT",
-  )
+  @Objc2Runtime.symbol_available(b"ColorSyncProfileGetDisplayTransferFormulaFromVCGT")
 }
 
 ///|
 /// Whether `color_sync_profile_create_display_transfer_tables_from_vcgt` is available on the running OS.
 pub fn color_sync_profile_create_display_transfer_tables_from_vcgt_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ColorSyncProfileCreateDisplayTransferTablesFromVCGT",
-  )
+  @Objc2Runtime.symbol_available(b"ColorSyncProfileCreateDisplayTransferTablesFromVCGT")
 }
 
 ///|
 /// Whether `color_sync_profile_estimate_gamma` is available on the running OS.
 pub fn color_sync_profile_estimate_gamma_available() -> Bool {
-  @Objc2Runtime.os_available(0, 260100, 260100, 260000, 260100, 260100) &&
-  @Objc2Runtime.symbol_available(b"ColorSyncProfileEstimateGamma")
+  @Objc2Runtime.os_available(0, 260100, 260100, 260000, 260100, 260100) && @Objc2Runtime.symbol_available(b"ColorSyncProfileEstimateGamma")
 }
 
 ///|
 /// Whether `color_sync_iterate_installed_profiles_with_options` is available on the running OS.
 pub fn color_sync_iterate_installed_profiles_with_options_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ColorSyncIterateInstalledProfilesWithOptions",
-  )
+  @Objc2Runtime.symbol_available(b"ColorSyncIterateInstalledProfilesWithOptions")
 }
 
 ///|
@@ -4979,46 +3529,31 @@ pub fn color_sync_profile_uninstall_available() -> Bool {
 ///|
 /// Whether `color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata` is available on the running OS.
 pub fn color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata_available() -> Bool {
-  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) &&
-  @Objc2Runtime.symbol_available(
-    b"ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveMetadata",
-  )
+  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) && @Objc2Runtime.symbol_available(b"ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveMetadata")
 }
 
 ///|
 /// Whether `color_sync_profile_copy_headroom_adaptive_gain_curve_metadata` is available on the running OS.
 pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_metadata_available() -> Bool {
-  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) &&
-  @Objc2Runtime.symbol_available(
-    b"ColorSyncProfileCopyHeadroomAdaptiveGainCurveMetadata",
-  )
+  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) && @Objc2Runtime.symbol_available(b"ColorSyncProfileCopyHeadroomAdaptiveGainCurveMetadata")
 }
 
 ///|
 /// Whether `color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary` is available on the running OS.
 pub fn color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary_available() -> Bool {
-  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) &&
-  @Objc2Runtime.symbol_available(
-    b"ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveInfoDictionary",
-  )
+  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) && @Objc2Runtime.symbol_available(b"ColorSyncProfileCreateCopyWithHeadroomAdaptiveGainCurveInfoDictionary")
 }
 
 ///|
 /// Whether `color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary` is available on the running OS.
 pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary_available() -> Bool {
-  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) &&
-  @Objc2Runtime.symbol_available(
-    b"ColorSyncProfileCopyHeadroomAdaptiveGainCurveInfoDictionary",
-  )
+  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) && @Objc2Runtime.symbol_available(b"ColorSyncProfileCopyHeadroomAdaptiveGainCurveInfoDictionary")
 }
 
 ///|
 /// Whether `color_sync_profile_contains_headroom_adaptive_gain_curve` is available on the running OS.
 pub fn color_sync_profile_contains_headroom_adaptive_gain_curve_available() -> Bool {
-  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) &&
-  @Objc2Runtime.symbol_available(
-    b"ColorSyncProfileContainsHeadroomAdaptiveGainCurve",
-  )
+  @Objc2Runtime.os_available(270000, 270000, 270000, 270000, 270000, 270000) && @Objc2Runtime.symbol_available(b"ColorSyncProfileContainsHeadroomAdaptiveGainCurve")
 }
 
 ///|

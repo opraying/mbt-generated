@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -17,14 +14,10 @@ pub extern "C" fn null_iobluetoothpairingcontrollerref() -> IOBluetoothPairingCo
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothpairingcontrollerref_is_null(
-  p : IOBluetoothPairingControllerRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothpairingcontrollerref_is_null(p : IOBluetoothPairingControllerRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothpairingcontrollerref(
-  p : IOBluetoothPairingControllerRef,
-) -> IOBluetoothPairingControllerRef? {
+pub fn adopt_iobluetoothpairingcontrollerref(p : IOBluetoothPairingControllerRef) -> IOBluetoothPairingControllerRef? {
   if objc2_iobluetoothpairingcontrollerref_is_null(p) {
     None
   } else {
@@ -34,32 +27,24 @@ pub fn adopt_iobluetoothpairingcontrollerref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothpairingcontrollerref_to_ptr(
-  p : IOBluetoothPairingControllerRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothpairingcontrollerref_to_ptr(p : IOBluetoothPairingControllerRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothpairingcontrollerref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothPairingControllerRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothpairingcontrollerref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothPairingControllerRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothPairingControllerRef::as_ptr(
-  self : IOBluetoothPairingControllerRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothPairingControllerRef::as_ptr(self : IOBluetoothPairingControllerRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothpairingcontrollerref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothPairingControllerRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothPairingControllerRef {
+pub fn IOBluetoothPairingControllerRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothPairingControllerRef {
   objc2_iobluetoothpairingcontrollerref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothPairingControllerRef with fn equal(self, other) {
+pub impl Eq for IOBluetoothPairingControllerRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -75,14 +60,10 @@ pub extern "C" fn null_iobluetoothdeviceselectorcontrollerref() -> IOBluetoothDe
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothdeviceselectorcontrollerref_is_null(
-  p : IOBluetoothDeviceSelectorControllerRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothdeviceselectorcontrollerref_is_null(p : IOBluetoothDeviceSelectorControllerRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothdeviceselectorcontrollerref(
-  p : IOBluetoothDeviceSelectorControllerRef,
-) -> IOBluetoothDeviceSelectorControllerRef? {
+pub fn adopt_iobluetoothdeviceselectorcontrollerref(p : IOBluetoothDeviceSelectorControllerRef) -> IOBluetoothDeviceSelectorControllerRef? {
   if objc2_iobluetoothdeviceselectorcontrollerref_is_null(p) {
     None
   } else {
@@ -92,35 +73,24 @@ pub fn adopt_iobluetoothdeviceselectorcontrollerref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothdeviceselectorcontrollerref_to_ptr(
-  p : IOBluetoothDeviceSelectorControllerRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothdeviceselectorcontrollerref_to_ptr(p : IOBluetoothDeviceSelectorControllerRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothdeviceselectorcontrollerref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothDeviceSelectorControllerRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothdeviceselectorcontrollerref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothDeviceSelectorControllerRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothDeviceSelectorControllerRef::as_ptr(
-  self : IOBluetoothDeviceSelectorControllerRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothDeviceSelectorControllerRef::as_ptr(self : IOBluetoothDeviceSelectorControllerRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothdeviceselectorcontrollerref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothDeviceSelectorControllerRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothDeviceSelectorControllerRef {
+pub fn IOBluetoothDeviceSelectorControllerRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothDeviceSelectorControllerRef {
   objc2_iobluetoothdeviceselectorcontrollerref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothDeviceSelectorControllerRef with fn equal(
-  self,
-  other,
-) {
+pub impl Eq for IOBluetoothDeviceSelectorControllerRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -136,14 +106,10 @@ pub extern "C" fn null_iobluetoothservicebrowsercontrollerref() -> IOBluetoothSe
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothservicebrowsercontrollerref_is_null(
-  p : IOBluetoothServiceBrowserControllerRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothservicebrowsercontrollerref_is_null(p : IOBluetoothServiceBrowserControllerRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothservicebrowsercontrollerref(
-  p : IOBluetoothServiceBrowserControllerRef,
-) -> IOBluetoothServiceBrowserControllerRef? {
+pub fn adopt_iobluetoothservicebrowsercontrollerref(p : IOBluetoothServiceBrowserControllerRef) -> IOBluetoothServiceBrowserControllerRef? {
   if objc2_iobluetoothservicebrowsercontrollerref_is_null(p) {
     None
   } else {
@@ -153,37 +119,27 @@ pub fn adopt_iobluetoothservicebrowsercontrollerref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothservicebrowsercontrollerref_to_ptr(
-  p : IOBluetoothServiceBrowserControllerRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothservicebrowsercontrollerref_to_ptr(p : IOBluetoothServiceBrowserControllerRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothservicebrowsercontrollerref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothServiceBrowserControllerRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothservicebrowsercontrollerref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothServiceBrowserControllerRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothServiceBrowserControllerRef::as_ptr(
-  self : IOBluetoothServiceBrowserControllerRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothServiceBrowserControllerRef::as_ptr(self : IOBluetoothServiceBrowserControllerRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothservicebrowsercontrollerref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothServiceBrowserControllerRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothServiceBrowserControllerRef {
+pub fn IOBluetoothServiceBrowserControllerRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothServiceBrowserControllerRef {
   objc2_iobluetoothservicebrowsercontrollerref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothServiceBrowserControllerRef with fn equal(
-  self,
-  other,
-) {
+pub impl Eq for IOBluetoothServiceBrowserControllerRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend IOBluetoothServiceBrowserControllerRef with Eq::{equal, not_equal}
+

@@ -28,9 +28,7 @@ extern "C" fn objc2_colorsynccmm_to_ptr(p : ColorSyncCMM) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsynccmm_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ColorSyncCMM = "objc2_assume_object"
+extern "C" fn objc2_colorsynccmm_from_ptr(p : @Objc2Runtime.Ptr) -> ColorSyncCMM = "objc2_assume_object"
 
 ///|
 pub fn ColorSyncCMM::as_ptr(self : ColorSyncCMM) -> @Objc2Runtime.Ptr {
@@ -44,15 +42,11 @@ pub fn ColorSyncCMM::from_ptr(p : @Objc2Runtime.Ptr) -> ColorSyncCMM {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsynccmm_to_cftype(
-  p : ColorSyncCMM,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_colorsynccmm_to_cftype(p : ColorSyncCMM) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsynccmm_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> ColorSyncCMM = "objc2_assume_object"
+extern "C" fn objc2_colorsynccmm_from_cftype(p : @Objc2Runtime.CFType) -> ColorSyncCMM = "objc2_assume_object"
 
 ///|
 pub fn ColorSyncCMM::as_cftype(self : ColorSyncCMM) -> @Objc2Runtime.CFType {
@@ -66,9 +60,7 @@ pub fn ColorSyncCMM::from_cftype(cf : @Objc2Runtime.CFType) -> ColorSyncCMM {
 
 ///|
 /// `Some` when `cf` really is a ColorSyncCMM (`ColorSyncCMMGetTypeID`).
-pub fn ColorSyncCMM::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> ColorSyncCMM? {
+pub fn ColorSyncCMM::try_from_cftype(cf : @Objc2Runtime.CFType) -> ColorSyncCMM? {
   if @Objc2Runtime.cf_is_type(cf, b"ColorSyncCMMGetTypeID") {
     Some(objc2_colorsynccmm_from_cftype(cf))
   } else {
@@ -77,31 +69,27 @@ pub fn ColorSyncCMM::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ColorSyncCMM with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for ColorSyncCMM with as_cftype(self) {
   objc2_colorsynccmm_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ColorSyncCMM with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for ColorSyncCMM with from_cftype(cf) {
   objc2_colorsynccmm_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_colorsynccmm_retained(
-  p : ColorSyncCMM,
-) -> @Objc2Runtime.CFRetained[ColorSyncCMM]? {
+pub fn adopt_colorsynccmm_retained(p : ColorSyncCMM) -> @Objc2Runtime.CFRetained[ColorSyncCMM]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_colorsynccmm(
-  p : ColorSyncCMM,
-) -> @Objc2Runtime.CFRetained[ColorSyncCMM]? {
+pub fn retain_colorsynccmm(p : ColorSyncCMM) -> @Objc2Runtime.CFRetained[ColorSyncCMM]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for ColorSyncCMM with fn equal(self, other) {
+pub impl Eq for ColorSyncCMM with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -130,15 +118,11 @@ pub fn adopt_colorsyncprofile(p : ColorSyncProfile) -> ColorSyncProfile? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncprofile_to_ptr(
-  p : ColorSyncProfile,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_colorsyncprofile_to_ptr(p : ColorSyncProfile) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncprofile_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ColorSyncProfile = "objc2_assume_object"
+extern "C" fn objc2_colorsyncprofile_from_ptr(p : @Objc2Runtime.Ptr) -> ColorSyncProfile = "objc2_assume_object"
 
 ///|
 pub fn ColorSyncProfile::as_ptr(self : ColorSyncProfile) -> @Objc2Runtime.Ptr {
@@ -152,35 +136,25 @@ pub fn ColorSyncProfile::from_ptr(p : @Objc2Runtime.Ptr) -> ColorSyncProfile {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncprofile_to_cftype(
-  p : ColorSyncProfile,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_colorsyncprofile_to_cftype(p : ColorSyncProfile) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncprofile_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> ColorSyncProfile = "objc2_assume_object"
+extern "C" fn objc2_colorsyncprofile_from_cftype(p : @Objc2Runtime.CFType) -> ColorSyncProfile = "objc2_assume_object"
 
 ///|
-pub fn ColorSyncProfile::as_cftype(
-  self : ColorSyncProfile,
-) -> @Objc2Runtime.CFType {
+pub fn ColorSyncProfile::as_cftype(self : ColorSyncProfile) -> @Objc2Runtime.CFType {
   objc2_colorsyncprofile_to_cftype(self)
 }
 
 ///|
-pub fn ColorSyncProfile::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> ColorSyncProfile {
+pub fn ColorSyncProfile::from_cftype(cf : @Objc2Runtime.CFType) -> ColorSyncProfile {
   objc2_colorsyncprofile_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a ColorSyncProfile (`ColorSyncProfileGetTypeID`).
-pub fn ColorSyncProfile::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> ColorSyncProfile? {
+pub fn ColorSyncProfile::try_from_cftype(cf : @Objc2Runtime.CFType) -> ColorSyncProfile? {
   if @Objc2Runtime.cf_is_type(cf, b"ColorSyncProfileGetTypeID") {
     Some(objc2_colorsyncprofile_from_cftype(cf))
   } else {
@@ -189,31 +163,27 @@ pub fn ColorSyncProfile::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ColorSyncProfile with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for ColorSyncProfile with as_cftype(self) {
   objc2_colorsyncprofile_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ColorSyncProfile with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for ColorSyncProfile with from_cftype(cf) {
   objc2_colorsyncprofile_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_colorsyncprofile_retained(
-  p : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
+pub fn adopt_colorsyncprofile_retained(p : ColorSyncProfile) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_colorsyncprofile(
-  p : ColorSyncProfile,
-) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
+pub fn retain_colorsyncprofile(p : ColorSyncProfile) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for ColorSyncProfile with fn equal(self, other) {
+pub impl Eq for ColorSyncProfile with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -242,61 +212,43 @@ pub fn adopt_colorsynctransform(p : ColorSyncTransform) -> ColorSyncTransform? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsynctransform_to_ptr(
-  p : ColorSyncTransform,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_colorsynctransform_to_ptr(p : ColorSyncTransform) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsynctransform_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ColorSyncTransform = "objc2_assume_object"
+extern "C" fn objc2_colorsynctransform_from_ptr(p : @Objc2Runtime.Ptr) -> ColorSyncTransform = "objc2_assume_object"
 
 ///|
-pub fn ColorSyncTransform::as_ptr(
-  self : ColorSyncTransform,
-) -> @Objc2Runtime.Ptr {
+pub fn ColorSyncTransform::as_ptr(self : ColorSyncTransform) -> @Objc2Runtime.Ptr {
   objc2_colorsynctransform_to_ptr(self)
 }
 
 ///|
-pub fn ColorSyncTransform::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ColorSyncTransform {
+pub fn ColorSyncTransform::from_ptr(p : @Objc2Runtime.Ptr) -> ColorSyncTransform {
   objc2_colorsynctransform_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsynctransform_to_cftype(
-  p : ColorSyncTransform,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_colorsynctransform_to_cftype(p : ColorSyncTransform) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsynctransform_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> ColorSyncTransform = "objc2_assume_object"
+extern "C" fn objc2_colorsynctransform_from_cftype(p : @Objc2Runtime.CFType) -> ColorSyncTransform = "objc2_assume_object"
 
 ///|
-pub fn ColorSyncTransform::as_cftype(
-  self : ColorSyncTransform,
-) -> @Objc2Runtime.CFType {
+pub fn ColorSyncTransform::as_cftype(self : ColorSyncTransform) -> @Objc2Runtime.CFType {
   objc2_colorsynctransform_to_cftype(self)
 }
 
 ///|
-pub fn ColorSyncTransform::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> ColorSyncTransform {
+pub fn ColorSyncTransform::from_cftype(cf : @Objc2Runtime.CFType) -> ColorSyncTransform {
   objc2_colorsynctransform_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a ColorSyncTransform (`ColorSyncTransformGetTypeID`).
-pub fn ColorSyncTransform::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> ColorSyncTransform? {
+pub fn ColorSyncTransform::try_from_cftype(cf : @Objc2Runtime.CFType) -> ColorSyncTransform? {
   if @Objc2Runtime.cf_is_type(cf, b"ColorSyncTransformGetTypeID") {
     Some(objc2_colorsynctransform_from_cftype(cf))
   } else {
@@ -305,31 +257,27 @@ pub fn ColorSyncTransform::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ColorSyncTransform with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for ColorSyncTransform with as_cftype(self) {
   objc2_colorsynctransform_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ColorSyncTransform with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for ColorSyncTransform with from_cftype(cf) {
   objc2_colorsynctransform_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_colorsynctransform_retained(
-  p : ColorSyncTransform,
-) -> @Objc2Runtime.CFRetained[ColorSyncTransform]? {
+pub fn adopt_colorsynctransform_retained(p : ColorSyncTransform) -> @Objc2Runtime.CFRetained[ColorSyncTransform]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_colorsynctransform(
-  p : ColorSyncTransform,
-) -> @Objc2Runtime.CFRetained[ColorSyncTransform]? {
+pub fn retain_colorsynctransform(p : ColorSyncTransform) -> @Objc2Runtime.CFRetained[ColorSyncTransform]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for ColorSyncTransform with fn equal(self, other) {
+pub impl Eq for ColorSyncTransform with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -345,14 +293,10 @@ pub extern "C" fn null_colorsyncmutableprofile() -> ColorSyncMutableProfile = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncmutableprofile_is_null(
-  p : ColorSyncMutableProfile,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_colorsyncmutableprofile_is_null(p : ColorSyncMutableProfile) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_colorsyncmutableprofile(
-  p : ColorSyncMutableProfile,
-) -> ColorSyncMutableProfile? {
+pub fn adopt_colorsyncmutableprofile(p : ColorSyncMutableProfile) -> ColorSyncMutableProfile? {
   if objc2_colorsyncmutableprofile_is_null(p) {
     None
   } else {
@@ -362,74 +306,52 @@ pub fn adopt_colorsyncmutableprofile(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncmutableprofile_to_ptr(
-  p : ColorSyncMutableProfile,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_colorsyncmutableprofile_to_ptr(p : ColorSyncMutableProfile) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncmutableprofile_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ColorSyncMutableProfile = "objc2_assume_object"
+extern "C" fn objc2_colorsyncmutableprofile_from_ptr(p : @Objc2Runtime.Ptr) -> ColorSyncMutableProfile = "objc2_assume_object"
 
 ///|
-pub fn ColorSyncMutableProfile::as_ptr(
-  self : ColorSyncMutableProfile,
-) -> @Objc2Runtime.Ptr {
+pub fn ColorSyncMutableProfile::as_ptr(self : ColorSyncMutableProfile) -> @Objc2Runtime.Ptr {
   objc2_colorsyncmutableprofile_to_ptr(self)
 }
 
 ///|
-pub fn ColorSyncMutableProfile::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ColorSyncMutableProfile {
+pub fn ColorSyncMutableProfile::from_ptr(p : @Objc2Runtime.Ptr) -> ColorSyncMutableProfile {
   objc2_colorsyncmutableprofile_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncmutableprofile_to_colorsyncprofile(
-  p : ColorSyncMutableProfile,
-) -> ColorSyncProfile = "objc2_assume_object"
+extern "C" fn objc2_colorsyncmutableprofile_to_colorsyncprofile(p : ColorSyncMutableProfile) -> ColorSyncProfile = "objc2_assume_object"
 
 ///|
-pub fn ColorSyncMutableProfile::as_colorsyncprofile(
-  self : ColorSyncMutableProfile,
-) -> ColorSyncProfile {
+pub fn ColorSyncMutableProfile::as_colorsyncprofile(self : ColorSyncMutableProfile) -> ColorSyncProfile {
   objc2_colorsyncmutableprofile_to_colorsyncprofile(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncmutableprofile_to_cftype(
-  p : ColorSyncMutableProfile,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_colorsyncmutableprofile_to_cftype(p : ColorSyncMutableProfile) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_colorsyncmutableprofile_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> ColorSyncMutableProfile = "objc2_assume_object"
+extern "C" fn objc2_colorsyncmutableprofile_from_cftype(p : @Objc2Runtime.CFType) -> ColorSyncMutableProfile = "objc2_assume_object"
 
 ///|
-pub fn ColorSyncMutableProfile::as_cftype(
-  self : ColorSyncMutableProfile,
-) -> @Objc2Runtime.CFType {
+pub fn ColorSyncMutableProfile::as_cftype(self : ColorSyncMutableProfile) -> @Objc2Runtime.CFType {
   objc2_colorsyncmutableprofile_to_cftype(self)
 }
 
 ///|
-pub fn ColorSyncMutableProfile::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> ColorSyncMutableProfile {
+pub fn ColorSyncMutableProfile::from_cftype(cf : @Objc2Runtime.CFType) -> ColorSyncMutableProfile {
   objc2_colorsyncmutableprofile_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a ColorSyncMutableProfile (`ColorSyncProfileGetTypeID`).
-pub fn ColorSyncMutableProfile::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> ColorSyncMutableProfile? {
+pub fn ColorSyncMutableProfile::try_from_cftype(cf : @Objc2Runtime.CFType) -> ColorSyncMutableProfile? {
   if @Objc2Runtime.cf_is_type(cf, b"ColorSyncProfileGetTypeID") {
     Some(objc2_colorsyncmutableprofile_from_cftype(cf))
   } else {
@@ -438,37 +360,30 @@ pub fn ColorSyncMutableProfile::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ColorSyncMutableProfile with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for ColorSyncMutableProfile with as_cftype(self) {
   objc2_colorsyncmutableprofile_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ColorSyncMutableProfile with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for ColorSyncMutableProfile with from_cftype(cf) {
   objc2_colorsyncmutableprofile_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_colorsyncmutableprofile_retained(
-  p : ColorSyncMutableProfile,
-) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]? {
+pub fn adopt_colorsyncmutableprofile_retained(p : ColorSyncMutableProfile) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_colorsyncmutableprofile(
-  p : ColorSyncMutableProfile,
-) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]? {
+pub fn retain_colorsyncmutableprofile(p : ColorSyncMutableProfile) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for ColorSyncMutableProfile with fn equal(self, other) {
+pub impl Eq for ColorSyncMutableProfile with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend ColorSyncMutableProfile with Eq::{equal, not_equal}
+

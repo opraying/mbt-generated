@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -47,7 +44,7 @@ pub fn Drag::from_ptr(p : @Objc2Runtime.Ptr) -> Drag {
 }
 
 ///|
-pub impl Eq for Drag with fn equal(self, other) {
+pub impl Eq for Drag with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -93,7 +90,7 @@ pub fn Menu::from_ptr(p : @Objc2Runtime.Ptr) -> Menu {
 }
 
 ///|
-pub impl Eq for Menu with fn equal(self, other) {
+pub impl Eq for Menu with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -139,7 +136,7 @@ pub fn Event::from_ptr(p : @Objc2Runtime.Ptr) -> Event {
 }
 
 ///|
-pub impl Eq for Event with fn equal(self, other) {
+pub impl Eq for Event with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -185,7 +182,7 @@ pub fn Scrap::from_ptr(p : @Objc2Runtime.Ptr) -> Scrap {
 }
 
 ///|
-pub impl Eq for Scrap with fn equal(self, other) {
+pub impl Eq for Scrap with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -231,7 +228,7 @@ pub fn Dialog::from_ptr(p : @Objc2Runtime.Ptr) -> Dialog {
 }
 
 ///|
-pub impl Eq for Dialog with fn equal(self, other) {
+pub impl Eq for Dialog with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -286,7 +283,7 @@ pub fn HIView::as_control(self : HIView) -> Control {
 }
 
 ///|
-pub impl Eq for HIView with fn equal(self, other) {
+pub impl Eq for HIView with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -332,7 +329,7 @@ pub fn SRPath::from_ptr(p : @Objc2Runtime.Ptr) -> SRPath {
 }
 
 ///|
-pub impl Eq for SRPath with fn equal(self, other) {
+pub impl Eq for SRPath with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -378,7 +375,7 @@ pub fn SRWord::from_ptr(p : @Objc2Runtime.Ptr) -> SRWord {
 }
 
 ///|
-pub impl Eq for SRWord with fn equal(self, other) {
+pub impl Eq for SRWord with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -424,7 +421,7 @@ pub fn Control::from_ptr(p : @Objc2Runtime.Ptr) -> Control {
 }
 
 ///|
-pub impl Eq for Control with fn equal(self, other) {
+pub impl Eq for Control with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -470,7 +467,7 @@ pub fn DragItem::from_ptr(p : @Objc2Runtime.Ptr) -> DragItem {
 }
 
 ///|
-pub impl Eq for DragItem with fn equal(self, other) {
+pub impl Eq for DragItem with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -516,7 +513,7 @@ pub fn HIObject::from_ptr(p : @Objc2Runtime.Ptr) -> HIObject {
 }
 
 ///|
-pub impl Eq for HIObject with fn equal(self, other) {
+pub impl Eq for HIObject with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -563,9 +560,7 @@ pub fn HIWindow::from_ptr(p : @Objc2Runtime.Ptr) -> HIWindow {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_hiwindow_to_window(
-  p : HIWindow,
-) -> @ApplicationServices.Window = "objc2_assume_object"
+extern "C" fn objc2_hiwindow_to_window(p : HIWindow) -> @ApplicationServices.Window = "objc2_assume_object"
 
 ///|
 pub fn HIWindow::as_window(self : HIWindow) -> @ApplicationServices.Window {
@@ -573,7 +568,7 @@ pub fn HIWindow::as_window(self : HIWindow) -> @ApplicationServices.Window {
 }
 
 ///|
-pub impl Eq for HIWindow with fn equal(self, other) {
+pub impl Eq for HIWindow with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -619,7 +614,7 @@ pub fn SRPhrase::from_ptr(p : @Objc2Runtime.Ptr) -> SRPhrase {
 }
 
 ///|
-pub impl Eq for SRPhrase with fn equal(self, other) {
+pub impl Eq for SRPhrase with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -665,7 +660,7 @@ pub fn EventLoop::from_ptr(p : @Objc2Runtime.Ptr) -> EventLoop {
 }
 
 ///|
-pub impl Eq for EventLoop with fn equal(self, other) {
+pub impl Eq for EventLoop with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -720,7 +715,7 @@ pub fn HIToolbar::as_hiobject(self : HIToolbar) -> HIObject {
 }
 
 ///|
-pub impl Eq for HIToolbar with fn equal(self, other) {
+pub impl Eq for HIToolbar with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -766,7 +761,7 @@ pub fn TXNObject::from_ptr(p : @Objc2Runtime.Ptr) -> TXNObject {
 }
 
 ///|
-pub impl Eq for TXNObject with fn equal(self, other) {
+pub impl Eq for TXNObject with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -812,7 +807,7 @@ pub fn EventQueue::from_ptr(p : @Objc2Runtime.Ptr) -> EventQueue {
 }
 
 ///|
-pub impl Eq for EventQueue with fn equal(self, other) {
+pub impl Eq for EventQueue with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -858,7 +853,7 @@ pub fn EventHotKey::from_ptr(p : @Objc2Runtime.Ptr) -> EventHotKey {
 }
 
 ///|
-pub impl Eq for EventHotKey with fn equal(self, other) {
+pub impl Eq for EventHotKey with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -904,7 +899,7 @@ pub fn EventTarget::from_ptr(p : @Objc2Runtime.Ptr) -> EventTarget {
 }
 
 ///|
-pub impl Eq for EventTarget with fn equal(self, other) {
+pub impl Eq for EventTarget with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -937,9 +932,7 @@ extern "C" fn objc2_eventhandler_to_ptr(p : EventHandler) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_eventhandler_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> EventHandler = "objc2_assume_object"
+extern "C" fn objc2_eventhandler_from_ptr(p : @Objc2Runtime.Ptr) -> EventHandler = "objc2_assume_object"
 
 ///|
 pub fn EventHandler::as_ptr(self : EventHandler) -> @Objc2Runtime.Ptr {
@@ -952,7 +945,7 @@ pub fn EventHandler::from_ptr(p : @Objc2Runtime.Ptr) -> EventHandler {
 }
 
 ///|
-pub impl Eq for EventHandler with fn equal(self, other) {
+pub impl Eq for EventHandler with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -985,9 +978,7 @@ extern "C" fn objc2_srrecognizer_to_ptr(p : SRRecognizer) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srrecognizer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SRRecognizer = "objc2_assume_object"
+extern "C" fn objc2_srrecognizer_from_ptr(p : @Objc2Runtime.Ptr) -> SRRecognizer = "objc2_assume_object"
 
 ///|
 pub fn SRRecognizer::as_ptr(self : SRRecognizer) -> @Objc2Runtime.Ptr {
@@ -1000,7 +991,7 @@ pub fn SRRecognizer::from_ptr(p : @Objc2Runtime.Ptr) -> SRRecognizer {
 }
 
 ///|
-pub impl Eq for SRRecognizer with fn equal(self, other) {
+pub impl Eq for SRRecognizer with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1029,15 +1020,11 @@ pub fn adopt_dragreference(p : DragReference) -> DragReference? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dragreference_to_ptr(
-  p : DragReference,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_dragreference_to_ptr(p : DragReference) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dragreference_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> DragReference = "objc2_assume_object"
+extern "C" fn objc2_dragreference_from_ptr(p : @Objc2Runtime.Ptr) -> DragReference = "objc2_assume_object"
 
 ///|
 pub fn DragReference::as_ptr(self : DragReference) -> @Objc2Runtime.Ptr {
@@ -1050,7 +1037,7 @@ pub fn DragReference::from_ptr(p : @Objc2Runtime.Ptr) -> DragReference {
 }
 
 ///|
-pub impl Eq for DragReference with fn equal(self, other) {
+pub impl Eq for DragReference with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1079,15 +1066,11 @@ pub fn adopt_hiobjectclass(p : HIObjectClass) -> HIObjectClass? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_hiobjectclass_to_ptr(
-  p : HIObjectClass,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_hiobjectclass_to_ptr(p : HIObjectClass) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_hiobjectclass_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> HIObjectClass = "objc2_assume_object"
+extern "C" fn objc2_hiobjectclass_from_ptr(p : @Objc2Runtime.Ptr) -> HIObjectClass = "objc2_assume_object"
 
 ///|
 pub fn HIObjectClass::as_ptr(self : HIObjectClass) -> @Objc2Runtime.Ptr {
@@ -1100,7 +1083,7 @@ pub fn HIObjectClass::from_ptr(p : @Objc2Runtime.Ptr) -> HIObjectClass {
 }
 
 ///|
-pub impl Eq for HIObjectClass with fn equal(self, other) {
+pub impl Eq for HIObjectClass with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1129,15 +1112,11 @@ pub fn adopt_hitoolbaritem(p : HIToolbarItem) -> HIToolbarItem? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_hitoolbaritem_to_ptr(
-  p : HIToolbarItem,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_hitoolbaritem_to_ptr(p : HIToolbarItem) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_hitoolbaritem_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> HIToolbarItem = "objc2_assume_object"
+extern "C" fn objc2_hitoolbaritem_from_ptr(p : @Objc2Runtime.Ptr) -> HIToolbarItem = "objc2_assume_object"
 
 ///|
 pub fn HIToolbarItem::as_ptr(self : HIToolbarItem) -> @Objc2Runtime.Ptr {
@@ -1159,7 +1138,7 @@ pub fn HIToolbarItem::as_hiobject(self : HIToolbarItem) -> HIObject {
 }
 
 ///|
-pub impl Eq for HIToolbarItem with fn equal(self, other) {
+pub impl Eq for HIToolbarItem with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1188,15 +1167,11 @@ pub fn adopt_tsmdocumentid(p : TSMDocumentID) -> TSMDocumentID? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_tsmdocumentid_to_ptr(
-  p : TSMDocumentID,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_tsmdocumentid_to_ptr(p : TSMDocumentID) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_tsmdocumentid_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> TSMDocumentID = "objc2_assume_object"
+extern "C" fn objc2_tsmdocumentid_from_ptr(p : @Objc2Runtime.Ptr) -> TSMDocumentID = "objc2_assume_object"
 
 ///|
 pub fn TSMDocumentID::as_ptr(self : TSMDocumentID) -> @Objc2Runtime.Ptr {
@@ -1209,7 +1184,7 @@ pub fn TSMDocumentID::from_ptr(p : @Objc2Runtime.Ptr) -> TSMDocumentID {
 }
 
 ///|
-pub impl Eq for TSMDocumentID with fn equal(self, other) {
+pub impl Eq for TSMDocumentID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1238,15 +1213,11 @@ pub fn adopt_eventlooptimer(p : EventLoopTimer) -> EventLoopTimer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_eventlooptimer_to_ptr(
-  p : EventLoopTimer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_eventlooptimer_to_ptr(p : EventLoopTimer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_eventlooptimer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> EventLoopTimer = "objc2_assume_object"
+extern "C" fn objc2_eventlooptimer_from_ptr(p : @Objc2Runtime.Ptr) -> EventLoopTimer = "objc2_assume_object"
 
 ///|
 pub fn EventLoopTimer::as_ptr(self : EventLoopTimer) -> @Objc2Runtime.Ptr {
@@ -1259,7 +1230,7 @@ pub fn EventLoopTimer::from_ptr(p : @Objc2Runtime.Ptr) -> EventLoopTimer {
 }
 
 ///|
-pub impl Eq for EventLoopTimer with fn equal(self, other) {
+pub impl Eq for EventLoopTimer with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1288,15 +1259,11 @@ pub fn adopt_srspeechobject(p : SRSpeechObject) -> SRSpeechObject? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srspeechobject_to_ptr(
-  p : SRSpeechObject,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_srspeechobject_to_ptr(p : SRSpeechObject) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srspeechobject_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SRSpeechObject = "objc2_assume_object"
+extern "C" fn objc2_srspeechobject_from_ptr(p : @Objc2Runtime.Ptr) -> SRSpeechObject = "objc2_assume_object"
 
 ///|
 pub fn SRSpeechObject::as_ptr(self : SRSpeechObject) -> @Objc2Runtime.Ptr {
@@ -1309,7 +1276,7 @@ pub fn SRSpeechObject::from_ptr(p : @Objc2Runtime.Ptr) -> SRSpeechObject {
 }
 
 ///|
-pub impl Eq for SRSpeechObject with fn equal(self, other) {
+pub impl Eq for SRSpeechObject with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1338,15 +1305,11 @@ pub fn adopt_tisinputsource(p : TISInputSource) -> TISInputSource? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_tisinputsource_to_ptr(
-  p : TISInputSource,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_tisinputsource_to_ptr(p : TISInputSource) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_tisinputsource_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> TISInputSource = "objc2_assume_object"
+extern "C" fn objc2_tisinputsource_from_ptr(p : @Objc2Runtime.Ptr) -> TISInputSource = "objc2_assume_object"
 
 ///|
 pub fn TISInputSource::as_ptr(self : TISInputSource) -> @Objc2Runtime.Ptr {
@@ -1360,15 +1323,11 @@ pub fn TISInputSource::from_ptr(p : @Objc2Runtime.Ptr) -> TISInputSource {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_tisinputsource_to_cftype(
-  p : TISInputSource,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_tisinputsource_to_cftype(p : TISInputSource) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_tisinputsource_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> TISInputSource = "objc2_assume_object"
+extern "C" fn objc2_tisinputsource_from_cftype(p : @Objc2Runtime.CFType) -> TISInputSource = "objc2_assume_object"
 
 ///|
 pub fn TISInputSource::as_cftype(self : TISInputSource) -> @Objc2Runtime.CFType {
@@ -1382,9 +1341,7 @@ pub fn TISInputSource::from_cftype(cf : @Objc2Runtime.CFType) -> TISInputSource 
 
 ///|
 /// `Some` when `cf` really is a TISInputSource (`TISInputSourceGetTypeID`).
-pub fn TISInputSource::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> TISInputSource? {
+pub fn TISInputSource::try_from_cftype(cf : @Objc2Runtime.CFType) -> TISInputSource? {
   if @Objc2Runtime.cf_is_type(cf, b"TISInputSourceGetTypeID") {
     Some(objc2_tisinputsource_from_cftype(cf))
   } else {
@@ -1393,31 +1350,27 @@ pub fn TISInputSource::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for TISInputSource with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for TISInputSource with as_cftype(self) {
   objc2_tisinputsource_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for TISInputSource with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for TISInputSource with from_cftype(cf) {
   objc2_tisinputsource_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_tisinputsource_retained(
-  p : TISInputSource,
-) -> @Objc2Runtime.CFRetained[TISInputSource]? {
+pub fn adopt_tisinputsource_retained(p : TISInputSource) -> @Objc2Runtime.CFRetained[TISInputSource]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_tisinputsource(
-  p : TISInputSource,
-) -> @Objc2Runtime.CFRetained[TISInputSource]? {
+pub fn retain_tisinputsource(p : TISInputSource) -> @Objc2Runtime.CFRetained[TISInputSource]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for TISInputSource with fn equal(self, other) {
+pub impl Eq for TISInputSource with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1446,15 +1399,11 @@ pub fn adopt_srlanguagemodel(p : SRLanguageModel) -> SRLanguageModel? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srlanguagemodel_to_ptr(
-  p : SRLanguageModel,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_srlanguagemodel_to_ptr(p : SRLanguageModel) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srlanguagemodel_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SRLanguageModel = "objc2_assume_object"
+extern "C" fn objc2_srlanguagemodel_from_ptr(p : @Objc2Runtime.Ptr) -> SRLanguageModel = "objc2_assume_object"
 
 ///|
 pub fn SRLanguageModel::as_ptr(self : SRLanguageModel) -> @Objc2Runtime.Ptr {
@@ -1467,7 +1416,7 @@ pub fn SRLanguageModel::from_ptr(p : @Objc2Runtime.Ptr) -> SRLanguageModel {
 }
 
 ///|
-pub impl Eq for SRLanguageModel with fn equal(self, other) {
+pub impl Eq for SRLanguageModel with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1496,15 +1445,11 @@ pub fn adopt_eventhandlercall(p : EventHandlerCall) -> EventHandlerCall? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_eventhandlercall_to_ptr(
-  p : EventHandlerCall,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_eventhandlercall_to_ptr(p : EventHandlerCall) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_eventhandlercall_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> EventHandlerCall = "objc2_assume_object"
+extern "C" fn objc2_eventhandlercall_from_ptr(p : @Objc2Runtime.Ptr) -> EventHandlerCall = "objc2_assume_object"
 
 ///|
 pub fn EventHandlerCall::as_ptr(self : EventHandlerCall) -> @Objc2Runtime.Ptr {
@@ -1517,7 +1462,7 @@ pub fn EventHandlerCall::from_ptr(p : @Objc2Runtime.Ptr) -> EventHandlerCall {
 }
 
 ///|
-pub impl Eq for EventHandlerCall with fn equal(self, other) {
+pub impl Eq for EventHandlerCall with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1546,15 +1491,11 @@ pub fn adopt_fcfontdescriptor(p : FCFontDescriptor) -> FCFontDescriptor? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fcfontdescriptor_to_ptr(
-  p : FCFontDescriptor,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_fcfontdescriptor_to_ptr(p : FCFontDescriptor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fcfontdescriptor_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> FCFontDescriptor = "objc2_assume_object"
+extern "C" fn objc2_fcfontdescriptor_from_ptr(p : @Objc2Runtime.Ptr) -> FCFontDescriptor = "objc2_assume_object"
 
 ///|
 pub fn FCFontDescriptor::as_ptr(self : FCFontDescriptor) -> @Objc2Runtime.Ptr {
@@ -1567,7 +1508,7 @@ pub fn FCFontDescriptor::from_ptr(p : @Objc2Runtime.Ptr) -> FCFontDescriptor {
 }
 
 ///|
-pub impl Eq for FCFontDescriptor with fn equal(self, other) {
+pub impl Eq for FCFontDescriptor with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1596,15 +1537,11 @@ pub fn adopt_srlanguageobject(p : SRLanguageObject) -> SRLanguageObject? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srlanguageobject_to_ptr(
-  p : SRLanguageObject,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_srlanguageobject_to_ptr(p : SRLanguageObject) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srlanguageobject_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SRLanguageObject = "objc2_assume_object"
+extern "C" fn objc2_srlanguageobject_from_ptr(p : @Objc2Runtime.Ptr) -> SRLanguageObject = "objc2_assume_object"
 
 ///|
 pub fn SRLanguageObject::as_ptr(self : SRLanguageObject) -> @Objc2Runtime.Ptr {
@@ -1617,7 +1554,7 @@ pub fn SRLanguageObject::from_ptr(p : @Objc2Runtime.Ptr) -> SRLanguageObject {
 }
 
 ///|
-pub impl Eq for SRLanguageObject with fn equal(self, other) {
+pub impl Eq for SRLanguageObject with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1633,14 +1570,10 @@ pub extern "C" fn null_databrowseritemdata() -> DataBrowserItemData = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_databrowseritemdata_is_null(
-  p : DataBrowserItemData,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_databrowseritemdata_is_null(p : DataBrowserItemData) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_databrowseritemdata(
-  p : DataBrowserItemData,
-) -> DataBrowserItemData? {
+pub fn adopt_databrowseritemdata(p : DataBrowserItemData) -> DataBrowserItemData? {
   if objc2_databrowseritemdata_is_null(p) {
     None
   } else {
@@ -1650,32 +1583,24 @@ pub fn adopt_databrowseritemdata(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_databrowseritemdata_to_ptr(
-  p : DataBrowserItemData,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_databrowseritemdata_to_ptr(p : DataBrowserItemData) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_databrowseritemdata_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> DataBrowserItemData = "objc2_assume_object"
+extern "C" fn objc2_databrowseritemdata_from_ptr(p : @Objc2Runtime.Ptr) -> DataBrowserItemData = "objc2_assume_object"
 
 ///|
-pub fn DataBrowserItemData::as_ptr(
-  self : DataBrowserItemData,
-) -> @Objc2Runtime.Ptr {
+pub fn DataBrowserItemData::as_ptr(self : DataBrowserItemData) -> @Objc2Runtime.Ptr {
   objc2_databrowseritemdata_to_ptr(self)
 }
 
 ///|
-pub fn DataBrowserItemData::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> DataBrowserItemData {
+pub fn DataBrowserItemData::from_ptr(p : @Objc2Runtime.Ptr) -> DataBrowserItemData {
   objc2_databrowseritemdata_from_ptr(p)
 }
 
 ///|
-pub impl Eq for DataBrowserItemData with fn equal(self, other) {
+pub impl Eq for DataBrowserItemData with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1691,14 +1616,10 @@ pub extern "C" fn null_srrecognitionsystem() -> SRRecognitionSystem = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srrecognitionsystem_is_null(
-  p : SRRecognitionSystem,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_srrecognitionsystem_is_null(p : SRRecognitionSystem) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_srrecognitionsystem(
-  p : SRRecognitionSystem,
-) -> SRRecognitionSystem? {
+pub fn adopt_srrecognitionsystem(p : SRRecognitionSystem) -> SRRecognitionSystem? {
   if objc2_srrecognitionsystem_is_null(p) {
     None
   } else {
@@ -1708,34 +1629,27 @@ pub fn adopt_srrecognitionsystem(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srrecognitionsystem_to_ptr(
-  p : SRRecognitionSystem,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_srrecognitionsystem_to_ptr(p : SRRecognitionSystem) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_srrecognitionsystem_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SRRecognitionSystem = "objc2_assume_object"
+extern "C" fn objc2_srrecognitionsystem_from_ptr(p : @Objc2Runtime.Ptr) -> SRRecognitionSystem = "objc2_assume_object"
 
 ///|
-pub fn SRRecognitionSystem::as_ptr(
-  self : SRRecognitionSystem,
-) -> @Objc2Runtime.Ptr {
+pub fn SRRecognitionSystem::as_ptr(self : SRRecognitionSystem) -> @Objc2Runtime.Ptr {
   objc2_srrecognitionsystem_to_ptr(self)
 }
 
 ///|
-pub fn SRRecognitionSystem::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SRRecognitionSystem {
+pub fn SRRecognitionSystem::from_ptr(p : @Objc2Runtime.Ptr) -> SRRecognitionSystem {
   objc2_srrecognitionsystem_from_ptr(p)
 }
 
 ///|
-pub impl Eq for SRRecognitionSystem with fn equal(self, other) {
+pub impl Eq for SRRecognitionSystem with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend SRRecognitionSystem with Eq::{equal, not_equal}
+

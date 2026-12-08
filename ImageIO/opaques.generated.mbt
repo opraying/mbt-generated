@@ -24,15 +24,11 @@ pub fn adopt_cgimagesource(p : CGImageSource) -> CGImageSource? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagesource_to_ptr(
-  p : CGImageSource,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgimagesource_to_ptr(p : CGImageSource) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagesource_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGImageSource = "objc2_assume_object"
+extern "C" fn objc2_cgimagesource_from_ptr(p : @Objc2Runtime.Ptr) -> CGImageSource = "objc2_assume_object"
 
 ///|
 pub fn CGImageSource::as_ptr(self : CGImageSource) -> @Objc2Runtime.Ptr {
@@ -46,15 +42,11 @@ pub fn CGImageSource::from_ptr(p : @Objc2Runtime.Ptr) -> CGImageSource {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagesource_to_cftype(
-  p : CGImageSource,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgimagesource_to_cftype(p : CGImageSource) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagesource_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CGImageSource = "objc2_assume_object"
+extern "C" fn objc2_cgimagesource_from_cftype(p : @Objc2Runtime.CFType) -> CGImageSource = "objc2_assume_object"
 
 ///|
 pub fn CGImageSource::as_cftype(self : CGImageSource) -> @Objc2Runtime.CFType {
@@ -68,9 +60,7 @@ pub fn CGImageSource::from_cftype(cf : @Objc2Runtime.CFType) -> CGImageSource {
 
 ///|
 /// `Some` when `cf` really is a CGImageSource (`CGImageSourceGetTypeID`).
-pub fn CGImageSource::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CGImageSource? {
+pub fn CGImageSource::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGImageSource? {
   if @Objc2Runtime.cf_is_type(cf, b"CGImageSourceGetTypeID") {
     Some(objc2_cgimagesource_from_cftype(cf))
   } else {
@@ -79,31 +69,27 @@ pub fn CGImageSource::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImageSource with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGImageSource with as_cftype(self) {
   objc2_cgimagesource_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImageSource with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGImageSource with from_cftype(cf) {
   objc2_cgimagesource_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgimagesource_retained(
-  p : CGImageSource,
-) -> @Objc2Runtime.CFRetained[CGImageSource]? {
+pub fn adopt_cgimagesource_retained(p : CGImageSource) -> @Objc2Runtime.CFRetained[CGImageSource]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgimagesource(
-  p : CGImageSource,
-) -> @Objc2Runtime.CFRetained[CGImageSource]? {
+pub fn retain_cgimagesource(p : CGImageSource) -> @Objc2Runtime.CFRetained[CGImageSource]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGImageSource with fn equal(self, other) {
+pub impl Eq for CGImageSource with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -132,15 +118,11 @@ pub fn adopt_cgimagemetadata(p : CGImageMetadata) -> CGImageMetadata? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagemetadata_to_ptr(
-  p : CGImageMetadata,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgimagemetadata_to_ptr(p : CGImageMetadata) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagemetadata_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGImageMetadata = "objc2_assume_object"
+extern "C" fn objc2_cgimagemetadata_from_ptr(p : @Objc2Runtime.Ptr) -> CGImageMetadata = "objc2_assume_object"
 
 ///|
 pub fn CGImageMetadata::as_ptr(self : CGImageMetadata) -> @Objc2Runtime.Ptr {
@@ -154,35 +136,25 @@ pub fn CGImageMetadata::from_ptr(p : @Objc2Runtime.Ptr) -> CGImageMetadata {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagemetadata_to_cftype(
-  p : CGImageMetadata,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgimagemetadata_to_cftype(p : CGImageMetadata) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagemetadata_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CGImageMetadata = "objc2_assume_object"
+extern "C" fn objc2_cgimagemetadata_from_cftype(p : @Objc2Runtime.CFType) -> CGImageMetadata = "objc2_assume_object"
 
 ///|
-pub fn CGImageMetadata::as_cftype(
-  self : CGImageMetadata,
-) -> @Objc2Runtime.CFType {
+pub fn CGImageMetadata::as_cftype(self : CGImageMetadata) -> @Objc2Runtime.CFType {
   objc2_cgimagemetadata_to_cftype(self)
 }
 
 ///|
-pub fn CGImageMetadata::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CGImageMetadata {
+pub fn CGImageMetadata::from_cftype(cf : @Objc2Runtime.CFType) -> CGImageMetadata {
   objc2_cgimagemetadata_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CGImageMetadata (`CGImageMetadataGetTypeID`).
-pub fn CGImageMetadata::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CGImageMetadata? {
+pub fn CGImageMetadata::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGImageMetadata? {
   if @Objc2Runtime.cf_is_type(cf, b"CGImageMetadataGetTypeID") {
     Some(objc2_cgimagemetadata_from_cftype(cf))
   } else {
@@ -191,31 +163,27 @@ pub fn CGImageMetadata::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImageMetadata with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGImageMetadata with as_cftype(self) {
   objc2_cgimagemetadata_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImageMetadata with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGImageMetadata with from_cftype(cf) {
   objc2_cgimagemetadata_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgimagemetadata_retained(
-  p : CGImageMetadata,
-) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
+pub fn adopt_cgimagemetadata_retained(p : CGImageMetadata) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgimagemetadata(
-  p : CGImageMetadata,
-) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
+pub fn retain_cgimagemetadata(p : CGImageMetadata) -> @Objc2Runtime.CFRetained[CGImageMetadata]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGImageMetadata with fn equal(self, other) {
+pub impl Eq for CGImageMetadata with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -244,61 +212,43 @@ pub fn adopt_cgimagedestination(p : CGImageDestination) -> CGImageDestination? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagedestination_to_ptr(
-  p : CGImageDestination,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgimagedestination_to_ptr(p : CGImageDestination) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagedestination_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGImageDestination = "objc2_assume_object"
+extern "C" fn objc2_cgimagedestination_from_ptr(p : @Objc2Runtime.Ptr) -> CGImageDestination = "objc2_assume_object"
 
 ///|
-pub fn CGImageDestination::as_ptr(
-  self : CGImageDestination,
-) -> @Objc2Runtime.Ptr {
+pub fn CGImageDestination::as_ptr(self : CGImageDestination) -> @Objc2Runtime.Ptr {
   objc2_cgimagedestination_to_ptr(self)
 }
 
 ///|
-pub fn CGImageDestination::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGImageDestination {
+pub fn CGImageDestination::from_ptr(p : @Objc2Runtime.Ptr) -> CGImageDestination {
   objc2_cgimagedestination_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagedestination_to_cftype(
-  p : CGImageDestination,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgimagedestination_to_cftype(p : CGImageDestination) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagedestination_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CGImageDestination = "objc2_assume_object"
+extern "C" fn objc2_cgimagedestination_from_cftype(p : @Objc2Runtime.CFType) -> CGImageDestination = "objc2_assume_object"
 
 ///|
-pub fn CGImageDestination::as_cftype(
-  self : CGImageDestination,
-) -> @Objc2Runtime.CFType {
+pub fn CGImageDestination::as_cftype(self : CGImageDestination) -> @Objc2Runtime.CFType {
   objc2_cgimagedestination_to_cftype(self)
 }
 
 ///|
-pub fn CGImageDestination::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CGImageDestination {
+pub fn CGImageDestination::from_cftype(cf : @Objc2Runtime.CFType) -> CGImageDestination {
   objc2_cgimagedestination_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CGImageDestination (`CGImageDestinationGetTypeID`).
-pub fn CGImageDestination::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CGImageDestination? {
+pub fn CGImageDestination::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGImageDestination? {
   if @Objc2Runtime.cf_is_type(cf, b"CGImageDestinationGetTypeID") {
     Some(objc2_cgimagedestination_from_cftype(cf))
   } else {
@@ -307,31 +257,27 @@ pub fn CGImageDestination::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImageDestination with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGImageDestination with as_cftype(self) {
   objc2_cgimagedestination_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImageDestination with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGImageDestination with from_cftype(cf) {
   objc2_cgimagedestination_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgimagedestination_retained(
-  p : CGImageDestination,
-) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
+pub fn adopt_cgimagedestination_retained(p : CGImageDestination) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgimagedestination(
-  p : CGImageDestination,
-) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
+pub fn retain_cgimagedestination(p : CGImageDestination) -> @Objc2Runtime.CFRetained[CGImageDestination]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGImageDestination with fn equal(self, other) {
+pub impl Eq for CGImageDestination with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -360,61 +306,43 @@ pub fn adopt_cgimagemetadatatag(p : CGImageMetadataTag) -> CGImageMetadataTag? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagemetadatatag_to_ptr(
-  p : CGImageMetadataTag,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgimagemetadatatag_to_ptr(p : CGImageMetadataTag) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagemetadatatag_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGImageMetadataTag = "objc2_assume_object"
+extern "C" fn objc2_cgimagemetadatatag_from_ptr(p : @Objc2Runtime.Ptr) -> CGImageMetadataTag = "objc2_assume_object"
 
 ///|
-pub fn CGImageMetadataTag::as_ptr(
-  self : CGImageMetadataTag,
-) -> @Objc2Runtime.Ptr {
+pub fn CGImageMetadataTag::as_ptr(self : CGImageMetadataTag) -> @Objc2Runtime.Ptr {
   objc2_cgimagemetadatatag_to_ptr(self)
 }
 
 ///|
-pub fn CGImageMetadataTag::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGImageMetadataTag {
+pub fn CGImageMetadataTag::from_ptr(p : @Objc2Runtime.Ptr) -> CGImageMetadataTag {
   objc2_cgimagemetadatatag_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagemetadatatag_to_cftype(
-  p : CGImageMetadataTag,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgimagemetadatatag_to_cftype(p : CGImageMetadataTag) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgimagemetadatatag_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CGImageMetadataTag = "objc2_assume_object"
+extern "C" fn objc2_cgimagemetadatatag_from_cftype(p : @Objc2Runtime.CFType) -> CGImageMetadataTag = "objc2_assume_object"
 
 ///|
-pub fn CGImageMetadataTag::as_cftype(
-  self : CGImageMetadataTag,
-) -> @Objc2Runtime.CFType {
+pub fn CGImageMetadataTag::as_cftype(self : CGImageMetadataTag) -> @Objc2Runtime.CFType {
   objc2_cgimagemetadatatag_to_cftype(self)
 }
 
 ///|
-pub fn CGImageMetadataTag::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CGImageMetadataTag {
+pub fn CGImageMetadataTag::from_cftype(cf : @Objc2Runtime.CFType) -> CGImageMetadataTag {
   objc2_cgimagemetadatatag_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CGImageMetadataTag (`CGImageMetadataTagGetTypeID`).
-pub fn CGImageMetadataTag::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CGImageMetadataTag? {
+pub fn CGImageMetadataTag::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGImageMetadataTag? {
   if @Objc2Runtime.cf_is_type(cf, b"CGImageMetadataTagGetTypeID") {
     Some(objc2_cgimagemetadatatag_from_cftype(cf))
   } else {
@@ -423,31 +351,27 @@ pub fn CGImageMetadataTag::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImageMetadataTag with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGImageMetadataTag with as_cftype(self) {
   objc2_cgimagemetadatatag_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImageMetadataTag with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGImageMetadataTag with from_cftype(cf) {
   objc2_cgimagemetadatatag_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgimagemetadatatag_retained(
-  p : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
+pub fn adopt_cgimagemetadatatag_retained(p : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgimagemetadatatag(
-  p : CGImageMetadataTag,
-) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
+pub fn retain_cgimagemetadatatag(p : CGImageMetadataTag) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGImageMetadataTag with fn equal(self, other) {
+pub impl Eq for CGImageMetadataTag with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -463,14 +387,10 @@ pub extern "C" fn null_cgmutableimagemetadata() -> CGMutableImageMetadata = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutableimagemetadata_is_null(
-  p : CGMutableImageMetadata,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cgmutableimagemetadata_is_null(p : CGMutableImageMetadata) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cgmutableimagemetadata(
-  p : CGMutableImageMetadata,
-) -> CGMutableImageMetadata? {
+pub fn adopt_cgmutableimagemetadata(p : CGMutableImageMetadata) -> CGMutableImageMetadata? {
   if objc2_cgmutableimagemetadata_is_null(p) {
     None
   } else {
@@ -480,74 +400,52 @@ pub fn adopt_cgmutableimagemetadata(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutableimagemetadata_to_ptr(
-  p : CGMutableImageMetadata,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgmutableimagemetadata_to_ptr(p : CGMutableImageMetadata) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutableimagemetadata_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGMutableImageMetadata = "objc2_assume_object"
+extern "C" fn objc2_cgmutableimagemetadata_from_ptr(p : @Objc2Runtime.Ptr) -> CGMutableImageMetadata = "objc2_assume_object"
 
 ///|
-pub fn CGMutableImageMetadata::as_ptr(
-  self : CGMutableImageMetadata,
-) -> @Objc2Runtime.Ptr {
+pub fn CGMutableImageMetadata::as_ptr(self : CGMutableImageMetadata) -> @Objc2Runtime.Ptr {
   objc2_cgmutableimagemetadata_to_ptr(self)
 }
 
 ///|
-pub fn CGMutableImageMetadata::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGMutableImageMetadata {
+pub fn CGMutableImageMetadata::from_ptr(p : @Objc2Runtime.Ptr) -> CGMutableImageMetadata {
   objc2_cgmutableimagemetadata_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutableimagemetadata_to_cgimagemetadata(
-  p : CGMutableImageMetadata,
-) -> CGImageMetadata = "objc2_assume_object"
+extern "C" fn objc2_cgmutableimagemetadata_to_cgimagemetadata(p : CGMutableImageMetadata) -> CGImageMetadata = "objc2_assume_object"
 
 ///|
-pub fn CGMutableImageMetadata::as_cgimagemetadata(
-  self : CGMutableImageMetadata,
-) -> CGImageMetadata {
+pub fn CGMutableImageMetadata::as_cgimagemetadata(self : CGMutableImageMetadata) -> CGImageMetadata {
   objc2_cgmutableimagemetadata_to_cgimagemetadata(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutableimagemetadata_to_cftype(
-  p : CGMutableImageMetadata,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgmutableimagemetadata_to_cftype(p : CGMutableImageMetadata) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutableimagemetadata_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CGMutableImageMetadata = "objc2_assume_object"
+extern "C" fn objc2_cgmutableimagemetadata_from_cftype(p : @Objc2Runtime.CFType) -> CGMutableImageMetadata = "objc2_assume_object"
 
 ///|
-pub fn CGMutableImageMetadata::as_cftype(
-  self : CGMutableImageMetadata,
-) -> @Objc2Runtime.CFType {
+pub fn CGMutableImageMetadata::as_cftype(self : CGMutableImageMetadata) -> @Objc2Runtime.CFType {
   objc2_cgmutableimagemetadata_to_cftype(self)
 }
 
 ///|
-pub fn CGMutableImageMetadata::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CGMutableImageMetadata {
+pub fn CGMutableImageMetadata::from_cftype(cf : @Objc2Runtime.CFType) -> CGMutableImageMetadata {
   objc2_cgmutableimagemetadata_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CGMutableImageMetadata (`CGImageMetadataGetTypeID`).
-pub fn CGMutableImageMetadata::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CGMutableImageMetadata? {
+pub fn CGMutableImageMetadata::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGMutableImageMetadata? {
   if @Objc2Runtime.cf_is_type(cf, b"CGImageMetadataGetTypeID") {
     Some(objc2_cgmutableimagemetadata_from_cftype(cf))
   } else {
@@ -556,37 +454,30 @@ pub fn CGMutableImageMetadata::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGMutableImageMetadata with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CGMutableImageMetadata with as_cftype(self) {
   objc2_cgmutableimagemetadata_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGMutableImageMetadata with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CGMutableImageMetadata with from_cftype(cf) {
   objc2_cgmutableimagemetadata_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgmutableimagemetadata_retained(
-  p : CGMutableImageMetadata,
-) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]? {
+pub fn adopt_cgmutableimagemetadata_retained(p : CGMutableImageMetadata) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgmutableimagemetadata(
-  p : CGMutableImageMetadata,
-) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]? {
+pub fn retain_cgmutableimagemetadata(p : CGMutableImageMetadata) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGMutableImageMetadata with fn equal(self, other) {
+pub impl Eq for CGMutableImageMetadata with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend CGMutableImageMetadata with Eq::{equal, not_equal}
+

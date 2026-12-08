@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -30,15 +27,11 @@ pub fn adopt_nsmodalsession(p : NSModalSession) -> NSModalSession? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_nsmodalsession_to_ptr(
-  p : NSModalSession,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_nsmodalsession_to_ptr(p : NSModalSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_nsmodalsession_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> NSModalSession = "objc2_assume_object"
+extern "C" fn objc2_nsmodalsession_from_ptr(p : @Objc2Runtime.Ptr) -> NSModalSession = "objc2_assume_object"
 
 ///|
 pub fn NSModalSession::as_ptr(self : NSModalSession) -> @Objc2Runtime.Ptr {
@@ -51,9 +44,10 @@ pub fn NSModalSession::from_ptr(p : @Objc2Runtime.Ptr) -> NSModalSession {
 }
 
 ///|
-pub impl Eq for NSModalSession with fn equal(self, other) {
+pub impl Eq for NSModalSession with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend NSModalSession with Eq::{equal, not_equal}
+

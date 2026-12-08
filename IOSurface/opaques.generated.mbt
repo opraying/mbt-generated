@@ -46,9 +46,7 @@ extern "C" fn objc2_iosurface_to_cftype(p : IOSurface) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iosurface_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOSurface = "objc2_assume_object"
+extern "C" fn objc2_iosurface_from_cftype(p : @Objc2Runtime.CFType) -> IOSurface = "objc2_assume_object"
 
 ///|
 pub fn IOSurface::as_cftype(self : IOSurface) -> @Objc2Runtime.CFType {
@@ -71,19 +69,17 @@ pub fn IOSurface::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOSurface? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOSurface with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for IOSurface with as_cftype(self) {
   objc2_iosurface_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOSurface with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for IOSurface with from_cftype(cf) {
   objc2_iosurface_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iosurface_retained(
-  p : IOSurface,
-) -> @Objc2Runtime.CFRetained[IOSurface]? {
+pub fn adopt_iosurface_retained(p : IOSurface) -> @Objc2Runtime.CFRetained[IOSurface]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -93,9 +89,10 @@ pub fn retain_iosurface(p : IOSurface) -> @Objc2Runtime.CFRetained[IOSurface]? {
 }
 
 ///|
-pub impl Eq for IOSurface with fn equal(self, other) {
+pub impl Eq for IOSurface with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend IOSurface with Eq::{equal, not_equal}
+

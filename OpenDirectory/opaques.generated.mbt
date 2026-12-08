@@ -46,9 +46,7 @@ extern "C" fn objc2_odnoderef_to_cftype(p : ODNodeRef) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odnoderef_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> ODNodeRef = "objc2_assume_object"
+extern "C" fn objc2_odnoderef_from_cftype(p : @Objc2Runtime.CFType) -> ODNodeRef = "objc2_assume_object"
 
 ///|
 pub fn ODNodeRef::as_cftype(self : ODNodeRef) -> @Objc2Runtime.CFType {
@@ -71,19 +69,17 @@ pub fn ODNodeRef::try_from_cftype(cf : @Objc2Runtime.CFType) -> ODNodeRef? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODNodeRef with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for ODNodeRef with as_cftype(self) {
   objc2_odnoderef_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODNodeRef with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for ODNodeRef with from_cftype(cf) {
   objc2_odnoderef_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_odnoderef_retained(
-  p : ODNodeRef,
-) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
+pub fn adopt_odnoderef_retained(p : ODNodeRef) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -93,7 +89,7 @@ pub fn retain_odnoderef(p : ODNodeRef) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
 }
 
 ///|
-pub impl Eq for ODNodeRef with fn equal(self, other) {
+pub impl Eq for ODNodeRef with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -140,15 +136,11 @@ pub fn ODQueryRef::from_ptr(p : @Objc2Runtime.Ptr) -> ODQueryRef {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odqueryref_to_cftype(
-  p : ODQueryRef,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_odqueryref_to_cftype(p : ODQueryRef) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odqueryref_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> ODQueryRef = "objc2_assume_object"
+extern "C" fn objc2_odqueryref_from_cftype(p : @Objc2Runtime.CFType) -> ODQueryRef = "objc2_assume_object"
 
 ///|
 pub fn ODQueryRef::as_cftype(self : ODQueryRef) -> @Objc2Runtime.CFType {
@@ -171,31 +163,27 @@ pub fn ODQueryRef::try_from_cftype(cf : @Objc2Runtime.CFType) -> ODQueryRef? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODQueryRef with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for ODQueryRef with as_cftype(self) {
   objc2_odqueryref_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODQueryRef with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for ODQueryRef with from_cftype(cf) {
   objc2_odqueryref_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_odqueryref_retained(
-  p : ODQueryRef,
-) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
+pub fn adopt_odqueryref_retained(p : ODQueryRef) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_odqueryref(
-  p : ODQueryRef,
-) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
+pub fn retain_odqueryref(p : ODQueryRef) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for ODQueryRef with fn equal(self, other) {
+pub impl Eq for ODQueryRef with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -242,15 +230,11 @@ pub fn ODRecordRef::from_ptr(p : @Objc2Runtime.Ptr) -> ODRecordRef {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odrecordref_to_cftype(
-  p : ODRecordRef,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_odrecordref_to_cftype(p : ODRecordRef) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odrecordref_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> ODRecordRef = "objc2_assume_object"
+extern "C" fn objc2_odrecordref_from_cftype(p : @Objc2Runtime.CFType) -> ODRecordRef = "objc2_assume_object"
 
 ///|
 pub fn ODRecordRef::as_cftype(self : ODRecordRef) -> @Objc2Runtime.CFType {
@@ -273,31 +257,27 @@ pub fn ODRecordRef::try_from_cftype(cf : @Objc2Runtime.CFType) -> ODRecordRef? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODRecordRef with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for ODRecordRef with as_cftype(self) {
   objc2_odrecordref_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODRecordRef with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for ODRecordRef with from_cftype(cf) {
   objc2_odrecordref_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_odrecordref_retained(
-  p : ODRecordRef,
-) -> @Objc2Runtime.CFRetained[ODRecordRef]? {
+pub fn adopt_odrecordref_retained(p : ODRecordRef) -> @Objc2Runtime.CFRetained[ODRecordRef]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_odrecordref(
-  p : ODRecordRef,
-) -> @Objc2Runtime.CFRetained[ODRecordRef]? {
+pub fn retain_odrecordref(p : ODRecordRef) -> @Objc2Runtime.CFRetained[ODRecordRef]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for ODRecordRef with fn equal(self, other) {
+pub impl Eq for ODRecordRef with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -330,9 +310,7 @@ extern "C" fn objc2_odcontextref_to_ptr(p : ODContextRef) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odcontextref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ODContextRef = "objc2_assume_object"
+extern "C" fn objc2_odcontextref_from_ptr(p : @Objc2Runtime.Ptr) -> ODContextRef = "objc2_assume_object"
 
 ///|
 pub fn ODContextRef::as_ptr(self : ODContextRef) -> @Objc2Runtime.Ptr {
@@ -346,15 +324,11 @@ pub fn ODContextRef::from_ptr(p : @Objc2Runtime.Ptr) -> ODContextRef {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odcontextref_to_cftype(
-  p : ODContextRef,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_odcontextref_to_cftype(p : ODContextRef) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odcontextref_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> ODContextRef = "objc2_assume_object"
+extern "C" fn objc2_odcontextref_from_cftype(p : @Objc2Runtime.CFType) -> ODContextRef = "objc2_assume_object"
 
 ///|
 pub fn ODContextRef::as_cftype(self : ODContextRef) -> @Objc2Runtime.CFType {
@@ -368,9 +342,7 @@ pub fn ODContextRef::from_cftype(cf : @Objc2Runtime.CFType) -> ODContextRef {
 
 ///|
 /// `Some` when `cf` really is a ODContextRef (`ODContextGetTypeID`).
-pub fn ODContextRef::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> ODContextRef? {
+pub fn ODContextRef::try_from_cftype(cf : @Objc2Runtime.CFType) -> ODContextRef? {
   if @Objc2Runtime.cf_is_type(cf, b"ODContextGetTypeID") {
     Some(objc2_odcontextref_from_cftype(cf))
   } else {
@@ -379,31 +351,27 @@ pub fn ODContextRef::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODContextRef with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for ODContextRef with as_cftype(self) {
   objc2_odcontextref_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODContextRef with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for ODContextRef with from_cftype(cf) {
   objc2_odcontextref_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_odcontextref_retained(
-  p : ODContextRef,
-) -> @Objc2Runtime.CFRetained[ODContextRef]? {
+pub fn adopt_odcontextref_retained(p : ODContextRef) -> @Objc2Runtime.CFRetained[ODContextRef]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_odcontextref(
-  p : ODContextRef,
-) -> @Objc2Runtime.CFRetained[ODContextRef]? {
+pub fn retain_odcontextref(p : ODContextRef) -> @Objc2Runtime.CFRetained[ODContextRef]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for ODContextRef with fn equal(self, other) {
+pub impl Eq for ODContextRef with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -436,9 +404,7 @@ extern "C" fn objc2_odsessionref_to_ptr(p : ODSessionRef) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odsessionref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ODSessionRef = "objc2_assume_object"
+extern "C" fn objc2_odsessionref_from_ptr(p : @Objc2Runtime.Ptr) -> ODSessionRef = "objc2_assume_object"
 
 ///|
 pub fn ODSessionRef::as_ptr(self : ODSessionRef) -> @Objc2Runtime.Ptr {
@@ -452,15 +418,11 @@ pub fn ODSessionRef::from_ptr(p : @Objc2Runtime.Ptr) -> ODSessionRef {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odsessionref_to_cftype(
-  p : ODSessionRef,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_odsessionref_to_cftype(p : ODSessionRef) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_odsessionref_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> ODSessionRef = "objc2_assume_object"
+extern "C" fn objc2_odsessionref_from_cftype(p : @Objc2Runtime.CFType) -> ODSessionRef = "objc2_assume_object"
 
 ///|
 pub fn ODSessionRef::as_cftype(self : ODSessionRef) -> @Objc2Runtime.CFType {
@@ -474,9 +436,7 @@ pub fn ODSessionRef::from_cftype(cf : @Objc2Runtime.CFType) -> ODSessionRef {
 
 ///|
 /// `Some` when `cf` really is a ODSessionRef (`ODSessionGetTypeID`).
-pub fn ODSessionRef::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> ODSessionRef? {
+pub fn ODSessionRef::try_from_cftype(cf : @Objc2Runtime.CFType) -> ODSessionRef? {
   if @Objc2Runtime.cf_is_type(cf, b"ODSessionGetTypeID") {
     Some(objc2_odsessionref_from_cftype(cf))
   } else {
@@ -485,33 +445,30 @@ pub fn ODSessionRef::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODSessionRef with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for ODSessionRef with as_cftype(self) {
   objc2_odsessionref_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for ODSessionRef with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for ODSessionRef with from_cftype(cf) {
   objc2_odsessionref_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_odsessionref_retained(
-  p : ODSessionRef,
-) -> @Objc2Runtime.CFRetained[ODSessionRef]? {
+pub fn adopt_odsessionref_retained(p : ODSessionRef) -> @Objc2Runtime.CFRetained[ODSessionRef]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_odsessionref(
-  p : ODSessionRef,
-) -> @Objc2Runtime.CFRetained[ODSessionRef]? {
+pub fn retain_odsessionref(p : ODSessionRef) -> @Objc2Runtime.CFRetained[ODSessionRef]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for ODSessionRef with fn equal(self, other) {
+pub impl Eq for ODSessionRef with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend ODSessionRef with Eq::{equal, not_equal}
+
