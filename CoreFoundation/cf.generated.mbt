@@ -8667,19 +8667,19 @@ pub fn[S : AsCFString] cf_notification_center_add_observer(
 extern "C" fn objc2_cfp_cf_notification_center_remove_observer(
   center : CFNotificationCenter,
   observer : @Objc2Runtime.Ptr,
-  name : CFType,
+  name : CFString,
   object : @Objc2Runtime.Ptr,
 ) -> Unit = "CFNotificationCenterRemoveObserver"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnotificationcenterremoveobserver(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_notification_center_remove_observer(
+pub fn[S : AsCFString] cf_notification_center_remove_observer(
   center : CFNotificationCenter,
   observer : @Objc2Runtime.Ptr,
   name : S,
   object : @Objc2Runtime.Ptr,
 ) -> Unit {
-  let name = name.as_cftype()
+  let name = name.as_cfstring()
   objc2_cfp_cf_notification_center_remove_observer(
     center, observer, name, object,
   )
@@ -8697,7 +8697,7 @@ pub extern "C" fn cf_notification_center_remove_every_observer(
 #borrow(center, name, object, user_info)
 extern "C" fn objc2_cfp_cf_notification_center_post_notification(
   center : CFNotificationCenter,
-  name : CFType,
+  name : CFString,
   object : @Objc2Runtime.Ptr,
   user_info : CFDictionary,
   deliver_immediately : Bool,
@@ -8705,14 +8705,14 @@ extern "C" fn objc2_cfp_cf_notification_center_post_notification(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnotificationcenterpostnotification(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_notification_center_post_notification(
+pub fn[S : AsCFString, S2 : AsCFDictionary] cf_notification_center_post_notification(
   center : CFNotificationCenter,
   name : S,
   object : @Objc2Runtime.Ptr,
   user_info : S2,
   deliver_immediately : Bool,
 ) -> Unit {
-  let name = name.as_cftype()
+  let name = name.as_cfstring()
   let user_info = user_info.as_cfdictionary()
   objc2_cfp_cf_notification_center_post_notification(
     center, name, object, user_info, deliver_immediately,
@@ -8723,7 +8723,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_notification_center_p
 #borrow(center, name, object, user_info)
 extern "C" fn objc2_ffi_cf_notification_center_post_notification_with_options(
   center : CFNotificationCenter,
-  name : CFType,
+  name : CFString,
   object : @Objc2Runtime.Ptr,
   user_info : CFDictionary,
   options : Int64,
@@ -8731,14 +8731,14 @@ extern "C" fn objc2_ffi_cf_notification_center_post_notification_with_options(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnotificationcenterpostnotificationwithoptions(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_notification_center_post_notification_with_options(
+pub fn[S : AsCFString, S2 : AsCFDictionary] cf_notification_center_post_notification_with_options(
   center : CFNotificationCenter,
   name : S,
   object : @Objc2Runtime.Ptr,
   user_info : S2,
   options : UInt64,
 ) -> Unit {
-  let name = name.as_cftype()
+  let name = name.as_cfstring()
   let user_info = user_info.as_cfdictionary()
   objc2_ffi_cf_notification_center_post_notification_with_options(
     center,
@@ -8840,14 +8840,14 @@ pub fn cf_locale_copy_preferred_languages() -> @Objc2Runtime.CFRetained[CFArray]
 extern "C" fn objc2_ffi_cf_locale_create_canonical_language_identifier_from_string(
   allocator : CFAllocator,
   locale_identifier : CFString,
-) -> CFType = "CFLocaleCreateCanonicalLanguageIdentifierFromString"
+) -> CFString = "CFLocaleCreateCanonicalLanguageIdentifierFromString"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatecanonicallanguageidentifierfromstring(_:_:)
 pub fn[S : AsCFString] cf_locale_create_canonical_language_identifier_from_string(
   allocator? : CFAllocator,
   locale_identifier : S,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+) -> @Objc2Runtime.CFRetained[CFString]? {
   let locale_identifier = locale_identifier.as_cfstring()
   let objc2_allocator_raw = match allocator {
     Some(v) => v
@@ -8865,14 +8865,14 @@ pub fn[S : AsCFString] cf_locale_create_canonical_language_identifier_from_strin
 extern "C" fn objc2_ffi_cf_locale_create_canonical_locale_identifier_from_string(
   allocator : CFAllocator,
   locale_identifier : CFString,
-) -> CFType = "CFLocaleCreateCanonicalLocaleIdentifierFromString"
+) -> CFString = "CFLocaleCreateCanonicalLocaleIdentifierFromString"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatecanonicallocaleidentifierfromstring(_:_:)
 pub fn[S : AsCFString] cf_locale_create_canonical_locale_identifier_from_string(
   allocator? : CFAllocator,
   locale_identifier : S,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+) -> @Objc2Runtime.CFRetained[CFString]? {
   let locale_identifier = locale_identifier.as_cfstring()
   let objc2_allocator_raw = match allocator {
     Some(v) => v
@@ -8891,7 +8891,7 @@ extern "C" fn objc2_ffi_cf_locale_create_canonical_locale_identifier_from_script
   allocator : CFAllocator,
   lcode : Int32,
   rcode : Int32,
-) -> CFType = "CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes"
+) -> CFString = "CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatecanonicallocaleidentifierfromscriptmanagercodes(_:_:_:)
@@ -8899,7 +8899,7 @@ pub fn cf_locale_create_canonical_locale_identifier_from_script_manager_codes(
   allocator? : CFAllocator,
   lcode : Int32,
   rcode : Int32,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+) -> @Objc2Runtime.CFRetained[CFString]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => null_cfallocator()
@@ -8916,14 +8916,14 @@ pub fn cf_locale_create_canonical_locale_identifier_from_script_manager_codes(
 extern "C" fn objc2_ffi_cf_locale_create_locale_identifier_from_windows_locale_code(
   allocator : CFAllocator,
   lcid : Int32,
-) -> CFType = "CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode"
+) -> CFString = "CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatelocaleidentifierfromwindowslocalecode(_:_:)
 pub fn cf_locale_create_locale_identifier_from_windows_locale_code(
   allocator? : CFAllocator,
   lcid : UInt32,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+) -> @Objc2Runtime.CFRetained[CFString]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => null_cfallocator()
@@ -8939,15 +8939,15 @@ pub fn cf_locale_create_locale_identifier_from_windows_locale_code(
 ///|
 #borrow(locale_identifier)
 extern "C" fn objc2_ffi_cf_locale_get_windows_locale_code_from_locale_identifier(
-  locale_identifier : CFType,
+  locale_identifier : CFString,
 ) -> Int32 = "CFLocaleGetWindowsLocaleCodeFromLocaleIdentifier"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalegetwindowslocalecodefromlocaleidentifier(_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_get_windows_locale_code_from_locale_identifier(
+pub fn[S : AsCFString] cf_locale_get_windows_locale_code_from_locale_identifier(
   locale_identifier : S,
 ) -> UInt32 {
-  let locale_identifier = locale_identifier.as_cftype()
+  let locale_identifier = locale_identifier.as_cfstring()
   objc2_ffi_cf_locale_get_windows_locale_code_from_locale_identifier(
     locale_identifier,
   ).reinterpret_as_uint()
@@ -8993,16 +8993,16 @@ pub fn[S : AsCFString] cf_locale_get_language_line_direction(
 #borrow(allocator, locale_id)
 extern "C" fn objc2_ffi_cf_locale_create_components_from_locale_identifier(
   allocator : CFAllocator,
-  locale_id : CFType,
+  locale_id : CFString,
 ) -> CFDictionary = "CFLocaleCreateComponentsFromLocaleIdentifier"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatecomponentsfromlocaleidentifier(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_components_from_locale_identifier(
+pub fn[S : AsCFString] cf_locale_create_components_from_locale_identifier(
   allocator? : CFAllocator,
   locale_id : S,
 ) -> @Objc2Runtime.CFRetained[CFDictionary]? {
-  let locale_id = locale_id.as_cftype()
+  let locale_id = locale_id.as_cfstring()
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => null_cfallocator()
@@ -9019,14 +9019,14 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_components_from_locale_ident
 extern "C" fn objc2_ffi_cf_locale_create_locale_identifier_from_components(
   allocator : CFAllocator,
   dictionary : CFDictionary,
-) -> CFType = "CFLocaleCreateLocaleIdentifierFromComponents"
+) -> CFString = "CFLocaleCreateLocaleIdentifierFromComponents"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatelocaleidentifierfromcomponents(_:_:)
 pub fn[S : AsCFDictionary] cf_locale_create_locale_identifier_from_components(
   allocator? : CFAllocator,
   dictionary : S,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+) -> @Objc2Runtime.CFRetained[CFString]? {
   let dictionary = dictionary.as_cfdictionary()
   let objc2_allocator_raw = match allocator {
     Some(v) => v
@@ -9043,16 +9043,16 @@ pub fn[S : AsCFDictionary] cf_locale_create_locale_identifier_from_components(
 #borrow(allocator, locale_identifier)
 extern "C" fn objc2_ffi_cf_locale_create(
   allocator : CFAllocator,
-  locale_identifier : CFType,
+  locale_identifier : CFString,
 ) -> CFLocale = "CFLocaleCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create(
+pub fn[S : AsCFString] cf_locale_create(
   allocator? : CFAllocator,
   locale_identifier : S,
 ) -> @Objc2Runtime.CFRetained[CFLocale]? {
-  let locale_identifier = locale_identifier.as_cftype()
+  let locale_identifier = locale_identifier.as_cfstring()
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => null_cfallocator()
@@ -9087,22 +9087,22 @@ pub fn cf_locale_create_copy(
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalegetidentifier(_:)
 #borrow(locale)
-pub extern "C" fn cf_locale_get_identifier(locale : CFLocale) -> CFType = "CFLocaleGetIdentifier"
+pub extern "C" fn cf_locale_get_identifier(locale : CFLocale) -> CFString = "CFLocaleGetIdentifier"
 
 ///|
 #borrow(locale, key)
 extern "C" fn objc2_cfp_cf_locale_get_value(
   locale : CFLocale,
-  key : CFType,
+  key : CFString,
 ) -> CFType = "CFLocaleGetValue"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalegetvalue(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_get_value(
+pub fn[S : AsCFString] cf_locale_get_value(
   locale : CFLocale,
   key : S,
 ) -> CFType {
-  let key = key.as_cftype()
+  let key = key.as_cfstring()
   objc2_cfp_cf_locale_get_value(locale, key)
 }
 
@@ -9110,18 +9110,18 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_locale_get_value(
 #borrow(display_locale, key, value)
 extern "C" fn objc2_ffi_cf_locale_copy_display_name_for_property_value(
   display_locale : CFLocale,
-  key : CFType,
+  key : CFString,
   value : CFString,
 ) -> CFString = "CFLocaleCopyDisplayNameForPropertyValue"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecopydisplaynameforpropertyvalue(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_locale_copy_display_name_for_property_value(
+pub fn[S : AsCFString, S2 : AsCFString] cf_locale_copy_display_name_for_property_value(
   display_locale : CFLocale,
   key : S,
   value : S2,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let key = key.as_cftype()
+  let key = key.as_cfstring()
   let value = value.as_cfstring()
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_locale_copy_display_name_for_property_value(
@@ -10349,7 +10349,7 @@ pub fn cf_error_get_type_id() -> UInt64 {
 #borrow(allocator, domain, user_info)
 extern "C" fn objc2_ffi_cf_error_create(
   allocator : CFAllocator,
-  domain : CFType,
+  domain : CFString,
   code : Int64,
   user_info : CFDictionary,
 ) -> CFError = "CFErrorCreate"
@@ -10368,13 +10368,13 @@ extern "C" fn objc2_ffi_cf_error_create(
 /// Returns: A reference to the new CFError.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cferrorcreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_error_create(
+pub fn[S : AsCFString, S2 : AsCFDictionary] cf_error_create(
   allocator? : CFAllocator,
   domain : S,
   code : Int64,
   user_info : S2,
 ) -> @Objc2Runtime.CFRetained[CFError]? {
-  let domain = domain.as_cftype()
+  let domain = domain.as_cfstring()
   let user_info = user_info.as_cfdictionary()
   let objc2_allocator_raw = match allocator {
     Some(v) => v
@@ -10389,7 +10389,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_error_create(
 #borrow(allocator, domain, user_info_keys, user_info_values)
 extern "C" fn objc2_ffi_cf_error_create_with_user_info_keys_and_values(
   allocator : CFAllocator,
-  domain : CFType,
+  domain : CFString,
   code : Int64,
   user_info_keys : @Objc2Runtime.Ptr,
   user_info_values : @Objc2Runtime.Ptr,
@@ -10411,7 +10411,7 @@ extern "C" fn objc2_ffi_cf_error_create_with_user_info_keys_and_values(
 /// Returns: A reference to the new CFError. numUserInfoValues CF types are gathered from each of userInfoKeys and userInfoValues to create the userInfo dictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cferrorcreatewithuserinfokeysandvalues(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_error_create_with_user_info_keys_and_values(
+pub fn[S : AsCFString] cf_error_create_with_user_info_keys_and_values(
   allocator? : CFAllocator,
   domain : S,
   code : Int64,
@@ -10419,7 +10419,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_error_create_with_user_info_keys_and_value
   user_info_values : @Objc2Runtime.Ptr,
   num_user_info_values : Int64,
 ) -> @Objc2Runtime.CFRetained[CFError]? {
-  let domain = domain.as_cftype()
+  let domain = domain.as_cfstring()
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => null_cfallocator()
@@ -10441,7 +10441,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_error_create_with_user_info_keys_and_value
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cferrorgetdomain(_:)
 #borrow(err)
-pub extern "C" fn cf_error_get_domain(err : CFError) -> CFType = "CFErrorGetDomain"
+pub extern "C" fn cf_error_get_domain(err : CFError) -> CFString = "CFErrorGetDomain"
 
 ///|
 /// Returns the error code the CFError was created with.
@@ -12738,18 +12738,18 @@ pub fn cf_calendar_copy_current() -> @Objc2Runtime.CFRetained[CFCalendar]? {
 #borrow(allocator, identifier)
 extern "C" fn objc2_ffi_cf_calendar_create_with_identifier(
   allocator : CFAllocator,
-  identifier : CFType,
+  identifier : CFString,
 ) -> CFCalendar = "CFCalendarCreateWithIdentifier"
 
 ///|
 /// Creates a calendar.  The identifiers are the `kCF*Calendar` constants in CFLocale.h.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendarcreatewithidentifier(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_calendar_create_with_identifier(
+pub fn[S : AsCFString] cf_calendar_create_with_identifier(
   allocator? : CFAllocator,
   identifier : S,
 ) -> @Objc2Runtime.CFRetained[CFCalendar]? {
-  let identifier = identifier.as_cftype()
+  let identifier = identifier.as_cfstring()
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => null_cfallocator()
@@ -12766,7 +12766,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_calendar_create_with_identifier(
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendargetidentifier(_:)
 #borrow(calendar)
-pub extern "C" fn cf_calendar_get_identifier(calendar : CFCalendar) -> CFType = "CFCalendarGetIdentifier"
+pub extern "C" fn cf_calendar_get_identifier(calendar : CFCalendar) -> CFString = "CFCalendarGetIdentifier"
 
 ///|
 #borrow(calendar)
@@ -13258,16 +13258,16 @@ pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] cf_date_formatter_set_proper
 #borrow(formatter, key)
 extern "C" fn objc2_ffi_cf_date_formatter_copy_property(
   formatter : CFDateFormatter,
-  key : CFType,
+  key : CFString,
 ) -> CFType = "CFDateFormatterCopyProperty"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformattercopyproperty(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_copy_property(
+pub fn[S : AsCFString] cf_date_formatter_copy_property(
   formatter : CFDateFormatter,
   key : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let key = key.as_cftype()
+  let key = key.as_cfstring()
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_date_formatter_copy_property(formatter, key),
   )
@@ -13602,18 +13602,18 @@ pub fn[S : AsCFString] cf_number_formatter_get_value_from_string(
 #borrow(formatter, key, value)
 extern "C" fn objc2_cfp_cf_number_formatter_set_property(
   formatter : CFNumberFormatter,
-  key : CFType,
+  key : CFString,
   value : CFType,
 ) -> Unit = "CFNumberFormatterSetProperty"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformattersetproperty(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_number_formatter_set_property(
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] cf_number_formatter_set_property(
   formatter : CFNumberFormatter,
   key : S,
   value : S2,
 ) -> Unit {
-  let key = key.as_cftype()
+  let key = key.as_cfstring()
   let value = value.as_cftype()
   objc2_cfp_cf_number_formatter_set_property(formatter, key, value)
 }
@@ -13622,16 +13622,16 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_number_format
 #borrow(formatter, key)
 extern "C" fn objc2_ffi_cf_number_formatter_copy_property(
   formatter : CFNumberFormatter,
-  key : CFType,
+  key : CFString,
 ) -> CFType = "CFNumberFormatterCopyProperty"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformattercopyproperty(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_copy_property(
+pub fn[S : AsCFString] cf_number_formatter_copy_property(
   formatter : CFNumberFormatter,
   key : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let key = key.as_cftype()
+  let key = key.as_cfstring()
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_number_formatter_copy_property(formatter, key),
   )
@@ -15317,13 +15317,15 @@ pub extern "C" fn cf_run_loop_get_main() -> CFRunLoop = "CFRunLoopGetMain"
 
 ///|
 #borrow(rl)
-extern "C" fn objc2_ffi_cf_run_loop_copy_current_mode(rl : CFRunLoop) -> CFType = "CFRunLoopCopyCurrentMode"
+extern "C" fn objc2_ffi_cf_run_loop_copy_current_mode(
+  rl : CFRunLoop,
+) -> CFString = "CFRunLoopCopyCurrentMode"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopcopycurrentmode(_:)
 pub fn cf_run_loop_copy_current_mode(
   rl : CFRunLoop,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+) -> @Objc2Runtime.CFRetained[CFString]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_run_loop_copy_current_mode(rl))
 }
 
@@ -15343,16 +15345,16 @@ pub fn cf_run_loop_copy_all_modes(
 #borrow(rl, mode)
 extern "C" fn objc2_cfp_cf_run_loop_add_common_mode(
   rl : CFRunLoop,
-  mode : CFType,
+  mode : CFString,
 ) -> Unit = "CFRunLoopAddCommonMode"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopaddcommonmode(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_common_mode(
+pub fn[S : AsCFString] cf_run_loop_add_common_mode(
   rl : CFRunLoop,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_add_common_mode(rl, mode)
 }
 
@@ -15360,16 +15362,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_common_mode(
 #borrow(rl, mode)
 extern "C" fn objc2_cfp_cf_run_loop_get_next_timer_fire_date(
   rl : CFRunLoop,
-  mode : CFType,
+  mode : CFString,
 ) -> Double = "CFRunLoopGetNextTimerFireDate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopgetnexttimerfiredate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_get_next_timer_fire_date(
+pub fn[S : AsCFString] cf_run_loop_get_next_timer_fire_date(
   rl : CFRunLoop,
   mode : S,
 ) -> Double {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_get_next_timer_fire_date(rl, mode)
 }
 
@@ -15380,19 +15382,19 @@ pub extern "C" fn cf_run_loop_run() -> Unit = "objc2_CFRunLoopRun"
 ///|
 #borrow(mode)
 extern "C" fn objc2_ffi_cf_run_loop_run_in_mode(
-  mode : CFType,
+  mode : CFString,
   seconds : Double,
   return_after_source_handled : Bool,
 ) -> Int32 = "objc2_CFRunLoopRunInMode"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopruninmode(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_run_in_mode(
+pub fn[S : AsCFString] cf_run_loop_run_in_mode(
   mode : S,
   seconds : Double,
   return_after_source_handled : Bool,
 ) -> CFRunLoopRunResult {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   (
     @Objc2Runtime.enum_from_i32(
       objc2_ffi_cf_run_loop_run_in_mode(
@@ -15456,17 +15458,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_perform_block_raw(
 extern "C" fn objc2_cfp_cf_run_loop_contains_source(
   rl : CFRunLoop,
   source : CFRunLoopSource,
-  mode : CFType,
+  mode : CFString,
 ) -> Bool = "CFRunLoopContainsSource"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopcontainssource(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_contains_source(
+pub fn[S : AsCFString] cf_run_loop_contains_source(
   rl : CFRunLoop,
   source : CFRunLoopSource,
   mode : S,
 ) -> Bool {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_contains_source(rl, source, mode)
 }
 
@@ -15475,17 +15477,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_contains_source(
 extern "C" fn objc2_cfp_cf_run_loop_add_source(
   rl : CFRunLoop,
   source : CFRunLoopSource,
-  mode : CFType,
+  mode : CFString,
 ) -> Unit = "CFRunLoopAddSource"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopaddsource(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_source(
+pub fn[S : AsCFString] cf_run_loop_add_source(
   rl : CFRunLoop,
   source : CFRunLoopSource,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_add_source(rl, source, mode)
 }
 
@@ -15494,17 +15496,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_source(
 extern "C" fn objc2_cfp_cf_run_loop_remove_source(
   rl : CFRunLoop,
   source : CFRunLoopSource,
-  mode : CFType,
+  mode : CFString,
 ) -> Unit = "CFRunLoopRemoveSource"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopremovesource(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_remove_source(
+pub fn[S : AsCFString] cf_run_loop_remove_source(
   rl : CFRunLoop,
   source : CFRunLoopSource,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_remove_source(rl, source, mode)
 }
 
@@ -15513,17 +15515,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_remove_source(
 extern "C" fn objc2_cfp_cf_run_loop_contains_observer(
   rl : CFRunLoop,
   observer : CFRunLoopObserver,
-  mode : CFType,
+  mode : CFString,
 ) -> Bool = "CFRunLoopContainsObserver"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopcontainsobserver(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_contains_observer(
+pub fn[S : AsCFString] cf_run_loop_contains_observer(
   rl : CFRunLoop,
   observer : CFRunLoopObserver,
   mode : S,
 ) -> Bool {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_contains_observer(rl, observer, mode)
 }
 
@@ -15532,17 +15534,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_contains_observer(
 extern "C" fn objc2_cfp_cf_run_loop_add_observer(
   rl : CFRunLoop,
   observer : CFRunLoopObserver,
-  mode : CFType,
+  mode : CFString,
 ) -> Unit = "CFRunLoopAddObserver"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopaddobserver(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_observer(
+pub fn[S : AsCFString] cf_run_loop_add_observer(
   rl : CFRunLoop,
   observer : CFRunLoopObserver,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_add_observer(rl, observer, mode)
 }
 
@@ -15551,17 +15553,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_observer(
 extern "C" fn objc2_cfp_cf_run_loop_remove_observer(
   rl : CFRunLoop,
   observer : CFRunLoopObserver,
-  mode : CFType,
+  mode : CFString,
 ) -> Unit = "CFRunLoopRemoveObserver"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopremoveobserver(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_remove_observer(
+pub fn[S : AsCFString] cf_run_loop_remove_observer(
   rl : CFRunLoop,
   observer : CFRunLoopObserver,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_remove_observer(rl, observer, mode)
 }
 
@@ -15570,17 +15572,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_remove_observer(
 extern "C" fn objc2_cfp_cf_run_loop_contains_timer(
   rl : CFRunLoop,
   timer : CFRunLoopTimer,
-  mode : CFType,
+  mode : CFString,
 ) -> Bool = "CFRunLoopContainsTimer"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopcontainstimer(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_contains_timer(
+pub fn[S : AsCFString] cf_run_loop_contains_timer(
   rl : CFRunLoop,
   timer : CFRunLoopTimer,
   mode : S,
 ) -> Bool {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_contains_timer(rl, timer, mode)
 }
 
@@ -15589,17 +15591,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_contains_timer(
 extern "C" fn objc2_cfp_cf_run_loop_add_timer(
   rl : CFRunLoop,
   timer : CFRunLoopTimer,
-  mode : CFType,
+  mode : CFString,
 ) -> Unit = "CFRunLoopAddTimer"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopaddtimer(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_timer(
+pub fn[S : AsCFString] cf_run_loop_add_timer(
   rl : CFRunLoop,
   timer : CFRunLoopTimer,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_add_timer(rl, timer, mode)
 }
 
@@ -15608,17 +15610,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_timer(
 extern "C" fn objc2_cfp_cf_run_loop_remove_timer(
   rl : CFRunLoop,
   timer : CFRunLoopTimer,
-  mode : CFType,
+  mode : CFString,
 ) -> Unit = "CFRunLoopRemoveTimer"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopremovetimer(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_remove_timer(
+pub fn[S : AsCFString] cf_run_loop_remove_timer(
   rl : CFRunLoop,
   timer : CFRunLoopTimer,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   objc2_cfp_cf_run_loop_remove_timer(rl, timer, mode)
 }
 
@@ -16935,16 +16937,16 @@ pub extern "C" fn cf_write_stream_write(
 #borrow(stream, property_name)
 extern "C" fn objc2_ffi_cf_read_stream_copy_property(
   stream : CFReadStream,
-  property_name : CFType,
+  property_name : CFString,
 ) -> CFType = "CFReadStreamCopyProperty"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfreadstreamcopyproperty(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_copy_property(
+pub fn[S : AsCFString] cf_read_stream_copy_property(
   stream : CFReadStream,
   property_name : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let property_name = property_name.as_cftype()
+  let property_name = property_name.as_cfstring()
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_read_stream_copy_property(stream, property_name),
   )
@@ -16954,16 +16956,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_copy_property(
 #borrow(stream, property_name)
 extern "C" fn objc2_ffi_cf_write_stream_copy_property(
   stream : CFWriteStream,
-  property_name : CFType,
+  property_name : CFString,
 ) -> CFType = "CFWriteStreamCopyProperty"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfwritestreamcopyproperty(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_copy_property(
+pub fn[S : AsCFString] cf_write_stream_copy_property(
   stream : CFWriteStream,
   property_name : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let property_name = property_name.as_cftype()
+  let property_name = property_name.as_cfstring()
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_write_stream_copy_property(stream, property_name),
   )
@@ -16973,18 +16975,18 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_copy_property(
 #borrow(stream, property_name, property_value)
 extern "C" fn objc2_cfp_cf_read_stream_set_property(
   stream : CFReadStream,
-  property_name : CFType,
+  property_name : CFString,
   property_value : CFType,
 ) -> Bool = "CFReadStreamSetProperty"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfreadstreamsetproperty(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_read_stream_set_property(
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] cf_read_stream_set_property(
   stream : CFReadStream,
   property_name : S,
   property_value : S2,
 ) -> Bool {
-  let property_name = property_name.as_cftype()
+  let property_name = property_name.as_cfstring()
   let property_value = property_value.as_cftype()
   objc2_cfp_cf_read_stream_set_property(stream, property_name, property_value)
 }
@@ -16993,18 +16995,18 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_read_stream_s
 #borrow(stream, property_name, property_value)
 extern "C" fn objc2_cfp_cf_write_stream_set_property(
   stream : CFWriteStream,
-  property_name : CFType,
+  property_name : CFString,
   property_value : CFType,
 ) -> Bool = "CFWriteStreamSetProperty"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfwritestreamsetproperty(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_write_stream_set_property(
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] cf_write_stream_set_property(
   stream : CFWriteStream,
   property_name : S,
   property_value : S2,
 ) -> Bool {
-  let property_name = property_name.as_cftype()
+  let property_name = property_name.as_cfstring()
   let property_value = property_value.as_cftype()
   objc2_cfp_cf_write_stream_set_property(stream, property_name, property_value)
 }
@@ -17064,17 +17066,17 @@ pub fn cf_write_stream_set_client(
 extern "C" fn objc2_cfp_cf_read_stream_schedule_with_run_loop(
   stream : CFReadStream,
   run_loop : CFRunLoop,
-  run_loop_mode : CFType,
+  run_loop_mode : CFString,
 ) -> Unit = "CFReadStreamScheduleWithRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfreadstreamschedulewithrunloop(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_schedule_with_run_loop(
+pub fn[S : AsCFString] cf_read_stream_schedule_with_run_loop(
   stream : CFReadStream,
   run_loop : CFRunLoop,
   run_loop_mode : S,
 ) -> Unit {
-  let run_loop_mode = run_loop_mode.as_cftype()
+  let run_loop_mode = run_loop_mode.as_cfstring()
   objc2_cfp_cf_read_stream_schedule_with_run_loop(
     stream, run_loop, run_loop_mode,
   )
@@ -17085,17 +17087,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_schedule_with_run_loop(
 extern "C" fn objc2_cfp_cf_write_stream_schedule_with_run_loop(
   stream : CFWriteStream,
   run_loop : CFRunLoop,
-  run_loop_mode : CFType,
+  run_loop_mode : CFString,
 ) -> Unit = "CFWriteStreamScheduleWithRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfwritestreamschedulewithrunloop(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_schedule_with_run_loop(
+pub fn[S : AsCFString] cf_write_stream_schedule_with_run_loop(
   stream : CFWriteStream,
   run_loop : CFRunLoop,
   run_loop_mode : S,
 ) -> Unit {
-  let run_loop_mode = run_loop_mode.as_cftype()
+  let run_loop_mode = run_loop_mode.as_cfstring()
   objc2_cfp_cf_write_stream_schedule_with_run_loop(
     stream, run_loop, run_loop_mode,
   )
@@ -17106,17 +17108,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_schedule_with_run_loop(
 extern "C" fn objc2_cfp_cf_read_stream_unschedule_from_run_loop(
   stream : CFReadStream,
   run_loop : CFRunLoop,
-  run_loop_mode : CFType,
+  run_loop_mode : CFString,
 ) -> Unit = "CFReadStreamUnscheduleFromRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfreadstreamunschedulefromrunloop(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_unschedule_from_run_loop(
+pub fn[S : AsCFString] cf_read_stream_unschedule_from_run_loop(
   stream : CFReadStream,
   run_loop : CFRunLoop,
   run_loop_mode : S,
 ) -> Unit {
-  let run_loop_mode = run_loop_mode.as_cftype()
+  let run_loop_mode = run_loop_mode.as_cfstring()
   objc2_cfp_cf_read_stream_unschedule_from_run_loop(
     stream, run_loop, run_loop_mode,
   )
@@ -17127,17 +17129,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_unschedule_from_run_loop(
 extern "C" fn objc2_cfp_cf_write_stream_unschedule_from_run_loop(
   stream : CFWriteStream,
   run_loop : CFRunLoop,
-  run_loop_mode : CFType,
+  run_loop_mode : CFString,
 ) -> Unit = "CFWriteStreamUnscheduleFromRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfwritestreamunschedulefromrunloop(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_unschedule_from_run_loop(
+pub fn[S : AsCFString] cf_write_stream_unschedule_from_run_loop(
   stream : CFWriteStream,
   run_loop : CFRunLoop,
   run_loop_mode : S,
 ) -> Unit {
-  let run_loop_mode = run_loop_mode.as_cftype()
+  let run_loop_mode = run_loop_mode.as_cfstring()
   objc2_cfp_cf_write_stream_unschedule_from_run_loop(
     stream, run_loop, run_loop_mode,
   )
@@ -22673,308 +22675,412 @@ pub fn k_cf_allocator_use_context() -> CFAllocator? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnotificationname/cflocalecurrentlocaledidchange
-pub fn k_cf_locale_current_locale_did_change_notification() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleCurrentLocaleDidChangeNotification"),
+pub fn k_cf_locale_current_locale_did_change_notification() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleCurrentLocaleDidChangeNotification").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/identifier
-pub fn k_cf_locale_identifier() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFLocaleIdentifier"))
+pub fn k_cf_locale_identifier() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFLocaleIdentifier").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/languagecode
-pub fn k_cf_locale_language_code() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFLocaleLanguageCode"))
+pub fn k_cf_locale_language_code() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleLanguageCode").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/countrycode
-pub fn k_cf_locale_country_code() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFLocaleCountryCode"))
+pub fn k_cf_locale_country_code() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleCountryCode").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/scriptcode
-pub fn k_cf_locale_script_code() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFLocaleScriptCode"))
+pub fn k_cf_locale_script_code() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFLocaleScriptCode").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/variantcode
-pub fn k_cf_locale_variant_code() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFLocaleVariantCode"))
+pub fn k_cf_locale_variant_code() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleVariantCode").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/exemplarcharacterset
-pub fn k_cf_locale_exemplar_character_set() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleExemplarCharacterSet"),
+pub fn k_cf_locale_exemplar_character_set() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleExemplarCharacterSet").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/calendaridentifier
-pub fn k_cf_locale_calendar_identifier() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleCalendarIdentifier"),
+pub fn k_cf_locale_calendar_identifier() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleCalendarIdentifier").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/calendar
-pub fn k_cf_locale_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFLocaleCalendar"))
+pub fn k_cf_locale_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFLocaleCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/collationidentifier
-pub fn k_cf_locale_collation_identifier() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleCollationIdentifier"),
+pub fn k_cf_locale_collation_identifier() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleCollationIdentifier").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/usesmetricsystem
-pub fn k_cf_locale_uses_metric_system() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleUsesMetricSystem"),
+pub fn k_cf_locale_uses_metric_system() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleUsesMetricSystem").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/measurementsystem
-pub fn k_cf_locale_measurement_system() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleMeasurementSystem"),
+pub fn k_cf_locale_measurement_system() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleMeasurementSystem").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/decimalseparator
-pub fn k_cf_locale_decimal_separator() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleDecimalSeparator"),
+pub fn k_cf_locale_decimal_separator() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleDecimalSeparator").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/groupingseparator
-pub fn k_cf_locale_grouping_separator() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleGroupingSeparator"),
+pub fn k_cf_locale_grouping_separator() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleGroupingSeparator").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/currencysymbol
-pub fn k_cf_locale_currency_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleCurrencySymbol"),
+pub fn k_cf_locale_currency_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleCurrencySymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/currencycode
-pub fn k_cf_locale_currency_code() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFLocaleCurrencyCode"))
+pub fn k_cf_locale_currency_code() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleCurrencyCode").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/collatoridentifier
-pub fn k_cf_locale_collator_identifier() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleCollatorIdentifier"),
+pub fn k_cf_locale_collator_identifier() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleCollatorIdentifier").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/quotationbegindelimiterkey
-pub fn k_cf_locale_quotation_begin_delimiter_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleQuotationBeginDelimiterKey"),
+pub fn k_cf_locale_quotation_begin_delimiter_key() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleQuotationBeginDelimiterKey").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/quotationenddelimiterkey
-pub fn k_cf_locale_quotation_end_delimiter_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleQuotationEndDelimiterKey"),
+pub fn k_cf_locale_quotation_end_delimiter_key() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleQuotationEndDelimiterKey").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/alternatequotationbegindelimiterkey
-pub fn k_cf_locale_alternate_quotation_begin_delimiter_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleAlternateQuotationBeginDelimiterKey"),
+pub fn k_cf_locale_alternate_quotation_begin_delimiter_key() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleAlternateQuotationBeginDelimiterKey").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalekey/alternatequotationenddelimiterkey
-pub fn k_cf_locale_alternate_quotation_end_delimiter_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFLocaleAlternateQuotationEndDelimiterKey"),
+pub fn k_cf_locale_alternate_quotation_end_delimiter_key() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFLocaleAlternateQuotationEndDelimiterKey").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/gregoriancalendar
-pub fn k_cf_gregorian_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFGregorianCalendar"))
+pub fn k_cf_gregorian_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFGregorianCalendar").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/buddhistcalendar
-pub fn k_cf_buddhist_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFBuddhistCalendar"))
+pub fn k_cf_buddhist_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFBuddhistCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/chinesecalendar
-pub fn k_cf_chinese_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFChineseCalendar"))
+pub fn k_cf_chinese_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFChineseCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/hebrewcalendar
-pub fn k_cf_hebrew_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFHebrewCalendar"))
+pub fn k_cf_hebrew_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFHebrewCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/islamiccalendar
-pub fn k_cf_islamic_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFIslamicCalendar"))
+pub fn k_cf_islamic_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFIslamicCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/islamiccivilcalendar
-pub fn k_cf_islamic_civil_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFIslamicCivilCalendar"),
+pub fn k_cf_islamic_civil_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFIslamicCivilCalendar").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/japanesecalendar
-pub fn k_cf_japanese_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFJapaneseCalendar"))
+pub fn k_cf_japanese_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFJapaneseCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/republicofchinacalendar
-pub fn k_cf_republic_of_china_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFRepublicOfChinaCalendar"),
+pub fn k_cf_republic_of_china_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFRepublicOfChinaCalendar").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/persiancalendar
-pub fn k_cf_persian_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFPersianCalendar"))
+pub fn k_cf_persian_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFPersianCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/indiancalendar
-pub fn k_cf_indian_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFIndianCalendar"))
+pub fn k_cf_indian_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFIndianCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/cfiso8601calendar
-pub fn k_cfiso8601_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFISO8601Calendar"))
+pub fn k_cfiso8601_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFISO8601Calendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/islamictabularcalendar
-pub fn k_cf_islamic_tabular_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFIslamicTabularCalendar"),
+pub fn k_cf_islamic_tabular_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFIslamicTabularCalendar").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/islamicummalquracalendar
-pub fn k_cf_islamic_umm_al_qura_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFIslamicUmmAlQuraCalendar"),
+pub fn k_cf_islamic_umm_al_qura_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFIslamicUmmAlQuraCalendar").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/banglacalendar
-pub fn k_cf_bangla_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFBanglaCalendar"))
+pub fn k_cf_bangla_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFBanglaCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/gujaraticalendar
-pub fn k_cf_gujarati_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFGujaratiCalendar"))
+pub fn k_cf_gujarati_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFGujaratiCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/kannadacalendar
-pub fn k_cf_kannada_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFKannadaCalendar"))
+pub fn k_cf_kannada_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFKannadaCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/malayalamcalendar
-pub fn k_cf_malayalam_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFMalayalamCalendar"))
+pub fn k_cf_malayalam_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFMalayalamCalendar").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/marathicalendar
-pub fn k_cf_marathi_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFMarathiCalendar"))
+pub fn k_cf_marathi_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFMarathiCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/odiacalendar
-pub fn k_cf_odia_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFOdiaCalendar"))
+pub fn k_cf_odia_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFOdiaCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/tamilcalendar
-pub fn k_cf_tamil_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFTamilCalendar"))
+pub fn k_cf_tamil_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFTamilCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/telugucalendar
-pub fn k_cf_telugu_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFTeluguCalendar"))
+pub fn k_cf_telugu_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFTeluguCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/vikramcalendar
-pub fn k_cf_vikram_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFVikramCalendar"))
+pub fn k_cf_vikram_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFVikramCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/dangicalendar
-pub fn k_cf_dangi_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFDangiCalendar"))
+pub fn k_cf_dangi_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFDangiCalendar").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendaridentifier/vietnamesecalendar
-pub fn k_cf_vietnamese_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFVietnameseCalendar"))
+pub fn k_cf_vietnamese_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFVietnameseCalendar").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -22991,26 +23097,36 @@ pub fn k_cf_absolute_time_interval_since1904() -> Double {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcferrordomainposix
-pub fn k_cf_error_domain_posix() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFErrorDomainPOSIX"))
+pub fn k_cf_error_domain_posix() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFErrorDomainPOSIX").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcferrordomainosstatus
-pub fn k_cf_error_domain_os_status() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFErrorDomainOSStatus"))
+pub fn k_cf_error_domain_os_status() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFErrorDomainOSStatus").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcferrordomainmach
-pub fn k_cf_error_domain_mach() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFErrorDomainMach"))
+pub fn k_cf_error_domain_mach() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFErrorDomainMach").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcferrordomaincocoa
-pub fn k_cf_error_domain_cocoa() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFErrorDomainCocoa"))
+pub fn k_cf_error_domain_cocoa() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCFErrorDomainCocoa").as_ptr()),
+  )
 }
 
 ///|
@@ -23251,243 +23367,305 @@ pub fn k_cf_string_transform_strip_diacritics() -> CFString? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnotificationname/cftimezonesystemtimezonedidchange
-pub fn k_cf_time_zone_system_time_zone_did_change_notification() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFTimeZoneSystemTimeZoneDidChangeNotification"),
+pub fn k_cf_time_zone_system_time_zone_did_change_notification() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFTimeZoneSystemTimeZoneDidChangeNotification").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/islenient
-pub fn k_cf_date_formatter_is_lenient() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterIsLenient"),
+pub fn k_cf_date_formatter_is_lenient() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterIsLenient").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/timezone
-pub fn k_cf_date_formatter_time_zone() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterTimeZone"),
+pub fn k_cf_date_formatter_time_zone() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterTimeZone").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/calendarname
-pub fn k_cf_date_formatter_calendar_name() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterCalendarName"),
+pub fn k_cf_date_formatter_calendar_name() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterCalendarName").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/defaultformat
-pub fn k_cf_date_formatter_default_format() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterDefaultFormat"),
+pub fn k_cf_date_formatter_default_format() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterDefaultFormat").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/twodigitstartdate
-pub fn k_cf_date_formatter_two_digit_start_date() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterTwoDigitStartDate"),
+pub fn k_cf_date_formatter_two_digit_start_date() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterTwoDigitStartDate").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/defaultdate
-pub fn k_cf_date_formatter_default_date() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterDefaultDate"),
+pub fn k_cf_date_formatter_default_date() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterDefaultDate").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/calendar
-pub fn k_cf_date_formatter_calendar() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterCalendar"),
+pub fn k_cf_date_formatter_calendar() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterCalendar").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/erasymbols
-pub fn k_cf_date_formatter_era_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterEraSymbols"),
+pub fn k_cf_date_formatter_era_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterEraSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/monthsymbols
-pub fn k_cf_date_formatter_month_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterMonthSymbols"),
+pub fn k_cf_date_formatter_month_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterMonthSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/shortmonthsymbols
-pub fn k_cf_date_formatter_short_month_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortMonthSymbols"),
+pub fn k_cf_date_formatter_short_month_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortMonthSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/weekdaysymbols
-pub fn k_cf_date_formatter_weekday_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterWeekdaySymbols"),
+pub fn k_cf_date_formatter_weekday_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterWeekdaySymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/shortweekdaysymbols
-pub fn k_cf_date_formatter_short_weekday_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortWeekdaySymbols"),
+pub fn k_cf_date_formatter_short_weekday_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortWeekdaySymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/amsymbol
-pub fn k_cf_date_formatter_am_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterAMSymbol"),
+pub fn k_cf_date_formatter_am_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterAMSymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/pmsymbol
-pub fn k_cf_date_formatter_pm_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterPMSymbol"),
+pub fn k_cf_date_formatter_pm_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterPMSymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/longerasymbols
-pub fn k_cf_date_formatter_long_era_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterLongEraSymbols"),
+pub fn k_cf_date_formatter_long_era_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterLongEraSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/veryshortmonthsymbols
-pub fn k_cf_date_formatter_very_short_month_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterVeryShortMonthSymbols"),
+pub fn k_cf_date_formatter_very_short_month_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterVeryShortMonthSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/standalonemonthsymbols
-pub fn k_cf_date_formatter_standalone_month_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterStandaloneMonthSymbols"),
+pub fn k_cf_date_formatter_standalone_month_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterStandaloneMonthSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/shortstandalonemonthsymbols
-pub fn k_cf_date_formatter_short_standalone_month_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortStandaloneMonthSymbols"),
+pub fn k_cf_date_formatter_short_standalone_month_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortStandaloneMonthSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/veryshortstandalonemonthsymbols
-pub fn k_cf_date_formatter_very_short_standalone_month_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterVeryShortStandaloneMonthSymbols"),
+pub fn k_cf_date_formatter_very_short_standalone_month_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kCFDateFormatterVeryShortStandaloneMonthSymbols",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/veryshortweekdaysymbols
-pub fn k_cf_date_formatter_very_short_weekday_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterVeryShortWeekdaySymbols"),
+pub fn k_cf_date_formatter_very_short_weekday_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterVeryShortWeekdaySymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/standaloneweekdaysymbols
-pub fn k_cf_date_formatter_standalone_weekday_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterStandaloneWeekdaySymbols"),
+pub fn k_cf_date_formatter_standalone_weekday_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterStandaloneWeekdaySymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/shortstandaloneweekdaysymbols
-pub fn k_cf_date_formatter_short_standalone_weekday_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortStandaloneWeekdaySymbols"),
+pub fn k_cf_date_formatter_short_standalone_weekday_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortStandaloneWeekdaySymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/veryshortstandaloneweekdaysymbols
-pub fn k_cf_date_formatter_very_short_standalone_weekday_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kCFDateFormatterVeryShortStandaloneWeekdaySymbols",
+pub fn k_cf_date_formatter_very_short_standalone_weekday_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kCFDateFormatterVeryShortStandaloneWeekdaySymbols",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/quartersymbols
-pub fn k_cf_date_formatter_quarter_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterQuarterSymbols"),
+pub fn k_cf_date_formatter_quarter_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterQuarterSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/shortquartersymbols
-pub fn k_cf_date_formatter_short_quarter_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortQuarterSymbols"),
+pub fn k_cf_date_formatter_short_quarter_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortQuarterSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/standalonequartersymbols
-pub fn k_cf_date_formatter_standalone_quarter_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterStandaloneQuarterSymbols"),
+pub fn k_cf_date_formatter_standalone_quarter_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterStandaloneQuarterSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/shortstandalonequartersymbols
-pub fn k_cf_date_formatter_short_standalone_quarter_symbols() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortStandaloneQuarterSymbols"),
+pub fn k_cf_date_formatter_short_standalone_quarter_symbols() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterShortStandaloneQuarterSymbols").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/gregorianstartdate
-pub fn k_cf_date_formatter_gregorian_start_date() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterGregorianStartDate"),
+pub fn k_cf_date_formatter_gregorian_start_date() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterGregorianStartDate").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformatterkey/doesrelativedateformattingkey
-pub fn k_cf_date_formatter_does_relative_date_formatting_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFDateFormatterDoesRelativeDateFormattingKey"),
+pub fn k_cf_date_formatter_does_relative_date_formatting_key() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFDateFormatterDoesRelativeDateFormattingKey").as_ptr(),
+    ),
   )
 }
 
@@ -23537,313 +23715,391 @@ pub fn k_cf_number_na_n() -> CFNumber? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/currencycode
-pub fn k_cf_number_formatter_currency_code() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterCurrencyCode"),
+pub fn k_cf_number_formatter_currency_code() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterCurrencyCode").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/decimalseparator
-pub fn k_cf_number_formatter_decimal_separator() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterDecimalSeparator"),
+pub fn k_cf_number_formatter_decimal_separator() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterDecimalSeparator").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/currencydecimalseparator
-pub fn k_cf_number_formatter_currency_decimal_separator() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterCurrencyDecimalSeparator"),
+pub fn k_cf_number_formatter_currency_decimal_separator() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterCurrencyDecimalSeparator").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/alwaysshowdecimalseparator
-pub fn k_cf_number_formatter_always_show_decimal_separator() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterAlwaysShowDecimalSeparator"),
+pub fn k_cf_number_formatter_always_show_decimal_separator() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterAlwaysShowDecimalSeparator").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/groupingseparator
-pub fn k_cf_number_formatter_grouping_separator() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterGroupingSeparator"),
+pub fn k_cf_number_formatter_grouping_separator() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterGroupingSeparator").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/usegroupingseparator
-pub fn k_cf_number_formatter_use_grouping_separator() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterUseGroupingSeparator"),
+pub fn k_cf_number_formatter_use_grouping_separator() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterUseGroupingSeparator").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/percentsymbol
-pub fn k_cf_number_formatter_percent_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPercentSymbol"),
+pub fn k_cf_number_formatter_percent_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPercentSymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/zerosymbol
-pub fn k_cf_number_formatter_zero_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterZeroSymbol"),
+pub fn k_cf_number_formatter_zero_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterZeroSymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/nansymbol
-pub fn k_cf_number_formatter_na_n_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterNaNSymbol"),
+pub fn k_cf_number_formatter_na_n_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterNaNSymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/infinitysymbol
-pub fn k_cf_number_formatter_infinity_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterInfinitySymbol"),
+pub fn k_cf_number_formatter_infinity_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterInfinitySymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/minussign
-pub fn k_cf_number_formatter_minus_sign() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinusSign"),
+pub fn k_cf_number_formatter_minus_sign() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinusSign").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/plussign
-pub fn k_cf_number_formatter_plus_sign() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPlusSign"),
+pub fn k_cf_number_formatter_plus_sign() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPlusSign").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/currencysymbol
-pub fn k_cf_number_formatter_currency_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterCurrencySymbol"),
+pub fn k_cf_number_formatter_currency_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterCurrencySymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/exponentsymbol
-pub fn k_cf_number_formatter_exponent_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterExponentSymbol"),
+pub fn k_cf_number_formatter_exponent_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterExponentSymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/minintegerdigits
-pub fn k_cf_number_formatter_min_integer_digits() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinIntegerDigits"),
+pub fn k_cf_number_formatter_min_integer_digits() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinIntegerDigits").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/maxintegerdigits
-pub fn k_cf_number_formatter_max_integer_digits() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMaxIntegerDigits"),
+pub fn k_cf_number_formatter_max_integer_digits() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMaxIntegerDigits").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/minfractiondigits
-pub fn k_cf_number_formatter_min_fraction_digits() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinFractionDigits"),
+pub fn k_cf_number_formatter_min_fraction_digits() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinFractionDigits").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/maxfractiondigits
-pub fn k_cf_number_formatter_max_fraction_digits() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMaxFractionDigits"),
+pub fn k_cf_number_formatter_max_fraction_digits() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMaxFractionDigits").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/groupingsize
-pub fn k_cf_number_formatter_grouping_size() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterGroupingSize"),
+pub fn k_cf_number_formatter_grouping_size() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterGroupingSize").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/secondarygroupingsize
-pub fn k_cf_number_formatter_secondary_grouping_size() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterSecondaryGroupingSize"),
+pub fn k_cf_number_formatter_secondary_grouping_size() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterSecondaryGroupingSize").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/roundingmode
-pub fn k_cf_number_formatter_rounding_mode() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterRoundingMode"),
+pub fn k_cf_number_formatter_rounding_mode() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterRoundingMode").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/roundingincrement
-pub fn k_cf_number_formatter_rounding_increment() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterRoundingIncrement"),
+pub fn k_cf_number_formatter_rounding_increment() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterRoundingIncrement").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/formatwidth
-pub fn k_cf_number_formatter_format_width() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterFormatWidth"),
+pub fn k_cf_number_formatter_format_width() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterFormatWidth").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/paddingposition
-pub fn k_cf_number_formatter_padding_position() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPaddingPosition"),
+pub fn k_cf_number_formatter_padding_position() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPaddingPosition").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/paddingcharacter
-pub fn k_cf_number_formatter_padding_character() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPaddingCharacter"),
+pub fn k_cf_number_formatter_padding_character() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPaddingCharacter").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/defaultformat
-pub fn k_cf_number_formatter_default_format() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterDefaultFormat"),
+pub fn k_cf_number_formatter_default_format() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterDefaultFormat").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/multiplier
-pub fn k_cf_number_formatter_multiplier() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMultiplier"),
+pub fn k_cf_number_formatter_multiplier() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMultiplier").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/positiveprefix
-pub fn k_cf_number_formatter_positive_prefix() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPositivePrefix"),
+pub fn k_cf_number_formatter_positive_prefix() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPositivePrefix").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/positivesuffix
-pub fn k_cf_number_formatter_positive_suffix() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPositiveSuffix"),
+pub fn k_cf_number_formatter_positive_suffix() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPositiveSuffix").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/negativeprefix
-pub fn k_cf_number_formatter_negative_prefix() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterNegativePrefix"),
+pub fn k_cf_number_formatter_negative_prefix() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterNegativePrefix").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/negativesuffix
-pub fn k_cf_number_formatter_negative_suffix() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterNegativeSuffix"),
+pub fn k_cf_number_formatter_negative_suffix() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterNegativeSuffix").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/permillsymbol
-pub fn k_cf_number_formatter_per_mill_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPerMillSymbol"),
+pub fn k_cf_number_formatter_per_mill_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterPerMillSymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/internationalcurrencysymbol
-pub fn k_cf_number_formatter_international_currency_symbol() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterInternationalCurrencySymbol"),
+pub fn k_cf_number_formatter_international_currency_symbol() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterInternationalCurrencySymbol").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/currencygroupingseparator
-pub fn k_cf_number_formatter_currency_grouping_separator() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterCurrencyGroupingSeparator"),
+pub fn k_cf_number_formatter_currency_grouping_separator() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterCurrencyGroupingSeparator").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/islenient
-pub fn k_cf_number_formatter_is_lenient() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterIsLenient"),
+pub fn k_cf_number_formatter_is_lenient() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterIsLenient").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/usesignificantdigits
-pub fn k_cf_number_formatter_use_significant_digits() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterUseSignificantDigits"),
+pub fn k_cf_number_formatter_use_significant_digits() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterUseSignificantDigits").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/minsignificantdigits
-pub fn k_cf_number_formatter_min_significant_digits() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinSignificantDigits"),
+pub fn k_cf_number_formatter_min_significant_digits() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinSignificantDigits").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/maxsignificantdigits
-pub fn k_cf_number_formatter_max_significant_digits() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMaxSignificantDigits"),
+pub fn k_cf_number_formatter_max_significant_digits() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMaxSignificantDigits").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformatterkey/mingroupingdigits
-pub fn k_cf_number_formatter_min_grouping_digits() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinGroupingDigits"),
+pub fn k_cf_number_formatter_min_grouping_digits() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFNumberFormatterMinGroupingDigits").as_ptr(),
+    ),
   )
 }
 
@@ -25219,14 +25475,22 @@ pub fn k_cfurl_ubiquitous_item_is_sync_paused_key() -> CFString? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopmode/defaultmode
-pub fn k_cf_run_loop_default_mode() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFRunLoopDefaultMode"))
+pub fn k_cf_run_loop_default_mode() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFRunLoopDefaultMode").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopmode/commonmodes
-pub fn k_cf_run_loop_common_modes() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFRunLoopCommonModes"))
+pub fn k_cf_run_loop_common_modes() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFRunLoopCommonModes").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -25291,49 +25555,61 @@ pub fn k_cf_socket_retrieve_command() -> CFString? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreampropertykey/datawritten
-pub fn k_cf_stream_property_data_written() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFStreamPropertyDataWritten"),
+pub fn k_cf_stream_property_data_written() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyDataWritten").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreampropertykey/appendtofile
-pub fn k_cf_stream_property_append_to_file() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFStreamPropertyAppendToFile"),
+pub fn k_cf_stream_property_append_to_file() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyAppendToFile").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreampropertykey/filecurrentoffset
-pub fn k_cf_stream_property_file_current_offset() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFileCurrentOffset"),
+pub fn k_cf_stream_property_file_current_offset() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFStreamPropertyFileCurrentOffset").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreampropertykey/socketnativehandle
-pub fn k_cf_stream_property_socket_native_handle() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketNativeHandle"),
+pub fn k_cf_stream_property_socket_native_handle() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketNativeHandle").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreampropertykey/socketremotehostname
-pub fn k_cf_stream_property_socket_remote_host_name() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketRemoteHostName"),
+pub fn k_cf_stream_property_socket_remote_host_name() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketRemoteHostName").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreampropertykey/socketremoteportnumber
-pub fn k_cf_stream_property_socket_remote_port_number() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketRemotePortNumber"),
+pub fn k_cf_stream_property_socket_remote_port_number() -> CFString? {
+  adopt_cfstring(
+    CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFStreamPropertySocketRemotePortNumber").as_ptr(),
+    ),
   )
 }
 
@@ -26687,13 +26963,13 @@ pub fn[S : AsCFString] CFNotificationCenter::add_observer(
 
 ///|
 /// Method form of `cf_notification_center_remove_observer`.
-pub fn[S : @Objc2Runtime.IsCFType] CFNotificationCenter::remove_observer(
+pub fn[S : AsCFString] CFNotificationCenter::remove_observer(
   self : CFNotificationCenter,
   observer : @Objc2Runtime.Ptr,
   name : S,
   object : @Objc2Runtime.Ptr,
 ) -> Unit {
-  let name = name.as_cftype()
+  let name = name.as_cfstring()
   cf_notification_center_remove_observer(self, observer, name, object)
 }
 
@@ -26708,14 +26984,14 @@ pub fn CFNotificationCenter::remove_every_observer(
 
 ///|
 /// Method form of `cf_notification_center_post_notification`.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] CFNotificationCenter::post_notification(
+pub fn[S : AsCFString, S2 : AsCFDictionary] CFNotificationCenter::post_notification(
   self : CFNotificationCenter,
   name : S,
   object : @Objc2Runtime.Ptr,
   user_info : S2,
   deliver_immediately : Bool,
 ) -> Unit {
-  let name = name.as_cftype()
+  let name = name.as_cfstring()
   let user_info = user_info.as_cfdictionary()
   cf_notification_center_post_notification(
     self, name, object, user_info, deliver_immediately,
@@ -26725,14 +27001,14 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] CFNotificationCenter::po
 ///|
 /// Method form of `cf_notification_center_post_notification_with_options`.
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnotificationcenterpostnotificationwithoptions(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] CFNotificationCenter::post_notification_with_options(
+pub fn[S : AsCFString, S2 : AsCFDictionary] CFNotificationCenter::post_notification_with_options(
   self : CFNotificationCenter,
   name : S,
   object : @Objc2Runtime.Ptr,
   user_info : S2,
   options : UInt64,
 ) -> Unit {
-  let name = name.as_cftype()
+  let name = name.as_cfstring()
   let user_info = user_info.as_cfdictionary()
   cf_notification_center_post_notification_with_options(
     self, name, object, user_info, options,
@@ -26741,29 +27017,26 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] CFNotificationCenter::po
 
 ///|
 /// Method form of `cf_locale_get_identifier`.
-pub fn CFLocale::identifier(self : CFLocale) -> CFType {
+pub fn CFLocale::identifier(self : CFLocale) -> CFString {
   cf_locale_get_identifier(self)
 }
 
 ///|
 /// Method form of `cf_locale_get_value`.
-pub fn[S : @Objc2Runtime.IsCFType] CFLocale::value(
-  self : CFLocale,
-  key : S,
-) -> CFType {
-  let key = key.as_cftype()
+pub fn[S : AsCFString] CFLocale::value(self : CFLocale, key : S) -> CFType {
+  let key = key.as_cfstring()
   cf_locale_get_value(self, key)
 }
 
 ///|
 /// Method form of `cf_locale_copy_display_name_for_property_value`.
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecopydisplaynameforpropertyvalue(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] CFLocale::copy_display_name_for_property_value(
+pub fn[S : AsCFString, S2 : AsCFString] CFLocale::copy_display_name_for_property_value(
   self : CFLocale,
   key : S,
   value : S2,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let key = key.as_cftype()
+  let key = key.as_cfstring()
   let value = value.as_cfstring()
   cf_locale_copy_display_name_for_property_value(self, key, value)
 }
@@ -26889,7 +27162,7 @@ pub fn CFCharacterSet::is_long_character_member(
 
 ///|
 /// Method form of `cf_error_get_domain`.
-pub fn CFError::domain(self : CFError) -> CFType {
+pub fn CFError::domain(self : CFError) -> CFString {
   cf_error_get_domain(self)
 }
 
@@ -27434,7 +27707,7 @@ pub fn CFTimeZone::copy_localized_name(
 
 ///|
 /// Method form of `cf_calendar_get_identifier`.
-pub fn CFCalendar::identifier(self : CFCalendar) -> CFType {
+pub fn CFCalendar::identifier(self : CFCalendar) -> CFString {
   cf_calendar_get_identifier(self)
 }
 
@@ -27617,11 +27890,11 @@ pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] CFDateFormatter::set_propert
 ///|
 /// Method form of `cf_date_formatter_copy_property`.
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformattercopyproperty(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] CFDateFormatter::copy_property(
+pub fn[S : AsCFString] CFDateFormatter::copy_property(
   self : CFDateFormatter,
   key : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let key = key.as_cftype()
+  let key = key.as_cfstring()
   cf_date_formatter_copy_property(self, key)
 }
 
@@ -27721,12 +27994,12 @@ pub fn[S : AsCFString] CFNumberFormatter::value_from_string(
 
 ///|
 /// Method form of `cf_number_formatter_set_property`.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CFNumberFormatter::set_property(
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] CFNumberFormatter::set_property(
   self : CFNumberFormatter,
   key : S,
   value : S2,
 ) -> Unit {
-  let key = key.as_cftype()
+  let key = key.as_cfstring()
   let value = value.as_cftype()
   cf_number_formatter_set_property(self, key, value)
 }
@@ -27734,11 +28007,11 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CFNumberFormatte
 ///|
 /// Method form of `cf_number_formatter_copy_property`.
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformattercopyproperty(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] CFNumberFormatter::copy_property(
+pub fn[S : AsCFString] CFNumberFormatter::copy_property(
   self : CFNumberFormatter,
   key : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let key = key.as_cftype()
+  let key = key.as_cfstring()
   cf_number_formatter_copy_property(self, key)
 }
 
@@ -28056,7 +28329,7 @@ pub fn CFURL::stop_accessing_security_scoped_resource(self : CFURL) -> Unit {
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopcopycurrentmode(_:)
 pub fn CFRunLoop::copy_current_mode(
   self : CFRunLoop,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+) -> @Objc2Runtime.CFRetained[CFString]? {
   cf_run_loop_copy_current_mode(self)
 }
 
@@ -28071,21 +28344,21 @@ pub fn CFRunLoop::copy_all_modes(
 
 ///|
 /// Method form of `cf_run_loop_add_common_mode`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::add_common_mode(
+pub fn[S : AsCFString] CFRunLoop::add_common_mode(
   self : CFRunLoop,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_add_common_mode(self, mode)
 }
 
 ///|
 /// Method form of `cf_run_loop_get_next_timer_fire_date`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::next_timer_fire_date(
+pub fn[S : AsCFString] CFRunLoop::next_timer_fire_date(
   self : CFRunLoop,
   mode : S,
 ) -> Double {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_get_next_timer_fire_date(self, mode)
 }
 
@@ -28132,100 +28405,100 @@ pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::perform_block_raw(
 
 ///|
 /// Method form of `cf_run_loop_contains_source`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::contains_source(
+pub fn[S : AsCFString] CFRunLoop::contains_source(
   self : CFRunLoop,
   source : CFRunLoopSource,
   mode : S,
 ) -> Bool {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_contains_source(self, source, mode)
 }
 
 ///|
 /// Method form of `cf_run_loop_add_source`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::add_source(
+pub fn[S : AsCFString] CFRunLoop::add_source(
   self : CFRunLoop,
   source : CFRunLoopSource,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_add_source(self, source, mode)
 }
 
 ///|
 /// Method form of `cf_run_loop_remove_source`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::remove_source(
+pub fn[S : AsCFString] CFRunLoop::remove_source(
   self : CFRunLoop,
   source : CFRunLoopSource,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_remove_source(self, source, mode)
 }
 
 ///|
 /// Method form of `cf_run_loop_contains_observer`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::contains_observer(
+pub fn[S : AsCFString] CFRunLoop::contains_observer(
   self : CFRunLoop,
   observer : CFRunLoopObserver,
   mode : S,
 ) -> Bool {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_contains_observer(self, observer, mode)
 }
 
 ///|
 /// Method form of `cf_run_loop_add_observer`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::add_observer(
+pub fn[S : AsCFString] CFRunLoop::add_observer(
   self : CFRunLoop,
   observer : CFRunLoopObserver,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_add_observer(self, observer, mode)
 }
 
 ///|
 /// Method form of `cf_run_loop_remove_observer`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::remove_observer(
+pub fn[S : AsCFString] CFRunLoop::remove_observer(
   self : CFRunLoop,
   observer : CFRunLoopObserver,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_remove_observer(self, observer, mode)
 }
 
 ///|
 /// Method form of `cf_run_loop_contains_timer`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::contains_timer(
+pub fn[S : AsCFString] CFRunLoop::contains_timer(
   self : CFRunLoop,
   timer : CFRunLoopTimer,
   mode : S,
 ) -> Bool {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_contains_timer(self, timer, mode)
 }
 
 ///|
 /// Method form of `cf_run_loop_add_timer`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::add_timer(
+pub fn[S : AsCFString] CFRunLoop::add_timer(
   self : CFRunLoop,
   timer : CFRunLoopTimer,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_add_timer(self, timer, mode)
 }
 
 ///|
 /// Method form of `cf_run_loop_remove_timer`.
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::remove_timer(
+pub fn[S : AsCFString] CFRunLoop::remove_timer(
   self : CFRunLoop,
   timer : CFRunLoopTimer,
   mode : S,
 ) -> Unit {
-  let mode = mode.as_cftype()
+  let mode = mode.as_cfstring()
   cf_run_loop_remove_timer(self, timer, mode)
 }
 
@@ -28586,45 +28859,45 @@ pub fn CFWriteStream::write(
 ///|
 /// Method form of `cf_read_stream_copy_property`.
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfreadstreamcopyproperty(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] CFReadStream::copy_property(
+pub fn[S : AsCFString] CFReadStream::copy_property(
   self : CFReadStream,
   property_name : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let property_name = property_name.as_cftype()
+  let property_name = property_name.as_cfstring()
   cf_read_stream_copy_property(self, property_name)
 }
 
 ///|
 /// Method form of `cf_write_stream_copy_property`.
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfwritestreamcopyproperty(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] CFWriteStream::copy_property(
+pub fn[S : AsCFString] CFWriteStream::copy_property(
   self : CFWriteStream,
   property_name : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let property_name = property_name.as_cftype()
+  let property_name = property_name.as_cfstring()
   cf_write_stream_copy_property(self, property_name)
 }
 
 ///|
 /// Method form of `cf_read_stream_set_property`.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CFReadStream::set_property(
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] CFReadStream::set_property(
   self : CFReadStream,
   property_name : S,
   property_value : S2,
 ) -> Bool {
-  let property_name = property_name.as_cftype()
+  let property_name = property_name.as_cfstring()
   let property_value = property_value.as_cftype()
   cf_read_stream_set_property(self, property_name, property_value)
 }
 
 ///|
 /// Method form of `cf_write_stream_set_property`.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CFWriteStream::set_property(
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] CFWriteStream::set_property(
   self : CFWriteStream,
   property_name : S,
   property_value : S2,
 ) -> Bool {
-  let property_name = property_name.as_cftype()
+  let property_name = property_name.as_cfstring()
   let property_value = property_value.as_cftype()
   cf_write_stream_set_property(self, property_name, property_value)
 }
@@ -28655,45 +28928,45 @@ pub fn CFWriteStream::set_client(
 
 ///|
 /// Method form of `cf_read_stream_schedule_with_run_loop`.
-pub fn[S : @Objc2Runtime.IsCFType] CFReadStream::schedule_with_run_loop(
+pub fn[S : AsCFString] CFReadStream::schedule_with_run_loop(
   self : CFReadStream,
   run_loop : CFRunLoop,
   run_loop_mode : S,
 ) -> Unit {
-  let run_loop_mode = run_loop_mode.as_cftype()
+  let run_loop_mode = run_loop_mode.as_cfstring()
   cf_read_stream_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `cf_write_stream_schedule_with_run_loop`.
-pub fn[S : @Objc2Runtime.IsCFType] CFWriteStream::schedule_with_run_loop(
+pub fn[S : AsCFString] CFWriteStream::schedule_with_run_loop(
   self : CFWriteStream,
   run_loop : CFRunLoop,
   run_loop_mode : S,
 ) -> Unit {
-  let run_loop_mode = run_loop_mode.as_cftype()
+  let run_loop_mode = run_loop_mode.as_cfstring()
   cf_write_stream_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `cf_read_stream_unschedule_from_run_loop`.
-pub fn[S : @Objc2Runtime.IsCFType] CFReadStream::unschedule_from_run_loop(
+pub fn[S : AsCFString] CFReadStream::unschedule_from_run_loop(
   self : CFReadStream,
   run_loop : CFRunLoop,
   run_loop_mode : S,
 ) -> Unit {
-  let run_loop_mode = run_loop_mode.as_cftype()
+  let run_loop_mode = run_loop_mode.as_cfstring()
   cf_read_stream_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `cf_write_stream_unschedule_from_run_loop`.
-pub fn[S : @Objc2Runtime.IsCFType] CFWriteStream::unschedule_from_run_loop(
+pub fn[S : AsCFString] CFWriteStream::unschedule_from_run_loop(
   self : CFWriteStream,
   run_loop : CFRunLoop,
   run_loop_mode : S,
 ) -> Unit {
-  let run_loop_mode = run_loop_mode.as_cftype()
+  let run_loop_mode = run_loop_mode.as_cfstring()
   cf_write_stream_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
 

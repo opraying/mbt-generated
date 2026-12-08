@@ -24049,9 +24049,11 @@ pub fn k_cm_tag_collection_tags_array_key() -> @CoreFoundation.CFString? {
 /// Passing NULL is equivalent to passing this constant.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmimagedescriptionflavor/quicktimemovie
-pub fn k_cm_image_description_flavor_quick_time_movie() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCMImageDescriptionFlavor_QuickTimeMovie"),
+pub fn k_cm_image_description_flavor_quick_time_movie() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCMImageDescriptionFlavor_QuickTimeMovie").as_ptr(),
+    ),
   )
 }
 
@@ -24059,9 +24061,11 @@ pub fn k_cm_image_description_flavor_quick_time_movie() -> @Objc2Runtime.CFType?
 /// Chooses the ISO family sample description format, used in MP4
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmimagedescriptionflavor/isofamily
-pub fn k_cm_image_description_flavor_iso_family() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCMImageDescriptionFlavor_ISOFamily"),
+pub fn k_cm_image_description_flavor_iso_family() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCMImageDescriptionFlavor_ISOFamily").as_ptr(),
+    ),
   )
 }
 
@@ -24071,9 +24075,11 @@ pub fn k_cm_image_description_flavor_iso_family() -> @Objc2Runtime.CFType? {
 /// This implies kCMImageDescriptionFlavor_ISOFamily and adds additional rules specific to the 3GP family.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmimagedescriptionflavor/mobile3gpfamily
-pub fn k_cm_image_description_flavor_3_gp_family() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCMImageDescriptionFlavor_3GPFamily"),
+pub fn k_cm_image_description_flavor_3_gp_family() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCMImageDescriptionFlavor_3GPFamily").as_ptr(),
+    ),
   )
 }
 
@@ -24083,10 +24089,12 @@ pub fn k_cm_image_description_flavor_3_gp_family() -> @Objc2Runtime.CFType? {
 /// This implies kCMImageDescriptionFlavor_ISOFamily and adds additional rules specific to the .m4a, .m4b, and .m4v file formats.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmimagedescriptionflavor/isofamilywithappleextensions
-pub fn k_cm_image_description_flavor_iso_family_with_apple_extensions() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions",
+pub fn k_cm_image_description_flavor_iso_family_with_apple_extensions() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions",
+      ).as_ptr(),
     ),
   )
 }
@@ -24098,9 +24106,11 @@ pub fn k_cm_image_description_flavor_iso_family_with_apple_extensions() -> @Objc
 ///       If a V1 sound description is written for CBR or PCM audio, the sample tables will need to use the legacy CBR layout.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsounddescriptionflavor/quicktimemovie
-pub fn k_cm_sound_description_flavor_quick_time_movie() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCMSoundDescriptionFlavor_QuickTimeMovie"),
+pub fn k_cm_sound_description_flavor_quick_time_movie() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCMSoundDescriptionFlavor_QuickTimeMovie").as_ptr(),
+    ),
   )
 }
 
@@ -24111,9 +24121,11 @@ pub fn k_cm_sound_description_flavor_quick_time_movie() -> @Objc2Runtime.CFType?
 ///       V2 Sound Descriptions contain no legacy CBR layout, and use 'lpcm' for all flavors of PCM.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsounddescriptionflavor/quicktimemoviev2
-pub fn k_cm_sound_description_flavor_quick_time_movie_v2() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCMSoundDescriptionFlavor_QuickTimeMovieV2"),
+pub fn k_cm_sound_description_flavor_quick_time_movie_v2() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCMSoundDescriptionFlavor_QuickTimeMovieV2").as_ptr(),
+    ),
   )
 }
 
@@ -24121,9 +24133,11 @@ pub fn k_cm_sound_description_flavor_quick_time_movie_v2() -> @Objc2Runtime.CFTy
 /// Chooses the ISO family sample description format, used in MP4, M4A, etc.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsounddescriptionflavor/isofamily
-pub fn k_cm_sound_description_flavor_iso_family() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCMSoundDescriptionFlavor_ISOFamily"),
+pub fn k_cm_sound_description_flavor_iso_family() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCMSoundDescriptionFlavor_ISOFamily").as_ptr(),
+    ),
   )
 }
 
@@ -24133,9 +24147,11 @@ pub fn k_cm_sound_description_flavor_iso_family() -> @Objc2Runtime.CFType? {
 /// This implies kCMSoundDescriptionFlavor_ISOFamily and adds additional rules specific to the 3GP family.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsounddescriptionflavor/mobile3gpfamily
-pub fn k_cm_sound_description_flavor_3_gp_family() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCMSoundDescriptionFlavor_3GPFamily"),
+pub fn k_cm_sound_description_flavor_3_gp_family() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCMSoundDescriptionFlavor_3GPFamily").as_ptr(),
+    ),
   )
 }
 

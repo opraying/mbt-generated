@@ -47358,789 +47358,993 @@ pub fn k_sec_public_key_attrs() -> @CoreFoundation.CFString? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignatureraw
-pub fn k_sec_key_algorithm_rsa_signature_raw() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureRaw"),
+pub fn k_sec_key_algorithm_rsa_signature_raw() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureRaw").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpkcs1v15raw
-pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_raw() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15Raw"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_raw() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15Raw").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpkcs1v15sha1
-pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpkcs1v15sha224
-pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA224"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA224",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpkcs1v15sha256
-pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA256"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA256",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpkcs1v15sha384
-pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA384"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA384",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpkcs1v15sha512
-pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA512"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_pkcs1v15_sha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA512",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepkcs1v15sha1
-pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA1"),
+pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA1",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepkcs1v15sha224
-pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA224",
+pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA224",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepkcs1v15sha256
-pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA256",
+pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA256",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepkcs1v15sha384
-pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA384",
+pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA384",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepkcs1v15sha512
-pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA512",
+pub fn k_sec_key_algorithm_rsa_signature_message_pkcs1v15_sha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA512",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpsssha1
-pub fn k_sec_key_algorithm_rsa_signature_digest_psssha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA1"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_psssha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA1").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpsssha224
-pub fn k_sec_key_algorithm_rsa_signature_digest_psssha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA224"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_psssha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA224").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpsssha256
-pub fn k_sec_key_algorithm_rsa_signature_digest_psssha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA256"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_psssha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA256").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpsssha384
-pub fn k_sec_key_algorithm_rsa_signature_digest_psssha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA384"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_psssha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA384").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturedigestpsssha512
-pub fn k_sec_key_algorithm_rsa_signature_digest_psssha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA512"),
+pub fn k_sec_key_algorithm_rsa_signature_digest_psssha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureDigestPSSSHA512").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepsssha1
-pub fn k_sec_key_algorithm_rsa_signature_message_psssha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA1"),
+pub fn k_sec_key_algorithm_rsa_signature_message_psssha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA1").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepsssha224
-pub fn k_sec_key_algorithm_rsa_signature_message_psssha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA224"),
+pub fn k_sec_key_algorithm_rsa_signature_message_psssha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA224").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepsssha256
-pub fn k_sec_key_algorithm_rsa_signature_message_psssha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA256"),
+pub fn k_sec_key_algorithm_rsa_signature_message_psssha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA256").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepsssha384
-pub fn k_sec_key_algorithm_rsa_signature_message_psssha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA384"),
+pub fn k_sec_key_algorithm_rsa_signature_message_psssha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA384").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsasignaturemessagepsssha512
-pub fn k_sec_key_algorithm_rsa_signature_message_psssha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA512"),
+pub fn k_sec_key_algorithm_rsa_signature_message_psssha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSASignatureMessagePSSSHA512").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestx962
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962"),
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestx962sha1
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA1"),
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA1").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestx962sha224
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA224"),
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA224").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestx962sha256
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA256"),
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA256").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestx962sha384
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA384"),
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA384").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestx962sha512
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA512"),
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_x962_sha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestX962SHA512").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagex962sha1
-pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureMessageX962SHA1"),
+pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureMessageX962SHA1").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagex962sha224
-pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureMessageX962SHA224"),
+pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureMessageX962SHA224",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagex962sha256
-pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureMessageX962SHA256"),
+pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureMessageX962SHA256",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagex962sha384
-pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureMessageX962SHA384"),
+pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureMessageX962SHA384",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagex962sha512
-pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureMessageX962SHA512"),
+pub fn k_sec_key_algorithm_ecdsa_signature_message_x962_sha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureMessageX962SHA512",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestrfc4754
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestRFC4754"),
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestRFC4754").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestrfc4754sha1
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1"),
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestrfc4754sha224
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224",
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestrfc4754sha256
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256",
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestrfc4754sha384
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384",
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturedigestrfc4754sha512
-pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512",
+pub fn k_sec_key_algorithm_ecdsa_signature_digest_rfc4754_sha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagerfc4754sha1
-pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1"),
+pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagerfc4754sha224
-pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224",
+pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagerfc4754sha256
-pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256",
+pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagerfc4754sha384
-pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384",
+pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturemessagerfc4754sha512
-pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512",
+pub fn k_sec_key_algorithm_ecdsa_signature_message_rfc4754_sha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdsasignaturerfc4754
-pub fn k_sec_key_algorithm_ecdsa_signature_rfc4754() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureRFC4754"),
+pub fn k_sec_key_algorithm_ecdsa_signature_rfc4754() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDSASignatureRFC4754").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionraw
-pub fn k_sec_key_algorithm_rsa_encryption_raw() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionRaw"),
+pub fn k_sec_key_algorithm_rsa_encryption_raw() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionRaw").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionpkcs1
-pub fn k_sec_key_algorithm_rsa_encryption_pkcs1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionPKCS1"),
+pub fn k_sec_key_algorithm_rsa_encryption_pkcs1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionPKCS1").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha1
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA1"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA1").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha224
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA224"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA224").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha256
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA256"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA256").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha384
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA384"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA384").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha512
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA512"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA512").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha1aesgcm
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha1_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA1AESGCM"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha1_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA1AESGCM").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha224aesgcm
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha224_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA224AESGCM"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha224_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA224AESGCM").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha256aesgcm
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha256_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA256AESGCM"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha256_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA256AESGCM").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha384aesgcm
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha384_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA384AESGCM"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha384_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA384AESGCM").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/rsaencryptionoaepsha512aesgcm
-pub fn k_sec_key_algorithm_rsa_encryption_oaepsha512_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA512AESGCM"),
+pub fn k_sec_key_algorithm_rsa_encryption_oaepsha512_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmRSAEncryptionOAEPSHA512AESGCM").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptionstandardx963sha1aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha1_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha1_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptionstandardx963sha224aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha224_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha224_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptionstandardx963sha256aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha256_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha256_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptionstandardx963sha384aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha384_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha384_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptionstandardx963sha512aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha512_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_standard_x963_sha512_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptioncofactorx963sha1aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha1_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha1_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptioncofactorx963sha224aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha224_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha224_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptioncofactorx963sha256aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha256_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha256_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptioncofactorx963sha384aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha384_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha384_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptioncofactorx963sha512aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha512_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_cofactor_x963_sha512_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptionstandardvariableivx963sha224aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_standard_variable_ivx963_sha224_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_standard_variable_ivx963_sha224_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptionstandardvariableivx963sha256aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_standard_variable_ivx963_sha256_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_standard_variable_ivx963_sha256_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptionstandardvariableivx963sha384aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_standard_variable_ivx963_sha384_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_standard_variable_ivx963_sha384_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptionstandardvariableivx963sha512aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_standard_variable_ivx963_sha512_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_standard_variable_ivx963_sha512_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptioncofactorvariableivx963sha224aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_cofactor_variable_ivx963_sha224_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_cofactor_variable_ivx963_sha224_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptioncofactorvariableivx963sha256aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_cofactor_variable_ivx963_sha256_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_cofactor_variable_ivx963_sha256_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptioncofactorvariableivx963sha384aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_cofactor_variable_ivx963_sha384_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_cofactor_variable_ivx963_sha384_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/eciesencryptioncofactorvariableivx963sha512aesgcm
-pub fn k_sec_key_algorithm_ecies_encryption_cofactor_variable_ivx963_sha512_aesgcm() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM",
+pub fn k_sec_key_algorithm_ecies_encryption_cofactor_variable_ivx963_sha512_aesgcm() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangestandard
-pub fn k_sec_key_algorithm_ecdh_key_exchange_standard() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDHKeyExchangeStandard"),
+pub fn k_sec_key_algorithm_ecdh_key_exchange_standard() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDHKeyExchangeStandard").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangestandardx963sha1
-pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1"),
+pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangestandardx963sha224
-pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224",
+pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangestandardx963sha256
-pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256",
+pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangestandardx963sha384
-pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384",
+pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangestandardx963sha512
-pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512",
+pub fn k_sec_key_algorithm_ecdh_key_exchange_standard_x963_sha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangecofactor
-pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDHKeyExchangeCofactor"),
+pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDHKeyExchangeCofactor").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangecofactorx963sha1
-pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha1() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1"),
+pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha1() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1",
+      ).as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangecofactorx963sha224
-pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha224() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224",
+pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha224() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangecofactorx963sha256
-pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha256() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256",
+pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha256() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangecofactorx963sha384
-pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha384() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384",
+pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha384() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeyalgorithm/ecdhkeyexchangecofactorx963sha512
-pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha512() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512",
+pub fn k_sec_key_algorithm_ecdh_key_exchange_cofactor_x963_sha512() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512",
+      ).as_ptr(),
     ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeykeyexchangeparameter/requestedsize
-pub fn k_sec_key_key_exchange_parameter_requested_size() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyKeyExchangeParameterRequestedSize"),
+pub fn k_sec_key_key_exchange_parameter_requested_size() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyKeyExchangeParameterRequestedSize").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/seckeykeyexchangeparameter/sharedinfo
-pub fn k_sec_key_key_exchange_parameter_shared_info() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kSecKeyKeyExchangeParameterSharedInfo"),
+pub fn k_sec_key_key_exchange_parameter_shared_info() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSecKeyKeyExchangeParameterSharedInfo").as_ptr(),
+    ),
   )
 }
 

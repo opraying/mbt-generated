@@ -26412,9 +26412,11 @@ pub fn k_vt_multi_pass_storage_creation_option_do_not_delete() -> @CoreFoundatio
 /// This key points to a CFStringRef value with the extension identifier, corresponding to the ClassImplementationID value from the EXAppExtensionAttributes dictionary in the Info.plist file.
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtextensionpropertieskey/extensionidentifier
-pub fn k_vt_extension_properties_extension_identifier_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ExtensionIdentifierKey"),
+pub fn k_vt_extension_properties_extension_identifier_key() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ExtensionIdentifierKey").as_ptr(),
+    ),
   )
 }
 
@@ -26424,9 +26426,11 @@ pub fn k_vt_extension_properties_extension_identifier_key() -> @Objc2Runtime.CFT
 /// This key points to a CFStringRef value with the localized extension name.
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtextensionpropertieskey/extensionname
-pub fn k_vt_extension_properties_extension_name_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ExtensionNameKey"),
+pub fn k_vt_extension_properties_extension_name_key() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ExtensionNameKey").as_ptr(),
+    ),
   )
 }
 
@@ -26436,9 +26440,11 @@ pub fn k_vt_extension_properties_extension_name_key() -> @Objc2Runtime.CFType? {
 /// This key points to a CFStringRef value with the localized name of the application hosting the extension.
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtextensionpropertieskey/containingbundlename
-pub fn k_vt_extension_properties_containing_bundle_name_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ContainingBundleNameKey"),
+pub fn k_vt_extension_properties_containing_bundle_name_key() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ContainingBundleNameKey").as_ptr(),
+    ),
   )
 }
 
@@ -26448,9 +26454,11 @@ pub fn k_vt_extension_properties_containing_bundle_name_key() -> @Objc2Runtime.C
 /// This key points to a CFURLRef value with the URL for the extension.
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtextensionpropertieskey/extensionurl
-pub fn k_vt_extension_properties_extension_url_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ExtensionURLKey"),
+pub fn k_vt_extension_properties_extension_url_key() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ExtensionURLKey").as_ptr(),
+    ),
   )
 }
 
@@ -26460,9 +26468,11 @@ pub fn k_vt_extension_properties_extension_url_key() -> @Objc2Runtime.CFType? {
 /// This key points to a CFURLRef value with the URL of the extension host application.
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtextensionpropertieskey/containingbundleurl
-pub fn k_vt_extension_properties_containing_bundle_url_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ContainingBundleURLKey"),
+pub fn k_vt_extension_properties_containing_bundle_url_key() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_ContainingBundleURLKey").as_ptr(),
+    ),
   )
 }
 
@@ -26472,9 +26482,11 @@ pub fn k_vt_extension_properties_containing_bundle_url_key() -> @Objc2Runtime.CF
 /// This key points to a CFStringRef with the name of the codec from the supplied format description. This name will be the one listed in the extension CodecInfo array with the key CodecName.
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/kvtextensionproperties_codecnamekey
-pub fn k_vt_extension_properties_codec_name_key() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_CodecNameKey"),
+pub fn k_vt_extension_properties_codec_name_key() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kVTExtensionProperties_CodecNameKey").as_ptr(),
+    ),
   )
 }
 
@@ -26865,10 +26877,12 @@ pub fn k_vtraw_processing_property_key_metadata_for_sidecar_file() -> @CoreFound
 /// Specifies that DolbyVision data should be generated and attached for each pixel buffer.
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/kvthdrperframemetadatagenerationhdrformattype_dolbyvision
-pub fn k_vthdr_per_frame_metadata_generation_hdr_format_type_dolby_vision() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(
-      b"kVTHDRPerFrameMetadataGenerationHDRFormatType_DolbyVision",
+pub fn k_vthdr_per_frame_metadata_generation_hdr_format_type_dolby_vision() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(
+        b"kVTHDRPerFrameMetadataGenerationHDRFormatType_DolbyVision",
+      ).as_ptr(),
     ),
   )
 }

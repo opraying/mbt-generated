@@ -8250,9 +8250,11 @@ pub fn cp_layer_renderer_set_render_quality(
 /// The domain for errors that occur during layer renderer configuration.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_domain
-pub fn cp_layer_renderer_configuration_error_domain() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"cp_layer_renderer_configuration_error_domain"),
+pub fn cp_layer_renderer_configuration_error_domain() -> @CoreFoundation.CFString? {
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"cp_layer_renderer_configuration_error_domain").as_ptr(),
+    ),
   )
 }
 
