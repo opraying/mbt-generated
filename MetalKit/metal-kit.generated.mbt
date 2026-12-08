@@ -6001,7 +6001,7 @@ pub fn mtk_metal_vertex_descriptor_from_model_io_with_error(
 ///|
 extern "C" fn objc2_ffi_mtk_model_io_vertex_format_from_metal(
   vertex_format : Int64,
-) -> Int64 = "MTKModelIOVertexFormatFromMetal"
+) -> Int64 = "objc2_MTKModelIOVertexFormatFromMetal"
 
 ///|
 /// Converts a Metal vertex format to a Model I/O vertex format
@@ -6023,7 +6023,7 @@ pub fn mtk_model_io_vertex_format_from_metal(
 ///|
 extern "C" fn objc2_ffi_mtk_metal_vertex_format_from_model_io(
   vertex_format : Int64,
-) -> Int64 = "MTKMetalVertexFormatFromModelIO"
+) -> Int64 = "objc2_MTKMetalVertexFormatFromModelIO"
 
 ///|
 /// Converts a Model I/O vertex format to a Metal vertex format

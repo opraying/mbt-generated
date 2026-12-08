@@ -17206,7 +17206,7 @@ extern "C" fn objc2_ffi_vt_session_set_property(
   session : VTSession,
   property_key : @CoreFoundation.CFString,
   property_value : CFType,
-) -> Int32 = "VTSessionSetProperty"
+) -> Int32 = "objc2_VTSessionSetProperty"
 
 ///|
 /// Sets a property on a video toolbox session.
@@ -17361,7 +17361,7 @@ pub fn[S : @CoreFoundation.AsCFString] vt_session_copy_property(
 extern "C" fn objc2_cfp_vt_session_set_properties_status(
   session : VTSession,
   property_dictionary : @CoreFoundation.CFDictionary,
-) -> Int32 = "VTSessionSetProperties"
+) -> Int32 = "objc2_VTSessionSetProperties"
 
 ///|
 /// Sets multiple properties at once.
@@ -17653,7 +17653,7 @@ pub extern "C" fn vt_compression_session_invalidate(
 ) -> Unit = "objc2_VTCompressionSessionInvalidate"
 
 ///|
-extern "C" fn objc2_ffi_vt_compression_session_get_type_id() -> Int64 = "VTCompressionSessionGetTypeID"
+extern "C" fn objc2_ffi_vt_compression_session_get_type_id() -> Int64 = "objc2_VTCompressionSessionGetTypeID"
 
 ///|
 /// Returns the CFTypeID for compression sessions.
@@ -17684,7 +17684,7 @@ pub fn vt_compression_session_get_type_id() -> UInt64 {
 #borrow(session)
 pub extern "C" fn vt_compression_session_get_pixel_buffer_pool(
   session : VTCompressionSession,
-) -> @CoreVideo.CVPixelBufferPool = "VTCompressionSessionGetPixelBufferPool"
+) -> @CoreVideo.CVPixelBufferPool = "objc2_VTCompressionSessionGetPixelBufferPool"
 
 ///|
 ///   You can optionally call this function to provide the encoder with an opportunity to perform
@@ -17703,7 +17703,7 @@ pub extern "C" fn vt_compression_session_get_pixel_buffer_pool(
 #borrow(session)
 pub extern "C" fn vt_compression_session_prepare_to_encode_frames_status(
   session : VTCompressionSession,
-) -> Int32 = "VTCompressionSessionPrepareToEncodeFrames"
+) -> Int32 = "objc2_VTCompressionSessionPrepareToEncodeFrames"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_compression_session_prepare_to_encode_frames_status` returns the raw code.
@@ -18084,7 +18084,7 @@ pub fn vt_compression_session_complete_frames(
 /// This call returning true does not guarantee that encode resources will be available at all times.
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtisstereomvhevcencodesupported()
-pub extern "C" fn vt_is_stereo_mvhevc_encode_supported() -> Bool = "VTIsStereoMVHEVCEncodeSupported"
+pub extern "C" fn vt_is_stereo_mvhevc_encode_supported() -> Bool = "objc2_VTIsStereoMVHEVCEncodeSupported"
 
 ///|
 #borrow(session, tagged_buffer_group, frame_properties, source_frame_refcon, info_flags_out)
@@ -18743,7 +18743,7 @@ pub extern "C" fn vt_decompression_session_invalidate(
 ) -> Unit = "objc2_VTDecompressionSessionInvalidate"
 
 ///|
-extern "C" fn objc2_ffi_vt_decompression_session_get_type_id() -> Int64 = "VTDecompressionSessionGetTypeID"
+extern "C" fn objc2_ffi_vt_decompression_session_get_type_id() -> Int64 = "objc2_VTDecompressionSessionGetTypeID"
 
 ///|
 /// Returns the CFTypeID for decompression sessions.
@@ -19024,7 +19024,7 @@ pub fn vt_decompression_session_decode_frame_with_output_handler_raw(
 #borrow(session)
 pub extern "C" fn vt_decompression_session_finish_delayed_frames_status(
   session : VTDecompressionSession,
-) -> Int32 = "VTDecompressionSessionFinishDelayedFrames"
+) -> Int32 = "objc2_VTDecompressionSessionFinishDelayedFrames"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_decompression_session_finish_delayed_frames_status` returns the raw code.
@@ -19049,7 +19049,7 @@ pub fn vt_decompression_session_finish_delayed_frames(
 pub extern "C" fn vt_decompression_session_can_accept_format_description(
   session : VTDecompressionSession,
   new_format_desc : @CoreMedia.CMFormatDescription,
-) -> Bool = "VTDecompressionSessionCanAcceptFormatDescription"
+) -> Bool = "objc2_VTDecompressionSessionCanAcceptFormatDescription"
 
 ///|
 /// Waits for any and all outstanding asynchronous and delayed frames to complete, then returns.
@@ -19138,7 +19138,7 @@ pub fn vt_decompression_session_copy_black_pixel_buffer(
 ///|
 extern "C" fn objc2_ffi_vt_is_hardware_decode_supported(
   codec_type : Int32,
-) -> Bool = "VTIsHardwareDecodeSupported"
+) -> Bool = "objc2_VTIsHardwareDecodeSupported"
 
 ///|
 /// Indicates whether the current system supports hardware decode for a given codec
@@ -19164,7 +19164,7 @@ pub fn vt_is_hardware_decode_supported(
 /// This call returning true does not guarantee that decode resources will be available at all times.
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtisstereomvhevcdecodesupported()
-pub extern "C" fn vt_is_stereo_mvhevc_decode_supported() -> Bool = "VTIsStereoMVHEVCDecodeSupported"
+pub extern "C" fn vt_is_stereo_mvhevc_decode_supported() -> Bool = "objc2_VTIsStereoMVHEVCDecodeSupported"
 
 ///|
 /// Provides a callback capable of receiving multiple images for individual DecodeFrame requests.
@@ -19755,10 +19755,10 @@ pub fn vt_pixel_transfer_session_create(
 #borrow(session)
 pub extern "C" fn vt_pixel_transfer_session_invalidate(
   session : VTPixelTransferSession,
-) -> Unit = "VTPixelTransferSessionInvalidate"
+) -> Unit = "objc2_VTPixelTransferSessionInvalidate"
 
 ///|
-extern "C" fn objc2_ffi_vt_pixel_transfer_session_get_type_id() -> Int64 = "VTPixelTransferSessionGetTypeID"
+extern "C" fn objc2_ffi_vt_pixel_transfer_session_get_type_id() -> Int64 = "objc2_VTPixelTransferSessionGetTypeID"
 
 ///|
 /// Returns the CFTypeID for pixel transfer sessions.
@@ -19795,7 +19795,7 @@ pub extern "C" fn vt_pixel_transfer_session_transfer_image_status(
   session : VTPixelTransferSession,
   source_buffer : @CoreVideo.CVPixelBuffer,
   destination_buffer : @CoreVideo.CVPixelBuffer,
-) -> Int32 = "VTPixelTransferSessionTransferImage"
+) -> Int32 = "objc2_VTPixelTransferSessionTransferImage"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_pixel_transfer_session_transfer_image_status` returns the raw code.
@@ -19978,10 +19978,10 @@ pub fn vt_pixel_rotation_session_create(
 #borrow(session)
 pub extern "C" fn vt_pixel_rotation_session_invalidate(
   session : VTPixelRotationSession,
-) -> Unit = "VTPixelRotationSessionInvalidate"
+) -> Unit = "objc2_VTPixelRotationSessionInvalidate"
 
 ///|
-extern "C" fn objc2_ffi_vt_pixel_rotation_session_get_type_id() -> Int64 = "VTPixelRotationSessionGetTypeID"
+extern "C" fn objc2_ffi_vt_pixel_rotation_session_get_type_id() -> Int64 = "objc2_VTPixelRotationSessionGetTypeID"
 
 ///|
 /// Returns the CFTypeID for pixel rotation sessions.
@@ -20020,7 +20020,7 @@ pub extern "C" fn vt_pixel_rotation_session_rotate_image_status(
   session : VTPixelRotationSession,
   source_buffer : @CoreVideo.CVPixelBuffer,
   destination_buffer : @CoreVideo.CVPixelBuffer,
-) -> Int32 = "VTPixelRotationSessionRotateImage"
+) -> Int32 = "objc2_VTPixelRotationSessionRotateImage"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_pixel_rotation_session_rotate_image_status` returns the raw code.
@@ -20038,7 +20038,7 @@ pub fn vt_pixel_rotation_session_rotate_image(
 }
 
 ///|
-extern "C" fn objc2_ffi_vt_frame_silo_get_type_id() -> Int64 = "VTFrameSiloGetTypeID"
+extern "C" fn objc2_ffi_vt_frame_silo_get_type_id() -> Int64 = "objc2_VTFrameSiloGetTypeID"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtframesilogettypeid()
@@ -20185,7 +20185,7 @@ pub fn vt_frame_silo_create(
 pub extern "C" fn vt_frame_silo_add_sample_buffer_status(
   silo : VTFrameSilo,
   sample_buffer : @CoreMedia.CMSampleBuffer,
-) -> Int32 = "VTFrameSiloAddSampleBuffer"
+) -> Int32 = "objc2_VTFrameSiloAddSampleBuffer"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_frame_silo_add_sample_buffer_status` returns the raw code.
@@ -20214,7 +20214,7 @@ pub extern "C" fn vt_frame_silo_set_time_ranges_for_next_pass_status(
   silo : VTFrameSilo,
   time_range_count : Int64,
   time_range_array : @Objc2Runtime.Ptr,
-) -> Int32 = "VTFrameSiloSetTimeRangesForNextPass"
+) -> Int32 = "objc2_VTFrameSiloSetTimeRangesForNextPass"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_frame_silo_set_time_ranges_for_next_pass_status` returns the raw code.
@@ -20460,7 +20460,7 @@ pub fn vt_frame_silo_call_block_for_each_sample_buffer_raw(
 }
 
 ///|
-extern "C" fn objc2_ffi_vt_multi_pass_storage_get_type_id() -> Int64 = "VTMultiPassStorageGetTypeID"
+extern "C" fn objc2_ffi_vt_multi_pass_storage_get_type_id() -> Int64 = "objc2_VTMultiPassStorageGetTypeID"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtmultipassstoragegettypeid()
@@ -20596,7 +20596,7 @@ pub fn vt_multi_pass_storage_create(
 #borrow(multi_pass_storage)
 pub extern "C" fn vt_multi_pass_storage_close_status(
   multi_pass_storage : VTMultiPassStorage,
-) -> Int32 = "VTMultiPassStorageClose"
+) -> Int32 = "objc2_VTMultiPassStorageClose"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_multi_pass_storage_close_status` returns the raw code.

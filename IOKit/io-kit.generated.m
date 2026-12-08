@@ -7,6 +7,7 @@
 #endif
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -188,35 +189,150 @@ void *objc2_hop_strdup(const char *s);
 ///|
 
 ///|
-int32_t IOMainPort(int32_t bootstrap_port, void *main_port);
+/* IOMainPort: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOMainPort(int32_t bootstrap_port, void *main_port) { objc2_symbol_missing("IOMainPort"); }
+static void *objc2_wk_IOMainPort;
+#define IOMainPort ((int32_t (*)(int32_t bootstrap_port, void *main_port))objc2_weak_symbol(&objc2_wk_IOMainPort, "IOMainPort", (void *)objc2_na_IOMainPort))
 ///|
 /* IOMasterPort: not on every platform; resolved at run time. */
 static int32_t objc2_na_IOMasterPort(int32_t bootstrap_port, void *main_port) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_IOMasterPort;
 #define IOMasterPort ((int32_t (*)(int32_t bootstrap_port, void *main_port))objc2_weak_symbol(&objc2_wk_IOMasterPort, "IOMasterPort", (void *)objc2_na_IOMasterPort))
 ///|
-void IONotificationPortSetDispatchQueue(void *notify, void *queue);
+/* IONotificationPortCreate: not on every platform; resolved at run time. */
+static void *objc2_na_IONotificationPortCreate(int32_t main_port) { objc2_symbol_missing("IONotificationPortCreate"); }
+static void *objc2_wk_IONotificationPortCreate;
+#define IONotificationPortCreate ((void * (*)(int32_t main_port))objc2_weak_symbol(&objc2_wk_IONotificationPortCreate, "IONotificationPortCreate", (void *)objc2_na_IONotificationPortCreate))
 ///|
-int32_t IOCreateReceivePort(int32_t msg_type, void *recv_port);
+/* IONotificationPortDestroy: not on every platform; resolved at run time. */
+static void objc2_na_IONotificationPortDestroy(void *notify) { objc2_symbol_missing("IONotificationPortDestroy"); }
+static void *objc2_wk_IONotificationPortDestroy;
+#define IONotificationPortDestroy ((void (*)(void *notify))objc2_weak_symbol(&objc2_wk_IONotificationPortDestroy, "IONotificationPortDestroy", (void *)objc2_na_IONotificationPortDestroy))
 ///|
-int32_t IOObjectGetClass(int32_t object, void *class_name);
+/* IONotificationPortGetRunLoopSource: not on every platform; resolved at run time. */
+static void *objc2_na_IONotificationPortGetRunLoopSource(void *notify) { objc2_symbol_missing("IONotificationPortGetRunLoopSource"); }
+static void *objc2_wk_IONotificationPortGetRunLoopSource;
+#define IONotificationPortGetRunLoopSource ((void * (*)(void *notify))objc2_weak_symbol(&objc2_wk_IONotificationPortGetRunLoopSource, "IONotificationPortGetRunLoopSource", (void *)objc2_na_IONotificationPortGetRunLoopSource))
 ///|
-int32_t IOObjectConformsTo(int32_t object, void *class_name);
+/* IONotificationPortGetMachPort: not on every platform; resolved at run time. */
+static int32_t objc2_na_IONotificationPortGetMachPort(void *notify) { objc2_symbol_missing("IONotificationPortGetMachPort"); }
+static void *objc2_wk_IONotificationPortGetMachPort;
+#define IONotificationPortGetMachPort ((int32_t (*)(void *notify))objc2_weak_symbol(&objc2_wk_IONotificationPortGetMachPort, "IONotificationPortGetMachPort", (void *)objc2_na_IONotificationPortGetMachPort))
+///|
+/* IONotificationPortSetImportanceReceiver: not on every platform; resolved at run time. */
+static int32_t objc2_na_IONotificationPortSetImportanceReceiver(void *notify) { objc2_symbol_missing("IONotificationPortSetImportanceReceiver"); }
+static void *objc2_wk_IONotificationPortSetImportanceReceiver;
+#define IONotificationPortSetImportanceReceiver ((int32_t (*)(void *notify))objc2_weak_symbol(&objc2_wk_IONotificationPortSetImportanceReceiver, "IONotificationPortSetImportanceReceiver", (void *)objc2_na_IONotificationPortSetImportanceReceiver))
+///|
+/* IONotificationPortSetDispatchQueue: not on every platform; resolved at run time. */
+static void objc2_na_IONotificationPortSetDispatchQueue(void *notify, void *queue) { objc2_symbol_missing("IONotificationPortSetDispatchQueue"); }
+static void *objc2_wk_IONotificationPortSetDispatchQueue;
+#define IONotificationPortSetDispatchQueue ((void (*)(void *notify, void *queue))objc2_weak_symbol(&objc2_wk_IONotificationPortSetDispatchQueue, "IONotificationPortSetDispatchQueue", (void *)objc2_na_IONotificationPortSetDispatchQueue))
+///|
+/* IOCreateReceivePort: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOCreateReceivePort(int32_t msg_type, void *recv_port) { objc2_symbol_missing("IOCreateReceivePort"); }
+static void *objc2_wk_IOCreateReceivePort;
+#define IOCreateReceivePort ((int32_t (*)(int32_t msg_type, void *recv_port))objc2_weak_symbol(&objc2_wk_IOCreateReceivePort, "IOCreateReceivePort", (void *)objc2_na_IOCreateReceivePort))
+///|
+/* IOObjectRelease: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOObjectRelease(int32_t object) { objc2_symbol_missing("IOObjectRelease"); }
+static void *objc2_wk_IOObjectRelease;
+#define IOObjectRelease ((int32_t (*)(int32_t object))objc2_weak_symbol(&objc2_wk_IOObjectRelease, "IOObjectRelease", (void *)objc2_na_IOObjectRelease))
+///|
+/* IOObjectRetain: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOObjectRetain(int32_t object) { objc2_symbol_missing("IOObjectRetain"); }
+static void *objc2_wk_IOObjectRetain;
+#define IOObjectRetain ((int32_t (*)(int32_t object))objc2_weak_symbol(&objc2_wk_IOObjectRetain, "IOObjectRetain", (void *)objc2_na_IOObjectRetain))
+///|
+/* IOObjectGetClass: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOObjectGetClass(int32_t object, void *class_name) { objc2_symbol_missing("IOObjectGetClass"); }
+static void *objc2_wk_IOObjectGetClass;
+#define IOObjectGetClass ((int32_t (*)(int32_t object, void *class_name))objc2_weak_symbol(&objc2_wk_IOObjectGetClass, "IOObjectGetClass", (void *)objc2_na_IOObjectGetClass))
+///|
+/* IOObjectCopyClass: not on every platform; resolved at run time. */
+static void *objc2_na_IOObjectCopyClass(int32_t object) { objc2_symbol_missing("IOObjectCopyClass"); }
+static void *objc2_wk_IOObjectCopyClass;
+#define IOObjectCopyClass ((void * (*)(int32_t object))objc2_weak_symbol(&objc2_wk_IOObjectCopyClass, "IOObjectCopyClass", (void *)objc2_na_IOObjectCopyClass))
+///|
+/* IOObjectCopySuperclassForClass: not on every platform; resolved at run time. */
+static void *objc2_na_IOObjectCopySuperclassForClass(void *classname) { objc2_symbol_missing("IOObjectCopySuperclassForClass"); }
+static void *objc2_wk_IOObjectCopySuperclassForClass;
+#define IOObjectCopySuperclassForClass ((void * (*)(void *classname))objc2_weak_symbol(&objc2_wk_IOObjectCopySuperclassForClass, "IOObjectCopySuperclassForClass", (void *)objc2_na_IOObjectCopySuperclassForClass))
+///|
+/* IOObjectCopyBundleIdentifierForClass: not on every platform; resolved at run time. */
+static void *objc2_na_IOObjectCopyBundleIdentifierForClass(void *classname) { objc2_symbol_missing("IOObjectCopyBundleIdentifierForClass"); }
+static void *objc2_wk_IOObjectCopyBundleIdentifierForClass;
+#define IOObjectCopyBundleIdentifierForClass ((void * (*)(void *classname))objc2_weak_symbol(&objc2_wk_IOObjectCopyBundleIdentifierForClass, "IOObjectCopyBundleIdentifierForClass", (void *)objc2_na_IOObjectCopyBundleIdentifierForClass))
+///|
+/* IOObjectConformsTo: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOObjectConformsTo(int32_t object, void *class_name) { objc2_symbol_missing("IOObjectConformsTo"); }
+static void *objc2_wk_IOObjectConformsTo;
+#define IOObjectConformsTo ((int32_t (*)(int32_t object, void *class_name))objc2_weak_symbol(&objc2_wk_IOObjectConformsTo, "IOObjectConformsTo", (void *)objc2_na_IOObjectConformsTo))
+///|
+/* IOObjectIsEqualTo: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOObjectIsEqualTo(int32_t object, int32_t an_object) { objc2_symbol_missing("IOObjectIsEqualTo"); }
+static void *objc2_wk_IOObjectIsEqualTo;
+#define IOObjectIsEqualTo ((int32_t (*)(int32_t object, int32_t an_object))objc2_weak_symbol(&objc2_wk_IOObjectIsEqualTo, "IOObjectIsEqualTo", (void *)objc2_na_IOObjectIsEqualTo))
+///|
+/* IOObjectGetKernelRetainCount: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOObjectGetKernelRetainCount(int32_t object) { objc2_symbol_missing("IOObjectGetKernelRetainCount"); }
+static void *objc2_wk_IOObjectGetKernelRetainCount;
+#define IOObjectGetKernelRetainCount ((int32_t (*)(int32_t object))objc2_weak_symbol(&objc2_wk_IOObjectGetKernelRetainCount, "IOObjectGetKernelRetainCount", (void *)objc2_na_IOObjectGetKernelRetainCount))
+///|
+/* IOObjectGetUserRetainCount: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOObjectGetUserRetainCount(int32_t object) { objc2_symbol_missing("IOObjectGetUserRetainCount"); }
+static void *objc2_wk_IOObjectGetUserRetainCount;
+#define IOObjectGetUserRetainCount ((int32_t (*)(int32_t object))objc2_weak_symbol(&objc2_wk_IOObjectGetUserRetainCount, "IOObjectGetUserRetainCount", (void *)objc2_na_IOObjectGetUserRetainCount))
+///|
+/* IOObjectGetRetainCount: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOObjectGetRetainCount(int32_t object) { objc2_symbol_missing("IOObjectGetRetainCount"); }
+static void *objc2_wk_IOObjectGetRetainCount;
+#define IOObjectGetRetainCount ((int32_t (*)(int32_t object))objc2_weak_symbol(&objc2_wk_IOObjectGetRetainCount, "IOObjectGetRetainCount", (void *)objc2_na_IOObjectGetRetainCount))
+///|
+/* IOIteratorNext: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOIteratorNext(int32_t iterator) { objc2_symbol_missing("IOIteratorNext"); }
+static void *objc2_wk_IOIteratorNext;
+#define IOIteratorNext ((int32_t (*)(int32_t iterator))objc2_weak_symbol(&objc2_wk_IOIteratorNext, "IOIteratorNext", (void *)objc2_na_IOIteratorNext))
+///|
+/* IOIteratorReset: not on every platform; resolved at run time. */
+static void objc2_na_IOIteratorReset(int32_t iterator) { objc2_symbol_missing("IOIteratorReset"); }
+static void *objc2_wk_IOIteratorReset;
+#define IOIteratorReset ((void (*)(int32_t iterator))objc2_weak_symbol(&objc2_wk_IOIteratorReset, "IOIteratorReset", (void *)objc2_na_IOIteratorReset))
+///|
+/* IOIteratorIsValid: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOIteratorIsValid(int32_t iterator) { objc2_symbol_missing("IOIteratorIsValid"); }
+static void *objc2_wk_IOIteratorIsValid;
+#define IOIteratorIsValid ((int32_t (*)(int32_t iterator))objc2_weak_symbol(&objc2_wk_IOIteratorIsValid, "IOIteratorIsValid", (void *)objc2_na_IOIteratorIsValid))
 ///|
 /* IOServiceAddNotification: not on every platform; resolved at run time. */
 static int32_t objc2_na_IOServiceAddNotification(int32_t main_port, void *notification_type, void *matching, int32_t wake_port, int64_t reference, void *notification) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_IOServiceAddNotification;
 #define IOServiceAddNotification ((int32_t (*)(int32_t main_port, void *notification_type, void *matching, int32_t wake_port, int64_t reference, void *notification))objc2_weak_symbol(&objc2_wk_IOServiceAddNotification, "IOServiceAddNotification", (void *)objc2_na_IOServiceAddNotification))
 ///|
-int32_t IOServiceAddInterestNotification(void *notify_port, int32_t service, void *interest_type, void *callback, void *ref_con, void *notification);
+/* IOServiceAddInterestNotification: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOServiceAddInterestNotification(void *notify_port, int32_t service, void *interest_type, void *callback, void *ref_con, void *notification) { objc2_symbol_missing("IOServiceAddInterestNotification"); }
+static void *objc2_wk_IOServiceAddInterestNotification;
+#define IOServiceAddInterestNotification ((int32_t (*)(void *notify_port, int32_t service, void *interest_type, void *callback, void *ref_con, void *notification))objc2_weak_symbol(&objc2_wk_IOServiceAddInterestNotification, "IOServiceAddInterestNotification", (void *)objc2_na_IOServiceAddInterestNotification))
 ///|
-int32_t IOServiceMatchPropertyTable(int32_t service, void *matching, void *matches);
+/* IOServiceMatchPropertyTable: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOServiceMatchPropertyTable(int32_t service, void *matching, void *matches) { objc2_symbol_missing("IOServiceMatchPropertyTable"); }
+static void *objc2_wk_IOServiceMatchPropertyTable;
+#define IOServiceMatchPropertyTable ((int32_t (*)(int32_t service, void *matching, void *matches))objc2_weak_symbol(&objc2_wk_IOServiceMatchPropertyTable, "IOServiceMatchPropertyTable", (void *)objc2_na_IOServiceMatchPropertyTable))
 ///|
-int32_t IOServiceGetBusyState(int32_t service, void *busy_state);
+/* IOServiceGetBusyState: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOServiceGetBusyState(int32_t service, void *busy_state) { objc2_symbol_missing("IOServiceGetBusyState"); }
+static void *objc2_wk_IOServiceGetBusyState;
+#define IOServiceGetBusyState ((int32_t (*)(int32_t service, void *busy_state))objc2_weak_symbol(&objc2_wk_IOServiceGetBusyState, "IOServiceGetBusyState", (void *)objc2_na_IOServiceGetBusyState))
 ///|
-int32_t IOKitGetBusyState(int32_t main_port, void *busy_state);
+/* IOKitGetBusyState: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOKitGetBusyState(int32_t main_port, void *busy_state) { objc2_symbol_missing("IOKitGetBusyState"); }
+static void *objc2_wk_IOKitGetBusyState;
+#define IOKitGetBusyState ((int32_t (*)(int32_t main_port, void *busy_state))objc2_weak_symbol(&objc2_wk_IOKitGetBusyState, "IOKitGetBusyState", (void *)objc2_na_IOKitGetBusyState))
 ///|
-int32_t IOServiceOpen(int32_t service, int32_t owning_task, int32_t type_, void *connect);
+/* IOServiceOpen: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOServiceOpen(int32_t service, int32_t owning_task, int32_t type_, void *connect) { objc2_symbol_missing("IOServiceOpen"); }
+static void *objc2_wk_IOServiceOpen;
+#define IOServiceOpen ((int32_t (*)(int32_t service, int32_t owning_task, int32_t type_, void *connect))objc2_weak_symbol(&objc2_wk_IOServiceOpen, "IOServiceOpen", (void *)objc2_na_IOServiceOpen))
 ///|
 /* IOServiceRequestProbe: not on every platform; resolved at run time. */
 static int32_t objc2_na_IOServiceRequestProbe(int32_t service, int32_t options) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -233,11 +349,50 @@ static int32_t objc2_na_IOServiceOpenAsFileDescriptor(int32_t service, int32_t o
 static void *objc2_wk_IOServiceOpenAsFileDescriptor;
 #define IOServiceOpenAsFileDescriptor ((int32_t (*)(int32_t service, int32_t oflag))objc2_weak_symbol(&objc2_wk_IOServiceOpenAsFileDescriptor, "IOServiceOpenAsFileDescriptor", (void *)objc2_na_IOServiceOpenAsFileDescriptor))
 ///|
-int32_t IOConnectGetService(int32_t connect, void *service);
+/* IOServiceClose: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOServiceClose(int32_t connect) { objc2_symbol_missing("IOServiceClose"); }
+static void *objc2_wk_IOServiceClose;
+#define IOServiceClose ((int32_t (*)(int32_t connect))objc2_weak_symbol(&objc2_wk_IOServiceClose, "IOServiceClose", (void *)objc2_na_IOServiceClose))
 ///|
-int32_t IOConnectMapMemory(int32_t connect, int32_t memory_type, int32_t into_task, void *at_address, void *of_size, int32_t options);
+/* IOConnectAddRef: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectAddRef(int32_t connect) { objc2_symbol_missing("IOConnectAddRef"); }
+static void *objc2_wk_IOConnectAddRef;
+#define IOConnectAddRef ((int32_t (*)(int32_t connect))objc2_weak_symbol(&objc2_wk_IOConnectAddRef, "IOConnectAddRef", (void *)objc2_na_IOConnectAddRef))
 ///|
-int32_t IOConnectMapMemory64(int32_t connect, int32_t memory_type, int32_t into_task, void *at_address, void *of_size, int32_t options);
+/* IOConnectRelease: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectRelease(int32_t connect) { objc2_symbol_missing("IOConnectRelease"); }
+static void *objc2_wk_IOConnectRelease;
+#define IOConnectRelease ((int32_t (*)(int32_t connect))objc2_weak_symbol(&objc2_wk_IOConnectRelease, "IOConnectRelease", (void *)objc2_na_IOConnectRelease))
+///|
+/* IOConnectGetService: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectGetService(int32_t connect, void *service) { objc2_symbol_missing("IOConnectGetService"); }
+static void *objc2_wk_IOConnectGetService;
+#define IOConnectGetService ((int32_t (*)(int32_t connect, void *service))objc2_weak_symbol(&objc2_wk_IOConnectGetService, "IOConnectGetService", (void *)objc2_na_IOConnectGetService))
+///|
+/* IOConnectSetNotificationPort: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectSetNotificationPort(int32_t connect, int32_t type_, int32_t port, int64_t reference) { objc2_symbol_missing("IOConnectSetNotificationPort"); }
+static void *objc2_wk_IOConnectSetNotificationPort;
+#define IOConnectSetNotificationPort ((int32_t (*)(int32_t connect, int32_t type_, int32_t port, int64_t reference))objc2_weak_symbol(&objc2_wk_IOConnectSetNotificationPort, "IOConnectSetNotificationPort", (void *)objc2_na_IOConnectSetNotificationPort))
+///|
+/* IOConnectMapMemory: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectMapMemory(int32_t connect, int32_t memory_type, int32_t into_task, void *at_address, void *of_size, int32_t options) { objc2_symbol_missing("IOConnectMapMemory"); }
+static void *objc2_wk_IOConnectMapMemory;
+#define IOConnectMapMemory ((int32_t (*)(int32_t connect, int32_t memory_type, int32_t into_task, void *at_address, void *of_size, int32_t options))objc2_weak_symbol(&objc2_wk_IOConnectMapMemory, "IOConnectMapMemory", (void *)objc2_na_IOConnectMapMemory))
+///|
+/* IOConnectMapMemory64: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectMapMemory64(int32_t connect, int32_t memory_type, int32_t into_task, void *at_address, void *of_size, int32_t options) { objc2_symbol_missing("IOConnectMapMemory64"); }
+static void *objc2_wk_IOConnectMapMemory64;
+#define IOConnectMapMemory64 ((int32_t (*)(int32_t connect, int32_t memory_type, int32_t into_task, void *at_address, void *of_size, int32_t options))objc2_weak_symbol(&objc2_wk_IOConnectMapMemory64, "IOConnectMapMemory64", (void *)objc2_na_IOConnectMapMemory64))
+///|
+/* IOConnectUnmapMemory: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectUnmapMemory(int32_t connect, int32_t memory_type, int32_t from_task, int64_t at_address) { objc2_symbol_missing("IOConnectUnmapMemory"); }
+static void *objc2_wk_IOConnectUnmapMemory;
+#define IOConnectUnmapMemory ((int32_t (*)(int32_t connect, int32_t memory_type, int32_t from_task, int64_t at_address))objc2_weak_symbol(&objc2_wk_IOConnectUnmapMemory, "IOConnectUnmapMemory", (void *)objc2_na_IOConnectUnmapMemory))
+///|
+/* IOConnectUnmapMemory64: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectUnmapMemory64(int32_t connect, int32_t memory_type, int32_t from_task, int64_t at_address) { objc2_symbol_missing("IOConnectUnmapMemory64"); }
+static void *objc2_wk_IOConnectUnmapMemory64;
+#define IOConnectUnmapMemory64 ((int32_t (*)(int32_t connect, int32_t memory_type, int32_t from_task, int64_t at_address))objc2_weak_symbol(&objc2_wk_IOConnectUnmapMemory64, "IOConnectUnmapMemory64", (void *)objc2_na_IOConnectUnmapMemory64))
 ///|
 /* IOConnectSetCFProperties: not on every platform; resolved at run time. */
 static int32_t objc2_na_IOConnectSetCFProperties(int32_t connect, void *properties) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -249,17 +404,35 @@ static int32_t objc2_na_IOConnectSetCFProperty(int32_t connect, void *property_n
 static void *objc2_wk_IOConnectSetCFProperty;
 #define IOConnectSetCFProperty ((int32_t (*)(int32_t connect, void *property_name, void *property))objc2_weak_symbol(&objc2_wk_IOConnectSetCFProperty, "IOConnectSetCFProperty", (void *)objc2_na_IOConnectSetCFProperty))
 ///|
-int32_t IOConnectCallMethod(int32_t connection, int32_t selector, void *input, int32_t input_cnt, void *input_struct, int64_t input_struct_cnt, void *output, void *output_cnt, void *output_struct, void *output_struct_cnt);
+/* IOConnectCallMethod: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectCallMethod(int32_t connection, int32_t selector, void *input, int32_t input_cnt, void *input_struct, int64_t input_struct_cnt, void *output, void *output_cnt, void *output_struct, void *output_struct_cnt) { objc2_symbol_missing("IOConnectCallMethod"); }
+static void *objc2_wk_IOConnectCallMethod;
+#define IOConnectCallMethod ((int32_t (*)(int32_t connection, int32_t selector, void *input, int32_t input_cnt, void *input_struct, int64_t input_struct_cnt, void *output, void *output_cnt, void *output_struct, void *output_struct_cnt))objc2_weak_symbol(&objc2_wk_IOConnectCallMethod, "IOConnectCallMethod", (void *)objc2_na_IOConnectCallMethod))
 ///|
-int32_t IOConnectCallAsyncMethod(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input, int32_t input_cnt, void *input_struct, int64_t input_struct_cnt, void *output, void *output_cnt, void *output_struct, void *output_struct_cnt);
+/* IOConnectCallAsyncMethod: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectCallAsyncMethod(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input, int32_t input_cnt, void *input_struct, int64_t input_struct_cnt, void *output, void *output_cnt, void *output_struct, void *output_struct_cnt) { objc2_symbol_missing("IOConnectCallAsyncMethod"); }
+static void *objc2_wk_IOConnectCallAsyncMethod;
+#define IOConnectCallAsyncMethod ((int32_t (*)(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input, int32_t input_cnt, void *input_struct, int64_t input_struct_cnt, void *output, void *output_cnt, void *output_struct, void *output_struct_cnt))objc2_weak_symbol(&objc2_wk_IOConnectCallAsyncMethod, "IOConnectCallAsyncMethod", (void *)objc2_na_IOConnectCallAsyncMethod))
 ///|
-int32_t IOConnectCallStructMethod(int32_t connection, int32_t selector, void *input_struct, int64_t input_struct_cnt, void *output_struct, void *output_struct_cnt);
+/* IOConnectCallStructMethod: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectCallStructMethod(int32_t connection, int32_t selector, void *input_struct, int64_t input_struct_cnt, void *output_struct, void *output_struct_cnt) { objc2_symbol_missing("IOConnectCallStructMethod"); }
+static void *objc2_wk_IOConnectCallStructMethod;
+#define IOConnectCallStructMethod ((int32_t (*)(int32_t connection, int32_t selector, void *input_struct, int64_t input_struct_cnt, void *output_struct, void *output_struct_cnt))objc2_weak_symbol(&objc2_wk_IOConnectCallStructMethod, "IOConnectCallStructMethod", (void *)objc2_na_IOConnectCallStructMethod))
 ///|
-int32_t IOConnectCallAsyncStructMethod(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input_struct, int64_t input_struct_cnt, void *output_struct, void *output_struct_cnt);
+/* IOConnectCallAsyncStructMethod: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectCallAsyncStructMethod(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input_struct, int64_t input_struct_cnt, void *output_struct, void *output_struct_cnt) { objc2_symbol_missing("IOConnectCallAsyncStructMethod"); }
+static void *objc2_wk_IOConnectCallAsyncStructMethod;
+#define IOConnectCallAsyncStructMethod ((int32_t (*)(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input_struct, int64_t input_struct_cnt, void *output_struct, void *output_struct_cnt))objc2_weak_symbol(&objc2_wk_IOConnectCallAsyncStructMethod, "IOConnectCallAsyncStructMethod", (void *)objc2_na_IOConnectCallAsyncStructMethod))
 ///|
-int32_t IOConnectCallScalarMethod(int32_t connection, int32_t selector, void *input, int32_t input_cnt, void *output, void *output_cnt);
+/* IOConnectCallScalarMethod: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectCallScalarMethod(int32_t connection, int32_t selector, void *input, int32_t input_cnt, void *output, void *output_cnt) { objc2_symbol_missing("IOConnectCallScalarMethod"); }
+static void *objc2_wk_IOConnectCallScalarMethod;
+#define IOConnectCallScalarMethod ((int32_t (*)(int32_t connection, int32_t selector, void *input, int32_t input_cnt, void *output, void *output_cnt))objc2_weak_symbol(&objc2_wk_IOConnectCallScalarMethod, "IOConnectCallScalarMethod", (void *)objc2_na_IOConnectCallScalarMethod))
 ///|
-int32_t IOConnectCallAsyncScalarMethod(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input, int32_t input_cnt, void *output, void *output_cnt);
+/* IOConnectCallAsyncScalarMethod: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOConnectCallAsyncScalarMethod(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input, int32_t input_cnt, void *output, void *output_cnt) { objc2_symbol_missing("IOConnectCallAsyncScalarMethod"); }
+static void *objc2_wk_IOConnectCallAsyncScalarMethod;
+#define IOConnectCallAsyncScalarMethod ((int32_t (*)(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input, int32_t input_cnt, void *output, void *output_cnt))objc2_weak_symbol(&objc2_wk_IOConnectCallAsyncScalarMethod, "IOConnectCallAsyncScalarMethod", (void *)objc2_na_IOConnectCallAsyncScalarMethod))
 ///|
 /* IOConnectTrap0: not on every platform; resolved at run time. */
 static int32_t objc2_na_IOConnectTrap0(int32_t connect, int32_t index) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -301,27 +474,85 @@ static int32_t objc2_na_IOConnectAddClient(int32_t connect, int32_t client) { in
 static void *objc2_wk_IOConnectAddClient;
 #define IOConnectAddClient ((int32_t (*)(int32_t connect, int32_t client))objc2_weak_symbol(&objc2_wk_IOConnectAddClient, "IOConnectAddClient", (void *)objc2_na_IOConnectAddClient))
 ///|
-int32_t IORegistryEntryFromPath(int32_t main_port, void *path);
+/* IORegistryGetRootEntry: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryGetRootEntry(int32_t main_port) { objc2_symbol_missing("IORegistryGetRootEntry"); }
+static void *objc2_wk_IORegistryGetRootEntry;
+#define IORegistryGetRootEntry ((int32_t (*)(int32_t main_port))objc2_weak_symbol(&objc2_wk_IORegistryGetRootEntry, "IORegistryGetRootEntry", (void *)objc2_na_IORegistryGetRootEntry))
 ///|
-int32_t IORegistryCreateIterator(int32_t main_port, void *plane, int32_t options, void *iterator);
+/* IORegistryEntryFromPath: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryFromPath(int32_t main_port, void *path) { objc2_symbol_missing("IORegistryEntryFromPath"); }
+static void *objc2_wk_IORegistryEntryFromPath;
+#define IORegistryEntryFromPath ((int32_t (*)(int32_t main_port, void *path))objc2_weak_symbol(&objc2_wk_IORegistryEntryFromPath, "IORegistryEntryFromPath", (void *)objc2_na_IORegistryEntryFromPath))
 ///|
-int32_t IORegistryEntryCreateIterator(int32_t entry, void *plane, int32_t options, void *iterator);
+/* IORegistryEntryCopyFromPath: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryCopyFromPath(int32_t main_port, void *path) { objc2_symbol_missing("IORegistryEntryCopyFromPath"); }
+static void *objc2_wk_IORegistryEntryCopyFromPath;
+#define IORegistryEntryCopyFromPath ((int32_t (*)(int32_t main_port, void *path))objc2_weak_symbol(&objc2_wk_IORegistryEntryCopyFromPath, "IORegistryEntryCopyFromPath", (void *)objc2_na_IORegistryEntryCopyFromPath))
 ///|
-int32_t IORegistryEntryGetName(int32_t entry, void *name);
+/* IORegistryCreateIterator: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryCreateIterator(int32_t main_port, void *plane, int32_t options, void *iterator) { objc2_symbol_missing("IORegistryCreateIterator"); }
+static void *objc2_wk_IORegistryCreateIterator;
+#define IORegistryCreateIterator ((int32_t (*)(int32_t main_port, void *plane, int32_t options, void *iterator))objc2_weak_symbol(&objc2_wk_IORegistryCreateIterator, "IORegistryCreateIterator", (void *)objc2_na_IORegistryCreateIterator))
 ///|
-int32_t IORegistryEntryGetNameInPlane(int32_t entry, void *plane, void *name);
+/* IORegistryEntryCreateIterator: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryCreateIterator(int32_t entry, void *plane, int32_t options, void *iterator) { objc2_symbol_missing("IORegistryEntryCreateIterator"); }
+static void *objc2_wk_IORegistryEntryCreateIterator;
+#define IORegistryEntryCreateIterator ((int32_t (*)(int32_t entry, void *plane, int32_t options, void *iterator))objc2_weak_symbol(&objc2_wk_IORegistryEntryCreateIterator, "IORegistryEntryCreateIterator", (void *)objc2_na_IORegistryEntryCreateIterator))
 ///|
-int32_t IORegistryEntryGetLocationInPlane(int32_t entry, void *plane, void *location);
+/* IORegistryIteratorEnterEntry: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryIteratorEnterEntry(int32_t iterator) { objc2_symbol_missing("IORegistryIteratorEnterEntry"); }
+static void *objc2_wk_IORegistryIteratorEnterEntry;
+#define IORegistryIteratorEnterEntry ((int32_t (*)(int32_t iterator))objc2_weak_symbol(&objc2_wk_IORegistryIteratorEnterEntry, "IORegistryIteratorEnterEntry", (void *)objc2_na_IORegistryIteratorEnterEntry))
 ///|
-int32_t IORegistryEntryGetPath(int32_t entry, void *plane, void *path);
+/* IORegistryIteratorExitEntry: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryIteratorExitEntry(int32_t iterator) { objc2_symbol_missing("IORegistryIteratorExitEntry"); }
+static void *objc2_wk_IORegistryIteratorExitEntry;
+#define IORegistryIteratorExitEntry ((int32_t (*)(int32_t iterator))objc2_weak_symbol(&objc2_wk_IORegistryIteratorExitEntry, "IORegistryIteratorExitEntry", (void *)objc2_na_IORegistryIteratorExitEntry))
 ///|
-void *IORegistryEntryCopyPath(int32_t entry, void *plane);
+/* IORegistryEntryGetName: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryGetName(int32_t entry, void *name) { objc2_symbol_missing("IORegistryEntryGetName"); }
+static void *objc2_wk_IORegistryEntryGetName;
+#define IORegistryEntryGetName ((int32_t (*)(int32_t entry, void *name))objc2_weak_symbol(&objc2_wk_IORegistryEntryGetName, "IORegistryEntryGetName", (void *)objc2_na_IORegistryEntryGetName))
 ///|
-int32_t IORegistryEntryGetRegistryEntryID(int32_t entry, void *entry_id);
+/* IORegistryEntryGetNameInPlane: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryGetNameInPlane(int32_t entry, void *plane, void *name) { objc2_symbol_missing("IORegistryEntryGetNameInPlane"); }
+static void *objc2_wk_IORegistryEntryGetNameInPlane;
+#define IORegistryEntryGetNameInPlane ((int32_t (*)(int32_t entry, void *plane, void *name))objc2_weak_symbol(&objc2_wk_IORegistryEntryGetNameInPlane, "IORegistryEntryGetNameInPlane", (void *)objc2_na_IORegistryEntryGetNameInPlane))
 ///|
-int32_t IORegistryEntryCreateCFProperties(int32_t entry, void **properties, void *allocator, int32_t options);
+/* IORegistryEntryGetLocationInPlane: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryGetLocationInPlane(int32_t entry, void *plane, void *location) { objc2_symbol_missing("IORegistryEntryGetLocationInPlane"); }
+static void *objc2_wk_IORegistryEntryGetLocationInPlane;
+#define IORegistryEntryGetLocationInPlane ((int32_t (*)(int32_t entry, void *plane, void *location))objc2_weak_symbol(&objc2_wk_IORegistryEntryGetLocationInPlane, "IORegistryEntryGetLocationInPlane", (void *)objc2_na_IORegistryEntryGetLocationInPlane))
 ///|
-void *IORegistryEntrySearchCFProperty(int32_t entry, void *plane, void *key, void *allocator, int32_t options);
+/* IORegistryEntryGetPath: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryGetPath(int32_t entry, void *plane, void *path) { objc2_symbol_missing("IORegistryEntryGetPath"); }
+static void *objc2_wk_IORegistryEntryGetPath;
+#define IORegistryEntryGetPath ((int32_t (*)(int32_t entry, void *plane, void *path))objc2_weak_symbol(&objc2_wk_IORegistryEntryGetPath, "IORegistryEntryGetPath", (void *)objc2_na_IORegistryEntryGetPath))
+///|
+/* IORegistryEntryCopyPath: not on every platform; resolved at run time. */
+static void *objc2_na_IORegistryEntryCopyPath(int32_t entry, void *plane) { objc2_symbol_missing("IORegistryEntryCopyPath"); }
+static void *objc2_wk_IORegistryEntryCopyPath;
+#define IORegistryEntryCopyPath ((void * (*)(int32_t entry, void *plane))objc2_weak_symbol(&objc2_wk_IORegistryEntryCopyPath, "IORegistryEntryCopyPath", (void *)objc2_na_IORegistryEntryCopyPath))
+///|
+/* IORegistryEntryGetRegistryEntryID: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryGetRegistryEntryID(int32_t entry, void *entry_id) { objc2_symbol_missing("IORegistryEntryGetRegistryEntryID"); }
+static void *objc2_wk_IORegistryEntryGetRegistryEntryID;
+#define IORegistryEntryGetRegistryEntryID ((int32_t (*)(int32_t entry, void *entry_id))objc2_weak_symbol(&objc2_wk_IORegistryEntryGetRegistryEntryID, "IORegistryEntryGetRegistryEntryID", (void *)objc2_na_IORegistryEntryGetRegistryEntryID))
+///|
+/* IORegistryEntryCreateCFProperties: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryCreateCFProperties(int32_t entry, void **properties, void *allocator, int32_t options) { objc2_symbol_missing("IORegistryEntryCreateCFProperties"); }
+static void *objc2_wk_IORegistryEntryCreateCFProperties;
+#define IORegistryEntryCreateCFProperties ((int32_t (*)(int32_t entry, void **properties, void *allocator, int32_t options))objc2_weak_symbol(&objc2_wk_IORegistryEntryCreateCFProperties, "IORegistryEntryCreateCFProperties", (void *)objc2_na_IORegistryEntryCreateCFProperties))
+///|
+/* IORegistryEntryCreateCFProperty: not on every platform; resolved at run time. */
+static void *objc2_na_IORegistryEntryCreateCFProperty(int32_t entry, void *key, void *allocator, int32_t options) { objc2_symbol_missing("IORegistryEntryCreateCFProperty"); }
+static void *objc2_wk_IORegistryEntryCreateCFProperty;
+#define IORegistryEntryCreateCFProperty ((void * (*)(int32_t entry, void *key, void *allocator, int32_t options))objc2_weak_symbol(&objc2_wk_IORegistryEntryCreateCFProperty, "IORegistryEntryCreateCFProperty", (void *)objc2_na_IORegistryEntryCreateCFProperty))
+///|
+/* IORegistryEntrySearchCFProperty: not on every platform; resolved at run time. */
+static void *objc2_na_IORegistryEntrySearchCFProperty(int32_t entry, void *plane, void *key, void *allocator, int32_t options) { objc2_symbol_missing("IORegistryEntrySearchCFProperty"); }
+static void *objc2_wk_IORegistryEntrySearchCFProperty;
+#define IORegistryEntrySearchCFProperty ((void * (*)(int32_t entry, void *plane, void *key, void *allocator, int32_t options))objc2_weak_symbol(&objc2_wk_IORegistryEntrySearchCFProperty, "IORegistryEntrySearchCFProperty", (void *)objc2_na_IORegistryEntrySearchCFProperty))
 ///|
 /* IORegistryEntryGetProperty: not on every platform; resolved at run time. */
 static int32_t objc2_na_IORegistryEntryGetProperty(int32_t entry, void *property_name, void *buffer, void *size) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -338,20 +569,55 @@ static int32_t objc2_na_IORegistryEntrySetCFProperty(int32_t entry, void *proper
 static void *objc2_wk_IORegistryEntrySetCFProperty;
 #define IORegistryEntrySetCFProperty ((int32_t (*)(int32_t entry, void *property_name, void *property))objc2_weak_symbol(&objc2_wk_IORegistryEntrySetCFProperty, "IORegistryEntrySetCFProperty", (void *)objc2_na_IORegistryEntrySetCFProperty))
 ///|
-int32_t IORegistryEntryGetChildIterator(int32_t entry, void *plane, void *iterator);
+/* IORegistryEntryGetChildIterator: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryGetChildIterator(int32_t entry, void *plane, void *iterator) { objc2_symbol_missing("IORegistryEntryGetChildIterator"); }
+static void *objc2_wk_IORegistryEntryGetChildIterator;
+#define IORegistryEntryGetChildIterator ((int32_t (*)(int32_t entry, void *plane, void *iterator))objc2_weak_symbol(&objc2_wk_IORegistryEntryGetChildIterator, "IORegistryEntryGetChildIterator", (void *)objc2_na_IORegistryEntryGetChildIterator))
 ///|
-int32_t IORegistryEntryGetChildEntry(int32_t entry, void *plane, void *child);
+/* IORegistryEntryGetChildEntry: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryGetChildEntry(int32_t entry, void *plane, void *child) { objc2_symbol_missing("IORegistryEntryGetChildEntry"); }
+static void *objc2_wk_IORegistryEntryGetChildEntry;
+#define IORegistryEntryGetChildEntry ((int32_t (*)(int32_t entry, void *plane, void *child))objc2_weak_symbol(&objc2_wk_IORegistryEntryGetChildEntry, "IORegistryEntryGetChildEntry", (void *)objc2_na_IORegistryEntryGetChildEntry))
 ///|
-int32_t IORegistryEntryGetParentIterator(int32_t entry, void *plane, void *iterator);
+/* IORegistryEntryGetParentIterator: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryGetParentIterator(int32_t entry, void *plane, void *iterator) { objc2_symbol_missing("IORegistryEntryGetParentIterator"); }
+static void *objc2_wk_IORegistryEntryGetParentIterator;
+#define IORegistryEntryGetParentIterator ((int32_t (*)(int32_t entry, void *plane, void *iterator))objc2_weak_symbol(&objc2_wk_IORegistryEntryGetParentIterator, "IORegistryEntryGetParentIterator", (void *)objc2_na_IORegistryEntryGetParentIterator))
 ///|
-int32_t IORegistryEntryGetParentEntry(int32_t entry, void *plane, void *parent);
+/* IORegistryEntryGetParentEntry: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryGetParentEntry(int32_t entry, void *plane, void *parent) { objc2_symbol_missing("IORegistryEntryGetParentEntry"); }
+static void *objc2_wk_IORegistryEntryGetParentEntry;
+#define IORegistryEntryGetParentEntry ((int32_t (*)(int32_t entry, void *plane, void *parent))objc2_weak_symbol(&objc2_wk_IORegistryEntryGetParentEntry, "IORegistryEntryGetParentEntry", (void *)objc2_na_IORegistryEntryGetParentEntry))
 ///|
-int32_t IORegistryEntryInPlane(int32_t entry, void *plane);
+/* IORegistryEntryInPlane: not on every platform; resolved at run time. */
+static int32_t objc2_na_IORegistryEntryInPlane(int32_t entry, void *plane) { objc2_symbol_missing("IORegistryEntryInPlane"); }
+static void *objc2_wk_IORegistryEntryInPlane;
+#define IORegistryEntryInPlane ((int32_t (*)(int32_t entry, void *plane))objc2_weak_symbol(&objc2_wk_IORegistryEntryInPlane, "IORegistryEntryInPlane", (void *)objc2_na_IORegistryEntryInPlane))
+///|
+/* IOServiceMatching: not on every platform; resolved at run time. */
+static void *objc2_na_IOServiceMatching(void *name) { objc2_symbol_missing("IOServiceMatching"); }
+static void *objc2_wk_IOServiceMatching;
+#define IOServiceMatching ((void * (*)(void *name))objc2_weak_symbol(&objc2_wk_IOServiceMatching, "IOServiceMatching", (void *)objc2_na_IOServiceMatching))
+///|
+/* IOServiceNameMatching: not on every platform; resolved at run time. */
+static void *objc2_na_IOServiceNameMatching(void *name) { objc2_symbol_missing("IOServiceNameMatching"); }
+static void *objc2_wk_IOServiceNameMatching;
+#define IOServiceNameMatching ((void * (*)(void *name))objc2_weak_symbol(&objc2_wk_IOServiceNameMatching, "IOServiceNameMatching", (void *)objc2_na_IOServiceNameMatching))
+///|
+/* IOBSDNameMatching: not on every platform; resolved at run time. */
+static void *objc2_na_IOBSDNameMatching(int32_t main_port, int32_t options, void *bsd_name) { objc2_symbol_missing("IOBSDNameMatching"); }
+static void *objc2_wk_IOBSDNameMatching;
+#define IOBSDNameMatching ((void * (*)(int32_t main_port, int32_t options, void *bsd_name))objc2_weak_symbol(&objc2_wk_IOBSDNameMatching, "IOBSDNameMatching", (void *)objc2_na_IOBSDNameMatching))
 ///|
 /* IOOpenFirmwarePathMatching: not on every platform; resolved at run time. */
 static void *objc2_na_IOOpenFirmwarePathMatching(int32_t main_port, int32_t options, void *path) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_IOOpenFirmwarePathMatching;
 #define IOOpenFirmwarePathMatching ((void * (*)(int32_t main_port, int32_t options, void *path))objc2_weak_symbol(&objc2_wk_IOOpenFirmwarePathMatching, "IOOpenFirmwarePathMatching", (void *)objc2_na_IOOpenFirmwarePathMatching))
+///|
+/* IORegistryEntryIDMatching: not on every platform; resolved at run time. */
+static void *objc2_na_IORegistryEntryIDMatching(int64_t entry_id) { objc2_symbol_missing("IORegistryEntryIDMatching"); }
+static void *objc2_wk_IORegistryEntryIDMatching;
+#define IORegistryEntryIDMatching ((void * (*)(int64_t entry_id))objc2_weak_symbol(&objc2_wk_IORegistryEntryIDMatching, "IORegistryEntryIDMatching", (void *)objc2_na_IORegistryEntryIDMatching))
 ///|
 /* IOServiceOFPathToBSDName: not on every platform; resolved at run time. */
 static int32_t objc2_na_IOServiceOFPathToBSDName(int32_t main_port, void *open_firmware_path, void *bsd_name) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -393,6 +659,11 @@ static int32_t objc2_na_IODestroyPlugInInterface(void **interface) { int32_t obj
 static void *objc2_wk_IODestroyPlugInInterface;
 #define IODestroyPlugInInterface ((int32_t (*)(void **interface))objc2_weak_symbol(&objc2_wk_IODestroyPlugInInterface, "IODestroyPlugInInterface", (void *)objc2_na_IODestroyPlugInInterface))
 ///|
+/* IOCFSerialize: not on every platform; resolved at run time. */
+static void *objc2_na_IOCFSerialize(void *object, int64_t options) { objc2_symbol_missing("IOCFSerialize"); }
+static void *objc2_wk_IOCFSerialize;
+#define IOCFSerialize ((void * (*)(void *object, int64_t options))objc2_weak_symbol(&objc2_wk_IOCFSerialize, "IOCFSerialize", (void *)objc2_na_IOCFSerialize))
+///|
 /* IOURLCreatePropertyFromResource: not on every platform; resolved at run time. */
 static void *objc2_na_IOURLCreatePropertyFromResource(void *alloc, void *url, void *property, void *error_code) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_IOURLCreatePropertyFromResource;
@@ -408,23 +679,55 @@ static int32_t objc2_na_IOURLWriteDataAndPropertiesToResource(void *url, void *d
 static void *objc2_wk_IOURLWriteDataAndPropertiesToResource;
 #define IOURLWriteDataAndPropertiesToResource ((int32_t (*)(void *url, void *data_to_write, void *properties_to_write, void *error_code))objc2_weak_symbol(&objc2_wk_IOURLWriteDataAndPropertiesToResource, "IOURLWriteDataAndPropertiesToResource", (void *)objc2_na_IOURLWriteDataAndPropertiesToResource))
 ///|
-void *IOCFUnserialize(void *buffer, void *allocator, int64_t options, void **error_string);
+/* IOCFUnserialize: not on every platform; resolved at run time. */
+static void *objc2_na_IOCFUnserialize(void *buffer, void *allocator, int64_t options, void **error_string) { objc2_symbol_missing("IOCFUnserialize"); }
+static void *objc2_wk_IOCFUnserialize;
+#define IOCFUnserialize ((void * (*)(void *buffer, void *allocator, int64_t options, void **error_string))objc2_weak_symbol(&objc2_wk_IOCFUnserialize, "IOCFUnserialize", (void *)objc2_na_IOCFUnserialize))
 ///|
-void *IOCFUnserializeBinary(void *buffer, int64_t buffer_size, void *allocator, int64_t options, void **error_string);
+/* IOCFUnserializeBinary: not on every platform; resolved at run time. */
+static void *objc2_na_IOCFUnserializeBinary(void *buffer, int64_t buffer_size, void *allocator, int64_t options, void **error_string) { objc2_symbol_missing("IOCFUnserializeBinary"); }
+static void *objc2_wk_IOCFUnserializeBinary;
+#define IOCFUnserializeBinary ((void * (*)(void *buffer, int64_t buffer_size, void *allocator, int64_t options, void **error_string))objc2_weak_symbol(&objc2_wk_IOCFUnserializeBinary, "IOCFUnserializeBinary", (void *)objc2_na_IOCFUnserializeBinary))
 ///|
-void *IOCFUnserializeWithSize(void *buffer, int64_t buffer_size, void *allocator, int64_t options, void **error_string);
+/* IOCFUnserializeWithSize: not on every platform; resolved at run time. */
+static void *objc2_na_IOCFUnserializeWithSize(void *buffer, int64_t buffer_size, void *allocator, int64_t options, void **error_string) { objc2_symbol_missing("IOCFUnserializeWithSize"); }
+static void *objc2_wk_IOCFUnserializeWithSize;
+#define IOCFUnserializeWithSize ((void * (*)(void *buffer, int64_t buffer_size, void *allocator, int64_t options, void **error_string))objc2_weak_symbol(&objc2_wk_IOCFUnserializeWithSize, "IOCFUnserializeWithSize", (void *)objc2_na_IOCFUnserializeWithSize))
 ///|
-int32_t IODataQueueDataAvailable(void *data_queue);
+/* IODataQueueDataAvailable: not on every platform; resolved at run time. */
+static int32_t objc2_na_IODataQueueDataAvailable(void *data_queue) { objc2_symbol_missing("IODataQueueDataAvailable"); }
+static void *objc2_wk_IODataQueueDataAvailable;
+#define IODataQueueDataAvailable ((int32_t (*)(void *data_queue))objc2_weak_symbol(&objc2_wk_IODataQueueDataAvailable, "IODataQueueDataAvailable", (void *)objc2_na_IODataQueueDataAvailable))
 ///|
-void *IODataQueuePeek(void *data_queue);
+/* IODataQueuePeek: not on every platform; resolved at run time. */
+static void *objc2_na_IODataQueuePeek(void *data_queue) { objc2_symbol_missing("IODataQueuePeek"); }
+static void *objc2_wk_IODataQueuePeek;
+#define IODataQueuePeek ((void * (*)(void *data_queue))objc2_weak_symbol(&objc2_wk_IODataQueuePeek, "IODataQueuePeek", (void *)objc2_na_IODataQueuePeek))
 ///|
-int32_t IODataQueueDequeue(void *data_queue, void *data, void *data_size);
+/* IODataQueueDequeue: not on every platform; resolved at run time. */
+static int32_t objc2_na_IODataQueueDequeue(void *data_queue, void *data, void *data_size) { objc2_symbol_missing("IODataQueueDequeue"); }
+static void *objc2_wk_IODataQueueDequeue;
+#define IODataQueueDequeue ((int32_t (*)(void *data_queue, void *data, void *data_size))objc2_weak_symbol(&objc2_wk_IODataQueueDequeue, "IODataQueueDequeue", (void *)objc2_na_IODataQueueDequeue))
 ///|
-int32_t IODataQueueWaitForAvailableData(void *data_queue, int32_t notification_port);
+/* IODataQueueWaitForAvailableData: not on every platform; resolved at run time. */
+static int32_t objc2_na_IODataQueueWaitForAvailableData(void *data_queue, int32_t notification_port) { objc2_symbol_missing("IODataQueueWaitForAvailableData"); }
+static void *objc2_wk_IODataQueueWaitForAvailableData;
+#define IODataQueueWaitForAvailableData ((int32_t (*)(void *data_queue, int32_t notification_port))objc2_weak_symbol(&objc2_wk_IODataQueueWaitForAvailableData, "IODataQueueWaitForAvailableData", (void *)objc2_na_IODataQueueWaitForAvailableData))
 ///|
-int32_t IODataQueueEnqueue(void *data_queue, void *data, int32_t data_size);
+/* IODataQueueAllocateNotificationPort: not on every platform; resolved at run time. */
+static int32_t objc2_na_IODataQueueAllocateNotificationPort(void) { objc2_symbol_missing("IODataQueueAllocateNotificationPort"); }
+static void *objc2_wk_IODataQueueAllocateNotificationPort;
+#define IODataQueueAllocateNotificationPort ((int32_t (*)(void))objc2_weak_symbol(&objc2_wk_IODataQueueAllocateNotificationPort, "IODataQueueAllocateNotificationPort", (void *)objc2_na_IODataQueueAllocateNotificationPort))
 ///|
-int32_t IODataQueueSetNotificationPort(void *data_queue, int32_t notify_port);
+/* IODataQueueEnqueue: not on every platform; resolved at run time. */
+static int32_t objc2_na_IODataQueueEnqueue(void *data_queue, void *data, int32_t data_size) { objc2_symbol_missing("IODataQueueEnqueue"); }
+static void *objc2_wk_IODataQueueEnqueue;
+#define IODataQueueEnqueue ((int32_t (*)(void *data_queue, void *data, int32_t data_size))objc2_weak_symbol(&objc2_wk_IODataQueueEnqueue, "IODataQueueEnqueue", (void *)objc2_na_IODataQueueEnqueue))
+///|
+/* IODataQueueSetNotificationPort: not on every platform; resolved at run time. */
+static int32_t objc2_na_IODataQueueSetNotificationPort(void *data_queue, int32_t notify_port) { objc2_symbol_missing("IODataQueueSetNotificationPort"); }
+static void *objc2_wk_IODataQueueSetNotificationPort;
+#define IODataQueueSetNotificationPort ((int32_t (*)(void *data_queue, int32_t notify_port))objc2_weak_symbol(&objc2_wk_IODataQueueSetNotificationPort, "IODataQueueSetNotificationPort", (void *)objc2_na_IODataQueueSetNotificationPort))
 ///|
 /* IOAccelFindAccelerator: not on every platform; resolved at run time. */
 static int32_t objc2_na_IOAccelFindAccelerator(int32_t framebuffer, void *p_accelerator, void *p_framebuffer_index) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -1726,6 +2029,36 @@ int32_t objc2_IOMasterPort(int32_t bootstrap_port, void *main_port) {
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_IONotificationPortCreate(int32_t main_port) {
+  return IONotificationPortCreate(main_port);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_IONotificationPortDestroy(void *notify) {
+  IONotificationPortDestroy(notify);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IONotificationPortGetRunLoopSource(void *notify) {
+  return IONotificationPortGetRunLoopSource(notify);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IONotificationPortGetMachPort(void *notify) {
+  return IONotificationPortGetMachPort(notify);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IONotificationPortSetImportanceReceiver(void *notify) {
+  return IONotificationPortSetImportanceReceiver(notify);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void objc2_IONotificationPortSetDispatchQueue(void *notify, void *queue) {
   IONotificationPortSetDispatchQueue(notify, objc2_unwrap(queue));
 }
@@ -1738,14 +2071,86 @@ int32_t objc2_IOCreateReceivePort(int32_t msg_type, void *recv_port) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_IOObjectRelease(int32_t object) {
+  return IOObjectRelease(object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOObjectRetain(int32_t object) {
+  return IOObjectRetain(object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_IOObjectGetClass(int32_t object, void *class_name) {
   return IOObjectGetClass(object, objc2_bytes_or_null(class_name));
 }
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_IOObjectCopyClass(int32_t object) {
+  return IOObjectCopyClass(object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOObjectCopySuperclassForClass(void *classname) {
+  return IOObjectCopySuperclassForClass(classname);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOObjectCopyBundleIdentifierForClass(void *classname) {
+  return IOObjectCopyBundleIdentifierForClass(classname);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_IOObjectConformsTo(int32_t object, void *class_name) {
   return IOObjectConformsTo(object, objc2_bytes_or_null(class_name));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOObjectIsEqualTo(int32_t object, int32_t an_object) {
+  return IOObjectIsEqualTo(object, an_object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOObjectGetKernelRetainCount(int32_t object) {
+  return IOObjectGetKernelRetainCount(object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOObjectGetUserRetainCount(int32_t object) {
+  return IOObjectGetUserRetainCount(object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOObjectGetRetainCount(int32_t object) {
+  return IOObjectGetRetainCount(object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOIteratorNext(int32_t iterator) {
+  return IOIteratorNext(iterator);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_IOIteratorReset(int32_t iterator) {
+  IOIteratorReset(iterator);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOIteratorIsValid(int32_t iterator) {
+  return IOIteratorIsValid(iterator);
 }
 
 ///|
@@ -1804,8 +2209,32 @@ int32_t objc2_IOServiceOpenAsFileDescriptor(int32_t service, int32_t oflag) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_IOServiceClose(int32_t connect) {
+  return IOServiceClose(connect);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOConnectAddRef(int32_t connect) {
+  return IOConnectAddRef(connect);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOConnectRelease(int32_t connect) {
+  return IOConnectRelease(connect);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_IOConnectGetService(int32_t connect, void *service) {
   return IOConnectGetService(connect, objc2_bytes_or_null(service));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOConnectSetNotificationPort(int32_t connect, int32_t type_, int32_t port, int64_t reference) {
+  return IOConnectSetNotificationPort(connect, type_, port, reference);
 }
 
 ///|
@@ -1818,6 +2247,18 @@ int32_t objc2_IOConnectMapMemory(int32_t connect, int32_t memory_type, int32_t i
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOConnectMapMemory64(int32_t connect, int32_t memory_type, int32_t into_task, void *at_address, void *of_size, int32_t options) {
   return IOConnectMapMemory64(connect, memory_type, into_task, objc2_bytes_or_null(at_address), objc2_bytes_or_null(of_size), options);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOConnectUnmapMemory(int32_t connect, int32_t memory_type, int32_t from_task, int64_t at_address) {
+  return IOConnectUnmapMemory(connect, memory_type, from_task, at_address);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOConnectUnmapMemory64(int32_t connect, int32_t memory_type, int32_t from_task, int64_t at_address) {
+  return IOConnectUnmapMemory64(connect, memory_type, from_task, at_address);
 }
 
 ///|
@@ -1936,8 +2377,20 @@ int32_t objc2_IOConnectAddClient(int32_t connect, int32_t client) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_IORegistryGetRootEntry(int32_t main_port) {
+  return IORegistryGetRootEntry(main_port);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_IORegistryEntryFromPath(int32_t main_port, void *path) {
   return IORegistryEntryFromPath(main_port, objc2_bytes_or_null(path));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IORegistryEntryCopyFromPath(int32_t main_port, void *path) {
+  return IORegistryEntryCopyFromPath(main_port, path);
 }
 
 ///|
@@ -1950,6 +2403,18 @@ int32_t objc2_IORegistryCreateIterator(int32_t main_port, void *plane, int32_t o
 MOONBIT_FFI_EXPORT
 int32_t objc2_IORegistryEntryCreateIterator(int32_t entry, void *plane, int32_t options, void *iterator) {
   return IORegistryEntryCreateIterator(entry, objc2_bytes_or_null(plane), options, objc2_bytes_or_null(iterator));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IORegistryIteratorEnterEntry(int32_t iterator) {
+  return IORegistryIteratorEnterEntry(iterator);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IORegistryIteratorExitEntry(int32_t iterator) {
+  return IORegistryIteratorExitEntry(iterator);
 }
 
 ///|
@@ -1998,6 +2463,12 @@ void *objc2_IORegistryEntryCreateCFProperties(int32_t entry, void *allocator, in
     return 0;
   }
   return properties;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IORegistryEntryCreateCFProperty(int32_t entry, void *key, void *allocator, int32_t options) {
+  return IORegistryEntryCreateCFProperty(entry, key, allocator, options);
 }
 
 ///|
@@ -2056,8 +2527,32 @@ int32_t objc2_IORegistryEntryInPlane(int32_t entry, void *plane) {
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_IOServiceMatching(void *name) {
+  return IOServiceMatching(name);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOServiceNameMatching(void *name) {
+  return IOServiceNameMatching(name);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOBSDNameMatching(int32_t main_port, int32_t options, void *bsd_name) {
+  return IOBSDNameMatching(main_port, options, bsd_name);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_IOOpenFirmwarePathMatching(int32_t main_port, int32_t options, void *path) {
   return IOOpenFirmwarePathMatching(main_port, options, path);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IORegistryEntryIDMatching(int64_t entry_id) {
+  return IORegistryEntryIDMatching(entry_id);
 }
 
 ///|
@@ -2118,6 +2613,12 @@ void *objc2_IODestroyPlugInInterface(void) {
     return 0;
   }
   return interface;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOCFSerialize(void *object, int64_t options) {
+  return IOCFSerialize(object, options);
 }
 
 ///|
@@ -2231,6 +2732,12 @@ int32_t objc2_IODataQueueWaitForAvailableData(int32_t notification_port) {
   objc2_set_lane_i64(6, (int64_t)(int32_t)((int32_t)data_queue.f6));
   objc2_set_lane_i64(7, (int64_t)(int32_t)((int32_t)data_queue.f7));
   return objc2_r;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IODataQueueAllocateNotificationPort(void) {
+  return IODataQueueAllocateNotificationPort();
 }
 
 ///|

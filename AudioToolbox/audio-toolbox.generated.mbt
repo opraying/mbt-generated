@@ -26118,7 +26118,7 @@ pub fn audio_component_instance_dispose(
 #borrow(in_instance)
 pub extern "C" fn audio_component_instance_get_component(
   in_instance : @Objc2Runtime.Ptr,
-) -> AudioComponent = "AudioComponentInstanceGetComponent"
+) -> AudioComponent = "objc2_AudioComponentInstanceGetComponent"
 
 ///|
 /// Determines if an audio component instance implements a particular component
@@ -26137,7 +26137,7 @@ pub extern "C" fn audio_component_instance_get_component(
 pub extern "C" fn audio_component_instance_can_do(
   in_instance : @Objc2Runtime.Ptr,
   in_selector_id : Int32,
-) -> Bool = "AudioComponentInstanceCanDo"
+) -> Bool = "objc2_AudioComponentInstanceCanDo"
 
 ///|
 #borrow(in_name, in_factory)
@@ -26884,7 +26884,7 @@ pub fn audio_codec_initialize(
 #borrow(in_codec)
 pub extern "C" fn audio_codec_uninitialize_status(
   in_codec : @Objc2Runtime.Ptr,
-) -> Int32 = "AudioCodecUninitialize"
+) -> Int32 = "objc2_AudioCodecUninitialize"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_codec_uninitialize_status` returns the raw code.
@@ -27275,7 +27275,7 @@ pub fn audio_codec_produce_output_buffer_list(
 #borrow(in_codec)
 pub extern "C" fn audio_codec_reset_status(
   in_codec : @Objc2Runtime.Ptr,
-) -> Int32 = "AudioCodecReset"
+) -> Int32 = "objc2_AudioCodecReset"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_codec_reset_status` returns the raw code.
@@ -28087,7 +28087,7 @@ extern "C" fn objc2_ffi_audio_unit_schedule_parameters(
   in_unit : @Objc2Runtime.Ptr,
   in_parameter_event : @Objc2Runtime.Ptr,
   in_num_param_events : Int32,
-) -> Int32 = "AudioUnitScheduleParameters"
+) -> Int32 = "objc2_AudioUnitScheduleParameters"
 
 ///|
 /// Schedule changes to the value of a parameter
@@ -28607,7 +28607,7 @@ extern "C" fn objc2_ffi_audio_unit_reset(
   in_unit : @Objc2Runtime.Ptr,
   in_scope : Int32,
   in_element : Int32,
-) -> Int32 = "AudioUnitReset"
+) -> Int32 = "objc2_AudioUnitReset"
 
 ///|
 /// reset an audio unit's render state
@@ -28818,7 +28818,7 @@ pub fn[S : @CoreFoundation.AsCFString] audio_output_unit_publish(
 #deprecated("Apple SDK: iOS 13.0, tvOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub extern "C" fn audio_component_get_last_active_time(
   comp : AudioComponent,
-) -> Double = "AudioComponentGetLastActiveTime"
+) -> Double = "objc2_AudioComponentGetLastActiveTime"
 
 ///|
 #borrow(extension_identifier, audio_component_info)
@@ -28970,7 +28970,7 @@ extern "C" fn objc2_ffi_music_device_midi_event(
   in_data1 : Int32,
   in_data2 : Int32,
   in_offset_sample_frame : Int32,
-) -> Int32 = "MusicDeviceMIDIEvent"
+) -> Int32 = "objc2_MusicDeviceMIDIEvent"
 
 ///|
 /// Used to sent MIDI channel messages to an audio unit
@@ -29067,7 +29067,7 @@ extern "C" fn objc2_ffi_music_device_sys_ex(
   in_unit : @Objc2Runtime.Ptr,
   in_data : Bytes,
   in_length : Int32,
-) -> Int32 = "MusicDeviceSysEx"
+) -> Int32 = "objc2_MusicDeviceSysEx"
 
 ///|
 /// used to send any non-channel MIDI event to an audio unit
@@ -29134,7 +29134,7 @@ extern "C" fn objc2_ffi_music_device_midi_event_list(
   in_unit : @Objc2Runtime.Ptr,
   in_offset_sample_frame : Int32,
   evt_list : @Objc2Runtime.Ptr,
-) -> Int32 = "MusicDeviceMIDIEventList"
+) -> Int32 = "objc2_MusicDeviceMIDIEventList"
 
 ///|
 /// Used to send MIDI messages to an audio unit
@@ -29353,7 +29353,7 @@ extern "C" fn objc2_ffi_music_device_stop_note(
   in_group_id : Int32,
   in_note_instance_id : Int32,
   in_offset_sample_frame : Int32,
-) -> Int32 = "MusicDeviceStopNote"
+) -> Int32 = "objc2_MusicDeviceStopNote"
 
 ///|
 /// used to stop notes started with the MusicDeviceStartNote call
@@ -29550,7 +29550,7 @@ pub fn new_au_graph() -> AUGraph raise @Objc2Runtime.StatusError {
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/disposeaugraph(_:)
 #borrow(in_graph)
-pub extern "C" fn dispose_au_graph_status(in_graph : AUGraph) -> Int32 = "DisposeAUGraph"
+pub extern "C" fn dispose_au_graph_status(in_graph : AUGraph) -> Int32 = "objc2_DisposeAUGraph"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `dispose_au_graph_status` returns the raw code.
@@ -29639,7 +29639,7 @@ pub fn au_graph_add_node(
 pub extern "C" fn au_graph_remove_node_status(
   in_graph : AUGraph,
   in_node : Int32,
-) -> Int32 = "AUGraphRemoveNode"
+) -> Int32 = "objc2_AUGraphRemoveNode"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_remove_node_status` returns the raw code.
@@ -29994,7 +29994,7 @@ extern "C" fn objc2_ffi_au_graph_connect_node_input(
   in_source_output_number : Int32,
   in_dest_node : Int32,
   in_dest_input_number : Int32,
-) -> Int32 = "AUGraphConnectNodeInput"
+) -> Int32 = "objc2_AUGraphConnectNodeInput"
 
 ///|
 /// connect a node's output to a node's input
@@ -30044,7 +30044,7 @@ extern "C" fn objc2_ffi_au_graph_set_node_input_callback(
   in_dest_node : Int32,
   in_dest_input_number : Int32,
   in_input_callback : @Objc2Runtime.Ptr,
-) -> Int32 = "AUGraphSetNodeInputCallback"
+) -> Int32 = "objc2_AUGraphSetNodeInputCallback"
 
 ///|
 /// Set a callback for the specified node's specified input.
@@ -30096,7 +30096,7 @@ extern "C" fn objc2_ffi_au_graph_disconnect_node_input(
   in_graph : AUGraph,
   in_dest_node : Int32,
   in_dest_input_number : Int32,
-) -> Int32 = "AUGraphDisconnectNodeInput"
+) -> Int32 = "objc2_AUGraphDisconnectNodeInput"
 
 ///|
 /// disconnect a node's input
@@ -30148,7 +30148,7 @@ pub fn au_graph_disconnect_node_input(
 #borrow(in_graph)
 pub extern "C" fn au_graph_clear_connections_status(
   in_graph : AUGraph,
-) -> Int32 = "AUGraphClearConnections"
+) -> Int32 = "objc2_AUGraphClearConnections"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_clear_connections_status` returns the raw code.
@@ -30213,7 +30213,7 @@ extern "C" fn objc2_ffi_au_graph_get_interaction_info(
   in_graph : AUGraph,
   in_interaction_index : Int32,
   out_interaction : @Objc2Runtime.Ptr,
-) -> Int32 = "AUGraphGetInteractionInfo"
+) -> Int32 = "objc2_AUGraphGetInteractionInfo"
 
 ///|
 /// Retrieve information about a particular interaction in a graph
@@ -30489,7 +30489,7 @@ pub fn au_graph_update(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphopen(_:)
 #borrow(in_graph)
-pub extern "C" fn au_graph_open_status(in_graph : AUGraph) -> Int32 = "AUGraphOpen"
+pub extern "C" fn au_graph_open_status(in_graph : AUGraph) -> Int32 = "objc2_AUGraphOpen"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_open_status` returns the raw code.
@@ -30509,7 +30509,7 @@ pub fn au_graph_open(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphclose(_:)
 #borrow(in_graph)
-pub extern "C" fn au_graph_close_status(in_graph : AUGraph) -> Int32 = "AUGraphClose"
+pub extern "C" fn au_graph_close_status(in_graph : AUGraph) -> Int32 = "objc2_AUGraphClose"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_close_status` returns the raw code.
@@ -30534,7 +30534,7 @@ pub fn au_graph_close(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphinitialize(_:)
 #borrow(in_graph)
-pub extern "C" fn au_graph_initialize_status(in_graph : AUGraph) -> Int32 = "AUGraphInitialize"
+pub extern "C" fn au_graph_initialize_status(in_graph : AUGraph) -> Int32 = "objc2_AUGraphInitialize"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_initialize_status` returns the raw code.
@@ -30554,7 +30554,7 @@ pub fn au_graph_initialize(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphuninitialize(_:)
 #borrow(in_graph)
-pub extern "C" fn au_graph_uninitialize_status(in_graph : AUGraph) -> Int32 = "AUGraphUninitialize"
+pub extern "C" fn au_graph_uninitialize_status(in_graph : AUGraph) -> Int32 = "objc2_AUGraphUninitialize"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_uninitialize_status` returns the raw code.
@@ -30576,7 +30576,7 @@ pub fn au_graph_uninitialize(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphstart(_:)
 #borrow(in_graph)
-pub extern "C" fn au_graph_start_status(in_graph : AUGraph) -> Int32 = "AUGraphStart"
+pub extern "C" fn au_graph_start_status(in_graph : AUGraph) -> Int32 = "objc2_AUGraphStart"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_start_status` returns the raw code.
@@ -30596,7 +30596,7 @@ pub fn au_graph_start(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphstop(_:)
 #borrow(in_graph)
-pub extern "C" fn au_graph_stop_status(in_graph : AUGraph) -> Int32 = "AUGraphStop"
+pub extern "C" fn au_graph_stop_status(in_graph : AUGraph) -> Int32 = "objc2_AUGraphStop"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_stop_status` returns the raw code.
@@ -30767,7 +30767,7 @@ pub extern "C" fn au_graph_add_render_notify_status(
   in_graph : AUGraph,
   in_callback : @Objc2Runtime.Ptr,
   in_ref_con : @Objc2Runtime.Ptr,
-) -> Int32 = "AUGraphAddRenderNotify"
+) -> Int32 = "objc2_AUGraphAddRenderNotify"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_add_render_notify_status` returns the raw code.
@@ -30794,7 +30794,7 @@ pub extern "C" fn au_graph_remove_render_notify_status(
   in_graph : AUGraph,
   in_callback : @Objc2Runtime.Ptr,
   in_ref_con : @Objc2Runtime.Ptr,
-) -> Int32 = "AUGraphRemoveRenderNotify"
+) -> Int32 = "objc2_AUGraphRemoveRenderNotify"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_remove_render_notify_status` returns the raw code.
@@ -31674,7 +31674,7 @@ pub fn audio_converter_new_with_options(
 #borrow(in_audio_converter)
 pub extern "C" fn audio_converter_dispose_status(
   in_audio_converter : AudioConverter,
-) -> Int32 = "AudioConverterDispose"
+) -> Int32 = "objc2_AudioConverterDispose"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_converter_dispose_status` returns the raw code.
@@ -31704,7 +31704,7 @@ pub fn audio_converter_dispose(
 #borrow(in_audio_converter)
 pub extern "C" fn audio_converter_reset_status(
   in_audio_converter : AudioConverter,
-) -> Int32 = "AudioConverterReset"
+) -> Int32 = "objc2_AudioConverterReset"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_converter_reset_status` returns the raw code.
@@ -32420,7 +32420,7 @@ extern "C" fn objc2_ffi_audio_converter_convert_complex_buffer(
   in_number_pcm_frames : Int32,
   in_input_data : @Objc2Runtime.Ptr,
   out_output_data : @Objc2Runtime.Ptr,
-) -> Int32 = "AudioConverterConvertComplexBuffer"
+) -> Int32 = "objc2_AudioConverterConvertComplexBuffer"
 
 ///|
 /// Converts PCM data from an input buffer list to an output buffer list.
@@ -33058,7 +33058,7 @@ pub fn audio_file_open_with_callbacks(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiofileclose(_:)
 #borrow(in_audio_file)
-pub extern "C" fn audio_file_close_status(in_audio_file : AudioFileID) -> Int32 = "AudioFileClose"
+pub extern "C" fn audio_file_close_status(in_audio_file : AudioFileID) -> Int32 = "objc2_AudioFileClose"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_file_close_status` returns the raw code.
@@ -33091,7 +33091,7 @@ pub fn audio_file_close(
 #borrow(in_audio_file)
 pub extern "C" fn audio_file_optimize_status(
   in_audio_file : AudioFileID,
-) -> Int32 = "AudioFileOptimize"
+) -> Int32 = "objc2_AudioFileOptimize"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_file_optimize_status` returns the raw code.
@@ -34128,7 +34128,7 @@ extern "C" fn objc2_ffi_audio_file_remove_user_data(
   in_audio_file : AudioFileID,
   in_user_data_id : Int32,
   in_index : Int32,
-) -> Int32 = "AudioFileRemoveUserData"
+) -> Int32 = "objc2_AudioFileRemoveUserData"
 
 ///|
 /// Remove a user chunk in a file.
@@ -34978,7 +34978,7 @@ pub fn audio_file_stream_set_property(
 #borrow(in_audio_file_stream)
 pub extern "C" fn audio_file_stream_close_status(
   in_audio_file_stream : AudioFileStreamID,
-) -> Int32 = "AudioFileStreamClose"
+) -> Int32 = "objc2_AudioFileStreamClose"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_file_stream_close_status` returns the raw code.
@@ -35860,7 +35860,7 @@ pub fn audio_queue_new_input_with_dispatch_queue_raw(
 pub extern "C" fn audio_queue_dispose_status(
   in_aq : AudioQueue,
   in_immediate : Bool,
-) -> Int32 = "AudioQueueDispose"
+) -> Int32 = "objc2_AudioQueueDispose"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_queue_dispose_status` returns the raw code.
@@ -36067,7 +36067,7 @@ pub fn audio_queue_allocate_buffer_with_packet_descriptions(
 pub extern "C" fn audio_queue_free_buffer_status(
   in_aq : AudioQueue,
   in_buffer : AudioQueueBuffer,
-) -> Int32 = "AudioQueueFreeBuffer"
+) -> Int32 = "objc2_AudioQueueFreeBuffer"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_queue_free_buffer_status` returns the raw code.
@@ -36088,7 +36088,7 @@ extern "C" fn objc2_ffi_audio_queue_enqueue_buffer(
   in_buffer : AudioQueueBuffer,
   in_num_packet_descs : Int32,
   in_packet_descs : @Objc2Runtime.Ptr,
-) -> Int32 = "AudioQueueEnqueueBuffer"
+) -> Int32 = "objc2_AudioQueueEnqueueBuffer"
 
 ///|
 /// Assigns a buffer to an audio queue for recording or playback.
@@ -36749,7 +36749,7 @@ pub fn audio_queue_prime(
 pub extern "C" fn audio_queue_stop_status(
   in_aq : AudioQueue,
   in_immediate : Bool,
-) -> Int32 = "AudioQueueStop"
+) -> Int32 = "objc2_AudioQueueStop"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_queue_stop_status` returns the raw code.
@@ -36777,7 +36777,7 @@ pub fn audio_queue_stop(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audioqueuepause(_:)
 #borrow(in_aq)
-pub extern "C" fn audio_queue_pause_status(in_aq : AudioQueue) -> Int32 = "AudioQueuePause"
+pub extern "C" fn audio_queue_pause_status(in_aq : AudioQueue) -> Int32 = "objc2_AudioQueuePause"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_queue_pause_status` returns the raw code.
@@ -36812,7 +36812,7 @@ pub fn audio_queue_pause(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audioqueueflush(_:)
 #borrow(in_aq)
-pub extern "C" fn audio_queue_flush_status(in_aq : AudioQueue) -> Int32 = "AudioQueueFlush"
+pub extern "C" fn audio_queue_flush_status(in_aq : AudioQueue) -> Int32 = "objc2_AudioQueueFlush"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_queue_flush_status` returns the raw code.
@@ -36848,7 +36848,7 @@ pub fn audio_queue_flush(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audioqueuereset(_:)
 #borrow(in_aq)
-pub extern "C" fn audio_queue_reset_status(in_aq : AudioQueue) -> Int32 = "AudioQueueReset"
+pub extern "C" fn audio_queue_reset_status(in_aq : AudioQueue) -> Int32 = "objc2_AudioQueueReset"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_queue_reset_status` returns the raw code.
@@ -37425,7 +37425,7 @@ pub fn audio_queue_create_timeline(
 pub extern "C" fn audio_queue_dispose_timeline_status(
   in_aq : AudioQueue,
   in_timeline : AudioQueueTimeline,
-) -> Int32 = "AudioQueueDisposeTimeline"
+) -> Int32 = "objc2_AudioQueueDisposeTimeline"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_queue_dispose_timeline_status` returns the raw code.
@@ -38576,7 +38576,7 @@ pub fn audio_queue_processing_tap_new(
 #borrow(in_aq_tap)
 pub extern "C" fn audio_queue_processing_tap_dispose_status(
   in_aq_tap : AudioQueueProcessingTap,
-) -> Int32 = "AudioQueueProcessingTapDispose"
+) -> Int32 = "objc2_AudioQueueProcessingTapDispose"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_queue_processing_tap_dispose_status` returns the raw code.
@@ -39592,7 +39592,7 @@ pub fn audio_services_create_system_sound_id(
 ///|
 extern "C" fn objc2_ffi_audio_services_dispose_system_sound_id(
   in_system_sound_id : Int32,
-) -> Int32 = "AudioServicesDisposeSystemSoundID"
+) -> Int32 = "objc2_AudioServicesDisposeSystemSoundID"
 
 ///|
 /// Allows the System Sound server to dispose any resources needed for the provided
@@ -39991,7 +39991,7 @@ pub fn audio_services_set_property(
 ///|
 extern "C" fn objc2_ffi_audio_services_play_alert_sound(
   in_system_sound_id : Int32,
-) -> Unit = "AudioServicesPlayAlertSound"
+) -> Unit = "objc2_AudioServicesPlayAlertSound"
 
 ///|
 /// This function will be deprecated in a future release. Use AudioServicesPlayAlertSoundWithCompletion instead.
@@ -40018,7 +40018,7 @@ pub fn audio_services_play_alert_sound(
 ///|
 extern "C" fn objc2_ffi_audio_services_play_system_sound(
   in_system_sound_id : Int32,
-) -> Unit = "AudioServicesPlaySystemSound"
+) -> Unit = "objc2_AudioServicesPlaySystemSound"
 
 ///|
 /// This function will be deprecated in a future release. Use AudioServicesPlaySystemSoundWithCompletion instead.
@@ -40148,7 +40148,7 @@ pub fn audio_services_add_system_sound_completion(
 ///|
 extern "C" fn objc2_ffi_audio_services_remove_system_sound_completion(
   in_system_sound_id : Int32,
-) -> Unit = "AudioServicesRemoveSystemSoundCompletion"
+) -> Unit = "objc2_AudioServicesRemoveSystemSoundCompletion"
 
 ///|
 /// This function will be deprecated in a future release. Use AudioServicesPlayAlertSoundWithCompletion
@@ -40525,7 +40525,7 @@ pub fn au_listener_create(
 #borrow(in_listener)
 pub extern "C" fn au_listener_dispose_status(
   in_listener : AUParameterListener,
-) -> Int32 = "AUListenerDispose"
+) -> Int32 = "objc2_AUListenerDispose"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_listener_dispose_status` returns the raw code.
@@ -40561,7 +40561,7 @@ pub extern "C" fn au_listener_add_parameter_status(
   in_listener : AUParameterListener,
   in_object : @Objc2Runtime.Ptr,
   in_parameter : @Objc2Runtime.Ptr,
-) -> Int32 = "AUListenerAddParameter"
+) -> Int32 = "objc2_AUListenerAddParameter"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_listener_add_parameter_status` returns the raw code.
@@ -40593,7 +40593,7 @@ pub extern "C" fn au_listener_remove_parameter_status(
   in_listener : AUParameterListener,
   in_object : @Objc2Runtime.Ptr,
   in_parameter : @Objc2Runtime.Ptr,
-) -> Int32 = "AUListenerRemoveParameter"
+) -> Int32 = "objc2_AUListenerRemoveParameter"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_listener_remove_parameter_status` returns the raw code.
@@ -40711,7 +40711,7 @@ extern "C" fn objc2_ffi_au_parameter_listener_notify(
   in_sending_listener : AUParameterListener,
   in_sending_object : @Objc2Runtime.Ptr,
   in_parameter : @Objc2Runtime.Ptr,
-) -> Int32 = "AUParameterListenerNotify"
+) -> Int32 = "objc2_AUParameterListenerNotify"
 
 ///|
 /// Notify listeners of a past parameter change.
@@ -41058,7 +41058,7 @@ pub extern "C" fn au_event_listener_add_event_type_status(
   in_listener : AUEventListener,
   in_object : @Objc2Runtime.Ptr,
   in_event : @Objc2Runtime.Ptr,
-) -> Int32 = "AUEventListenerAddEventType"
+) -> Int32 = "objc2_AUEventListenerAddEventType"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_event_listener_add_event_type_status` returns the raw code.
@@ -41092,7 +41092,7 @@ pub extern "C" fn au_event_listener_remove_event_type_status(
   in_listener : AUEventListener,
   in_object : @Objc2Runtime.Ptr,
   in_event : @Objc2Runtime.Ptr,
-) -> Int32 = "AUEventListenerRemoveEventType"
+) -> Int32 = "objc2_AUEventListenerRemoveEventType"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_event_listener_remove_event_type_status` returns the raw code.
@@ -41113,7 +41113,7 @@ extern "C" fn objc2_ffi_au_event_listener_notify(
   in_sending_listener : AUEventListener,
   in_sending_object : @Objc2Runtime.Ptr,
   in_event : @Objc2Runtime.Ptr,
-) -> Int32 = "AUEventListenerNotify"
+) -> Int32 = "objc2_AUEventListenerNotify"
 
 ///|
 /// Deliver an AudioUnitEvent to all listeners registered to receive it.
@@ -41292,7 +41292,7 @@ pub fn au_parameter_format_value(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/cashow(_:)
 #borrow(in_object)
-pub extern "C" fn ca_show(in_object : @Objc2Runtime.Ptr) -> Unit = "CAShow"
+pub extern "C" fn ca_show(in_object : @Objc2Runtime.Ptr) -> Unit = "objc2_CAShow"
 
 ///|
 /// Print the internal state of an object to the supplied FILE*.
@@ -41302,7 +41302,7 @@ pub extern "C" fn ca_show(in_object : @Objc2Runtime.Ptr) -> Unit = "CAShow"
 pub extern "C" fn ca_show_file(
   in_object : @Objc2Runtime.Ptr,
   in_file : @Objc2Runtime.Ptr,
-) -> Unit = "CAShowFile"
+) -> Unit = "objc2_CAShowFile"
 
 ///|
 /// Opens an audio file specified by a CFURLRef.
@@ -41639,7 +41639,7 @@ pub fn ext_audio_file_create_with_url(
 #borrow(in_ext_audio_file)
 pub extern "C" fn ext_audio_file_dispose_status(
   in_ext_audio_file : ExtAudioFile,
-) -> Int32 = "ExtAudioFileDispose"
+) -> Int32 = "objc2_ExtAudioFileDispose"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ext_audio_file_dispose_status` returns the raw code.
@@ -41743,7 +41743,7 @@ extern "C" fn objc2_ffi_ext_audio_file_write(
   in_ext_audio_file : ExtAudioFile,
   in_number_frames : Int32,
   io_data : @Objc2Runtime.Ptr,
-) -> Int32 = "ExtAudioFileWrite"
+) -> Int32 = "objc2_ExtAudioFileWrite"
 
 ///|
 /// Perform a synchronous sequential write.
@@ -41812,7 +41812,7 @@ extern "C" fn objc2_ffi_ext_audio_file_write_async(
   in_ext_audio_file : ExtAudioFile,
   in_number_frames : Int32,
   io_data : @Objc2Runtime.Ptr,
-) -> Int32 = "ExtAudioFileWriteAsync"
+) -> Int32 = "objc2_ExtAudioFileWriteAsync"
 
 ///|
 /// Perform an asynchronous sequential write.
@@ -41923,7 +41923,7 @@ pub fn ext_audio_file_write_async(
 pub extern "C" fn ext_audio_file_seek_status(
   in_ext_audio_file : ExtAudioFile,
   in_frame_offset : Int64,
-) -> Int32 = "ExtAudioFileSeek"
+) -> Int32 = "objc2_ExtAudioFileSeek"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ext_audio_file_seek_status` returns the raw code.
@@ -42250,7 +42250,7 @@ pub fn new_music_player() -> MusicPlayer raise @Objc2Runtime.StatusError {
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/disposemusicplayer(_:)
 #borrow(in_player)
-pub extern "C" fn dispose_music_player_status(in_player : MusicPlayer) -> Int32 = "DisposeMusicPlayer"
+pub extern "C" fn dispose_music_player_status(in_player : MusicPlayer) -> Int32 = "objc2_DisposeMusicPlayer"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `dispose_music_player_status` returns the raw code.
@@ -42268,7 +42268,7 @@ pub fn dispose_music_player(
 extern "C" fn objc2_ffi_music_player_set_sequence(
   in_player : MusicPlayer,
   in_sequence : MusicSequence,
-) -> Int32 = "MusicPlayerSetSequence"
+) -> Int32 = "objc2_MusicPlayerSetSequence"
 
 ///|
 /// Set the sequence for the player to play
@@ -42366,7 +42366,7 @@ pub fn music_player_get_sequence(
 pub extern "C" fn music_player_set_time_status(
   in_player : MusicPlayer,
   in_time : Double,
-) -> Int32 = "MusicPlayerSetTime"
+) -> Int32 = "objc2_MusicPlayerSetTime"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_player_set_time_status` returns the raw code.
@@ -42559,7 +42559,7 @@ pub fn music_player_get_beats_for_host_time(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicplayerpreroll(_:)
 #borrow(in_player)
-pub extern "C" fn music_player_preroll_status(in_player : MusicPlayer) -> Int32 = "MusicPlayerPreroll"
+pub extern "C" fn music_player_preroll_status(in_player : MusicPlayer) -> Int32 = "objc2_MusicPlayerPreroll"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_player_preroll_status` returns the raw code.
@@ -42582,7 +42582,7 @@ pub fn music_player_preroll(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicplayerstart(_:)
 #borrow(in_player)
-pub extern "C" fn music_player_start_status(in_player : MusicPlayer) -> Int32 = "MusicPlayerStart"
+pub extern "C" fn music_player_start_status(in_player : MusicPlayer) -> Int32 = "objc2_MusicPlayerStart"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_player_start_status` returns the raw code.
@@ -42603,7 +42603,7 @@ pub fn music_player_start(
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicplayerstop(_:)
 #borrow(in_player)
-pub extern "C" fn music_player_stop_status(in_player : MusicPlayer) -> Int32 = "MusicPlayerStop"
+pub extern "C" fn music_player_stop_status(in_player : MusicPlayer) -> Int32 = "objc2_MusicPlayerStop"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_player_stop_status` returns the raw code.
@@ -42676,7 +42676,7 @@ pub fn music_player_is_playing(
 pub extern "C" fn music_player_set_play_rate_scalar_status(
   in_player : MusicPlayer,
   in_scale_rate : Double,
-) -> Int32 = "MusicPlayerSetPlayRateScalar"
+) -> Int32 = "objc2_MusicPlayerSetPlayRateScalar"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_player_set_play_rate_scalar_status` returns the raw code.
@@ -42788,7 +42788,7 @@ pub fn new_music_sequence() -> MusicSequence raise @Objc2Runtime.StatusError {
 #borrow(in_sequence)
 pub extern "C" fn dispose_music_sequence_status(
   in_sequence : MusicSequence,
-) -> Int32 = "DisposeMusicSequence"
+) -> Int32 = "objc2_DisposeMusicSequence"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `dispose_music_sequence_status` returns the raw code.
@@ -42845,7 +42845,7 @@ pub fn music_sequence_new_track(
 pub extern "C" fn music_sequence_dispose_track_status(
   in_sequence : MusicSequence,
   in_track : MusicTrack,
-) -> Int32 = "MusicSequenceDisposeTrack"
+) -> Int32 = "objc2_MusicSequenceDisposeTrack"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_sequence_dispose_track_status` returns the raw code.
@@ -43070,7 +43070,7 @@ pub fn music_sequence_get_tempo_track(
 extern "C" fn objc2_ffi_music_sequence_set_au_graph(
   in_sequence : MusicSequence,
   in_graph : AUGraph,
-) -> Int32 = "MusicSequenceSetAUGraph"
+) -> Int32 = "objc2_MusicSequenceSetAUGraph"
 
 ///|
 /// Set the graph to be associated with the sequence
@@ -43171,7 +43171,7 @@ pub fn music_sequence_get_au_graph(
 extern "C" fn objc2_ffi_music_sequence_set_midi_endpoint(
   in_sequence : MusicSequence,
   in_endpoint : Int32,
-) -> Int32 = "MusicSequenceSetMIDIEndpoint"
+) -> Int32 = "objc2_MusicSequenceSetMIDIEndpoint"
 
 ///|
 /// Makes the target of all of the tracks in the sequence a MIDI endpoint
@@ -43222,7 +43222,7 @@ pub fn music_sequence_set_midi_endpoint(
 extern "C" fn objc2_ffi_music_sequence_set_sequence_type(
   in_sequence : MusicSequence,
   in_type : Int32,
-) -> Int32 = "MusicSequenceSetSequenceType"
+) -> Int32 = "objc2_MusicSequenceSetSequenceType"
 
 ///|
 /// Set the sequence type (the default is beats)
@@ -43350,7 +43350,7 @@ extern "C" fn objc2_ffi_music_sequence_file_load(
   in_file_ref : @CoreFoundation.CFURL,
   in_file_type_hint : Int32,
   in_flags : Int32,
-) -> Int32 = "MusicSequenceFileLoad"
+) -> Int32 = "objc2_MusicSequenceFileLoad"
 
 ///|
 /// Load the data contained within the referenced file to the sequence
@@ -43415,7 +43415,7 @@ extern "C" fn objc2_ffi_music_sequence_file_load_data(
   in_data : @CoreFoundation.CFData,
   in_file_type_hint : Int32,
   in_flags : Int32,
-) -> Int32 = "MusicSequenceFileLoadData"
+) -> Int32 = "objc2_MusicSequenceFileLoadData"
 
 ///|
 /// Load the data to the sequence
@@ -43485,7 +43485,7 @@ extern "C" fn objc2_ffi_music_sequence_file_create(
   in_file_type : Int32,
   in_flags : Int32,
   in_resolution : Int32,
-) -> Int32 = "MusicSequenceFileCreate"
+) -> Int32 = "objc2_MusicSequenceFileCreate"
 
 ///|
 /// Create a file from a sequence
@@ -43702,7 +43702,7 @@ pub fn music_sequence_file_create_data(
 #borrow(in_sequence)
 pub extern "C" fn music_sequence_reverse_status(
   in_sequence : MusicSequence,
-) -> Int32 = "MusicSequenceReverse"
+) -> Int32 = "objc2_MusicSequenceReverse"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_sequence_reverse_status` returns the raw code.
@@ -43962,7 +43962,7 @@ pub fn music_sequence_bar_beat_time_to_beats(
 #borrow(in_sequence)
 pub extern "C" fn music_sequence_get_info_dictionary(
   in_sequence : MusicSequence,
-) -> @CoreFoundation.CFDictionary = "MusicSequenceGetInfoDictionary"
+) -> @CoreFoundation.CFDictionary = "objc2_MusicSequenceGetInfoDictionary"
 
 ///|
 /// Gets the sequence which the track is a member of
@@ -44011,7 +44011,7 @@ pub fn music_track_get_sequence(
 pub extern "C" fn music_track_set_dest_node_status(
   in_track : MusicTrack,
   in_node : Int32,
-) -> Int32 = "MusicTrackSetDestNode"
+) -> Int32 = "objc2_MusicTrackSetDestNode"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_track_set_dest_node_status` returns the raw code.
@@ -44030,7 +44030,7 @@ pub fn music_track_set_dest_node(
 extern "C" fn objc2_ffi_music_track_set_dest_midi_endpoint(
   in_track : MusicTrack,
   in_endpoint : Int32,
-) -> Int32 = "MusicTrackSetDestMIDIEndpoint"
+) -> Int32 = "objc2_MusicTrackSetDestMIDIEndpoint"
 
 ///|
 /// Sets the track's target to the specified MIDI endpoint
@@ -44321,7 +44321,7 @@ pub extern "C" fn music_track_move_events_status(
   in_start_time : Double,
   in_end_time : Double,
   in_move_time : Double,
-) -> Int32 = "MusicTrackMoveEvents"
+) -> Int32 = "objc2_MusicTrackMoveEvents"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_track_move_events_status` returns the raw code.
@@ -44355,7 +44355,7 @@ pub extern "C" fn music_track_clear_status(
   in_track : MusicTrack,
   in_start_time : Double,
   in_end_time : Double,
-) -> Int32 = "MusicTrackClear"
+) -> Int32 = "objc2_MusicTrackClear"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_track_clear_status` returns the raw code.
@@ -44388,7 +44388,7 @@ pub extern "C" fn music_track_cut_status(
   in_track : MusicTrack,
   in_start_time : Double,
   in_end_time : Double,
-) -> Int32 = "MusicTrackCut"
+) -> Int32 = "objc2_MusicTrackCut"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_track_cut_status` returns the raw code.
@@ -44427,7 +44427,7 @@ pub extern "C" fn music_track_copy_insert_status(
   in_source_end_time : Double,
   in_dest_track : MusicTrack,
   in_dest_insert_time : Double,
-) -> Int32 = "MusicTrackCopyInsert"
+) -> Int32 = "objc2_MusicTrackCopyInsert"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_track_copy_insert_status` returns the raw code.
@@ -44469,7 +44469,7 @@ pub extern "C" fn music_track_merge_status(
   in_source_end_time : Double,
   in_dest_track : MusicTrack,
   in_dest_insert_time : Double,
-) -> Int32 = "MusicTrackMerge"
+) -> Int32 = "objc2_MusicTrackMerge"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_track_merge_status` returns the raw code.
@@ -44707,7 +44707,7 @@ pub extern "C" fn music_track_new_extended_tempo_event_status(
   in_track : MusicTrack,
   in_time_stamp : Double,
   in_bpm : Double,
-) -> Int32 = "MusicTrackNewExtendedTempoEvent"
+) -> Int32 = "objc2_MusicTrackNewExtendedTempoEvent"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_track_new_extended_tempo_event_status` returns the raw code.
@@ -44817,7 +44817,7 @@ pub extern "C" fn music_track_new_au_preset_event_status(
   in_track : MusicTrack,
   in_time_stamp : Double,
   in_preset_event : @Objc2Runtime.Ptr,
-) -> Int32 = "MusicTrackNewAUPresetEvent"
+) -> Int32 = "objc2_MusicTrackNewAUPresetEvent"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_track_new_au_preset_event_status` returns the raw code.
@@ -44879,7 +44879,7 @@ pub fn new_music_event_iterator(
 #borrow(in_iterator)
 pub extern "C" fn dispose_music_event_iterator_status(
   in_iterator : MusicEventIterator,
-) -> Int32 = "DisposeMusicEventIterator"
+) -> Int32 = "objc2_DisposeMusicEventIterator"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `dispose_music_event_iterator_status` returns the raw code.
@@ -44911,7 +44911,7 @@ pub fn dispose_music_event_iterator(
 pub extern "C" fn music_event_iterator_seek_status(
   in_iterator : MusicEventIterator,
   in_time_stamp : Double,
-) -> Int32 = "MusicEventIteratorSeek"
+) -> Int32 = "objc2_MusicEventIteratorSeek"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_event_iterator_seek_status` returns the raw code.
@@ -44941,7 +44941,7 @@ pub fn music_event_iterator_seek(
 #borrow(in_iterator)
 pub extern "C" fn music_event_iterator_next_event_status(
   in_iterator : MusicEventIterator,
-) -> Int32 = "MusicEventIteratorNextEvent"
+) -> Int32 = "objc2_MusicEventIteratorNextEvent"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_event_iterator_next_event_status` returns the raw code.
@@ -44969,7 +44969,7 @@ pub fn music_event_iterator_next_event(
 #borrow(in_iterator)
 pub extern "C" fn music_event_iterator_previous_event_status(
   in_iterator : MusicEventIterator,
-) -> Int32 = "MusicEventIteratorPreviousEvent"
+) -> Int32 = "objc2_MusicEventIteratorPreviousEvent"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_event_iterator_previous_event_status` returns the raw code.
@@ -45136,7 +45136,7 @@ pub fn music_event_iterator_set_event_info(
 pub extern "C" fn music_event_iterator_set_event_time_status(
   in_iterator : MusicEventIterator,
   in_time_stamp : Double,
-) -> Int32 = "MusicEventIteratorSetEventTime"
+) -> Int32 = "objc2_MusicEventIteratorSetEventTime"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_event_iterator_set_event_time_status` returns the raw code.
@@ -45162,7 +45162,7 @@ pub fn music_event_iterator_set_event_time(
 #borrow(in_iterator)
 pub extern "C" fn music_event_iterator_delete_event_status(
   in_iterator : MusicEventIterator,
-) -> Int32 = "MusicEventIteratorDeleteEvent"
+) -> Int32 = "objc2_MusicEventIteratorDeleteEvent"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `music_event_iterator_delete_event_status` returns the raw code.

@@ -7,6 +7,7 @@
 #endif
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -267,27 +268,60 @@ static void *objc2_na_GCInputBackRightButton(int64_t position) { void * objc2_z;
 static void *objc2_wk_GCInputBackRightButton;
 #define GCInputBackRightButton ((void * (*)(int64_t position))objc2_weak_symbol(&objc2_wk_GCInputBackRightButton, "GCInputBackRightButton", (void *)objc2_na_GCInputBackRightButton))
 ///|
-void *GCInputArcadeButtonName(int64_t row, int64_t column);
+/* GCInputArcadeButtonName: not on every platform; resolved at run time. */
+static void *objc2_na_GCInputArcadeButtonName(int64_t row, int64_t column) { objc2_symbol_missing("GCInputArcadeButtonName"); }
+static void *objc2_wk_GCInputArcadeButtonName;
+#define GCInputArcadeButtonName ((void * (*)(int64_t row, int64_t column))objc2_weak_symbol(&objc2_wk_GCInputArcadeButtonName, "GCInputArcadeButtonName", (void *)objc2_na_GCInputArcadeButtonName))
 ///|
-int32_t GCGamepadSnapShotDataV100FromNSData(void *snapshot_data, void *data);
+/* GCGamepadSnapShotDataV100FromNSData: not on every platform; resolved at run time. */
+static int32_t objc2_na_GCGamepadSnapShotDataV100FromNSData(void *snapshot_data, void *data) { objc2_symbol_missing("GCGamepadSnapShotDataV100FromNSData"); }
+static void *objc2_wk_GCGamepadSnapShotDataV100FromNSData;
+#define GCGamepadSnapShotDataV100FromNSData ((int32_t (*)(void *snapshot_data, void *data))objc2_weak_symbol(&objc2_wk_GCGamepadSnapShotDataV100FromNSData, "GCGamepadSnapShotDataV100FromNSData", (void *)objc2_na_GCGamepadSnapShotDataV100FromNSData))
 ///|
-void *NSDataFromGCGamepadSnapShotDataV100(void *snapshot_data);
+/* NSDataFromGCGamepadSnapShotDataV100: not on every platform; resolved at run time. */
+static void *objc2_na_NSDataFromGCGamepadSnapShotDataV100(void *snapshot_data) { objc2_symbol_missing("NSDataFromGCGamepadSnapShotDataV100"); }
+static void *objc2_wk_NSDataFromGCGamepadSnapShotDataV100;
+#define NSDataFromGCGamepadSnapShotDataV100 ((void * (*)(void *snapshot_data))objc2_weak_symbol(&objc2_wk_NSDataFromGCGamepadSnapShotDataV100, "NSDataFromGCGamepadSnapShotDataV100", (void *)objc2_na_NSDataFromGCGamepadSnapShotDataV100))
 ///|
-int32_t GCExtendedGamepadSnapshotDataFromNSData(void *snapshot_data, void *data);
+/* GCExtendedGamepadSnapshotDataFromNSData: not on every platform; resolved at run time. */
+static int32_t objc2_na_GCExtendedGamepadSnapshotDataFromNSData(void *snapshot_data, void *data) { objc2_symbol_missing("GCExtendedGamepadSnapshotDataFromNSData"); }
+static void *objc2_wk_GCExtendedGamepadSnapshotDataFromNSData;
+#define GCExtendedGamepadSnapshotDataFromNSData ((int32_t (*)(void *snapshot_data, void *data))objc2_weak_symbol(&objc2_wk_GCExtendedGamepadSnapshotDataFromNSData, "GCExtendedGamepadSnapshotDataFromNSData", (void *)objc2_na_GCExtendedGamepadSnapshotDataFromNSData))
 ///|
-void *NSDataFromGCExtendedGamepadSnapshotData(void *snapshot_data);
+/* NSDataFromGCExtendedGamepadSnapshotData: not on every platform; resolved at run time. */
+static void *objc2_na_NSDataFromGCExtendedGamepadSnapshotData(void *snapshot_data) { objc2_symbol_missing("NSDataFromGCExtendedGamepadSnapshotData"); }
+static void *objc2_wk_NSDataFromGCExtendedGamepadSnapshotData;
+#define NSDataFromGCExtendedGamepadSnapshotData ((void * (*)(void *snapshot_data))objc2_weak_symbol(&objc2_wk_NSDataFromGCExtendedGamepadSnapshotData, "NSDataFromGCExtendedGamepadSnapshotData", (void *)objc2_na_NSDataFromGCExtendedGamepadSnapshotData))
 ///|
-int32_t GCExtendedGamepadSnapShotDataV100FromNSData(void *snapshot_data, void *data);
+/* GCExtendedGamepadSnapShotDataV100FromNSData: not on every platform; resolved at run time. */
+static int32_t objc2_na_GCExtendedGamepadSnapShotDataV100FromNSData(void *snapshot_data, void *data) { objc2_symbol_missing("GCExtendedGamepadSnapShotDataV100FromNSData"); }
+static void *objc2_wk_GCExtendedGamepadSnapShotDataV100FromNSData;
+#define GCExtendedGamepadSnapShotDataV100FromNSData ((int32_t (*)(void *snapshot_data, void *data))objc2_weak_symbol(&objc2_wk_GCExtendedGamepadSnapShotDataV100FromNSData, "GCExtendedGamepadSnapShotDataV100FromNSData", (void *)objc2_na_GCExtendedGamepadSnapShotDataV100FromNSData))
 ///|
-void *NSDataFromGCExtendedGamepadSnapShotDataV100(void *snapshot_data);
+/* NSDataFromGCExtendedGamepadSnapShotDataV100: not on every platform; resolved at run time. */
+static void *objc2_na_NSDataFromGCExtendedGamepadSnapShotDataV100(void *snapshot_data) { objc2_symbol_missing("NSDataFromGCExtendedGamepadSnapShotDataV100"); }
+static void *objc2_wk_NSDataFromGCExtendedGamepadSnapShotDataV100;
+#define NSDataFromGCExtendedGamepadSnapShotDataV100 ((void * (*)(void *snapshot_data))objc2_weak_symbol(&objc2_wk_NSDataFromGCExtendedGamepadSnapShotDataV100, "NSDataFromGCExtendedGamepadSnapShotDataV100", (void *)objc2_na_NSDataFromGCExtendedGamepadSnapShotDataV100))
 ///|
-int32_t GCMicroGamepadSnapshotDataFromNSData(void *snapshot_data, void *data);
+/* GCMicroGamepadSnapshotDataFromNSData: not on every platform; resolved at run time. */
+static int32_t objc2_na_GCMicroGamepadSnapshotDataFromNSData(void *snapshot_data, void *data) { objc2_symbol_missing("GCMicroGamepadSnapshotDataFromNSData"); }
+static void *objc2_wk_GCMicroGamepadSnapshotDataFromNSData;
+#define GCMicroGamepadSnapshotDataFromNSData ((int32_t (*)(void *snapshot_data, void *data))objc2_weak_symbol(&objc2_wk_GCMicroGamepadSnapshotDataFromNSData, "GCMicroGamepadSnapshotDataFromNSData", (void *)objc2_na_GCMicroGamepadSnapshotDataFromNSData))
 ///|
-void *NSDataFromGCMicroGamepadSnapshotData(void *snapshot_data);
+/* NSDataFromGCMicroGamepadSnapshotData: not on every platform; resolved at run time. */
+static void *objc2_na_NSDataFromGCMicroGamepadSnapshotData(void *snapshot_data) { objc2_symbol_missing("NSDataFromGCMicroGamepadSnapshotData"); }
+static void *objc2_wk_NSDataFromGCMicroGamepadSnapshotData;
+#define NSDataFromGCMicroGamepadSnapshotData ((void * (*)(void *snapshot_data))objc2_weak_symbol(&objc2_wk_NSDataFromGCMicroGamepadSnapshotData, "NSDataFromGCMicroGamepadSnapshotData", (void *)objc2_na_NSDataFromGCMicroGamepadSnapshotData))
 ///|
-int32_t GCMicroGamepadSnapShotDataV100FromNSData(void *snapshot_data, void *data);
+/* GCMicroGamepadSnapShotDataV100FromNSData: not on every platform; resolved at run time. */
+static int32_t objc2_na_GCMicroGamepadSnapShotDataV100FromNSData(void *snapshot_data, void *data) { objc2_symbol_missing("GCMicroGamepadSnapShotDataV100FromNSData"); }
+static void *objc2_wk_GCMicroGamepadSnapShotDataV100FromNSData;
+#define GCMicroGamepadSnapShotDataV100FromNSData ((int32_t (*)(void *snapshot_data, void *data))objc2_weak_symbol(&objc2_wk_GCMicroGamepadSnapShotDataV100FromNSData, "GCMicroGamepadSnapShotDataV100FromNSData", (void *)objc2_na_GCMicroGamepadSnapShotDataV100FromNSData))
 ///|
-void *NSDataFromGCMicroGamepadSnapShotDataV100(void *snapshot_data);
+/* NSDataFromGCMicroGamepadSnapShotDataV100: not on every platform; resolved at run time. */
+static void *objc2_na_NSDataFromGCMicroGamepadSnapShotDataV100(void *snapshot_data) { objc2_symbol_missing("NSDataFromGCMicroGamepadSnapShotDataV100"); }
+static void *objc2_wk_NSDataFromGCMicroGamepadSnapShotDataV100;
+#define NSDataFromGCMicroGamepadSnapShotDataV100 ((void * (*)(void *snapshot_data))objc2_weak_symbol(&objc2_wk_NSDataFromGCMicroGamepadSnapShotDataV100, "NSDataFromGCMicroGamepadSnapShotDataV100", (void *)objc2_na_NSDataFromGCMicroGamepadSnapShotDataV100))
 ///|
 
 ///|

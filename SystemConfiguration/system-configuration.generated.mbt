@@ -5211,7 +5211,7 @@ pub fn sc_network_reachability_create_with_address_pair(
 extern "C" fn objc2_ffi_sc_network_reachability_create_with_name(
   allocator : @CoreFoundation.CFAllocator,
   nodename : Bytes,
-) -> SCNetworkReachability = "SCNetworkReachabilityCreateWithName"
+) -> SCNetworkReachability = "objc2_SCNetworkReachabilityCreateWithName"
 
 ///|
 /// Creates a reference to the specified network host or node
@@ -5247,7 +5247,7 @@ pub fn sc_network_reachability_create_with_name(
 }
 
 ///|
-extern "C" fn objc2_ffi_sc_network_reachability_get_type_id() -> Int64 = "SCNetworkReachabilityGetTypeID"
+extern "C" fn objc2_ffi_sc_network_reachability_get_type_id() -> Int64 = "objc2_SCNetworkReachabilityGetTypeID"
 
 ///|
 /// Returns the type identifier of all SCNetworkReachability
@@ -5306,7 +5306,7 @@ pub extern "C" fn sc_network_reachability_set_callback(
   target : SCNetworkReachability,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
-) -> Bool = "SCNetworkReachabilitySetCallback"
+) -> Bool = "objc2_SCNetworkReachabilitySetCallback"
 
 ///|
 #borrow(target, run_loop, run_loop_mode)
@@ -5314,7 +5314,7 @@ extern "C" fn objc2_cfp_sc_network_reachability_schedule_with_run_loop(
   target : SCNetworkReachability,
   run_loop : @CoreFoundation.CFRunLoop,
   run_loop_mode : @CoreFoundation.CFString,
-) -> Bool = "SCNetworkReachabilityScheduleWithRunLoop"
+) -> Bool = "objc2_SCNetworkReachabilityScheduleWithRunLoop"
 
 ///|
 /// Schedules the given target with the given run loop and mode.
@@ -5350,7 +5350,7 @@ extern "C" fn objc2_cfp_sc_network_reachability_unschedule_from_run_loop(
   target : SCNetworkReachability,
   run_loop : @CoreFoundation.CFRunLoop,
   run_loop_mode : @CoreFoundation.CFString,
-) -> Bool = "SCNetworkReachabilityUnscheduleFromRunLoop"
+) -> Bool = "objc2_SCNetworkReachabilityUnscheduleFromRunLoop"
 
 ///|
 /// Unschedules the given target from the given run loop
@@ -5940,7 +5940,7 @@ pub fn sc_network_connection_set_dispatch_queue(
 }
 
 ///|
-extern "C" fn objc2_ffi_sc_copy_last_error() -> @CoreFoundation.CFError = "SCCopyLastError"
+extern "C" fn objc2_ffi_sc_copy_last_error() -> @CoreFoundation.CFError = "objc2_SCCopyLastError"
 
 ///|
 /// Returns the most recent status or error code generated
@@ -5960,7 +5960,7 @@ pub fn sc_copy_last_error() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]
 /// Returns: Returns the last error encountered.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scerror()
-pub extern "C" fn sc_error() -> Int32 = "SCError"
+pub extern "C" fn sc_error() -> Int32 = "objc2_SCError"
 
 ///|
 /// Returns a pointer to the message string

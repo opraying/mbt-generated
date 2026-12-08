@@ -8,6 +8,7 @@
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
 void **objc2_cferror_slot(void);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -94,30 +95,90 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
+/* MACaptionAppearanceDidDisplayCaptions: not on every platform; resolved at run time. */
+static void objc2_na_MACaptionAppearanceDidDisplayCaptions(void *strings) { objc2_symbol_missing("MACaptionAppearanceDidDisplayCaptions"); }
+static void *objc2_wk_MACaptionAppearanceDidDisplayCaptions;
+#define MACaptionAppearanceDidDisplayCaptions ((void (*)(void *strings))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceDidDisplayCaptions, "MACaptionAppearanceDidDisplayCaptions", (void *)objc2_na_MACaptionAppearanceDidDisplayCaptions))
+///|
+/* MACaptionAppearanceAddSelectedLanguage: not on every platform; resolved at run time. */
+static int32_t objc2_na_MACaptionAppearanceAddSelectedLanguage(int64_t domain, void *language) { objc2_symbol_missing("MACaptionAppearanceAddSelectedLanguage"); }
+static void *objc2_wk_MACaptionAppearanceAddSelectedLanguage;
+#define MACaptionAppearanceAddSelectedLanguage ((int32_t (*)(int64_t domain, void *language))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceAddSelectedLanguage, "MACaptionAppearanceAddSelectedLanguage", (void *)objc2_na_MACaptionAppearanceAddSelectedLanguage))
+///|
+/* MACaptionAppearanceCopySelectedLanguages: not on every platform; resolved at run time. */
+static void *objc2_na_MACaptionAppearanceCopySelectedLanguages(int64_t domain) { objc2_symbol_missing("MACaptionAppearanceCopySelectedLanguages"); }
+static void *objc2_wk_MACaptionAppearanceCopySelectedLanguages;
+#define MACaptionAppearanceCopySelectedLanguages ((void * (*)(int64_t domain))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceCopySelectedLanguages, "MACaptionAppearanceCopySelectedLanguages", (void *)objc2_na_MACaptionAppearanceCopySelectedLanguages))
+///|
+/* MACaptionAppearanceGetDisplayType: not on every platform; resolved at run time. */
+static int64_t objc2_na_MACaptionAppearanceGetDisplayType(int64_t domain) { objc2_symbol_missing("MACaptionAppearanceGetDisplayType"); }
+static void *objc2_wk_MACaptionAppearanceGetDisplayType;
+#define MACaptionAppearanceGetDisplayType ((int64_t (*)(int64_t domain))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceGetDisplayType, "MACaptionAppearanceGetDisplayType", (void *)objc2_na_MACaptionAppearanceGetDisplayType))
+///|
+/* MACaptionAppearanceSetDisplayType: not on every platform; resolved at run time. */
+static void objc2_na_MACaptionAppearanceSetDisplayType(int64_t domain, int64_t display_type) { objc2_symbol_missing("MACaptionAppearanceSetDisplayType"); }
+static void *objc2_wk_MACaptionAppearanceSetDisplayType;
+#define MACaptionAppearanceSetDisplayType ((void (*)(int64_t domain, int64_t display_type))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceSetDisplayType, "MACaptionAppearanceSetDisplayType", (void *)objc2_na_MACaptionAppearanceSetDisplayType))
+///|
+/* MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics: not on every platform; resolved at run time. */
+static void *objc2_na_MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics(int64_t domain) { objc2_symbol_missing("MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics"); }
+static void *objc2_wk_MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics;
+#define MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics ((void * (*)(int64_t domain))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics, "MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics", (void *)objc2_na_MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics))
+///|
 /* MACaptionAppearanceIsCustomized: not on every platform; resolved at run time. */
 static int32_t objc2_na_MACaptionAppearanceIsCustomized(int64_t domain) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_MACaptionAppearanceIsCustomized;
 #define MACaptionAppearanceIsCustomized ((int32_t (*)(int64_t domain))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceIsCustomized, "MACaptionAppearanceIsCustomized", (void *)objc2_na_MACaptionAppearanceIsCustomized))
 ///|
-void *MACaptionAppearanceCopyForegroundColor(int64_t domain, void *behavior);
+/* MACaptionAppearanceCopyForegroundColor: not on every platform; resolved at run time. */
+static void *objc2_na_MACaptionAppearanceCopyForegroundColor(int64_t domain, void *behavior) { objc2_symbol_missing("MACaptionAppearanceCopyForegroundColor"); }
+static void *objc2_wk_MACaptionAppearanceCopyForegroundColor;
+#define MACaptionAppearanceCopyForegroundColor ((void * (*)(int64_t domain, void *behavior))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceCopyForegroundColor, "MACaptionAppearanceCopyForegroundColor", (void *)objc2_na_MACaptionAppearanceCopyForegroundColor))
 ///|
-void *MACaptionAppearanceCopyBackgroundColor(int64_t domain, void *behavior);
+/* MACaptionAppearanceCopyBackgroundColor: not on every platform; resolved at run time. */
+static void *objc2_na_MACaptionAppearanceCopyBackgroundColor(int64_t domain, void *behavior) { objc2_symbol_missing("MACaptionAppearanceCopyBackgroundColor"); }
+static void *objc2_wk_MACaptionAppearanceCopyBackgroundColor;
+#define MACaptionAppearanceCopyBackgroundColor ((void * (*)(int64_t domain, void *behavior))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceCopyBackgroundColor, "MACaptionAppearanceCopyBackgroundColor", (void *)objc2_na_MACaptionAppearanceCopyBackgroundColor))
 ///|
-void *MACaptionAppearanceCopyWindowColor(int64_t domain, void *behavior);
+/* MACaptionAppearanceCopyWindowColor: not on every platform; resolved at run time. */
+static void *objc2_na_MACaptionAppearanceCopyWindowColor(int64_t domain, void *behavior) { objc2_symbol_missing("MACaptionAppearanceCopyWindowColor"); }
+static void *objc2_wk_MACaptionAppearanceCopyWindowColor;
+#define MACaptionAppearanceCopyWindowColor ((void * (*)(int64_t domain, void *behavior))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceCopyWindowColor, "MACaptionAppearanceCopyWindowColor", (void *)objc2_na_MACaptionAppearanceCopyWindowColor))
 ///|
-double MACaptionAppearanceGetForegroundOpacity(int64_t domain, void *behavior);
+/* MACaptionAppearanceGetForegroundOpacity: not on every platform; resolved at run time. */
+static double objc2_na_MACaptionAppearanceGetForegroundOpacity(int64_t domain, void *behavior) { objc2_symbol_missing("MACaptionAppearanceGetForegroundOpacity"); }
+static void *objc2_wk_MACaptionAppearanceGetForegroundOpacity;
+#define MACaptionAppearanceGetForegroundOpacity ((double (*)(int64_t domain, void *behavior))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceGetForegroundOpacity, "MACaptionAppearanceGetForegroundOpacity", (void *)objc2_na_MACaptionAppearanceGetForegroundOpacity))
 ///|
-double MACaptionAppearanceGetBackgroundOpacity(int64_t domain, void *behavior);
+/* MACaptionAppearanceGetBackgroundOpacity: not on every platform; resolved at run time. */
+static double objc2_na_MACaptionAppearanceGetBackgroundOpacity(int64_t domain, void *behavior) { objc2_symbol_missing("MACaptionAppearanceGetBackgroundOpacity"); }
+static void *objc2_wk_MACaptionAppearanceGetBackgroundOpacity;
+#define MACaptionAppearanceGetBackgroundOpacity ((double (*)(int64_t domain, void *behavior))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceGetBackgroundOpacity, "MACaptionAppearanceGetBackgroundOpacity", (void *)objc2_na_MACaptionAppearanceGetBackgroundOpacity))
 ///|
-double MACaptionAppearanceGetWindowOpacity(int64_t domain, void *behavior);
+/* MACaptionAppearanceGetWindowOpacity: not on every platform; resolved at run time. */
+static double objc2_na_MACaptionAppearanceGetWindowOpacity(int64_t domain, void *behavior) { objc2_symbol_missing("MACaptionAppearanceGetWindowOpacity"); }
+static void *objc2_wk_MACaptionAppearanceGetWindowOpacity;
+#define MACaptionAppearanceGetWindowOpacity ((double (*)(int64_t domain, void *behavior))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceGetWindowOpacity, "MACaptionAppearanceGetWindowOpacity", (void *)objc2_na_MACaptionAppearanceGetWindowOpacity))
 ///|
-double MACaptionAppearanceGetWindowRoundedCornerRadius(int64_t domain, void *behavior);
+/* MACaptionAppearanceGetWindowRoundedCornerRadius: not on every platform; resolved at run time. */
+static double objc2_na_MACaptionAppearanceGetWindowRoundedCornerRadius(int64_t domain, void *behavior) { objc2_symbol_missing("MACaptionAppearanceGetWindowRoundedCornerRadius"); }
+static void *objc2_wk_MACaptionAppearanceGetWindowRoundedCornerRadius;
+#define MACaptionAppearanceGetWindowRoundedCornerRadius ((double (*)(int64_t domain, void *behavior))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceGetWindowRoundedCornerRadius, "MACaptionAppearanceGetWindowRoundedCornerRadius", (void *)objc2_na_MACaptionAppearanceGetWindowRoundedCornerRadius))
 ///|
-void *MACaptionAppearanceCopyFontDescriptorForStyle(int64_t domain, void *behavior, int64_t font_style);
+/* MACaptionAppearanceCopyFontDescriptorForStyle: not on every platform; resolved at run time. */
+static void *objc2_na_MACaptionAppearanceCopyFontDescriptorForStyle(int64_t domain, void *behavior, int64_t font_style) { objc2_symbol_missing("MACaptionAppearanceCopyFontDescriptorForStyle"); }
+static void *objc2_wk_MACaptionAppearanceCopyFontDescriptorForStyle;
+#define MACaptionAppearanceCopyFontDescriptorForStyle ((void * (*)(int64_t domain, void *behavior, int64_t font_style))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceCopyFontDescriptorForStyle, "MACaptionAppearanceCopyFontDescriptorForStyle", (void *)objc2_na_MACaptionAppearanceCopyFontDescriptorForStyle))
 ///|
-double MACaptionAppearanceGetRelativeCharacterSize(int64_t domain, void *behavior);
+/* MACaptionAppearanceGetRelativeCharacterSize: not on every platform; resolved at run time. */
+static double objc2_na_MACaptionAppearanceGetRelativeCharacterSize(int64_t domain, void *behavior) { objc2_symbol_missing("MACaptionAppearanceGetRelativeCharacterSize"); }
+static void *objc2_wk_MACaptionAppearanceGetRelativeCharacterSize;
+#define MACaptionAppearanceGetRelativeCharacterSize ((double (*)(int64_t domain, void *behavior))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceGetRelativeCharacterSize, "MACaptionAppearanceGetRelativeCharacterSize", (void *)objc2_na_MACaptionAppearanceGetRelativeCharacterSize))
 ///|
-int64_t MACaptionAppearanceGetTextEdgeStyle(int64_t domain, void *behavior);
+/* MACaptionAppearanceGetTextEdgeStyle: not on every platform; resolved at run time. */
+static int64_t objc2_na_MACaptionAppearanceGetTextEdgeStyle(int64_t domain, void *behavior) { objc2_symbol_missing("MACaptionAppearanceGetTextEdgeStyle"); }
+static void *objc2_wk_MACaptionAppearanceGetTextEdgeStyle;
+#define MACaptionAppearanceGetTextEdgeStyle ((int64_t (*)(int64_t domain, void *behavior))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceGetTextEdgeStyle, "MACaptionAppearanceGetTextEdgeStyle", (void *)objc2_na_MACaptionAppearanceGetTextEdgeStyle))
 ///|
 /* MACaptionAppearanceCopyProfileIDs: not on every platform; resolved at run time. */
 static void *objc2_na_MACaptionAppearanceCopyProfileIDs(void) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -144,9 +205,30 @@ static void objc2_na_MACaptionAppearanceExecuteBlockForProfileID(void *profile_i
 static void *objc2_wk_MACaptionAppearanceExecuteBlockForProfileID;
 #define MACaptionAppearanceExecuteBlockForProfileID ((void (*)(void *profile_id, void *a_block))objc2_weak_symbol(&objc2_wk_MACaptionAppearanceExecuteBlockForProfileID, "MACaptionAppearanceExecuteBlockForProfileID", (void *)objc2_na_MACaptionAppearanceExecuteBlockForProfileID))
 ///|
-void *MAImageCaptioningCopyCaption(void *url, void **error);
+/* MAAudibleMediaCopyPreferredCharacteristics: not on every platform; resolved at run time. */
+static void *objc2_na_MAAudibleMediaCopyPreferredCharacteristics(void) { objc2_symbol_missing("MAAudibleMediaCopyPreferredCharacteristics"); }
+static void *objc2_wk_MAAudibleMediaCopyPreferredCharacteristics;
+#define MAAudibleMediaCopyPreferredCharacteristics ((void * (*)(void))objc2_weak_symbol(&objc2_wk_MAAudibleMediaCopyPreferredCharacteristics, "MAAudibleMediaCopyPreferredCharacteristics", (void *)objc2_na_MAAudibleMediaCopyPreferredCharacteristics))
 ///|
-int32_t MAImageCaptioningSetCaption(void *url, void *string, void **error);
+/* MAImageCaptioningCopyCaption: not on every platform; resolved at run time. */
+static void *objc2_na_MAImageCaptioningCopyCaption(void *url, void **error) { objc2_symbol_missing("MAImageCaptioningCopyCaption"); }
+static void *objc2_wk_MAImageCaptioningCopyCaption;
+#define MAImageCaptioningCopyCaption ((void * (*)(void *url, void **error))objc2_weak_symbol(&objc2_wk_MAImageCaptioningCopyCaption, "MAImageCaptioningCopyCaption", (void *)objc2_na_MAImageCaptioningCopyCaption))
+///|
+/* MAImageCaptioningSetCaption: not on every platform; resolved at run time. */
+static int32_t objc2_na_MAImageCaptioningSetCaption(void *url, void *string, void **error) { objc2_symbol_missing("MAImageCaptioningSetCaption"); }
+static void *objc2_wk_MAImageCaptioningSetCaption;
+#define MAImageCaptioningSetCaption ((int32_t (*)(void *url, void *string, void **error))objc2_weak_symbol(&objc2_wk_MAImageCaptioningSetCaption, "MAImageCaptioningSetCaption", (void *)objc2_na_MAImageCaptioningSetCaption))
+///|
+/* MAImageCaptioningCopyMetadataTagPath: not on every platform; resolved at run time. */
+static void *objc2_na_MAImageCaptioningCopyMetadataTagPath(void) { objc2_symbol_missing("MAImageCaptioningCopyMetadataTagPath"); }
+static void *objc2_wk_MAImageCaptioningCopyMetadataTagPath;
+#define MAImageCaptioningCopyMetadataTagPath ((void * (*)(void))objc2_weak_symbol(&objc2_wk_MAImageCaptioningCopyMetadataTagPath, "MAImageCaptioningCopyMetadataTagPath", (void *)objc2_na_MAImageCaptioningCopyMetadataTagPath))
+///|
+/* MADimFlashingLightsEnabled: not on every platform; resolved at run time. */
+static int32_t objc2_na_MADimFlashingLightsEnabled(void) { objc2_symbol_missing("MADimFlashingLightsEnabled"); }
+static void *objc2_wk_MADimFlashingLightsEnabled;
+#define MADimFlashingLightsEnabled ((int32_t (*)(void))objc2_weak_symbol(&objc2_wk_MADimFlashingLightsEnabled, "MADimFlashingLightsEnabled", (void *)objc2_na_MADimFlashingLightsEnabled))
 ///|
 
 ///|
@@ -167,6 +249,42 @@ void *objc2_MAFlashingLightsProcessor_processSurface_outSurface_timestamp_option
   typedef void * (*Send)(void *, void *, void *, void *, double, void *);
   return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_surface, out_surface, timestamp, objc2_unwrap(options))));
   OBJC2_END_CATCH_RET(0)
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_MACaptionAppearanceDidDisplayCaptions(void *strings) {
+  MACaptionAppearanceDidDisplayCaptions(strings);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MACaptionAppearanceAddSelectedLanguage(int64_t domain, void *language) {
+  return MACaptionAppearanceAddSelectedLanguage(domain, language);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_MACaptionAppearanceCopySelectedLanguages(int64_t domain) {
+  return MACaptionAppearanceCopySelectedLanguages(domain);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_MACaptionAppearanceGetDisplayType(int64_t domain) {
+  return MACaptionAppearanceGetDisplayType(domain);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_MACaptionAppearanceSetDisplayType(int64_t domain, int64_t display_type) {
+  MACaptionAppearanceSetDisplayType(domain, display_type);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics(int64_t domain) {
+  return MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics(domain);
 }
 
 ///|
@@ -267,6 +385,12 @@ void objc2_MACaptionAppearanceExecuteBlockForProfileID(void *profile_id, void *a
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_MAAudibleMediaCopyPreferredCharacteristics(void) {
+  return MAAudibleMediaCopyPreferredCharacteristics();
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_MAImageCaptioningCopyCaption(void *url) {
   return MAImageCaptioningCopyCaption(url, (void **)objc2_cferror_slot());
 }
@@ -275,4 +399,16 @@ void *objc2_MAImageCaptioningCopyCaption(void *url) {
 MOONBIT_FFI_EXPORT
 int32_t objc2_MAImageCaptioningSetCaption(void *url, void *string) {
   return MAImageCaptioningSetCaption(url, string, (void **)objc2_cferror_slot());
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_MAImageCaptioningCopyMetadataTagPath(void) {
+  return MAImageCaptioningCopyMetadataTagPath();
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MADimFlashingLightsEnabled(void) {
+  return MADimFlashingLightsEnabled();
 }

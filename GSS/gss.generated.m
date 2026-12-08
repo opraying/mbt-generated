@@ -6,7 +6,9 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
 void **objc2_cferror_slot(void);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -154,145 +156,415 @@ void *objc2_hop_strdup(const char *s);
 ///|
 
 ///|
-int32_t gss_accept_sec_context(void *minor_status, void **context_handle, void *acceptor_cred_handle, void *input_token, void *input_chan_bindings, void **src_name, void **mech_type, void *output_token, void *ret_flags, void *time_rec, void **delegated_cred_handle);
-///|
-int32_t gss_acquire_cred(void *minor_status, void *desired_name, int32_t time_req, void *desired_mechs, int32_t cred_usage, void **output_cred_handle, void **actual_mechs, void *time_rec);
-///|
-int32_t gss_acquire_cred_with_password(void *minor_status, void *desired_name, void *password, int32_t time_req, void *desired_mechs, int32_t cred_usage, void **output_cred_handle, void **actual_mechs, void *time_rec);
-///|
-int32_t gss_add_buffer_set_member(void *minor_status, void *member_buffer, void **buffer_set);
-///|
-int32_t gss_add_cred(void *minor_status, void *input_cred_handle, void *desired_name, void *desired_mech, int32_t cred_usage, int32_t initiator_time_req, int32_t acceptor_time_req, void **output_cred_handle, void **actual_mechs, void *initiator_time_rec, void *acceptor_time_rec);
-///|
-int32_t gss_add_oid_set_member(void *minor_status, void *member_oid, void **oid_set);
-///|
-int32_t gss_canonicalize_name(void *minor_status, void *input_name, void *mech_type, void **output_name);
-///|
-int32_t gss_compare_name(void *minor_status, void *name1_arg, void *name2_arg, void *name_equal);
-///|
-int32_t gss_context_time(void *minor_status, void *context_handle, void *time_rec);
-///|
-int32_t gss_create_empty_buffer_set(void *minor_status, void **buffer_set);
-///|
-int32_t gss_create_empty_oid_set(void *minor_status, void **oid_set);
-///|
-int32_t gss_delete_sec_context(void *minor_status, void *context_handle, void *output_token);
-///|
-int32_t gss_destroy_cred(void *min_stat, void *cred_handle);
-///|
-int32_t gss_display_mech_attr(void *minor_status, void *mech_attr, void *name, void *short_desc, void *long_desc);
-///|
-int32_t gss_display_name(void *minor_status, void *input_name, void *output_name_buffer, void **output_name_type);
-///|
-int32_t gss_display_status(void *minor_status, int32_t status_value, int32_t status_type, void *mech_type, void *message_content, void *status_string);
-///|
-int32_t gss_duplicate_name(void *minor_status, void *src_name, void **dest_name);
-///|
-int32_t gss_duplicate_oid(void *minor_status, void *src_oid, void **dest_oid);
-///|
-int32_t gss_export_cred(void *minor_status, void *cred_handle, void *token);
-///|
-int32_t gss_export_name(void *minor_status, void *input_name, void *exported_name);
-///|
-int32_t gss_export_sec_context(void *minor_status, void **context_handle, void *interprocess_token);
-///|
-int32_t gss_get_mic(void *minor_status, void *context_handle, int32_t qop_req, void *message_buffer, void *message_token);
-///|
-int32_t gss_import_cred(void *minor_status, void *token, void **cred_handle);
-///|
-int32_t gss_import_name(void *minor_status, void *input_name_buffer, void *input_name_type, void **output_name);
-///|
-int32_t gss_import_sec_context(void *minor_status, void *interprocess_token, void **context_handle);
-///|
-int32_t gss_indicate_mechs(void *minor_status, void **mech_set);
-///|
-int32_t gss_indicate_mechs_by_attrs(void *minor_status, void *desired_mech_attrs, void *except_mech_attrs, void *critical_mech_attrs, void **mechs);
-///|
-int32_t gss_init_sec_context(void *minor_status, void *initiator_cred_handle, void **context_handle, void *target_name, void *input_mech_type, int32_t req_flags, int32_t time_req, void *input_chan_bindings, void *input_token, void **actual_mech_type, void *output_token, void *ret_flags, void *time_rec);
-///|
-int32_t gss_inquire_attrs_for_mech(void *minor_status, void *mech, void **mech_attr, void **known_mech_attrs);
-///|
-int32_t gss_inquire_context(void *minor_status, void *context_handle, void **src_name, void **targ_name, void *lifetime_rec, void **mech_type, void *ctx_flags, void *locally_initiated, void *xopen);
-///|
-int32_t gss_inquire_cred(void *minor_status, void *cred_handle, void **name_ret, void *lifetime, void *cred_usage, void **mechanisms);
-///|
-int32_t gss_inquire_cred_by_mech(void *minor_status, void *cred_handle, void *mech_type, void **cred_name, void *initiator_lifetime, void *acceptor_lifetime, void *cred_usage);
-///|
-int32_t gss_inquire_cred_by_oid(void *minor_status, void *cred_handle, void *desired_object, void **data_set);
-///|
-int32_t gss_inquire_mech_for_saslname(void *minor_status, void *sasl_mech_name, void **mech_type);
-///|
-int32_t gss_inquire_mechs_for_name(void *minor_status, void *input_name, void **mech_types);
-///|
-int32_t gss_inquire_name(void *minor_status, void *input_name, void *name_is_mn, void **mn_mech, void **attrs);
-///|
-int32_t gss_inquire_names_for_mech(void *minor_status, void *mechanism, void **name_types);
-///|
-int32_t gss_inquire_saslname_for_mech(void *minor_status, void *desired_mech, void *sasl_mech_name, void *mech_name, void *mech_description);
-///|
-int32_t gss_inquire_sec_context_by_oid(void *minor_status, void *context_handle, void *desired_object, void **data_set);
-///|
-int32_t gss_iter_creds(void *min_stat, int32_t flags, void *mech, void *useriter);
-///|
-int32_t gss_iter_creds_f(void *min_stat, int32_t flags, void *mech, void *userctx, void *useriter);
-///|
-int32_t gss_krb5_ccache_name(void *minor_status, void *name, void *out_name);
-///|
-int32_t gss_krb5_copy_ccache(void *minor_status, void *cred, void *out);
-///|
-int32_t gss_krb5_export_lucid_sec_context(void *minor_status, void **context_handle, int32_t version, void **rctx);
-///|
-int32_t gss_krb5_free_lucid_sec_context(void *minor_status, void *c);
-///|
-int32_t gss_krb5_set_allowable_enctypes(void *minor_status, void *cred, int32_t num_enctypes, void *enctypes);
-///|
-int32_t gss_oid_to_str(void *minor_status, void *oid, void *oid_str);
-///|
-int32_t gss_process_context_token(void *minor_status, void *context_handle, void *token_buffer);
-///|
-int32_t gss_pseudo_random(void *minor_status, void *context, int32_t prf_key, void *prf_in, int64_t desired_output_len, void *prf_out);
-///|
-int32_t gss_release_buffer(void *minor_status, void *buffer);
-///|
-int32_t gss_release_buffer_set(void *minor_status, void *buffer_set);
-///|
-int32_t gss_release_cred(void *minor_status, void *cred_handle);
-///|
-int32_t gss_release_name(void *minor_status, void *input_name);
-///|
-int32_t gss_release_oid(void *minor_status, void *oid);
-///|
-int32_t gss_release_oid_set(void *minor_status, void *set);
-///|
-int32_t gss_seal(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, void *input_message_buffer, void *conf_state, void *output_message_buffer);
-///|
-int32_t gss_set_cred_option(void *minor_status, void **cred_handle, void *object, void *value);
-///|
-int32_t gss_set_sec_context_option(void *minor_status, void **context_handle, void *object, void *value);
-///|
-int32_t gss_sign(void *minor_status, void *context_handle, int32_t qop_req, void *message_buffer, void *message_token);
-///|
-int32_t gss_test_oid_set_member(void *minor_status, void *member_, void *set, void *present);
-///|
-int32_t gss_unseal(void *minor_status, void *context_handle, void *input_message_buffer, void *output_message_buffer, void *conf_state, void *qop_state);
-///|
-int32_t gss_unwrap(void *minor_status, void *context_handle, void *input_message_buffer, void *output_message_buffer, void *conf_state, void *qop_state);
-///|
-int32_t gss_verify(void *minor_status, void *context_handle, void *message_buffer, void *token_buffer, void *qop_state);
-///|
-int32_t gss_verify_mic(void *minor_status, void *context_handle, void *message_buffer, void *token_buffer, void *qop_state);
-///|
-int32_t gss_wrap(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, void *input_message_buffer, void *conf_state, void *output_message_buffer);
-///|
-int32_t gss_wrap_size_limit(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, int32_t req_output_size, void *max_input_size);
-///|
-int32_t gsskrb5_extract_authz_data_from_sec_context(void *minor_status, void *context_handle, int32_t ad_type, void *ad_data);
-///|
-void *GSSCreateName(void *name, void *name_type, void **error);
-///|
-int32_t gss_aapl_change_password(void *name, void *mech, void *attributes, void **error);
-///|
-int32_t gss_aapl_initial_cred(void *desired_name, void *desired_mech, void *attributes, void **output_cred_handle, void **error);
+/* gss_accept_sec_context: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_accept_sec_context(void *minor_status, void **context_handle, void *acceptor_cred_handle, void *input_token, void *input_chan_bindings, void **src_name, void **mech_type, void *output_token, void *ret_flags, void *time_rec, void **delegated_cred_handle) { objc2_symbol_missing("gss_accept_sec_context"); }
+static void *objc2_wk_gss_accept_sec_context;
+#define gss_accept_sec_context ((int32_t (*)(void *minor_status, void **context_handle, void *acceptor_cred_handle, void *input_token, void *input_chan_bindings, void **src_name, void **mech_type, void *output_token, void *ret_flags, void *time_rec, void **delegated_cred_handle))objc2_weak_symbol(&objc2_wk_gss_accept_sec_context, "gss_accept_sec_context", (void *)objc2_na_gss_accept_sec_context))
+///|
+/* gss_acquire_cred: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_acquire_cred(void *minor_status, void *desired_name, int32_t time_req, void *desired_mechs, int32_t cred_usage, void **output_cred_handle, void **actual_mechs, void *time_rec) { objc2_symbol_missing("gss_acquire_cred"); }
+static void *objc2_wk_gss_acquire_cred;
+#define gss_acquire_cred ((int32_t (*)(void *minor_status, void *desired_name, int32_t time_req, void *desired_mechs, int32_t cred_usage, void **output_cred_handle, void **actual_mechs, void *time_rec))objc2_weak_symbol(&objc2_wk_gss_acquire_cred, "gss_acquire_cred", (void *)objc2_na_gss_acquire_cred))
+///|
+/* gss_acquire_cred_with_password: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_acquire_cred_with_password(void *minor_status, void *desired_name, void *password, int32_t time_req, void *desired_mechs, int32_t cred_usage, void **output_cred_handle, void **actual_mechs, void *time_rec) { objc2_symbol_missing("gss_acquire_cred_with_password"); }
+static void *objc2_wk_gss_acquire_cred_with_password;
+#define gss_acquire_cred_with_password ((int32_t (*)(void *minor_status, void *desired_name, void *password, int32_t time_req, void *desired_mechs, int32_t cred_usage, void **output_cred_handle, void **actual_mechs, void *time_rec))objc2_weak_symbol(&objc2_wk_gss_acquire_cred_with_password, "gss_acquire_cred_with_password", (void *)objc2_na_gss_acquire_cred_with_password))
+///|
+/* gss_add_buffer_set_member: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_add_buffer_set_member(void *minor_status, void *member_buffer, void **buffer_set) { objc2_symbol_missing("gss_add_buffer_set_member"); }
+static void *objc2_wk_gss_add_buffer_set_member;
+#define gss_add_buffer_set_member ((int32_t (*)(void *minor_status, void *member_buffer, void **buffer_set))objc2_weak_symbol(&objc2_wk_gss_add_buffer_set_member, "gss_add_buffer_set_member", (void *)objc2_na_gss_add_buffer_set_member))
+///|
+/* gss_add_cred: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_add_cred(void *minor_status, void *input_cred_handle, void *desired_name, void *desired_mech, int32_t cred_usage, int32_t initiator_time_req, int32_t acceptor_time_req, void **output_cred_handle, void **actual_mechs, void *initiator_time_rec, void *acceptor_time_rec) { objc2_symbol_missing("gss_add_cred"); }
+static void *objc2_wk_gss_add_cred;
+#define gss_add_cred ((int32_t (*)(void *minor_status, void *input_cred_handle, void *desired_name, void *desired_mech, int32_t cred_usage, int32_t initiator_time_req, int32_t acceptor_time_req, void **output_cred_handle, void **actual_mechs, void *initiator_time_rec, void *acceptor_time_rec))objc2_weak_symbol(&objc2_wk_gss_add_cred, "gss_add_cred", (void *)objc2_na_gss_add_cred))
+///|
+/* gss_add_oid_set_member: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_add_oid_set_member(void *minor_status, void *member_oid, void **oid_set) { objc2_symbol_missing("gss_add_oid_set_member"); }
+static void *objc2_wk_gss_add_oid_set_member;
+#define gss_add_oid_set_member ((int32_t (*)(void *minor_status, void *member_oid, void **oid_set))objc2_weak_symbol(&objc2_wk_gss_add_oid_set_member, "gss_add_oid_set_member", (void *)objc2_na_gss_add_oid_set_member))
+///|
+/* gss_canonicalize_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_canonicalize_name(void *minor_status, void *input_name, void *mech_type, void **output_name) { objc2_symbol_missing("gss_canonicalize_name"); }
+static void *objc2_wk_gss_canonicalize_name;
+#define gss_canonicalize_name ((int32_t (*)(void *minor_status, void *input_name, void *mech_type, void **output_name))objc2_weak_symbol(&objc2_wk_gss_canonicalize_name, "gss_canonicalize_name", (void *)objc2_na_gss_canonicalize_name))
+///|
+/* gss_compare_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_compare_name(void *minor_status, void *name1_arg, void *name2_arg, void *name_equal) { objc2_symbol_missing("gss_compare_name"); }
+static void *objc2_wk_gss_compare_name;
+#define gss_compare_name ((int32_t (*)(void *minor_status, void *name1_arg, void *name2_arg, void *name_equal))objc2_weak_symbol(&objc2_wk_gss_compare_name, "gss_compare_name", (void *)objc2_na_gss_compare_name))
+///|
+/* gss_context_time: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_context_time(void *minor_status, void *context_handle, void *time_rec) { objc2_symbol_missing("gss_context_time"); }
+static void *objc2_wk_gss_context_time;
+#define gss_context_time ((int32_t (*)(void *minor_status, void *context_handle, void *time_rec))objc2_weak_symbol(&objc2_wk_gss_context_time, "gss_context_time", (void *)objc2_na_gss_context_time))
+///|
+/* gss_create_empty_buffer_set: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_create_empty_buffer_set(void *minor_status, void **buffer_set) { objc2_symbol_missing("gss_create_empty_buffer_set"); }
+static void *objc2_wk_gss_create_empty_buffer_set;
+#define gss_create_empty_buffer_set ((int32_t (*)(void *minor_status, void **buffer_set))objc2_weak_symbol(&objc2_wk_gss_create_empty_buffer_set, "gss_create_empty_buffer_set", (void *)objc2_na_gss_create_empty_buffer_set))
+///|
+/* gss_create_empty_oid_set: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_create_empty_oid_set(void *minor_status, void **oid_set) { objc2_symbol_missing("gss_create_empty_oid_set"); }
+static void *objc2_wk_gss_create_empty_oid_set;
+#define gss_create_empty_oid_set ((int32_t (*)(void *minor_status, void **oid_set))objc2_weak_symbol(&objc2_wk_gss_create_empty_oid_set, "gss_create_empty_oid_set", (void *)objc2_na_gss_create_empty_oid_set))
+///|
+/* gss_decapsulate_token: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_decapsulate_token(void *input_token, void *oid, void *output_token) { objc2_symbol_missing("gss_decapsulate_token"); }
+static void *objc2_wk_gss_decapsulate_token;
+#define gss_decapsulate_token ((int32_t (*)(void *input_token, void *oid, void *output_token))objc2_weak_symbol(&objc2_wk_gss_decapsulate_token, "gss_decapsulate_token", (void *)objc2_na_gss_decapsulate_token))
+///|
+/* gss_delete_sec_context: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_delete_sec_context(void *minor_status, void *context_handle, void *output_token) { objc2_symbol_missing("gss_delete_sec_context"); }
+static void *objc2_wk_gss_delete_sec_context;
+#define gss_delete_sec_context ((int32_t (*)(void *minor_status, void *context_handle, void *output_token))objc2_weak_symbol(&objc2_wk_gss_delete_sec_context, "gss_delete_sec_context", (void *)objc2_na_gss_delete_sec_context))
+///|
+/* gss_destroy_cred: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_destroy_cred(void *min_stat, void *cred_handle) { objc2_symbol_missing("gss_destroy_cred"); }
+static void *objc2_wk_gss_destroy_cred;
+#define gss_destroy_cred ((int32_t (*)(void *min_stat, void *cred_handle))objc2_weak_symbol(&objc2_wk_gss_destroy_cred, "gss_destroy_cred", (void *)objc2_na_gss_destroy_cred))
+///|
+/* gss_display_mech_attr: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_display_mech_attr(void *minor_status, void *mech_attr, void *name, void *short_desc, void *long_desc) { objc2_symbol_missing("gss_display_mech_attr"); }
+static void *objc2_wk_gss_display_mech_attr;
+#define gss_display_mech_attr ((int32_t (*)(void *minor_status, void *mech_attr, void *name, void *short_desc, void *long_desc))objc2_weak_symbol(&objc2_wk_gss_display_mech_attr, "gss_display_mech_attr", (void *)objc2_na_gss_display_mech_attr))
+///|
+/* gss_display_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_display_name(void *minor_status, void *input_name, void *output_name_buffer, void **output_name_type) { objc2_symbol_missing("gss_display_name"); }
+static void *objc2_wk_gss_display_name;
+#define gss_display_name ((int32_t (*)(void *minor_status, void *input_name, void *output_name_buffer, void **output_name_type))objc2_weak_symbol(&objc2_wk_gss_display_name, "gss_display_name", (void *)objc2_na_gss_display_name))
+///|
+/* gss_display_status: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_display_status(void *minor_status, int32_t status_value, int32_t status_type, void *mech_type, void *message_content, void *status_string) { objc2_symbol_missing("gss_display_status"); }
+static void *objc2_wk_gss_display_status;
+#define gss_display_status ((int32_t (*)(void *minor_status, int32_t status_value, int32_t status_type, void *mech_type, void *message_content, void *status_string))objc2_weak_symbol(&objc2_wk_gss_display_status, "gss_display_status", (void *)objc2_na_gss_display_status))
+///|
+/* gss_duplicate_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_duplicate_name(void *minor_status, void *src_name, void **dest_name) { objc2_symbol_missing("gss_duplicate_name"); }
+static void *objc2_wk_gss_duplicate_name;
+#define gss_duplicate_name ((int32_t (*)(void *minor_status, void *src_name, void **dest_name))objc2_weak_symbol(&objc2_wk_gss_duplicate_name, "gss_duplicate_name", (void *)objc2_na_gss_duplicate_name))
+///|
+/* gss_duplicate_oid: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_duplicate_oid(void *minor_status, void *src_oid, void **dest_oid) { objc2_symbol_missing("gss_duplicate_oid"); }
+static void *objc2_wk_gss_duplicate_oid;
+#define gss_duplicate_oid ((int32_t (*)(void *minor_status, void *src_oid, void **dest_oid))objc2_weak_symbol(&objc2_wk_gss_duplicate_oid, "gss_duplicate_oid", (void *)objc2_na_gss_duplicate_oid))
+///|
+/* gss_encapsulate_token: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_encapsulate_token(void *input_token, void *oid, void *output_token) { objc2_symbol_missing("gss_encapsulate_token"); }
+static void *objc2_wk_gss_encapsulate_token;
+#define gss_encapsulate_token ((int32_t (*)(void *input_token, void *oid, void *output_token))objc2_weak_symbol(&objc2_wk_gss_encapsulate_token, "gss_encapsulate_token", (void *)objc2_na_gss_encapsulate_token))
+///|
+/* gss_export_cred: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_export_cred(void *minor_status, void *cred_handle, void *token) { objc2_symbol_missing("gss_export_cred"); }
+static void *objc2_wk_gss_export_cred;
+#define gss_export_cred ((int32_t (*)(void *minor_status, void *cred_handle, void *token))objc2_weak_symbol(&objc2_wk_gss_export_cred, "gss_export_cred", (void *)objc2_na_gss_export_cred))
+///|
+/* gss_export_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_export_name(void *minor_status, void *input_name, void *exported_name) { objc2_symbol_missing("gss_export_name"); }
+static void *objc2_wk_gss_export_name;
+#define gss_export_name ((int32_t (*)(void *minor_status, void *input_name, void *exported_name))objc2_weak_symbol(&objc2_wk_gss_export_name, "gss_export_name", (void *)objc2_na_gss_export_name))
+///|
+/* gss_export_sec_context: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_export_sec_context(void *minor_status, void **context_handle, void *interprocess_token) { objc2_symbol_missing("gss_export_sec_context"); }
+static void *objc2_wk_gss_export_sec_context;
+#define gss_export_sec_context ((int32_t (*)(void *minor_status, void **context_handle, void *interprocess_token))objc2_weak_symbol(&objc2_wk_gss_export_sec_context, "gss_export_sec_context", (void *)objc2_na_gss_export_sec_context))
+///|
+/* gss_get_mic: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_get_mic(void *minor_status, void *context_handle, int32_t qop_req, void *message_buffer, void *message_token) { objc2_symbol_missing("gss_get_mic"); }
+static void *objc2_wk_gss_get_mic;
+#define gss_get_mic ((int32_t (*)(void *minor_status, void *context_handle, int32_t qop_req, void *message_buffer, void *message_token))objc2_weak_symbol(&objc2_wk_gss_get_mic, "gss_get_mic", (void *)objc2_na_gss_get_mic))
+///|
+/* gss_import_cred: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_import_cred(void *minor_status, void *token, void **cred_handle) { objc2_symbol_missing("gss_import_cred"); }
+static void *objc2_wk_gss_import_cred;
+#define gss_import_cred ((int32_t (*)(void *minor_status, void *token, void **cred_handle))objc2_weak_symbol(&objc2_wk_gss_import_cred, "gss_import_cred", (void *)objc2_na_gss_import_cred))
+///|
+/* gss_import_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_import_name(void *minor_status, void *input_name_buffer, void *input_name_type, void **output_name) { objc2_symbol_missing("gss_import_name"); }
+static void *objc2_wk_gss_import_name;
+#define gss_import_name ((int32_t (*)(void *minor_status, void *input_name_buffer, void *input_name_type, void **output_name))objc2_weak_symbol(&objc2_wk_gss_import_name, "gss_import_name", (void *)objc2_na_gss_import_name))
+///|
+/* gss_import_sec_context: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_import_sec_context(void *minor_status, void *interprocess_token, void **context_handle) { objc2_symbol_missing("gss_import_sec_context"); }
+static void *objc2_wk_gss_import_sec_context;
+#define gss_import_sec_context ((int32_t (*)(void *minor_status, void *interprocess_token, void **context_handle))objc2_weak_symbol(&objc2_wk_gss_import_sec_context, "gss_import_sec_context", (void *)objc2_na_gss_import_sec_context))
+///|
+/* gss_indicate_mechs: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_indicate_mechs(void *minor_status, void **mech_set) { objc2_symbol_missing("gss_indicate_mechs"); }
+static void *objc2_wk_gss_indicate_mechs;
+#define gss_indicate_mechs ((int32_t (*)(void *minor_status, void **mech_set))objc2_weak_symbol(&objc2_wk_gss_indicate_mechs, "gss_indicate_mechs", (void *)objc2_na_gss_indicate_mechs))
+///|
+/* gss_indicate_mechs_by_attrs: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_indicate_mechs_by_attrs(void *minor_status, void *desired_mech_attrs, void *except_mech_attrs, void *critical_mech_attrs, void **mechs) { objc2_symbol_missing("gss_indicate_mechs_by_attrs"); }
+static void *objc2_wk_gss_indicate_mechs_by_attrs;
+#define gss_indicate_mechs_by_attrs ((int32_t (*)(void *minor_status, void *desired_mech_attrs, void *except_mech_attrs, void *critical_mech_attrs, void **mechs))objc2_weak_symbol(&objc2_wk_gss_indicate_mechs_by_attrs, "gss_indicate_mechs_by_attrs", (void *)objc2_na_gss_indicate_mechs_by_attrs))
+///|
+/* gss_init_sec_context: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_init_sec_context(void *minor_status, void *initiator_cred_handle, void **context_handle, void *target_name, void *input_mech_type, int32_t req_flags, int32_t time_req, void *input_chan_bindings, void *input_token, void **actual_mech_type, void *output_token, void *ret_flags, void *time_rec) { objc2_symbol_missing("gss_init_sec_context"); }
+static void *objc2_wk_gss_init_sec_context;
+#define gss_init_sec_context ((int32_t (*)(void *minor_status, void *initiator_cred_handle, void **context_handle, void *target_name, void *input_mech_type, int32_t req_flags, int32_t time_req, void *input_chan_bindings, void *input_token, void **actual_mech_type, void *output_token, void *ret_flags, void *time_rec))objc2_weak_symbol(&objc2_wk_gss_init_sec_context, "gss_init_sec_context", (void *)objc2_na_gss_init_sec_context))
+///|
+/* gss_inquire_attrs_for_mech: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_attrs_for_mech(void *minor_status, void *mech, void **mech_attr, void **known_mech_attrs) { objc2_symbol_missing("gss_inquire_attrs_for_mech"); }
+static void *objc2_wk_gss_inquire_attrs_for_mech;
+#define gss_inquire_attrs_for_mech ((int32_t (*)(void *minor_status, void *mech, void **mech_attr, void **known_mech_attrs))objc2_weak_symbol(&objc2_wk_gss_inquire_attrs_for_mech, "gss_inquire_attrs_for_mech", (void *)objc2_na_gss_inquire_attrs_for_mech))
+///|
+/* gss_inquire_context: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_context(void *minor_status, void *context_handle, void **src_name, void **targ_name, void *lifetime_rec, void **mech_type, void *ctx_flags, void *locally_initiated, void *xopen) { objc2_symbol_missing("gss_inquire_context"); }
+static void *objc2_wk_gss_inquire_context;
+#define gss_inquire_context ((int32_t (*)(void *minor_status, void *context_handle, void **src_name, void **targ_name, void *lifetime_rec, void **mech_type, void *ctx_flags, void *locally_initiated, void *xopen))objc2_weak_symbol(&objc2_wk_gss_inquire_context, "gss_inquire_context", (void *)objc2_na_gss_inquire_context))
+///|
+/* gss_inquire_cred: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_cred(void *minor_status, void *cred_handle, void **name_ret, void *lifetime, void *cred_usage, void **mechanisms) { objc2_symbol_missing("gss_inquire_cred"); }
+static void *objc2_wk_gss_inquire_cred;
+#define gss_inquire_cred ((int32_t (*)(void *minor_status, void *cred_handle, void **name_ret, void *lifetime, void *cred_usage, void **mechanisms))objc2_weak_symbol(&objc2_wk_gss_inquire_cred, "gss_inquire_cred", (void *)objc2_na_gss_inquire_cred))
+///|
+/* gss_inquire_cred_by_mech: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_cred_by_mech(void *minor_status, void *cred_handle, void *mech_type, void **cred_name, void *initiator_lifetime, void *acceptor_lifetime, void *cred_usage) { objc2_symbol_missing("gss_inquire_cred_by_mech"); }
+static void *objc2_wk_gss_inquire_cred_by_mech;
+#define gss_inquire_cred_by_mech ((int32_t (*)(void *minor_status, void *cred_handle, void *mech_type, void **cred_name, void *initiator_lifetime, void *acceptor_lifetime, void *cred_usage))objc2_weak_symbol(&objc2_wk_gss_inquire_cred_by_mech, "gss_inquire_cred_by_mech", (void *)objc2_na_gss_inquire_cred_by_mech))
+///|
+/* gss_inquire_cred_by_oid: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_cred_by_oid(void *minor_status, void *cred_handle, void *desired_object, void **data_set) { objc2_symbol_missing("gss_inquire_cred_by_oid"); }
+static void *objc2_wk_gss_inquire_cred_by_oid;
+#define gss_inquire_cred_by_oid ((int32_t (*)(void *minor_status, void *cred_handle, void *desired_object, void **data_set))objc2_weak_symbol(&objc2_wk_gss_inquire_cred_by_oid, "gss_inquire_cred_by_oid", (void *)objc2_na_gss_inquire_cred_by_oid))
+///|
+/* gss_inquire_mech_for_saslname: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_mech_for_saslname(void *minor_status, void *sasl_mech_name, void **mech_type) { objc2_symbol_missing("gss_inquire_mech_for_saslname"); }
+static void *objc2_wk_gss_inquire_mech_for_saslname;
+#define gss_inquire_mech_for_saslname ((int32_t (*)(void *minor_status, void *sasl_mech_name, void **mech_type))objc2_weak_symbol(&objc2_wk_gss_inquire_mech_for_saslname, "gss_inquire_mech_for_saslname", (void *)objc2_na_gss_inquire_mech_for_saslname))
+///|
+/* gss_inquire_mechs_for_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_mechs_for_name(void *minor_status, void *input_name, void **mech_types) { objc2_symbol_missing("gss_inquire_mechs_for_name"); }
+static void *objc2_wk_gss_inquire_mechs_for_name;
+#define gss_inquire_mechs_for_name ((int32_t (*)(void *minor_status, void *input_name, void **mech_types))objc2_weak_symbol(&objc2_wk_gss_inquire_mechs_for_name, "gss_inquire_mechs_for_name", (void *)objc2_na_gss_inquire_mechs_for_name))
+///|
+/* gss_inquire_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_name(void *minor_status, void *input_name, void *name_is_mn, void **mn_mech, void **attrs) { objc2_symbol_missing("gss_inquire_name"); }
+static void *objc2_wk_gss_inquire_name;
+#define gss_inquire_name ((int32_t (*)(void *minor_status, void *input_name, void *name_is_mn, void **mn_mech, void **attrs))objc2_weak_symbol(&objc2_wk_gss_inquire_name, "gss_inquire_name", (void *)objc2_na_gss_inquire_name))
+///|
+/* gss_inquire_names_for_mech: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_names_for_mech(void *minor_status, void *mechanism, void **name_types) { objc2_symbol_missing("gss_inquire_names_for_mech"); }
+static void *objc2_wk_gss_inquire_names_for_mech;
+#define gss_inquire_names_for_mech ((int32_t (*)(void *minor_status, void *mechanism, void **name_types))objc2_weak_symbol(&objc2_wk_gss_inquire_names_for_mech, "gss_inquire_names_for_mech", (void *)objc2_na_gss_inquire_names_for_mech))
+///|
+/* gss_inquire_saslname_for_mech: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_saslname_for_mech(void *minor_status, void *desired_mech, void *sasl_mech_name, void *mech_name, void *mech_description) { objc2_symbol_missing("gss_inquire_saslname_for_mech"); }
+static void *objc2_wk_gss_inquire_saslname_for_mech;
+#define gss_inquire_saslname_for_mech ((int32_t (*)(void *minor_status, void *desired_mech, void *sasl_mech_name, void *mech_name, void *mech_description))objc2_weak_symbol(&objc2_wk_gss_inquire_saslname_for_mech, "gss_inquire_saslname_for_mech", (void *)objc2_na_gss_inquire_saslname_for_mech))
+///|
+/* gss_inquire_sec_context_by_oid: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_inquire_sec_context_by_oid(void *minor_status, void *context_handle, void *desired_object, void **data_set) { objc2_symbol_missing("gss_inquire_sec_context_by_oid"); }
+static void *objc2_wk_gss_inquire_sec_context_by_oid;
+#define gss_inquire_sec_context_by_oid ((int32_t (*)(void *minor_status, void *context_handle, void *desired_object, void **data_set))objc2_weak_symbol(&objc2_wk_gss_inquire_sec_context_by_oid, "gss_inquire_sec_context_by_oid", (void *)objc2_na_gss_inquire_sec_context_by_oid))
+///|
+/* gss_iter_creds: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_iter_creds(void *min_stat, int32_t flags, void *mech, void *useriter) { objc2_symbol_missing("gss_iter_creds"); }
+static void *objc2_wk_gss_iter_creds;
+#define gss_iter_creds ((int32_t (*)(void *min_stat, int32_t flags, void *mech, void *useriter))objc2_weak_symbol(&objc2_wk_gss_iter_creds, "gss_iter_creds", (void *)objc2_na_gss_iter_creds))
+///|
+/* gss_iter_creds_f: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_iter_creds_f(void *min_stat, int32_t flags, void *mech, void *userctx, void *useriter) { objc2_symbol_missing("gss_iter_creds_f"); }
+static void *objc2_wk_gss_iter_creds_f;
+#define gss_iter_creds_f ((int32_t (*)(void *min_stat, int32_t flags, void *mech, void *userctx, void *useriter))objc2_weak_symbol(&objc2_wk_gss_iter_creds_f, "gss_iter_creds_f", (void *)objc2_na_gss_iter_creds_f))
+///|
+/* gss_krb5_ccache_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_krb5_ccache_name(void *minor_status, void *name, void *out_name) { objc2_symbol_missing("gss_krb5_ccache_name"); }
+static void *objc2_wk_gss_krb5_ccache_name;
+#define gss_krb5_ccache_name ((int32_t (*)(void *minor_status, void *name, void *out_name))objc2_weak_symbol(&objc2_wk_gss_krb5_ccache_name, "gss_krb5_ccache_name", (void *)objc2_na_gss_krb5_ccache_name))
+///|
+/* gss_krb5_copy_ccache: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_krb5_copy_ccache(void *minor_status, void *cred, void *out) { objc2_symbol_missing("gss_krb5_copy_ccache"); }
+static void *objc2_wk_gss_krb5_copy_ccache;
+#define gss_krb5_copy_ccache ((int32_t (*)(void *minor_status, void *cred, void *out))objc2_weak_symbol(&objc2_wk_gss_krb5_copy_ccache, "gss_krb5_copy_ccache", (void *)objc2_na_gss_krb5_copy_ccache))
+///|
+/* gss_krb5_export_lucid_sec_context: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_krb5_export_lucid_sec_context(void *minor_status, void **context_handle, int32_t version, void **rctx) { objc2_symbol_missing("gss_krb5_export_lucid_sec_context"); }
+static void *objc2_wk_gss_krb5_export_lucid_sec_context;
+#define gss_krb5_export_lucid_sec_context ((int32_t (*)(void *minor_status, void **context_handle, int32_t version, void **rctx))objc2_weak_symbol(&objc2_wk_gss_krb5_export_lucid_sec_context, "gss_krb5_export_lucid_sec_context", (void *)objc2_na_gss_krb5_export_lucid_sec_context))
+///|
+/* gss_krb5_free_lucid_sec_context: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_krb5_free_lucid_sec_context(void *minor_status, void *c) { objc2_symbol_missing("gss_krb5_free_lucid_sec_context"); }
+static void *objc2_wk_gss_krb5_free_lucid_sec_context;
+#define gss_krb5_free_lucid_sec_context ((int32_t (*)(void *minor_status, void *c))objc2_weak_symbol(&objc2_wk_gss_krb5_free_lucid_sec_context, "gss_krb5_free_lucid_sec_context", (void *)objc2_na_gss_krb5_free_lucid_sec_context))
+///|
+/* gss_krb5_set_allowable_enctypes: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_krb5_set_allowable_enctypes(void *minor_status, void *cred, int32_t num_enctypes, void *enctypes) { objc2_symbol_missing("gss_krb5_set_allowable_enctypes"); }
+static void *objc2_wk_gss_krb5_set_allowable_enctypes;
+#define gss_krb5_set_allowable_enctypes ((int32_t (*)(void *minor_status, void *cred, int32_t num_enctypes, void *enctypes))objc2_weak_symbol(&objc2_wk_gss_krb5_set_allowable_enctypes, "gss_krb5_set_allowable_enctypes", (void *)objc2_na_gss_krb5_set_allowable_enctypes))
+///|
+/* gss_oid_equal: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_oid_equal(void *a, void *b) { objc2_symbol_missing("gss_oid_equal"); }
+static void *objc2_wk_gss_oid_equal;
+#define gss_oid_equal ((int32_t (*)(void *a, void *b))objc2_weak_symbol(&objc2_wk_gss_oid_equal, "gss_oid_equal", (void *)objc2_na_gss_oid_equal))
+///|
+/* gss_oid_to_str: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_oid_to_str(void *minor_status, void *oid, void *oid_str) { objc2_symbol_missing("gss_oid_to_str"); }
+static void *objc2_wk_gss_oid_to_str;
+#define gss_oid_to_str ((int32_t (*)(void *minor_status, void *oid, void *oid_str))objc2_weak_symbol(&objc2_wk_gss_oid_to_str, "gss_oid_to_str", (void *)objc2_na_gss_oid_to_str))
+///|
+/* gss_process_context_token: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_process_context_token(void *minor_status, void *context_handle, void *token_buffer) { objc2_symbol_missing("gss_process_context_token"); }
+static void *objc2_wk_gss_process_context_token;
+#define gss_process_context_token ((int32_t (*)(void *minor_status, void *context_handle, void *token_buffer))objc2_weak_symbol(&objc2_wk_gss_process_context_token, "gss_process_context_token", (void *)objc2_na_gss_process_context_token))
+///|
+/* gss_pseudo_random: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_pseudo_random(void *minor_status, void *context, int32_t prf_key, void *prf_in, int64_t desired_output_len, void *prf_out) { objc2_symbol_missing("gss_pseudo_random"); }
+static void *objc2_wk_gss_pseudo_random;
+#define gss_pseudo_random ((int32_t (*)(void *minor_status, void *context, int32_t prf_key, void *prf_in, int64_t desired_output_len, void *prf_out))objc2_weak_symbol(&objc2_wk_gss_pseudo_random, "gss_pseudo_random", (void *)objc2_na_gss_pseudo_random))
+///|
+/* gss_release_buffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_release_buffer(void *minor_status, void *buffer) { objc2_symbol_missing("gss_release_buffer"); }
+static void *objc2_wk_gss_release_buffer;
+#define gss_release_buffer ((int32_t (*)(void *minor_status, void *buffer))objc2_weak_symbol(&objc2_wk_gss_release_buffer, "gss_release_buffer", (void *)objc2_na_gss_release_buffer))
+///|
+/* gss_release_buffer_set: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_release_buffer_set(void *minor_status, void *buffer_set) { objc2_symbol_missing("gss_release_buffer_set"); }
+static void *objc2_wk_gss_release_buffer_set;
+#define gss_release_buffer_set ((int32_t (*)(void *minor_status, void *buffer_set))objc2_weak_symbol(&objc2_wk_gss_release_buffer_set, "gss_release_buffer_set", (void *)objc2_na_gss_release_buffer_set))
+///|
+/* gss_release_cred: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_release_cred(void *minor_status, void *cred_handle) { objc2_symbol_missing("gss_release_cred"); }
+static void *objc2_wk_gss_release_cred;
+#define gss_release_cred ((int32_t (*)(void *minor_status, void *cred_handle))objc2_weak_symbol(&objc2_wk_gss_release_cred, "gss_release_cred", (void *)objc2_na_gss_release_cred))
+///|
+/* gss_release_name: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_release_name(void *minor_status, void *input_name) { objc2_symbol_missing("gss_release_name"); }
+static void *objc2_wk_gss_release_name;
+#define gss_release_name ((int32_t (*)(void *minor_status, void *input_name))objc2_weak_symbol(&objc2_wk_gss_release_name, "gss_release_name", (void *)objc2_na_gss_release_name))
+///|
+/* gss_release_oid: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_release_oid(void *minor_status, void *oid) { objc2_symbol_missing("gss_release_oid"); }
+static void *objc2_wk_gss_release_oid;
+#define gss_release_oid ((int32_t (*)(void *minor_status, void *oid))objc2_weak_symbol(&objc2_wk_gss_release_oid, "gss_release_oid", (void *)objc2_na_gss_release_oid))
+///|
+/* gss_release_oid_set: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_release_oid_set(void *minor_status, void *set) { objc2_symbol_missing("gss_release_oid_set"); }
+static void *objc2_wk_gss_release_oid_set;
+#define gss_release_oid_set ((int32_t (*)(void *minor_status, void *set))objc2_weak_symbol(&objc2_wk_gss_release_oid_set, "gss_release_oid_set", (void *)objc2_na_gss_release_oid_set))
+///|
+/* gss_seal: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_seal(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, void *input_message_buffer, void *conf_state, void *output_message_buffer) { objc2_symbol_missing("gss_seal"); }
+static void *objc2_wk_gss_seal;
+#define gss_seal ((int32_t (*)(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, void *input_message_buffer, void *conf_state, void *output_message_buffer))objc2_weak_symbol(&objc2_wk_gss_seal, "gss_seal", (void *)objc2_na_gss_seal))
+///|
+/* gss_set_cred_option: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_set_cred_option(void *minor_status, void **cred_handle, void *object, void *value) { objc2_symbol_missing("gss_set_cred_option"); }
+static void *objc2_wk_gss_set_cred_option;
+#define gss_set_cred_option ((int32_t (*)(void *minor_status, void **cred_handle, void *object, void *value))objc2_weak_symbol(&objc2_wk_gss_set_cred_option, "gss_set_cred_option", (void *)objc2_na_gss_set_cred_option))
+///|
+/* gss_set_sec_context_option: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_set_sec_context_option(void *minor_status, void **context_handle, void *object, void *value) { objc2_symbol_missing("gss_set_sec_context_option"); }
+static void *objc2_wk_gss_set_sec_context_option;
+#define gss_set_sec_context_option ((int32_t (*)(void *minor_status, void **context_handle, void *object, void *value))objc2_weak_symbol(&objc2_wk_gss_set_sec_context_option, "gss_set_sec_context_option", (void *)objc2_na_gss_set_sec_context_option))
+///|
+/* gss_sign: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_sign(void *minor_status, void *context_handle, int32_t qop_req, void *message_buffer, void *message_token) { objc2_symbol_missing("gss_sign"); }
+static void *objc2_wk_gss_sign;
+#define gss_sign ((int32_t (*)(void *minor_status, void *context_handle, int32_t qop_req, void *message_buffer, void *message_token))objc2_weak_symbol(&objc2_wk_gss_sign, "gss_sign", (void *)objc2_na_gss_sign))
+///|
+/* gss_test_oid_set_member: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_test_oid_set_member(void *minor_status, void *member_, void *set, void *present) { objc2_symbol_missing("gss_test_oid_set_member"); }
+static void *objc2_wk_gss_test_oid_set_member;
+#define gss_test_oid_set_member ((int32_t (*)(void *minor_status, void *member_, void *set, void *present))objc2_weak_symbol(&objc2_wk_gss_test_oid_set_member, "gss_test_oid_set_member", (void *)objc2_na_gss_test_oid_set_member))
+///|
+/* gss_unseal: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_unseal(void *minor_status, void *context_handle, void *input_message_buffer, void *output_message_buffer, void *conf_state, void *qop_state) { objc2_symbol_missing("gss_unseal"); }
+static void *objc2_wk_gss_unseal;
+#define gss_unseal ((int32_t (*)(void *minor_status, void *context_handle, void *input_message_buffer, void *output_message_buffer, void *conf_state, void *qop_state))objc2_weak_symbol(&objc2_wk_gss_unseal, "gss_unseal", (void *)objc2_na_gss_unseal))
+///|
+/* gss_unwrap: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_unwrap(void *minor_status, void *context_handle, void *input_message_buffer, void *output_message_buffer, void *conf_state, void *qop_state) { objc2_symbol_missing("gss_unwrap"); }
+static void *objc2_wk_gss_unwrap;
+#define gss_unwrap ((int32_t (*)(void *minor_status, void *context_handle, void *input_message_buffer, void *output_message_buffer, void *conf_state, void *qop_state))objc2_weak_symbol(&objc2_wk_gss_unwrap, "gss_unwrap", (void *)objc2_na_gss_unwrap))
+///|
+/* gss_userok: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_userok(void *name, void *user) { objc2_symbol_missing("gss_userok"); }
+static void *objc2_wk_gss_userok;
+#define gss_userok ((int32_t (*)(void *name, void *user))objc2_weak_symbol(&objc2_wk_gss_userok, "gss_userok", (void *)objc2_na_gss_userok))
+///|
+/* gss_verify: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_verify(void *minor_status, void *context_handle, void *message_buffer, void *token_buffer, void *qop_state) { objc2_symbol_missing("gss_verify"); }
+static void *objc2_wk_gss_verify;
+#define gss_verify ((int32_t (*)(void *minor_status, void *context_handle, void *message_buffer, void *token_buffer, void *qop_state))objc2_weak_symbol(&objc2_wk_gss_verify, "gss_verify", (void *)objc2_na_gss_verify))
+///|
+/* gss_verify_mic: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_verify_mic(void *minor_status, void *context_handle, void *message_buffer, void *token_buffer, void *qop_state) { objc2_symbol_missing("gss_verify_mic"); }
+static void *objc2_wk_gss_verify_mic;
+#define gss_verify_mic ((int32_t (*)(void *minor_status, void *context_handle, void *message_buffer, void *token_buffer, void *qop_state))objc2_weak_symbol(&objc2_wk_gss_verify_mic, "gss_verify_mic", (void *)objc2_na_gss_verify_mic))
+///|
+/* gss_wrap: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_wrap(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, void *input_message_buffer, void *conf_state, void *output_message_buffer) { objc2_symbol_missing("gss_wrap"); }
+static void *objc2_wk_gss_wrap;
+#define gss_wrap ((int32_t (*)(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, void *input_message_buffer, void *conf_state, void *output_message_buffer))objc2_weak_symbol(&objc2_wk_gss_wrap, "gss_wrap", (void *)objc2_na_gss_wrap))
+///|
+/* gss_wrap_size_limit: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_wrap_size_limit(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, int32_t req_output_size, void *max_input_size) { objc2_symbol_missing("gss_wrap_size_limit"); }
+static void *objc2_wk_gss_wrap_size_limit;
+#define gss_wrap_size_limit ((int32_t (*)(void *minor_status, void *context_handle, int32_t conf_req_flag, int32_t qop_req, int32_t req_output_size, void *max_input_size))objc2_weak_symbol(&objc2_wk_gss_wrap_size_limit, "gss_wrap_size_limit", (void *)objc2_na_gss_wrap_size_limit))
+///|
+/* gsskrb5_extract_authz_data_from_sec_context: not on every platform; resolved at run time. */
+static int32_t objc2_na_gsskrb5_extract_authz_data_from_sec_context(void *minor_status, void *context_handle, int32_t ad_type, void *ad_data) { objc2_symbol_missing("gsskrb5_extract_authz_data_from_sec_context"); }
+static void *objc2_wk_gsskrb5_extract_authz_data_from_sec_context;
+#define gsskrb5_extract_authz_data_from_sec_context ((int32_t (*)(void *minor_status, void *context_handle, int32_t ad_type, void *ad_data))objc2_weak_symbol(&objc2_wk_gsskrb5_extract_authz_data_from_sec_context, "gsskrb5_extract_authz_data_from_sec_context", (void *)objc2_na_gsskrb5_extract_authz_data_from_sec_context))
+///|
+/* gsskrb5_register_acceptor_identity: not on every platform; resolved at run time. */
+static int32_t objc2_na_gsskrb5_register_acceptor_identity(void *identity) { objc2_symbol_missing("gsskrb5_register_acceptor_identity"); }
+static void *objc2_wk_gsskrb5_register_acceptor_identity;
+#define gsskrb5_register_acceptor_identity ((int32_t (*)(void *identity))objc2_weak_symbol(&objc2_wk_gsskrb5_register_acceptor_identity, "gsskrb5_register_acceptor_identity", (void *)objc2_na_gsskrb5_register_acceptor_identity))
+///|
+/* krb5_gss_register_acceptor_identity: not on every platform; resolved at run time. */
+static int32_t objc2_na_krb5_gss_register_acceptor_identity(void *identity) { objc2_symbol_missing("krb5_gss_register_acceptor_identity"); }
+static void *objc2_wk_krb5_gss_register_acceptor_identity;
+#define krb5_gss_register_acceptor_identity ((int32_t (*)(void *identity))objc2_weak_symbol(&objc2_wk_krb5_gss_register_acceptor_identity, "krb5_gss_register_acceptor_identity", (void *)objc2_na_krb5_gss_register_acceptor_identity))
+///|
+/* GSSCreateCredentialFromUUID: not on every platform; resolved at run time. */
+static void *objc2_na_GSSCreateCredentialFromUUID(void *uuid) { objc2_symbol_missing("GSSCreateCredentialFromUUID"); }
+static void *objc2_wk_GSSCreateCredentialFromUUID;
+#define GSSCreateCredentialFromUUID ((void * (*)(void *uuid))objc2_weak_symbol(&objc2_wk_GSSCreateCredentialFromUUID, "GSSCreateCredentialFromUUID", (void *)objc2_na_GSSCreateCredentialFromUUID))
+///|
+/* GSSCreateError: not on every platform; resolved at run time. */
+static void *objc2_na_GSSCreateError(void *mech, int32_t major_status, int32_t minor_status) { objc2_symbol_missing("GSSCreateError"); }
+static void *objc2_wk_GSSCreateError;
+#define GSSCreateError ((void * (*)(void *mech, int32_t major_status, int32_t minor_status))objc2_weak_symbol(&objc2_wk_GSSCreateError, "GSSCreateError", (void *)objc2_na_GSSCreateError))
+///|
+/* GSSCreateName: not on every platform; resolved at run time. */
+static void *objc2_na_GSSCreateName(void *name, void *name_type, void **error) { objc2_symbol_missing("GSSCreateName"); }
+static void *objc2_wk_GSSCreateName;
+#define GSSCreateName ((void * (*)(void *name, void *name_type, void **error))objc2_weak_symbol(&objc2_wk_GSSCreateName, "GSSCreateName", (void *)objc2_na_GSSCreateName))
+///|
+/* GSSCredentialCopyName: not on every platform; resolved at run time. */
+static void *objc2_na_GSSCredentialCopyName(void *cred) { objc2_symbol_missing("GSSCredentialCopyName"); }
+static void *objc2_wk_GSSCredentialCopyName;
+#define GSSCredentialCopyName ((void * (*)(void *cred))objc2_weak_symbol(&objc2_wk_GSSCredentialCopyName, "GSSCredentialCopyName", (void *)objc2_na_GSSCredentialCopyName))
+///|
+/* GSSCredentialCopyUUID: not on every platform; resolved at run time. */
+static void *objc2_na_GSSCredentialCopyUUID(void *credential) { objc2_symbol_missing("GSSCredentialCopyUUID"); }
+static void *objc2_wk_GSSCredentialCopyUUID;
+#define GSSCredentialCopyUUID ((void * (*)(void *credential))objc2_weak_symbol(&objc2_wk_GSSCredentialCopyUUID, "GSSCredentialCopyUUID", (void *)objc2_na_GSSCredentialCopyUUID))
+///|
+/* GSSCredentialGetLifetime: not on every platform; resolved at run time. */
+static int32_t objc2_na_GSSCredentialGetLifetime(void *cred) { objc2_symbol_missing("GSSCredentialGetLifetime"); }
+static void *objc2_wk_GSSCredentialGetLifetime;
+#define GSSCredentialGetLifetime ((int32_t (*)(void *cred))objc2_weak_symbol(&objc2_wk_GSSCredentialGetLifetime, "GSSCredentialGetLifetime", (void *)objc2_na_GSSCredentialGetLifetime))
+///|
+/* GSSNameCreateDisplayString: not on every platform; resolved at run time. */
+static void *objc2_na_GSSNameCreateDisplayString(void *name) { objc2_symbol_missing("GSSNameCreateDisplayString"); }
+static void *objc2_wk_GSSNameCreateDisplayString;
+#define GSSNameCreateDisplayString ((void * (*)(void *name))objc2_weak_symbol(&objc2_wk_GSSNameCreateDisplayString, "GSSNameCreateDisplayString", (void *)objc2_na_GSSNameCreateDisplayString))
+///|
+/* gss_aapl_change_password: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_aapl_change_password(void *name, void *mech, void *attributes, void **error) { objc2_symbol_missing("gss_aapl_change_password"); }
+static void *objc2_wk_gss_aapl_change_password;
+#define gss_aapl_change_password ((int32_t (*)(void *name, void *mech, void *attributes, void **error))objc2_weak_symbol(&objc2_wk_gss_aapl_change_password, "gss_aapl_change_password", (void *)objc2_na_gss_aapl_change_password))
+///|
+/* gss_aapl_initial_cred: not on every platform; resolved at run time. */
+static int32_t objc2_na_gss_aapl_initial_cred(void *desired_name, void *desired_mech, void *attributes, void **output_cred_handle, void **error) { objc2_symbol_missing("gss_aapl_initial_cred"); }
+static void *objc2_wk_gss_aapl_initial_cred;
+#define gss_aapl_initial_cred ((int32_t (*)(void *desired_name, void *desired_mech, void *attributes, void **output_cred_handle, void **error))objc2_weak_symbol(&objc2_wk_gss_aapl_initial_cred, "gss_aapl_initial_cred", (void *)objc2_na_gss_aapl_initial_cred))
 ///|
 
 ///|
@@ -441,6 +713,12 @@ void *objc2_gss_create_empty_oid_set(void *minor_status) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_gss_decapsulate_token(void *input_token, void *oid, void *output_token) {
+  return gss_decapsulate_token(input_token, oid, output_token);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_gss_delete_sec_context(void *minor_status, void *context_handle, void *output_token) {
   return gss_delete_sec_context(objc2_bytes_or_null(minor_status), (void *)&context_handle, output_token);
 }
@@ -497,6 +775,12 @@ void *objc2_gss_duplicate_oid(void *minor_status, void *src_oid) {
     return 0;
   }
   return dest_oid;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_gss_encapsulate_token(void *input_token, void *oid, void *output_token) {
+  return gss_encapsulate_token(input_token, oid, output_token);
 }
 
 ///|
@@ -819,6 +1103,12 @@ int32_t objc2_gss_krb5_set_allowable_enctypes(void *minor_status, void *cred, in
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_gss_oid_equal(void *a, void *b) {
+  return gss_oid_equal(a, b);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_gss_oid_to_str(void *minor_status, void *oid, void *oid_str) {
   return gss_oid_to_str(objc2_bytes_or_null(minor_status), oid, oid_str);
 }
@@ -941,6 +1231,12 @@ int32_t objc2_gss_unwrap(void *minor_status, void *context_handle, void *input_m
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_gss_userok(void *name, void *user) {
+  return gss_userok(name, user);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_gss_verify(void *minor_status, void *context_handle, void *message_buffer, void *token_buffer, void *qop_state) {
   return gss_verify(objc2_bytes_or_null(minor_status), context_handle, message_buffer, token_buffer, objc2_bytes_or_null(qop_state));
 }
@@ -971,8 +1267,56 @@ int32_t objc2_gsskrb5_extract_authz_data_from_sec_context(void *minor_status, vo
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_gsskrb5_register_acceptor_identity(void *identity) {
+  return gsskrb5_register_acceptor_identity(identity);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_krb5_gss_register_acceptor_identity(void *identity) {
+  return krb5_gss_register_acceptor_identity(identity);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_GSSCreateCredentialFromUUID(void *uuid) {
+  return GSSCreateCredentialFromUUID(uuid);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_GSSCreateError(void *mech, int32_t major_status, int32_t minor_status) {
+  return GSSCreateError(mech, major_status, minor_status);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_GSSCreateName(void *name, void *name_type) {
   return GSSCreateName(name, name_type, (void **)objc2_cferror_slot());
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_GSSCredentialCopyName(void *cred) {
+  return GSSCredentialCopyName(cred);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_GSSCredentialCopyUUID(void *credential) {
+  return GSSCredentialCopyUUID(credential);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_GSSCredentialGetLifetime(void *cred) {
+  return GSSCredentialGetLifetime(cred);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_GSSNameCreateDisplayString(void *name) {
+  return GSSNameCreateDisplayString(name);
 }
 
 ///|

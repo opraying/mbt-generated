@@ -7,6 +7,7 @@
 #endif
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -358,23 +359,60 @@ void *objc2_hop_strdup(const char *s);
 ///|
 
 ///|
-void *AudioComponentFindNext(void *in_component, void *in_desc);
+/* AudioComponentFindNext: not on every platform; resolved at run time. */
+static void *objc2_na_AudioComponentFindNext(void *in_component, void *in_desc) { objc2_symbol_missing("AudioComponentFindNext"); }
+static void *objc2_wk_AudioComponentFindNext;
+#define AudioComponentFindNext ((void * (*)(void *in_component, void *in_desc))objc2_weak_symbol(&objc2_wk_AudioComponentFindNext, "AudioComponentFindNext", (void *)objc2_na_AudioComponentFindNext))
 ///|
-int32_t AudioComponentCount(void *in_desc);
+/* AudioComponentCount: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioComponentCount(void *in_desc) { objc2_symbol_missing("AudioComponentCount"); }
+static void *objc2_wk_AudioComponentCount;
+#define AudioComponentCount ((int32_t (*)(void *in_desc))objc2_weak_symbol(&objc2_wk_AudioComponentCount, "AudioComponentCount", (void *)objc2_na_AudioComponentCount))
 ///|
-int32_t AudioComponentCopyName(void *in_component, void **out_name);
+/* AudioComponentCopyName: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioComponentCopyName(void *in_component, void **out_name) { objc2_symbol_missing("AudioComponentCopyName"); }
+static void *objc2_wk_AudioComponentCopyName;
+#define AudioComponentCopyName ((int32_t (*)(void *in_component, void **out_name))objc2_weak_symbol(&objc2_wk_AudioComponentCopyName, "AudioComponentCopyName", (void *)objc2_na_AudioComponentCopyName))
 ///|
-int32_t AudioComponentGetDescription(void *in_component, void *out_desc);
+/* AudioComponentGetDescription: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioComponentGetDescription(void *in_component, void *out_desc) { objc2_symbol_missing("AudioComponentGetDescription"); }
+static void *objc2_wk_AudioComponentGetDescription;
+#define AudioComponentGetDescription ((int32_t (*)(void *in_component, void *out_desc))objc2_weak_symbol(&objc2_wk_AudioComponentGetDescription, "AudioComponentGetDescription", (void *)objc2_na_AudioComponentGetDescription))
 ///|
-int32_t AudioComponentGetVersion(void *in_component, void *out_version);
+/* AudioComponentGetVersion: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioComponentGetVersion(void *in_component, void *out_version) { objc2_symbol_missing("AudioComponentGetVersion"); }
+static void *objc2_wk_AudioComponentGetVersion;
+#define AudioComponentGetVersion ((int32_t (*)(void *in_component, void *out_version))objc2_weak_symbol(&objc2_wk_AudioComponentGetVersion, "AudioComponentGetVersion", (void *)objc2_na_AudioComponentGetVersion))
 ///|
-int32_t AudioComponentInstanceNew(void *in_component, void **out_instance);
+/* AudioComponentInstanceNew: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioComponentInstanceNew(void *in_component, void **out_instance) { objc2_symbol_missing("AudioComponentInstanceNew"); }
+static void *objc2_wk_AudioComponentInstanceNew;
+#define AudioComponentInstanceNew ((int32_t (*)(void *in_component, void **out_instance))objc2_weak_symbol(&objc2_wk_AudioComponentInstanceNew, "AudioComponentInstanceNew", (void *)objc2_na_AudioComponentInstanceNew))
 ///|
-void AudioComponentInstantiate(void *in_component, int32_t in_options, void *in_completion_handler);
+/* AudioComponentInstantiate: not on every platform; resolved at run time. */
+static void objc2_na_AudioComponentInstantiate(void *in_component, int32_t in_options, void *in_completion_handler) { objc2_symbol_missing("AudioComponentInstantiate"); }
+static void *objc2_wk_AudioComponentInstantiate;
+#define AudioComponentInstantiate ((void (*)(void *in_component, int32_t in_options, void *in_completion_handler))objc2_weak_symbol(&objc2_wk_AudioComponentInstantiate, "AudioComponentInstantiate", (void *)objc2_na_AudioComponentInstantiate))
 ///|
-int32_t AudioComponentInstanceDispose(void *in_instance);
+/* AudioComponentInstanceDispose: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioComponentInstanceDispose(void *in_instance) { objc2_symbol_missing("AudioComponentInstanceDispose"); }
+static void *objc2_wk_AudioComponentInstanceDispose;
+#define AudioComponentInstanceDispose ((int32_t (*)(void *in_instance))objc2_weak_symbol(&objc2_wk_AudioComponentInstanceDispose, "AudioComponentInstanceDispose", (void *)objc2_na_AudioComponentInstanceDispose))
 ///|
-void *AudioComponentRegister(void *in_desc, void *in_name, int32_t in_version, void *in_factory);
+/* AudioComponentInstanceGetComponent: not on every platform; resolved at run time. */
+static void *objc2_na_AudioComponentInstanceGetComponent(void *in_instance) { objc2_symbol_missing("AudioComponentInstanceGetComponent"); }
+static void *objc2_wk_AudioComponentInstanceGetComponent;
+#define AudioComponentInstanceGetComponent ((void * (*)(void *in_instance))objc2_weak_symbol(&objc2_wk_AudioComponentInstanceGetComponent, "AudioComponentInstanceGetComponent", (void *)objc2_na_AudioComponentInstanceGetComponent))
+///|
+/* AudioComponentInstanceCanDo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioComponentInstanceCanDo(void *in_instance, int32_t in_selector_id) { objc2_symbol_missing("AudioComponentInstanceCanDo"); }
+static void *objc2_wk_AudioComponentInstanceCanDo;
+#define AudioComponentInstanceCanDo ((int32_t (*)(void *in_instance, int32_t in_selector_id))objc2_weak_symbol(&objc2_wk_AudioComponentInstanceCanDo, "AudioComponentInstanceCanDo", (void *)objc2_na_AudioComponentInstanceCanDo))
+///|
+/* AudioComponentRegister: not on every platform; resolved at run time. */
+static void *objc2_na_AudioComponentRegister(void *in_desc, void *in_name, int32_t in_version, void *in_factory) { objc2_symbol_missing("AudioComponentRegister"); }
+static void *objc2_wk_AudioComponentRegister;
+#define AudioComponentRegister ((void * (*)(void *in_desc, void *in_name, int32_t in_version, void *in_factory))objc2_weak_symbol(&objc2_wk_AudioComponentRegister, "AudioComponentRegister", (void *)objc2_na_AudioComponentRegister))
 ///|
 /* AudioComponentCopyConfigurationInfo: not on every platform; resolved at run time. */
 static int32_t objc2_na_AudioComponentCopyConfigurationInfo(void *in_component, void **out_configuration_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -391,51 +429,145 @@ static int32_t objc2_na_AudioComponentValidateWithResults(void *in_component, vo
 static void *objc2_wk_AudioComponentValidateWithResults;
 #define AudioComponentValidateWithResults ((int32_t (*)(void *in_component, void *in_validation_parameters, void *in_completion_handler))objc2_weak_symbol(&objc2_wk_AudioComponentValidateWithResults, "AudioComponentValidateWithResults", (void *)objc2_na_AudioComponentValidateWithResults))
 ///|
-int32_t AudioCodecGetPropertyInfo(void *in_codec, int32_t in_property_id, void *out_size, void *out_writable);
+/* AudioCodecGetPropertyInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecGetPropertyInfo(void *in_codec, int32_t in_property_id, void *out_size, void *out_writable) { objc2_symbol_missing("AudioCodecGetPropertyInfo"); }
+static void *objc2_wk_AudioCodecGetPropertyInfo;
+#define AudioCodecGetPropertyInfo ((int32_t (*)(void *in_codec, int32_t in_property_id, void *out_size, void *out_writable))objc2_weak_symbol(&objc2_wk_AudioCodecGetPropertyInfo, "AudioCodecGetPropertyInfo", (void *)objc2_na_AudioCodecGetPropertyInfo))
 ///|
-int32_t AudioCodecGetProperty(void *in_codec, int32_t in_property_id, void *io_property_data_size, void *out_property_data);
+/* AudioCodecGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecGetProperty(void *in_codec, int32_t in_property_id, void *io_property_data_size, void *out_property_data) { objc2_symbol_missing("AudioCodecGetProperty"); }
+static void *objc2_wk_AudioCodecGetProperty;
+#define AudioCodecGetProperty ((int32_t (*)(void *in_codec, int32_t in_property_id, void *io_property_data_size, void *out_property_data))objc2_weak_symbol(&objc2_wk_AudioCodecGetProperty, "AudioCodecGetProperty", (void *)objc2_na_AudioCodecGetProperty))
 ///|
-int32_t AudioCodecSetProperty(void *in_codec, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data);
+/* AudioCodecSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecSetProperty(void *in_codec, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data) { objc2_symbol_missing("AudioCodecSetProperty"); }
+static void *objc2_wk_AudioCodecSetProperty;
+#define AudioCodecSetProperty ((int32_t (*)(void *in_codec, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data))objc2_weak_symbol(&objc2_wk_AudioCodecSetProperty, "AudioCodecSetProperty", (void *)objc2_na_AudioCodecSetProperty))
 ///|
-int32_t AudioCodecInitialize(void *in_codec, void *in_input_format, void *in_output_format, void *in_magic_cookie, int32_t in_magic_cookie_byte_size);
+/* AudioCodecInitialize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecInitialize(void *in_codec, void *in_input_format, void *in_output_format, void *in_magic_cookie, int32_t in_magic_cookie_byte_size) { objc2_symbol_missing("AudioCodecInitialize"); }
+static void *objc2_wk_AudioCodecInitialize;
+#define AudioCodecInitialize ((int32_t (*)(void *in_codec, void *in_input_format, void *in_output_format, void *in_magic_cookie, int32_t in_magic_cookie_byte_size))objc2_weak_symbol(&objc2_wk_AudioCodecInitialize, "AudioCodecInitialize", (void *)objc2_na_AudioCodecInitialize))
 ///|
-int32_t AudioCodecAppendInputData(void *in_codec, void *in_input_data, void *io_input_data_byte_size, void *io_number_packets, void *in_packet_description);
+/* AudioCodecUninitialize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecUninitialize(void *in_codec) { objc2_symbol_missing("AudioCodecUninitialize"); }
+static void *objc2_wk_AudioCodecUninitialize;
+#define AudioCodecUninitialize ((int32_t (*)(void *in_codec))objc2_weak_symbol(&objc2_wk_AudioCodecUninitialize, "AudioCodecUninitialize", (void *)objc2_na_AudioCodecUninitialize))
 ///|
-int32_t AudioCodecProduceOutputPackets(void *in_codec, void *out_output_data, void *io_output_data_byte_size, void *io_number_packets, void *out_packet_description, void *out_status);
+/* AudioCodecAppendInputData: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecAppendInputData(void *in_codec, void *in_input_data, void *io_input_data_byte_size, void *io_number_packets, void *in_packet_description) { objc2_symbol_missing("AudioCodecAppendInputData"); }
+static void *objc2_wk_AudioCodecAppendInputData;
+#define AudioCodecAppendInputData ((int32_t (*)(void *in_codec, void *in_input_data, void *io_input_data_byte_size, void *io_number_packets, void *in_packet_description))objc2_weak_symbol(&objc2_wk_AudioCodecAppendInputData, "AudioCodecAppendInputData", (void *)objc2_na_AudioCodecAppendInputData))
 ///|
-int32_t AudioCodecAppendInputBufferList(void *in_codec, void *in_buffer_list, void *io_number_packets, void *in_packet_description, void *out_bytes_consumed);
+/* AudioCodecProduceOutputPackets: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecProduceOutputPackets(void *in_codec, void *out_output_data, void *io_output_data_byte_size, void *io_number_packets, void *out_packet_description, void *out_status) { objc2_symbol_missing("AudioCodecProduceOutputPackets"); }
+static void *objc2_wk_AudioCodecProduceOutputPackets;
+#define AudioCodecProduceOutputPackets ((int32_t (*)(void *in_codec, void *out_output_data, void *io_output_data_byte_size, void *io_number_packets, void *out_packet_description, void *out_status))objc2_weak_symbol(&objc2_wk_AudioCodecProduceOutputPackets, "AudioCodecProduceOutputPackets", (void *)objc2_na_AudioCodecProduceOutputPackets))
 ///|
-int32_t AudioCodecProduceOutputBufferList(void *in_codec, void *io_buffer_list, void *io_number_packets, void *out_packet_description, void *out_status);
+/* AudioCodecAppendInputBufferList: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecAppendInputBufferList(void *in_codec, void *in_buffer_list, void *io_number_packets, void *in_packet_description, void *out_bytes_consumed) { objc2_symbol_missing("AudioCodecAppendInputBufferList"); }
+static void *objc2_wk_AudioCodecAppendInputBufferList;
+#define AudioCodecAppendInputBufferList ((int32_t (*)(void *in_codec, void *in_buffer_list, void *io_number_packets, void *in_packet_description, void *out_bytes_consumed))objc2_weak_symbol(&objc2_wk_AudioCodecAppendInputBufferList, "AudioCodecAppendInputBufferList", (void *)objc2_na_AudioCodecAppendInputBufferList))
 ///|
-int32_t AudioUnitInitialize(void *in_unit);
+/* AudioCodecProduceOutputBufferList: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecProduceOutputBufferList(void *in_codec, void *io_buffer_list, void *io_number_packets, void *out_packet_description, void *out_status) { objc2_symbol_missing("AudioCodecProduceOutputBufferList"); }
+static void *objc2_wk_AudioCodecProduceOutputBufferList;
+#define AudioCodecProduceOutputBufferList ((int32_t (*)(void *in_codec, void *io_buffer_list, void *io_number_packets, void *out_packet_description, void *out_status))objc2_weak_symbol(&objc2_wk_AudioCodecProduceOutputBufferList, "AudioCodecProduceOutputBufferList", (void *)objc2_na_AudioCodecProduceOutputBufferList))
 ///|
-int32_t AudioUnitUninitialize(void *in_unit);
+/* AudioCodecReset: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioCodecReset(void *in_codec) { objc2_symbol_missing("AudioCodecReset"); }
+static void *objc2_wk_AudioCodecReset;
+#define AudioCodecReset ((int32_t (*)(void *in_codec))objc2_weak_symbol(&objc2_wk_AudioCodecReset, "AudioCodecReset", (void *)objc2_na_AudioCodecReset))
 ///|
-int32_t AudioUnitGetPropertyInfo(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_data_size, void *out_writable);
+/* AudioUnitInitialize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitInitialize(void *in_unit) { objc2_symbol_missing("AudioUnitInitialize"); }
+static void *objc2_wk_AudioUnitInitialize;
+#define AudioUnitInitialize ((int32_t (*)(void *in_unit))objc2_weak_symbol(&objc2_wk_AudioUnitInitialize, "AudioUnitInitialize", (void *)objc2_na_AudioUnitInitialize))
 ///|
-int32_t AudioUnitGetProperty(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_data, void *io_data_size);
+/* AudioUnitUninitialize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitUninitialize(void *in_unit) { objc2_symbol_missing("AudioUnitUninitialize"); }
+static void *objc2_wk_AudioUnitUninitialize;
+#define AudioUnitUninitialize ((int32_t (*)(void *in_unit))objc2_weak_symbol(&objc2_wk_AudioUnitUninitialize, "AudioUnitUninitialize", (void *)objc2_na_AudioUnitUninitialize))
 ///|
-int32_t AudioUnitSetProperty(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *in_data, int32_t in_data_size);
+/* AudioUnitGetPropertyInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitGetPropertyInfo(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_data_size, void *out_writable) { objc2_symbol_missing("AudioUnitGetPropertyInfo"); }
+static void *objc2_wk_AudioUnitGetPropertyInfo;
+#define AudioUnitGetPropertyInfo ((int32_t (*)(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_data_size, void *out_writable))objc2_weak_symbol(&objc2_wk_AudioUnitGetPropertyInfo, "AudioUnitGetPropertyInfo", (void *)objc2_na_AudioUnitGetPropertyInfo))
 ///|
-int32_t AudioUnitAddPropertyListener(void *in_unit, int32_t in_id, void *in_proc, void *in_proc_user_data);
+/* AudioUnitGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitGetProperty(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_data, void *io_data_size) { objc2_symbol_missing("AudioUnitGetProperty"); }
+static void *objc2_wk_AudioUnitGetProperty;
+#define AudioUnitGetProperty ((int32_t (*)(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_data, void *io_data_size))objc2_weak_symbol(&objc2_wk_AudioUnitGetProperty, "AudioUnitGetProperty", (void *)objc2_na_AudioUnitGetProperty))
 ///|
-int32_t AudioUnitRemovePropertyListenerWithUserData(void *in_unit, int32_t in_id, void *in_proc, void *in_proc_user_data);
+/* AudioUnitSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitSetProperty(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *in_data, int32_t in_data_size) { objc2_symbol_missing("AudioUnitSetProperty"); }
+static void *objc2_wk_AudioUnitSetProperty;
+#define AudioUnitSetProperty ((int32_t (*)(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *in_data, int32_t in_data_size))objc2_weak_symbol(&objc2_wk_AudioUnitSetProperty, "AudioUnitSetProperty", (void *)objc2_na_AudioUnitSetProperty))
 ///|
-int32_t AudioUnitAddRenderNotify(void *in_unit, void *in_proc, void *in_proc_user_data);
+/* AudioUnitAddPropertyListener: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitAddPropertyListener(void *in_unit, int32_t in_id, void *in_proc, void *in_proc_user_data) { objc2_symbol_missing("AudioUnitAddPropertyListener"); }
+static void *objc2_wk_AudioUnitAddPropertyListener;
+#define AudioUnitAddPropertyListener ((int32_t (*)(void *in_unit, int32_t in_id, void *in_proc, void *in_proc_user_data))objc2_weak_symbol(&objc2_wk_AudioUnitAddPropertyListener, "AudioUnitAddPropertyListener", (void *)objc2_na_AudioUnitAddPropertyListener))
 ///|
-int32_t AudioUnitRemoveRenderNotify(void *in_unit, void *in_proc, void *in_proc_user_data);
+/* AudioUnitRemovePropertyListenerWithUserData: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitRemovePropertyListenerWithUserData(void *in_unit, int32_t in_id, void *in_proc, void *in_proc_user_data) { objc2_symbol_missing("AudioUnitRemovePropertyListenerWithUserData"); }
+static void *objc2_wk_AudioUnitRemovePropertyListenerWithUserData;
+#define AudioUnitRemovePropertyListenerWithUserData ((int32_t (*)(void *in_unit, int32_t in_id, void *in_proc, void *in_proc_user_data))objc2_weak_symbol(&objc2_wk_AudioUnitRemovePropertyListenerWithUserData, "AudioUnitRemovePropertyListenerWithUserData", (void *)objc2_na_AudioUnitRemovePropertyListenerWithUserData))
 ///|
-int32_t AudioUnitGetParameter(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_value);
+/* AudioUnitAddRenderNotify: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitAddRenderNotify(void *in_unit, void *in_proc, void *in_proc_user_data) { objc2_symbol_missing("AudioUnitAddRenderNotify"); }
+static void *objc2_wk_AudioUnitAddRenderNotify;
+#define AudioUnitAddRenderNotify ((int32_t (*)(void *in_unit, void *in_proc, void *in_proc_user_data))objc2_weak_symbol(&objc2_wk_AudioUnitAddRenderNotify, "AudioUnitAddRenderNotify", (void *)objc2_na_AudioUnitAddRenderNotify))
 ///|
-int32_t AudioUnitSetParameter(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, float in_value, int32_t in_buffer_offset_in_frames);
+/* AudioUnitRemoveRenderNotify: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitRemoveRenderNotify(void *in_unit, void *in_proc, void *in_proc_user_data) { objc2_symbol_missing("AudioUnitRemoveRenderNotify"); }
+static void *objc2_wk_AudioUnitRemoveRenderNotify;
+#define AudioUnitRemoveRenderNotify ((int32_t (*)(void *in_unit, void *in_proc, void *in_proc_user_data))objc2_weak_symbol(&objc2_wk_AudioUnitRemoveRenderNotify, "AudioUnitRemoveRenderNotify", (void *)objc2_na_AudioUnitRemoveRenderNotify))
 ///|
-int32_t AudioUnitRender(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_output_bus_number, int32_t in_number_frames, void *io_data);
+/* AudioUnitGetParameter: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitGetParameter(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_value) { objc2_symbol_missing("AudioUnitGetParameter"); }
+static void *objc2_wk_AudioUnitGetParameter;
+#define AudioUnitGetParameter ((int32_t (*)(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_value))objc2_weak_symbol(&objc2_wk_AudioUnitGetParameter, "AudioUnitGetParameter", (void *)objc2_na_AudioUnitGetParameter))
 ///|
-int32_t AudioUnitProcess(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_number_frames, void *io_data);
+/* AudioUnitSetParameter: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitSetParameter(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, float in_value, int32_t in_buffer_offset_in_frames) { objc2_symbol_missing("AudioUnitSetParameter"); }
+static void *objc2_wk_AudioUnitSetParameter;
+#define AudioUnitSetParameter ((int32_t (*)(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, float in_value, int32_t in_buffer_offset_in_frames))objc2_weak_symbol(&objc2_wk_AudioUnitSetParameter, "AudioUnitSetParameter", (void *)objc2_na_AudioUnitSetParameter))
 ///|
-int32_t AudioUnitProcessMultiple(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_number_frames, int32_t in_number_input_buffer_lists, void *in_input_buffer_lists, int32_t in_number_output_buffer_lists, void *io_output_buffer_lists);
+/* AudioUnitScheduleParameters: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitScheduleParameters(void *in_unit, void *in_parameter_event, int32_t in_num_param_events) { objc2_symbol_missing("AudioUnitScheduleParameters"); }
+static void *objc2_wk_AudioUnitScheduleParameters;
+#define AudioUnitScheduleParameters ((int32_t (*)(void *in_unit, void *in_parameter_event, int32_t in_num_param_events))objc2_weak_symbol(&objc2_wk_AudioUnitScheduleParameters, "AudioUnitScheduleParameters", (void *)objc2_na_AudioUnitScheduleParameters))
 ///|
-int32_t AudioOutputUnitPublish(void *in_desc, void *in_name, int32_t in_version, void *in_output_unit);
+/* AudioUnitRender: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitRender(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_output_bus_number, int32_t in_number_frames, void *io_data) { objc2_symbol_missing("AudioUnitRender"); }
+static void *objc2_wk_AudioUnitRender;
+#define AudioUnitRender ((int32_t (*)(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_output_bus_number, int32_t in_number_frames, void *io_data))objc2_weak_symbol(&objc2_wk_AudioUnitRender, "AudioUnitRender", (void *)objc2_na_AudioUnitRender))
+///|
+/* AudioUnitProcess: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitProcess(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_number_frames, void *io_data) { objc2_symbol_missing("AudioUnitProcess"); }
+static void *objc2_wk_AudioUnitProcess;
+#define AudioUnitProcess ((int32_t (*)(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_number_frames, void *io_data))objc2_weak_symbol(&objc2_wk_AudioUnitProcess, "AudioUnitProcess", (void *)objc2_na_AudioUnitProcess))
+///|
+/* AudioUnitProcessMultiple: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitProcessMultiple(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_number_frames, int32_t in_number_input_buffer_lists, void *in_input_buffer_lists, int32_t in_number_output_buffer_lists, void *io_output_buffer_lists) { objc2_symbol_missing("AudioUnitProcessMultiple"); }
+static void *objc2_wk_AudioUnitProcessMultiple;
+#define AudioUnitProcessMultiple ((int32_t (*)(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_number_frames, int32_t in_number_input_buffer_lists, void *in_input_buffer_lists, int32_t in_number_output_buffer_lists, void *io_output_buffer_lists))objc2_weak_symbol(&objc2_wk_AudioUnitProcessMultiple, "AudioUnitProcessMultiple", (void *)objc2_na_AudioUnitProcessMultiple))
+///|
+/* AudioUnitReset: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioUnitReset(void *in_unit, int32_t in_scope, int32_t in_element) { objc2_symbol_missing("AudioUnitReset"); }
+static void *objc2_wk_AudioUnitReset;
+#define AudioUnitReset ((int32_t (*)(void *in_unit, int32_t in_scope, int32_t in_element))objc2_weak_symbol(&objc2_wk_AudioUnitReset, "AudioUnitReset", (void *)objc2_na_AudioUnitReset))
+///|
+/* AudioOutputUnitPublish: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioOutputUnitPublish(void *in_desc, void *in_name, int32_t in_version, void *in_output_unit) { objc2_symbol_missing("AudioOutputUnitPublish"); }
+static void *objc2_wk_AudioOutputUnitPublish;
+#define AudioOutputUnitPublish ((int32_t (*)(void *in_desc, void *in_name, int32_t in_version, void *in_output_unit))objc2_weak_symbol(&objc2_wk_AudioOutputUnitPublish, "AudioOutputUnitPublish", (void *)objc2_na_AudioOutputUnitPublish))
+///|
+/* AudioComponentGetLastActiveTime: not on every platform; resolved at run time. */
+static double objc2_na_AudioComponentGetLastActiveTime(void *comp) { objc2_symbol_missing("AudioComponentGetLastActiveTime"); }
+static void *objc2_wk_AudioComponentGetLastActiveTime;
+#define AudioComponentGetLastActiveTime ((double (*)(void *comp))objc2_weak_symbol(&objc2_wk_AudioComponentGetLastActiveTime, "AudioComponentGetLastActiveTime", (void *)objc2_na_AudioComponentGetLastActiveTime))
 ///|
 /* AudioUnitExtensionSetComponentList: not on every platform; resolved at run time. */
 static int32_t objc2_na_AudioUnitExtensionSetComponentList(void *extension_identifier, void *audio_component_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -447,11 +579,40 @@ static void *objc2_na_AudioUnitExtensionCopyComponentList(void *extension_identi
 static void *objc2_wk_AudioUnitExtensionCopyComponentList;
 #define AudioUnitExtensionCopyComponentList ((void * (*)(void *extension_identifier))objc2_weak_symbol(&objc2_wk_AudioUnitExtensionCopyComponentList, "AudioUnitExtensionCopyComponentList", (void *)objc2_na_AudioUnitExtensionCopyComponentList))
 ///|
-int32_t AudioOutputUnitStart(void *ci);
+/* AudioOutputUnitStart: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioOutputUnitStart(void *ci) { objc2_symbol_missing("AudioOutputUnitStart"); }
+static void *objc2_wk_AudioOutputUnitStart;
+#define AudioOutputUnitStart ((int32_t (*)(void *ci))objc2_weak_symbol(&objc2_wk_AudioOutputUnitStart, "AudioOutputUnitStart", (void *)objc2_na_AudioOutputUnitStart))
 ///|
-int32_t AudioOutputUnitStop(void *ci);
+/* AudioOutputUnitStop: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioOutputUnitStop(void *ci) { objc2_symbol_missing("AudioOutputUnitStop"); }
+static void *objc2_wk_AudioOutputUnitStop;
+#define AudioOutputUnitStop ((int32_t (*)(void *ci))objc2_weak_symbol(&objc2_wk_AudioOutputUnitStop, "AudioOutputUnitStop", (void *)objc2_na_AudioOutputUnitStop))
 ///|
-int32_t MusicDeviceStartNote(void *in_unit, int32_t in_instrument, int32_t in_group_id, void *out_note_instance_id, int32_t in_offset_sample_frame, void *in_params);
+/* MusicDeviceMIDIEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicDeviceMIDIEvent(void *in_unit, int32_t in_status, int32_t in_data1, int32_t in_data2, int32_t in_offset_sample_frame) { objc2_symbol_missing("MusicDeviceMIDIEvent"); }
+static void *objc2_wk_MusicDeviceMIDIEvent;
+#define MusicDeviceMIDIEvent ((int32_t (*)(void *in_unit, int32_t in_status, int32_t in_data1, int32_t in_data2, int32_t in_offset_sample_frame))objc2_weak_symbol(&objc2_wk_MusicDeviceMIDIEvent, "MusicDeviceMIDIEvent", (void *)objc2_na_MusicDeviceMIDIEvent))
+///|
+/* MusicDeviceSysEx: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicDeviceSysEx(void *in_unit, void *in_data, int32_t in_length) { objc2_symbol_missing("MusicDeviceSysEx"); }
+static void *objc2_wk_MusicDeviceSysEx;
+#define MusicDeviceSysEx ((int32_t (*)(void *in_unit, void *in_data, int32_t in_length))objc2_weak_symbol(&objc2_wk_MusicDeviceSysEx, "MusicDeviceSysEx", (void *)objc2_na_MusicDeviceSysEx))
+///|
+/* MusicDeviceMIDIEventList: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicDeviceMIDIEventList(void *in_unit, int32_t in_offset_sample_frame, void *evt_list) { objc2_symbol_missing("MusicDeviceMIDIEventList"); }
+static void *objc2_wk_MusicDeviceMIDIEventList;
+#define MusicDeviceMIDIEventList ((int32_t (*)(void *in_unit, int32_t in_offset_sample_frame, void *evt_list))objc2_weak_symbol(&objc2_wk_MusicDeviceMIDIEventList, "MusicDeviceMIDIEventList", (void *)objc2_na_MusicDeviceMIDIEventList))
+///|
+/* MusicDeviceStartNote: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicDeviceStartNote(void *in_unit, int32_t in_instrument, int32_t in_group_id, void *out_note_instance_id, int32_t in_offset_sample_frame, void *in_params) { objc2_symbol_missing("MusicDeviceStartNote"); }
+static void *objc2_wk_MusicDeviceStartNote;
+#define MusicDeviceStartNote ((int32_t (*)(void *in_unit, int32_t in_instrument, int32_t in_group_id, void *out_note_instance_id, int32_t in_offset_sample_frame, void *in_params))objc2_weak_symbol(&objc2_wk_MusicDeviceStartNote, "MusicDeviceStartNote", (void *)objc2_na_MusicDeviceStartNote))
+///|
+/* MusicDeviceStopNote: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicDeviceStopNote(void *in_unit, int32_t in_group_id, int32_t in_note_instance_id, int32_t in_offset_sample_frame) { objc2_symbol_missing("MusicDeviceStopNote"); }
+static void *objc2_wk_MusicDeviceStopNote;
+#define MusicDeviceStopNote ((int32_t (*)(void *in_unit, int32_t in_group_id, int32_t in_note_instance_id, int32_t in_offset_sample_frame))objc2_weak_symbol(&objc2_wk_MusicDeviceStopNote, "MusicDeviceStopNote", (void *)objc2_na_MusicDeviceStopNote))
 ///|
 /* MusicDevicePrepareInstrument: not on every platform; resolved at run time. */
 static int32_t objc2_na_MusicDevicePrepareInstrument(void *in_unit, int32_t in_instrument) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -463,15 +624,40 @@ static int32_t objc2_na_MusicDeviceReleaseInstrument(void *in_unit, int32_t in_i
 static void *objc2_wk_MusicDeviceReleaseInstrument;
 #define MusicDeviceReleaseInstrument ((int32_t (*)(void *in_unit, int32_t in_instrument))objc2_weak_symbol(&objc2_wk_MusicDeviceReleaseInstrument, "MusicDeviceReleaseInstrument", (void *)objc2_na_MusicDeviceReleaseInstrument))
 ///|
-int32_t NewAUGraph(void **out_graph);
+/* NewAUGraph: not on every platform; resolved at run time. */
+static int32_t objc2_na_NewAUGraph(void **out_graph) { objc2_symbol_missing("NewAUGraph"); }
+static void *objc2_wk_NewAUGraph;
+#define NewAUGraph ((int32_t (*)(void **out_graph))objc2_weak_symbol(&objc2_wk_NewAUGraph, "NewAUGraph", (void *)objc2_na_NewAUGraph))
 ///|
-int32_t AUGraphAddNode(void *in_graph, void *in_description, void *out_node);
+/* DisposeAUGraph: not on every platform; resolved at run time. */
+static int32_t objc2_na_DisposeAUGraph(void *in_graph) { objc2_symbol_missing("DisposeAUGraph"); }
+static void *objc2_wk_DisposeAUGraph;
+#define DisposeAUGraph ((int32_t (*)(void *in_graph))objc2_weak_symbol(&objc2_wk_DisposeAUGraph, "DisposeAUGraph", (void *)objc2_na_DisposeAUGraph))
 ///|
-int32_t AUGraphGetNodeCount(void *in_graph, void *out_number_of_nodes);
+/* AUGraphAddNode: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphAddNode(void *in_graph, void *in_description, void *out_node) { objc2_symbol_missing("AUGraphAddNode"); }
+static void *objc2_wk_AUGraphAddNode;
+#define AUGraphAddNode ((int32_t (*)(void *in_graph, void *in_description, void *out_node))objc2_weak_symbol(&objc2_wk_AUGraphAddNode, "AUGraphAddNode", (void *)objc2_na_AUGraphAddNode))
 ///|
-int32_t AUGraphGetIndNode(void *in_graph, int32_t in_index, void *out_node);
+/* AUGraphRemoveNode: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphRemoveNode(void *in_graph, int32_t in_node) { objc2_symbol_missing("AUGraphRemoveNode"); }
+static void *objc2_wk_AUGraphRemoveNode;
+#define AUGraphRemoveNode ((int32_t (*)(void *in_graph, int32_t in_node))objc2_weak_symbol(&objc2_wk_AUGraphRemoveNode, "AUGraphRemoveNode", (void *)objc2_na_AUGraphRemoveNode))
 ///|
-int32_t AUGraphNodeInfo(void *in_graph, int32_t in_node, void *out_description, void **out_audio_unit);
+/* AUGraphGetNodeCount: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphGetNodeCount(void *in_graph, void *out_number_of_nodes) { objc2_symbol_missing("AUGraphGetNodeCount"); }
+static void *objc2_wk_AUGraphGetNodeCount;
+#define AUGraphGetNodeCount ((int32_t (*)(void *in_graph, void *out_number_of_nodes))objc2_weak_symbol(&objc2_wk_AUGraphGetNodeCount, "AUGraphGetNodeCount", (void *)objc2_na_AUGraphGetNodeCount))
+///|
+/* AUGraphGetIndNode: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphGetIndNode(void *in_graph, int32_t in_index, void *out_node) { objc2_symbol_missing("AUGraphGetIndNode"); }
+static void *objc2_wk_AUGraphGetIndNode;
+#define AUGraphGetIndNode ((int32_t (*)(void *in_graph, int32_t in_index, void *out_node))objc2_weak_symbol(&objc2_wk_AUGraphGetIndNode, "AUGraphGetIndNode", (void *)objc2_na_AUGraphGetIndNode))
+///|
+/* AUGraphNodeInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphNodeInfo(void *in_graph, int32_t in_node, void *out_description, void **out_audio_unit) { objc2_symbol_missing("AUGraphNodeInfo"); }
+static void *objc2_wk_AUGraphNodeInfo;
+#define AUGraphNodeInfo ((int32_t (*)(void *in_graph, int32_t in_node, void *out_description, void **out_audio_unit))objc2_weak_symbol(&objc2_wk_AUGraphNodeInfo, "AUGraphNodeInfo", (void *)objc2_na_AUGraphNodeInfo))
 ///|
 /* AUGraphNewNodeSubGraph: not on every platform; resolved at run time. */
 static int32_t objc2_na_AUGraphNewNodeSubGraph(void *in_graph, void *out_node) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -488,23 +674,115 @@ static int32_t objc2_na_AUGraphIsNodeSubGraph(void *in_graph, int32_t in_node, v
 static void *objc2_wk_AUGraphIsNodeSubGraph;
 #define AUGraphIsNodeSubGraph ((int32_t (*)(void *in_graph, int32_t in_node, void *out_flag))objc2_weak_symbol(&objc2_wk_AUGraphIsNodeSubGraph, "AUGraphIsNodeSubGraph", (void *)objc2_na_AUGraphIsNodeSubGraph))
 ///|
-int32_t AUGraphGetNumberOfInteractions(void *in_graph, void *out_num_interactions);
+/* AUGraphConnectNodeInput: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphConnectNodeInput(void *in_graph, int32_t in_source_node, int32_t in_source_output_number, int32_t in_dest_node, int32_t in_dest_input_number) { objc2_symbol_missing("AUGraphConnectNodeInput"); }
+static void *objc2_wk_AUGraphConnectNodeInput;
+#define AUGraphConnectNodeInput ((int32_t (*)(void *in_graph, int32_t in_source_node, int32_t in_source_output_number, int32_t in_dest_node, int32_t in_dest_input_number))objc2_weak_symbol(&objc2_wk_AUGraphConnectNodeInput, "AUGraphConnectNodeInput", (void *)objc2_na_AUGraphConnectNodeInput))
 ///|
-int32_t AUGraphCountNodeInteractions(void *in_graph, int32_t in_node, void *out_num_interactions);
+/* AUGraphSetNodeInputCallback: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphSetNodeInputCallback(void *in_graph, int32_t in_dest_node, int32_t in_dest_input_number, void *in_input_callback) { objc2_symbol_missing("AUGraphSetNodeInputCallback"); }
+static void *objc2_wk_AUGraphSetNodeInputCallback;
+#define AUGraphSetNodeInputCallback ((int32_t (*)(void *in_graph, int32_t in_dest_node, int32_t in_dest_input_number, void *in_input_callback))objc2_weak_symbol(&objc2_wk_AUGraphSetNodeInputCallback, "AUGraphSetNodeInputCallback", (void *)objc2_na_AUGraphSetNodeInputCallback))
 ///|
-int32_t AUGraphGetNodeInteractions(void *in_graph, int32_t in_node, void *io_num_interactions, void *out_interactions);
+/* AUGraphDisconnectNodeInput: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphDisconnectNodeInput(void *in_graph, int32_t in_dest_node, int32_t in_dest_input_number) { objc2_symbol_missing("AUGraphDisconnectNodeInput"); }
+static void *objc2_wk_AUGraphDisconnectNodeInput;
+#define AUGraphDisconnectNodeInput ((int32_t (*)(void *in_graph, int32_t in_dest_node, int32_t in_dest_input_number))objc2_weak_symbol(&objc2_wk_AUGraphDisconnectNodeInput, "AUGraphDisconnectNodeInput", (void *)objc2_na_AUGraphDisconnectNodeInput))
 ///|
-int32_t AUGraphUpdate(void *in_graph, void *out_is_updated);
+/* AUGraphClearConnections: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphClearConnections(void *in_graph) { objc2_symbol_missing("AUGraphClearConnections"); }
+static void *objc2_wk_AUGraphClearConnections;
+#define AUGraphClearConnections ((int32_t (*)(void *in_graph))objc2_weak_symbol(&objc2_wk_AUGraphClearConnections, "AUGraphClearConnections", (void *)objc2_na_AUGraphClearConnections))
 ///|
-int32_t AUGraphIsOpen(void *in_graph, void *out_is_open);
+/* AUGraphGetNumberOfInteractions: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphGetNumberOfInteractions(void *in_graph, void *out_num_interactions) { objc2_symbol_missing("AUGraphGetNumberOfInteractions"); }
+static void *objc2_wk_AUGraphGetNumberOfInteractions;
+#define AUGraphGetNumberOfInteractions ((int32_t (*)(void *in_graph, void *out_num_interactions))objc2_weak_symbol(&objc2_wk_AUGraphGetNumberOfInteractions, "AUGraphGetNumberOfInteractions", (void *)objc2_na_AUGraphGetNumberOfInteractions))
 ///|
-int32_t AUGraphIsInitialized(void *in_graph, void *out_is_initialized);
+/* AUGraphGetInteractionInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphGetInteractionInfo(void *in_graph, int32_t in_interaction_index, void *out_interaction) { objc2_symbol_missing("AUGraphGetInteractionInfo"); }
+static void *objc2_wk_AUGraphGetInteractionInfo;
+#define AUGraphGetInteractionInfo ((int32_t (*)(void *in_graph, int32_t in_interaction_index, void *out_interaction))objc2_weak_symbol(&objc2_wk_AUGraphGetInteractionInfo, "AUGraphGetInteractionInfo", (void *)objc2_na_AUGraphGetInteractionInfo))
 ///|
-int32_t AUGraphIsRunning(void *in_graph, void *out_is_running);
+/* AUGraphCountNodeInteractions: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphCountNodeInteractions(void *in_graph, int32_t in_node, void *out_num_interactions) { objc2_symbol_missing("AUGraphCountNodeInteractions"); }
+static void *objc2_wk_AUGraphCountNodeInteractions;
+#define AUGraphCountNodeInteractions ((int32_t (*)(void *in_graph, int32_t in_node, void *out_num_interactions))objc2_weak_symbol(&objc2_wk_AUGraphCountNodeInteractions, "AUGraphCountNodeInteractions", (void *)objc2_na_AUGraphCountNodeInteractions))
 ///|
-int32_t AUGraphGetCPULoad(void *in_graph, void *out_average_cpu_load);
+/* AUGraphGetNodeInteractions: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphGetNodeInteractions(void *in_graph, int32_t in_node, void *io_num_interactions, void *out_interactions) { objc2_symbol_missing("AUGraphGetNodeInteractions"); }
+static void *objc2_wk_AUGraphGetNodeInteractions;
+#define AUGraphGetNodeInteractions ((int32_t (*)(void *in_graph, int32_t in_node, void *io_num_interactions, void *out_interactions))objc2_weak_symbol(&objc2_wk_AUGraphGetNodeInteractions, "AUGraphGetNodeInteractions", (void *)objc2_na_AUGraphGetNodeInteractions))
 ///|
-int32_t AUGraphGetMaxCPULoad(void *in_graph, void *out_max_load);
+/* AUGraphUpdate: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphUpdate(void *in_graph, void *out_is_updated) { objc2_symbol_missing("AUGraphUpdate"); }
+static void *objc2_wk_AUGraphUpdate;
+#define AUGraphUpdate ((int32_t (*)(void *in_graph, void *out_is_updated))objc2_weak_symbol(&objc2_wk_AUGraphUpdate, "AUGraphUpdate", (void *)objc2_na_AUGraphUpdate))
+///|
+/* AUGraphOpen: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphOpen(void *in_graph) { objc2_symbol_missing("AUGraphOpen"); }
+static void *objc2_wk_AUGraphOpen;
+#define AUGraphOpen ((int32_t (*)(void *in_graph))objc2_weak_symbol(&objc2_wk_AUGraphOpen, "AUGraphOpen", (void *)objc2_na_AUGraphOpen))
+///|
+/* AUGraphClose: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphClose(void *in_graph) { objc2_symbol_missing("AUGraphClose"); }
+static void *objc2_wk_AUGraphClose;
+#define AUGraphClose ((int32_t (*)(void *in_graph))objc2_weak_symbol(&objc2_wk_AUGraphClose, "AUGraphClose", (void *)objc2_na_AUGraphClose))
+///|
+/* AUGraphInitialize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphInitialize(void *in_graph) { objc2_symbol_missing("AUGraphInitialize"); }
+static void *objc2_wk_AUGraphInitialize;
+#define AUGraphInitialize ((int32_t (*)(void *in_graph))objc2_weak_symbol(&objc2_wk_AUGraphInitialize, "AUGraphInitialize", (void *)objc2_na_AUGraphInitialize))
+///|
+/* AUGraphUninitialize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphUninitialize(void *in_graph) { objc2_symbol_missing("AUGraphUninitialize"); }
+static void *objc2_wk_AUGraphUninitialize;
+#define AUGraphUninitialize ((int32_t (*)(void *in_graph))objc2_weak_symbol(&objc2_wk_AUGraphUninitialize, "AUGraphUninitialize", (void *)objc2_na_AUGraphUninitialize))
+///|
+/* AUGraphStart: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphStart(void *in_graph) { objc2_symbol_missing("AUGraphStart"); }
+static void *objc2_wk_AUGraphStart;
+#define AUGraphStart ((int32_t (*)(void *in_graph))objc2_weak_symbol(&objc2_wk_AUGraphStart, "AUGraphStart", (void *)objc2_na_AUGraphStart))
+///|
+/* AUGraphStop: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphStop(void *in_graph) { objc2_symbol_missing("AUGraphStop"); }
+static void *objc2_wk_AUGraphStop;
+#define AUGraphStop ((int32_t (*)(void *in_graph))objc2_weak_symbol(&objc2_wk_AUGraphStop, "AUGraphStop", (void *)objc2_na_AUGraphStop))
+///|
+/* AUGraphIsOpen: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphIsOpen(void *in_graph, void *out_is_open) { objc2_symbol_missing("AUGraphIsOpen"); }
+static void *objc2_wk_AUGraphIsOpen;
+#define AUGraphIsOpen ((int32_t (*)(void *in_graph, void *out_is_open))objc2_weak_symbol(&objc2_wk_AUGraphIsOpen, "AUGraphIsOpen", (void *)objc2_na_AUGraphIsOpen))
+///|
+/* AUGraphIsInitialized: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphIsInitialized(void *in_graph, void *out_is_initialized) { objc2_symbol_missing("AUGraphIsInitialized"); }
+static void *objc2_wk_AUGraphIsInitialized;
+#define AUGraphIsInitialized ((int32_t (*)(void *in_graph, void *out_is_initialized))objc2_weak_symbol(&objc2_wk_AUGraphIsInitialized, "AUGraphIsInitialized", (void *)objc2_na_AUGraphIsInitialized))
+///|
+/* AUGraphIsRunning: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphIsRunning(void *in_graph, void *out_is_running) { objc2_symbol_missing("AUGraphIsRunning"); }
+static void *objc2_wk_AUGraphIsRunning;
+#define AUGraphIsRunning ((int32_t (*)(void *in_graph, void *out_is_running))objc2_weak_symbol(&objc2_wk_AUGraphIsRunning, "AUGraphIsRunning", (void *)objc2_na_AUGraphIsRunning))
+///|
+/* AUGraphGetCPULoad: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphGetCPULoad(void *in_graph, void *out_average_cpu_load) { objc2_symbol_missing("AUGraphGetCPULoad"); }
+static void *objc2_wk_AUGraphGetCPULoad;
+#define AUGraphGetCPULoad ((int32_t (*)(void *in_graph, void *out_average_cpu_load))objc2_weak_symbol(&objc2_wk_AUGraphGetCPULoad, "AUGraphGetCPULoad", (void *)objc2_na_AUGraphGetCPULoad))
+///|
+/* AUGraphGetMaxCPULoad: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphGetMaxCPULoad(void *in_graph, void *out_max_load) { objc2_symbol_missing("AUGraphGetMaxCPULoad"); }
+static void *objc2_wk_AUGraphGetMaxCPULoad;
+#define AUGraphGetMaxCPULoad ((int32_t (*)(void *in_graph, void *out_max_load))objc2_weak_symbol(&objc2_wk_AUGraphGetMaxCPULoad, "AUGraphGetMaxCPULoad", (void *)objc2_na_AUGraphGetMaxCPULoad))
+///|
+/* AUGraphAddRenderNotify: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphAddRenderNotify(void *in_graph, void *in_callback, void *in_ref_con) { objc2_symbol_missing("AUGraphAddRenderNotify"); }
+static void *objc2_wk_AUGraphAddRenderNotify;
+#define AUGraphAddRenderNotify ((int32_t (*)(void *in_graph, void *in_callback, void *in_ref_con))objc2_weak_symbol(&objc2_wk_AUGraphAddRenderNotify, "AUGraphAddRenderNotify", (void *)objc2_na_AUGraphAddRenderNotify))
+///|
+/* AUGraphRemoveRenderNotify: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUGraphRemoveRenderNotify(void *in_graph, void *in_callback, void *in_ref_con) { objc2_symbol_missing("AUGraphRemoveRenderNotify"); }
+static void *objc2_wk_AUGraphRemoveRenderNotify;
+#define AUGraphRemoveRenderNotify ((int32_t (*)(void *in_graph, void *in_callback, void *in_ref_con))objc2_weak_symbol(&objc2_wk_AUGraphRemoveRenderNotify, "AUGraphRemoveRenderNotify", (void *)objc2_na_AUGraphRemoveRenderNotify))
 ///|
 /* AUGraphGetNumberOfConnections: not on every platform; resolved at run time. */
 static int32_t objc2_na_AUGraphGetNumberOfConnections(void *in_graph, void *out_num_connections) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -531,24 +809,55 @@ static void objc2_na_AudioConverterPrepare(int32_t in_flags, void *io_reserved, 
 static void *objc2_wk_AudioConverterPrepare;
 #define AudioConverterPrepare ((void (*)(int32_t in_flags, void *io_reserved, void *in_completion_block))objc2_weak_symbol(&objc2_wk_AudioConverterPrepare, "AudioConverterPrepare", (void *)objc2_na_AudioConverterPrepare))
 ///|
-int32_t AudioConverterNew(void *in_source_format, void *in_destination_format, void **out_audio_converter);
+/* AudioConverterNew: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterNew(void *in_source_format, void *in_destination_format, void **out_audio_converter) { objc2_symbol_missing("AudioConverterNew"); }
+static void *objc2_wk_AudioConverterNew;
+#define AudioConverterNew ((int32_t (*)(void *in_source_format, void *in_destination_format, void **out_audio_converter))objc2_weak_symbol(&objc2_wk_AudioConverterNew, "AudioConverterNew", (void *)objc2_na_AudioConverterNew))
 ///|
-int32_t AudioConverterNewSpecific(void *in_source_format, void *in_destination_format, int32_t in_number_class_descriptions, void *in_class_descriptions, void **out_audio_converter);
+/* AudioConverterNewSpecific: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterNewSpecific(void *in_source_format, void *in_destination_format, int32_t in_number_class_descriptions, void *in_class_descriptions, void **out_audio_converter) { objc2_symbol_missing("AudioConverterNewSpecific"); }
+static void *objc2_wk_AudioConverterNewSpecific;
+#define AudioConverterNewSpecific ((int32_t (*)(void *in_source_format, void *in_destination_format, int32_t in_number_class_descriptions, void *in_class_descriptions, void **out_audio_converter))objc2_weak_symbol(&objc2_wk_AudioConverterNewSpecific, "AudioConverterNewSpecific", (void *)objc2_na_AudioConverterNewSpecific))
 ///|
 /* AudioConverterNewWithOptions: not on every platform; resolved at run time. */
 static int32_t objc2_na_AudioConverterNewWithOptions(void *in_source_format, void *in_destination_format, int32_t in_options, void **out_audio_converter) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_AudioConverterNewWithOptions;
 #define AudioConverterNewWithOptions ((int32_t (*)(void *in_source_format, void *in_destination_format, int32_t in_options, void **out_audio_converter))objc2_weak_symbol(&objc2_wk_AudioConverterNewWithOptions, "AudioConverterNewWithOptions", (void *)objc2_na_AudioConverterNewWithOptions))
 ///|
-int32_t AudioConverterGetPropertyInfo(void *in_audio_converter, int32_t in_property_id, void *out_size, void *out_writable);
+/* AudioConverterDispose: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterDispose(void *in_audio_converter) { objc2_symbol_missing("AudioConverterDispose"); }
+static void *objc2_wk_AudioConverterDispose;
+#define AudioConverterDispose ((int32_t (*)(void *in_audio_converter))objc2_weak_symbol(&objc2_wk_AudioConverterDispose, "AudioConverterDispose", (void *)objc2_na_AudioConverterDispose))
 ///|
-int32_t AudioConverterGetProperty(void *in_audio_converter, int32_t in_property_id, void *io_property_data_size, void *out_property_data);
+/* AudioConverterReset: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterReset(void *in_audio_converter) { objc2_symbol_missing("AudioConverterReset"); }
+static void *objc2_wk_AudioConverterReset;
+#define AudioConverterReset ((int32_t (*)(void *in_audio_converter))objc2_weak_symbol(&objc2_wk_AudioConverterReset, "AudioConverterReset", (void *)objc2_na_AudioConverterReset))
 ///|
-int32_t AudioConverterSetProperty(void *in_audio_converter, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data);
+/* AudioConverterGetPropertyInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterGetPropertyInfo(void *in_audio_converter, int32_t in_property_id, void *out_size, void *out_writable) { objc2_symbol_missing("AudioConverterGetPropertyInfo"); }
+static void *objc2_wk_AudioConverterGetPropertyInfo;
+#define AudioConverterGetPropertyInfo ((int32_t (*)(void *in_audio_converter, int32_t in_property_id, void *out_size, void *out_writable))objc2_weak_symbol(&objc2_wk_AudioConverterGetPropertyInfo, "AudioConverterGetPropertyInfo", (void *)objc2_na_AudioConverterGetPropertyInfo))
 ///|
-int32_t AudioConverterConvertBuffer(void *in_audio_converter, int32_t in_input_data_size, void *in_input_data, void *io_output_data_size, void *out_output_data);
+/* AudioConverterGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterGetProperty(void *in_audio_converter, int32_t in_property_id, void *io_property_data_size, void *out_property_data) { objc2_symbol_missing("AudioConverterGetProperty"); }
+static void *objc2_wk_AudioConverterGetProperty;
+#define AudioConverterGetProperty ((int32_t (*)(void *in_audio_converter, int32_t in_property_id, void *io_property_data_size, void *out_property_data))objc2_weak_symbol(&objc2_wk_AudioConverterGetProperty, "AudioConverterGetProperty", (void *)objc2_na_AudioConverterGetProperty))
 ///|
-int32_t AudioConverterFillComplexBuffer(void *in_audio_converter, void *in_input_data_proc, void *in_input_data_proc_user_data, void *io_output_data_packet_size, void *out_output_data, void *out_packet_description);
+/* AudioConverterSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterSetProperty(void *in_audio_converter, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data) { objc2_symbol_missing("AudioConverterSetProperty"); }
+static void *objc2_wk_AudioConverterSetProperty;
+#define AudioConverterSetProperty ((int32_t (*)(void *in_audio_converter, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data))objc2_weak_symbol(&objc2_wk_AudioConverterSetProperty, "AudioConverterSetProperty", (void *)objc2_na_AudioConverterSetProperty))
+///|
+/* AudioConverterConvertBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterConvertBuffer(void *in_audio_converter, int32_t in_input_data_size, void *in_input_data, void *io_output_data_size, void *out_output_data) { objc2_symbol_missing("AudioConverterConvertBuffer"); }
+static void *objc2_wk_AudioConverterConvertBuffer;
+#define AudioConverterConvertBuffer ((int32_t (*)(void *in_audio_converter, int32_t in_input_data_size, void *in_input_data, void *io_output_data_size, void *out_output_data))objc2_weak_symbol(&objc2_wk_AudioConverterConvertBuffer, "AudioConverterConvertBuffer", (void *)objc2_na_AudioConverterConvertBuffer))
+///|
+/* AudioConverterFillComplexBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterFillComplexBuffer(void *in_audio_converter, void *in_input_data_proc, void *in_input_data_proc_user_data, void *io_output_data_packet_size, void *out_output_data, void *out_packet_description) { objc2_symbol_missing("AudioConverterFillComplexBuffer"); }
+static void *objc2_wk_AudioConverterFillComplexBuffer;
+#define AudioConverterFillComplexBuffer ((int32_t (*)(void *in_audio_converter, void *in_input_data_proc, void *in_input_data_proc_user_data, void *io_output_data_packet_size, void *out_output_data, void *out_packet_description))objc2_weak_symbol(&objc2_wk_AudioConverterFillComplexBuffer, "AudioConverterFillComplexBuffer", (void *)objc2_na_AudioConverterFillComplexBuffer))
 ///|
 /* AudioConverterFillComplexBufferRealtimeSafe: not on every platform; resolved at run time. */
 static int32_t objc2_na_AudioConverterFillComplexBufferRealtimeSafe(void *in_audio_converter, void *in_input_data_proc, void *in_input_data_proc_user_data, void *io_output_data_packet_size, void *out_output_data, void *out_packet_description) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -560,126 +869,355 @@ static int32_t objc2_na_AudioConverterFillComplexBufferWithPacketDependencies(vo
 static void *objc2_wk_AudioConverterFillComplexBufferWithPacketDependencies;
 #define AudioConverterFillComplexBufferWithPacketDependencies ((int32_t (*)(void *in_audio_converter, void *in_input_data_proc, void *in_input_data_proc_user_data, void *io_output_data_packet_size, void *out_output_data, void *out_packet_descriptions, void *out_packet_dependencies))objc2_weak_symbol(&objc2_wk_AudioConverterFillComplexBufferWithPacketDependencies, "AudioConverterFillComplexBufferWithPacketDependencies", (void *)objc2_na_AudioConverterFillComplexBufferWithPacketDependencies))
 ///|
+/* AudioConverterConvertComplexBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioConverterConvertComplexBuffer(void *in_audio_converter, int32_t in_number_pcm_frames, void *in_input_data, void *out_output_data) { objc2_symbol_missing("AudioConverterConvertComplexBuffer"); }
+static void *objc2_wk_AudioConverterConvertComplexBuffer;
+#define AudioConverterConvertComplexBuffer ((int32_t (*)(void *in_audio_converter, int32_t in_number_pcm_frames, void *in_input_data, void *out_output_data))objc2_weak_symbol(&objc2_wk_AudioConverterConvertComplexBuffer, "AudioConverterConvertComplexBuffer", (void *)objc2_na_AudioConverterConvertComplexBuffer))
+///|
 /* AudioConverterFillBuffer: not on every platform; resolved at run time. */
 static int32_t objc2_na_AudioConverterFillBuffer(void *in_audio_converter, void *in_input_data_proc, void *in_input_data_proc_user_data, void *io_output_data_size, void *out_output_data) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_AudioConverterFillBuffer;
 #define AudioConverterFillBuffer ((int32_t (*)(void *in_audio_converter, void *in_input_data_proc, void *in_input_data_proc_user_data, void *io_output_data_size, void *out_output_data))objc2_weak_symbol(&objc2_wk_AudioConverterFillBuffer, "AudioConverterFillBuffer", (void *)objc2_na_AudioConverterFillBuffer))
 ///|
-int32_t AudioFileCreateWithURL(void *in_file_ref, int32_t in_file_type, void *in_format, int32_t in_flags, void **out_audio_file);
+/* AudioFileCreateWithURL: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileCreateWithURL(void *in_file_ref, int32_t in_file_type, void *in_format, int32_t in_flags, void **out_audio_file) { objc2_symbol_missing("AudioFileCreateWithURL"); }
+static void *objc2_wk_AudioFileCreateWithURL;
+#define AudioFileCreateWithURL ((int32_t (*)(void *in_file_ref, int32_t in_file_type, void *in_format, int32_t in_flags, void **out_audio_file))objc2_weak_symbol(&objc2_wk_AudioFileCreateWithURL, "AudioFileCreateWithURL", (void *)objc2_na_AudioFileCreateWithURL))
 ///|
-int32_t AudioFileOpenURL(void *in_file_ref, int32_t in_permissions, int32_t in_file_type_hint, void **out_audio_file);
+/* AudioFileOpenURL: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileOpenURL(void *in_file_ref, int32_t in_permissions, int32_t in_file_type_hint, void **out_audio_file) { objc2_symbol_missing("AudioFileOpenURL"); }
+static void *objc2_wk_AudioFileOpenURL;
+#define AudioFileOpenURL ((int32_t (*)(void *in_file_ref, int32_t in_permissions, int32_t in_file_type_hint, void **out_audio_file))objc2_weak_symbol(&objc2_wk_AudioFileOpenURL, "AudioFileOpenURL", (void *)objc2_na_AudioFileOpenURL))
 ///|
-int32_t AudioFileInitializeWithCallbacks(void *in_client_data, void *in_read_func, void *in_write_func, void *in_get_size_func, void *in_set_size_func, int32_t in_file_type, void *in_format, int32_t in_flags, void **out_audio_file);
+/* AudioFileInitializeWithCallbacks: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileInitializeWithCallbacks(void *in_client_data, void *in_read_func, void *in_write_func, void *in_get_size_func, void *in_set_size_func, int32_t in_file_type, void *in_format, int32_t in_flags, void **out_audio_file) { objc2_symbol_missing("AudioFileInitializeWithCallbacks"); }
+static void *objc2_wk_AudioFileInitializeWithCallbacks;
+#define AudioFileInitializeWithCallbacks ((int32_t (*)(void *in_client_data, void *in_read_func, void *in_write_func, void *in_get_size_func, void *in_set_size_func, int32_t in_file_type, void *in_format, int32_t in_flags, void **out_audio_file))objc2_weak_symbol(&objc2_wk_AudioFileInitializeWithCallbacks, "AudioFileInitializeWithCallbacks", (void *)objc2_na_AudioFileInitializeWithCallbacks))
 ///|
-int32_t AudioFileOpenWithCallbacks(void *in_client_data, void *in_read_func, void *in_write_func, void *in_get_size_func, void *in_set_size_func, int32_t in_file_type_hint, void **out_audio_file);
+/* AudioFileOpenWithCallbacks: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileOpenWithCallbacks(void *in_client_data, void *in_read_func, void *in_write_func, void *in_get_size_func, void *in_set_size_func, int32_t in_file_type_hint, void **out_audio_file) { objc2_symbol_missing("AudioFileOpenWithCallbacks"); }
+static void *objc2_wk_AudioFileOpenWithCallbacks;
+#define AudioFileOpenWithCallbacks ((int32_t (*)(void *in_client_data, void *in_read_func, void *in_write_func, void *in_get_size_func, void *in_set_size_func, int32_t in_file_type_hint, void **out_audio_file))objc2_weak_symbol(&objc2_wk_AudioFileOpenWithCallbacks, "AudioFileOpenWithCallbacks", (void *)objc2_na_AudioFileOpenWithCallbacks))
 ///|
-int32_t AudioFileReadBytes(void *in_audio_file, int32_t in_use_cache, int64_t in_starting_byte, void *io_num_bytes, void *out_buffer);
+/* AudioFileClose: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileClose(void *in_audio_file) { objc2_symbol_missing("AudioFileClose"); }
+static void *objc2_wk_AudioFileClose;
+#define AudioFileClose ((int32_t (*)(void *in_audio_file))objc2_weak_symbol(&objc2_wk_AudioFileClose, "AudioFileClose", (void *)objc2_na_AudioFileClose))
 ///|
-int32_t AudioFileWriteBytes(void *in_audio_file, int32_t in_use_cache, int64_t in_starting_byte, void *io_num_bytes, void *in_buffer);
+/* AudioFileOptimize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileOptimize(void *in_audio_file) { objc2_symbol_missing("AudioFileOptimize"); }
+static void *objc2_wk_AudioFileOptimize;
+#define AudioFileOptimize ((int32_t (*)(void *in_audio_file))objc2_weak_symbol(&objc2_wk_AudioFileOptimize, "AudioFileOptimize", (void *)objc2_na_AudioFileOptimize))
 ///|
-int32_t AudioFileReadPacketData(void *in_audio_file, int32_t in_use_cache, void *io_num_bytes, void *out_packet_descriptions, int64_t in_starting_packet, void *io_num_packets, void *out_buffer);
+/* AudioFileReadBytes: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileReadBytes(void *in_audio_file, int32_t in_use_cache, int64_t in_starting_byte, void *io_num_bytes, void *out_buffer) { objc2_symbol_missing("AudioFileReadBytes"); }
+static void *objc2_wk_AudioFileReadBytes;
+#define AudioFileReadBytes ((int32_t (*)(void *in_audio_file, int32_t in_use_cache, int64_t in_starting_byte, void *io_num_bytes, void *out_buffer))objc2_weak_symbol(&objc2_wk_AudioFileReadBytes, "AudioFileReadBytes", (void *)objc2_na_AudioFileReadBytes))
+///|
+/* AudioFileWriteBytes: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileWriteBytes(void *in_audio_file, int32_t in_use_cache, int64_t in_starting_byte, void *io_num_bytes, void *in_buffer) { objc2_symbol_missing("AudioFileWriteBytes"); }
+static void *objc2_wk_AudioFileWriteBytes;
+#define AudioFileWriteBytes ((int32_t (*)(void *in_audio_file, int32_t in_use_cache, int64_t in_starting_byte, void *io_num_bytes, void *in_buffer))objc2_weak_symbol(&objc2_wk_AudioFileWriteBytes, "AudioFileWriteBytes", (void *)objc2_na_AudioFileWriteBytes))
+///|
+/* AudioFileReadPacketData: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileReadPacketData(void *in_audio_file, int32_t in_use_cache, void *io_num_bytes, void *out_packet_descriptions, int64_t in_starting_packet, void *io_num_packets, void *out_buffer) { objc2_symbol_missing("AudioFileReadPacketData"); }
+static void *objc2_wk_AudioFileReadPacketData;
+#define AudioFileReadPacketData ((int32_t (*)(void *in_audio_file, int32_t in_use_cache, void *io_num_bytes, void *out_packet_descriptions, int64_t in_starting_packet, void *io_num_packets, void *out_buffer))objc2_weak_symbol(&objc2_wk_AudioFileReadPacketData, "AudioFileReadPacketData", (void *)objc2_na_AudioFileReadPacketData))
 ///|
 /* AudioFileReadPackets: not on every platform; resolved at run time. */
 static int32_t objc2_na_AudioFileReadPackets(void *in_audio_file, int32_t in_use_cache, void *out_num_bytes, void *out_packet_descriptions, int64_t in_starting_packet, void *io_num_packets, void *out_buffer) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_AudioFileReadPackets;
 #define AudioFileReadPackets ((int32_t (*)(void *in_audio_file, int32_t in_use_cache, void *out_num_bytes, void *out_packet_descriptions, int64_t in_starting_packet, void *io_num_packets, void *out_buffer))objc2_weak_symbol(&objc2_wk_AudioFileReadPackets, "AudioFileReadPackets", (void *)objc2_na_AudioFileReadPackets))
 ///|
-int32_t AudioFileWritePackets(void *in_audio_file, int32_t in_use_cache, int32_t in_num_bytes, void *in_packet_descriptions, int64_t in_starting_packet, void *io_num_packets, void *in_buffer);
+/* AudioFileWritePackets: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileWritePackets(void *in_audio_file, int32_t in_use_cache, int32_t in_num_bytes, void *in_packet_descriptions, int64_t in_starting_packet, void *io_num_packets, void *in_buffer) { objc2_symbol_missing("AudioFileWritePackets"); }
+static void *objc2_wk_AudioFileWritePackets;
+#define AudioFileWritePackets ((int32_t (*)(void *in_audio_file, int32_t in_use_cache, int32_t in_num_bytes, void *in_packet_descriptions, int64_t in_starting_packet, void *io_num_packets, void *in_buffer))objc2_weak_symbol(&objc2_wk_AudioFileWritePackets, "AudioFileWritePackets", (void *)objc2_na_AudioFileWritePackets))
 ///|
 /* AudioFileWritePacketsWithDependencies: not on every platform; resolved at run time. */
 static int32_t objc2_na_AudioFileWritePacketsWithDependencies(void *in_audio_file, int32_t in_use_cache, int32_t in_num_bytes, void *in_packet_descriptions, void *in_packet_dependencies, int64_t in_starting_packet, void *io_num_packets, void *in_buffer) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_AudioFileWritePacketsWithDependencies;
 #define AudioFileWritePacketsWithDependencies ((int32_t (*)(void *in_audio_file, int32_t in_use_cache, int32_t in_num_bytes, void *in_packet_descriptions, void *in_packet_dependencies, int64_t in_starting_packet, void *io_num_packets, void *in_buffer))objc2_weak_symbol(&objc2_wk_AudioFileWritePacketsWithDependencies, "AudioFileWritePacketsWithDependencies", (void *)objc2_na_AudioFileWritePacketsWithDependencies))
 ///|
-int32_t AudioFileCountUserData(void *in_audio_file, int32_t in_user_data_id, void *out_number_items);
+/* AudioFileCountUserData: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileCountUserData(void *in_audio_file, int32_t in_user_data_id, void *out_number_items) { objc2_symbol_missing("AudioFileCountUserData"); }
+static void *objc2_wk_AudioFileCountUserData;
+#define AudioFileCountUserData ((int32_t (*)(void *in_audio_file, int32_t in_user_data_id, void *out_number_items))objc2_weak_symbol(&objc2_wk_AudioFileCountUserData, "AudioFileCountUserData", (void *)objc2_na_AudioFileCountUserData))
 ///|
-int32_t AudioFileGetUserDataSize(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, void *out_user_data_size);
+/* AudioFileGetUserDataSize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileGetUserDataSize(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, void *out_user_data_size) { objc2_symbol_missing("AudioFileGetUserDataSize"); }
+static void *objc2_wk_AudioFileGetUserDataSize;
+#define AudioFileGetUserDataSize ((int32_t (*)(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, void *out_user_data_size))objc2_weak_symbol(&objc2_wk_AudioFileGetUserDataSize, "AudioFileGetUserDataSize", (void *)objc2_na_AudioFileGetUserDataSize))
 ///|
-int32_t AudioFileGetUserDataSize64(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, void *out_user_data_size);
+/* AudioFileGetUserDataSize64: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileGetUserDataSize64(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, void *out_user_data_size) { objc2_symbol_missing("AudioFileGetUserDataSize64"); }
+static void *objc2_wk_AudioFileGetUserDataSize64;
+#define AudioFileGetUserDataSize64 ((int32_t (*)(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, void *out_user_data_size))objc2_weak_symbol(&objc2_wk_AudioFileGetUserDataSize64, "AudioFileGetUserDataSize64", (void *)objc2_na_AudioFileGetUserDataSize64))
 ///|
-int32_t AudioFileGetUserData(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, void *io_user_data_size, void *out_user_data);
+/* AudioFileGetUserData: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileGetUserData(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, void *io_user_data_size, void *out_user_data) { objc2_symbol_missing("AudioFileGetUserData"); }
+static void *objc2_wk_AudioFileGetUserData;
+#define AudioFileGetUserData ((int32_t (*)(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, void *io_user_data_size, void *out_user_data))objc2_weak_symbol(&objc2_wk_AudioFileGetUserData, "AudioFileGetUserData", (void *)objc2_na_AudioFileGetUserData))
 ///|
-int32_t AudioFileGetUserDataAtOffset(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, int64_t in_offset, void *io_user_data_size, void *out_user_data);
+/* AudioFileGetUserDataAtOffset: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileGetUserDataAtOffset(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, int64_t in_offset, void *io_user_data_size, void *out_user_data) { objc2_symbol_missing("AudioFileGetUserDataAtOffset"); }
+static void *objc2_wk_AudioFileGetUserDataAtOffset;
+#define AudioFileGetUserDataAtOffset ((int32_t (*)(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, int64_t in_offset, void *io_user_data_size, void *out_user_data))objc2_weak_symbol(&objc2_wk_AudioFileGetUserDataAtOffset, "AudioFileGetUserDataAtOffset", (void *)objc2_na_AudioFileGetUserDataAtOffset))
 ///|
-int32_t AudioFileSetUserData(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, int32_t in_user_data_size, void *in_user_data);
+/* AudioFileSetUserData: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileSetUserData(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, int32_t in_user_data_size, void *in_user_data) { objc2_symbol_missing("AudioFileSetUserData"); }
+static void *objc2_wk_AudioFileSetUserData;
+#define AudioFileSetUserData ((int32_t (*)(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, int32_t in_user_data_size, void *in_user_data))objc2_weak_symbol(&objc2_wk_AudioFileSetUserData, "AudioFileSetUserData", (void *)objc2_na_AudioFileSetUserData))
 ///|
-int32_t AudioFileGetPropertyInfo(void *in_audio_file, int32_t in_property_id, void *out_data_size, void *is_writable);
+/* AudioFileRemoveUserData: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileRemoveUserData(void *in_audio_file, int32_t in_user_data_id, int32_t in_index) { objc2_symbol_missing("AudioFileRemoveUserData"); }
+static void *objc2_wk_AudioFileRemoveUserData;
+#define AudioFileRemoveUserData ((int32_t (*)(void *in_audio_file, int32_t in_user_data_id, int32_t in_index))objc2_weak_symbol(&objc2_wk_AudioFileRemoveUserData, "AudioFileRemoveUserData", (void *)objc2_na_AudioFileRemoveUserData))
 ///|
-int32_t AudioFileGetProperty(void *in_audio_file, int32_t in_property_id, void *io_data_size, void *out_property_data);
+/* AudioFileGetPropertyInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileGetPropertyInfo(void *in_audio_file, int32_t in_property_id, void *out_data_size, void *is_writable) { objc2_symbol_missing("AudioFileGetPropertyInfo"); }
+static void *objc2_wk_AudioFileGetPropertyInfo;
+#define AudioFileGetPropertyInfo ((int32_t (*)(void *in_audio_file, int32_t in_property_id, void *out_data_size, void *is_writable))objc2_weak_symbol(&objc2_wk_AudioFileGetPropertyInfo, "AudioFileGetPropertyInfo", (void *)objc2_na_AudioFileGetPropertyInfo))
 ///|
-int32_t AudioFileSetProperty(void *in_audio_file, int32_t in_property_id, int32_t in_data_size, void *in_property_data);
+/* AudioFileGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileGetProperty(void *in_audio_file, int32_t in_property_id, void *io_data_size, void *out_property_data) { objc2_symbol_missing("AudioFileGetProperty"); }
+static void *objc2_wk_AudioFileGetProperty;
+#define AudioFileGetProperty ((int32_t (*)(void *in_audio_file, int32_t in_property_id, void *io_data_size, void *out_property_data))objc2_weak_symbol(&objc2_wk_AudioFileGetProperty, "AudioFileGetProperty", (void *)objc2_na_AudioFileGetProperty))
 ///|
-int32_t AudioFileGetGlobalInfoSize(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *out_data_size);
+/* AudioFileSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileSetProperty(void *in_audio_file, int32_t in_property_id, int32_t in_data_size, void *in_property_data) { objc2_symbol_missing("AudioFileSetProperty"); }
+static void *objc2_wk_AudioFileSetProperty;
+#define AudioFileSetProperty ((int32_t (*)(void *in_audio_file, int32_t in_property_id, int32_t in_data_size, void *in_property_data))objc2_weak_symbol(&objc2_wk_AudioFileSetProperty, "AudioFileSetProperty", (void *)objc2_na_AudioFileSetProperty))
 ///|
-int32_t AudioFileGetGlobalInfo(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *io_data_size, void *out_property_data);
+/* AudioFileGetGlobalInfoSize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileGetGlobalInfoSize(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *out_data_size) { objc2_symbol_missing("AudioFileGetGlobalInfoSize"); }
+static void *objc2_wk_AudioFileGetGlobalInfoSize;
+#define AudioFileGetGlobalInfoSize ((int32_t (*)(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *out_data_size))objc2_weak_symbol(&objc2_wk_AudioFileGetGlobalInfoSize, "AudioFileGetGlobalInfoSize", (void *)objc2_na_AudioFileGetGlobalInfoSize))
 ///|
-int32_t AudioFileStreamOpen(void *in_client_data, void *in_property_listener_proc, void *in_packets_proc, int32_t in_file_type_hint, void **out_audio_file_stream);
+/* AudioFileGetGlobalInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileGetGlobalInfo(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *io_data_size, void *out_property_data) { objc2_symbol_missing("AudioFileGetGlobalInfo"); }
+static void *objc2_wk_AudioFileGetGlobalInfo;
+#define AudioFileGetGlobalInfo ((int32_t (*)(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *io_data_size, void *out_property_data))objc2_weak_symbol(&objc2_wk_AudioFileGetGlobalInfo, "AudioFileGetGlobalInfo", (void *)objc2_na_AudioFileGetGlobalInfo))
 ///|
-int32_t AudioFileStreamParseBytes(void *in_audio_file_stream, int32_t in_data_byte_size, void *in_data, int32_t in_flags);
+/* AudioFileStreamOpen: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileStreamOpen(void *in_client_data, void *in_property_listener_proc, void *in_packets_proc, int32_t in_file_type_hint, void **out_audio_file_stream) { objc2_symbol_missing("AudioFileStreamOpen"); }
+static void *objc2_wk_AudioFileStreamOpen;
+#define AudioFileStreamOpen ((int32_t (*)(void *in_client_data, void *in_property_listener_proc, void *in_packets_proc, int32_t in_file_type_hint, void **out_audio_file_stream))objc2_weak_symbol(&objc2_wk_AudioFileStreamOpen, "AudioFileStreamOpen", (void *)objc2_na_AudioFileStreamOpen))
 ///|
-int32_t AudioFileStreamSeek(void *in_audio_file_stream, int64_t in_packet_offset, void *out_data_byte_offset, void *io_flags);
+/* AudioFileStreamParseBytes: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileStreamParseBytes(void *in_audio_file_stream, int32_t in_data_byte_size, void *in_data, int32_t in_flags) { objc2_symbol_missing("AudioFileStreamParseBytes"); }
+static void *objc2_wk_AudioFileStreamParseBytes;
+#define AudioFileStreamParseBytes ((int32_t (*)(void *in_audio_file_stream, int32_t in_data_byte_size, void *in_data, int32_t in_flags))objc2_weak_symbol(&objc2_wk_AudioFileStreamParseBytes, "AudioFileStreamParseBytes", (void *)objc2_na_AudioFileStreamParseBytes))
 ///|
-int32_t AudioFileStreamGetPropertyInfo(void *in_audio_file_stream, int32_t in_property_id, void *out_property_data_size, void *out_writable);
+/* AudioFileStreamSeek: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileStreamSeek(void *in_audio_file_stream, int64_t in_packet_offset, void *out_data_byte_offset, void *io_flags) { objc2_symbol_missing("AudioFileStreamSeek"); }
+static void *objc2_wk_AudioFileStreamSeek;
+#define AudioFileStreamSeek ((int32_t (*)(void *in_audio_file_stream, int64_t in_packet_offset, void *out_data_byte_offset, void *io_flags))objc2_weak_symbol(&objc2_wk_AudioFileStreamSeek, "AudioFileStreamSeek", (void *)objc2_na_AudioFileStreamSeek))
 ///|
-int32_t AudioFileStreamGetProperty(void *in_audio_file_stream, int32_t in_property_id, void *io_property_data_size, void *out_property_data);
+/* AudioFileStreamGetPropertyInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileStreamGetPropertyInfo(void *in_audio_file_stream, int32_t in_property_id, void *out_property_data_size, void *out_writable) { objc2_symbol_missing("AudioFileStreamGetPropertyInfo"); }
+static void *objc2_wk_AudioFileStreamGetPropertyInfo;
+#define AudioFileStreamGetPropertyInfo ((int32_t (*)(void *in_audio_file_stream, int32_t in_property_id, void *out_property_data_size, void *out_writable))objc2_weak_symbol(&objc2_wk_AudioFileStreamGetPropertyInfo, "AudioFileStreamGetPropertyInfo", (void *)objc2_na_AudioFileStreamGetPropertyInfo))
 ///|
-int32_t AudioFileStreamSetProperty(void *in_audio_file_stream, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data);
+/* AudioFileStreamGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileStreamGetProperty(void *in_audio_file_stream, int32_t in_property_id, void *io_property_data_size, void *out_property_data) { objc2_symbol_missing("AudioFileStreamGetProperty"); }
+static void *objc2_wk_AudioFileStreamGetProperty;
+#define AudioFileStreamGetProperty ((int32_t (*)(void *in_audio_file_stream, int32_t in_property_id, void *io_property_data_size, void *out_property_data))objc2_weak_symbol(&objc2_wk_AudioFileStreamGetProperty, "AudioFileStreamGetProperty", (void *)objc2_na_AudioFileStreamGetProperty))
 ///|
-int32_t AudioFormatGetPropertyInfo(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *out_property_data_size);
+/* AudioFileStreamSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileStreamSetProperty(void *in_audio_file_stream, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data) { objc2_symbol_missing("AudioFileStreamSetProperty"); }
+static void *objc2_wk_AudioFileStreamSetProperty;
+#define AudioFileStreamSetProperty ((int32_t (*)(void *in_audio_file_stream, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data))objc2_weak_symbol(&objc2_wk_AudioFileStreamSetProperty, "AudioFileStreamSetProperty", (void *)objc2_na_AudioFileStreamSetProperty))
 ///|
-int32_t AudioFormatGetProperty(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *io_property_data_size, void *out_property_data);
+/* AudioFileStreamClose: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFileStreamClose(void *in_audio_file_stream) { objc2_symbol_missing("AudioFileStreamClose"); }
+static void *objc2_wk_AudioFileStreamClose;
+#define AudioFileStreamClose ((int32_t (*)(void *in_audio_file_stream))objc2_weak_symbol(&objc2_wk_AudioFileStreamClose, "AudioFileStreamClose", (void *)objc2_na_AudioFileStreamClose))
 ///|
-int32_t AudioQueueNewOutput(void *in_format, void *in_callback_proc, void *in_user_data, void *in_callback_run_loop, void *in_callback_run_loop_mode, int32_t in_flags, void **out_aq);
+/* AudioFormatGetPropertyInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFormatGetPropertyInfo(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *out_property_data_size) { objc2_symbol_missing("AudioFormatGetPropertyInfo"); }
+static void *objc2_wk_AudioFormatGetPropertyInfo;
+#define AudioFormatGetPropertyInfo ((int32_t (*)(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *out_property_data_size))objc2_weak_symbol(&objc2_wk_AudioFormatGetPropertyInfo, "AudioFormatGetPropertyInfo", (void *)objc2_na_AudioFormatGetPropertyInfo))
 ///|
-int32_t AudioQueueNewInput(void *in_format, void *in_callback_proc, void *in_user_data, void *in_callback_run_loop, void *in_callback_run_loop_mode, int32_t in_flags, void **out_aq);
+/* AudioFormatGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioFormatGetProperty(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *io_property_data_size, void *out_property_data) { objc2_symbol_missing("AudioFormatGetProperty"); }
+static void *objc2_wk_AudioFormatGetProperty;
+#define AudioFormatGetProperty ((int32_t (*)(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *io_property_data_size, void *out_property_data))objc2_weak_symbol(&objc2_wk_AudioFormatGetProperty, "AudioFormatGetProperty", (void *)objc2_na_AudioFormatGetProperty))
 ///|
-int32_t AudioQueueNewOutputWithDispatchQueue(void **out_aq, void *in_format, int32_t in_flags, void *in_callback_dispatch_queue, void *in_callback_block);
+/* AudioQueueNewOutput: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueNewOutput(void *in_format, void *in_callback_proc, void *in_user_data, void *in_callback_run_loop, void *in_callback_run_loop_mode, int32_t in_flags, void **out_aq) { objc2_symbol_missing("AudioQueueNewOutput"); }
+static void *objc2_wk_AudioQueueNewOutput;
+#define AudioQueueNewOutput ((int32_t (*)(void *in_format, void *in_callback_proc, void *in_user_data, void *in_callback_run_loop, void *in_callback_run_loop_mode, int32_t in_flags, void **out_aq))objc2_weak_symbol(&objc2_wk_AudioQueueNewOutput, "AudioQueueNewOutput", (void *)objc2_na_AudioQueueNewOutput))
 ///|
-int32_t AudioQueueNewInputWithDispatchQueue(void **out_aq, void *in_format, int32_t in_flags, void *in_callback_dispatch_queue, void *in_callback_block);
+/* AudioQueueNewInput: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueNewInput(void *in_format, void *in_callback_proc, void *in_user_data, void *in_callback_run_loop, void *in_callback_run_loop_mode, int32_t in_flags, void **out_aq) { objc2_symbol_missing("AudioQueueNewInput"); }
+static void *objc2_wk_AudioQueueNewInput;
+#define AudioQueueNewInput ((int32_t (*)(void *in_format, void *in_callback_proc, void *in_user_data, void *in_callback_run_loop, void *in_callback_run_loop_mode, int32_t in_flags, void **out_aq))objc2_weak_symbol(&objc2_wk_AudioQueueNewInput, "AudioQueueNewInput", (void *)objc2_na_AudioQueueNewInput))
 ///|
-int32_t AudioQueueAllocateBuffer(void *in_aq, int32_t in_buffer_byte_size, void **out_buffer);
+/* AudioQueueNewOutputWithDispatchQueue: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueNewOutputWithDispatchQueue(void **out_aq, void *in_format, int32_t in_flags, void *in_callback_dispatch_queue, void *in_callback_block) { objc2_symbol_missing("AudioQueueNewOutputWithDispatchQueue"); }
+static void *objc2_wk_AudioQueueNewOutputWithDispatchQueue;
+#define AudioQueueNewOutputWithDispatchQueue ((int32_t (*)(void **out_aq, void *in_format, int32_t in_flags, void *in_callback_dispatch_queue, void *in_callback_block))objc2_weak_symbol(&objc2_wk_AudioQueueNewOutputWithDispatchQueue, "AudioQueueNewOutputWithDispatchQueue", (void *)objc2_na_AudioQueueNewOutputWithDispatchQueue))
 ///|
-int32_t AudioQueueAllocateBufferWithPacketDescriptions(void *in_aq, int32_t in_buffer_byte_size, int32_t in_number_packet_descriptions, void **out_buffer);
+/* AudioQueueNewInputWithDispatchQueue: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueNewInputWithDispatchQueue(void **out_aq, void *in_format, int32_t in_flags, void *in_callback_dispatch_queue, void *in_callback_block) { objc2_symbol_missing("AudioQueueNewInputWithDispatchQueue"); }
+static void *objc2_wk_AudioQueueNewInputWithDispatchQueue;
+#define AudioQueueNewInputWithDispatchQueue ((int32_t (*)(void **out_aq, void *in_format, int32_t in_flags, void *in_callback_dispatch_queue, void *in_callback_block))objc2_weak_symbol(&objc2_wk_AudioQueueNewInputWithDispatchQueue, "AudioQueueNewInputWithDispatchQueue", (void *)objc2_na_AudioQueueNewInputWithDispatchQueue))
 ///|
-int32_t AudioQueueEnqueueBufferWithParameters(void *in_aq, void *in_buffer, int32_t in_num_packet_descs, void *in_packet_descs, int32_t in_trim_frames_at_start, int32_t in_trim_frames_at_end, int32_t in_num_param_values, void *in_param_values, void *in_start_time, void *out_actual_start_time);
+/* AudioQueueDispose: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueDispose(void *in_aq, int32_t in_immediate) { objc2_symbol_missing("AudioQueueDispose"); }
+static void *objc2_wk_AudioQueueDispose;
+#define AudioQueueDispose ((int32_t (*)(void *in_aq, int32_t in_immediate))objc2_weak_symbol(&objc2_wk_AudioQueueDispose, "AudioQueueDispose", (void *)objc2_na_AudioQueueDispose))
 ///|
-int32_t AudioQueueStart(void *in_aq, void *in_start_time);
+/* AudioQueueAllocateBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueAllocateBuffer(void *in_aq, int32_t in_buffer_byte_size, void **out_buffer) { objc2_symbol_missing("AudioQueueAllocateBuffer"); }
+static void *objc2_wk_AudioQueueAllocateBuffer;
+#define AudioQueueAllocateBuffer ((int32_t (*)(void *in_aq, int32_t in_buffer_byte_size, void **out_buffer))objc2_weak_symbol(&objc2_wk_AudioQueueAllocateBuffer, "AudioQueueAllocateBuffer", (void *)objc2_na_AudioQueueAllocateBuffer))
 ///|
-int32_t AudioQueuePrime(void *in_aq, int32_t in_number_of_frames_to_prepare, void *out_number_of_frames_prepared);
+/* AudioQueueAllocateBufferWithPacketDescriptions: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueAllocateBufferWithPacketDescriptions(void *in_aq, int32_t in_buffer_byte_size, int32_t in_number_packet_descriptions, void **out_buffer) { objc2_symbol_missing("AudioQueueAllocateBufferWithPacketDescriptions"); }
+static void *objc2_wk_AudioQueueAllocateBufferWithPacketDescriptions;
+#define AudioQueueAllocateBufferWithPacketDescriptions ((int32_t (*)(void *in_aq, int32_t in_buffer_byte_size, int32_t in_number_packet_descriptions, void **out_buffer))objc2_weak_symbol(&objc2_wk_AudioQueueAllocateBufferWithPacketDescriptions, "AudioQueueAllocateBufferWithPacketDescriptions", (void *)objc2_na_AudioQueueAllocateBufferWithPacketDescriptions))
 ///|
-int32_t AudioQueueGetParameter(void *in_aq, int32_t in_param_id, void *out_value);
+/* AudioQueueFreeBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueFreeBuffer(void *in_aq, void *in_buffer) { objc2_symbol_missing("AudioQueueFreeBuffer"); }
+static void *objc2_wk_AudioQueueFreeBuffer;
+#define AudioQueueFreeBuffer ((int32_t (*)(void *in_aq, void *in_buffer))objc2_weak_symbol(&objc2_wk_AudioQueueFreeBuffer, "AudioQueueFreeBuffer", (void *)objc2_na_AudioQueueFreeBuffer))
 ///|
-int32_t AudioQueueSetParameter(void *in_aq, int32_t in_param_id, float in_value);
+/* AudioQueueEnqueueBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueEnqueueBuffer(void *in_aq, void *in_buffer, int32_t in_num_packet_descs, void *in_packet_descs) { objc2_symbol_missing("AudioQueueEnqueueBuffer"); }
+static void *objc2_wk_AudioQueueEnqueueBuffer;
+#define AudioQueueEnqueueBuffer ((int32_t (*)(void *in_aq, void *in_buffer, int32_t in_num_packet_descs, void *in_packet_descs))objc2_weak_symbol(&objc2_wk_AudioQueueEnqueueBuffer, "AudioQueueEnqueueBuffer", (void *)objc2_na_AudioQueueEnqueueBuffer))
 ///|
-int32_t AudioQueueGetProperty(void *in_aq, int32_t in_id, void *out_data, void *io_data_size);
+/* AudioQueueEnqueueBufferWithParameters: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueEnqueueBufferWithParameters(void *in_aq, void *in_buffer, int32_t in_num_packet_descs, void *in_packet_descs, int32_t in_trim_frames_at_start, int32_t in_trim_frames_at_end, int32_t in_num_param_values, void *in_param_values, void *in_start_time, void *out_actual_start_time) { objc2_symbol_missing("AudioQueueEnqueueBufferWithParameters"); }
+static void *objc2_wk_AudioQueueEnqueueBufferWithParameters;
+#define AudioQueueEnqueueBufferWithParameters ((int32_t (*)(void *in_aq, void *in_buffer, int32_t in_num_packet_descs, void *in_packet_descs, int32_t in_trim_frames_at_start, int32_t in_trim_frames_at_end, int32_t in_num_param_values, void *in_param_values, void *in_start_time, void *out_actual_start_time))objc2_weak_symbol(&objc2_wk_AudioQueueEnqueueBufferWithParameters, "AudioQueueEnqueueBufferWithParameters", (void *)objc2_na_AudioQueueEnqueueBufferWithParameters))
 ///|
-int32_t AudioQueueSetProperty(void *in_aq, int32_t in_id, void *in_data, int32_t in_data_size);
+/* AudioQueueStart: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueStart(void *in_aq, void *in_start_time) { objc2_symbol_missing("AudioQueueStart"); }
+static void *objc2_wk_AudioQueueStart;
+#define AudioQueueStart ((int32_t (*)(void *in_aq, void *in_start_time))objc2_weak_symbol(&objc2_wk_AudioQueueStart, "AudioQueueStart", (void *)objc2_na_AudioQueueStart))
 ///|
-int32_t AudioQueueGetPropertySize(void *in_aq, int32_t in_id, void *out_data_size);
+/* AudioQueuePrime: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueuePrime(void *in_aq, int32_t in_number_of_frames_to_prepare, void *out_number_of_frames_prepared) { objc2_symbol_missing("AudioQueuePrime"); }
+static void *objc2_wk_AudioQueuePrime;
+#define AudioQueuePrime ((int32_t (*)(void *in_aq, int32_t in_number_of_frames_to_prepare, void *out_number_of_frames_prepared))objc2_weak_symbol(&objc2_wk_AudioQueuePrime, "AudioQueuePrime", (void *)objc2_na_AudioQueuePrime))
 ///|
-int32_t AudioQueueAddPropertyListener(void *in_aq, int32_t in_id, void *in_proc, void *in_user_data);
+/* AudioQueueStop: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueStop(void *in_aq, int32_t in_immediate) { objc2_symbol_missing("AudioQueueStop"); }
+static void *objc2_wk_AudioQueueStop;
+#define AudioQueueStop ((int32_t (*)(void *in_aq, int32_t in_immediate))objc2_weak_symbol(&objc2_wk_AudioQueueStop, "AudioQueueStop", (void *)objc2_na_AudioQueueStop))
 ///|
-int32_t AudioQueueRemovePropertyListener(void *in_aq, int32_t in_id, void *in_proc, void *in_user_data);
+/* AudioQueuePause: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueuePause(void *in_aq) { objc2_symbol_missing("AudioQueuePause"); }
+static void *objc2_wk_AudioQueuePause;
+#define AudioQueuePause ((int32_t (*)(void *in_aq))objc2_weak_symbol(&objc2_wk_AudioQueuePause, "AudioQueuePause", (void *)objc2_na_AudioQueuePause))
 ///|
-int32_t AudioQueueCreateTimeline(void *in_aq, void **out_timeline);
+/* AudioQueueFlush: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueFlush(void *in_aq) { objc2_symbol_missing("AudioQueueFlush"); }
+static void *objc2_wk_AudioQueueFlush;
+#define AudioQueueFlush ((int32_t (*)(void *in_aq))objc2_weak_symbol(&objc2_wk_AudioQueueFlush, "AudioQueueFlush", (void *)objc2_na_AudioQueueFlush))
 ///|
-int32_t AudioQueueGetCurrentTime(void *in_aq, void *in_timeline, void *out_time_stamp, void *out_timeline_discontinuity);
+/* AudioQueueReset: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueReset(void *in_aq) { objc2_symbol_missing("AudioQueueReset"); }
+static void *objc2_wk_AudioQueueReset;
+#define AudioQueueReset ((int32_t (*)(void *in_aq))objc2_weak_symbol(&objc2_wk_AudioQueueReset, "AudioQueueReset", (void *)objc2_na_AudioQueueReset))
 ///|
-int32_t AudioQueueDeviceGetCurrentTime(void *in_aq, void *out_time_stamp);
+/* AudioQueueGetParameter: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueGetParameter(void *in_aq, int32_t in_param_id, void *out_value) { objc2_symbol_missing("AudioQueueGetParameter"); }
+static void *objc2_wk_AudioQueueGetParameter;
+#define AudioQueueGetParameter ((int32_t (*)(void *in_aq, int32_t in_param_id, void *out_value))objc2_weak_symbol(&objc2_wk_AudioQueueGetParameter, "AudioQueueGetParameter", (void *)objc2_na_AudioQueueGetParameter))
 ///|
-int32_t AudioQueueDeviceTranslateTime(void *in_aq, void *in_time, void *out_time);
+/* AudioQueueSetParameter: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueSetParameter(void *in_aq, int32_t in_param_id, float in_value) { objc2_symbol_missing("AudioQueueSetParameter"); }
+static void *objc2_wk_AudioQueueSetParameter;
+#define AudioQueueSetParameter ((int32_t (*)(void *in_aq, int32_t in_param_id, float in_value))objc2_weak_symbol(&objc2_wk_AudioQueueSetParameter, "AudioQueueSetParameter", (void *)objc2_na_AudioQueueSetParameter))
 ///|
-int32_t AudioQueueDeviceGetNearestStartTime(void *in_aq, void *io_requested_start_time, int32_t in_flags);
+/* AudioQueueGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueGetProperty(void *in_aq, int32_t in_id, void *out_data, void *io_data_size) { objc2_symbol_missing("AudioQueueGetProperty"); }
+static void *objc2_wk_AudioQueueGetProperty;
+#define AudioQueueGetProperty ((int32_t (*)(void *in_aq, int32_t in_id, void *out_data, void *io_data_size))objc2_weak_symbol(&objc2_wk_AudioQueueGetProperty, "AudioQueueGetProperty", (void *)objc2_na_AudioQueueGetProperty))
 ///|
-int32_t AudioQueueSetOfflineRenderFormat(void *in_aq, void *in_format, void *in_layout);
+/* AudioQueueSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueSetProperty(void *in_aq, int32_t in_id, void *in_data, int32_t in_data_size) { objc2_symbol_missing("AudioQueueSetProperty"); }
+static void *objc2_wk_AudioQueueSetProperty;
+#define AudioQueueSetProperty ((int32_t (*)(void *in_aq, int32_t in_id, void *in_data, int32_t in_data_size))objc2_weak_symbol(&objc2_wk_AudioQueueSetProperty, "AudioQueueSetProperty", (void *)objc2_na_AudioQueueSetProperty))
 ///|
-int32_t AudioQueueOfflineRender(void *in_aq, void *in_timestamp, void *io_buffer, int32_t in_number_frames);
+/* AudioQueueGetPropertySize: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueGetPropertySize(void *in_aq, int32_t in_id, void *out_data_size) { objc2_symbol_missing("AudioQueueGetPropertySize"); }
+static void *objc2_wk_AudioQueueGetPropertySize;
+#define AudioQueueGetPropertySize ((int32_t (*)(void *in_aq, int32_t in_id, void *out_data_size))objc2_weak_symbol(&objc2_wk_AudioQueueGetPropertySize, "AudioQueueGetPropertySize", (void *)objc2_na_AudioQueueGetPropertySize))
 ///|
-int32_t AudioQueueProcessingTapNew(void *in_aq, void *in_callback, void *in_client_data, int32_t in_flags, void *out_max_frames, void *out_processing_format, void **out_aq_tap);
+/* AudioQueueAddPropertyListener: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueAddPropertyListener(void *in_aq, int32_t in_id, void *in_proc, void *in_user_data) { objc2_symbol_missing("AudioQueueAddPropertyListener"); }
+static void *objc2_wk_AudioQueueAddPropertyListener;
+#define AudioQueueAddPropertyListener ((int32_t (*)(void *in_aq, int32_t in_id, void *in_proc, void *in_user_data))objc2_weak_symbol(&objc2_wk_AudioQueueAddPropertyListener, "AudioQueueAddPropertyListener", (void *)objc2_na_AudioQueueAddPropertyListener))
 ///|
-int32_t AudioQueueProcessingTapGetSourceAudio(void *in_aq_tap, int32_t in_number_frames, void *io_time_stamp, void *out_flags, void *out_number_frames, void *io_data);
+/* AudioQueueRemovePropertyListener: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueRemovePropertyListener(void *in_aq, int32_t in_id, void *in_proc, void *in_user_data) { objc2_symbol_missing("AudioQueueRemovePropertyListener"); }
+static void *objc2_wk_AudioQueueRemovePropertyListener;
+#define AudioQueueRemovePropertyListener ((int32_t (*)(void *in_aq, int32_t in_id, void *in_proc, void *in_user_data))objc2_weak_symbol(&objc2_wk_AudioQueueRemovePropertyListener, "AudioQueueRemovePropertyListener", (void *)objc2_na_AudioQueueRemovePropertyListener))
 ///|
-int32_t AudioQueueProcessingTapGetQueueTime(void *in_aq_tap, void *out_queue_sample_time, void *out_queue_frame_count);
+/* AudioQueueCreateTimeline: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueCreateTimeline(void *in_aq, void **out_timeline) { objc2_symbol_missing("AudioQueueCreateTimeline"); }
+static void *objc2_wk_AudioQueueCreateTimeline;
+#define AudioQueueCreateTimeline ((int32_t (*)(void *in_aq, void **out_timeline))objc2_weak_symbol(&objc2_wk_AudioQueueCreateTimeline, "AudioQueueCreateTimeline", (void *)objc2_na_AudioQueueCreateTimeline))
+///|
+/* AudioQueueDisposeTimeline: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueDisposeTimeline(void *in_aq, void *in_timeline) { objc2_symbol_missing("AudioQueueDisposeTimeline"); }
+static void *objc2_wk_AudioQueueDisposeTimeline;
+#define AudioQueueDisposeTimeline ((int32_t (*)(void *in_aq, void *in_timeline))objc2_weak_symbol(&objc2_wk_AudioQueueDisposeTimeline, "AudioQueueDisposeTimeline", (void *)objc2_na_AudioQueueDisposeTimeline))
+///|
+/* AudioQueueGetCurrentTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueGetCurrentTime(void *in_aq, void *in_timeline, void *out_time_stamp, void *out_timeline_discontinuity) { objc2_symbol_missing("AudioQueueGetCurrentTime"); }
+static void *objc2_wk_AudioQueueGetCurrentTime;
+#define AudioQueueGetCurrentTime ((int32_t (*)(void *in_aq, void *in_timeline, void *out_time_stamp, void *out_timeline_discontinuity))objc2_weak_symbol(&objc2_wk_AudioQueueGetCurrentTime, "AudioQueueGetCurrentTime", (void *)objc2_na_AudioQueueGetCurrentTime))
+///|
+/* AudioQueueDeviceGetCurrentTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueDeviceGetCurrentTime(void *in_aq, void *out_time_stamp) { objc2_symbol_missing("AudioQueueDeviceGetCurrentTime"); }
+static void *objc2_wk_AudioQueueDeviceGetCurrentTime;
+#define AudioQueueDeviceGetCurrentTime ((int32_t (*)(void *in_aq, void *out_time_stamp))objc2_weak_symbol(&objc2_wk_AudioQueueDeviceGetCurrentTime, "AudioQueueDeviceGetCurrentTime", (void *)objc2_na_AudioQueueDeviceGetCurrentTime))
+///|
+/* AudioQueueDeviceTranslateTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueDeviceTranslateTime(void *in_aq, void *in_time, void *out_time) { objc2_symbol_missing("AudioQueueDeviceTranslateTime"); }
+static void *objc2_wk_AudioQueueDeviceTranslateTime;
+#define AudioQueueDeviceTranslateTime ((int32_t (*)(void *in_aq, void *in_time, void *out_time))objc2_weak_symbol(&objc2_wk_AudioQueueDeviceTranslateTime, "AudioQueueDeviceTranslateTime", (void *)objc2_na_AudioQueueDeviceTranslateTime))
+///|
+/* AudioQueueDeviceGetNearestStartTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueDeviceGetNearestStartTime(void *in_aq, void *io_requested_start_time, int32_t in_flags) { objc2_symbol_missing("AudioQueueDeviceGetNearestStartTime"); }
+static void *objc2_wk_AudioQueueDeviceGetNearestStartTime;
+#define AudioQueueDeviceGetNearestStartTime ((int32_t (*)(void *in_aq, void *io_requested_start_time, int32_t in_flags))objc2_weak_symbol(&objc2_wk_AudioQueueDeviceGetNearestStartTime, "AudioQueueDeviceGetNearestStartTime", (void *)objc2_na_AudioQueueDeviceGetNearestStartTime))
+///|
+/* AudioQueueSetOfflineRenderFormat: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueSetOfflineRenderFormat(void *in_aq, void *in_format, void *in_layout) { objc2_symbol_missing("AudioQueueSetOfflineRenderFormat"); }
+static void *objc2_wk_AudioQueueSetOfflineRenderFormat;
+#define AudioQueueSetOfflineRenderFormat ((int32_t (*)(void *in_aq, void *in_format, void *in_layout))objc2_weak_symbol(&objc2_wk_AudioQueueSetOfflineRenderFormat, "AudioQueueSetOfflineRenderFormat", (void *)objc2_na_AudioQueueSetOfflineRenderFormat))
+///|
+/* AudioQueueOfflineRender: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueOfflineRender(void *in_aq, void *in_timestamp, void *io_buffer, int32_t in_number_frames) { objc2_symbol_missing("AudioQueueOfflineRender"); }
+static void *objc2_wk_AudioQueueOfflineRender;
+#define AudioQueueOfflineRender ((int32_t (*)(void *in_aq, void *in_timestamp, void *io_buffer, int32_t in_number_frames))objc2_weak_symbol(&objc2_wk_AudioQueueOfflineRender, "AudioQueueOfflineRender", (void *)objc2_na_AudioQueueOfflineRender))
+///|
+/* AudioQueueProcessingTapNew: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueProcessingTapNew(void *in_aq, void *in_callback, void *in_client_data, int32_t in_flags, void *out_max_frames, void *out_processing_format, void **out_aq_tap) { objc2_symbol_missing("AudioQueueProcessingTapNew"); }
+static void *objc2_wk_AudioQueueProcessingTapNew;
+#define AudioQueueProcessingTapNew ((int32_t (*)(void *in_aq, void *in_callback, void *in_client_data, int32_t in_flags, void *out_max_frames, void *out_processing_format, void **out_aq_tap))objc2_weak_symbol(&objc2_wk_AudioQueueProcessingTapNew, "AudioQueueProcessingTapNew", (void *)objc2_na_AudioQueueProcessingTapNew))
+///|
+/* AudioQueueProcessingTapDispose: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueProcessingTapDispose(void *in_aq_tap) { objc2_symbol_missing("AudioQueueProcessingTapDispose"); }
+static void *objc2_wk_AudioQueueProcessingTapDispose;
+#define AudioQueueProcessingTapDispose ((int32_t (*)(void *in_aq_tap))objc2_weak_symbol(&objc2_wk_AudioQueueProcessingTapDispose, "AudioQueueProcessingTapDispose", (void *)objc2_na_AudioQueueProcessingTapDispose))
+///|
+/* AudioQueueProcessingTapGetSourceAudio: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueProcessingTapGetSourceAudio(void *in_aq_tap, int32_t in_number_frames, void *io_time_stamp, void *out_flags, void *out_number_frames, void *io_data) { objc2_symbol_missing("AudioQueueProcessingTapGetSourceAudio"); }
+static void *objc2_wk_AudioQueueProcessingTapGetSourceAudio;
+#define AudioQueueProcessingTapGetSourceAudio ((int32_t (*)(void *in_aq_tap, int32_t in_number_frames, void *io_time_stamp, void *out_flags, void *out_number_frames, void *io_data))objc2_weak_symbol(&objc2_wk_AudioQueueProcessingTapGetSourceAudio, "AudioQueueProcessingTapGetSourceAudio", (void *)objc2_na_AudioQueueProcessingTapGetSourceAudio))
+///|
+/* AudioQueueProcessingTapGetQueueTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioQueueProcessingTapGetQueueTime(void *in_aq_tap, void *out_queue_sample_time, void *out_queue_frame_count) { objc2_symbol_missing("AudioQueueProcessingTapGetQueueTime"); }
+static void *objc2_wk_AudioQueueProcessingTapGetQueueTime;
+#define AudioQueueProcessingTapGetQueueTime ((int32_t (*)(void *in_aq_tap, void *out_queue_sample_time, void *out_queue_frame_count))objc2_weak_symbol(&objc2_wk_AudioQueueProcessingTapGetQueueTime, "AudioQueueProcessingTapGetQueueTime", (void *)objc2_na_AudioQueueProcessingTapGetQueueTime))
 ///|
 /* AudioHardwareServiceHasProperty: not on every platform; resolved at run time. */
 static int32_t objc2_na_AudioHardwareServiceHasProperty(int32_t in_object_id, void *in_address) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -716,19 +1254,60 @@ static int32_t objc2_na_AudioHardwareServiceRemovePropertyListener(int32_t in_ob
 static void *objc2_wk_AudioHardwareServiceRemovePropertyListener;
 #define AudioHardwareServiceRemovePropertyListener ((int32_t (*)(int32_t in_object_id, void *in_address, void *in_listener, void *in_client_data))objc2_weak_symbol(&objc2_wk_AudioHardwareServiceRemovePropertyListener, "AudioHardwareServiceRemovePropertyListener", (void *)objc2_na_AudioHardwareServiceRemovePropertyListener))
 ///|
-int32_t AudioServicesCreateSystemSoundID(void *in_file_url, void *out_system_sound_id);
+/* AudioServicesCreateSystemSoundID: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioServicesCreateSystemSoundID(void *in_file_url, void *out_system_sound_id) { objc2_symbol_missing("AudioServicesCreateSystemSoundID"); }
+static void *objc2_wk_AudioServicesCreateSystemSoundID;
+#define AudioServicesCreateSystemSoundID ((int32_t (*)(void *in_file_url, void *out_system_sound_id))objc2_weak_symbol(&objc2_wk_AudioServicesCreateSystemSoundID, "AudioServicesCreateSystemSoundID", (void *)objc2_na_AudioServicesCreateSystemSoundID))
 ///|
-void AudioServicesPlayAlertSoundWithCompletion(int32_t in_system_sound_id, void *in_completion_block);
+/* AudioServicesDisposeSystemSoundID: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioServicesDisposeSystemSoundID(int32_t in_system_sound_id) { objc2_symbol_missing("AudioServicesDisposeSystemSoundID"); }
+static void *objc2_wk_AudioServicesDisposeSystemSoundID;
+#define AudioServicesDisposeSystemSoundID ((int32_t (*)(int32_t in_system_sound_id))objc2_weak_symbol(&objc2_wk_AudioServicesDisposeSystemSoundID, "AudioServicesDisposeSystemSoundID", (void *)objc2_na_AudioServicesDisposeSystemSoundID))
 ///|
-void AudioServicesPlaySystemSoundWithCompletion(int32_t in_system_sound_id, void *in_completion_block);
+/* AudioServicesPlayAlertSoundWithCompletion: not on every platform; resolved at run time. */
+static void objc2_na_AudioServicesPlayAlertSoundWithCompletion(int32_t in_system_sound_id, void *in_completion_block) { objc2_symbol_missing("AudioServicesPlayAlertSoundWithCompletion"); }
+static void *objc2_wk_AudioServicesPlayAlertSoundWithCompletion;
+#define AudioServicesPlayAlertSoundWithCompletion ((void (*)(int32_t in_system_sound_id, void *in_completion_block))objc2_weak_symbol(&objc2_wk_AudioServicesPlayAlertSoundWithCompletion, "AudioServicesPlayAlertSoundWithCompletion", (void *)objc2_na_AudioServicesPlayAlertSoundWithCompletion))
 ///|
-int32_t AudioServicesGetPropertyInfo(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *out_property_data_size, void *out_writable);
+/* AudioServicesPlaySystemSoundWithCompletion: not on every platform; resolved at run time. */
+static void objc2_na_AudioServicesPlaySystemSoundWithCompletion(int32_t in_system_sound_id, void *in_completion_block) { objc2_symbol_missing("AudioServicesPlaySystemSoundWithCompletion"); }
+static void *objc2_wk_AudioServicesPlaySystemSoundWithCompletion;
+#define AudioServicesPlaySystemSoundWithCompletion ((void (*)(int32_t in_system_sound_id, void *in_completion_block))objc2_weak_symbol(&objc2_wk_AudioServicesPlaySystemSoundWithCompletion, "AudioServicesPlaySystemSoundWithCompletion", (void *)objc2_na_AudioServicesPlaySystemSoundWithCompletion))
 ///|
-int32_t AudioServicesGetProperty(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *io_property_data_size, void *out_property_data);
+/* AudioServicesGetPropertyInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioServicesGetPropertyInfo(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *out_property_data_size, void *out_writable) { objc2_symbol_missing("AudioServicesGetPropertyInfo"); }
+static void *objc2_wk_AudioServicesGetPropertyInfo;
+#define AudioServicesGetPropertyInfo ((int32_t (*)(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *out_property_data_size, void *out_writable))objc2_weak_symbol(&objc2_wk_AudioServicesGetPropertyInfo, "AudioServicesGetPropertyInfo", (void *)objc2_na_AudioServicesGetPropertyInfo))
 ///|
-int32_t AudioServicesSetProperty(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, int32_t in_property_data_size, void *in_property_data);
+/* AudioServicesGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioServicesGetProperty(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *io_property_data_size, void *out_property_data) { objc2_symbol_missing("AudioServicesGetProperty"); }
+static void *objc2_wk_AudioServicesGetProperty;
+#define AudioServicesGetProperty ((int32_t (*)(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, void *io_property_data_size, void *out_property_data))objc2_weak_symbol(&objc2_wk_AudioServicesGetProperty, "AudioServicesGetProperty", (void *)objc2_na_AudioServicesGetProperty))
 ///|
-int32_t AudioServicesAddSystemSoundCompletion(int32_t in_system_sound_id, void *in_run_loop, void *in_run_loop_mode, void *in_completion_routine, void *in_client_data);
+/* AudioServicesSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioServicesSetProperty(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, int32_t in_property_data_size, void *in_property_data) { objc2_symbol_missing("AudioServicesSetProperty"); }
+static void *objc2_wk_AudioServicesSetProperty;
+#define AudioServicesSetProperty ((int32_t (*)(int32_t in_property_id, int32_t in_specifier_size, void *in_specifier, int32_t in_property_data_size, void *in_property_data))objc2_weak_symbol(&objc2_wk_AudioServicesSetProperty, "AudioServicesSetProperty", (void *)objc2_na_AudioServicesSetProperty))
+///|
+/* AudioServicesPlayAlertSound: not on every platform; resolved at run time. */
+static void objc2_na_AudioServicesPlayAlertSound(int32_t in_system_sound_id) { objc2_symbol_missing("AudioServicesPlayAlertSound"); }
+static void *objc2_wk_AudioServicesPlayAlertSound;
+#define AudioServicesPlayAlertSound ((void (*)(int32_t in_system_sound_id))objc2_weak_symbol(&objc2_wk_AudioServicesPlayAlertSound, "AudioServicesPlayAlertSound", (void *)objc2_na_AudioServicesPlayAlertSound))
+///|
+/* AudioServicesPlaySystemSound: not on every platform; resolved at run time. */
+static void objc2_na_AudioServicesPlaySystemSound(int32_t in_system_sound_id) { objc2_symbol_missing("AudioServicesPlaySystemSound"); }
+static void *objc2_wk_AudioServicesPlaySystemSound;
+#define AudioServicesPlaySystemSound ((void (*)(int32_t in_system_sound_id))objc2_weak_symbol(&objc2_wk_AudioServicesPlaySystemSound, "AudioServicesPlaySystemSound", (void *)objc2_na_AudioServicesPlaySystemSound))
+///|
+/* AudioServicesAddSystemSoundCompletion: not on every platform; resolved at run time. */
+static int32_t objc2_na_AudioServicesAddSystemSoundCompletion(int32_t in_system_sound_id, void *in_run_loop, void *in_run_loop_mode, void *in_completion_routine, void *in_client_data) { objc2_symbol_missing("AudioServicesAddSystemSoundCompletion"); }
+static void *objc2_wk_AudioServicesAddSystemSoundCompletion;
+#define AudioServicesAddSystemSoundCompletion ((int32_t (*)(int32_t in_system_sound_id, void *in_run_loop, void *in_run_loop_mode, void *in_completion_routine, void *in_client_data))objc2_weak_symbol(&objc2_wk_AudioServicesAddSystemSoundCompletion, "AudioServicesAddSystemSoundCompletion", (void *)objc2_na_AudioServicesAddSystemSoundCompletion))
+///|
+/* AudioServicesRemoveSystemSoundCompletion: not on every platform; resolved at run time. */
+static void objc2_na_AudioServicesRemoveSystemSoundCompletion(int32_t in_system_sound_id) { objc2_symbol_missing("AudioServicesRemoveSystemSoundCompletion"); }
+static void *objc2_wk_AudioServicesRemoveSystemSoundCompletion;
+#define AudioServicesRemoveSystemSoundCompletion ((void (*)(int32_t in_system_sound_id))objc2_weak_symbol(&objc2_wk_AudioServicesRemoveSystemSoundCompletion, "AudioServicesRemoveSystemSoundCompletion", (void *)objc2_na_AudioServicesRemoveSystemSoundCompletion))
 ///|
 /* AudioServicesPlaySystemSoundWithDetails: not on every platform; resolved at run time. */
 static void objc2_na_AudioServicesPlaySystemSoundWithDetails(int32_t in_system_sound_id, void *in_details, void *in_completion_block) {}
@@ -740,115 +1319,505 @@ static void objc2_na_AudioServicesPlayAlertSoundWithDetails(int32_t in_system_so
 static void *objc2_wk_AudioServicesPlayAlertSoundWithDetails;
 #define AudioServicesPlayAlertSoundWithDetails ((void (*)(int32_t in_system_sound_id, void *in_details, void *in_completion_block))objc2_weak_symbol(&objc2_wk_AudioServicesPlayAlertSoundWithDetails, "AudioServicesPlayAlertSoundWithDetails", (void *)objc2_na_AudioServicesPlayAlertSoundWithDetails))
 ///|
-int32_t AUListenerCreateWithDispatchQueue(void **out_listener, float in_notification_interval, void *in_dispatch_queue, void *in_block);
+/* AUListenerCreateWithDispatchQueue: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUListenerCreateWithDispatchQueue(void **out_listener, float in_notification_interval, void *in_dispatch_queue, void *in_block) { objc2_symbol_missing("AUListenerCreateWithDispatchQueue"); }
+static void *objc2_wk_AUListenerCreateWithDispatchQueue;
+#define AUListenerCreateWithDispatchQueue ((int32_t (*)(void **out_listener, float in_notification_interval, void *in_dispatch_queue, void *in_block))objc2_weak_symbol(&objc2_wk_AUListenerCreateWithDispatchQueue, "AUListenerCreateWithDispatchQueue", (void *)objc2_na_AUListenerCreateWithDispatchQueue))
 ///|
-int32_t AUListenerCreate(void *in_proc, void *in_user_data, void *in_run_loop, void *in_run_loop_mode, float in_notification_interval, void **out_listener);
+/* AUListenerCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUListenerCreate(void *in_proc, void *in_user_data, void *in_run_loop, void *in_run_loop_mode, float in_notification_interval, void **out_listener) { objc2_symbol_missing("AUListenerCreate"); }
+static void *objc2_wk_AUListenerCreate;
+#define AUListenerCreate ((int32_t (*)(void *in_proc, void *in_user_data, void *in_run_loop, void *in_run_loop_mode, float in_notification_interval, void **out_listener))objc2_weak_symbol(&objc2_wk_AUListenerCreate, "AUListenerCreate", (void *)objc2_na_AUListenerCreate))
 ///|
-int32_t AUParameterSet(void *in_sending_listener, void *in_sending_object, void *in_parameter, float in_value, int32_t in_buffer_offset_in_frames);
+/* AUListenerDispose: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUListenerDispose(void *in_listener) { objc2_symbol_missing("AUListenerDispose"); }
+static void *objc2_wk_AUListenerDispose;
+#define AUListenerDispose ((int32_t (*)(void *in_listener))objc2_weak_symbol(&objc2_wk_AUListenerDispose, "AUListenerDispose", (void *)objc2_na_AUListenerDispose))
 ///|
-int32_t AUEventListenerCreateWithDispatchQueue(void **out_listener, float in_notification_interval, float in_value_change_granularity, void *in_dispatch_queue, void *in_block);
+/* AUListenerAddParameter: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUListenerAddParameter(void *in_listener, void *in_object, void *in_parameter) { objc2_symbol_missing("AUListenerAddParameter"); }
+static void *objc2_wk_AUListenerAddParameter;
+#define AUListenerAddParameter ((int32_t (*)(void *in_listener, void *in_object, void *in_parameter))objc2_weak_symbol(&objc2_wk_AUListenerAddParameter, "AUListenerAddParameter", (void *)objc2_na_AUListenerAddParameter))
 ///|
-int32_t AUEventListenerCreate(void *in_proc, void *in_user_data, void *in_run_loop, void *in_run_loop_mode, float in_notification_interval, float in_value_change_granularity, void **out_listener);
+/* AUListenerRemoveParameter: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUListenerRemoveParameter(void *in_listener, void *in_object, void *in_parameter) { objc2_symbol_missing("AUListenerRemoveParameter"); }
+static void *objc2_wk_AUListenerRemoveParameter;
+#define AUListenerRemoveParameter ((int32_t (*)(void *in_listener, void *in_object, void *in_parameter))objc2_weak_symbol(&objc2_wk_AUListenerRemoveParameter, "AUListenerRemoveParameter", (void *)objc2_na_AUListenerRemoveParameter))
 ///|
-float AUParameterValueFromLinear(float in_linear_value, void *in_parameter);
+/* AUParameterSet: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUParameterSet(void *in_sending_listener, void *in_sending_object, void *in_parameter, float in_value, int32_t in_buffer_offset_in_frames) { objc2_symbol_missing("AUParameterSet"); }
+static void *objc2_wk_AUParameterSet;
+#define AUParameterSet ((int32_t (*)(void *in_sending_listener, void *in_sending_object, void *in_parameter, float in_value, int32_t in_buffer_offset_in_frames))objc2_weak_symbol(&objc2_wk_AUParameterSet, "AUParameterSet", (void *)objc2_na_AUParameterSet))
 ///|
-float AUParameterValueToLinear(float in_parameter_value, void *in_parameter);
+/* AUParameterListenerNotify: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUParameterListenerNotify(void *in_sending_listener, void *in_sending_object, void *in_parameter) { objc2_symbol_missing("AUParameterListenerNotify"); }
+static void *objc2_wk_AUParameterListenerNotify;
+#define AUParameterListenerNotify ((int32_t (*)(void *in_sending_listener, void *in_sending_object, void *in_parameter))objc2_weak_symbol(&objc2_wk_AUParameterListenerNotify, "AUParameterListenerNotify", (void *)objc2_na_AUParameterListenerNotify))
 ///|
-void *AUParameterFormatValue(double in_parameter_value, void *in_parameter, void *in_text_buffer, int32_t in_digits);
+/* AUEventListenerCreateWithDispatchQueue: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUEventListenerCreateWithDispatchQueue(void **out_listener, float in_notification_interval, float in_value_change_granularity, void *in_dispatch_queue, void *in_block) { objc2_symbol_missing("AUEventListenerCreateWithDispatchQueue"); }
+static void *objc2_wk_AUEventListenerCreateWithDispatchQueue;
+#define AUEventListenerCreateWithDispatchQueue ((int32_t (*)(void **out_listener, float in_notification_interval, float in_value_change_granularity, void *in_dispatch_queue, void *in_block))objc2_weak_symbol(&objc2_wk_AUEventListenerCreateWithDispatchQueue, "AUEventListenerCreateWithDispatchQueue", (void *)objc2_na_AUEventListenerCreateWithDispatchQueue))
 ///|
-int32_t ExtAudioFileOpenURL(void *in_url, void **out_ext_audio_file);
+/* AUEventListenerCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUEventListenerCreate(void *in_proc, void *in_user_data, void *in_run_loop, void *in_run_loop_mode, float in_notification_interval, float in_value_change_granularity, void **out_listener) { objc2_symbol_missing("AUEventListenerCreate"); }
+static void *objc2_wk_AUEventListenerCreate;
+#define AUEventListenerCreate ((int32_t (*)(void *in_proc, void *in_user_data, void *in_run_loop, void *in_run_loop_mode, float in_notification_interval, float in_value_change_granularity, void **out_listener))objc2_weak_symbol(&objc2_wk_AUEventListenerCreate, "AUEventListenerCreate", (void *)objc2_na_AUEventListenerCreate))
 ///|
-int32_t ExtAudioFileWrapAudioFileID(void *in_file_id, int32_t in_for_writing, void **out_ext_audio_file);
+/* AUEventListenerAddEventType: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUEventListenerAddEventType(void *in_listener, void *in_object, void *in_event) { objc2_symbol_missing("AUEventListenerAddEventType"); }
+static void *objc2_wk_AUEventListenerAddEventType;
+#define AUEventListenerAddEventType ((int32_t (*)(void *in_listener, void *in_object, void *in_event))objc2_weak_symbol(&objc2_wk_AUEventListenerAddEventType, "AUEventListenerAddEventType", (void *)objc2_na_AUEventListenerAddEventType))
 ///|
-int32_t ExtAudioFileCreateWithURL(void *in_url, int32_t in_file_type, void *in_stream_desc, void *in_channel_layout, int32_t in_flags, void **out_ext_audio_file);
+/* AUEventListenerRemoveEventType: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUEventListenerRemoveEventType(void *in_listener, void *in_object, void *in_event) { objc2_symbol_missing("AUEventListenerRemoveEventType"); }
+static void *objc2_wk_AUEventListenerRemoveEventType;
+#define AUEventListenerRemoveEventType ((int32_t (*)(void *in_listener, void *in_object, void *in_event))objc2_weak_symbol(&objc2_wk_AUEventListenerRemoveEventType, "AUEventListenerRemoveEventType", (void *)objc2_na_AUEventListenerRemoveEventType))
 ///|
-int32_t ExtAudioFileRead(void *in_ext_audio_file, void *io_number_frames, void *io_data);
+/* AUEventListenerNotify: not on every platform; resolved at run time. */
+static int32_t objc2_na_AUEventListenerNotify(void *in_sending_listener, void *in_sending_object, void *in_event) { objc2_symbol_missing("AUEventListenerNotify"); }
+static void *objc2_wk_AUEventListenerNotify;
+#define AUEventListenerNotify ((int32_t (*)(void *in_sending_listener, void *in_sending_object, void *in_event))objc2_weak_symbol(&objc2_wk_AUEventListenerNotify, "AUEventListenerNotify", (void *)objc2_na_AUEventListenerNotify))
 ///|
-int32_t ExtAudioFileTell(void *in_ext_audio_file, void *out_frame_offset);
+/* AUParameterValueFromLinear: not on every platform; resolved at run time. */
+static float objc2_na_AUParameterValueFromLinear(float in_linear_value, void *in_parameter) { objc2_symbol_missing("AUParameterValueFromLinear"); }
+static void *objc2_wk_AUParameterValueFromLinear;
+#define AUParameterValueFromLinear ((float (*)(float in_linear_value, void *in_parameter))objc2_weak_symbol(&objc2_wk_AUParameterValueFromLinear, "AUParameterValueFromLinear", (void *)objc2_na_AUParameterValueFromLinear))
 ///|
-int32_t ExtAudioFileGetPropertyInfo(void *in_ext_audio_file, int32_t in_property_id, void *out_size, void *out_writable);
+/* AUParameterValueToLinear: not on every platform; resolved at run time. */
+static float objc2_na_AUParameterValueToLinear(float in_parameter_value, void *in_parameter) { objc2_symbol_missing("AUParameterValueToLinear"); }
+static void *objc2_wk_AUParameterValueToLinear;
+#define AUParameterValueToLinear ((float (*)(float in_parameter_value, void *in_parameter))objc2_weak_symbol(&objc2_wk_AUParameterValueToLinear, "AUParameterValueToLinear", (void *)objc2_na_AUParameterValueToLinear))
 ///|
-int32_t ExtAudioFileGetProperty(void *in_ext_audio_file, int32_t in_property_id, void *io_property_data_size, void *out_property_data);
+/* AUParameterFormatValue: not on every platform; resolved at run time. */
+static void *objc2_na_AUParameterFormatValue(double in_parameter_value, void *in_parameter, void *in_text_buffer, int32_t in_digits) { objc2_symbol_missing("AUParameterFormatValue"); }
+static void *objc2_wk_AUParameterFormatValue;
+#define AUParameterFormatValue ((void * (*)(double in_parameter_value, void *in_parameter, void *in_text_buffer, int32_t in_digits))objc2_weak_symbol(&objc2_wk_AUParameterFormatValue, "AUParameterFormatValue", (void *)objc2_na_AUParameterFormatValue))
 ///|
-int32_t ExtAudioFileSetProperty(void *in_ext_audio_file, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data);
+/* CAShow: not on every platform; resolved at run time. */
+static void objc2_na_CAShow(void *in_object) { objc2_symbol_missing("CAShow"); }
+static void *objc2_wk_CAShow;
+#define CAShow ((void (*)(void *in_object))objc2_weak_symbol(&objc2_wk_CAShow, "CAShow", (void *)objc2_na_CAShow))
 ///|
-int32_t NewMusicPlayer(void **out_player);
+/* CAShowFile: not on every platform; resolved at run time. */
+static void objc2_na_CAShowFile(void *in_object, void *in_file) { objc2_symbol_missing("CAShowFile"); }
+static void *objc2_wk_CAShowFile;
+#define CAShowFile ((void (*)(void *in_object, void *in_file))objc2_weak_symbol(&objc2_wk_CAShowFile, "CAShowFile", (void *)objc2_na_CAShowFile))
 ///|
-int32_t MusicPlayerGetSequence(void *in_player, void **out_sequence);
+/* ExtAudioFileOpenURL: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileOpenURL(void *in_url, void **out_ext_audio_file) { objc2_symbol_missing("ExtAudioFileOpenURL"); }
+static void *objc2_wk_ExtAudioFileOpenURL;
+#define ExtAudioFileOpenURL ((int32_t (*)(void *in_url, void **out_ext_audio_file))objc2_weak_symbol(&objc2_wk_ExtAudioFileOpenURL, "ExtAudioFileOpenURL", (void *)objc2_na_ExtAudioFileOpenURL))
 ///|
-int32_t MusicPlayerGetTime(void *in_player, void *out_time);
+/* ExtAudioFileWrapAudioFileID: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileWrapAudioFileID(void *in_file_id, int32_t in_for_writing, void **out_ext_audio_file) { objc2_symbol_missing("ExtAudioFileWrapAudioFileID"); }
+static void *objc2_wk_ExtAudioFileWrapAudioFileID;
+#define ExtAudioFileWrapAudioFileID ((int32_t (*)(void *in_file_id, int32_t in_for_writing, void **out_ext_audio_file))objc2_weak_symbol(&objc2_wk_ExtAudioFileWrapAudioFileID, "ExtAudioFileWrapAudioFileID", (void *)objc2_na_ExtAudioFileWrapAudioFileID))
 ///|
-int32_t MusicPlayerGetHostTimeForBeats(void *in_player, double in_beats, void *out_host_time);
+/* ExtAudioFileCreateWithURL: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileCreateWithURL(void *in_url, int32_t in_file_type, void *in_stream_desc, void *in_channel_layout, int32_t in_flags, void **out_ext_audio_file) { objc2_symbol_missing("ExtAudioFileCreateWithURL"); }
+static void *objc2_wk_ExtAudioFileCreateWithURL;
+#define ExtAudioFileCreateWithURL ((int32_t (*)(void *in_url, int32_t in_file_type, void *in_stream_desc, void *in_channel_layout, int32_t in_flags, void **out_ext_audio_file))objc2_weak_symbol(&objc2_wk_ExtAudioFileCreateWithURL, "ExtAudioFileCreateWithURL", (void *)objc2_na_ExtAudioFileCreateWithURL))
 ///|
-int32_t MusicPlayerGetBeatsForHostTime(void *in_player, int64_t in_host_time, void *out_beats);
+/* ExtAudioFileDispose: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileDispose(void *in_ext_audio_file) { objc2_symbol_missing("ExtAudioFileDispose"); }
+static void *objc2_wk_ExtAudioFileDispose;
+#define ExtAudioFileDispose ((int32_t (*)(void *in_ext_audio_file))objc2_weak_symbol(&objc2_wk_ExtAudioFileDispose, "ExtAudioFileDispose", (void *)objc2_na_ExtAudioFileDispose))
 ///|
-int32_t MusicPlayerIsPlaying(void *in_player, void *out_is_playing);
+/* ExtAudioFileRead: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileRead(void *in_ext_audio_file, void *io_number_frames, void *io_data) { objc2_symbol_missing("ExtAudioFileRead"); }
+static void *objc2_wk_ExtAudioFileRead;
+#define ExtAudioFileRead ((int32_t (*)(void *in_ext_audio_file, void *io_number_frames, void *io_data))objc2_weak_symbol(&objc2_wk_ExtAudioFileRead, "ExtAudioFileRead", (void *)objc2_na_ExtAudioFileRead))
 ///|
-int32_t MusicPlayerGetPlayRateScalar(void *in_player, void *out_scale_rate);
+/* ExtAudioFileWrite: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileWrite(void *in_ext_audio_file, int32_t in_number_frames, void *io_data) { objc2_symbol_missing("ExtAudioFileWrite"); }
+static void *objc2_wk_ExtAudioFileWrite;
+#define ExtAudioFileWrite ((int32_t (*)(void *in_ext_audio_file, int32_t in_number_frames, void *io_data))objc2_weak_symbol(&objc2_wk_ExtAudioFileWrite, "ExtAudioFileWrite", (void *)objc2_na_ExtAudioFileWrite))
 ///|
-int32_t NewMusicSequence(void **out_sequence);
+/* ExtAudioFileWriteAsync: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileWriteAsync(void *in_ext_audio_file, int32_t in_number_frames, void *io_data) { objc2_symbol_missing("ExtAudioFileWriteAsync"); }
+static void *objc2_wk_ExtAudioFileWriteAsync;
+#define ExtAudioFileWriteAsync ((int32_t (*)(void *in_ext_audio_file, int32_t in_number_frames, void *io_data))objc2_weak_symbol(&objc2_wk_ExtAudioFileWriteAsync, "ExtAudioFileWriteAsync", (void *)objc2_na_ExtAudioFileWriteAsync))
 ///|
-int32_t MusicSequenceNewTrack(void *in_sequence, void **out_track);
+/* ExtAudioFileSeek: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileSeek(void *in_ext_audio_file, int64_t in_frame_offset) { objc2_symbol_missing("ExtAudioFileSeek"); }
+static void *objc2_wk_ExtAudioFileSeek;
+#define ExtAudioFileSeek ((int32_t (*)(void *in_ext_audio_file, int64_t in_frame_offset))objc2_weak_symbol(&objc2_wk_ExtAudioFileSeek, "ExtAudioFileSeek", (void *)objc2_na_ExtAudioFileSeek))
 ///|
-int32_t MusicSequenceGetTrackCount(void *in_sequence, void *out_number_of_tracks);
+/* ExtAudioFileTell: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileTell(void *in_ext_audio_file, void *out_frame_offset) { objc2_symbol_missing("ExtAudioFileTell"); }
+static void *objc2_wk_ExtAudioFileTell;
+#define ExtAudioFileTell ((int32_t (*)(void *in_ext_audio_file, void *out_frame_offset))objc2_weak_symbol(&objc2_wk_ExtAudioFileTell, "ExtAudioFileTell", (void *)objc2_na_ExtAudioFileTell))
 ///|
-int32_t MusicSequenceGetIndTrack(void *in_sequence, int32_t in_track_index, void **out_track);
+/* ExtAudioFileGetPropertyInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileGetPropertyInfo(void *in_ext_audio_file, int32_t in_property_id, void *out_size, void *out_writable) { objc2_symbol_missing("ExtAudioFileGetPropertyInfo"); }
+static void *objc2_wk_ExtAudioFileGetPropertyInfo;
+#define ExtAudioFileGetPropertyInfo ((int32_t (*)(void *in_ext_audio_file, int32_t in_property_id, void *out_size, void *out_writable))objc2_weak_symbol(&objc2_wk_ExtAudioFileGetPropertyInfo, "ExtAudioFileGetPropertyInfo", (void *)objc2_na_ExtAudioFileGetPropertyInfo))
 ///|
-int32_t MusicSequenceGetTrackIndex(void *in_sequence, void *in_track, void *out_track_index);
+/* ExtAudioFileGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileGetProperty(void *in_ext_audio_file, int32_t in_property_id, void *io_property_data_size, void *out_property_data) { objc2_symbol_missing("ExtAudioFileGetProperty"); }
+static void *objc2_wk_ExtAudioFileGetProperty;
+#define ExtAudioFileGetProperty ((int32_t (*)(void *in_ext_audio_file, int32_t in_property_id, void *io_property_data_size, void *out_property_data))objc2_weak_symbol(&objc2_wk_ExtAudioFileGetProperty, "ExtAudioFileGetProperty", (void *)objc2_na_ExtAudioFileGetProperty))
 ///|
-int32_t MusicSequenceGetTempoTrack(void *in_sequence, void **out_track);
+/* ExtAudioFileSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_ExtAudioFileSetProperty(void *in_ext_audio_file, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data) { objc2_symbol_missing("ExtAudioFileSetProperty"); }
+static void *objc2_wk_ExtAudioFileSetProperty;
+#define ExtAudioFileSetProperty ((int32_t (*)(void *in_ext_audio_file, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data))objc2_weak_symbol(&objc2_wk_ExtAudioFileSetProperty, "ExtAudioFileSetProperty", (void *)objc2_na_ExtAudioFileSetProperty))
 ///|
-int32_t MusicSequenceGetAUGraph(void *in_sequence, void **out_graph);
+/* NewMusicPlayer: not on every platform; resolved at run time. */
+static int32_t objc2_na_NewMusicPlayer(void **out_player) { objc2_symbol_missing("NewMusicPlayer"); }
+static void *objc2_wk_NewMusicPlayer;
+#define NewMusicPlayer ((int32_t (*)(void **out_player))objc2_weak_symbol(&objc2_wk_NewMusicPlayer, "NewMusicPlayer", (void *)objc2_na_NewMusicPlayer))
 ///|
-int32_t MusicSequenceGetSequenceType(void *in_sequence, void *out_type);
+/* DisposeMusicPlayer: not on every platform; resolved at run time. */
+static int32_t objc2_na_DisposeMusicPlayer(void *in_player) { objc2_symbol_missing("DisposeMusicPlayer"); }
+static void *objc2_wk_DisposeMusicPlayer;
+#define DisposeMusicPlayer ((int32_t (*)(void *in_player))objc2_weak_symbol(&objc2_wk_DisposeMusicPlayer, "DisposeMusicPlayer", (void *)objc2_na_DisposeMusicPlayer))
 ///|
-int32_t MusicSequenceFileCreateData(void *in_sequence, int32_t in_file_type, int32_t in_flags, int32_t in_resolution, void **out_data);
+/* MusicPlayerSetSequence: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerSetSequence(void *in_player, void *in_sequence) { objc2_symbol_missing("MusicPlayerSetSequence"); }
+static void *objc2_wk_MusicPlayerSetSequence;
+#define MusicPlayerSetSequence ((int32_t (*)(void *in_player, void *in_sequence))objc2_weak_symbol(&objc2_wk_MusicPlayerSetSequence, "MusicPlayerSetSequence", (void *)objc2_na_MusicPlayerSetSequence))
 ///|
-int32_t MusicSequenceGetSecondsForBeats(void *in_sequence, double in_beats, void *out_seconds);
+/* MusicPlayerGetSequence: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerGetSequence(void *in_player, void **out_sequence) { objc2_symbol_missing("MusicPlayerGetSequence"); }
+static void *objc2_wk_MusicPlayerGetSequence;
+#define MusicPlayerGetSequence ((int32_t (*)(void *in_player, void **out_sequence))objc2_weak_symbol(&objc2_wk_MusicPlayerGetSequence, "MusicPlayerGetSequence", (void *)objc2_na_MusicPlayerGetSequence))
 ///|
-int32_t MusicSequenceGetBeatsForSeconds(void *in_sequence, double in_seconds, void *out_beats);
+/* MusicPlayerSetTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerSetTime(void *in_player, double in_time) { objc2_symbol_missing("MusicPlayerSetTime"); }
+static void *objc2_wk_MusicPlayerSetTime;
+#define MusicPlayerSetTime ((int32_t (*)(void *in_player, double in_time))objc2_weak_symbol(&objc2_wk_MusicPlayerSetTime, "MusicPlayerSetTime", (void *)objc2_na_MusicPlayerSetTime))
 ///|
-int32_t MusicSequenceSetUserCallback(void *in_sequence, void *in_callback, void *in_client_data);
+/* MusicPlayerGetTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerGetTime(void *in_player, void *out_time) { objc2_symbol_missing("MusicPlayerGetTime"); }
+static void *objc2_wk_MusicPlayerGetTime;
+#define MusicPlayerGetTime ((int32_t (*)(void *in_player, void *out_time))objc2_weak_symbol(&objc2_wk_MusicPlayerGetTime, "MusicPlayerGetTime", (void *)objc2_na_MusicPlayerGetTime))
 ///|
-int32_t MusicSequenceBeatsToBarBeatTime(void *in_sequence, double in_beats, int32_t in_subbeat_divisor, void *out_bar_beat_time);
+/* MusicPlayerGetHostTimeForBeats: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerGetHostTimeForBeats(void *in_player, double in_beats, void *out_host_time) { objc2_symbol_missing("MusicPlayerGetHostTimeForBeats"); }
+static void *objc2_wk_MusicPlayerGetHostTimeForBeats;
+#define MusicPlayerGetHostTimeForBeats ((int32_t (*)(void *in_player, double in_beats, void *out_host_time))objc2_weak_symbol(&objc2_wk_MusicPlayerGetHostTimeForBeats, "MusicPlayerGetHostTimeForBeats", (void *)objc2_na_MusicPlayerGetHostTimeForBeats))
 ///|
-int32_t MusicSequenceBarBeatTimeToBeats(void *in_sequence, void *in_bar_beat_time, void *out_beats);
+/* MusicPlayerGetBeatsForHostTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerGetBeatsForHostTime(void *in_player, int64_t in_host_time, void *out_beats) { objc2_symbol_missing("MusicPlayerGetBeatsForHostTime"); }
+static void *objc2_wk_MusicPlayerGetBeatsForHostTime;
+#define MusicPlayerGetBeatsForHostTime ((int32_t (*)(void *in_player, int64_t in_host_time, void *out_beats))objc2_weak_symbol(&objc2_wk_MusicPlayerGetBeatsForHostTime, "MusicPlayerGetBeatsForHostTime", (void *)objc2_na_MusicPlayerGetBeatsForHostTime))
 ///|
-int32_t MusicTrackGetSequence(void *in_track, void **out_sequence);
+/* MusicPlayerPreroll: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerPreroll(void *in_player) { objc2_symbol_missing("MusicPlayerPreroll"); }
+static void *objc2_wk_MusicPlayerPreroll;
+#define MusicPlayerPreroll ((int32_t (*)(void *in_player))objc2_weak_symbol(&objc2_wk_MusicPlayerPreroll, "MusicPlayerPreroll", (void *)objc2_na_MusicPlayerPreroll))
 ///|
-int32_t MusicTrackGetDestNode(void *in_track, void *out_node);
+/* MusicPlayerStart: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerStart(void *in_player) { objc2_symbol_missing("MusicPlayerStart"); }
+static void *objc2_wk_MusicPlayerStart;
+#define MusicPlayerStart ((int32_t (*)(void *in_player))objc2_weak_symbol(&objc2_wk_MusicPlayerStart, "MusicPlayerStart", (void *)objc2_na_MusicPlayerStart))
 ///|
-int32_t MusicTrackGetDestMIDIEndpoint(void *in_track, void *out_endpoint);
+/* MusicPlayerStop: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerStop(void *in_player) { objc2_symbol_missing("MusicPlayerStop"); }
+static void *objc2_wk_MusicPlayerStop;
+#define MusicPlayerStop ((int32_t (*)(void *in_player))objc2_weak_symbol(&objc2_wk_MusicPlayerStop, "MusicPlayerStop", (void *)objc2_na_MusicPlayerStop))
 ///|
-int32_t MusicTrackSetProperty(void *in_track, int32_t in_property_id, void *in_data, int32_t in_length);
+/* MusicPlayerIsPlaying: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerIsPlaying(void *in_player, void *out_is_playing) { objc2_symbol_missing("MusicPlayerIsPlaying"); }
+static void *objc2_wk_MusicPlayerIsPlaying;
+#define MusicPlayerIsPlaying ((int32_t (*)(void *in_player, void *out_is_playing))objc2_weak_symbol(&objc2_wk_MusicPlayerIsPlaying, "MusicPlayerIsPlaying", (void *)objc2_na_MusicPlayerIsPlaying))
 ///|
-int32_t MusicTrackGetProperty(void *in_track, int32_t in_property_id, void *out_data, void *io_length);
+/* MusicPlayerSetPlayRateScalar: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerSetPlayRateScalar(void *in_player, double in_scale_rate) { objc2_symbol_missing("MusicPlayerSetPlayRateScalar"); }
+static void *objc2_wk_MusicPlayerSetPlayRateScalar;
+#define MusicPlayerSetPlayRateScalar ((int32_t (*)(void *in_player, double in_scale_rate))objc2_weak_symbol(&objc2_wk_MusicPlayerSetPlayRateScalar, "MusicPlayerSetPlayRateScalar", (void *)objc2_na_MusicPlayerSetPlayRateScalar))
 ///|
-int32_t MusicTrackNewMIDINoteEvent(void *in_track, double in_time_stamp, void *in_message);
+/* MusicPlayerGetPlayRateScalar: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicPlayerGetPlayRateScalar(void *in_player, void *out_scale_rate) { objc2_symbol_missing("MusicPlayerGetPlayRateScalar"); }
+static void *objc2_wk_MusicPlayerGetPlayRateScalar;
+#define MusicPlayerGetPlayRateScalar ((int32_t (*)(void *in_player, void *out_scale_rate))objc2_weak_symbol(&objc2_wk_MusicPlayerGetPlayRateScalar, "MusicPlayerGetPlayRateScalar", (void *)objc2_na_MusicPlayerGetPlayRateScalar))
 ///|
-int32_t MusicTrackNewMIDIChannelEvent(void *in_track, double in_time_stamp, void *in_message);
+/* NewMusicSequence: not on every platform; resolved at run time. */
+static int32_t objc2_na_NewMusicSequence(void **out_sequence) { objc2_symbol_missing("NewMusicSequence"); }
+static void *objc2_wk_NewMusicSequence;
+#define NewMusicSequence ((int32_t (*)(void **out_sequence))objc2_weak_symbol(&objc2_wk_NewMusicSequence, "NewMusicSequence", (void *)objc2_na_NewMusicSequence))
 ///|
-int32_t MusicTrackNewMIDIRawDataEvent(void *in_track, double in_time_stamp, void *in_raw_data);
+/* DisposeMusicSequence: not on every platform; resolved at run time. */
+static int32_t objc2_na_DisposeMusicSequence(void *in_sequence) { objc2_symbol_missing("DisposeMusicSequence"); }
+static void *objc2_wk_DisposeMusicSequence;
+#define DisposeMusicSequence ((int32_t (*)(void *in_sequence))objc2_weak_symbol(&objc2_wk_DisposeMusicSequence, "DisposeMusicSequence", (void *)objc2_na_DisposeMusicSequence))
 ///|
-int32_t MusicTrackNewExtendedNoteEvent(void *in_track, double in_time_stamp, void *in_info);
+/* MusicSequenceNewTrack: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceNewTrack(void *in_sequence, void **out_track) { objc2_symbol_missing("MusicSequenceNewTrack"); }
+static void *objc2_wk_MusicSequenceNewTrack;
+#define MusicSequenceNewTrack ((int32_t (*)(void *in_sequence, void **out_track))objc2_weak_symbol(&objc2_wk_MusicSequenceNewTrack, "MusicSequenceNewTrack", (void *)objc2_na_MusicSequenceNewTrack))
 ///|
-int32_t MusicTrackNewParameterEvent(void *in_track, double in_time_stamp, void *in_info);
+/* MusicSequenceDisposeTrack: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceDisposeTrack(void *in_sequence, void *in_track) { objc2_symbol_missing("MusicSequenceDisposeTrack"); }
+static void *objc2_wk_MusicSequenceDisposeTrack;
+#define MusicSequenceDisposeTrack ((int32_t (*)(void *in_sequence, void *in_track))objc2_weak_symbol(&objc2_wk_MusicSequenceDisposeTrack, "MusicSequenceDisposeTrack", (void *)objc2_na_MusicSequenceDisposeTrack))
 ///|
-int32_t MusicTrackNewMetaEvent(void *in_track, double in_time_stamp, void *in_meta_event);
+/* MusicSequenceGetTrackCount: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceGetTrackCount(void *in_sequence, void *out_number_of_tracks) { objc2_symbol_missing("MusicSequenceGetTrackCount"); }
+static void *objc2_wk_MusicSequenceGetTrackCount;
+#define MusicSequenceGetTrackCount ((int32_t (*)(void *in_sequence, void *out_number_of_tracks))objc2_weak_symbol(&objc2_wk_MusicSequenceGetTrackCount, "MusicSequenceGetTrackCount", (void *)objc2_na_MusicSequenceGetTrackCount))
 ///|
-int32_t MusicTrackNewUserEvent(void *in_track, double in_time_stamp, void *in_user_data);
+/* MusicSequenceGetIndTrack: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceGetIndTrack(void *in_sequence, int32_t in_track_index, void **out_track) { objc2_symbol_missing("MusicSequenceGetIndTrack"); }
+static void *objc2_wk_MusicSequenceGetIndTrack;
+#define MusicSequenceGetIndTrack ((int32_t (*)(void *in_sequence, int32_t in_track_index, void **out_track))objc2_weak_symbol(&objc2_wk_MusicSequenceGetIndTrack, "MusicSequenceGetIndTrack", (void *)objc2_na_MusicSequenceGetIndTrack))
 ///|
-int32_t NewMusicEventIterator(void *in_track, void **out_iterator);
+/* MusicSequenceGetTrackIndex: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceGetTrackIndex(void *in_sequence, void *in_track, void *out_track_index) { objc2_symbol_missing("MusicSequenceGetTrackIndex"); }
+static void *objc2_wk_MusicSequenceGetTrackIndex;
+#define MusicSequenceGetTrackIndex ((int32_t (*)(void *in_sequence, void *in_track, void *out_track_index))objc2_weak_symbol(&objc2_wk_MusicSequenceGetTrackIndex, "MusicSequenceGetTrackIndex", (void *)objc2_na_MusicSequenceGetTrackIndex))
 ///|
-int32_t MusicEventIteratorGetEventInfo(void *in_iterator, void *out_time_stamp, void *out_event_type, void *out_event_data, void *out_event_data_size);
+/* MusicSequenceGetTempoTrack: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceGetTempoTrack(void *in_sequence, void **out_track) { objc2_symbol_missing("MusicSequenceGetTempoTrack"); }
+static void *objc2_wk_MusicSequenceGetTempoTrack;
+#define MusicSequenceGetTempoTrack ((int32_t (*)(void *in_sequence, void **out_track))objc2_weak_symbol(&objc2_wk_MusicSequenceGetTempoTrack, "MusicSequenceGetTempoTrack", (void *)objc2_na_MusicSequenceGetTempoTrack))
 ///|
-int32_t MusicEventIteratorSetEventInfo(void *in_iterator, int32_t in_event_type, void *in_event_data);
+/* MusicSequenceSetAUGraph: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceSetAUGraph(void *in_sequence, void *in_graph) { objc2_symbol_missing("MusicSequenceSetAUGraph"); }
+static void *objc2_wk_MusicSequenceSetAUGraph;
+#define MusicSequenceSetAUGraph ((int32_t (*)(void *in_sequence, void *in_graph))objc2_weak_symbol(&objc2_wk_MusicSequenceSetAUGraph, "MusicSequenceSetAUGraph", (void *)objc2_na_MusicSequenceSetAUGraph))
 ///|
-int32_t MusicEventIteratorHasPreviousEvent(void *in_iterator, void *out_has_prev_event);
+/* MusicSequenceGetAUGraph: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceGetAUGraph(void *in_sequence, void **out_graph) { objc2_symbol_missing("MusicSequenceGetAUGraph"); }
+static void *objc2_wk_MusicSequenceGetAUGraph;
+#define MusicSequenceGetAUGraph ((int32_t (*)(void *in_sequence, void **out_graph))objc2_weak_symbol(&objc2_wk_MusicSequenceGetAUGraph, "MusicSequenceGetAUGraph", (void *)objc2_na_MusicSequenceGetAUGraph))
 ///|
-int32_t MusicEventIteratorHasNextEvent(void *in_iterator, void *out_has_next_event);
+/* MusicSequenceSetMIDIEndpoint: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceSetMIDIEndpoint(void *in_sequence, int32_t in_endpoint) { objc2_symbol_missing("MusicSequenceSetMIDIEndpoint"); }
+static void *objc2_wk_MusicSequenceSetMIDIEndpoint;
+#define MusicSequenceSetMIDIEndpoint ((int32_t (*)(void *in_sequence, int32_t in_endpoint))objc2_weak_symbol(&objc2_wk_MusicSequenceSetMIDIEndpoint, "MusicSequenceSetMIDIEndpoint", (void *)objc2_na_MusicSequenceSetMIDIEndpoint))
 ///|
-int32_t MusicEventIteratorHasCurrentEvent(void *in_iterator, void *out_has_cur_event);
+/* MusicSequenceSetSequenceType: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceSetSequenceType(void *in_sequence, int32_t in_type) { objc2_symbol_missing("MusicSequenceSetSequenceType"); }
+static void *objc2_wk_MusicSequenceSetSequenceType;
+#define MusicSequenceSetSequenceType ((int32_t (*)(void *in_sequence, int32_t in_type))objc2_weak_symbol(&objc2_wk_MusicSequenceSetSequenceType, "MusicSequenceSetSequenceType", (void *)objc2_na_MusicSequenceSetSequenceType))
+///|
+/* MusicSequenceGetSequenceType: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceGetSequenceType(void *in_sequence, void *out_type) { objc2_symbol_missing("MusicSequenceGetSequenceType"); }
+static void *objc2_wk_MusicSequenceGetSequenceType;
+#define MusicSequenceGetSequenceType ((int32_t (*)(void *in_sequence, void *out_type))objc2_weak_symbol(&objc2_wk_MusicSequenceGetSequenceType, "MusicSequenceGetSequenceType", (void *)objc2_na_MusicSequenceGetSequenceType))
+///|
+/* MusicSequenceFileLoad: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceFileLoad(void *in_sequence, void *in_file_ref, int32_t in_file_type_hint, int32_t in_flags) { objc2_symbol_missing("MusicSequenceFileLoad"); }
+static void *objc2_wk_MusicSequenceFileLoad;
+#define MusicSequenceFileLoad ((int32_t (*)(void *in_sequence, void *in_file_ref, int32_t in_file_type_hint, int32_t in_flags))objc2_weak_symbol(&objc2_wk_MusicSequenceFileLoad, "MusicSequenceFileLoad", (void *)objc2_na_MusicSequenceFileLoad))
+///|
+/* MusicSequenceFileLoadData: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceFileLoadData(void *in_sequence, void *in_data, int32_t in_file_type_hint, int32_t in_flags) { objc2_symbol_missing("MusicSequenceFileLoadData"); }
+static void *objc2_wk_MusicSequenceFileLoadData;
+#define MusicSequenceFileLoadData ((int32_t (*)(void *in_sequence, void *in_data, int32_t in_file_type_hint, int32_t in_flags))objc2_weak_symbol(&objc2_wk_MusicSequenceFileLoadData, "MusicSequenceFileLoadData", (void *)objc2_na_MusicSequenceFileLoadData))
+///|
+/* MusicSequenceFileCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceFileCreate(void *in_sequence, void *in_file_ref, int32_t in_file_type, int32_t in_flags, int32_t in_resolution) { objc2_symbol_missing("MusicSequenceFileCreate"); }
+static void *objc2_wk_MusicSequenceFileCreate;
+#define MusicSequenceFileCreate ((int32_t (*)(void *in_sequence, void *in_file_ref, int32_t in_file_type, int32_t in_flags, int32_t in_resolution))objc2_weak_symbol(&objc2_wk_MusicSequenceFileCreate, "MusicSequenceFileCreate", (void *)objc2_na_MusicSequenceFileCreate))
+///|
+/* MusicSequenceFileCreateData: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceFileCreateData(void *in_sequence, int32_t in_file_type, int32_t in_flags, int32_t in_resolution, void **out_data) { objc2_symbol_missing("MusicSequenceFileCreateData"); }
+static void *objc2_wk_MusicSequenceFileCreateData;
+#define MusicSequenceFileCreateData ((int32_t (*)(void *in_sequence, int32_t in_file_type, int32_t in_flags, int32_t in_resolution, void **out_data))objc2_weak_symbol(&objc2_wk_MusicSequenceFileCreateData, "MusicSequenceFileCreateData", (void *)objc2_na_MusicSequenceFileCreateData))
+///|
+/* MusicSequenceReverse: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceReverse(void *in_sequence) { objc2_symbol_missing("MusicSequenceReverse"); }
+static void *objc2_wk_MusicSequenceReverse;
+#define MusicSequenceReverse ((int32_t (*)(void *in_sequence))objc2_weak_symbol(&objc2_wk_MusicSequenceReverse, "MusicSequenceReverse", (void *)objc2_na_MusicSequenceReverse))
+///|
+/* MusicSequenceGetSecondsForBeats: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceGetSecondsForBeats(void *in_sequence, double in_beats, void *out_seconds) { objc2_symbol_missing("MusicSequenceGetSecondsForBeats"); }
+static void *objc2_wk_MusicSequenceGetSecondsForBeats;
+#define MusicSequenceGetSecondsForBeats ((int32_t (*)(void *in_sequence, double in_beats, void *out_seconds))objc2_weak_symbol(&objc2_wk_MusicSequenceGetSecondsForBeats, "MusicSequenceGetSecondsForBeats", (void *)objc2_na_MusicSequenceGetSecondsForBeats))
+///|
+/* MusicSequenceGetBeatsForSeconds: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceGetBeatsForSeconds(void *in_sequence, double in_seconds, void *out_beats) { objc2_symbol_missing("MusicSequenceGetBeatsForSeconds"); }
+static void *objc2_wk_MusicSequenceGetBeatsForSeconds;
+#define MusicSequenceGetBeatsForSeconds ((int32_t (*)(void *in_sequence, double in_seconds, void *out_beats))objc2_weak_symbol(&objc2_wk_MusicSequenceGetBeatsForSeconds, "MusicSequenceGetBeatsForSeconds", (void *)objc2_na_MusicSequenceGetBeatsForSeconds))
+///|
+/* MusicSequenceSetUserCallback: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceSetUserCallback(void *in_sequence, void *in_callback, void *in_client_data) { objc2_symbol_missing("MusicSequenceSetUserCallback"); }
+static void *objc2_wk_MusicSequenceSetUserCallback;
+#define MusicSequenceSetUserCallback ((int32_t (*)(void *in_sequence, void *in_callback, void *in_client_data))objc2_weak_symbol(&objc2_wk_MusicSequenceSetUserCallback, "MusicSequenceSetUserCallback", (void *)objc2_na_MusicSequenceSetUserCallback))
+///|
+/* MusicSequenceBeatsToBarBeatTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceBeatsToBarBeatTime(void *in_sequence, double in_beats, int32_t in_subbeat_divisor, void *out_bar_beat_time) { objc2_symbol_missing("MusicSequenceBeatsToBarBeatTime"); }
+static void *objc2_wk_MusicSequenceBeatsToBarBeatTime;
+#define MusicSequenceBeatsToBarBeatTime ((int32_t (*)(void *in_sequence, double in_beats, int32_t in_subbeat_divisor, void *out_bar_beat_time))objc2_weak_symbol(&objc2_wk_MusicSequenceBeatsToBarBeatTime, "MusicSequenceBeatsToBarBeatTime", (void *)objc2_na_MusicSequenceBeatsToBarBeatTime))
+///|
+/* MusicSequenceBarBeatTimeToBeats: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicSequenceBarBeatTimeToBeats(void *in_sequence, void *in_bar_beat_time, void *out_beats) { objc2_symbol_missing("MusicSequenceBarBeatTimeToBeats"); }
+static void *objc2_wk_MusicSequenceBarBeatTimeToBeats;
+#define MusicSequenceBarBeatTimeToBeats ((int32_t (*)(void *in_sequence, void *in_bar_beat_time, void *out_beats))objc2_weak_symbol(&objc2_wk_MusicSequenceBarBeatTimeToBeats, "MusicSequenceBarBeatTimeToBeats", (void *)objc2_na_MusicSequenceBarBeatTimeToBeats))
+///|
+/* MusicSequenceGetInfoDictionary: not on every platform; resolved at run time. */
+static void *objc2_na_MusicSequenceGetInfoDictionary(void *in_sequence) { objc2_symbol_missing("MusicSequenceGetInfoDictionary"); }
+static void *objc2_wk_MusicSequenceGetInfoDictionary;
+#define MusicSequenceGetInfoDictionary ((void * (*)(void *in_sequence))objc2_weak_symbol(&objc2_wk_MusicSequenceGetInfoDictionary, "MusicSequenceGetInfoDictionary", (void *)objc2_na_MusicSequenceGetInfoDictionary))
+///|
+/* MusicTrackGetSequence: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackGetSequence(void *in_track, void **out_sequence) { objc2_symbol_missing("MusicTrackGetSequence"); }
+static void *objc2_wk_MusicTrackGetSequence;
+#define MusicTrackGetSequence ((int32_t (*)(void *in_track, void **out_sequence))objc2_weak_symbol(&objc2_wk_MusicTrackGetSequence, "MusicTrackGetSequence", (void *)objc2_na_MusicTrackGetSequence))
+///|
+/* MusicTrackSetDestNode: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackSetDestNode(void *in_track, int32_t in_node) { objc2_symbol_missing("MusicTrackSetDestNode"); }
+static void *objc2_wk_MusicTrackSetDestNode;
+#define MusicTrackSetDestNode ((int32_t (*)(void *in_track, int32_t in_node))objc2_weak_symbol(&objc2_wk_MusicTrackSetDestNode, "MusicTrackSetDestNode", (void *)objc2_na_MusicTrackSetDestNode))
+///|
+/* MusicTrackSetDestMIDIEndpoint: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackSetDestMIDIEndpoint(void *in_track, int32_t in_endpoint) { objc2_symbol_missing("MusicTrackSetDestMIDIEndpoint"); }
+static void *objc2_wk_MusicTrackSetDestMIDIEndpoint;
+#define MusicTrackSetDestMIDIEndpoint ((int32_t (*)(void *in_track, int32_t in_endpoint))objc2_weak_symbol(&objc2_wk_MusicTrackSetDestMIDIEndpoint, "MusicTrackSetDestMIDIEndpoint", (void *)objc2_na_MusicTrackSetDestMIDIEndpoint))
+///|
+/* MusicTrackGetDestNode: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackGetDestNode(void *in_track, void *out_node) { objc2_symbol_missing("MusicTrackGetDestNode"); }
+static void *objc2_wk_MusicTrackGetDestNode;
+#define MusicTrackGetDestNode ((int32_t (*)(void *in_track, void *out_node))objc2_weak_symbol(&objc2_wk_MusicTrackGetDestNode, "MusicTrackGetDestNode", (void *)objc2_na_MusicTrackGetDestNode))
+///|
+/* MusicTrackGetDestMIDIEndpoint: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackGetDestMIDIEndpoint(void *in_track, void *out_endpoint) { objc2_symbol_missing("MusicTrackGetDestMIDIEndpoint"); }
+static void *objc2_wk_MusicTrackGetDestMIDIEndpoint;
+#define MusicTrackGetDestMIDIEndpoint ((int32_t (*)(void *in_track, void *out_endpoint))objc2_weak_symbol(&objc2_wk_MusicTrackGetDestMIDIEndpoint, "MusicTrackGetDestMIDIEndpoint", (void *)objc2_na_MusicTrackGetDestMIDIEndpoint))
+///|
+/* MusicTrackSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackSetProperty(void *in_track, int32_t in_property_id, void *in_data, int32_t in_length) { objc2_symbol_missing("MusicTrackSetProperty"); }
+static void *objc2_wk_MusicTrackSetProperty;
+#define MusicTrackSetProperty ((int32_t (*)(void *in_track, int32_t in_property_id, void *in_data, int32_t in_length))objc2_weak_symbol(&objc2_wk_MusicTrackSetProperty, "MusicTrackSetProperty", (void *)objc2_na_MusicTrackSetProperty))
+///|
+/* MusicTrackGetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackGetProperty(void *in_track, int32_t in_property_id, void *out_data, void *io_length) { objc2_symbol_missing("MusicTrackGetProperty"); }
+static void *objc2_wk_MusicTrackGetProperty;
+#define MusicTrackGetProperty ((int32_t (*)(void *in_track, int32_t in_property_id, void *out_data, void *io_length))objc2_weak_symbol(&objc2_wk_MusicTrackGetProperty, "MusicTrackGetProperty", (void *)objc2_na_MusicTrackGetProperty))
+///|
+/* MusicTrackMoveEvents: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackMoveEvents(void *in_track, double in_start_time, double in_end_time, double in_move_time) { objc2_symbol_missing("MusicTrackMoveEvents"); }
+static void *objc2_wk_MusicTrackMoveEvents;
+#define MusicTrackMoveEvents ((int32_t (*)(void *in_track, double in_start_time, double in_end_time, double in_move_time))objc2_weak_symbol(&objc2_wk_MusicTrackMoveEvents, "MusicTrackMoveEvents", (void *)objc2_na_MusicTrackMoveEvents))
+///|
+/* MusicTrackClear: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackClear(void *in_track, double in_start_time, double in_end_time) { objc2_symbol_missing("MusicTrackClear"); }
+static void *objc2_wk_MusicTrackClear;
+#define MusicTrackClear ((int32_t (*)(void *in_track, double in_start_time, double in_end_time))objc2_weak_symbol(&objc2_wk_MusicTrackClear, "MusicTrackClear", (void *)objc2_na_MusicTrackClear))
+///|
+/* MusicTrackCut: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackCut(void *in_track, double in_start_time, double in_end_time) { objc2_symbol_missing("MusicTrackCut"); }
+static void *objc2_wk_MusicTrackCut;
+#define MusicTrackCut ((int32_t (*)(void *in_track, double in_start_time, double in_end_time))objc2_weak_symbol(&objc2_wk_MusicTrackCut, "MusicTrackCut", (void *)objc2_na_MusicTrackCut))
+///|
+/* MusicTrackCopyInsert: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackCopyInsert(void *in_source_track, double in_source_start_time, double in_source_end_time, void *in_dest_track, double in_dest_insert_time) { objc2_symbol_missing("MusicTrackCopyInsert"); }
+static void *objc2_wk_MusicTrackCopyInsert;
+#define MusicTrackCopyInsert ((int32_t (*)(void *in_source_track, double in_source_start_time, double in_source_end_time, void *in_dest_track, double in_dest_insert_time))objc2_weak_symbol(&objc2_wk_MusicTrackCopyInsert, "MusicTrackCopyInsert", (void *)objc2_na_MusicTrackCopyInsert))
+///|
+/* MusicTrackMerge: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackMerge(void *in_source_track, double in_source_start_time, double in_source_end_time, void *in_dest_track, double in_dest_insert_time) { objc2_symbol_missing("MusicTrackMerge"); }
+static void *objc2_wk_MusicTrackMerge;
+#define MusicTrackMerge ((int32_t (*)(void *in_source_track, double in_source_start_time, double in_source_end_time, void *in_dest_track, double in_dest_insert_time))objc2_weak_symbol(&objc2_wk_MusicTrackMerge, "MusicTrackMerge", (void *)objc2_na_MusicTrackMerge))
+///|
+/* MusicTrackNewMIDINoteEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackNewMIDINoteEvent(void *in_track, double in_time_stamp, void *in_message) { objc2_symbol_missing("MusicTrackNewMIDINoteEvent"); }
+static void *objc2_wk_MusicTrackNewMIDINoteEvent;
+#define MusicTrackNewMIDINoteEvent ((int32_t (*)(void *in_track, double in_time_stamp, void *in_message))objc2_weak_symbol(&objc2_wk_MusicTrackNewMIDINoteEvent, "MusicTrackNewMIDINoteEvent", (void *)objc2_na_MusicTrackNewMIDINoteEvent))
+///|
+/* MusicTrackNewMIDIChannelEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackNewMIDIChannelEvent(void *in_track, double in_time_stamp, void *in_message) { objc2_symbol_missing("MusicTrackNewMIDIChannelEvent"); }
+static void *objc2_wk_MusicTrackNewMIDIChannelEvent;
+#define MusicTrackNewMIDIChannelEvent ((int32_t (*)(void *in_track, double in_time_stamp, void *in_message))objc2_weak_symbol(&objc2_wk_MusicTrackNewMIDIChannelEvent, "MusicTrackNewMIDIChannelEvent", (void *)objc2_na_MusicTrackNewMIDIChannelEvent))
+///|
+/* MusicTrackNewMIDIRawDataEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackNewMIDIRawDataEvent(void *in_track, double in_time_stamp, void *in_raw_data) { objc2_symbol_missing("MusicTrackNewMIDIRawDataEvent"); }
+static void *objc2_wk_MusicTrackNewMIDIRawDataEvent;
+#define MusicTrackNewMIDIRawDataEvent ((int32_t (*)(void *in_track, double in_time_stamp, void *in_raw_data))objc2_weak_symbol(&objc2_wk_MusicTrackNewMIDIRawDataEvent, "MusicTrackNewMIDIRawDataEvent", (void *)objc2_na_MusicTrackNewMIDIRawDataEvent))
+///|
+/* MusicTrackNewExtendedNoteEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackNewExtendedNoteEvent(void *in_track, double in_time_stamp, void *in_info) { objc2_symbol_missing("MusicTrackNewExtendedNoteEvent"); }
+static void *objc2_wk_MusicTrackNewExtendedNoteEvent;
+#define MusicTrackNewExtendedNoteEvent ((int32_t (*)(void *in_track, double in_time_stamp, void *in_info))objc2_weak_symbol(&objc2_wk_MusicTrackNewExtendedNoteEvent, "MusicTrackNewExtendedNoteEvent", (void *)objc2_na_MusicTrackNewExtendedNoteEvent))
+///|
+/* MusicTrackNewParameterEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackNewParameterEvent(void *in_track, double in_time_stamp, void *in_info) { objc2_symbol_missing("MusicTrackNewParameterEvent"); }
+static void *objc2_wk_MusicTrackNewParameterEvent;
+#define MusicTrackNewParameterEvent ((int32_t (*)(void *in_track, double in_time_stamp, void *in_info))objc2_weak_symbol(&objc2_wk_MusicTrackNewParameterEvent, "MusicTrackNewParameterEvent", (void *)objc2_na_MusicTrackNewParameterEvent))
+///|
+/* MusicTrackNewExtendedTempoEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackNewExtendedTempoEvent(void *in_track, double in_time_stamp, double in_bpm) { objc2_symbol_missing("MusicTrackNewExtendedTempoEvent"); }
+static void *objc2_wk_MusicTrackNewExtendedTempoEvent;
+#define MusicTrackNewExtendedTempoEvent ((int32_t (*)(void *in_track, double in_time_stamp, double in_bpm))objc2_weak_symbol(&objc2_wk_MusicTrackNewExtendedTempoEvent, "MusicTrackNewExtendedTempoEvent", (void *)objc2_na_MusicTrackNewExtendedTempoEvent))
+///|
+/* MusicTrackNewMetaEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackNewMetaEvent(void *in_track, double in_time_stamp, void *in_meta_event) { objc2_symbol_missing("MusicTrackNewMetaEvent"); }
+static void *objc2_wk_MusicTrackNewMetaEvent;
+#define MusicTrackNewMetaEvent ((int32_t (*)(void *in_track, double in_time_stamp, void *in_meta_event))objc2_weak_symbol(&objc2_wk_MusicTrackNewMetaEvent, "MusicTrackNewMetaEvent", (void *)objc2_na_MusicTrackNewMetaEvent))
+///|
+/* MusicTrackNewUserEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackNewUserEvent(void *in_track, double in_time_stamp, void *in_user_data) { objc2_symbol_missing("MusicTrackNewUserEvent"); }
+static void *objc2_wk_MusicTrackNewUserEvent;
+#define MusicTrackNewUserEvent ((int32_t (*)(void *in_track, double in_time_stamp, void *in_user_data))objc2_weak_symbol(&objc2_wk_MusicTrackNewUserEvent, "MusicTrackNewUserEvent", (void *)objc2_na_MusicTrackNewUserEvent))
+///|
+/* MusicTrackNewAUPresetEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicTrackNewAUPresetEvent(void *in_track, double in_time_stamp, void *in_preset_event) { objc2_symbol_missing("MusicTrackNewAUPresetEvent"); }
+static void *objc2_wk_MusicTrackNewAUPresetEvent;
+#define MusicTrackNewAUPresetEvent ((int32_t (*)(void *in_track, double in_time_stamp, void *in_preset_event))objc2_weak_symbol(&objc2_wk_MusicTrackNewAUPresetEvent, "MusicTrackNewAUPresetEvent", (void *)objc2_na_MusicTrackNewAUPresetEvent))
+///|
+/* NewMusicEventIterator: not on every platform; resolved at run time. */
+static int32_t objc2_na_NewMusicEventIterator(void *in_track, void **out_iterator) { objc2_symbol_missing("NewMusicEventIterator"); }
+static void *objc2_wk_NewMusicEventIterator;
+#define NewMusicEventIterator ((int32_t (*)(void *in_track, void **out_iterator))objc2_weak_symbol(&objc2_wk_NewMusicEventIterator, "NewMusicEventIterator", (void *)objc2_na_NewMusicEventIterator))
+///|
+/* DisposeMusicEventIterator: not on every platform; resolved at run time. */
+static int32_t objc2_na_DisposeMusicEventIterator(void *in_iterator) { objc2_symbol_missing("DisposeMusicEventIterator"); }
+static void *objc2_wk_DisposeMusicEventIterator;
+#define DisposeMusicEventIterator ((int32_t (*)(void *in_iterator))objc2_weak_symbol(&objc2_wk_DisposeMusicEventIterator, "DisposeMusicEventIterator", (void *)objc2_na_DisposeMusicEventIterator))
+///|
+/* MusicEventIteratorSeek: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorSeek(void *in_iterator, double in_time_stamp) { objc2_symbol_missing("MusicEventIteratorSeek"); }
+static void *objc2_wk_MusicEventIteratorSeek;
+#define MusicEventIteratorSeek ((int32_t (*)(void *in_iterator, double in_time_stamp))objc2_weak_symbol(&objc2_wk_MusicEventIteratorSeek, "MusicEventIteratorSeek", (void *)objc2_na_MusicEventIteratorSeek))
+///|
+/* MusicEventIteratorNextEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorNextEvent(void *in_iterator) { objc2_symbol_missing("MusicEventIteratorNextEvent"); }
+static void *objc2_wk_MusicEventIteratorNextEvent;
+#define MusicEventIteratorNextEvent ((int32_t (*)(void *in_iterator))objc2_weak_symbol(&objc2_wk_MusicEventIteratorNextEvent, "MusicEventIteratorNextEvent", (void *)objc2_na_MusicEventIteratorNextEvent))
+///|
+/* MusicEventIteratorPreviousEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorPreviousEvent(void *in_iterator) { objc2_symbol_missing("MusicEventIteratorPreviousEvent"); }
+static void *objc2_wk_MusicEventIteratorPreviousEvent;
+#define MusicEventIteratorPreviousEvent ((int32_t (*)(void *in_iterator))objc2_weak_symbol(&objc2_wk_MusicEventIteratorPreviousEvent, "MusicEventIteratorPreviousEvent", (void *)objc2_na_MusicEventIteratorPreviousEvent))
+///|
+/* MusicEventIteratorGetEventInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorGetEventInfo(void *in_iterator, void *out_time_stamp, void *out_event_type, void *out_event_data, void *out_event_data_size) { objc2_symbol_missing("MusicEventIteratorGetEventInfo"); }
+static void *objc2_wk_MusicEventIteratorGetEventInfo;
+#define MusicEventIteratorGetEventInfo ((int32_t (*)(void *in_iterator, void *out_time_stamp, void *out_event_type, void *out_event_data, void *out_event_data_size))objc2_weak_symbol(&objc2_wk_MusicEventIteratorGetEventInfo, "MusicEventIteratorGetEventInfo", (void *)objc2_na_MusicEventIteratorGetEventInfo))
+///|
+/* MusicEventIteratorSetEventInfo: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorSetEventInfo(void *in_iterator, int32_t in_event_type, void *in_event_data) { objc2_symbol_missing("MusicEventIteratorSetEventInfo"); }
+static void *objc2_wk_MusicEventIteratorSetEventInfo;
+#define MusicEventIteratorSetEventInfo ((int32_t (*)(void *in_iterator, int32_t in_event_type, void *in_event_data))objc2_weak_symbol(&objc2_wk_MusicEventIteratorSetEventInfo, "MusicEventIteratorSetEventInfo", (void *)objc2_na_MusicEventIteratorSetEventInfo))
+///|
+/* MusicEventIteratorSetEventTime: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorSetEventTime(void *in_iterator, double in_time_stamp) { objc2_symbol_missing("MusicEventIteratorSetEventTime"); }
+static void *objc2_wk_MusicEventIteratorSetEventTime;
+#define MusicEventIteratorSetEventTime ((int32_t (*)(void *in_iterator, double in_time_stamp))objc2_weak_symbol(&objc2_wk_MusicEventIteratorSetEventTime, "MusicEventIteratorSetEventTime", (void *)objc2_na_MusicEventIteratorSetEventTime))
+///|
+/* MusicEventIteratorDeleteEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorDeleteEvent(void *in_iterator) { objc2_symbol_missing("MusicEventIteratorDeleteEvent"); }
+static void *objc2_wk_MusicEventIteratorDeleteEvent;
+#define MusicEventIteratorDeleteEvent ((int32_t (*)(void *in_iterator))objc2_weak_symbol(&objc2_wk_MusicEventIteratorDeleteEvent, "MusicEventIteratorDeleteEvent", (void *)objc2_na_MusicEventIteratorDeleteEvent))
+///|
+/* MusicEventIteratorHasPreviousEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorHasPreviousEvent(void *in_iterator, void *out_has_prev_event) { objc2_symbol_missing("MusicEventIteratorHasPreviousEvent"); }
+static void *objc2_wk_MusicEventIteratorHasPreviousEvent;
+#define MusicEventIteratorHasPreviousEvent ((int32_t (*)(void *in_iterator, void *out_has_prev_event))objc2_weak_symbol(&objc2_wk_MusicEventIteratorHasPreviousEvent, "MusicEventIteratorHasPreviousEvent", (void *)objc2_na_MusicEventIteratorHasPreviousEvent))
+///|
+/* MusicEventIteratorHasNextEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorHasNextEvent(void *in_iterator, void *out_has_next_event) { objc2_symbol_missing("MusicEventIteratorHasNextEvent"); }
+static void *objc2_wk_MusicEventIteratorHasNextEvent;
+#define MusicEventIteratorHasNextEvent ((int32_t (*)(void *in_iterator, void *out_has_next_event))objc2_weak_symbol(&objc2_wk_MusicEventIteratorHasNextEvent, "MusicEventIteratorHasNextEvent", (void *)objc2_na_MusicEventIteratorHasNextEvent))
+///|
+/* MusicEventIteratorHasCurrentEvent: not on every platform; resolved at run time. */
+static int32_t objc2_na_MusicEventIteratorHasCurrentEvent(void *in_iterator, void *out_has_cur_event) { objc2_symbol_missing("MusicEventIteratorHasCurrentEvent"); }
+static void *objc2_wk_MusicEventIteratorHasCurrentEvent;
+#define MusicEventIteratorHasCurrentEvent ((int32_t (*)(void *in_iterator, void *out_has_cur_event))objc2_weak_symbol(&objc2_wk_MusicEventIteratorHasCurrentEvent, "MusicEventIteratorHasCurrentEvent", (void *)objc2_na_MusicEventIteratorHasCurrentEvent))
 ///|
 /* MusicSequenceLoadSMFDataWithFlags: not on every platform; resolved at run time. */
 static int32_t objc2_na_MusicSequenceLoadSMFDataWithFlags(void *in_sequence, void *in_data, int32_t in_flags) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -1170,9 +2139,15 @@ static int32_t objc2_na_AudioSessionRemovePropertyListenerWithUserData(int32_t i
 static void *objc2_wk_AudioSessionRemovePropertyListenerWithUserData;
 #define AudioSessionRemovePropertyListenerWithUserData ((int32_t (*)(int32_t in_id, void *in_proc, void *in_client_data))objc2_weak_symbol(&objc2_wk_AudioSessionRemovePropertyListenerWithUserData, "AudioSessionRemovePropertyListenerWithUserData", (void *)objc2_na_AudioSessionRemovePropertyListenerWithUserData))
 ///|
-int32_t CopyNameFromSoundBank(void *in_url, void **out_name);
+/* CopyNameFromSoundBank: not on every platform; resolved at run time. */
+static int32_t objc2_na_CopyNameFromSoundBank(void *in_url, void **out_name) { objc2_symbol_missing("CopyNameFromSoundBank"); }
+static void *objc2_wk_CopyNameFromSoundBank;
+#define CopyNameFromSoundBank ((int32_t (*)(void *in_url, void **out_name))objc2_weak_symbol(&objc2_wk_CopyNameFromSoundBank, "CopyNameFromSoundBank", (void *)objc2_na_CopyNameFromSoundBank))
 ///|
-int32_t CopyInstrumentInfoFromSoundBank(void *in_url, void **out_instrument_info);
+/* CopyInstrumentInfoFromSoundBank: not on every platform; resolved at run time. */
+static int32_t objc2_na_CopyInstrumentInfoFromSoundBank(void *in_url, void **out_instrument_info) { objc2_symbol_missing("CopyInstrumentInfoFromSoundBank"); }
+static void *objc2_wk_CopyInstrumentInfoFromSoundBank;
+#define CopyInstrumentInfoFromSoundBank ((int32_t (*)(void *in_url, void **out_instrument_info))objc2_weak_symbol(&objc2_wk_CopyInstrumentInfoFromSoundBank, "CopyInstrumentInfoFromSoundBank", (void *)objc2_na_CopyInstrumentInfoFromSoundBank))
 ///|
 
 ///|
@@ -1772,6 +2747,18 @@ int32_t objc2_AudioComponentInstanceDispose(void *in_instance) {
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_AudioComponentInstanceGetComponent(void *in_instance) {
+  return AudioComponentInstanceGetComponent(in_instance);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioComponentInstanceCanDo(void *in_instance, int32_t in_selector_id) {
+  return AudioComponentInstanceCanDo(in_instance, in_selector_id);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_AudioComponentRegister(uint32_t in_desc_f0, uint32_t in_desc_f1, uint32_t in_desc_f2, uint32_t in_desc_f3, uint32_t in_desc_f4, void *in_name, int32_t in_version, void *in_factory) {
   objc2_struct_AudioComponentDescription in_desc;
   in_desc.f0 = in_desc_f0;
@@ -1863,6 +2850,12 @@ int32_t objc2_AudioCodecInitialize(void *in_codec, int32_t in_input_format_some,
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioCodecUninitialize(void *in_codec) {
+  return AudioCodecUninitialize(in_codec);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AudioCodecAppendInputData(void *in_codec, void *in_input_data, void *io_input_data_byte_size, void *io_number_packets, int32_t in_packet_description_some, int64_t in_packet_description_f0, uint32_t in_packet_description_f1, uint32_t in_packet_description_f2) {
   objc2_struct_AudioStreamPacketDescription in_packet_description;
   in_packet_description.f0 = in_packet_description_f0;
@@ -1903,6 +2896,12 @@ int32_t objc2_AudioCodecProduceOutputBufferList(void *in_codec, void *io_buffer_
   objc2_set_lane_i64(1, (int64_t)(int32_t)(out_packet_description.f1));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(out_packet_description.f2));
   return objc2_r;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioCodecReset(void *in_codec) {
+  return AudioCodecReset(in_codec);
 }
 
 ///|
@@ -1983,6 +2982,12 @@ int32_t objc2_AudioUnitSetParameter(void *in_unit, int32_t in_id, int32_t in_sco
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioUnitScheduleParameters(void *in_unit, void *in_parameter_event, int32_t in_num_param_events) {
+  return AudioUnitScheduleParameters(in_unit, in_parameter_event, in_num_param_events);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AudioUnitRender(void *in_unit, void *io_action_flags, double in_time_stamp_f0, uint64_t in_time_stamp_f1, double in_time_stamp_f2, uint64_t in_time_stamp_f3, int32_t in_time_stamp_f4, int32_t in_time_stamp_f5, uint32_t in_time_stamp_f6, uint32_t in_time_stamp_f7, uint32_t in_time_stamp_f8, int32_t in_time_stamp_f9, int32_t in_time_stamp_f10, int32_t in_time_stamp_f11, int32_t in_time_stamp_f12, uint32_t in_time_stamp_f13, uint32_t in_time_stamp_f14, int32_t in_output_bus_number, int32_t in_number_frames, void *io_data) {
   objc2_struct_AudioTimeStamp in_time_stamp;
   in_time_stamp.f0 = in_time_stamp_f0;
@@ -2049,6 +3054,12 @@ int32_t objc2_AudioUnitProcessMultiple(void *in_unit, void *io_action_flags, dou
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioUnitReset(void *in_unit, int32_t in_scope, int32_t in_element) {
+  return AudioUnitReset(in_unit, in_scope, in_element);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AudioOutputUnitPublish(uint32_t in_desc_f0, uint32_t in_desc_f1, uint32_t in_desc_f2, uint32_t in_desc_f3, uint32_t in_desc_f4, void *in_name, int32_t in_version, void *in_output_unit) {
   objc2_struct_AudioComponentDescription in_desc;
   in_desc.f0 = in_desc_f0;
@@ -2057,6 +3068,12 @@ int32_t objc2_AudioOutputUnitPublish(uint32_t in_desc_f0, uint32_t in_desc_f1, u
   in_desc.f3 = in_desc_f3;
   in_desc.f4 = in_desc_f4;
   return AudioOutputUnitPublish((void *)&in_desc, in_name, in_version, in_output_unit);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+double objc2_AudioComponentGetLastActiveTime(void *comp) {
+  return AudioComponentGetLastActiveTime(comp);
 }
 
 ///|
@@ -2087,12 +3104,36 @@ int32_t objc2_AudioOutputUnitStop(void *ci) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_MusicDeviceMIDIEvent(void *in_unit, int32_t in_status, int32_t in_data1, int32_t in_data2, int32_t in_offset_sample_frame) {
+  return MusicDeviceMIDIEvent(in_unit, in_status, in_data1, in_data2, in_offset_sample_frame);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicDeviceSysEx(void *in_unit, void *in_data, int32_t in_length) {
+  return MusicDeviceSysEx(in_unit, in_data, in_length);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicDeviceMIDIEventList(void *in_unit, int32_t in_offset_sample_frame, void *evt_list) {
+  return MusicDeviceMIDIEventList(in_unit, in_offset_sample_frame, evt_list);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_MusicDeviceStartNote(void *in_unit, int32_t in_instrument, int32_t in_group_id, int32_t in_offset_sample_frame, void *in_params) {
   objc2_struct_scalar_u32 out_note_instance_id;
   __builtin_memset(&out_note_instance_id, 0, sizeof(out_note_instance_id));
   int32_t objc2_r = (int32_t)MusicDeviceStartNote(in_unit, in_instrument, in_group_id, (void *)&out_note_instance_id, in_offset_sample_frame, in_params);
   objc2_set_lane_i64(0, (int64_t)(int32_t)(out_note_instance_id.value));
   return objc2_r;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicDeviceStopNote(void *in_unit, int32_t in_group_id, int32_t in_note_instance_id, int32_t in_offset_sample_frame) {
+  return MusicDeviceStopNote(in_unit, in_group_id, in_note_instance_id, in_offset_sample_frame);
 }
 
 ///|
@@ -2121,6 +3162,12 @@ void *objc2_NewAUGraph(void) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_DisposeAUGraph(void *in_graph) {
+  return DisposeAUGraph(in_graph);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AUGraphAddNode(void *in_graph, uint32_t in_description_f0, uint32_t in_description_f1, uint32_t in_description_f2, uint32_t in_description_f3, uint32_t in_description_f4) {
   objc2_struct_AudioComponentDescription in_description;
   in_description.f0 = in_description_f0;
@@ -2133,6 +3180,12 @@ int32_t objc2_AUGraphAddNode(void *in_graph, uint32_t in_description_f0, uint32_
   int32_t objc2_r = (int32_t)AUGraphAddNode(in_graph, (void *)&in_description, (void *)&out_node);
   objc2_set_lane_i64(0, (int64_t)(int32_t)(out_node.value));
   return objc2_r;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphRemoveNode(void *in_graph, int32_t in_node) {
+  return AUGraphRemoveNode(in_graph, in_node);
 }
 
 ///|
@@ -2204,8 +3257,38 @@ int32_t objc2_AUGraphIsNodeSubGraph(void *in_graph, int32_t in_node) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphConnectNodeInput(void *in_graph, int32_t in_source_node, int32_t in_source_output_number, int32_t in_dest_node, int32_t in_dest_input_number) {
+  return AUGraphConnectNodeInput(in_graph, in_source_node, in_source_output_number, in_dest_node, in_dest_input_number);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphSetNodeInputCallback(void *in_graph, int32_t in_dest_node, int32_t in_dest_input_number, void *in_input_callback) {
+  return AUGraphSetNodeInputCallback(in_graph, in_dest_node, in_dest_input_number, in_input_callback);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphDisconnectNodeInput(void *in_graph, int32_t in_dest_node, int32_t in_dest_input_number) {
+  return AUGraphDisconnectNodeInput(in_graph, in_dest_node, in_dest_input_number);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphClearConnections(void *in_graph) {
+  return AUGraphClearConnections(in_graph);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AUGraphGetNumberOfInteractions(void *in_graph, void *out_num_interactions) {
   return AUGraphGetNumberOfInteractions(in_graph, objc2_bytes_or_null(out_num_interactions));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphGetInteractionInfo(void *in_graph, int32_t in_interaction_index, void *out_interaction) {
+  return AUGraphGetInteractionInfo(in_graph, in_interaction_index, out_interaction);
 }
 
 ///|
@@ -2228,6 +3311,42 @@ int32_t objc2_AUGraphUpdate(void *in_graph) {
   int32_t objc2_r = (int32_t)AUGraphUpdate(in_graph, (void *)&out_is_updated);
   objc2_set_lane_i64(0, (out_is_updated.value) ? 1 : 0);
   return objc2_r;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphOpen(void *in_graph) {
+  return AUGraphOpen(in_graph);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphClose(void *in_graph) {
+  return AUGraphClose(in_graph);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphInitialize(void *in_graph) {
+  return AUGraphInitialize(in_graph);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphUninitialize(void *in_graph) {
+  return AUGraphUninitialize(in_graph);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphStart(void *in_graph) {
+  return AUGraphStart(in_graph);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphStop(void *in_graph) {
+  return AUGraphStop(in_graph);
 }
 
 ///|
@@ -2278,6 +3397,18 @@ int32_t objc2_AUGraphGetMaxCPULoad(void *in_graph) {
   int32_t objc2_r = (int32_t)AUGraphGetMaxCPULoad(in_graph, (void *)&out_max_load);
   objc2_set_lane_f64(0, out_max_load.value);
   return objc2_r;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphAddRenderNotify(void *in_graph, void *in_callback, void *in_ref_con) {
+  return AUGraphAddRenderNotify(in_graph, in_callback, in_ref_con);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUGraphRemoveRenderNotify(void *in_graph, void *in_callback, void *in_ref_con) {
+  return AUGraphRemoveRenderNotify(in_graph, in_callback, in_ref_con);
 }
 
 ///|
@@ -2421,6 +3552,18 @@ void *objc2_AudioConverterNewWithOptions(double in_source_format_f0, uint32_t in
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioConverterDispose(void *in_audio_converter) {
+  return AudioConverterDispose(in_audio_converter);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioConverterReset(void *in_audio_converter) {
+  return AudioConverterReset(in_audio_converter);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AudioConverterGetPropertyInfo(void *in_audio_converter, int32_t in_property_id) {
   objc2_struct_scalar_u32 out_size;
   __builtin_memset(&out_size, 0, sizeof(out_size));
@@ -2478,6 +3621,12 @@ int32_t objc2_AudioConverterFillComplexBufferRealtimeSafe(void *in_audio_convert
 MOONBIT_FFI_EXPORT
 int32_t objc2_AudioConverterFillComplexBufferWithPacketDependencies(void *in_audio_converter, void *in_input_data_proc, void *in_input_data_proc_user_data, void *io_output_data_packet_size, void *out_output_data, void *out_packet_descriptions, void *out_packet_dependencies) {
   return AudioConverterFillComplexBufferWithPacketDependencies(in_audio_converter, in_input_data_proc, objc2_bytes_or_null(in_input_data_proc_user_data), objc2_bytes_or_null(io_output_data_packet_size), out_output_data, out_packet_descriptions, out_packet_dependencies);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioConverterConvertComplexBuffer(void *in_audio_converter, int32_t in_number_pcm_frames, void *in_input_data, void *out_output_data) {
+  return AudioConverterConvertComplexBuffer(in_audio_converter, in_number_pcm_frames, in_input_data, out_output_data);
 }
 
 ///|
@@ -2556,6 +3705,18 @@ void *objc2_AudioFileOpenWithCallbacks(void *in_client_data, void *in_read_func,
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioFileClose(void *in_audio_file) {
+  return AudioFileClose(in_audio_file);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioFileOptimize(void *in_audio_file) {
+  return AudioFileOptimize(in_audio_file);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AudioFileReadBytes(void *in_audio_file, int32_t in_use_cache, int64_t in_starting_byte, void *io_num_bytes, void *out_buffer) {
   return AudioFileReadBytes(in_audio_file, in_use_cache, in_starting_byte, objc2_bytes_or_null(io_num_bytes), objc2_bytes_or_null(out_buffer));
 }
@@ -2624,6 +3785,12 @@ int32_t objc2_AudioFileGetUserDataAtOffset(void *in_audio_file, int32_t in_user_
 MOONBIT_FFI_EXPORT
 int32_t objc2_AudioFileSetUserData(void *in_audio_file, int32_t in_user_data_id, int32_t in_index, int32_t in_user_data_size, void *in_user_data) {
   return AudioFileSetUserData(in_audio_file, in_user_data_id, in_index, in_user_data_size, objc2_bytes_or_null(in_user_data));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioFileRemoveUserData(void *in_audio_file, int32_t in_user_data_id, int32_t in_index) {
+  return AudioFileRemoveUserData(in_audio_file, in_user_data_id, in_index);
 }
 
 ///|
@@ -2700,6 +3867,12 @@ int32_t objc2_AudioFileStreamGetProperty(void *in_audio_file_stream, int32_t in_
 MOONBIT_FFI_EXPORT
 int32_t objc2_AudioFileStreamSetProperty(void *in_audio_file_stream, int32_t in_property_id, int32_t in_property_data_size, void *in_property_data) {
   return AudioFileStreamSetProperty(in_audio_file_stream, in_property_id, in_property_data_size, objc2_bytes_or_null(in_property_data));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioFileStreamClose(void *in_audio_file_stream) {
+  return AudioFileStreamClose(in_audio_file_stream);
 }
 
 ///|
@@ -2804,6 +3977,12 @@ void *objc2_AudioQueueNewInputWithDispatchQueue(double in_format_f0, uint32_t in
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioQueueDispose(void *in_aq, int32_t in_immediate) {
+  return AudioQueueDispose(in_aq, in_immediate);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_AudioQueueAllocateBuffer(void *in_aq, int32_t in_buffer_byte_size) {
   void *out_buffer = 0;
   int32_t os_status = AudioQueueAllocateBuffer(in_aq, in_buffer_byte_size, &out_buffer);
@@ -2824,6 +4003,18 @@ void *objc2_AudioQueueAllocateBufferWithPacketDescriptions(void *in_aq, int32_t 
     return 0;
   }
   return out_buffer;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioQueueFreeBuffer(void *in_aq, void *in_buffer) {
+  return AudioQueueFreeBuffer(in_aq, in_buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioQueueEnqueueBuffer(void *in_aq, void *in_buffer, int32_t in_num_packet_descs, void *in_packet_descs) {
+  return AudioQueueEnqueueBuffer(in_aq, in_buffer, in_num_packet_descs, in_packet_descs);
 }
 
 ///|
@@ -2900,6 +4091,30 @@ int32_t objc2_AudioQueuePrime(void *in_aq, int32_t in_number_of_frames_to_prepar
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioQueueStop(void *in_aq, int32_t in_immediate) {
+  return AudioQueueStop(in_aq, in_immediate);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioQueuePause(void *in_aq) {
+  return AudioQueuePause(in_aq);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioQueueFlush(void *in_aq) {
+  return AudioQueueFlush(in_aq);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioQueueReset(void *in_aq) {
+  return AudioQueueReset(in_aq);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AudioQueueGetParameter(void *in_aq, int32_t in_param_id) {
   objc2_struct_scalar_f32 out_value;
   __builtin_memset(&out_value, 0, sizeof(out_value));
@@ -2954,6 +4169,12 @@ void *objc2_AudioQueueCreateTimeline(void *in_aq) {
     return 0;
   }
   return out_timeline;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioQueueDisposeTimeline(void *in_aq, void *in_timeline) {
+  return AudioQueueDisposeTimeline(in_aq, in_timeline);
 }
 
 ///|
@@ -3157,6 +4378,12 @@ void *objc2_AudioQueueProcessingTapNew(void *in_aq, void *in_callback, void *in_
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioQueueProcessingTapDispose(void *in_aq_tap) {
+  return AudioQueueProcessingTapDispose(in_aq_tap);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AudioQueueProcessingTapGetSourceAudio(void *in_aq_tap, int32_t in_number_frames, double io_time_stamp_f0, uint64_t io_time_stamp_f1, double io_time_stamp_f2, uint64_t io_time_stamp_f3, int32_t io_time_stamp_f4, int32_t io_time_stamp_f5, uint32_t io_time_stamp_f6, uint32_t io_time_stamp_f7, uint32_t io_time_stamp_f8, int32_t io_time_stamp_f9, int32_t io_time_stamp_f10, int32_t io_time_stamp_f11, int32_t io_time_stamp_f12, uint32_t io_time_stamp_f13, uint32_t io_time_stamp_f14, void *out_flags, void *out_number_frames, void *io_data) {
   objc2_struct_AudioTimeStamp io_time_stamp;
   io_time_stamp.f0 = io_time_stamp_f0;
@@ -3292,6 +4519,12 @@ int32_t objc2_AudioServicesCreateSystemSoundID(void *in_file_url) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioServicesDisposeSystemSoundID(int32_t in_system_sound_id) {
+  return AudioServicesDisposeSystemSoundID(in_system_sound_id);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void objc2_AudioServicesPlayAlertSoundWithCompletion(int32_t in_system_sound_id, void *in_completion_block) {
   AudioServicesPlayAlertSoundWithCompletion(in_system_sound_id, objc2_unwrap(in_completion_block));
 }
@@ -3326,8 +4559,26 @@ int32_t objc2_AudioServicesSetProperty(int32_t in_property_id, int32_t in_specif
 
 ///|
 MOONBIT_FFI_EXPORT
+void objc2_AudioServicesPlayAlertSound(int32_t in_system_sound_id) {
+  AudioServicesPlayAlertSound(in_system_sound_id);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_AudioServicesPlaySystemSound(int32_t in_system_sound_id) {
+  AudioServicesPlaySystemSound(in_system_sound_id);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AudioServicesAddSystemSoundCompletion(int32_t in_system_sound_id, void *in_run_loop, void *in_run_loop_mode, void *in_completion_routine, void *in_client_data) {
   return AudioServicesAddSystemSoundCompletion(in_system_sound_id, in_run_loop, in_run_loop_mode, in_completion_routine, objc2_bytes_or_null(in_client_data));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_AudioServicesRemoveSystemSoundCompletion(int32_t in_system_sound_id) {
+  AudioServicesRemoveSystemSoundCompletion(in_system_sound_id);
 }
 
 ///|
@@ -3368,8 +4619,32 @@ void *objc2_AUListenerCreate(void *in_proc, void *in_user_data, void *in_run_loo
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AUListenerDispose(void *in_listener) {
+  return AUListenerDispose(in_listener);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUListenerAddParameter(void *in_listener, void *in_object, void *in_parameter) {
+  return AUListenerAddParameter(in_listener, in_object, in_parameter);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUListenerRemoveParameter(void *in_listener, void *in_object, void *in_parameter) {
+  return AUListenerRemoveParameter(in_listener, in_object, in_parameter);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_AUParameterSet(void *in_sending_listener, void *in_sending_object, void *in_parameter, double in_value, int32_t in_buffer_offset_in_frames) {
   return AUParameterSet(in_sending_listener, in_sending_object, in_parameter, (float)in_value, in_buffer_offset_in_frames);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUParameterListenerNotify(void *in_sending_listener, void *in_sending_object, void *in_parameter) {
+  return AUParameterListenerNotify(in_sending_listener, in_sending_object, in_parameter);
 }
 
 ///|
@@ -3398,6 +4673,24 @@ void *objc2_AUEventListenerCreate(void *in_proc, void *in_user_data, void *in_ru
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AUEventListenerAddEventType(void *in_listener, void *in_object, void *in_event) {
+  return AUEventListenerAddEventType(in_listener, in_object, in_event);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUEventListenerRemoveEventType(void *in_listener, void *in_object, void *in_event) {
+  return AUEventListenerRemoveEventType(in_listener, in_object, in_event);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AUEventListenerNotify(void *in_sending_listener, void *in_sending_object, void *in_event) {
+  return AUEventListenerNotify(in_sending_listener, in_sending_object, in_event);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 double objc2_AUParameterValueFromLinear(double in_linear_value, void *in_parameter) {
   return (double)AUParameterValueFromLinear((float)in_linear_value, in_parameter);
 }
@@ -3412,6 +4705,18 @@ double objc2_AUParameterValueToLinear(double in_parameter_value, void *in_parame
 MOONBIT_FFI_EXPORT
 void *objc2_AUParameterFormatValue(double in_parameter_value, void *in_parameter, void *in_text_buffer, int32_t in_digits) {
   return objc2_cstr_to_bytes((const char *)AUParameterFormatValue(in_parameter_value, in_parameter, in_text_buffer, in_digits));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_CAShow(void *in_object) {
+  CAShow(in_object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_CAShowFile(void *in_object, void *in_file) {
+  CAShowFile(in_object, in_file);
 }
 
 ///|
@@ -3471,8 +4776,32 @@ void *objc2_ExtAudioFileCreateWithURL(void *in_url, int32_t in_file_type, double
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_ExtAudioFileDispose(void *in_ext_audio_file) {
+  return ExtAudioFileDispose(in_ext_audio_file);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_ExtAudioFileRead(void *in_ext_audio_file, void *io_number_frames, void *io_data) {
   return ExtAudioFileRead(in_ext_audio_file, objc2_bytes_or_null(io_number_frames), io_data);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_ExtAudioFileWrite(void *in_ext_audio_file, int32_t in_number_frames, void *io_data) {
+  return ExtAudioFileWrite(in_ext_audio_file, in_number_frames, io_data);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_ExtAudioFileWriteAsync(void *in_ext_audio_file, int32_t in_number_frames, void *io_data) {
+  return ExtAudioFileWriteAsync(in_ext_audio_file, in_number_frames, io_data);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_ExtAudioFileSeek(void *in_ext_audio_file, int64_t in_frame_offset) {
+  return ExtAudioFileSeek(in_ext_audio_file, in_frame_offset);
 }
 
 ///|
@@ -3524,6 +4853,18 @@ void *objc2_NewMusicPlayer(void) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_DisposeMusicPlayer(void *in_player) {
+  return DisposeMusicPlayer(in_player);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicPlayerSetSequence(void *in_player, void *in_sequence) {
+  return MusicPlayerSetSequence(in_player, in_sequence);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_MusicPlayerGetSequence(void *in_player) {
   void *out_sequence = 0;
   int32_t os_status = MusicPlayerGetSequence(in_player, &out_sequence);
@@ -3532,6 +4873,12 @@ void *objc2_MusicPlayerGetSequence(void *in_player) {
     return 0;
   }
   return out_sequence;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicPlayerSetTime(void *in_player, double in_time) {
+  return MusicPlayerSetTime(in_player, in_time);
 }
 
 ///|
@@ -3562,12 +4909,36 @@ int32_t objc2_MusicPlayerGetBeatsForHostTime(void *in_player, int64_t in_host_ti
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_MusicPlayerPreroll(void *in_player) {
+  return MusicPlayerPreroll(in_player);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicPlayerStart(void *in_player) {
+  return MusicPlayerStart(in_player);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicPlayerStop(void *in_player) {
+  return MusicPlayerStop(in_player);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_MusicPlayerIsPlaying(void *in_player) {
   objc2_struct_scalar_bu out_is_playing;
   __builtin_memset(&out_is_playing, 0, sizeof(out_is_playing));
   int32_t objc2_r = (int32_t)MusicPlayerIsPlaying(in_player, (void *)&out_is_playing);
   objc2_set_lane_i64(0, (out_is_playing.value) ? 1 : 0);
   return objc2_r;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicPlayerSetPlayRateScalar(void *in_player, double in_scale_rate) {
+  return MusicPlayerSetPlayRateScalar(in_player, in_scale_rate);
 }
 
 ///|
@@ -3594,6 +4965,12 @@ void *objc2_NewMusicSequence(void) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_DisposeMusicSequence(void *in_sequence) {
+  return DisposeMusicSequence(in_sequence);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_MusicSequenceNewTrack(void *in_sequence) {
   void *out_track = 0;
   int32_t os_status = MusicSequenceNewTrack(in_sequence, &out_track);
@@ -3602,6 +4979,12 @@ void *objc2_MusicSequenceNewTrack(void *in_sequence) {
     return 0;
   }
   return out_track;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicSequenceDisposeTrack(void *in_sequence, void *in_track) {
+  return MusicSequenceDisposeTrack(in_sequence, in_track);
 }
 
 ///|
@@ -3646,6 +5029,12 @@ void *objc2_MusicSequenceGetTempoTrack(void *in_sequence) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_MusicSequenceSetAUGraph(void *in_sequence, void *in_graph) {
+  return MusicSequenceSetAUGraph(in_sequence, in_graph);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_MusicSequenceGetAUGraph(void *in_sequence) {
   void *out_graph = 0;
   int32_t os_status = MusicSequenceGetAUGraph(in_sequence, &out_graph);
@@ -3654,6 +5043,18 @@ void *objc2_MusicSequenceGetAUGraph(void *in_sequence) {
     return 0;
   }
   return out_graph;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicSequenceSetMIDIEndpoint(void *in_sequence, int32_t in_endpoint) {
+  return MusicSequenceSetMIDIEndpoint(in_sequence, in_endpoint);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicSequenceSetSequenceType(void *in_sequence, int32_t in_type) {
+  return MusicSequenceSetSequenceType(in_sequence, in_type);
 }
 
 ///|
@@ -3668,6 +5069,24 @@ int32_t objc2_MusicSequenceGetSequenceType(void *in_sequence) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_MusicSequenceFileLoad(void *in_sequence, void *in_file_ref, int32_t in_file_type_hint, int32_t in_flags) {
+  return MusicSequenceFileLoad(in_sequence, in_file_ref, in_file_type_hint, in_flags);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicSequenceFileLoadData(void *in_sequence, void *in_data, int32_t in_file_type_hint, int32_t in_flags) {
+  return MusicSequenceFileLoadData(in_sequence, in_data, in_file_type_hint, in_flags);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicSequenceFileCreate(void *in_sequence, void *in_file_ref, int32_t in_file_type, int32_t in_flags, int32_t in_resolution) {
+  return MusicSequenceFileCreate(in_sequence, in_file_ref, in_file_type, in_flags, in_resolution);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_MusicSequenceFileCreateData(void *in_sequence, int32_t in_file_type, int32_t in_flags, int32_t in_resolution) {
   void *out_data = 0;
   int32_t os_status = MusicSequenceFileCreateData(in_sequence, in_file_type, in_flags, in_resolution, &out_data);
@@ -3676,6 +5095,12 @@ void *objc2_MusicSequenceFileCreateData(void *in_sequence, int32_t in_file_type,
     return 0;
   }
   return out_data;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicSequenceReverse(void *in_sequence) {
+  return MusicSequenceReverse(in_sequence);
 }
 
 ///|
@@ -3724,6 +5149,12 @@ int32_t objc2_MusicSequenceBarBeatTimeToBeats(void *in_sequence, int32_t in_bar_
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_MusicSequenceGetInfoDictionary(void *in_sequence) {
+  return MusicSequenceGetInfoDictionary(in_sequence);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_MusicTrackGetSequence(void *in_track) {
   void *out_sequence = 0;
   int32_t os_status = MusicTrackGetSequence(in_track, &out_sequence);
@@ -3732,6 +5163,18 @@ void *objc2_MusicTrackGetSequence(void *in_track) {
     return 0;
   }
   return out_sequence;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicTrackSetDestNode(void *in_track, int32_t in_node) {
+  return MusicTrackSetDestNode(in_track, in_node);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicTrackSetDestMIDIEndpoint(void *in_track, int32_t in_endpoint) {
+  return MusicTrackSetDestMIDIEndpoint(in_track, in_endpoint);
 }
 
 ///|
@@ -3764,6 +5207,36 @@ int32_t objc2_MusicTrackSetProperty(void *in_track, int32_t in_property_id, void
 MOONBIT_FFI_EXPORT
 int32_t objc2_MusicTrackGetProperty(void *in_track, int32_t in_property_id, void *out_data, void *io_length) {
   return MusicTrackGetProperty(in_track, in_property_id, objc2_bytes_or_null(out_data), objc2_bytes_or_null(io_length));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicTrackMoveEvents(void *in_track, double in_start_time, double in_end_time, double in_move_time) {
+  return MusicTrackMoveEvents(in_track, in_start_time, in_end_time, in_move_time);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicTrackClear(void *in_track, double in_start_time, double in_end_time) {
+  return MusicTrackClear(in_track, in_start_time, in_end_time);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicTrackCut(void *in_track, double in_start_time, double in_end_time) {
+  return MusicTrackCut(in_track, in_start_time, in_end_time);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicTrackCopyInsert(void *in_source_track, double in_source_start_time, double in_source_end_time, void *in_dest_track, double in_dest_insert_time) {
+  return MusicTrackCopyInsert(in_source_track, in_source_start_time, in_source_end_time, in_dest_track, in_dest_insert_time);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicTrackMerge(void *in_source_track, double in_source_start_time, double in_source_end_time, void *in_dest_track, double in_dest_insert_time) {
+  return MusicTrackMerge(in_source_track, in_source_start_time, in_source_end_time, in_dest_track, in_dest_insert_time);
 }
 
 ///|
@@ -3826,6 +5299,12 @@ int32_t objc2_MusicTrackNewParameterEvent(void *in_track, double in_time_stamp, 
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_MusicTrackNewExtendedTempoEvent(void *in_track, double in_time_stamp, double in_bpm) {
+  return MusicTrackNewExtendedTempoEvent(in_track, in_time_stamp, in_bpm);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_MusicTrackNewMetaEvent(void *in_track, double in_time_stamp, int32_t in_meta_event_f0, int32_t in_meta_event_f1, int32_t in_meta_event_f2, int32_t in_meta_event_f3, uint32_t in_meta_event_f4, int32_t in_meta_event_f5) {
   objc2_struct_MIDIMetaEvent in_meta_event;
   in_meta_event.f0 = (uint8_t)in_meta_event_f0;
@@ -3848,6 +5327,12 @@ int32_t objc2_MusicTrackNewUserEvent(void *in_track, double in_time_stamp, uint3
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_MusicTrackNewAUPresetEvent(void *in_track, double in_time_stamp, void *in_preset_event) {
+  return MusicTrackNewAUPresetEvent(in_track, in_time_stamp, in_preset_event);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_NewMusicEventIterator(void *in_track) {
   void *out_iterator = 0;
   int32_t os_status = NewMusicEventIterator(in_track, &out_iterator);
@@ -3856,6 +5341,30 @@ void *objc2_NewMusicEventIterator(void *in_track) {
     return 0;
   }
   return out_iterator;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_DisposeMusicEventIterator(void *in_iterator) {
+  return DisposeMusicEventIterator(in_iterator);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicEventIteratorSeek(void *in_iterator, double in_time_stamp) {
+  return MusicEventIteratorSeek(in_iterator, in_time_stamp);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicEventIteratorNextEvent(void *in_iterator) {
+  return MusicEventIteratorNextEvent(in_iterator);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicEventIteratorPreviousEvent(void *in_iterator) {
+  return MusicEventIteratorPreviousEvent(in_iterator);
 }
 
 ///|
@@ -3875,6 +5384,18 @@ int32_t objc2_MusicEventIteratorGetEventInfo(void *in_iterator, void *out_event_
 MOONBIT_FFI_EXPORT
 int32_t objc2_MusicEventIteratorSetEventInfo(void *in_iterator, int32_t in_event_type, void *in_event_data) {
   return MusicEventIteratorSetEventInfo(in_iterator, in_event_type, objc2_bytes_or_null(in_event_data));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicEventIteratorSetEventTime(void *in_iterator, double in_time_stamp) {
+  return MusicEventIteratorSetEventTime(in_iterator, in_time_stamp);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_MusicEventIteratorDeleteEvent(void *in_iterator) {
+  return MusicEventIteratorDeleteEvent(in_iterator);
 }
 
 ///|

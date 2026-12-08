@@ -640,7 +640,7 @@ pub fn IOSurfaceMemoryLedgerFlags::no_footprint() -> @Objc2Runtime.Bitflags[
 pub const IOSURFACE_OBJC_H : Int64 = 1L
 
 ///|
-extern "C" fn objc2_ffi_io_surface_get_type_id() -> Int64 = "IOSurfaceGetTypeID"
+extern "C" fn objc2_ffi_io_surface_get_type_id() -> Int64 = "objc2_IOSurfaceGetTypeID"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegettypeid()
@@ -652,7 +652,7 @@ pub fn io_surface_get_type_id() -> UInt64 {
 #borrow(properties)
 extern "C" fn objc2_ffi_io_surface_create(
   properties : @CoreFoundation.CFDictionary,
-) -> IOSurface = "IOSurfaceCreate"
+) -> IOSurface = "objc2_IOSurfaceCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacecreate(_:)
@@ -664,7 +664,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] io_surface_create(
 }
 
 ///|
-extern "C" fn objc2_ffi_io_surface_lookup(csid : Int32) -> IOSurface = "IOSurfaceLookup"
+extern "C" fn objc2_ffi_io_surface_lookup(csid : Int32) -> IOSurface = "objc2_IOSurfaceLookup"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacelookup(_:)
@@ -676,7 +676,7 @@ pub fn io_surface_lookup(csid : UInt32) -> @Objc2Runtime.CFRetained[IOSurface]? 
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_io_surface_get_id(buffer : IOSurface) -> Int32 = "IOSurfaceGetID"
+extern "C" fn objc2_ffi_io_surface_get_id(buffer : IOSurface) -> Int32 = "objc2_IOSurfaceGetID"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetid(_:)
@@ -756,7 +756,7 @@ pub fn io_surface_unlock(
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_io_surface_get_alloc_size(buffer : IOSurface) -> Int64 = "IOSurfaceGetAllocSize"
+extern "C" fn objc2_ffi_io_surface_get_alloc_size(buffer : IOSurface) -> Int64 = "objc2_IOSurfaceGetAllocSize"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetallocsize(_:)
@@ -766,7 +766,7 @@ pub fn io_surface_get_alloc_size(buffer : IOSurface) -> UInt64 {
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_io_surface_get_width(buffer : IOSurface) -> Int64 = "IOSurfaceGetWidth"
+extern "C" fn objc2_ffi_io_surface_get_width(buffer : IOSurface) -> Int64 = "objc2_IOSurfaceGetWidth"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetwidth(_:)
@@ -776,7 +776,7 @@ pub fn io_surface_get_width(buffer : IOSurface) -> UInt64 {
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_io_surface_get_height(buffer : IOSurface) -> Int64 = "IOSurfaceGetHeight"
+extern "C" fn objc2_ffi_io_surface_get_height(buffer : IOSurface) -> Int64 = "objc2_IOSurfaceGetHeight"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetheight(_:)
@@ -788,7 +788,7 @@ pub fn io_surface_get_height(buffer : IOSurface) -> UInt64 {
 #borrow(buffer)
 extern "C" fn objc2_ffi_io_surface_get_bytes_per_element(
   buffer : IOSurface,
-) -> Int64 = "IOSurfaceGetBytesPerElement"
+) -> Int64 = "objc2_IOSurfaceGetBytesPerElement"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetbytesperelement(_:)
@@ -800,7 +800,7 @@ pub fn io_surface_get_bytes_per_element(buffer : IOSurface) -> UInt64 {
 #borrow(buffer)
 extern "C" fn objc2_ffi_io_surface_get_bytes_per_row(
   buffer : IOSurface,
-) -> Int64 = "IOSurfaceGetBytesPerRow"
+) -> Int64 = "objc2_IOSurfaceGetBytesPerRow"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetbytesperrow(_:)
@@ -813,13 +813,13 @@ pub fn io_surface_get_bytes_per_row(buffer : IOSurface) -> UInt64 {
 #borrow(buffer)
 pub extern "C" fn io_surface_get_base_address(
   buffer : IOSurface,
-) -> @Objc2Runtime.Ptr = "IOSurfaceGetBaseAddress"
+) -> @Objc2Runtime.Ptr = "objc2_IOSurfaceGetBaseAddress"
 
 ///|
 #borrow(buffer)
 extern "C" fn objc2_ffi_io_surface_get_element_width(
   buffer : IOSurface,
-) -> Int64 = "IOSurfaceGetElementWidth"
+) -> Int64 = "objc2_IOSurfaceGetElementWidth"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetelementwidth(_:)
@@ -831,7 +831,7 @@ pub fn io_surface_get_element_width(buffer : IOSurface) -> UInt64 {
 #borrow(buffer)
 extern "C" fn objc2_ffi_io_surface_get_element_height(
   buffer : IOSurface,
-) -> Int64 = "IOSurfaceGetElementHeight"
+) -> Int64 = "objc2_IOSurfaceGetElementHeight"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetelementheight(_:)
@@ -843,7 +843,7 @@ pub fn io_surface_get_element_height(buffer : IOSurface) -> UInt64 {
 #borrow(buffer)
 extern "C" fn objc2_ffi_io_surface_get_pixel_format(
   buffer : IOSurface,
-) -> Int32 = "IOSurfaceGetPixelFormat"
+) -> Int32 = "objc2_IOSurfaceGetPixelFormat"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetpixelformat(_:)
@@ -853,7 +853,7 @@ pub fn io_surface_get_pixel_format(buffer : IOSurface) -> UInt32 {
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_io_surface_get_seed(buffer : IOSurface) -> Int32 = "IOSurfaceGetSeed"
+extern "C" fn objc2_ffi_io_surface_get_seed(buffer : IOSurface) -> Int32 = "objc2_IOSurfaceGetSeed"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetseed(_:)
@@ -863,7 +863,7 @@ pub fn io_surface_get_seed(buffer : IOSurface) -> UInt32 {
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_io_surface_get_plane_count(buffer : IOSurface) -> Int64 = "IOSurfaceGetPlaneCount"
+extern "C" fn objc2_ffi_io_surface_get_plane_count(buffer : IOSurface) -> Int64 = "objc2_IOSurfaceGetPlaneCount"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetplanecount(_:)
@@ -876,7 +876,7 @@ pub fn io_surface_get_plane_count(buffer : IOSurface) -> UInt64 {
 extern "C" fn objc2_ffi_io_surface_get_width_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
-) -> Int64 = "IOSurfaceGetWidthOfPlane"
+) -> Int64 = "objc2_IOSurfaceGetWidthOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetwidthofplane(_:_:)
@@ -895,7 +895,7 @@ pub fn io_surface_get_width_of_plane(
 extern "C" fn objc2_ffi_io_surface_get_height_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
-) -> Int64 = "IOSurfaceGetHeightOfPlane"
+) -> Int64 = "objc2_IOSurfaceGetHeightOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetheightofplane(_:_:)
@@ -914,7 +914,7 @@ pub fn io_surface_get_height_of_plane(
 extern "C" fn objc2_ffi_io_surface_get_bytes_per_element_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
-) -> Int64 = "IOSurfaceGetBytesPerElementOfPlane"
+) -> Int64 = "objc2_IOSurfaceGetBytesPerElementOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetbytesperelementofplane(_:_:)
@@ -933,7 +933,7 @@ pub fn io_surface_get_bytes_per_element_of_plane(
 extern "C" fn objc2_ffi_io_surface_get_bytes_per_row_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
-) -> Int64 = "IOSurfaceGetBytesPerRowOfPlane"
+) -> Int64 = "objc2_IOSurfaceGetBytesPerRowOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetbytesperrowofplane(_:_:)
@@ -952,7 +952,7 @@ pub fn io_surface_get_bytes_per_row_of_plane(
 extern "C" fn objc2_ffi_io_surface_get_base_address_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
-) -> @Objc2Runtime.Ptr = "IOSurfaceGetBaseAddressOfPlane"
+) -> @Objc2Runtime.Ptr = "objc2_IOSurfaceGetBaseAddressOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetbaseaddressofplane(_:_:)
@@ -971,7 +971,7 @@ pub fn io_surface_get_base_address_of_plane(
 extern "C" fn objc2_ffi_io_surface_get_element_width_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
-) -> Int64 = "IOSurfaceGetElementWidthOfPlane"
+) -> Int64 = "objc2_IOSurfaceGetElementWidthOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetelementwidthofplane(_:_:)
@@ -990,7 +990,7 @@ pub fn io_surface_get_element_width_of_plane(
 extern "C" fn objc2_ffi_io_surface_get_element_height_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
-) -> Int64 = "IOSurfaceGetElementHeightOfPlane"
+) -> Int64 = "objc2_IOSurfaceGetElementHeightOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetelementheightofplane(_:_:)
@@ -1009,7 +1009,7 @@ pub fn io_surface_get_element_height_of_plane(
 extern "C" fn objc2_ffi_io_surface_get_number_of_components_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
-) -> Int64 = "IOSurfaceGetNumberOfComponentsOfPlane"
+) -> Int64 = "objc2_IOSurfaceGetNumberOfComponentsOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetnumberofcomponentsofplane(_:_:)
@@ -1029,7 +1029,7 @@ extern "C" fn objc2_ffi_io_surface_get_name_of_component_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
   component_index : Int64,
-) -> Int32 = "IOSurfaceGetNameOfComponentOfPlane"
+) -> Int32 = "objc2_IOSurfaceGetNameOfComponentOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetnameofcomponentofplane(_:_:_:)
@@ -1054,7 +1054,7 @@ extern "C" fn objc2_ffi_io_surface_get_type_of_component_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
   component_index : Int64,
-) -> Int32 = "IOSurfaceGetTypeOfComponentOfPlane"
+) -> Int32 = "objc2_IOSurfaceGetTypeOfComponentOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegettypeofcomponentofplane(_:_:_:)
@@ -1079,7 +1079,7 @@ extern "C" fn objc2_ffi_io_surface_get_range_of_component_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
   component_index : Int64,
-) -> Int32 = "IOSurfaceGetRangeOfComponentOfPlane"
+) -> Int32 = "objc2_IOSurfaceGetRangeOfComponentOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetrangeofcomponentofplane(_:_:_:)
@@ -1104,7 +1104,7 @@ extern "C" fn objc2_ffi_io_surface_get_bit_depth_of_component_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
   component_index : Int64,
-) -> Int64 = "IOSurfaceGetBitDepthOfComponentOfPlane"
+) -> Int64 = "objc2_IOSurfaceGetBitDepthOfComponentOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetbitdepthofcomponentofplane(_:_:_:)
@@ -1126,7 +1126,7 @@ extern "C" fn objc2_ffi_io_surface_get_bit_offset_of_component_of_plane(
   buffer : IOSurface,
   plane_index : Int64,
   component_index : Int64,
-) -> Int64 = "IOSurfaceGetBitOffsetOfComponentOfPlane"
+) -> Int64 = "objc2_IOSurfaceGetBitOffsetOfComponentOfPlane"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetbitoffsetofcomponentofplane(_:_:_:)
@@ -1144,7 +1144,7 @@ pub fn io_surface_get_bit_offset_of_component_of_plane(
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_io_surface_get_subsampling(buffer : IOSurface) -> Int32 = "IOSurfaceGetSubsampling"
+extern "C" fn objc2_ffi_io_surface_get_subsampling(buffer : IOSurface) -> Int32 = "objc2_IOSurfaceGetSubsampling"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetsubsampling(_:)
@@ -1160,7 +1160,7 @@ extern "C" fn objc2_cfp_io_surface_set_value(
   buffer : IOSurface,
   key : @CoreFoundation.CFString,
   value : CFType,
-) -> Unit = "IOSurfaceSetValue"
+) -> Unit = "objc2_IOSurfaceSetValue"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacesetvalue(_:_:_:)
@@ -1179,7 +1179,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] io_surface_s
 extern "C" fn objc2_ffi_io_surface_copy_value(
   buffer : IOSurface,
   key : @CoreFoundation.CFString,
-) -> CFType = "IOSurfaceCopyValue"
+) -> CFType = "objc2_IOSurfaceCopyValue"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacecopyvalue(_:_:)
@@ -1196,7 +1196,7 @@ pub fn[S : @CoreFoundation.AsCFString] io_surface_copy_value(
 extern "C" fn objc2_cfp_io_surface_remove_value(
   buffer : IOSurface,
   key : @CoreFoundation.CFString,
-) -> Unit = "IOSurfaceRemoveValue"
+) -> Unit = "objc2_IOSurfaceRemoveValue"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfaceremovevalue(_:_:)
@@ -1213,7 +1213,7 @@ pub fn[S : @CoreFoundation.AsCFString] io_surface_remove_value(
 extern "C" fn objc2_cfp_io_surface_set_values(
   buffer : IOSurface,
   keys_and_values : @CoreFoundation.CFDictionary,
-) -> Unit = "IOSurfaceSetValues"
+) -> Unit = "objc2_IOSurfaceSetValues"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacesetvalues(_:_:)
@@ -1229,7 +1229,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] io_surface_set_values(
 #borrow(buffer)
 extern "C" fn objc2_ffi_io_surface_copy_all_values(
   buffer : IOSurface,
-) -> @CoreFoundation.CFDictionary = "IOSurfaceCopyAllValues"
+) -> @CoreFoundation.CFDictionary = "objc2_IOSurfaceCopyAllValues"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacecopyallvalues(_:)
@@ -1242,13 +1242,13 @@ pub fn io_surface_copy_all_values(
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfaceremoveallvalues(_:)
 #borrow(buffer)
-pub extern "C" fn io_surface_remove_all_values(buffer : IOSurface) -> Unit = "IOSurfaceRemoveAllValues"
+pub extern "C" fn io_surface_remove_all_values(buffer : IOSurface) -> Unit = "objc2_IOSurfaceRemoveAllValues"
 
 ///|
 #borrow(buffer)
 extern "C" fn objc2_ffi_io_surface_create_mach_port(
   buffer : IOSurface,
-) -> Int32 = "IOSurfaceCreateMachPort"
+) -> Int32 = "objc2_IOSurfaceCreateMachPort"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacecreatemachport(_:)
@@ -1259,7 +1259,7 @@ pub fn io_surface_create_mach_port(buffer : IOSurface) -> UInt32 {
 ///|
 extern "C" fn objc2_ffi_io_surface_lookup_from_mach_port(
   port : Int32,
-) -> IOSurface = "IOSurfaceLookupFromMachPort"
+) -> IOSurface = "objc2_IOSurfaceLookupFromMachPort"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacelookupfrommachport(_:)
@@ -1275,7 +1275,7 @@ pub fn io_surface_lookup_from_mach_port(
 #borrow(property)
 extern "C" fn objc2_ffi_io_surface_get_property_maximum(
   property : @CoreFoundation.CFString,
-) -> Int64 = "IOSurfaceGetPropertyMaximum"
+) -> Int64 = "objc2_IOSurfaceGetPropertyMaximum"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetpropertymaximum(_:)
@@ -1290,7 +1290,7 @@ pub fn[S : @CoreFoundation.AsCFString] io_surface_get_property_maximum(
 #borrow(property)
 extern "C" fn objc2_ffi_io_surface_get_property_alignment(
   property : @CoreFoundation.CFString,
-) -> Int64 = "IOSurfaceGetPropertyAlignment"
+) -> Int64 = "objc2_IOSurfaceGetPropertyAlignment"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetpropertyalignment(_:)
@@ -1306,7 +1306,7 @@ pub fn[S : @CoreFoundation.AsCFString] io_surface_get_property_alignment(
 extern "C" fn objc2_ffi_io_surface_align_property(
   property : @CoreFoundation.CFString,
   value : Int64,
-) -> Int64 = "IOSurfaceAlignProperty"
+) -> Int64 = "objc2_IOSurfaceAlignProperty"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacealignproperty(_:_:)
@@ -1321,29 +1321,29 @@ pub fn[S : @CoreFoundation.AsCFString] io_surface_align_property(
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfaceincrementusecount(_:)
 #borrow(buffer)
-pub extern "C" fn io_surface_increment_use_count(buffer : IOSurface) -> Unit = "IOSurfaceIncrementUseCount"
+pub extern "C" fn io_surface_increment_use_count(buffer : IOSurface) -> Unit = "objc2_IOSurfaceIncrementUseCount"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacedecrementusecount(_:)
 #borrow(buffer)
-pub extern "C" fn io_surface_decrement_use_count(buffer : IOSurface) -> Unit = "IOSurfaceDecrementUseCount"
+pub extern "C" fn io_surface_decrement_use_count(buffer : IOSurface) -> Unit = "objc2_IOSurfaceDecrementUseCount"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacegetusecount(_:)
 #borrow(buffer)
-pub extern "C" fn io_surface_get_use_count(buffer : IOSurface) -> Int32 = "IOSurfaceGetUseCount"
+pub extern "C" fn io_surface_get_use_count(buffer : IOSurface) -> Int32 = "objc2_IOSurfaceGetUseCount"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfaceisinuse(_:)
 #borrow(buffer)
-pub extern "C" fn io_surface_is_in_use(buffer : IOSurface) -> Bool = "IOSurfaceIsInUse"
+pub extern "C" fn io_surface_is_in_use(buffer : IOSurface) -> Bool = "objc2_IOSurfaceIsInUse"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfaceallowspixelsizecasting(_:)
 #borrow(buffer)
 pub extern "C" fn io_surface_allows_pixel_size_casting(
   buffer : IOSurface,
-) -> Bool = "IOSurfaceAllowsPixelSizeCasting"
+) -> Bool = "objc2_IOSurfaceAllowsPixelSizeCasting"
 
 ///|
 #borrow(buffer, old_state)

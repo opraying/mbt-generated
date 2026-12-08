@@ -29178,12 +29178,12 @@ pub fn sr_sensor_headphone_settings() -> String? {
 /// This timestamp ticks across sleeps and reboots.
 ///
 /// Docs: https://developer.apple.com/documentation/sensorkit/srabsolutetime/current()
-pub extern "C" fn sr_absolute_time_get_current() -> Double = "SRAbsoluteTimeGetCurrent"
+pub extern "C" fn sr_absolute_time_get_current() -> Double = "objc2_SRAbsoluteTimeGetCurrent"
 
 ///|
 extern "C" fn objc2_ffi_sr_absolute_time_from_continuous_time(
   cont : Int64,
-) -> Double = "SRAbsoluteTimeFromContinuousTime"
+) -> Double = "objc2_SRAbsoluteTimeFromContinuousTime"
 
 ///|
 /// Convert a mach_continuous_time to an SRAbsoluteTime.
@@ -29207,7 +29207,7 @@ pub fn sr_absolute_time_from_continuous_time(cont : UInt64) -> Double {
 /// the result will be 5 seconds fast to when the event happened relative to UTC.
 ///
 /// Docs: https://developer.apple.com/documentation/sensorkit/srabsolutetime/tocfabsolutetime()
-pub extern "C" fn sr_absolute_time_to_cf_absolute_time(sr : Double) -> Double = "SRAbsoluteTimeToCFAbsoluteTime"
+pub extern "C" fn sr_absolute_time_to_cf_absolute_time(sr : Double) -> Double = "objc2_SRAbsoluteTimeToCFAbsoluteTime"
 
 ///|
 /// Convert a CFAbsoluteTime to an SRAbsoluteTime.
@@ -29217,7 +29217,7 @@ pub extern "C" fn sr_absolute_time_to_cf_absolute_time(sr : Double) -> Double = 
 /// the result will be 5 seconds fast to when the event happened relative to UTC.
 ///
 /// Docs: https://developer.apple.com/documentation/sensorkit/srabsolutetimefromcfabsolutetime
-pub extern "C" fn sr_absolute_time_from_cf_absolute_time(cf : Double) -> Double = "SRAbsoluteTimeFromCFAbsoluteTime"
+pub extern "C" fn sr_absolute_time_from_cf_absolute_time(cf : Double) -> Double = "objc2_SRAbsoluteTimeFromCFAbsoluteTime"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/sensorkit/srerrordomain

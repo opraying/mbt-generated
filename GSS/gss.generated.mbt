@@ -603,7 +603,7 @@ extern "C" fn objc2_ffi_gss_decapsulate_token(
   input_token : @Objc2Runtime.Ptr,
   oid : @Objc2Runtime.Ptr,
   output_token : @Objc2Runtime.Ptr,
-) -> Int32 = "gss_decapsulate_token"
+) -> Int32 = "objc2_gss_decapsulate_token"
 
 ///|
 pub fn gss_decapsulate_token(
@@ -811,7 +811,7 @@ extern "C" fn objc2_ffi_gss_encapsulate_token(
   input_token : @Objc2Runtime.Ptr,
   oid : @Objc2Runtime.Ptr,
   output_token : @Objc2Runtime.Ptr,
-) -> Int32 = "gss_encapsulate_token"
+) -> Int32 = "objc2_gss_encapsulate_token"
 
 ///|
 pub fn gss_encapsulate_token(
@@ -1644,7 +1644,7 @@ pub fn gss_krb5_set_allowable_enctypes(
 pub extern "C" fn gss_oid_equal(
   a : @Objc2Runtime.Ptr,
   b : @Objc2Runtime.Ptr,
-) -> Int32 = "gss_oid_equal"
+) -> Int32 = "objc2_gss_oid_equal"
 
 ///|
 #borrow(minor_status, oid, oid_str)
@@ -2066,7 +2066,7 @@ pub fn gss_unwrap(
 
 ///|
 #borrow(name, user)
-extern "C" fn objc2_ffi_gss_userok(name : GssName, user : Bytes) -> Int32 = "gss_userok"
+extern "C" fn objc2_ffi_gss_userok(name : GssName, user : Bytes) -> Int32 = "objc2_gss_userok"
 
 ///|
 pub fn gss_userok(name : GssName, user : String) -> Int32 {
@@ -2240,7 +2240,7 @@ pub fn gsskrb5_extract_authz_data_from_sec_context(
 #borrow(identity)
 extern "C" fn objc2_ffi_gsskrb5_register_acceptor_identity(
   identity : Bytes,
-) -> Int32 = "gsskrb5_register_acceptor_identity"
+) -> Int32 = "objc2_gsskrb5_register_acceptor_identity"
 
 ///|
 pub fn gsskrb5_register_acceptor_identity(identity : String) -> UInt32 {
@@ -2251,7 +2251,7 @@ pub fn gsskrb5_register_acceptor_identity(identity : String) -> UInt32 {
 #borrow(identity)
 extern "C" fn objc2_ffi_krb5_gss_register_acceptor_identity(
   identity : Bytes,
-) -> Int32 = "krb5_gss_register_acceptor_identity"
+) -> Int32 = "objc2_krb5_gss_register_acceptor_identity"
 
 ///|
 pub fn krb5_gss_register_acceptor_identity(identity : String) -> UInt32 {
@@ -2271,7 +2271,7 @@ pub fn krb5_gss_register_acceptor_identity(identity : String) -> UInt32 {
 #borrow(uuid)
 pub extern "C" fn gss_create_credential_from_uuid(
   uuid : @CoreFoundation.CFUUID,
-) -> GssCredId = "GSSCreateCredentialFromUUID"
+) -> GssCredId = "objc2_GSSCreateCredentialFromUUID"
 
 ///|
 #borrow(mech)
@@ -2279,7 +2279,7 @@ extern "C" fn objc2_ffi_gss_create_error(
   mech : @Objc2Runtime.Ptr,
   major_status : Int32,
   minor_status : Int32,
-) -> @CoreFoundation.CFError = "GSSCreateError"
+) -> @CoreFoundation.CFError = "objc2_GSSCreateError"
 
 ///|
 pub fn gss_create_error(
@@ -2335,13 +2335,13 @@ pub fn[S : @Objc2Runtime.IsCFType] gss_create_name(
 ///
 /// gssapi
 #borrow(cred)
-pub extern "C" fn gss_credential_copy_name(cred : GssCredId) -> GssName = "GSSCredentialCopyName"
+pub extern "C" fn gss_credential_copy_name(cred : GssCredId) -> GssName = "objc2_GSSCredentialCopyName"
 
 ///|
 #borrow(credential)
 extern "C" fn objc2_ffi_gss_credential_copy_uuid(
   credential : GssCredId,
-) -> @CoreFoundation.CFUUID = "GSSCredentialCopyUUID"
+) -> @CoreFoundation.CFUUID = "objc2_GSSCredentialCopyUUID"
 
 ///|
 /// Returns a copy of the UUID of the GSS credential
@@ -2364,7 +2364,7 @@ pub fn gss_credential_copy_uuid(
 
 ///|
 #borrow(cred)
-extern "C" fn objc2_ffi_gss_credential_get_lifetime(cred : GssCredId) -> Int32 = "GSSCredentialGetLifetime"
+extern "C" fn objc2_ffi_gss_credential_get_lifetime(cred : GssCredId) -> Int32 = "objc2_GSSCredentialGetLifetime"
 
 ///|
 /// Return the lifetime (in seconds) left of the credential.
@@ -2384,7 +2384,7 @@ pub fn gss_credential_get_lifetime(cred : GssCredId) -> UInt32 {
 #borrow(name)
 extern "C" fn objc2_ffi_gss_name_create_display_string(
   name : GssName,
-) -> @CoreFoundation.CFString = "GSSNameCreateDisplayString"
+) -> @CoreFoundation.CFString = "objc2_GSSNameCreateDisplayString"
 
 ///|
 /// Returns a string that is suitable for displaying to user, must not

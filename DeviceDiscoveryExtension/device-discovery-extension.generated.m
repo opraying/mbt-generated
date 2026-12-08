@@ -6,6 +6,9 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
+
 enum {
   OBJC2_FAMILY_ALLOC = 0,
   OBJC2_FAMILY_NEW = 1,
@@ -91,15 +94,30 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-void *DDDeviceProtocolToString(int64_t in_value);
+/* DDDeviceProtocolToString: not on every platform; resolved at run time. */
+static void *objc2_na_DDDeviceProtocolToString(int64_t in_value) { objc2_symbol_missing("DDDeviceProtocolToString"); }
+static void *objc2_wk_DDDeviceProtocolToString;
+#define DDDeviceProtocolToString ((void * (*)(int64_t in_value))objc2_weak_symbol(&objc2_wk_DDDeviceProtocolToString, "DDDeviceProtocolToString", (void *)objc2_na_DDDeviceProtocolToString))
 ///|
-void *DDDeviceCategoryToString(int64_t in_value);
+/* DDDeviceCategoryToString: not on every platform; resolved at run time. */
+static void *objc2_na_DDDeviceCategoryToString(int64_t in_value) { objc2_symbol_missing("DDDeviceCategoryToString"); }
+static void *objc2_wk_DDDeviceCategoryToString;
+#define DDDeviceCategoryToString ((void * (*)(int64_t in_value))objc2_weak_symbol(&objc2_wk_DDDeviceCategoryToString, "DDDeviceCategoryToString", (void *)objc2_na_DDDeviceCategoryToString))
 ///|
-void *DDDeviceStateToString(int64_t in_value);
+/* DDDeviceStateToString: not on every platform; resolved at run time. */
+static void *objc2_na_DDDeviceStateToString(int64_t in_value) { objc2_symbol_missing("DDDeviceStateToString"); }
+static void *objc2_wk_DDDeviceStateToString;
+#define DDDeviceStateToString ((void * (*)(int64_t in_value))objc2_weak_symbol(&objc2_wk_DDDeviceStateToString, "DDDeviceStateToString", (void *)objc2_na_DDDeviceStateToString))
 ///|
-void *DDDeviceMediaPlaybackStateToString(int64_t in_value);
+/* DDDeviceMediaPlaybackStateToString: not on every platform; resolved at run time. */
+static void *objc2_na_DDDeviceMediaPlaybackStateToString(int64_t in_value) { objc2_symbol_missing("DDDeviceMediaPlaybackStateToString"); }
+static void *objc2_wk_DDDeviceMediaPlaybackStateToString;
+#define DDDeviceMediaPlaybackStateToString ((void * (*)(int64_t in_value))objc2_weak_symbol(&objc2_wk_DDDeviceMediaPlaybackStateToString, "DDDeviceMediaPlaybackStateToString", (void *)objc2_na_DDDeviceMediaPlaybackStateToString))
 ///|
-void *DDEventTypeToString(int64_t in_value);
+/* DDEventTypeToString: not on every platform; resolved at run time. */
+static void *objc2_na_DDEventTypeToString(int64_t in_value) { objc2_symbol_missing("DDEventTypeToString"); }
+static void *objc2_wk_DDEventTypeToString;
+#define DDEventTypeToString ((void * (*)(int64_t in_value))objc2_weak_symbol(&objc2_wk_DDEventTypeToString, "DDEventTypeToString", (void *)objc2_na_DDEventTypeToString))
 ///|
 
 ///|

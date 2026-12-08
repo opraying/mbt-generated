@@ -23287,7 +23287,7 @@ pub fn io_master_port(
 ///|
 extern "C" fn objc2_ffi_io_notification_port_create(
   main_port : Int32,
-) -> IONotificationPort = "IONotificationPortCreate"
+) -> IONotificationPort = "objc2_IONotificationPortCreate"
 
 ///|
 /// Creates and returns a notification object for receiving IOKit notifications of new devices or state changes.
@@ -23317,7 +23317,7 @@ pub fn io_notification_port_create(main_port : UInt32) -> IONotificationPort {
 #borrow(notify)
 pub extern "C" fn io_notification_port_destroy(
   notify : IONotificationPort,
-) -> Unit = "IONotificationPortDestroy"
+) -> Unit = "objc2_IONotificationPortDestroy"
 
 ///|
 /// Returns a CFRunLoopSource to be used to listen for notifications.
@@ -23338,13 +23338,13 @@ pub extern "C" fn io_notification_port_destroy(
 #borrow(notify)
 pub extern "C" fn io_notification_port_get_run_loop_source(
   notify : IONotificationPort,
-) -> @CoreFoundation.CFRunLoopSource = "IONotificationPortGetRunLoopSource"
+) -> @CoreFoundation.CFRunLoopSource = "objc2_IONotificationPortGetRunLoopSource"
 
 ///|
 #borrow(notify)
 extern "C" fn objc2_ffi_io_notification_port_get_mach_port(
   notify : IONotificationPort,
-) -> Int32 = "IONotificationPortGetMachPort"
+) -> Int32 = "objc2_IONotificationPortGetMachPort"
 
 ///|
 /// Returns a mach_port to be used to listen for notifications.
@@ -23387,7 +23387,7 @@ pub fn io_notification_port_get_mach_port(
 #borrow(notify)
 pub extern "C" fn io_notification_port_set_importance_receiver_status(
   notify : IONotificationPort,
-) -> Int32 = "IONotificationPortSetImportanceReceiver"
+) -> Int32 = "objc2_IONotificationPortSetImportanceReceiver"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `io_notification_port_set_importance_receiver_status` returns the raw code.
@@ -23488,7 +23488,7 @@ pub fn io_create_receive_port(
 }
 
 ///|
-extern "C" fn objc2_ffi_io_object_release(object : Int32) -> Int32 = "IOObjectRelease"
+extern "C" fn objc2_ffi_io_object_release(object : Int32) -> Int32 = "objc2_IOObjectRelease"
 
 ///|
 /// Releases an object handle previously returned by IOKitLib.
@@ -23528,7 +23528,7 @@ pub fn io_object_release(
 }
 
 ///|
-extern "C" fn objc2_ffi_io_object_retain(object : Int32) -> Int32 = "IOObjectRetain"
+extern "C" fn objc2_ffi_io_object_retain(object : Int32) -> Int32 = "objc2_IOObjectRetain"
 
 ///|
 /// Retains an object handle previously returned by IOKitLib.
@@ -23617,7 +23617,7 @@ pub fn io_object_get_class(
 ///|
 extern "C" fn objc2_ffi_io_object_copy_class(
   object : Int32,
-) -> @CoreFoundation.CFString = "IOObjectCopyClass"
+) -> @CoreFoundation.CFString = "objc2_IOObjectCopyClass"
 
 ///|
 /// Return the class name of an IOKit object.
@@ -23642,7 +23642,7 @@ pub fn io_object_copy_class(
 #borrow(classname)
 extern "C" fn objc2_ffi_io_object_copy_superclass_for_class(
   classname : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "IOObjectCopySuperclassForClass"
+) -> @CoreFoundation.CFString = "objc2_IOObjectCopySuperclassForClass"
 
 ///|
 /// Return the superclass name of the given class.
@@ -23668,7 +23668,7 @@ pub fn[S : @CoreFoundation.AsCFString] io_object_copy_superclass_for_class(
 #borrow(classname)
 extern "C" fn objc2_ffi_io_object_copy_bundle_identifier_for_class(
   classname : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "IOObjectCopyBundleIdentifierForClass"
+) -> @CoreFoundation.CFString = "objc2_IOObjectCopyBundleIdentifierForClass"
 
 ///|
 /// Return the bundle identifier of the given class.
@@ -23717,7 +23717,7 @@ pub fn io_object_conforms_to(object : UInt32, class_name : Bytes) -> Int32 {
 extern "C" fn objc2_ffi_io_object_is_equal_to(
   object : Int32,
   an_object : Int32,
-) -> Int32 = "IOObjectIsEqualTo"
+) -> Int32 = "objc2_IOObjectIsEqualTo"
 
 ///|
 /// Checks two object handles to see if they represent the same kernel object.
@@ -23741,7 +23741,7 @@ pub fn io_object_is_equal_to(object : UInt32, an_object : UInt32) -> Int32 {
 ///|
 extern "C" fn objc2_ffi_io_object_get_kernel_retain_count(
   object : Int32,
-) -> Int32 = "IOObjectGetKernelRetainCount"
+) -> Int32 = "objc2_IOObjectGetKernelRetainCount"
 
 ///|
 /// Returns kernel retain count of an IOKit object.
@@ -23761,7 +23761,7 @@ pub fn io_object_get_kernel_retain_count(object : UInt32) -> UInt32 {
 ///|
 extern "C" fn objc2_ffi_io_object_get_user_retain_count(
   object : Int32,
-) -> Int32 = "IOObjectGetUserRetainCount"
+) -> Int32 = "objc2_IOObjectGetUserRetainCount"
 
 ///|
 /// Returns the retain count for the current process of an IOKit object.
@@ -23779,7 +23779,7 @@ pub fn io_object_get_user_retain_count(object : UInt32) -> UInt32 {
 }
 
 ///|
-extern "C" fn objc2_ffi_io_object_get_retain_count(object : Int32) -> Int32 = "IOObjectGetRetainCount"
+extern "C" fn objc2_ffi_io_object_get_retain_count(object : Int32) -> Int32 = "objc2_IOObjectGetRetainCount"
 
 ///|
 /// Returns kernel retain count of an IOKit object. Identical to IOObjectGetKernelRetainCount() but available prior to Mac OS 10.6.
@@ -23797,7 +23797,7 @@ pub fn io_object_get_retain_count(object : UInt32) -> UInt32 {
 }
 
 ///|
-extern "C" fn objc2_ffi_io_iterator_next(iterator : Int32) -> Int32 = "IOIteratorNext"
+extern "C" fn objc2_ffi_io_iterator_next(iterator : Int32) -> Int32 = "objc2_IOIteratorNext"
 
 ///|
 /// Returns the next object in an iteration.
@@ -23815,7 +23815,7 @@ pub fn io_iterator_next(iterator : UInt32) -> UInt32 {
 }
 
 ///|
-extern "C" fn objc2_ffi_io_iterator_reset(iterator : Int32) -> Unit = "IOIteratorReset"
+extern "C" fn objc2_ffi_io_iterator_reset(iterator : Int32) -> Unit = "objc2_IOIteratorReset"
 
 ///|
 /// Resets an iteration back to the beginning.
@@ -23831,7 +23831,7 @@ pub fn io_iterator_reset(iterator : UInt32) -> Unit {
 }
 
 ///|
-extern "C" fn objc2_ffi_io_iterator_is_valid(iterator : Int32) -> Int32 = "IOIteratorIsValid"
+extern "C" fn objc2_ffi_io_iterator_is_valid(iterator : Int32) -> Int32 = "objc2_IOIteratorIsValid"
 
 ///|
 /// Checks an iterator is still valid.
@@ -24369,7 +24369,7 @@ pub fn io_service_open_as_file_descriptor(
 }
 
 ///|
-extern "C" fn objc2_ffi_io_service_close(connect : Int32) -> Int32 = "IOServiceClose"
+extern "C" fn objc2_ffi_io_service_close(connect : Int32) -> Int32 = "objc2_IOServiceClose"
 
 ///|
 /// Close a connection to an IOService and destroy the connect handle.
@@ -24409,7 +24409,7 @@ pub fn io_service_close(
 }
 
 ///|
-extern "C" fn objc2_ffi_io_connect_add_ref(connect : Int32) -> Int32 = "IOConnectAddRef"
+extern "C" fn objc2_ffi_io_connect_add_ref(connect : Int32) -> Int32 = "objc2_IOConnectAddRef"
 
 ///|
 /// Adds a reference to the connect handle.
@@ -24449,7 +24449,7 @@ pub fn io_connect_add_ref(
 }
 
 ///|
-extern "C" fn objc2_ffi_io_connect_release(connect : Int32) -> Int32 = "IOConnectRelease"
+extern "C" fn objc2_ffi_io_connect_release(connect : Int32) -> Int32 = "objc2_IOConnectRelease"
 
 ///|
 /// Remove a reference to the connect handle.
@@ -24549,7 +24549,7 @@ extern "C" fn objc2_ffi_io_connect_set_notification_port(
   type_ : Int32,
   port : Int32,
   reference : Int64,
-) -> Int32 = "IOConnectSetNotificationPort"
+) -> Int32 = "objc2_IOConnectSetNotificationPort"
 
 ///|
 /// Set a port to receive family specific notifications.
@@ -24749,7 +24749,7 @@ extern "C" fn objc2_ffi_io_connect_unmap_memory(
   memory_type : Int32,
   from_task : Int32,
   at_address : Int64,
-) -> Int32 = "IOConnectUnmapMemory"
+) -> Int32 = "objc2_IOConnectUnmapMemory"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iokit/1514527-ioconnectunmapmemory
@@ -24789,7 +24789,7 @@ extern "C" fn objc2_ffi_io_connect_unmap_memory64(
   memory_type : Int32,
   from_task : Int32,
   at_address : Int64,
-) -> Int32 = "IOConnectUnmapMemory64"
+) -> Int32 = "objc2_IOConnectUnmapMemory64"
 
 ///|
 /// Remove a mapping made with IOConnectMapMemory64.
@@ -25735,7 +25735,7 @@ pub fn io_connect_add_client(connect : UInt32, client : UInt32) -> Unit raise {
 }
 
 ///|
-extern "C" fn objc2_ffi_io_registry_get_root_entry(main_port : Int32) -> Int32 = "IORegistryGetRootEntry"
+extern "C" fn objc2_ffi_io_registry_get_root_entry(main_port : Int32) -> Int32 = "objc2_IORegistryGetRootEntry"
 
 ///|
 /// Return a handle to the registry root.
@@ -25780,7 +25780,7 @@ pub fn io_registry_entry_from_path(main_port : UInt32, path : Bytes) -> UInt32 {
 extern "C" fn objc2_ffi_io_registry_entry_copy_from_path(
   main_port : Int32,
   path : @CoreFoundation.CFString,
-) -> Int32 = "IORegistryEntryCopyFromPath"
+) -> Int32 = "objc2_IORegistryEntryCopyFromPath"
 
 ///|
 /// Looks up a registry entry by path.
@@ -25942,7 +25942,7 @@ pub fn io_registry_entry_create_iterator(
 ///|
 extern "C" fn objc2_ffi_io_registry_iterator_enter_entry(
   iterator : Int32,
-) -> Int32 = "IORegistryIteratorEnterEntry"
+) -> Int32 = "objc2_IORegistryIteratorEnterEntry"
 
 ///|
 /// Recurse into the current entry in the registry iteration.
@@ -25978,7 +25978,7 @@ pub fn io_registry_iterator_enter_entry(
 ///|
 extern "C" fn objc2_ffi_io_registry_iterator_exit_entry(
   iterator : Int32,
-) -> Int32 = "IORegistryIteratorExitEntry"
+) -> Int32 = "objc2_IORegistryIteratorExitEntry"
 
 ///|
 /// Exits a level of recursion, restoring the current entry.
@@ -26406,7 +26406,7 @@ extern "C" fn objc2_ffi_io_registry_entry_create_cf_property(
   key : @CoreFoundation.CFString,
   allocator : @CoreFoundation.CFAllocator,
   options : Int32,
-) -> CFType = "IORegistryEntryCreateCFProperty"
+) -> CFType = "objc2_IORegistryEntryCreateCFProperty"
 
 ///|
 /// Create a CF representation of a registry entry's property.
@@ -26942,7 +26942,7 @@ pub fn io_registry_entry_in_plane(entry : UInt32, plane : Bytes) -> Int32 {
 #borrow(name)
 extern "C" fn objc2_ffi_io_service_matching(
   name : Bytes,
-) -> @CoreFoundation.CFMutableDictionary = "IOServiceMatching"
+) -> @CoreFoundation.CFMutableDictionary = "objc2_IOServiceMatching"
 
 ///|
 /// Create a matching dictionary that specifies an IOService class match.
@@ -26967,7 +26967,7 @@ pub fn io_service_matching(
 #borrow(name)
 extern "C" fn objc2_ffi_io_service_name_matching(
   name : Bytes,
-) -> @CoreFoundation.CFMutableDictionary = "IOServiceNameMatching"
+) -> @CoreFoundation.CFMutableDictionary = "objc2_IOServiceNameMatching"
 
 ///|
 /// Create a matching dictionary that specifies an IOService name match.
@@ -26994,7 +26994,7 @@ extern "C" fn objc2_ffi_iobsd_name_matching(
   main_port : Int32,
   options : Int32,
   bsd_name : Bytes,
-) -> @CoreFoundation.CFMutableDictionary = "IOBSDNameMatching"
+) -> @CoreFoundation.CFMutableDictionary = "objc2_IOBSDNameMatching"
 
 ///|
 /// Create a matching dictionary that specifies an IOService match based on BSD device name.
@@ -27054,7 +27054,7 @@ pub fn io_open_firmware_path_matching(
 ///|
 extern "C" fn objc2_ffi_io_registry_entry_id_matching(
   entry_id : Int64,
-) -> @CoreFoundation.CFMutableDictionary = "IORegistryEntryIDMatching"
+) -> @CoreFoundation.CFMutableDictionary = "objc2_IORegistryEntryIDMatching"
 
 ///|
 /// Create a matching dictionary that specifies an IOService match based on a registry entry ID.
@@ -27424,7 +27424,7 @@ pub fn io_destroy_plug_in_interface() -> CFType raise {
 extern "C" fn objc2_ffi_iocf_serialize(
   object : CFType,
   options : Int64,
-) -> @CoreFoundation.CFData = "IOCFSerialize"
+) -> @CoreFoundation.CFData = "objc2_IOCFSerialize"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iokit/1403329-iocfserialize
@@ -27832,7 +27832,7 @@ pub fn io_data_queue_wait_for_available_data(
 }
 
 ///|
-extern "C" fn objc2_ffi_io_data_queue_allocate_notification_port() -> Int32 = "IODataQueueAllocateNotificationPort"
+extern "C" fn objc2_ffi_io_data_queue_allocate_notification_port() -> Int32 = "objc2_IODataQueueAllocateNotificationPort"
 
 ///|
 /// Allocates and returns a new mach port able to receive data available notifications from an IODataQueue.

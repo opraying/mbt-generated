@@ -7,6 +7,7 @@
 #endif
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -833,13 +834,50 @@ static int32_t objc2_na_SCNetworkInterfaceRefreshConfiguration(void *if_name) { 
 static void *objc2_wk_SCNetworkInterfaceRefreshConfiguration;
 #define SCNetworkInterfaceRefreshConfiguration ((int32_t (*)(void *if_name))objc2_weak_symbol(&objc2_wk_SCNetworkInterfaceRefreshConfiguration, "SCNetworkInterfaceRefreshConfiguration", (void *)objc2_na_SCNetworkInterfaceRefreshConfiguration))
 ///|
-void *SCNetworkReachabilityCreateWithAddress(void *allocator, void *address);
+/* SCNetworkReachabilityCreateWithAddress: not on every platform; resolved at run time. */
+static void *objc2_na_SCNetworkReachabilityCreateWithAddress(void *allocator, void *address) { objc2_symbol_missing("SCNetworkReachabilityCreateWithAddress"); }
+static void *objc2_wk_SCNetworkReachabilityCreateWithAddress;
+#define SCNetworkReachabilityCreateWithAddress ((void * (*)(void *allocator, void *address))objc2_weak_symbol(&objc2_wk_SCNetworkReachabilityCreateWithAddress, "SCNetworkReachabilityCreateWithAddress", (void *)objc2_na_SCNetworkReachabilityCreateWithAddress))
 ///|
-void *SCNetworkReachabilityCreateWithAddressPair(void *allocator, void *local_address, void *remote_address);
+/* SCNetworkReachabilityCreateWithAddressPair: not on every platform; resolved at run time. */
+static void *objc2_na_SCNetworkReachabilityCreateWithAddressPair(void *allocator, void *local_address, void *remote_address) { objc2_symbol_missing("SCNetworkReachabilityCreateWithAddressPair"); }
+static void *objc2_wk_SCNetworkReachabilityCreateWithAddressPair;
+#define SCNetworkReachabilityCreateWithAddressPair ((void * (*)(void *allocator, void *local_address, void *remote_address))objc2_weak_symbol(&objc2_wk_SCNetworkReachabilityCreateWithAddressPair, "SCNetworkReachabilityCreateWithAddressPair", (void *)objc2_na_SCNetworkReachabilityCreateWithAddressPair))
 ///|
-int32_t SCNetworkReachabilityGetFlags(void *target, void *flags);
+/* SCNetworkReachabilityCreateWithName: not on every platform; resolved at run time. */
+static void *objc2_na_SCNetworkReachabilityCreateWithName(void *allocator, void *nodename) { objc2_symbol_missing("SCNetworkReachabilityCreateWithName"); }
+static void *objc2_wk_SCNetworkReachabilityCreateWithName;
+#define SCNetworkReachabilityCreateWithName ((void * (*)(void *allocator, void *nodename))objc2_weak_symbol(&objc2_wk_SCNetworkReachabilityCreateWithName, "SCNetworkReachabilityCreateWithName", (void *)objc2_na_SCNetworkReachabilityCreateWithName))
 ///|
-int32_t SCNetworkReachabilitySetDispatchQueue(void *target, void *queue);
+/* SCNetworkReachabilityGetTypeID: not on every platform; resolved at run time. */
+static int64_t objc2_na_SCNetworkReachabilityGetTypeID(void) { objc2_symbol_missing("SCNetworkReachabilityGetTypeID"); }
+static void *objc2_wk_SCNetworkReachabilityGetTypeID;
+#define SCNetworkReachabilityGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_SCNetworkReachabilityGetTypeID, "SCNetworkReachabilityGetTypeID", (void *)objc2_na_SCNetworkReachabilityGetTypeID))
+///|
+/* SCNetworkReachabilityGetFlags: not on every platform; resolved at run time. */
+static int32_t objc2_na_SCNetworkReachabilityGetFlags(void *target, void *flags) { objc2_symbol_missing("SCNetworkReachabilityGetFlags"); }
+static void *objc2_wk_SCNetworkReachabilityGetFlags;
+#define SCNetworkReachabilityGetFlags ((int32_t (*)(void *target, void *flags))objc2_weak_symbol(&objc2_wk_SCNetworkReachabilityGetFlags, "SCNetworkReachabilityGetFlags", (void *)objc2_na_SCNetworkReachabilityGetFlags))
+///|
+/* SCNetworkReachabilitySetCallback: not on every platform; resolved at run time. */
+static int32_t objc2_na_SCNetworkReachabilitySetCallback(void *target, void *callout, void *context) { objc2_symbol_missing("SCNetworkReachabilitySetCallback"); }
+static void *objc2_wk_SCNetworkReachabilitySetCallback;
+#define SCNetworkReachabilitySetCallback ((int32_t (*)(void *target, void *callout, void *context))objc2_weak_symbol(&objc2_wk_SCNetworkReachabilitySetCallback, "SCNetworkReachabilitySetCallback", (void *)objc2_na_SCNetworkReachabilitySetCallback))
+///|
+/* SCNetworkReachabilityScheduleWithRunLoop: not on every platform; resolved at run time. */
+static int32_t objc2_na_SCNetworkReachabilityScheduleWithRunLoop(void *target, void *run_loop, void *run_loop_mode) { objc2_symbol_missing("SCNetworkReachabilityScheduleWithRunLoop"); }
+static void *objc2_wk_SCNetworkReachabilityScheduleWithRunLoop;
+#define SCNetworkReachabilityScheduleWithRunLoop ((int32_t (*)(void *target, void *run_loop, void *run_loop_mode))objc2_weak_symbol(&objc2_wk_SCNetworkReachabilityScheduleWithRunLoop, "SCNetworkReachabilityScheduleWithRunLoop", (void *)objc2_na_SCNetworkReachabilityScheduleWithRunLoop))
+///|
+/* SCNetworkReachabilityUnscheduleFromRunLoop: not on every platform; resolved at run time. */
+static int32_t objc2_na_SCNetworkReachabilityUnscheduleFromRunLoop(void *target, void *run_loop, void *run_loop_mode) { objc2_symbol_missing("SCNetworkReachabilityUnscheduleFromRunLoop"); }
+static void *objc2_wk_SCNetworkReachabilityUnscheduleFromRunLoop;
+#define SCNetworkReachabilityUnscheduleFromRunLoop ((int32_t (*)(void *target, void *run_loop, void *run_loop_mode))objc2_weak_symbol(&objc2_wk_SCNetworkReachabilityUnscheduleFromRunLoop, "SCNetworkReachabilityUnscheduleFromRunLoop", (void *)objc2_na_SCNetworkReachabilityUnscheduleFromRunLoop))
+///|
+/* SCNetworkReachabilitySetDispatchQueue: not on every platform; resolved at run time. */
+static int32_t objc2_na_SCNetworkReachabilitySetDispatchQueue(void *target, void *queue) { objc2_symbol_missing("SCNetworkReachabilitySetDispatchQueue"); }
+static void *objc2_wk_SCNetworkReachabilitySetDispatchQueue;
+#define SCNetworkReachabilitySetDispatchQueue ((int32_t (*)(void *target, void *queue))objc2_weak_symbol(&objc2_wk_SCNetworkReachabilitySetDispatchQueue, "SCNetworkReachabilitySetDispatchQueue", (void *)objc2_na_SCNetworkReachabilitySetDispatchQueue))
 ///|
 /* SCNetworkConnectionGetTypeID: not on every platform; resolved at run time. */
 static int64_t objc2_na_SCNetworkConnectionGetTypeID(void) { int64_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -906,7 +944,20 @@ static int32_t objc2_na_SCNetworkConnectionSetDispatchQueue(void *connection, vo
 static void *objc2_wk_SCNetworkConnectionSetDispatchQueue;
 #define SCNetworkConnectionSetDispatchQueue ((int32_t (*)(void *connection, void *queue))objc2_weak_symbol(&objc2_wk_SCNetworkConnectionSetDispatchQueue, "SCNetworkConnectionSetDispatchQueue", (void *)objc2_na_SCNetworkConnectionSetDispatchQueue))
 ///|
-void *SCErrorString(int32_t status);
+/* SCCopyLastError: not on every platform; resolved at run time. */
+static void *objc2_na_SCCopyLastError(void) { objc2_symbol_missing("SCCopyLastError"); }
+static void *objc2_wk_SCCopyLastError;
+#define SCCopyLastError ((void * (*)(void))objc2_weak_symbol(&objc2_wk_SCCopyLastError, "SCCopyLastError", (void *)objc2_na_SCCopyLastError))
+///|
+/* SCError: not on every platform; resolved at run time. */
+static int32_t objc2_na_SCError(void) { objc2_symbol_missing("SCError"); }
+static void *objc2_wk_SCError;
+#define SCError ((int32_t (*)(void))objc2_weak_symbol(&objc2_wk_SCError, "SCError", (void *)objc2_na_SCError))
+///|
+/* SCErrorString: not on every platform; resolved at run time. */
+static void *objc2_na_SCErrorString(int32_t status) { objc2_symbol_missing("SCErrorString"); }
+static void *objc2_wk_SCErrorString;
+#define SCErrorString ((void * (*)(int32_t status))objc2_weak_symbol(&objc2_wk_SCErrorString, "SCErrorString", (void *)objc2_na_SCErrorString))
 ///|
 
 ///|
@@ -1865,8 +1916,38 @@ void *objc2_SCNetworkReachabilityCreateWithAddressPair(void *allocator, int32_t 
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_SCNetworkReachabilityCreateWithName(void *allocator, void *nodename) {
+  return SCNetworkReachabilityCreateWithName(allocator, nodename);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_SCNetworkReachabilityGetTypeID(void) {
+  return SCNetworkReachabilityGetTypeID();
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_SCNetworkReachabilityGetFlags(void *target, void *flags) {
   return SCNetworkReachabilityGetFlags(target, objc2_bytes_or_null(flags));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_SCNetworkReachabilitySetCallback(void *target, void *callout, void *context) {
+  return SCNetworkReachabilitySetCallback(target, callout, context);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_SCNetworkReachabilityScheduleWithRunLoop(void *target, void *run_loop, void *run_loop_mode) {
+  return SCNetworkReachabilityScheduleWithRunLoop(target, run_loop, run_loop_mode);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_SCNetworkReachabilityUnscheduleFromRunLoop(void *target, void *run_loop, void *run_loop_mode) {
+  return SCNetworkReachabilityUnscheduleFromRunLoop(target, run_loop, run_loop_mode);
 }
 
 ///|
@@ -1959,6 +2040,18 @@ int32_t objc2_SCNetworkConnectionUnscheduleFromRunLoop(void *connection, void *r
 MOONBIT_FFI_EXPORT
 int32_t objc2_SCNetworkConnectionSetDispatchQueue(void *connection, void *queue) {
   return SCNetworkConnectionSetDispatchQueue(connection, objc2_unwrap(queue));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_SCCopyLastError(void) {
+  return SCCopyLastError();
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_SCError(void) {
+  return SCError();
 }
 
 ///|

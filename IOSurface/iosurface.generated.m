@@ -7,21 +7,280 @@
 #endif
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 void *objc2_bytes_or_null(void *b);
 void objc2_set_last_status(int32_t status);
 
-int32_t IOSurfaceLock(void *buffer, int32_t options, void *seed);
+/* IOSurfaceGetTypeID: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetTypeID(void) { objc2_symbol_missing("IOSurfaceGetTypeID"); }
+static void *objc2_wk_IOSurfaceGetTypeID;
+#define IOSurfaceGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_IOSurfaceGetTypeID, "IOSurfaceGetTypeID", (void *)objc2_na_IOSurfaceGetTypeID))
 ///|
-int32_t IOSurfaceUnlock(void *buffer, int32_t options, void *seed);
+/* IOSurfaceCreate: not on every platform; resolved at run time. */
+static void *objc2_na_IOSurfaceCreate(void *properties) { objc2_symbol_missing("IOSurfaceCreate"); }
+static void *objc2_wk_IOSurfaceCreate;
+#define IOSurfaceCreate ((void * (*)(void *properties))objc2_weak_symbol(&objc2_wk_IOSurfaceCreate, "IOSurfaceCreate", (void *)objc2_na_IOSurfaceCreate))
 ///|
-int32_t IOSurfaceSetPurgeable(void *buffer, int32_t new_state, void *old_state);
+/* IOSurfaceLookup: not on every platform; resolved at run time. */
+static void *objc2_na_IOSurfaceLookup(int32_t csid) { objc2_symbol_missing("IOSurfaceLookup"); }
+static void *objc2_wk_IOSurfaceLookup;
+#define IOSurfaceLookup ((void * (*)(int32_t csid))objc2_weak_symbol(&objc2_wk_IOSurfaceLookup, "IOSurfaceLookup", (void *)objc2_na_IOSurfaceLookup))
+///|
+/* IOSurfaceGetID: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceGetID(void *buffer) { objc2_symbol_missing("IOSurfaceGetID"); }
+static void *objc2_wk_IOSurfaceGetID;
+#define IOSurfaceGetID ((int32_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetID, "IOSurfaceGetID", (void *)objc2_na_IOSurfaceGetID))
+///|
+/* IOSurfaceLock: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceLock(void *buffer, int32_t options, void *seed) { objc2_symbol_missing("IOSurfaceLock"); }
+static void *objc2_wk_IOSurfaceLock;
+#define IOSurfaceLock ((int32_t (*)(void *buffer, int32_t options, void *seed))objc2_weak_symbol(&objc2_wk_IOSurfaceLock, "IOSurfaceLock", (void *)objc2_na_IOSurfaceLock))
+///|
+/* IOSurfaceUnlock: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceUnlock(void *buffer, int32_t options, void *seed) { objc2_symbol_missing("IOSurfaceUnlock"); }
+static void *objc2_wk_IOSurfaceUnlock;
+#define IOSurfaceUnlock ((int32_t (*)(void *buffer, int32_t options, void *seed))objc2_weak_symbol(&objc2_wk_IOSurfaceUnlock, "IOSurfaceUnlock", (void *)objc2_na_IOSurfaceUnlock))
+///|
+/* IOSurfaceGetAllocSize: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetAllocSize(void *buffer) { objc2_symbol_missing("IOSurfaceGetAllocSize"); }
+static void *objc2_wk_IOSurfaceGetAllocSize;
+#define IOSurfaceGetAllocSize ((int64_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetAllocSize, "IOSurfaceGetAllocSize", (void *)objc2_na_IOSurfaceGetAllocSize))
+///|
+/* IOSurfaceGetWidth: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetWidth(void *buffer) { objc2_symbol_missing("IOSurfaceGetWidth"); }
+static void *objc2_wk_IOSurfaceGetWidth;
+#define IOSurfaceGetWidth ((int64_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetWidth, "IOSurfaceGetWidth", (void *)objc2_na_IOSurfaceGetWidth))
+///|
+/* IOSurfaceGetHeight: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetHeight(void *buffer) { objc2_symbol_missing("IOSurfaceGetHeight"); }
+static void *objc2_wk_IOSurfaceGetHeight;
+#define IOSurfaceGetHeight ((int64_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetHeight, "IOSurfaceGetHeight", (void *)objc2_na_IOSurfaceGetHeight))
+///|
+/* IOSurfaceGetBytesPerElement: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetBytesPerElement(void *buffer) { objc2_symbol_missing("IOSurfaceGetBytesPerElement"); }
+static void *objc2_wk_IOSurfaceGetBytesPerElement;
+#define IOSurfaceGetBytesPerElement ((int64_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetBytesPerElement, "IOSurfaceGetBytesPerElement", (void *)objc2_na_IOSurfaceGetBytesPerElement))
+///|
+/* IOSurfaceGetBytesPerRow: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetBytesPerRow(void *buffer) { objc2_symbol_missing("IOSurfaceGetBytesPerRow"); }
+static void *objc2_wk_IOSurfaceGetBytesPerRow;
+#define IOSurfaceGetBytesPerRow ((int64_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetBytesPerRow, "IOSurfaceGetBytesPerRow", (void *)objc2_na_IOSurfaceGetBytesPerRow))
+///|
+/* IOSurfaceGetBaseAddress: not on every platform; resolved at run time. */
+static void *objc2_na_IOSurfaceGetBaseAddress(void *buffer) { objc2_symbol_missing("IOSurfaceGetBaseAddress"); }
+static void *objc2_wk_IOSurfaceGetBaseAddress;
+#define IOSurfaceGetBaseAddress ((void * (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetBaseAddress, "IOSurfaceGetBaseAddress", (void *)objc2_na_IOSurfaceGetBaseAddress))
+///|
+/* IOSurfaceGetElementWidth: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetElementWidth(void *buffer) { objc2_symbol_missing("IOSurfaceGetElementWidth"); }
+static void *objc2_wk_IOSurfaceGetElementWidth;
+#define IOSurfaceGetElementWidth ((int64_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetElementWidth, "IOSurfaceGetElementWidth", (void *)objc2_na_IOSurfaceGetElementWidth))
+///|
+/* IOSurfaceGetElementHeight: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetElementHeight(void *buffer) { objc2_symbol_missing("IOSurfaceGetElementHeight"); }
+static void *objc2_wk_IOSurfaceGetElementHeight;
+#define IOSurfaceGetElementHeight ((int64_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetElementHeight, "IOSurfaceGetElementHeight", (void *)objc2_na_IOSurfaceGetElementHeight))
+///|
+/* IOSurfaceGetPixelFormat: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceGetPixelFormat(void *buffer) { objc2_symbol_missing("IOSurfaceGetPixelFormat"); }
+static void *objc2_wk_IOSurfaceGetPixelFormat;
+#define IOSurfaceGetPixelFormat ((int32_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetPixelFormat, "IOSurfaceGetPixelFormat", (void *)objc2_na_IOSurfaceGetPixelFormat))
+///|
+/* IOSurfaceGetSeed: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceGetSeed(void *buffer) { objc2_symbol_missing("IOSurfaceGetSeed"); }
+static void *objc2_wk_IOSurfaceGetSeed;
+#define IOSurfaceGetSeed ((int32_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetSeed, "IOSurfaceGetSeed", (void *)objc2_na_IOSurfaceGetSeed))
+///|
+/* IOSurfaceGetPlaneCount: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetPlaneCount(void *buffer) { objc2_symbol_missing("IOSurfaceGetPlaneCount"); }
+static void *objc2_wk_IOSurfaceGetPlaneCount;
+#define IOSurfaceGetPlaneCount ((int64_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetPlaneCount, "IOSurfaceGetPlaneCount", (void *)objc2_na_IOSurfaceGetPlaneCount))
+///|
+/* IOSurfaceGetWidthOfPlane: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetWidthOfPlane(void *buffer, int64_t plane_index) { objc2_symbol_missing("IOSurfaceGetWidthOfPlane"); }
+static void *objc2_wk_IOSurfaceGetWidthOfPlane;
+#define IOSurfaceGetWidthOfPlane ((int64_t (*)(void *buffer, int64_t plane_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetWidthOfPlane, "IOSurfaceGetWidthOfPlane", (void *)objc2_na_IOSurfaceGetWidthOfPlane))
+///|
+/* IOSurfaceGetHeightOfPlane: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetHeightOfPlane(void *buffer, int64_t plane_index) { objc2_symbol_missing("IOSurfaceGetHeightOfPlane"); }
+static void *objc2_wk_IOSurfaceGetHeightOfPlane;
+#define IOSurfaceGetHeightOfPlane ((int64_t (*)(void *buffer, int64_t plane_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetHeightOfPlane, "IOSurfaceGetHeightOfPlane", (void *)objc2_na_IOSurfaceGetHeightOfPlane))
+///|
+/* IOSurfaceGetBytesPerElementOfPlane: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetBytesPerElementOfPlane(void *buffer, int64_t plane_index) { objc2_symbol_missing("IOSurfaceGetBytesPerElementOfPlane"); }
+static void *objc2_wk_IOSurfaceGetBytesPerElementOfPlane;
+#define IOSurfaceGetBytesPerElementOfPlane ((int64_t (*)(void *buffer, int64_t plane_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetBytesPerElementOfPlane, "IOSurfaceGetBytesPerElementOfPlane", (void *)objc2_na_IOSurfaceGetBytesPerElementOfPlane))
+///|
+/* IOSurfaceGetBytesPerRowOfPlane: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetBytesPerRowOfPlane(void *buffer, int64_t plane_index) { objc2_symbol_missing("IOSurfaceGetBytesPerRowOfPlane"); }
+static void *objc2_wk_IOSurfaceGetBytesPerRowOfPlane;
+#define IOSurfaceGetBytesPerRowOfPlane ((int64_t (*)(void *buffer, int64_t plane_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetBytesPerRowOfPlane, "IOSurfaceGetBytesPerRowOfPlane", (void *)objc2_na_IOSurfaceGetBytesPerRowOfPlane))
+///|
+/* IOSurfaceGetBaseAddressOfPlane: not on every platform; resolved at run time. */
+static void *objc2_na_IOSurfaceGetBaseAddressOfPlane(void *buffer, int64_t plane_index) { objc2_symbol_missing("IOSurfaceGetBaseAddressOfPlane"); }
+static void *objc2_wk_IOSurfaceGetBaseAddressOfPlane;
+#define IOSurfaceGetBaseAddressOfPlane ((void * (*)(void *buffer, int64_t plane_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetBaseAddressOfPlane, "IOSurfaceGetBaseAddressOfPlane", (void *)objc2_na_IOSurfaceGetBaseAddressOfPlane))
+///|
+/* IOSurfaceGetElementWidthOfPlane: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetElementWidthOfPlane(void *buffer, int64_t plane_index) { objc2_symbol_missing("IOSurfaceGetElementWidthOfPlane"); }
+static void *objc2_wk_IOSurfaceGetElementWidthOfPlane;
+#define IOSurfaceGetElementWidthOfPlane ((int64_t (*)(void *buffer, int64_t plane_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetElementWidthOfPlane, "IOSurfaceGetElementWidthOfPlane", (void *)objc2_na_IOSurfaceGetElementWidthOfPlane))
+///|
+/* IOSurfaceGetElementHeightOfPlane: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetElementHeightOfPlane(void *buffer, int64_t plane_index) { objc2_symbol_missing("IOSurfaceGetElementHeightOfPlane"); }
+static void *objc2_wk_IOSurfaceGetElementHeightOfPlane;
+#define IOSurfaceGetElementHeightOfPlane ((int64_t (*)(void *buffer, int64_t plane_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetElementHeightOfPlane, "IOSurfaceGetElementHeightOfPlane", (void *)objc2_na_IOSurfaceGetElementHeightOfPlane))
+///|
+/* IOSurfaceGetNumberOfComponentsOfPlane: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetNumberOfComponentsOfPlane(void *buffer, int64_t plane_index) { objc2_symbol_missing("IOSurfaceGetNumberOfComponentsOfPlane"); }
+static void *objc2_wk_IOSurfaceGetNumberOfComponentsOfPlane;
+#define IOSurfaceGetNumberOfComponentsOfPlane ((int64_t (*)(void *buffer, int64_t plane_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetNumberOfComponentsOfPlane, "IOSurfaceGetNumberOfComponentsOfPlane", (void *)objc2_na_IOSurfaceGetNumberOfComponentsOfPlane))
+///|
+/* IOSurfaceGetNameOfComponentOfPlane: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceGetNameOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) { objc2_symbol_missing("IOSurfaceGetNameOfComponentOfPlane"); }
+static void *objc2_wk_IOSurfaceGetNameOfComponentOfPlane;
+#define IOSurfaceGetNameOfComponentOfPlane ((int32_t (*)(void *buffer, int64_t plane_index, int64_t component_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetNameOfComponentOfPlane, "IOSurfaceGetNameOfComponentOfPlane", (void *)objc2_na_IOSurfaceGetNameOfComponentOfPlane))
+///|
+/* IOSurfaceGetTypeOfComponentOfPlane: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceGetTypeOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) { objc2_symbol_missing("IOSurfaceGetTypeOfComponentOfPlane"); }
+static void *objc2_wk_IOSurfaceGetTypeOfComponentOfPlane;
+#define IOSurfaceGetTypeOfComponentOfPlane ((int32_t (*)(void *buffer, int64_t plane_index, int64_t component_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetTypeOfComponentOfPlane, "IOSurfaceGetTypeOfComponentOfPlane", (void *)objc2_na_IOSurfaceGetTypeOfComponentOfPlane))
+///|
+/* IOSurfaceGetRangeOfComponentOfPlane: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceGetRangeOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) { objc2_symbol_missing("IOSurfaceGetRangeOfComponentOfPlane"); }
+static void *objc2_wk_IOSurfaceGetRangeOfComponentOfPlane;
+#define IOSurfaceGetRangeOfComponentOfPlane ((int32_t (*)(void *buffer, int64_t plane_index, int64_t component_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetRangeOfComponentOfPlane, "IOSurfaceGetRangeOfComponentOfPlane", (void *)objc2_na_IOSurfaceGetRangeOfComponentOfPlane))
+///|
+/* IOSurfaceGetBitDepthOfComponentOfPlane: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetBitDepthOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) { objc2_symbol_missing("IOSurfaceGetBitDepthOfComponentOfPlane"); }
+static void *objc2_wk_IOSurfaceGetBitDepthOfComponentOfPlane;
+#define IOSurfaceGetBitDepthOfComponentOfPlane ((int64_t (*)(void *buffer, int64_t plane_index, int64_t component_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetBitDepthOfComponentOfPlane, "IOSurfaceGetBitDepthOfComponentOfPlane", (void *)objc2_na_IOSurfaceGetBitDepthOfComponentOfPlane))
+///|
+/* IOSurfaceGetBitOffsetOfComponentOfPlane: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetBitOffsetOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) { objc2_symbol_missing("IOSurfaceGetBitOffsetOfComponentOfPlane"); }
+static void *objc2_wk_IOSurfaceGetBitOffsetOfComponentOfPlane;
+#define IOSurfaceGetBitOffsetOfComponentOfPlane ((int64_t (*)(void *buffer, int64_t plane_index, int64_t component_index))objc2_weak_symbol(&objc2_wk_IOSurfaceGetBitOffsetOfComponentOfPlane, "IOSurfaceGetBitOffsetOfComponentOfPlane", (void *)objc2_na_IOSurfaceGetBitOffsetOfComponentOfPlane))
+///|
+/* IOSurfaceGetSubsampling: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceGetSubsampling(void *buffer) { objc2_symbol_missing("IOSurfaceGetSubsampling"); }
+static void *objc2_wk_IOSurfaceGetSubsampling;
+#define IOSurfaceGetSubsampling ((int32_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetSubsampling, "IOSurfaceGetSubsampling", (void *)objc2_na_IOSurfaceGetSubsampling))
+///|
+/* IOSurfaceSetValue: not on every platform; resolved at run time. */
+static void objc2_na_IOSurfaceSetValue(void *buffer, void *key, void *value) { objc2_symbol_missing("IOSurfaceSetValue"); }
+static void *objc2_wk_IOSurfaceSetValue;
+#define IOSurfaceSetValue ((void (*)(void *buffer, void *key, void *value))objc2_weak_symbol(&objc2_wk_IOSurfaceSetValue, "IOSurfaceSetValue", (void *)objc2_na_IOSurfaceSetValue))
+///|
+/* IOSurfaceCopyValue: not on every platform; resolved at run time. */
+static void *objc2_na_IOSurfaceCopyValue(void *buffer, void *key) { objc2_symbol_missing("IOSurfaceCopyValue"); }
+static void *objc2_wk_IOSurfaceCopyValue;
+#define IOSurfaceCopyValue ((void * (*)(void *buffer, void *key))objc2_weak_symbol(&objc2_wk_IOSurfaceCopyValue, "IOSurfaceCopyValue", (void *)objc2_na_IOSurfaceCopyValue))
+///|
+/* IOSurfaceRemoveValue: not on every platform; resolved at run time. */
+static void objc2_na_IOSurfaceRemoveValue(void *buffer, void *key) { objc2_symbol_missing("IOSurfaceRemoveValue"); }
+static void *objc2_wk_IOSurfaceRemoveValue;
+#define IOSurfaceRemoveValue ((void (*)(void *buffer, void *key))objc2_weak_symbol(&objc2_wk_IOSurfaceRemoveValue, "IOSurfaceRemoveValue", (void *)objc2_na_IOSurfaceRemoveValue))
+///|
+/* IOSurfaceSetValues: not on every platform; resolved at run time. */
+static void objc2_na_IOSurfaceSetValues(void *buffer, void *keys_and_values) { objc2_symbol_missing("IOSurfaceSetValues"); }
+static void *objc2_wk_IOSurfaceSetValues;
+#define IOSurfaceSetValues ((void (*)(void *buffer, void *keys_and_values))objc2_weak_symbol(&objc2_wk_IOSurfaceSetValues, "IOSurfaceSetValues", (void *)objc2_na_IOSurfaceSetValues))
+///|
+/* IOSurfaceCopyAllValues: not on every platform; resolved at run time. */
+static void *objc2_na_IOSurfaceCopyAllValues(void *buffer) { objc2_symbol_missing("IOSurfaceCopyAllValues"); }
+static void *objc2_wk_IOSurfaceCopyAllValues;
+#define IOSurfaceCopyAllValues ((void * (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceCopyAllValues, "IOSurfaceCopyAllValues", (void *)objc2_na_IOSurfaceCopyAllValues))
+///|
+/* IOSurfaceRemoveAllValues: not on every platform; resolved at run time. */
+static void objc2_na_IOSurfaceRemoveAllValues(void *buffer) { objc2_symbol_missing("IOSurfaceRemoveAllValues"); }
+static void *objc2_wk_IOSurfaceRemoveAllValues;
+#define IOSurfaceRemoveAllValues ((void (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceRemoveAllValues, "IOSurfaceRemoveAllValues", (void *)objc2_na_IOSurfaceRemoveAllValues))
+///|
+/* IOSurfaceCreateMachPort: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceCreateMachPort(void *buffer) { objc2_symbol_missing("IOSurfaceCreateMachPort"); }
+static void *objc2_wk_IOSurfaceCreateMachPort;
+#define IOSurfaceCreateMachPort ((int32_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceCreateMachPort, "IOSurfaceCreateMachPort", (void *)objc2_na_IOSurfaceCreateMachPort))
+///|
+/* IOSurfaceLookupFromMachPort: not on every platform; resolved at run time. */
+static void *objc2_na_IOSurfaceLookupFromMachPort(int32_t port) { objc2_symbol_missing("IOSurfaceLookupFromMachPort"); }
+static void *objc2_wk_IOSurfaceLookupFromMachPort;
+#define IOSurfaceLookupFromMachPort ((void * (*)(int32_t port))objc2_weak_symbol(&objc2_wk_IOSurfaceLookupFromMachPort, "IOSurfaceLookupFromMachPort", (void *)objc2_na_IOSurfaceLookupFromMachPort))
+///|
+/* IOSurfaceGetPropertyMaximum: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetPropertyMaximum(void *property) { objc2_symbol_missing("IOSurfaceGetPropertyMaximum"); }
+static void *objc2_wk_IOSurfaceGetPropertyMaximum;
+#define IOSurfaceGetPropertyMaximum ((int64_t (*)(void *property))objc2_weak_symbol(&objc2_wk_IOSurfaceGetPropertyMaximum, "IOSurfaceGetPropertyMaximum", (void *)objc2_na_IOSurfaceGetPropertyMaximum))
+///|
+/* IOSurfaceGetPropertyAlignment: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceGetPropertyAlignment(void *property) { objc2_symbol_missing("IOSurfaceGetPropertyAlignment"); }
+static void *objc2_wk_IOSurfaceGetPropertyAlignment;
+#define IOSurfaceGetPropertyAlignment ((int64_t (*)(void *property))objc2_weak_symbol(&objc2_wk_IOSurfaceGetPropertyAlignment, "IOSurfaceGetPropertyAlignment", (void *)objc2_na_IOSurfaceGetPropertyAlignment))
+///|
+/* IOSurfaceAlignProperty: not on every platform; resolved at run time. */
+static int64_t objc2_na_IOSurfaceAlignProperty(void *property, int64_t value) { objc2_symbol_missing("IOSurfaceAlignProperty"); }
+static void *objc2_wk_IOSurfaceAlignProperty;
+#define IOSurfaceAlignProperty ((int64_t (*)(void *property, int64_t value))objc2_weak_symbol(&objc2_wk_IOSurfaceAlignProperty, "IOSurfaceAlignProperty", (void *)objc2_na_IOSurfaceAlignProperty))
+///|
+/* IOSurfaceIncrementUseCount: not on every platform; resolved at run time. */
+static void objc2_na_IOSurfaceIncrementUseCount(void *buffer) { objc2_symbol_missing("IOSurfaceIncrementUseCount"); }
+static void *objc2_wk_IOSurfaceIncrementUseCount;
+#define IOSurfaceIncrementUseCount ((void (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceIncrementUseCount, "IOSurfaceIncrementUseCount", (void *)objc2_na_IOSurfaceIncrementUseCount))
+///|
+/* IOSurfaceDecrementUseCount: not on every platform; resolved at run time. */
+static void objc2_na_IOSurfaceDecrementUseCount(void *buffer) { objc2_symbol_missing("IOSurfaceDecrementUseCount"); }
+static void *objc2_wk_IOSurfaceDecrementUseCount;
+#define IOSurfaceDecrementUseCount ((void (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceDecrementUseCount, "IOSurfaceDecrementUseCount", (void *)objc2_na_IOSurfaceDecrementUseCount))
+///|
+/* IOSurfaceGetUseCount: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceGetUseCount(void *buffer) { objc2_symbol_missing("IOSurfaceGetUseCount"); }
+static void *objc2_wk_IOSurfaceGetUseCount;
+#define IOSurfaceGetUseCount ((int32_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceGetUseCount, "IOSurfaceGetUseCount", (void *)objc2_na_IOSurfaceGetUseCount))
+///|
+/* IOSurfaceIsInUse: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceIsInUse(void *buffer) { objc2_symbol_missing("IOSurfaceIsInUse"); }
+static void *objc2_wk_IOSurfaceIsInUse;
+#define IOSurfaceIsInUse ((int32_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceIsInUse, "IOSurfaceIsInUse", (void *)objc2_na_IOSurfaceIsInUse))
+///|
+/* IOSurfaceAllowsPixelSizeCasting: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceAllowsPixelSizeCasting(void *buffer) { objc2_symbol_missing("IOSurfaceAllowsPixelSizeCasting"); }
+static void *objc2_wk_IOSurfaceAllowsPixelSizeCasting;
+#define IOSurfaceAllowsPixelSizeCasting ((int32_t (*)(void *buffer))objc2_weak_symbol(&objc2_wk_IOSurfaceAllowsPixelSizeCasting, "IOSurfaceAllowsPixelSizeCasting", (void *)objc2_na_IOSurfaceAllowsPixelSizeCasting))
+///|
+/* IOSurfaceSetPurgeable: not on every platform; resolved at run time. */
+static int32_t objc2_na_IOSurfaceSetPurgeable(void *buffer, int32_t new_state, void *old_state) { objc2_symbol_missing("IOSurfaceSetPurgeable"); }
+static void *objc2_wk_IOSurfaceSetPurgeable;
+#define IOSurfaceSetPurgeable ((int32_t (*)(void *buffer, int32_t new_state, void *old_state))objc2_weak_symbol(&objc2_wk_IOSurfaceSetPurgeable, "IOSurfaceSetPurgeable", (void *)objc2_na_IOSurfaceSetPurgeable))
 ///|
 /* IOSurfaceSetOwnershipIdentity: not on every platform; resolved at run time. */
 static int32_t objc2_na_IOSurfaceSetOwnershipIdentity(void *buffer, int32_t task_id_token, int32_t new_ledger_tag, int32_t new_ledger_options) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_IOSurfaceSetOwnershipIdentity;
 #define IOSurfaceSetOwnershipIdentity ((int32_t (*)(void *buffer, int32_t task_id_token, int32_t new_ledger_tag, int32_t new_ledger_options))objc2_weak_symbol(&objc2_wk_IOSurfaceSetOwnershipIdentity, "IOSurfaceSetOwnershipIdentity", (void *)objc2_na_IOSurfaceSetOwnershipIdentity))
 ///|
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetTypeID(void) {
+  return IOSurfaceGetTypeID();
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOSurfaceCreate(void *properties) {
+  return IOSurfaceCreate(properties);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOSurfaceLookup(int32_t csid) {
+  return IOSurfaceLookup(csid);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceGetID(void *buffer) {
+  return IOSurfaceGetID(buffer);
+}
 
 ///|
 MOONBIT_FFI_EXPORT
@@ -33,6 +292,252 @@ int32_t objc2_IOSurfaceLock(void *buffer, int32_t options, void *seed) {
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOSurfaceUnlock(void *buffer, int32_t options, void *seed) {
   return IOSurfaceUnlock(buffer, options, objc2_bytes_or_null(seed));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetAllocSize(void *buffer) {
+  return IOSurfaceGetAllocSize(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetWidth(void *buffer) {
+  return IOSurfaceGetWidth(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetHeight(void *buffer) {
+  return IOSurfaceGetHeight(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetBytesPerElement(void *buffer) {
+  return IOSurfaceGetBytesPerElement(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetBytesPerRow(void *buffer) {
+  return IOSurfaceGetBytesPerRow(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOSurfaceGetBaseAddress(void *buffer) {
+  return IOSurfaceGetBaseAddress(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetElementWidth(void *buffer) {
+  return IOSurfaceGetElementWidth(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetElementHeight(void *buffer) {
+  return IOSurfaceGetElementHeight(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceGetPixelFormat(void *buffer) {
+  return IOSurfaceGetPixelFormat(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceGetSeed(void *buffer) {
+  return IOSurfaceGetSeed(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetPlaneCount(void *buffer) {
+  return IOSurfaceGetPlaneCount(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetWidthOfPlane(void *buffer, int64_t plane_index) {
+  return IOSurfaceGetWidthOfPlane(buffer, plane_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetHeightOfPlane(void *buffer, int64_t plane_index) {
+  return IOSurfaceGetHeightOfPlane(buffer, plane_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetBytesPerElementOfPlane(void *buffer, int64_t plane_index) {
+  return IOSurfaceGetBytesPerElementOfPlane(buffer, plane_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetBytesPerRowOfPlane(void *buffer, int64_t plane_index) {
+  return IOSurfaceGetBytesPerRowOfPlane(buffer, plane_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOSurfaceGetBaseAddressOfPlane(void *buffer, int64_t plane_index) {
+  return IOSurfaceGetBaseAddressOfPlane(buffer, plane_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetElementWidthOfPlane(void *buffer, int64_t plane_index) {
+  return IOSurfaceGetElementWidthOfPlane(buffer, plane_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetElementHeightOfPlane(void *buffer, int64_t plane_index) {
+  return IOSurfaceGetElementHeightOfPlane(buffer, plane_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetNumberOfComponentsOfPlane(void *buffer, int64_t plane_index) {
+  return IOSurfaceGetNumberOfComponentsOfPlane(buffer, plane_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceGetNameOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) {
+  return IOSurfaceGetNameOfComponentOfPlane(buffer, plane_index, component_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceGetTypeOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) {
+  return IOSurfaceGetTypeOfComponentOfPlane(buffer, plane_index, component_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceGetRangeOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) {
+  return IOSurfaceGetRangeOfComponentOfPlane(buffer, plane_index, component_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetBitDepthOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) {
+  return IOSurfaceGetBitDepthOfComponentOfPlane(buffer, plane_index, component_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetBitOffsetOfComponentOfPlane(void *buffer, int64_t plane_index, int64_t component_index) {
+  return IOSurfaceGetBitOffsetOfComponentOfPlane(buffer, plane_index, component_index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceGetSubsampling(void *buffer) {
+  return IOSurfaceGetSubsampling(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_IOSurfaceSetValue(void *buffer, void *key, void *value) {
+  IOSurfaceSetValue(buffer, key, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOSurfaceCopyValue(void *buffer, void *key) {
+  return IOSurfaceCopyValue(buffer, key);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_IOSurfaceRemoveValue(void *buffer, void *key) {
+  IOSurfaceRemoveValue(buffer, key);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_IOSurfaceSetValues(void *buffer, void *keys_and_values) {
+  IOSurfaceSetValues(buffer, keys_and_values);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOSurfaceCopyAllValues(void *buffer) {
+  return IOSurfaceCopyAllValues(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_IOSurfaceRemoveAllValues(void *buffer) {
+  IOSurfaceRemoveAllValues(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceCreateMachPort(void *buffer) {
+  return IOSurfaceCreateMachPort(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_IOSurfaceLookupFromMachPort(int32_t port) {
+  return IOSurfaceLookupFromMachPort(port);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetPropertyMaximum(void *property) {
+  return IOSurfaceGetPropertyMaximum(property);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceGetPropertyAlignment(void *property) {
+  return IOSurfaceGetPropertyAlignment(property);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_IOSurfaceAlignProperty(void *property, int64_t value) {
+  return IOSurfaceAlignProperty(property, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_IOSurfaceIncrementUseCount(void *buffer) {
+  IOSurfaceIncrementUseCount(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_IOSurfaceDecrementUseCount(void *buffer) {
+  IOSurfaceDecrementUseCount(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceGetUseCount(void *buffer) {
+  return IOSurfaceGetUseCount(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceIsInUse(void *buffer) {
+  return IOSurfaceIsInUse(buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_IOSurfaceAllowsPixelSizeCasting(void *buffer) {
+  return IOSurfaceAllowsPixelSizeCasting(buffer);
 }
 
 ///|

@@ -9,6 +9,7 @@
 void *objc2_id_array_alloc(int64_t n);
 void objc2_id_array_free_ptr(void ***p);
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -350,7 +351,10 @@ void *objc2_hop_strdup(const char *s);
 ///|
 
 ///|
-void *MTLCreateSystemDefaultDevice(void);
+/* MTLCreateSystemDefaultDevice: not on every platform; resolved at run time. */
+static void *objc2_na_MTLCreateSystemDefaultDevice(void) { objc2_symbol_missing("MTLCreateSystemDefaultDevice"); }
+static void *objc2_wk_MTLCreateSystemDefaultDevice;
+#define MTLCreateSystemDefaultDevice ((void * (*)(void))objc2_weak_symbol(&objc2_wk_MTLCreateSystemDefaultDevice, "MTLCreateSystemDefaultDevice", (void *)objc2_na_MTLCreateSystemDefaultDevice))
 ///|
 /* MTLCopyAllDevices: not on every platform; resolved at run time. */
 static void *objc2_na_MTLCopyAllDevices(void) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }

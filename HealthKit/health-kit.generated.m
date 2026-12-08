@@ -7,6 +7,7 @@
 #endif
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -148,9 +149,15 @@ void *objc2_hop_strdup(const char *s);
 ///|
 
 ///|
-void *HKCategoryValueSleepAnalysisAsleepValues(void);
+/* HKCategoryValueSleepAnalysisAsleepValues: not on every platform; resolved at run time. */
+static void *objc2_na_HKCategoryValueSleepAnalysisAsleepValues(void) { objc2_symbol_missing("HKCategoryValueSleepAnalysisAsleepValues"); }
+static void *objc2_wk_HKCategoryValueSleepAnalysisAsleepValues;
+#define HKCategoryValueSleepAnalysisAsleepValues ((void * (*)(void))objc2_weak_symbol(&objc2_wk_HKCategoryValueSleepAnalysisAsleepValues, "HKCategoryValueSleepAnalysisAsleepValues", (void *)objc2_na_HKCategoryValueSleepAnalysisAsleepValues))
 ///|
-void *HKStateOfMindValenceClassificationForValence(double valence);
+/* HKStateOfMindValenceClassificationForValence: not on every platform; resolved at run time. */
+static void *objc2_na_HKStateOfMindValenceClassificationForValence(double valence) { objc2_symbol_missing("HKStateOfMindValenceClassificationForValence"); }
+static void *objc2_wk_HKStateOfMindValenceClassificationForValence;
+#define HKStateOfMindValenceClassificationForValence ((void * (*)(double valence))objc2_weak_symbol(&objc2_wk_HKStateOfMindValenceClassificationForValence, "HKStateOfMindValenceClassificationForValence", (void *)objc2_na_HKStateOfMindValenceClassificationForValence))
 ///|
 /* HKAppleSleepingBreathingDisturbancesClassificationForQuantity: not on every platform; resolved at run time. */
 static void *objc2_na_HKAppleSleepingBreathingDisturbancesClassificationForQuantity(void *value) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -162,11 +169,20 @@ static void *objc2_na_HKAppleSleepingBreathingDisturbancesMinimumQuantityForClas
 static void *objc2_wk_HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification;
 #define HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification ((void * (*)(int64_t classification))objc2_weak_symbol(&objc2_wk_HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification, "HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification", (void *)objc2_na_HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification))
 ///|
-int32_t HKAppleWalkingSteadinessClassificationForQuantity(void *value, void *classification_out, void *error_out);
+/* HKAppleWalkingSteadinessClassificationForQuantity: not on every platform; resolved at run time. */
+static int32_t objc2_na_HKAppleWalkingSteadinessClassificationForQuantity(void *value, void *classification_out, void *error_out) { objc2_symbol_missing("HKAppleWalkingSteadinessClassificationForQuantity"); }
+static void *objc2_wk_HKAppleWalkingSteadinessClassificationForQuantity;
+#define HKAppleWalkingSteadinessClassificationForQuantity ((int32_t (*)(void *value, void *classification_out, void *error_out))objc2_weak_symbol(&objc2_wk_HKAppleWalkingSteadinessClassificationForQuantity, "HKAppleWalkingSteadinessClassificationForQuantity", (void *)objc2_na_HKAppleWalkingSteadinessClassificationForQuantity))
 ///|
-void *HKAppleWalkingSteadinessMinimumQuantityForClassification(int64_t classification);
+/* HKAppleWalkingSteadinessMinimumQuantityForClassification: not on every platform; resolved at run time. */
+static void *objc2_na_HKAppleWalkingSteadinessMinimumQuantityForClassification(int64_t classification) { objc2_symbol_missing("HKAppleWalkingSteadinessMinimumQuantityForClassification"); }
+static void *objc2_wk_HKAppleWalkingSteadinessMinimumQuantityForClassification;
+#define HKAppleWalkingSteadinessMinimumQuantityForClassification ((void * (*)(int64_t classification))objc2_weak_symbol(&objc2_wk_HKAppleWalkingSteadinessMinimumQuantityForClassification, "HKAppleWalkingSteadinessMinimumQuantityForClassification", (void *)objc2_na_HKAppleWalkingSteadinessMinimumQuantityForClassification))
 ///|
-void *HKAppleWalkingSteadinessMaximumQuantityForClassification(int64_t classification);
+/* HKAppleWalkingSteadinessMaximumQuantityForClassification: not on every platform; resolved at run time. */
+static void *objc2_na_HKAppleWalkingSteadinessMaximumQuantityForClassification(int64_t classification) { objc2_symbol_missing("HKAppleWalkingSteadinessMaximumQuantityForClassification"); }
+static void *objc2_wk_HKAppleWalkingSteadinessMaximumQuantityForClassification;
+#define HKAppleWalkingSteadinessMaximumQuantityForClassification ((void * (*)(int64_t classification))objc2_weak_symbol(&objc2_wk_HKAppleWalkingSteadinessMaximumQuantityForClassification, "HKAppleWalkingSteadinessMaximumQuantityForClassification", (void *)objc2_na_HKAppleWalkingSteadinessMaximumQuantityForClassification))
 ///|
 /* HKMinimumScoreForGAD7AssessmentRisk: not on every platform; resolved at run time. */
 static int64_t objc2_na_HKMinimumScoreForGAD7AssessmentRisk(int64_t risk) { int64_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }

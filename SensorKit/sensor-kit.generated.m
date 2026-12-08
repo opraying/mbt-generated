@@ -6,6 +6,9 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
+
 enum {
   OBJC2_FAMILY_ALLOC = 0,
   OBJC2_FAMILY_NEW = 1,
@@ -153,6 +156,28 @@ static void objc2_send_void_struct_CMTimeRange(void *obj, void *sel, int64_t sta
 ///|
 
 ///|
+/* SRAbsoluteTimeGetCurrent: not on every platform; resolved at run time. */
+static double objc2_na_SRAbsoluteTimeGetCurrent(void) { objc2_symbol_missing("SRAbsoluteTimeGetCurrent"); }
+static void *objc2_wk_SRAbsoluteTimeGetCurrent;
+#define SRAbsoluteTimeGetCurrent ((double (*)(void))objc2_weak_symbol(&objc2_wk_SRAbsoluteTimeGetCurrent, "SRAbsoluteTimeGetCurrent", (void *)objc2_na_SRAbsoluteTimeGetCurrent))
+///|
+/* SRAbsoluteTimeFromContinuousTime: not on every platform; resolved at run time. */
+static double objc2_na_SRAbsoluteTimeFromContinuousTime(int64_t cont) { objc2_symbol_missing("SRAbsoluteTimeFromContinuousTime"); }
+static void *objc2_wk_SRAbsoluteTimeFromContinuousTime;
+#define SRAbsoluteTimeFromContinuousTime ((double (*)(int64_t cont))objc2_weak_symbol(&objc2_wk_SRAbsoluteTimeFromContinuousTime, "SRAbsoluteTimeFromContinuousTime", (void *)objc2_na_SRAbsoluteTimeFromContinuousTime))
+///|
+/* SRAbsoluteTimeToCFAbsoluteTime: not on every platform; resolved at run time. */
+static double objc2_na_SRAbsoluteTimeToCFAbsoluteTime(double sr) { objc2_symbol_missing("SRAbsoluteTimeToCFAbsoluteTime"); }
+static void *objc2_wk_SRAbsoluteTimeToCFAbsoluteTime;
+#define SRAbsoluteTimeToCFAbsoluteTime ((double (*)(double sr))objc2_weak_symbol(&objc2_wk_SRAbsoluteTimeToCFAbsoluteTime, "SRAbsoluteTimeToCFAbsoluteTime", (void *)objc2_na_SRAbsoluteTimeToCFAbsoluteTime))
+///|
+/* SRAbsoluteTimeFromCFAbsoluteTime: not on every platform; resolved at run time. */
+static double objc2_na_SRAbsoluteTimeFromCFAbsoluteTime(double cf) { objc2_symbol_missing("SRAbsoluteTimeFromCFAbsoluteTime"); }
+static void *objc2_wk_SRAbsoluteTimeFromCFAbsoluteTime;
+#define SRAbsoluteTimeFromCFAbsoluteTime ((double (*)(double cf))objc2_weak_symbol(&objc2_wk_SRAbsoluteTimeFromCFAbsoluteTime, "SRAbsoluteTimeFromCFAbsoluteTime", (void *)objc2_na_SRAbsoluteTimeFromCFAbsoluteTime))
+///|
+
+///|
 MOONBIT_FFI_EXPORT
 double objc2_SRAmbientLightSample_chromaticity_x(void *obj) {
   return (double)objc2_send_struct_anon2f(obj, OBJC2_SEL("chromaticity", chromaticity)).x;
@@ -291,4 +316,28 @@ int64_t objc2_SRAudioLevel_timeRange_pack(void *obj) {
   objc2_set_lane_i64(6, (int64_t)(int32_t)(s.duration_flags));
   objc2_set_lane_i64(7, (int64_t)(s.duration_epoch));
   return (int64_t)(s.start_value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+double objc2_SRAbsoluteTimeGetCurrent(void) {
+  return SRAbsoluteTimeGetCurrent();
+}
+
+///|
+MOONBIT_FFI_EXPORT
+double objc2_SRAbsoluteTimeFromContinuousTime(int64_t cont) {
+  return SRAbsoluteTimeFromContinuousTime(cont);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+double objc2_SRAbsoluteTimeToCFAbsoluteTime(double sr) {
+  return SRAbsoluteTimeToCFAbsoluteTime(sr);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+double objc2_SRAbsoluteTimeFromCFAbsoluteTime(double cf) {
+  return SRAbsoluteTimeFromCFAbsoluteTime(cf);
 }

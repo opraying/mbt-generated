@@ -6,6 +6,9 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
+
 enum {
   OBJC2_FAMILY_ALLOC = 0,
   OBJC2_FAMILY_NEW = 1,
@@ -133,7 +136,10 @@ static void objc2_send_void_struct_simd_double3(void *obj, void *sel, double x, 
 ///|
 
 ///|
-void *NIAlgorithmConvergenceStatusReasonDescription(void *reason);
+/* NIAlgorithmConvergenceStatusReasonDescription: not on every platform; resolved at run time. */
+static void *objc2_na_NIAlgorithmConvergenceStatusReasonDescription(void *reason) { objc2_symbol_missing("NIAlgorithmConvergenceStatusReasonDescription"); }
+static void *objc2_wk_NIAlgorithmConvergenceStatusReasonDescription;
+#define NIAlgorithmConvergenceStatusReasonDescription ((void * (*)(void *reason))objc2_weak_symbol(&objc2_wk_NIAlgorithmConvergenceStatusReasonDescription, "NIAlgorithmConvergenceStatusReasonDescription", (void *)objc2_na_NIAlgorithmConvergenceStatusReasonDescription))
 ///|
 
 ///|

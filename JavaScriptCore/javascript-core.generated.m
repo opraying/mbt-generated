@@ -7,6 +7,7 @@
 #endif
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -98,20 +99,100 @@ static inline void objc2_free_cleanup(void *p) { free(*(void **)p); }
 ///|
 
 ///|
-void *JSEvaluateScript(void *ctx, void *script, void *this_object, void *source_url, int32_t starting_line_number, void **exception);
+/* JSEvaluateScript: not on every platform; resolved at run time. */
+static void *objc2_na_JSEvaluateScript(void *ctx, void *script, void *this_object, void *source_url, int32_t starting_line_number, void **exception) { objc2_symbol_missing("JSEvaluateScript"); }
+static void *objc2_wk_JSEvaluateScript;
+#define JSEvaluateScript ((void * (*)(void *ctx, void *script, void *this_object, void *source_url, int32_t starting_line_number, void **exception))objc2_weak_symbol(&objc2_wk_JSEvaluateScript, "JSEvaluateScript", (void *)objc2_na_JSEvaluateScript))
 ///|
-int32_t JSCheckScriptSyntax(void *ctx, void *script, void *source_url, int32_t starting_line_number, void **exception);
+/* JSCheckScriptSyntax: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSCheckScriptSyntax(void *ctx, void *script, void *source_url, int32_t starting_line_number, void **exception) { objc2_symbol_missing("JSCheckScriptSyntax"); }
+static void *objc2_wk_JSCheckScriptSyntax;
+#define JSCheckScriptSyntax ((int32_t (*)(void *ctx, void *script, void *source_url, int32_t starting_line_number, void **exception))objc2_weak_symbol(&objc2_wk_JSCheckScriptSyntax, "JSCheckScriptSyntax", (void *)objc2_na_JSCheckScriptSyntax))
+///|
+/* JSGarbageCollect: not on every platform; resolved at run time. */
+static void objc2_na_JSGarbageCollect(void *ctx) { objc2_symbol_missing("JSGarbageCollect"); }
+static void *objc2_wk_JSGarbageCollect;
+#define JSGarbageCollect ((void (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSGarbageCollect, "JSGarbageCollect", (void *)objc2_na_JSGarbageCollect))
+///|
+/* JSValueGetType: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueGetType(void *ctx, void *value) { objc2_symbol_missing("JSValueGetType"); }
+static void *objc2_wk_JSValueGetType;
+#define JSValueGetType ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueGetType, "JSValueGetType", (void *)objc2_na_JSValueGetType))
+///|
+/* JSValueIsUndefined: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsUndefined(void *ctx, void *value) { objc2_symbol_missing("JSValueIsUndefined"); }
+static void *objc2_wk_JSValueIsUndefined;
+#define JSValueIsUndefined ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsUndefined, "JSValueIsUndefined", (void *)objc2_na_JSValueIsUndefined))
+///|
+/* JSValueIsNull: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsNull(void *ctx, void *value) { objc2_symbol_missing("JSValueIsNull"); }
+static void *objc2_wk_JSValueIsNull;
+#define JSValueIsNull ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsNull, "JSValueIsNull", (void *)objc2_na_JSValueIsNull))
+///|
+/* JSValueIsBoolean: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsBoolean(void *ctx, void *value) { objc2_symbol_missing("JSValueIsBoolean"); }
+static void *objc2_wk_JSValueIsBoolean;
+#define JSValueIsBoolean ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsBoolean, "JSValueIsBoolean", (void *)objc2_na_JSValueIsBoolean))
+///|
+/* JSValueIsNumber: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsNumber(void *ctx, void *value) { objc2_symbol_missing("JSValueIsNumber"); }
+static void *objc2_wk_JSValueIsNumber;
+#define JSValueIsNumber ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsNumber, "JSValueIsNumber", (void *)objc2_na_JSValueIsNumber))
+///|
+/* JSValueIsString: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsString(void *ctx, void *value) { objc2_symbol_missing("JSValueIsString"); }
+static void *objc2_wk_JSValueIsString;
+#define JSValueIsString ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsString, "JSValueIsString", (void *)objc2_na_JSValueIsString))
+///|
+/* JSValueIsSymbol: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsSymbol(void *ctx, void *value) { objc2_symbol_missing("JSValueIsSymbol"); }
+static void *objc2_wk_JSValueIsSymbol;
+#define JSValueIsSymbol ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsSymbol, "JSValueIsSymbol", (void *)objc2_na_JSValueIsSymbol))
 ///|
 /* JSValueIsBigInt: not on every platform; resolved at run time. */
 static int32_t objc2_na_JSValueIsBigInt(void *ctx, void *value) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_JSValueIsBigInt;
 #define JSValueIsBigInt ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsBigInt, "JSValueIsBigInt", (void *)objc2_na_JSValueIsBigInt))
 ///|
-int32_t JSValueGetTypedArrayType(void *ctx, void *value, void **exception);
+/* JSValueIsObject: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsObject(void *ctx, void *value) { objc2_symbol_missing("JSValueIsObject"); }
+static void *objc2_wk_JSValueIsObject;
+#define JSValueIsObject ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsObject, "JSValueIsObject", (void *)objc2_na_JSValueIsObject))
 ///|
-int32_t JSValueIsEqual(void *ctx, void *a, void *b, void **exception);
+/* JSValueIsObjectOfClass: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsObjectOfClass(void *ctx, void *value, void *js_class) { objc2_symbol_missing("JSValueIsObjectOfClass"); }
+static void *objc2_wk_JSValueIsObjectOfClass;
+#define JSValueIsObjectOfClass ((int32_t (*)(void *ctx, void *value, void *js_class))objc2_weak_symbol(&objc2_wk_JSValueIsObjectOfClass, "JSValueIsObjectOfClass", (void *)objc2_na_JSValueIsObjectOfClass))
 ///|
-int32_t JSValueIsInstanceOfConstructor(void *ctx, void *value, void *constructor_, void **exception);
+/* JSValueIsArray: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsArray(void *ctx, void *value) { objc2_symbol_missing("JSValueIsArray"); }
+static void *objc2_wk_JSValueIsArray;
+#define JSValueIsArray ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsArray, "JSValueIsArray", (void *)objc2_na_JSValueIsArray))
+///|
+/* JSValueIsDate: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsDate(void *ctx, void *value) { objc2_symbol_missing("JSValueIsDate"); }
+static void *objc2_wk_JSValueIsDate;
+#define JSValueIsDate ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueIsDate, "JSValueIsDate", (void *)objc2_na_JSValueIsDate))
+///|
+/* JSValueGetTypedArrayType: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueGetTypedArrayType(void *ctx, void *value, void **exception) { objc2_symbol_missing("JSValueGetTypedArrayType"); }
+static void *objc2_wk_JSValueGetTypedArrayType;
+#define JSValueGetTypedArrayType ((int32_t (*)(void *ctx, void *value, void **exception))objc2_weak_symbol(&objc2_wk_JSValueGetTypedArrayType, "JSValueGetTypedArrayType", (void *)objc2_na_JSValueGetTypedArrayType))
+///|
+/* JSValueIsEqual: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsEqual(void *ctx, void *a, void *b, void **exception) { objc2_symbol_missing("JSValueIsEqual"); }
+static void *objc2_wk_JSValueIsEqual;
+#define JSValueIsEqual ((int32_t (*)(void *ctx, void *a, void *b, void **exception))objc2_weak_symbol(&objc2_wk_JSValueIsEqual, "JSValueIsEqual", (void *)objc2_na_JSValueIsEqual))
+///|
+/* JSValueIsStrictEqual: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsStrictEqual(void *ctx, void *a, void *b) { objc2_symbol_missing("JSValueIsStrictEqual"); }
+static void *objc2_wk_JSValueIsStrictEqual;
+#define JSValueIsStrictEqual ((int32_t (*)(void *ctx, void *a, void *b))objc2_weak_symbol(&objc2_wk_JSValueIsStrictEqual, "JSValueIsStrictEqual", (void *)objc2_na_JSValueIsStrictEqual))
+///|
+/* JSValueIsInstanceOfConstructor: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueIsInstanceOfConstructor(void *ctx, void *value, void *constructor_, void **exception) { objc2_symbol_missing("JSValueIsInstanceOfConstructor"); }
+static void *objc2_wk_JSValueIsInstanceOfConstructor;
+#define JSValueIsInstanceOfConstructor ((int32_t (*)(void *ctx, void *value, void *constructor_, void **exception))objc2_weak_symbol(&objc2_wk_JSValueIsInstanceOfConstructor, "JSValueIsInstanceOfConstructor", (void *)objc2_na_JSValueIsInstanceOfConstructor))
 ///|
 /* JSValueCompare: not on every platform; resolved at run time. */
 static int32_t objc2_na_JSValueCompare(void *ctx, void *left, void *right, void **exception) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -133,6 +214,36 @@ static int32_t objc2_na_JSValueCompareDouble(void *ctx, void *left, double right
 static void *objc2_wk_JSValueCompareDouble;
 #define JSValueCompareDouble ((int32_t (*)(void *ctx, void *left, double right, void **exception))objc2_weak_symbol(&objc2_wk_JSValueCompareDouble, "JSValueCompareDouble", (void *)objc2_na_JSValueCompareDouble))
 ///|
+/* JSValueMakeUndefined: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueMakeUndefined(void *ctx) { objc2_symbol_missing("JSValueMakeUndefined"); }
+static void *objc2_wk_JSValueMakeUndefined;
+#define JSValueMakeUndefined ((void * (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSValueMakeUndefined, "JSValueMakeUndefined", (void *)objc2_na_JSValueMakeUndefined))
+///|
+/* JSValueMakeNull: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueMakeNull(void *ctx) { objc2_symbol_missing("JSValueMakeNull"); }
+static void *objc2_wk_JSValueMakeNull;
+#define JSValueMakeNull ((void * (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSValueMakeNull, "JSValueMakeNull", (void *)objc2_na_JSValueMakeNull))
+///|
+/* JSValueMakeBoolean: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueMakeBoolean(void *ctx, int32_t boolean) { objc2_symbol_missing("JSValueMakeBoolean"); }
+static void *objc2_wk_JSValueMakeBoolean;
+#define JSValueMakeBoolean ((void * (*)(void *ctx, int32_t boolean))objc2_weak_symbol(&objc2_wk_JSValueMakeBoolean, "JSValueMakeBoolean", (void *)objc2_na_JSValueMakeBoolean))
+///|
+/* JSValueMakeNumber: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueMakeNumber(void *ctx, double number) { objc2_symbol_missing("JSValueMakeNumber"); }
+static void *objc2_wk_JSValueMakeNumber;
+#define JSValueMakeNumber ((void * (*)(void *ctx, double number))objc2_weak_symbol(&objc2_wk_JSValueMakeNumber, "JSValueMakeNumber", (void *)objc2_na_JSValueMakeNumber))
+///|
+/* JSValueMakeString: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueMakeString(void *ctx, void *string) { objc2_symbol_missing("JSValueMakeString"); }
+static void *objc2_wk_JSValueMakeString;
+#define JSValueMakeString ((void * (*)(void *ctx, void *string))objc2_weak_symbol(&objc2_wk_JSValueMakeString, "JSValueMakeString", (void *)objc2_na_JSValueMakeString))
+///|
+/* JSValueMakeSymbol: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueMakeSymbol(void *ctx, void *description) { objc2_symbol_missing("JSValueMakeSymbol"); }
+static void *objc2_wk_JSValueMakeSymbol;
+#define JSValueMakeSymbol ((void * (*)(void *ctx, void *description))objc2_weak_symbol(&objc2_wk_JSValueMakeSymbol, "JSValueMakeSymbol", (void *)objc2_na_JSValueMakeSymbol))
+///|
 /* JSBigIntCreateWithDouble: not on every platform; resolved at run time. */
 static void *objc2_na_JSBigIntCreateWithDouble(void *ctx, double value, void **exception) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_JSBigIntCreateWithDouble;
@@ -153,9 +264,25 @@ static void *objc2_na_JSBigIntCreateWithString(void *ctx, void *string, void **e
 static void *objc2_wk_JSBigIntCreateWithString;
 #define JSBigIntCreateWithString ((void * (*)(void *ctx, void *string, void **exception))objc2_weak_symbol(&objc2_wk_JSBigIntCreateWithString, "JSBigIntCreateWithString", (void *)objc2_na_JSBigIntCreateWithString))
 ///|
-void *JSValueCreateJSONString(void *ctx, void *value, int32_t indent, void **exception);
+/* JSValueMakeFromJSONString: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueMakeFromJSONString(void *ctx, void *string) { objc2_symbol_missing("JSValueMakeFromJSONString"); }
+static void *objc2_wk_JSValueMakeFromJSONString;
+#define JSValueMakeFromJSONString ((void * (*)(void *ctx, void *string))objc2_weak_symbol(&objc2_wk_JSValueMakeFromJSONString, "JSValueMakeFromJSONString", (void *)objc2_na_JSValueMakeFromJSONString))
 ///|
-double JSValueToNumber(void *ctx, void *value, void **exception);
+/* JSValueCreateJSONString: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueCreateJSONString(void *ctx, void *value, int32_t indent, void **exception) { objc2_symbol_missing("JSValueCreateJSONString"); }
+static void *objc2_wk_JSValueCreateJSONString;
+#define JSValueCreateJSONString ((void * (*)(void *ctx, void *value, int32_t indent, void **exception))objc2_weak_symbol(&objc2_wk_JSValueCreateJSONString, "JSValueCreateJSONString", (void *)objc2_na_JSValueCreateJSONString))
+///|
+/* JSValueToBoolean: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSValueToBoolean(void *ctx, void *value) { objc2_symbol_missing("JSValueToBoolean"); }
+static void *objc2_wk_JSValueToBoolean;
+#define JSValueToBoolean ((int32_t (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueToBoolean, "JSValueToBoolean", (void *)objc2_na_JSValueToBoolean))
+///|
+/* JSValueToNumber: not on every platform; resolved at run time. */
+static double objc2_na_JSValueToNumber(void *ctx, void *value, void **exception) { objc2_symbol_missing("JSValueToNumber"); }
+static void *objc2_wk_JSValueToNumber;
+#define JSValueToNumber ((double (*)(void *ctx, void *value, void **exception))objc2_weak_symbol(&objc2_wk_JSValueToNumber, "JSValueToNumber", (void *)objc2_na_JSValueToNumber))
 ///|
 /* JSValueToInt32: not on every platform; resolved at run time. */
 static int32_t objc2_na_JSValueToInt32(void *ctx, void *value, void **exception) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -177,73 +304,395 @@ static int64_t objc2_na_JSValueToUInt64(void *ctx, void *value, void **exception
 static void *objc2_wk_JSValueToUInt64;
 #define JSValueToUInt64 ((int64_t (*)(void *ctx, void *value, void **exception))objc2_weak_symbol(&objc2_wk_JSValueToUInt64, "JSValueToUInt64", (void *)objc2_na_JSValueToUInt64))
 ///|
-void *JSValueToStringCopy(void *ctx, void *value, void **exception);
+/* JSValueToStringCopy: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueToStringCopy(void *ctx, void *value, void **exception) { objc2_symbol_missing("JSValueToStringCopy"); }
+static void *objc2_wk_JSValueToStringCopy;
+#define JSValueToStringCopy ((void * (*)(void *ctx, void *value, void **exception))objc2_weak_symbol(&objc2_wk_JSValueToStringCopy, "JSValueToStringCopy", (void *)objc2_na_JSValueToStringCopy))
 ///|
-void *JSValueToObject(void *ctx, void *value, void **exception);
+/* JSValueToObject: not on every platform; resolved at run time. */
+static void *objc2_na_JSValueToObject(void *ctx, void *value, void **exception) { objc2_symbol_missing("JSValueToObject"); }
+static void *objc2_wk_JSValueToObject;
+#define JSValueToObject ((void * (*)(void *ctx, void *value, void **exception))objc2_weak_symbol(&objc2_wk_JSValueToObject, "JSValueToObject", (void *)objc2_na_JSValueToObject))
 ///|
-void *JSObjectMake(void *ctx, void *js_class, void *data);
+/* JSValueProtect: not on every platform; resolved at run time. */
+static void objc2_na_JSValueProtect(void *ctx, void *value) { objc2_symbol_missing("JSValueProtect"); }
+static void *objc2_wk_JSValueProtect;
+#define JSValueProtect ((void (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueProtect, "JSValueProtect", (void *)objc2_na_JSValueProtect))
 ///|
-void *JSObjectMakeArray(void *ctx, int64_t argument_count, void *arguments, void **exception);
+/* JSValueUnprotect: not on every platform; resolved at run time. */
+static void objc2_na_JSValueUnprotect(void *ctx, void *value) { objc2_symbol_missing("JSValueUnprotect"); }
+static void *objc2_wk_JSValueUnprotect;
+#define JSValueUnprotect ((void (*)(void *ctx, void *value))objc2_weak_symbol(&objc2_wk_JSValueUnprotect, "JSValueUnprotect", (void *)objc2_na_JSValueUnprotect))
 ///|
-void *JSObjectMakeDate(void *ctx, int64_t argument_count, void *arguments, void **exception);
+/* JSClassCreate: not on every platform; resolved at run time. */
+static void *objc2_na_JSClassCreate(void *definition) { objc2_symbol_missing("JSClassCreate"); }
+static void *objc2_wk_JSClassCreate;
+#define JSClassCreate ((void * (*)(void *definition))objc2_weak_symbol(&objc2_wk_JSClassCreate, "JSClassCreate", (void *)objc2_na_JSClassCreate))
 ///|
-void *JSObjectMakeError(void *ctx, int64_t argument_count, void *arguments, void **exception);
+/* JSClassRetain: not on every platform; resolved at run time. */
+static void *objc2_na_JSClassRetain(void *js_class) { objc2_symbol_missing("JSClassRetain"); }
+static void *objc2_wk_JSClassRetain;
+#define JSClassRetain ((void * (*)(void *js_class))objc2_weak_symbol(&objc2_wk_JSClassRetain, "JSClassRetain", (void *)objc2_na_JSClassRetain))
 ///|
-void *JSObjectMakeRegExp(void *ctx, int64_t argument_count, void *arguments, void **exception);
+/* JSClassRelease: not on every platform; resolved at run time. */
+static void objc2_na_JSClassRelease(void *js_class) { objc2_symbol_missing("JSClassRelease"); }
+static void *objc2_wk_JSClassRelease;
+#define JSClassRelease ((void (*)(void *js_class))objc2_weak_symbol(&objc2_wk_JSClassRelease, "JSClassRelease", (void *)objc2_na_JSClassRelease))
 ///|
-void *JSObjectMakeDeferredPromise(void *ctx, void **resolve, void **reject, void **exception);
+/* JSObjectMake: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMake(void *ctx, void *js_class, void *data) { objc2_symbol_missing("JSObjectMake"); }
+static void *objc2_wk_JSObjectMake;
+#define JSObjectMake ((void * (*)(void *ctx, void *js_class, void *data))objc2_weak_symbol(&objc2_wk_JSObjectMake, "JSObjectMake", (void *)objc2_na_JSObjectMake))
 ///|
-void *JSObjectMakeFunction(void *ctx, void *name, int32_t parameter_count, void *parameter_names, void *body, void *source_url, int32_t starting_line_number, void **exception);
+/* JSObjectMakeFunctionWithCallback: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeFunctionWithCallback(void *ctx, void *name, void *call_as_function) { objc2_symbol_missing("JSObjectMakeFunctionWithCallback"); }
+static void *objc2_wk_JSObjectMakeFunctionWithCallback;
+#define JSObjectMakeFunctionWithCallback ((void * (*)(void *ctx, void *name, void *call_as_function))objc2_weak_symbol(&objc2_wk_JSObjectMakeFunctionWithCallback, "JSObjectMakeFunctionWithCallback", (void *)objc2_na_JSObjectMakeFunctionWithCallback))
 ///|
-void *JSObjectGetProperty(void *ctx, void *object, void *property_name, void **exception);
+/* JSObjectMakeConstructor: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeConstructor(void *ctx, void *js_class, void *call_as_constructor) { objc2_symbol_missing("JSObjectMakeConstructor"); }
+static void *objc2_wk_JSObjectMakeConstructor;
+#define JSObjectMakeConstructor ((void * (*)(void *ctx, void *js_class, void *call_as_constructor))objc2_weak_symbol(&objc2_wk_JSObjectMakeConstructor, "JSObjectMakeConstructor", (void *)objc2_na_JSObjectMakeConstructor))
 ///|
-void JSObjectSetProperty(void *ctx, void *object, void *property_name, void *value, int32_t attributes, void **exception);
+/* JSObjectMakeArray: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeArray(void *ctx, int64_t argument_count, void *arguments, void **exception) { objc2_symbol_missing("JSObjectMakeArray"); }
+static void *objc2_wk_JSObjectMakeArray;
+#define JSObjectMakeArray ((void * (*)(void *ctx, int64_t argument_count, void *arguments, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeArray, "JSObjectMakeArray", (void *)objc2_na_JSObjectMakeArray))
 ///|
-int32_t JSObjectDeleteProperty(void *ctx, void *object, void *property_name, void **exception);
+/* JSObjectMakeDate: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeDate(void *ctx, int64_t argument_count, void *arguments, void **exception) { objc2_symbol_missing("JSObjectMakeDate"); }
+static void *objc2_wk_JSObjectMakeDate;
+#define JSObjectMakeDate ((void * (*)(void *ctx, int64_t argument_count, void *arguments, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeDate, "JSObjectMakeDate", (void *)objc2_na_JSObjectMakeDate))
 ///|
-int32_t JSObjectHasPropertyForKey(void *ctx, void *object, void *property_key, void **exception);
+/* JSObjectMakeError: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeError(void *ctx, int64_t argument_count, void *arguments, void **exception) { objc2_symbol_missing("JSObjectMakeError"); }
+static void *objc2_wk_JSObjectMakeError;
+#define JSObjectMakeError ((void * (*)(void *ctx, int64_t argument_count, void *arguments, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeError, "JSObjectMakeError", (void *)objc2_na_JSObjectMakeError))
 ///|
-void *JSObjectGetPropertyForKey(void *ctx, void *object, void *property_key, void **exception);
+/* JSObjectMakeRegExp: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeRegExp(void *ctx, int64_t argument_count, void *arguments, void **exception) { objc2_symbol_missing("JSObjectMakeRegExp"); }
+static void *objc2_wk_JSObjectMakeRegExp;
+#define JSObjectMakeRegExp ((void * (*)(void *ctx, int64_t argument_count, void *arguments, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeRegExp, "JSObjectMakeRegExp", (void *)objc2_na_JSObjectMakeRegExp))
 ///|
-void JSObjectSetPropertyForKey(void *ctx, void *object, void *property_key, void *value, int32_t attributes, void **exception);
+/* JSObjectMakeDeferredPromise: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeDeferredPromise(void *ctx, void **resolve, void **reject, void **exception) { objc2_symbol_missing("JSObjectMakeDeferredPromise"); }
+static void *objc2_wk_JSObjectMakeDeferredPromise;
+#define JSObjectMakeDeferredPromise ((void * (*)(void *ctx, void **resolve, void **reject, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeDeferredPromise, "JSObjectMakeDeferredPromise", (void *)objc2_na_JSObjectMakeDeferredPromise))
 ///|
-int32_t JSObjectDeletePropertyForKey(void *ctx, void *object, void *property_key, void **exception);
+/* JSObjectMakeFunction: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeFunction(void *ctx, void *name, int32_t parameter_count, void *parameter_names, void *body, void *source_url, int32_t starting_line_number, void **exception) { objc2_symbol_missing("JSObjectMakeFunction"); }
+static void *objc2_wk_JSObjectMakeFunction;
+#define JSObjectMakeFunction ((void * (*)(void *ctx, void *name, int32_t parameter_count, void *parameter_names, void *body, void *source_url, int32_t starting_line_number, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeFunction, "JSObjectMakeFunction", (void *)objc2_na_JSObjectMakeFunction))
 ///|
-void *JSObjectGetPropertyAtIndex(void *ctx, void *object, int32_t property_index, void **exception);
+/* JSObjectGetPrototype: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectGetPrototype(void *ctx, void *object) { objc2_symbol_missing("JSObjectGetPrototype"); }
+static void *objc2_wk_JSObjectGetPrototype;
+#define JSObjectGetPrototype ((void * (*)(void *ctx, void *object))objc2_weak_symbol(&objc2_wk_JSObjectGetPrototype, "JSObjectGetPrototype", (void *)objc2_na_JSObjectGetPrototype))
 ///|
-void JSObjectSetPropertyAtIndex(void *ctx, void *object, int32_t property_index, void *value, void **exception);
+/* JSObjectSetPrototype: not on every platform; resolved at run time. */
+static void objc2_na_JSObjectSetPrototype(void *ctx, void *object, void *value) { objc2_symbol_missing("JSObjectSetPrototype"); }
+static void *objc2_wk_JSObjectSetPrototype;
+#define JSObjectSetPrototype ((void (*)(void *ctx, void *object, void *value))objc2_weak_symbol(&objc2_wk_JSObjectSetPrototype, "JSObjectSetPrototype", (void *)objc2_na_JSObjectSetPrototype))
 ///|
-int32_t JSObjectSetPrivate(void *object, void *data);
+/* JSObjectHasProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSObjectHasProperty(void *ctx, void *object, void *property_name) { objc2_symbol_missing("JSObjectHasProperty"); }
+static void *objc2_wk_JSObjectHasProperty;
+#define JSObjectHasProperty ((int32_t (*)(void *ctx, void *object, void *property_name))objc2_weak_symbol(&objc2_wk_JSObjectHasProperty, "JSObjectHasProperty", (void *)objc2_na_JSObjectHasProperty))
 ///|
-void *JSObjectCallAsFunction(void *ctx, void *object, void *this_object, int64_t argument_count, void *arguments, void **exception);
+/* JSObjectGetProperty: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectGetProperty(void *ctx, void *object, void *property_name, void **exception) { objc2_symbol_missing("JSObjectGetProperty"); }
+static void *objc2_wk_JSObjectGetProperty;
+#define JSObjectGetProperty ((void * (*)(void *ctx, void *object, void *property_name, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetProperty, "JSObjectGetProperty", (void *)objc2_na_JSObjectGetProperty))
 ///|
-void *JSObjectCallAsConstructor(void *ctx, void *object, int64_t argument_count, void *arguments, void **exception);
+/* JSObjectSetProperty: not on every platform; resolved at run time. */
+static void objc2_na_JSObjectSetProperty(void *ctx, void *object, void *property_name, void *value, int32_t attributes, void **exception) { objc2_symbol_missing("JSObjectSetProperty"); }
+static void *objc2_wk_JSObjectSetProperty;
+#define JSObjectSetProperty ((void (*)(void *ctx, void *object, void *property_name, void *value, int32_t attributes, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectSetProperty, "JSObjectSetProperty", (void *)objc2_na_JSObjectSetProperty))
 ///|
-void *JSStringCreateWithCharacters(void *chars, int64_t num_chars);
+/* JSObjectDeleteProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSObjectDeleteProperty(void *ctx, void *object, void *property_name, void **exception) { objc2_symbol_missing("JSObjectDeleteProperty"); }
+static void *objc2_wk_JSObjectDeleteProperty;
+#define JSObjectDeleteProperty ((int32_t (*)(void *ctx, void *object, void *property_name, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectDeleteProperty, "JSObjectDeleteProperty", (void *)objc2_na_JSObjectDeleteProperty))
 ///|
-void *JSObjectMakeTypedArray(void *ctx, int32_t array_type, int64_t length, void **exception);
+/* JSObjectHasPropertyForKey: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSObjectHasPropertyForKey(void *ctx, void *object, void *property_key, void **exception) { objc2_symbol_missing("JSObjectHasPropertyForKey"); }
+static void *objc2_wk_JSObjectHasPropertyForKey;
+#define JSObjectHasPropertyForKey ((int32_t (*)(void *ctx, void *object, void *property_key, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectHasPropertyForKey, "JSObjectHasPropertyForKey", (void *)objc2_na_JSObjectHasPropertyForKey))
 ///|
-void *JSObjectMakeTypedArrayWithBytesNoCopy(void *ctx, int32_t array_type, void *bytes, int64_t byte_length, void *bytes_deallocator, void *deallocator_context, void **exception);
+/* JSObjectGetPropertyForKey: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectGetPropertyForKey(void *ctx, void *object, void *property_key, void **exception) { objc2_symbol_missing("JSObjectGetPropertyForKey"); }
+static void *objc2_wk_JSObjectGetPropertyForKey;
+#define JSObjectGetPropertyForKey ((void * (*)(void *ctx, void *object, void *property_key, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetPropertyForKey, "JSObjectGetPropertyForKey", (void *)objc2_na_JSObjectGetPropertyForKey))
 ///|
-void *JSObjectMakeTypedArrayWithArrayBuffer(void *ctx, int32_t array_type, void *buffer, void **exception);
+/* JSObjectSetPropertyForKey: not on every platform; resolved at run time. */
+static void objc2_na_JSObjectSetPropertyForKey(void *ctx, void *object, void *property_key, void *value, int32_t attributes, void **exception) { objc2_symbol_missing("JSObjectSetPropertyForKey"); }
+static void *objc2_wk_JSObjectSetPropertyForKey;
+#define JSObjectSetPropertyForKey ((void (*)(void *ctx, void *object, void *property_key, void *value, int32_t attributes, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectSetPropertyForKey, "JSObjectSetPropertyForKey", (void *)objc2_na_JSObjectSetPropertyForKey))
 ///|
-void *JSObjectMakeTypedArrayWithArrayBufferAndOffset(void *ctx, int32_t array_type, void *buffer, int64_t byte_offset, int64_t length, void **exception);
+/* JSObjectDeletePropertyForKey: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSObjectDeletePropertyForKey(void *ctx, void *object, void *property_key, void **exception) { objc2_symbol_missing("JSObjectDeletePropertyForKey"); }
+static void *objc2_wk_JSObjectDeletePropertyForKey;
+#define JSObjectDeletePropertyForKey ((int32_t (*)(void *ctx, void *object, void *property_key, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectDeletePropertyForKey, "JSObjectDeletePropertyForKey", (void *)objc2_na_JSObjectDeletePropertyForKey))
 ///|
-void *JSObjectGetTypedArrayBytesPtr(void *ctx, void *object, void **exception);
+/* JSObjectGetPropertyAtIndex: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectGetPropertyAtIndex(void *ctx, void *object, int32_t property_index, void **exception) { objc2_symbol_missing("JSObjectGetPropertyAtIndex"); }
+static void *objc2_wk_JSObjectGetPropertyAtIndex;
+#define JSObjectGetPropertyAtIndex ((void * (*)(void *ctx, void *object, int32_t property_index, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetPropertyAtIndex, "JSObjectGetPropertyAtIndex", (void *)objc2_na_JSObjectGetPropertyAtIndex))
 ///|
-int64_t JSObjectGetTypedArrayLength(void *ctx, void *object, void **exception);
+/* JSObjectSetPropertyAtIndex: not on every platform; resolved at run time. */
+static void objc2_na_JSObjectSetPropertyAtIndex(void *ctx, void *object, int32_t property_index, void *value, void **exception) { objc2_symbol_missing("JSObjectSetPropertyAtIndex"); }
+static void *objc2_wk_JSObjectSetPropertyAtIndex;
+#define JSObjectSetPropertyAtIndex ((void (*)(void *ctx, void *object, int32_t property_index, void *value, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectSetPropertyAtIndex, "JSObjectSetPropertyAtIndex", (void *)objc2_na_JSObjectSetPropertyAtIndex))
 ///|
-int64_t JSObjectGetTypedArrayByteLength(void *ctx, void *object, void **exception);
+/* JSObjectGetPrivate: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectGetPrivate(void *object) { objc2_symbol_missing("JSObjectGetPrivate"); }
+static void *objc2_wk_JSObjectGetPrivate;
+#define JSObjectGetPrivate ((void * (*)(void *object))objc2_weak_symbol(&objc2_wk_JSObjectGetPrivate, "JSObjectGetPrivate", (void *)objc2_na_JSObjectGetPrivate))
 ///|
-int64_t JSObjectGetTypedArrayByteOffset(void *ctx, void *object, void **exception);
+/* JSObjectSetPrivate: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSObjectSetPrivate(void *object, void *data) { objc2_symbol_missing("JSObjectSetPrivate"); }
+static void *objc2_wk_JSObjectSetPrivate;
+#define JSObjectSetPrivate ((int32_t (*)(void *object, void *data))objc2_weak_symbol(&objc2_wk_JSObjectSetPrivate, "JSObjectSetPrivate", (void *)objc2_na_JSObjectSetPrivate))
 ///|
-void *JSObjectGetTypedArrayBuffer(void *ctx, void *object, void **exception);
+/* JSObjectIsFunction: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSObjectIsFunction(void *ctx, void *object) { objc2_symbol_missing("JSObjectIsFunction"); }
+static void *objc2_wk_JSObjectIsFunction;
+#define JSObjectIsFunction ((int32_t (*)(void *ctx, void *object))objc2_weak_symbol(&objc2_wk_JSObjectIsFunction, "JSObjectIsFunction", (void *)objc2_na_JSObjectIsFunction))
 ///|
-void *JSObjectMakeArrayBufferWithBytesNoCopy(void *ctx, void *bytes, int64_t byte_length, void *bytes_deallocator, void *deallocator_context, void **exception);
+/* JSObjectCallAsFunction: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectCallAsFunction(void *ctx, void *object, void *this_object, int64_t argument_count, void *arguments, void **exception) { objc2_symbol_missing("JSObjectCallAsFunction"); }
+static void *objc2_wk_JSObjectCallAsFunction;
+#define JSObjectCallAsFunction ((void * (*)(void *ctx, void *object, void *this_object, int64_t argument_count, void *arguments, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectCallAsFunction, "JSObjectCallAsFunction", (void *)objc2_na_JSObjectCallAsFunction))
 ///|
-void *JSObjectGetArrayBufferBytesPtr(void *ctx, void *object, void **exception);
+/* JSObjectIsConstructor: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSObjectIsConstructor(void *ctx, void *object) { objc2_symbol_missing("JSObjectIsConstructor"); }
+static void *objc2_wk_JSObjectIsConstructor;
+#define JSObjectIsConstructor ((int32_t (*)(void *ctx, void *object))objc2_weak_symbol(&objc2_wk_JSObjectIsConstructor, "JSObjectIsConstructor", (void *)objc2_na_JSObjectIsConstructor))
 ///|
-int64_t JSObjectGetArrayBufferByteLength(void *ctx, void *object, void **exception);
+/* JSObjectCallAsConstructor: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectCallAsConstructor(void *ctx, void *object, int64_t argument_count, void *arguments, void **exception) { objc2_symbol_missing("JSObjectCallAsConstructor"); }
+static void *objc2_wk_JSObjectCallAsConstructor;
+#define JSObjectCallAsConstructor ((void * (*)(void *ctx, void *object, int64_t argument_count, void *arguments, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectCallAsConstructor, "JSObjectCallAsConstructor", (void *)objc2_na_JSObjectCallAsConstructor))
+///|
+/* JSObjectCopyPropertyNames: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectCopyPropertyNames(void *ctx, void *object) { objc2_symbol_missing("JSObjectCopyPropertyNames"); }
+static void *objc2_wk_JSObjectCopyPropertyNames;
+#define JSObjectCopyPropertyNames ((void * (*)(void *ctx, void *object))objc2_weak_symbol(&objc2_wk_JSObjectCopyPropertyNames, "JSObjectCopyPropertyNames", (void *)objc2_na_JSObjectCopyPropertyNames))
+///|
+/* JSPropertyNameArrayRetain: not on every platform; resolved at run time. */
+static void *objc2_na_JSPropertyNameArrayRetain(void *array) { objc2_symbol_missing("JSPropertyNameArrayRetain"); }
+static void *objc2_wk_JSPropertyNameArrayRetain;
+#define JSPropertyNameArrayRetain ((void * (*)(void *array))objc2_weak_symbol(&objc2_wk_JSPropertyNameArrayRetain, "JSPropertyNameArrayRetain", (void *)objc2_na_JSPropertyNameArrayRetain))
+///|
+/* JSPropertyNameArrayRelease: not on every platform; resolved at run time. */
+static void objc2_na_JSPropertyNameArrayRelease(void *array) { objc2_symbol_missing("JSPropertyNameArrayRelease"); }
+static void *objc2_wk_JSPropertyNameArrayRelease;
+#define JSPropertyNameArrayRelease ((void (*)(void *array))objc2_weak_symbol(&objc2_wk_JSPropertyNameArrayRelease, "JSPropertyNameArrayRelease", (void *)objc2_na_JSPropertyNameArrayRelease))
+///|
+/* JSPropertyNameArrayGetCount: not on every platform; resolved at run time. */
+static int64_t objc2_na_JSPropertyNameArrayGetCount(void *array) { objc2_symbol_missing("JSPropertyNameArrayGetCount"); }
+static void *objc2_wk_JSPropertyNameArrayGetCount;
+#define JSPropertyNameArrayGetCount ((int64_t (*)(void *array))objc2_weak_symbol(&objc2_wk_JSPropertyNameArrayGetCount, "JSPropertyNameArrayGetCount", (void *)objc2_na_JSPropertyNameArrayGetCount))
+///|
+/* JSPropertyNameArrayGetNameAtIndex: not on every platform; resolved at run time. */
+static void *objc2_na_JSPropertyNameArrayGetNameAtIndex(void *array, int64_t index) { objc2_symbol_missing("JSPropertyNameArrayGetNameAtIndex"); }
+static void *objc2_wk_JSPropertyNameArrayGetNameAtIndex;
+#define JSPropertyNameArrayGetNameAtIndex ((void * (*)(void *array, int64_t index))objc2_weak_symbol(&objc2_wk_JSPropertyNameArrayGetNameAtIndex, "JSPropertyNameArrayGetNameAtIndex", (void *)objc2_na_JSPropertyNameArrayGetNameAtIndex))
+///|
+/* JSPropertyNameAccumulatorAddName: not on every platform; resolved at run time. */
+static void objc2_na_JSPropertyNameAccumulatorAddName(void *accumulator, void *property_name) { objc2_symbol_missing("JSPropertyNameAccumulatorAddName"); }
+static void *objc2_wk_JSPropertyNameAccumulatorAddName;
+#define JSPropertyNameAccumulatorAddName ((void (*)(void *accumulator, void *property_name))objc2_weak_symbol(&objc2_wk_JSPropertyNameAccumulatorAddName, "JSPropertyNameAccumulatorAddName", (void *)objc2_na_JSPropertyNameAccumulatorAddName))
+///|
+/* JSContextGroupCreate: not on every platform; resolved at run time. */
+static void *objc2_na_JSContextGroupCreate(void) { objc2_symbol_missing("JSContextGroupCreate"); }
+static void *objc2_wk_JSContextGroupCreate;
+#define JSContextGroupCreate ((void * (*)(void))objc2_weak_symbol(&objc2_wk_JSContextGroupCreate, "JSContextGroupCreate", (void *)objc2_na_JSContextGroupCreate))
+///|
+/* JSContextGroupRetain: not on every platform; resolved at run time. */
+static void *objc2_na_JSContextGroupRetain(void *group) { objc2_symbol_missing("JSContextGroupRetain"); }
+static void *objc2_wk_JSContextGroupRetain;
+#define JSContextGroupRetain ((void * (*)(void *group))objc2_weak_symbol(&objc2_wk_JSContextGroupRetain, "JSContextGroupRetain", (void *)objc2_na_JSContextGroupRetain))
+///|
+/* JSContextGroupRelease: not on every platform; resolved at run time. */
+static void objc2_na_JSContextGroupRelease(void *group) { objc2_symbol_missing("JSContextGroupRelease"); }
+static void *objc2_wk_JSContextGroupRelease;
+#define JSContextGroupRelease ((void (*)(void *group))objc2_weak_symbol(&objc2_wk_JSContextGroupRelease, "JSContextGroupRelease", (void *)objc2_na_JSContextGroupRelease))
+///|
+/* JSGlobalContextCreate: not on every platform; resolved at run time. */
+static void *objc2_na_JSGlobalContextCreate(void *global_object_class) { objc2_symbol_missing("JSGlobalContextCreate"); }
+static void *objc2_wk_JSGlobalContextCreate;
+#define JSGlobalContextCreate ((void * (*)(void *global_object_class))objc2_weak_symbol(&objc2_wk_JSGlobalContextCreate, "JSGlobalContextCreate", (void *)objc2_na_JSGlobalContextCreate))
+///|
+/* JSGlobalContextCreateInGroup: not on every platform; resolved at run time. */
+static void *objc2_na_JSGlobalContextCreateInGroup(void *group, void *global_object_class) { objc2_symbol_missing("JSGlobalContextCreateInGroup"); }
+static void *objc2_wk_JSGlobalContextCreateInGroup;
+#define JSGlobalContextCreateInGroup ((void * (*)(void *group, void *global_object_class))objc2_weak_symbol(&objc2_wk_JSGlobalContextCreateInGroup, "JSGlobalContextCreateInGroup", (void *)objc2_na_JSGlobalContextCreateInGroup))
+///|
+/* JSGlobalContextRetain: not on every platform; resolved at run time. */
+static void *objc2_na_JSGlobalContextRetain(void *ctx) { objc2_symbol_missing("JSGlobalContextRetain"); }
+static void *objc2_wk_JSGlobalContextRetain;
+#define JSGlobalContextRetain ((void * (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSGlobalContextRetain, "JSGlobalContextRetain", (void *)objc2_na_JSGlobalContextRetain))
+///|
+/* JSGlobalContextRelease: not on every platform; resolved at run time. */
+static void objc2_na_JSGlobalContextRelease(void *ctx) { objc2_symbol_missing("JSGlobalContextRelease"); }
+static void *objc2_wk_JSGlobalContextRelease;
+#define JSGlobalContextRelease ((void (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSGlobalContextRelease, "JSGlobalContextRelease", (void *)objc2_na_JSGlobalContextRelease))
+///|
+/* JSContextGetGlobalObject: not on every platform; resolved at run time. */
+static void *objc2_na_JSContextGetGlobalObject(void *ctx) { objc2_symbol_missing("JSContextGetGlobalObject"); }
+static void *objc2_wk_JSContextGetGlobalObject;
+#define JSContextGetGlobalObject ((void * (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSContextGetGlobalObject, "JSContextGetGlobalObject", (void *)objc2_na_JSContextGetGlobalObject))
+///|
+/* JSContextGetGroup: not on every platform; resolved at run time. */
+static void *objc2_na_JSContextGetGroup(void *ctx) { objc2_symbol_missing("JSContextGetGroup"); }
+static void *objc2_wk_JSContextGetGroup;
+#define JSContextGetGroup ((void * (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSContextGetGroup, "JSContextGetGroup", (void *)objc2_na_JSContextGetGroup))
+///|
+/* JSContextGetGlobalContext: not on every platform; resolved at run time. */
+static void *objc2_na_JSContextGetGlobalContext(void *ctx) { objc2_symbol_missing("JSContextGetGlobalContext"); }
+static void *objc2_wk_JSContextGetGlobalContext;
+#define JSContextGetGlobalContext ((void * (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSContextGetGlobalContext, "JSContextGetGlobalContext", (void *)objc2_na_JSContextGetGlobalContext))
+///|
+/* JSGlobalContextCopyName: not on every platform; resolved at run time. */
+static void *objc2_na_JSGlobalContextCopyName(void *ctx) { objc2_symbol_missing("JSGlobalContextCopyName"); }
+static void *objc2_wk_JSGlobalContextCopyName;
+#define JSGlobalContextCopyName ((void * (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSGlobalContextCopyName, "JSGlobalContextCopyName", (void *)objc2_na_JSGlobalContextCopyName))
+///|
+/* JSGlobalContextSetName: not on every platform; resolved at run time. */
+static void objc2_na_JSGlobalContextSetName(void *ctx, void *name) { objc2_symbol_missing("JSGlobalContextSetName"); }
+static void *objc2_wk_JSGlobalContextSetName;
+#define JSGlobalContextSetName ((void (*)(void *ctx, void *name))objc2_weak_symbol(&objc2_wk_JSGlobalContextSetName, "JSGlobalContextSetName", (void *)objc2_na_JSGlobalContextSetName))
+///|
+/* JSGlobalContextIsInspectable: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSGlobalContextIsInspectable(void *ctx) { objc2_symbol_missing("JSGlobalContextIsInspectable"); }
+static void *objc2_wk_JSGlobalContextIsInspectable;
+#define JSGlobalContextIsInspectable ((int32_t (*)(void *ctx))objc2_weak_symbol(&objc2_wk_JSGlobalContextIsInspectable, "JSGlobalContextIsInspectable", (void *)objc2_na_JSGlobalContextIsInspectable))
+///|
+/* JSGlobalContextSetInspectable: not on every platform; resolved at run time. */
+static void objc2_na_JSGlobalContextSetInspectable(void *ctx, int32_t inspectable) { objc2_symbol_missing("JSGlobalContextSetInspectable"); }
+static void *objc2_wk_JSGlobalContextSetInspectable;
+#define JSGlobalContextSetInspectable ((void (*)(void *ctx, int32_t inspectable))objc2_weak_symbol(&objc2_wk_JSGlobalContextSetInspectable, "JSGlobalContextSetInspectable", (void *)objc2_na_JSGlobalContextSetInspectable))
+///|
+/* JSStringCreateWithCharacters: not on every platform; resolved at run time. */
+static void *objc2_na_JSStringCreateWithCharacters(void *chars, int64_t num_chars) { objc2_symbol_missing("JSStringCreateWithCharacters"); }
+static void *objc2_wk_JSStringCreateWithCharacters;
+#define JSStringCreateWithCharacters ((void * (*)(void *chars, int64_t num_chars))objc2_weak_symbol(&objc2_wk_JSStringCreateWithCharacters, "JSStringCreateWithCharacters", (void *)objc2_na_JSStringCreateWithCharacters))
+///|
+/* JSStringCreateWithUTF8CString: not on every platform; resolved at run time. */
+static void *objc2_na_JSStringCreateWithUTF8CString(void *string) { objc2_symbol_missing("JSStringCreateWithUTF8CString"); }
+static void *objc2_wk_JSStringCreateWithUTF8CString;
+#define JSStringCreateWithUTF8CString ((void * (*)(void *string))objc2_weak_symbol(&objc2_wk_JSStringCreateWithUTF8CString, "JSStringCreateWithUTF8CString", (void *)objc2_na_JSStringCreateWithUTF8CString))
+///|
+/* JSStringRetain: not on every platform; resolved at run time. */
+static void *objc2_na_JSStringRetain(void *string) { objc2_symbol_missing("JSStringRetain"); }
+static void *objc2_wk_JSStringRetain;
+#define JSStringRetain ((void * (*)(void *string))objc2_weak_symbol(&objc2_wk_JSStringRetain, "JSStringRetain", (void *)objc2_na_JSStringRetain))
+///|
+/* JSStringRelease: not on every platform; resolved at run time. */
+static void objc2_na_JSStringRelease(void *string) { objc2_symbol_missing("JSStringRelease"); }
+static void *objc2_wk_JSStringRelease;
+#define JSStringRelease ((void (*)(void *string))objc2_weak_symbol(&objc2_wk_JSStringRelease, "JSStringRelease", (void *)objc2_na_JSStringRelease))
+///|
+/* JSStringGetLength: not on every platform; resolved at run time. */
+static int64_t objc2_na_JSStringGetLength(void *string) { objc2_symbol_missing("JSStringGetLength"); }
+static void *objc2_wk_JSStringGetLength;
+#define JSStringGetLength ((int64_t (*)(void *string))objc2_weak_symbol(&objc2_wk_JSStringGetLength, "JSStringGetLength", (void *)objc2_na_JSStringGetLength))
+///|
+/* JSStringGetCharactersPtr: not on every platform; resolved at run time. */
+static void *objc2_na_JSStringGetCharactersPtr(void *string) { objc2_symbol_missing("JSStringGetCharactersPtr"); }
+static void *objc2_wk_JSStringGetCharactersPtr;
+#define JSStringGetCharactersPtr ((void * (*)(void *string))objc2_weak_symbol(&objc2_wk_JSStringGetCharactersPtr, "JSStringGetCharactersPtr", (void *)objc2_na_JSStringGetCharactersPtr))
+///|
+/* JSStringGetMaximumUTF8CStringSize: not on every platform; resolved at run time. */
+static int64_t objc2_na_JSStringGetMaximumUTF8CStringSize(void *string) { objc2_symbol_missing("JSStringGetMaximumUTF8CStringSize"); }
+static void *objc2_wk_JSStringGetMaximumUTF8CStringSize;
+#define JSStringGetMaximumUTF8CStringSize ((int64_t (*)(void *string))objc2_weak_symbol(&objc2_wk_JSStringGetMaximumUTF8CStringSize, "JSStringGetMaximumUTF8CStringSize", (void *)objc2_na_JSStringGetMaximumUTF8CStringSize))
+///|
+/* JSStringGetUTF8CString: not on every platform; resolved at run time. */
+static int64_t objc2_na_JSStringGetUTF8CString(void *string, void *buffer, int64_t buffer_size) { objc2_symbol_missing("JSStringGetUTF8CString"); }
+static void *objc2_wk_JSStringGetUTF8CString;
+#define JSStringGetUTF8CString ((int64_t (*)(void *string, void *buffer, int64_t buffer_size))objc2_weak_symbol(&objc2_wk_JSStringGetUTF8CString, "JSStringGetUTF8CString", (void *)objc2_na_JSStringGetUTF8CString))
+///|
+/* JSStringIsEqual: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSStringIsEqual(void *a, void *b) { objc2_symbol_missing("JSStringIsEqual"); }
+static void *objc2_wk_JSStringIsEqual;
+#define JSStringIsEqual ((int32_t (*)(void *a, void *b))objc2_weak_symbol(&objc2_wk_JSStringIsEqual, "JSStringIsEqual", (void *)objc2_na_JSStringIsEqual))
+///|
+/* JSStringIsEqualToUTF8CString: not on every platform; resolved at run time. */
+static int32_t objc2_na_JSStringIsEqualToUTF8CString(void *a, void *b) { objc2_symbol_missing("JSStringIsEqualToUTF8CString"); }
+static void *objc2_wk_JSStringIsEqualToUTF8CString;
+#define JSStringIsEqualToUTF8CString ((int32_t (*)(void *a, void *b))objc2_weak_symbol(&objc2_wk_JSStringIsEqualToUTF8CString, "JSStringIsEqualToUTF8CString", (void *)objc2_na_JSStringIsEqualToUTF8CString))
+///|
+/* JSObjectMakeTypedArray: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeTypedArray(void *ctx, int32_t array_type, int64_t length, void **exception) { objc2_symbol_missing("JSObjectMakeTypedArray"); }
+static void *objc2_wk_JSObjectMakeTypedArray;
+#define JSObjectMakeTypedArray ((void * (*)(void *ctx, int32_t array_type, int64_t length, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeTypedArray, "JSObjectMakeTypedArray", (void *)objc2_na_JSObjectMakeTypedArray))
+///|
+/* JSObjectMakeTypedArrayWithBytesNoCopy: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeTypedArrayWithBytesNoCopy(void *ctx, int32_t array_type, void *bytes, int64_t byte_length, void *bytes_deallocator, void *deallocator_context, void **exception) { objc2_symbol_missing("JSObjectMakeTypedArrayWithBytesNoCopy"); }
+static void *objc2_wk_JSObjectMakeTypedArrayWithBytesNoCopy;
+#define JSObjectMakeTypedArrayWithBytesNoCopy ((void * (*)(void *ctx, int32_t array_type, void *bytes, int64_t byte_length, void *bytes_deallocator, void *deallocator_context, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeTypedArrayWithBytesNoCopy, "JSObjectMakeTypedArrayWithBytesNoCopy", (void *)objc2_na_JSObjectMakeTypedArrayWithBytesNoCopy))
+///|
+/* JSObjectMakeTypedArrayWithArrayBuffer: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeTypedArrayWithArrayBuffer(void *ctx, int32_t array_type, void *buffer, void **exception) { objc2_symbol_missing("JSObjectMakeTypedArrayWithArrayBuffer"); }
+static void *objc2_wk_JSObjectMakeTypedArrayWithArrayBuffer;
+#define JSObjectMakeTypedArrayWithArrayBuffer ((void * (*)(void *ctx, int32_t array_type, void *buffer, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeTypedArrayWithArrayBuffer, "JSObjectMakeTypedArrayWithArrayBuffer", (void *)objc2_na_JSObjectMakeTypedArrayWithArrayBuffer))
+///|
+/* JSObjectMakeTypedArrayWithArrayBufferAndOffset: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeTypedArrayWithArrayBufferAndOffset(void *ctx, int32_t array_type, void *buffer, int64_t byte_offset, int64_t length, void **exception) { objc2_symbol_missing("JSObjectMakeTypedArrayWithArrayBufferAndOffset"); }
+static void *objc2_wk_JSObjectMakeTypedArrayWithArrayBufferAndOffset;
+#define JSObjectMakeTypedArrayWithArrayBufferAndOffset ((void * (*)(void *ctx, int32_t array_type, void *buffer, int64_t byte_offset, int64_t length, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeTypedArrayWithArrayBufferAndOffset, "JSObjectMakeTypedArrayWithArrayBufferAndOffset", (void *)objc2_na_JSObjectMakeTypedArrayWithArrayBufferAndOffset))
+///|
+/* JSObjectGetTypedArrayBytesPtr: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectGetTypedArrayBytesPtr(void *ctx, void *object, void **exception) { objc2_symbol_missing("JSObjectGetTypedArrayBytesPtr"); }
+static void *objc2_wk_JSObjectGetTypedArrayBytesPtr;
+#define JSObjectGetTypedArrayBytesPtr ((void * (*)(void *ctx, void *object, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetTypedArrayBytesPtr, "JSObjectGetTypedArrayBytesPtr", (void *)objc2_na_JSObjectGetTypedArrayBytesPtr))
+///|
+/* JSObjectGetTypedArrayLength: not on every platform; resolved at run time. */
+static int64_t objc2_na_JSObjectGetTypedArrayLength(void *ctx, void *object, void **exception) { objc2_symbol_missing("JSObjectGetTypedArrayLength"); }
+static void *objc2_wk_JSObjectGetTypedArrayLength;
+#define JSObjectGetTypedArrayLength ((int64_t (*)(void *ctx, void *object, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetTypedArrayLength, "JSObjectGetTypedArrayLength", (void *)objc2_na_JSObjectGetTypedArrayLength))
+///|
+/* JSObjectGetTypedArrayByteLength: not on every platform; resolved at run time. */
+static int64_t objc2_na_JSObjectGetTypedArrayByteLength(void *ctx, void *object, void **exception) { objc2_symbol_missing("JSObjectGetTypedArrayByteLength"); }
+static void *objc2_wk_JSObjectGetTypedArrayByteLength;
+#define JSObjectGetTypedArrayByteLength ((int64_t (*)(void *ctx, void *object, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetTypedArrayByteLength, "JSObjectGetTypedArrayByteLength", (void *)objc2_na_JSObjectGetTypedArrayByteLength))
+///|
+/* JSObjectGetTypedArrayByteOffset: not on every platform; resolved at run time. */
+static int64_t objc2_na_JSObjectGetTypedArrayByteOffset(void *ctx, void *object, void **exception) { objc2_symbol_missing("JSObjectGetTypedArrayByteOffset"); }
+static void *objc2_wk_JSObjectGetTypedArrayByteOffset;
+#define JSObjectGetTypedArrayByteOffset ((int64_t (*)(void *ctx, void *object, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetTypedArrayByteOffset, "JSObjectGetTypedArrayByteOffset", (void *)objc2_na_JSObjectGetTypedArrayByteOffset))
+///|
+/* JSObjectGetTypedArrayBuffer: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectGetTypedArrayBuffer(void *ctx, void *object, void **exception) { objc2_symbol_missing("JSObjectGetTypedArrayBuffer"); }
+static void *objc2_wk_JSObjectGetTypedArrayBuffer;
+#define JSObjectGetTypedArrayBuffer ((void * (*)(void *ctx, void *object, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetTypedArrayBuffer, "JSObjectGetTypedArrayBuffer", (void *)objc2_na_JSObjectGetTypedArrayBuffer))
+///|
+/* JSObjectMakeArrayBufferWithBytesNoCopy: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectMakeArrayBufferWithBytesNoCopy(void *ctx, void *bytes, int64_t byte_length, void *bytes_deallocator, void *deallocator_context, void **exception) { objc2_symbol_missing("JSObjectMakeArrayBufferWithBytesNoCopy"); }
+static void *objc2_wk_JSObjectMakeArrayBufferWithBytesNoCopy;
+#define JSObjectMakeArrayBufferWithBytesNoCopy ((void * (*)(void *ctx, void *bytes, int64_t byte_length, void *bytes_deallocator, void *deallocator_context, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectMakeArrayBufferWithBytesNoCopy, "JSObjectMakeArrayBufferWithBytesNoCopy", (void *)objc2_na_JSObjectMakeArrayBufferWithBytesNoCopy))
+///|
+/* JSObjectGetArrayBufferBytesPtr: not on every platform; resolved at run time. */
+static void *objc2_na_JSObjectGetArrayBufferBytesPtr(void *ctx, void *object, void **exception) { objc2_symbol_missing("JSObjectGetArrayBufferBytesPtr"); }
+static void *objc2_wk_JSObjectGetArrayBufferBytesPtr;
+#define JSObjectGetArrayBufferBytesPtr ((void * (*)(void *ctx, void *object, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetArrayBufferBytesPtr, "JSObjectGetArrayBufferBytesPtr", (void *)objc2_na_JSObjectGetArrayBufferBytesPtr))
+///|
+/* JSObjectGetArrayBufferByteLength: not on every platform; resolved at run time. */
+static int64_t objc2_na_JSObjectGetArrayBufferByteLength(void *ctx, void *object, void **exception) { objc2_symbol_missing("JSObjectGetArrayBufferByteLength"); }
+static void *objc2_wk_JSObjectGetArrayBufferByteLength;
+#define JSObjectGetArrayBufferByteLength ((int64_t (*)(void *ctx, void *object, void **exception))objc2_weak_symbol(&objc2_wk_JSObjectGetArrayBufferByteLength, "JSObjectGetArrayBufferByteLength", (void *)objc2_na_JSObjectGetArrayBufferByteLength))
+///|
+/* JSStringCreateWithCFString: not on every platform; resolved at run time. */
+static void *objc2_na_JSStringCreateWithCFString(void *string) { objc2_symbol_missing("JSStringCreateWithCFString"); }
+static void *objc2_wk_JSStringCreateWithCFString;
+#define JSStringCreateWithCFString ((void * (*)(void *string))objc2_weak_symbol(&objc2_wk_JSStringCreateWithCFString, "JSStringCreateWithCFString", (void *)objc2_na_JSStringCreateWithCFString))
+///|
+/* JSStringCopyCFString: not on every platform; resolved at run time. */
+static void *objc2_na_JSStringCopyCFString(void *alloc, void *string) { objc2_symbol_missing("JSStringCopyCFString"); }
+static void *objc2_wk_JSStringCopyCFString;
+#define JSStringCopyCFString ((void * (*)(void *alloc, void *string))objc2_weak_symbol(&objc2_wk_JSStringCopyCFString, "JSStringCopyCFString", (void *)objc2_na_JSStringCopyCFString))
 ///|
 
 ///|
@@ -370,8 +819,80 @@ int32_t objc2_JSCheckScriptSyntax(void *ctx, void *script, void *source_url, int
 
 ///|
 MOONBIT_FFI_EXPORT
+void objc2_JSGarbageCollect(void *ctx) {
+  JSGarbageCollect(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueGetType(void *ctx, void *value) {
+  return JSValueGetType(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsUndefined(void *ctx, void *value) {
+  return JSValueIsUndefined(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsNull(void *ctx, void *value) {
+  return JSValueIsNull(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsBoolean(void *ctx, void *value) {
+  return JSValueIsBoolean(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsNumber(void *ctx, void *value) {
+  return JSValueIsNumber(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsString(void *ctx, void *value) {
+  return JSValueIsString(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsSymbol(void *ctx, void *value) {
+  return JSValueIsSymbol(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_JSValueIsBigInt(void *ctx, void *value) {
   return JSValueIsBigInt(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsObject(void *ctx, void *value) {
+  return JSValueIsObject(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsObjectOfClass(void *ctx, void *value, void *js_class) {
+  return JSValueIsObjectOfClass(ctx, value, js_class);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsArray(void *ctx, void *value) {
+  return JSValueIsArray(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsDate(void *ctx, void *value) {
+  return JSValueIsDate(ctx, value);
 }
 
 ///|
@@ -384,6 +905,12 @@ int32_t objc2_JSValueGetTypedArrayType(void *ctx, void *value) {
 MOONBIT_FFI_EXPORT
 int32_t objc2_JSValueIsEqual(void *ctx, void *a, void *b) {
   return JSValueIsEqual(ctx, a, b, 0);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueIsStrictEqual(void *ctx, void *a, void *b) {
+  return JSValueIsStrictEqual(ctx, a, b);
 }
 
 ///|
@@ -418,6 +945,42 @@ int32_t objc2_JSValueCompareDouble(void *ctx, void *left, double right) {
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_JSValueMakeUndefined(void *ctx) {
+  return JSValueMakeUndefined(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSValueMakeNull(void *ctx) {
+  return JSValueMakeNull(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSValueMakeBoolean(void *ctx, int32_t boolean) {
+  return JSValueMakeBoolean(ctx, boolean);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSValueMakeNumber(void *ctx, double number) {
+  return JSValueMakeNumber(ctx, number);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSValueMakeString(void *ctx, void *string) {
+  return JSValueMakeString(ctx, string);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSValueMakeSymbol(void *ctx, void *description) {
+  return JSValueMakeSymbol(ctx, description);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_JSBigIntCreateWithDouble(void *ctx, double value) {
   return JSBigIntCreateWithDouble(ctx, value, 0);
 }
@@ -442,8 +1005,20 @@ void *objc2_JSBigIntCreateWithString(void *ctx, void *string) {
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_JSValueMakeFromJSONString(void *ctx, void *string) {
+  return JSValueMakeFromJSONString(ctx, string);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_JSValueCreateJSONString(void *ctx, void *value, int32_t indent) {
   return JSValueCreateJSONString(ctx, value, indent, 0);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSValueToBoolean(void *ctx, void *value) {
+  return JSValueToBoolean(ctx, value);
 }
 
 ///|
@@ -490,8 +1065,50 @@ void *objc2_JSValueToObject(void *ctx, void *value) {
 
 ///|
 MOONBIT_FFI_EXPORT
+void objc2_JSValueProtect(void *ctx, void *value) {
+  JSValueProtect(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSValueUnprotect(void *ctx, void *value) {
+  JSValueUnprotect(ctx, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSClassCreate(void *definition) {
+  return JSClassCreate(definition);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSClassRetain(void *js_class) {
+  return JSClassRetain(js_class);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSClassRelease(void *js_class) {
+  JSClassRelease(js_class);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_JSObjectMake(void *ctx, void *js_class, void *data) {
   return JSObjectMake(ctx, js_class, objc2_bytes_or_null(data));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSObjectMakeFunctionWithCallback(void *ctx, void *name, void *call_as_function) {
+  return JSObjectMakeFunctionWithCallback(ctx, name, call_as_function);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSObjectMakeConstructor(void *ctx, void *js_class, void *call_as_constructor) {
+  return JSObjectMakeConstructor(ctx, js_class, call_as_constructor);
 }
 
 ///|
@@ -533,6 +1150,24 @@ void *objc2_JSObjectMakeDeferredPromise(void *ctx) {
 MOONBIT_FFI_EXPORT
 void *objc2_JSObjectMakeFunction(void *ctx, void *name, int32_t parameter_count, void *parameter_names, void *body, void *source_url, int32_t starting_line_number) {
   return JSObjectMakeFunction(ctx, name, parameter_count, parameter_names, body, source_url, starting_line_number, 0);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSObjectGetPrototype(void *ctx, void *object) {
+  return JSObjectGetPrototype(ctx, object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSObjectSetPrototype(void *ctx, void *object, void *value) {
+  JSObjectSetPrototype(ctx, object, value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSObjectHasProperty(void *ctx, void *object, void *property_name) {
+  return JSObjectHasProperty(ctx, object, property_name);
 }
 
 ///|
@@ -591,8 +1226,20 @@ void objc2_JSObjectSetPropertyAtIndex(void *ctx, void *object, int32_t property_
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_JSObjectGetPrivate(void *object) {
+  return JSObjectGetPrivate(object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_JSObjectSetPrivate(void *object, void *data) {
   return JSObjectSetPrivate(object, objc2_bytes_or_null(data));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSObjectIsFunction(void *ctx, void *object) {
+  return JSObjectIsFunction(ctx, object);
 }
 
 ///|
@@ -603,8 +1250,134 @@ void *objc2_JSObjectCallAsFunction(void *ctx, void *object, void *this_object, i
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_JSObjectIsConstructor(void *ctx, void *object) {
+  return JSObjectIsConstructor(ctx, object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_JSObjectCallAsConstructor(void *ctx, void *object, int64_t argument_count, void *arguments) {
   return JSObjectCallAsConstructor(ctx, object, argument_count, arguments, 0);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSObjectCopyPropertyNames(void *ctx, void *object) {
+  return JSObjectCopyPropertyNames(ctx, object);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSPropertyNameArrayRetain(void *array) {
+  return JSPropertyNameArrayRetain(array);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSPropertyNameArrayRelease(void *array) {
+  JSPropertyNameArrayRelease(array);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_JSPropertyNameArrayGetCount(void *array) {
+  return JSPropertyNameArrayGetCount(array);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSPropertyNameArrayGetNameAtIndex(void *array, int64_t index) {
+  return JSPropertyNameArrayGetNameAtIndex(array, index);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSPropertyNameAccumulatorAddName(void *accumulator, void *property_name) {
+  JSPropertyNameAccumulatorAddName(accumulator, property_name);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSContextGroupCreate(void) {
+  return JSContextGroupCreate();
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSContextGroupRetain(void *group) {
+  return JSContextGroupRetain(group);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSContextGroupRelease(void *group) {
+  JSContextGroupRelease(group);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSGlobalContextCreate(void *global_object_class) {
+  return JSGlobalContextCreate(global_object_class);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSGlobalContextCreateInGroup(void *group, void *global_object_class) {
+  return JSGlobalContextCreateInGroup(group, global_object_class);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSGlobalContextRetain(void *ctx) {
+  return JSGlobalContextRetain(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSGlobalContextRelease(void *ctx) {
+  JSGlobalContextRelease(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSContextGetGlobalObject(void *ctx) {
+  return JSContextGetGlobalObject(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSContextGetGroup(void *ctx) {
+  return JSContextGetGroup(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSContextGetGlobalContext(void *ctx) {
+  return JSContextGetGlobalContext(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSGlobalContextCopyName(void *ctx) {
+  return JSGlobalContextCopyName(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSGlobalContextSetName(void *ctx, void *name) {
+  JSGlobalContextSetName(ctx, name);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSGlobalContextIsInspectable(void *ctx) {
+  return JSGlobalContextIsInspectable(ctx);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSGlobalContextSetInspectable(void *ctx, int32_t inspectable) {
+  JSGlobalContextSetInspectable(ctx, inspectable);
 }
 
 ///|
@@ -615,6 +1388,60 @@ void *objc2_JSStringCreateWithCharacters(double *chars_d, int64_t *chars_i, int6
     chars[chars_k] = (uint16_t)chars_i[chars_k * 1 + 0];
   }
   return JSStringCreateWithCharacters((void *)chars, num_chars);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSStringCreateWithUTF8CString(void *string) {
+  return JSStringCreateWithUTF8CString(string);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSStringRetain(void *string) {
+  return JSStringRetain(string);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_JSStringRelease(void *string) {
+  JSStringRelease(string);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_JSStringGetLength(void *string) {
+  return JSStringGetLength(string);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSStringGetCharactersPtr(void *string) {
+  return JSStringGetCharactersPtr(string);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_JSStringGetMaximumUTF8CStringSize(void *string) {
+  return JSStringGetMaximumUTF8CStringSize(string);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_JSStringGetUTF8CString(void *string, void *buffer, int64_t buffer_size) {
+  return JSStringGetUTF8CString(string, buffer, buffer_size);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSStringIsEqual(void *a, void *b) {
+  return JSStringIsEqual(a, b);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_JSStringIsEqualToUTF8CString(void *a, void *b) {
+  return JSStringIsEqualToUTF8CString(a, b);
 }
 
 ///|
@@ -687,4 +1514,16 @@ void *objc2_JSObjectGetArrayBufferBytesPtr(void *ctx, void *object) {
 MOONBIT_FFI_EXPORT
 int64_t objc2_JSObjectGetArrayBufferByteLength(void *ctx, void *object) {
   return JSObjectGetArrayBufferByteLength(ctx, object, 0);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSStringCreateWithCFString(void *string) {
+  return JSStringCreateWithCFString(string);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_JSStringCopyCFString(void *alloc, void *string) {
+  return JSStringCopyCFString(alloc, string);
 }

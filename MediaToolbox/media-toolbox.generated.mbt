@@ -23,7 +23,7 @@ pub let kMTAudioProcessingTapFlag_EndOfStream : UInt32 = 512U
 pub let kMTAudioProcessingTapCallbacksVersion_0 : Int32 = 0
 
 ///|
-extern "C" fn objc2_ffi_mt_audio_processing_tap_get_type_id() -> Int64 = "MTAudioProcessingTapGetTypeID"
+extern "C" fn objc2_ffi_mt_audio_processing_tap_get_type_id() -> Int64 = "objc2_MTAudioProcessingTapGetTypeID"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapgettypeid()
@@ -297,7 +297,7 @@ pub fn mt_audio_processing_tap_create_with_preferred_format(
 #borrow(tap)
 pub extern "C" fn mt_audio_processing_tap_get_storage(
   tap : MTAudioProcessingTap,
-) -> @Objc2Runtime.Ptr = "MTAudioProcessingTapGetStorage"
+) -> @Objc2Runtime.Ptr = "objc2_MTAudioProcessingTapGetStorage"
 
 ///|
 #borrow(tap, buffer_list_in_out, flags_out, number_frames_out)
@@ -442,7 +442,7 @@ pub extern "C" fn mt_register_professional_video_workflow_format_readers() -> Un
 ///|
 extern "C" fn objc2_ffi_mt_copy_localized_name_for_media_type(
   media_type : Int32,
-) -> @CoreFoundation.CFString = "MTCopyLocalizedNameForMediaType"
+) -> @CoreFoundation.CFString = "objc2_MTCopyLocalizedNameForMediaType"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtcopylocalizednameformediatype(_:)
@@ -460,7 +460,7 @@ pub fn mt_copy_localized_name_for_media_type(
 extern "C" fn objc2_ffi_mt_copy_localized_name_for_media_sub_type(
   media_type : Int32,
   media_sub_type : Int32,
-) -> @CoreFoundation.CFString = "MTCopyLocalizedNameForMediaSubType"
+) -> @CoreFoundation.CFString = "objc2_MTCopyLocalizedNameForMediaSubType"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtcopylocalizednameformediasubtype(_:_:)

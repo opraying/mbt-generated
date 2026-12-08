@@ -6,6 +6,9 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
+
 enum {
   OBJC2_FAMILY_ALLOC = 0,
   OBJC2_FAMILY_NEW = 1,
@@ -91,13 +94,35 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-void *MTKModelIOVertexDescriptorFromMetal(void *metal_descriptor);
+/* MTKModelIOVertexDescriptorFromMetal: not on every platform; resolved at run time. */
+static void *objc2_na_MTKModelIOVertexDescriptorFromMetal(void *metal_descriptor) { objc2_symbol_missing("MTKModelIOVertexDescriptorFromMetal"); }
+static void *objc2_wk_MTKModelIOVertexDescriptorFromMetal;
+#define MTKModelIOVertexDescriptorFromMetal ((void * (*)(void *metal_descriptor))objc2_weak_symbol(&objc2_wk_MTKModelIOVertexDescriptorFromMetal, "MTKModelIOVertexDescriptorFromMetal", (void *)objc2_na_MTKModelIOVertexDescriptorFromMetal))
 ///|
-void *MTKModelIOVertexDescriptorFromMetalWithError(void *metal_descriptor, void *error);
+/* MTKModelIOVertexDescriptorFromMetalWithError: not on every platform; resolved at run time. */
+static void *objc2_na_MTKModelIOVertexDescriptorFromMetalWithError(void *metal_descriptor, void *error) { objc2_symbol_missing("MTKModelIOVertexDescriptorFromMetalWithError"); }
+static void *objc2_wk_MTKModelIOVertexDescriptorFromMetalWithError;
+#define MTKModelIOVertexDescriptorFromMetalWithError ((void * (*)(void *metal_descriptor, void *error))objc2_weak_symbol(&objc2_wk_MTKModelIOVertexDescriptorFromMetalWithError, "MTKModelIOVertexDescriptorFromMetalWithError", (void *)objc2_na_MTKModelIOVertexDescriptorFromMetalWithError))
 ///|
-void *MTKMetalVertexDescriptorFromModelIO(void *model_io_descriptor);
+/* MTKMetalVertexDescriptorFromModelIO: not on every platform; resolved at run time. */
+static void *objc2_na_MTKMetalVertexDescriptorFromModelIO(void *model_io_descriptor) { objc2_symbol_missing("MTKMetalVertexDescriptorFromModelIO"); }
+static void *objc2_wk_MTKMetalVertexDescriptorFromModelIO;
+#define MTKMetalVertexDescriptorFromModelIO ((void * (*)(void *model_io_descriptor))objc2_weak_symbol(&objc2_wk_MTKMetalVertexDescriptorFromModelIO, "MTKMetalVertexDescriptorFromModelIO", (void *)objc2_na_MTKMetalVertexDescriptorFromModelIO))
 ///|
-void *MTKMetalVertexDescriptorFromModelIOWithError(void *model_io_descriptor, void *error);
+/* MTKMetalVertexDescriptorFromModelIOWithError: not on every platform; resolved at run time. */
+static void *objc2_na_MTKMetalVertexDescriptorFromModelIOWithError(void *model_io_descriptor, void *error) { objc2_symbol_missing("MTKMetalVertexDescriptorFromModelIOWithError"); }
+static void *objc2_wk_MTKMetalVertexDescriptorFromModelIOWithError;
+#define MTKMetalVertexDescriptorFromModelIOWithError ((void * (*)(void *model_io_descriptor, void *error))objc2_weak_symbol(&objc2_wk_MTKMetalVertexDescriptorFromModelIOWithError, "MTKMetalVertexDescriptorFromModelIOWithError", (void *)objc2_na_MTKMetalVertexDescriptorFromModelIOWithError))
+///|
+/* MTKModelIOVertexFormatFromMetal: not on every platform; resolved at run time. */
+static int64_t objc2_na_MTKModelIOVertexFormatFromMetal(int64_t vertex_format) { objc2_symbol_missing("MTKModelIOVertexFormatFromMetal"); }
+static void *objc2_wk_MTKModelIOVertexFormatFromMetal;
+#define MTKModelIOVertexFormatFromMetal ((int64_t (*)(int64_t vertex_format))objc2_weak_symbol(&objc2_wk_MTKModelIOVertexFormatFromMetal, "MTKModelIOVertexFormatFromMetal", (void *)objc2_na_MTKModelIOVertexFormatFromMetal))
+///|
+/* MTKMetalVertexFormatFromModelIO: not on every platform; resolved at run time. */
+static int64_t objc2_na_MTKMetalVertexFormatFromModelIO(int64_t vertex_format) { objc2_symbol_missing("MTKMetalVertexFormatFromModelIO"); }
+static void *objc2_wk_MTKMetalVertexFormatFromModelIO;
+#define MTKMetalVertexFormatFromModelIO ((int64_t (*)(int64_t vertex_format))objc2_weak_symbol(&objc2_wk_MTKMetalVertexFormatFromModelIO, "MTKMetalVertexFormatFromModelIO", (void *)objc2_na_MTKMetalVertexFormatFromModelIO))
 ///|
 
 ///|
@@ -252,4 +277,16 @@ void *objc2_MTKMetalVertexDescriptorFromModelIO(void *model_io_descriptor) {
 MOONBIT_FFI_EXPORT
 void *objc2_MTKMetalVertexDescriptorFromModelIOWithError(void *model_io_descriptor, void *error) {
   return objc2_wrap_returned(MTKMetalVertexDescriptorFromModelIOWithError(objc2_unwrap(model_io_descriptor), error), OBJC2_FAMILY_OTHER);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_MTKModelIOVertexFormatFromMetal(int64_t vertex_format) {
+  return MTKModelIOVertexFormatFromMetal(vertex_format);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_MTKMetalVertexFormatFromModelIO(int64_t vertex_format) {
+  return MTKMetalVertexFormatFromModelIO(vertex_format);
 }

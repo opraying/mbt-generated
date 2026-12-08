@@ -6,6 +6,9 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
+
 enum {
   OBJC2_FAMILY_ALLOC = 0,
   OBJC2_FAMILY_NEW = 1,
@@ -457,29 +460,65 @@ void *objc2_hop_strdup(const char *s);
 ///|
 
 ///|
-int64_t MPSImageBatchIncrementReadCount(void *batch, int64_t amount);
+/* MPSImageBatchIncrementReadCount: not on every platform; resolved at run time. */
+static int64_t objc2_na_MPSImageBatchIncrementReadCount(void *batch, int64_t amount) { objc2_symbol_missing("MPSImageBatchIncrementReadCount"); }
+static void *objc2_wk_MPSImageBatchIncrementReadCount;
+#define MPSImageBatchIncrementReadCount ((int64_t (*)(void *batch, int64_t amount))objc2_weak_symbol(&objc2_wk_MPSImageBatchIncrementReadCount, "MPSImageBatchIncrementReadCount", (void *)objc2_na_MPSImageBatchIncrementReadCount))
 ///|
-void MPSImageBatchSynchronize(void *batch, void *cmd_buf);
+/* MPSImageBatchSynchronize: not on every platform; resolved at run time. */
+static void objc2_na_MPSImageBatchSynchronize(void *batch, void *cmd_buf) { objc2_symbol_missing("MPSImageBatchSynchronize"); }
+static void *objc2_wk_MPSImageBatchSynchronize;
+#define MPSImageBatchSynchronize ((void (*)(void *batch, void *cmd_buf))objc2_weak_symbol(&objc2_wk_MPSImageBatchSynchronize, "MPSImageBatchSynchronize", (void *)objc2_na_MPSImageBatchSynchronize))
 ///|
-int64_t MPSImageBatchResourceSize(void *batch);
+/* MPSImageBatchResourceSize: not on every platform; resolved at run time. */
+static int64_t objc2_na_MPSImageBatchResourceSize(void *batch) { objc2_symbol_missing("MPSImageBatchResourceSize"); }
+static void *objc2_wk_MPSImageBatchResourceSize;
+#define MPSImageBatchResourceSize ((int64_t (*)(void *batch))objc2_weak_symbol(&objc2_wk_MPSImageBatchResourceSize, "MPSImageBatchResourceSize", (void *)objc2_na_MPSImageBatchResourceSize))
 ///|
-int64_t MPSImageBatchIterate(void *batch, void *iterator_block);
+/* MPSImageBatchIterate: not on every platform; resolved at run time. */
+static int64_t objc2_na_MPSImageBatchIterate(void *batch, void *iterator_block) { objc2_symbol_missing("MPSImageBatchIterate"); }
+static void *objc2_wk_MPSImageBatchIterate;
+#define MPSImageBatchIterate ((int64_t (*)(void *batch, void *iterator_block))objc2_weak_symbol(&objc2_wk_MPSImageBatchIterate, "MPSImageBatchIterate", (void *)objc2_na_MPSImageBatchIterate))
 ///|
-int64_t MPSStateBatchIncrementReadCount(void *batch, int64_t amount);
+/* MPSStateBatchIncrementReadCount: not on every platform; resolved at run time. */
+static int64_t objc2_na_MPSStateBatchIncrementReadCount(void *batch, int64_t amount) { objc2_symbol_missing("MPSStateBatchIncrementReadCount"); }
+static void *objc2_wk_MPSStateBatchIncrementReadCount;
+#define MPSStateBatchIncrementReadCount ((int64_t (*)(void *batch, int64_t amount))objc2_weak_symbol(&objc2_wk_MPSStateBatchIncrementReadCount, "MPSStateBatchIncrementReadCount", (void *)objc2_na_MPSStateBatchIncrementReadCount))
 ///|
-void MPSStateBatchSynchronize(void *batch, void *cmd_buf);
+/* MPSStateBatchSynchronize: not on every platform; resolved at run time. */
+static void objc2_na_MPSStateBatchSynchronize(void *batch, void *cmd_buf) { objc2_symbol_missing("MPSStateBatchSynchronize"); }
+static void *objc2_wk_MPSStateBatchSynchronize;
+#define MPSStateBatchSynchronize ((void (*)(void *batch, void *cmd_buf))objc2_weak_symbol(&objc2_wk_MPSStateBatchSynchronize, "MPSStateBatchSynchronize", (void *)objc2_na_MPSStateBatchSynchronize))
 ///|
-int64_t MPSStateBatchResourceSize(void *batch);
+/* MPSStateBatchResourceSize: not on every platform; resolved at run time. */
+static int64_t objc2_na_MPSStateBatchResourceSize(void *batch) { objc2_symbol_missing("MPSStateBatchResourceSize"); }
+static void *objc2_wk_MPSStateBatchResourceSize;
+#define MPSStateBatchResourceSize ((int64_t (*)(void *batch))objc2_weak_symbol(&objc2_wk_MPSStateBatchResourceSize, "MPSStateBatchResourceSize", (void *)objc2_na_MPSStateBatchResourceSize))
 ///|
-int32_t MPSGetImageType(void *image);
+/* MPSGetImageType: not on every platform; resolved at run time. */
+static int32_t objc2_na_MPSGetImageType(void *image) { objc2_symbol_missing("MPSGetImageType"); }
+static void *objc2_wk_MPSGetImageType;
+#define MPSGetImageType ((int32_t (*)(void *image))objc2_weak_symbol(&objc2_wk_MPSGetImageType, "MPSGetImageType", (void *)objc2_na_MPSGetImageType))
 ///|
-int32_t MPSSupportsMTLDevice(void *device);
+/* MPSSupportsMTLDevice: not on every platform; resolved at run time. */
+static int32_t objc2_na_MPSSupportsMTLDevice(void *device) { objc2_symbol_missing("MPSSupportsMTLDevice"); }
+static void *objc2_wk_MPSSupportsMTLDevice;
+#define MPSSupportsMTLDevice ((int32_t (*)(void *device))objc2_weak_symbol(&objc2_wk_MPSSupportsMTLDevice, "MPSSupportsMTLDevice", (void *)objc2_na_MPSSupportsMTLDevice))
 ///|
-void MPSHintTemporaryMemoryHighWaterMark(void *cmd_buf, int64_t bytes);
+/* MPSHintTemporaryMemoryHighWaterMark: not on every platform; resolved at run time. */
+static void objc2_na_MPSHintTemporaryMemoryHighWaterMark(void *cmd_buf, int64_t bytes) { objc2_symbol_missing("MPSHintTemporaryMemoryHighWaterMark"); }
+static void *objc2_wk_MPSHintTemporaryMemoryHighWaterMark;
+#define MPSHintTemporaryMemoryHighWaterMark ((void (*)(void *cmd_buf, int64_t bytes))objc2_weak_symbol(&objc2_wk_MPSHintTemporaryMemoryHighWaterMark, "MPSHintTemporaryMemoryHighWaterMark", (void *)objc2_na_MPSHintTemporaryMemoryHighWaterMark))
 ///|
-void MPSSetHeapCacheDuration(void *cmd_buf, double seconds);
+/* MPSSetHeapCacheDuration: not on every platform; resolved at run time. */
+static void objc2_na_MPSSetHeapCacheDuration(void *cmd_buf, double seconds) { objc2_symbol_missing("MPSSetHeapCacheDuration"); }
+static void *objc2_wk_MPSSetHeapCacheDuration;
+#define MPSSetHeapCacheDuration ((void (*)(void *cmd_buf, double seconds))objc2_weak_symbol(&objc2_wk_MPSSetHeapCacheDuration, "MPSSetHeapCacheDuration", (void *)objc2_na_MPSSetHeapCacheDuration))
 ///|
-void *MPSGetPreferredDevice(int64_t options);
+/* MPSGetPreferredDevice: not on every platform; resolved at run time. */
+static void *objc2_na_MPSGetPreferredDevice(int64_t options) { objc2_symbol_missing("MPSGetPreferredDevice"); }
+static void *objc2_wk_MPSGetPreferredDevice;
+#define MPSGetPreferredDevice ((void * (*)(int64_t options))objc2_weak_symbol(&objc2_wk_MPSGetPreferredDevice, "MPSGetPreferredDevice", (void *)objc2_na_MPSGetPreferredDevice))
 ///|
 
 ///|

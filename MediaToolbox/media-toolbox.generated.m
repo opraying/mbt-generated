@@ -7,6 +7,7 @@
 #endif
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 void *objc2_bytes_or_null(void *b);
 void objc2_set_last_status(int32_t status);
@@ -28,20 +29,52 @@ void objc2_set_lane_i64(int32_t idx, int64_t v);
 ///|
 
 ///|
-int32_t MTAudioProcessingTapCreate(void *allocator, void *callbacks, int32_t flags, void **tap_out);
+/* MTAudioProcessingTapGetTypeID: not on every platform; resolved at run time. */
+static int64_t objc2_na_MTAudioProcessingTapGetTypeID(void) { objc2_symbol_missing("MTAudioProcessingTapGetTypeID"); }
+static void *objc2_wk_MTAudioProcessingTapGetTypeID;
+#define MTAudioProcessingTapGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_MTAudioProcessingTapGetTypeID, "MTAudioProcessingTapGetTypeID", (void *)objc2_na_MTAudioProcessingTapGetTypeID))
+///|
+/* MTAudioProcessingTapCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_MTAudioProcessingTapCreate(void *allocator, void *callbacks, int32_t flags, void **tap_out) { objc2_symbol_missing("MTAudioProcessingTapCreate"); }
+static void *objc2_wk_MTAudioProcessingTapCreate;
+#define MTAudioProcessingTapCreate ((int32_t (*)(void *allocator, void *callbacks, int32_t flags, void **tap_out))objc2_weak_symbol(&objc2_wk_MTAudioProcessingTapCreate, "MTAudioProcessingTapCreate", (void *)objc2_na_MTAudioProcessingTapCreate))
 ///|
 /* MTAudioProcessingTapCreateWithPreferredFormat: not on every platform; resolved at run time. */
 static int32_t objc2_na_MTAudioProcessingTapCreateWithPreferredFormat(void *allocator, void *callbacks, int32_t flags, void *preferred_format, void **tap_out) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_MTAudioProcessingTapCreateWithPreferredFormat;
 #define MTAudioProcessingTapCreateWithPreferredFormat ((int32_t (*)(void *allocator, void *callbacks, int32_t flags, void *preferred_format, void **tap_out))objc2_weak_symbol(&objc2_wk_MTAudioProcessingTapCreateWithPreferredFormat, "MTAudioProcessingTapCreateWithPreferredFormat", (void *)objc2_na_MTAudioProcessingTapCreateWithPreferredFormat))
 ///|
-int32_t MTAudioProcessingTapGetSourceAudio(void *tap, int64_t number_frames, void *buffer_list_in_out, void *flags_out, void *time_range_out, void *number_frames_out);
+/* MTAudioProcessingTapGetStorage: not on every platform; resolved at run time. */
+static void *objc2_na_MTAudioProcessingTapGetStorage(void *tap) { objc2_symbol_missing("MTAudioProcessingTapGetStorage"); }
+static void *objc2_wk_MTAudioProcessingTapGetStorage;
+#define MTAudioProcessingTapGetStorage ((void * (*)(void *tap))objc2_weak_symbol(&objc2_wk_MTAudioProcessingTapGetStorage, "MTAudioProcessingTapGetStorage", (void *)objc2_na_MTAudioProcessingTapGetStorage))
+///|
+/* MTAudioProcessingTapGetSourceAudio: not on every platform; resolved at run time. */
+static int32_t objc2_na_MTAudioProcessingTapGetSourceAudio(void *tap, int64_t number_frames, void *buffer_list_in_out, void *flags_out, void *time_range_out, void *number_frames_out) { objc2_symbol_missing("MTAudioProcessingTapGetSourceAudio"); }
+static void *objc2_wk_MTAudioProcessingTapGetSourceAudio;
+#define MTAudioProcessingTapGetSourceAudio ((int32_t (*)(void *tap, int64_t number_frames, void *buffer_list_in_out, void *flags_out, void *time_range_out, void *number_frames_out))objc2_weak_symbol(&objc2_wk_MTAudioProcessingTapGetSourceAudio, "MTAudioProcessingTapGetSourceAudio", (void *)objc2_na_MTAudioProcessingTapGetSourceAudio))
 ///|
 /* MTRegisterProfessionalVideoWorkflowFormatReaders: not on every platform; resolved at run time. */
 static void objc2_na_MTRegisterProfessionalVideoWorkflowFormatReaders(void) {}
 static void *objc2_wk_MTRegisterProfessionalVideoWorkflowFormatReaders;
 #define MTRegisterProfessionalVideoWorkflowFormatReaders ((void (*)(void))objc2_weak_symbol(&objc2_wk_MTRegisterProfessionalVideoWorkflowFormatReaders, "MTRegisterProfessionalVideoWorkflowFormatReaders", (void *)objc2_na_MTRegisterProfessionalVideoWorkflowFormatReaders))
 ///|
+/* MTCopyLocalizedNameForMediaType: not on every platform; resolved at run time. */
+static void *objc2_na_MTCopyLocalizedNameForMediaType(int32_t media_type) { objc2_symbol_missing("MTCopyLocalizedNameForMediaType"); }
+static void *objc2_wk_MTCopyLocalizedNameForMediaType;
+#define MTCopyLocalizedNameForMediaType ((void * (*)(int32_t media_type))objc2_weak_symbol(&objc2_wk_MTCopyLocalizedNameForMediaType, "MTCopyLocalizedNameForMediaType", (void *)objc2_na_MTCopyLocalizedNameForMediaType))
+///|
+/* MTCopyLocalizedNameForMediaSubType: not on every platform; resolved at run time. */
+static void *objc2_na_MTCopyLocalizedNameForMediaSubType(int32_t media_type, int32_t media_sub_type) { objc2_symbol_missing("MTCopyLocalizedNameForMediaSubType"); }
+static void *objc2_wk_MTCopyLocalizedNameForMediaSubType;
+#define MTCopyLocalizedNameForMediaSubType ((void * (*)(int32_t media_type, int32_t media_sub_type))objc2_weak_symbol(&objc2_wk_MTCopyLocalizedNameForMediaSubType, "MTCopyLocalizedNameForMediaSubType", (void *)objc2_na_MTCopyLocalizedNameForMediaSubType))
+///|
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_MTAudioProcessingTapGetTypeID(void) {
+  return MTAudioProcessingTapGetTypeID();
+}
 
 ///|
 MOONBIT_FFI_EXPORT
@@ -69,6 +102,12 @@ void *objc2_MTAudioProcessingTapCreateWithPreferredFormat(void *allocator, void 
 
 ///|
 MOONBIT_FFI_EXPORT
+void *objc2_MTAudioProcessingTapGetStorage(void *tap) {
+  return MTAudioProcessingTapGetStorage(tap);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_MTAudioProcessingTapGetSourceAudio(void *tap, int64_t number_frames, void *buffer_list_in_out, void *flags_out, void *number_frames_out) {
   objc2_struct_CMTimeRange time_range_out;
   __builtin_memset(&time_range_out, 0, sizeof(time_range_out));
@@ -88,4 +127,16 @@ int32_t objc2_MTAudioProcessingTapGetSourceAudio(void *tap, int64_t number_frame
 MOONBIT_FFI_EXPORT
 void objc2_MTRegisterProfessionalVideoWorkflowFormatReaders(void) {
   MTRegisterProfessionalVideoWorkflowFormatReaders();
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_MTCopyLocalizedNameForMediaType(int32_t media_type) {
+  return MTCopyLocalizedNameForMediaType(media_type);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_MTCopyLocalizedNameForMediaSubType(int32_t media_type, int32_t media_sub_type) {
+  return MTCopyLocalizedNameForMediaSubType(media_type, media_sub_type);
 }

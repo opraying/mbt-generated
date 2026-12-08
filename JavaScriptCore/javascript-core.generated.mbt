@@ -4550,14 +4550,14 @@ pub extern "C" fn js_check_script_syntax(
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsgarbagecollect(_:)
 #borrow(ctx)
-pub extern "C" fn js_garbage_collect(ctx : JSContextRef) -> Unit = "JSGarbageCollect"
+pub extern "C" fn js_garbage_collect(ctx : JSContextRef) -> Unit = "objc2_JSGarbageCollect"
 
 ///|
 #borrow(ctx, value)
 extern "C" fn objc2_ffi_js_value_get_type(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Int32 = "JSValueGetType"
+) -> Int32 = "objc2_JSValueGetType"
 
 ///|
 /// Returns a JavaScript value's type.
@@ -4587,7 +4587,7 @@ pub fn js_value_get_type(ctx : JSContextRef, value : JSValueRef) -> JSType {
 pub extern "C" fn js_value_is_undefined(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueIsUndefined"
+) -> Bool = "objc2_JSValueIsUndefined"
 
 ///|
 /// Tests whether a JavaScript value's type is the null type.
@@ -4603,7 +4603,7 @@ pub extern "C" fn js_value_is_undefined(
 pub extern "C" fn js_value_is_null(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueIsNull"
+) -> Bool = "objc2_JSValueIsNull"
 
 ///|
 /// Tests whether a JavaScript value's type is the boolean type.
@@ -4619,7 +4619,7 @@ pub extern "C" fn js_value_is_null(
 pub extern "C" fn js_value_is_boolean(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueIsBoolean"
+) -> Bool = "objc2_JSValueIsBoolean"
 
 ///|
 /// Tests whether a JavaScript value's type is the number type.
@@ -4635,7 +4635,7 @@ pub extern "C" fn js_value_is_boolean(
 pub extern "C" fn js_value_is_number(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueIsNumber"
+) -> Bool = "objc2_JSValueIsNumber"
 
 ///|
 /// Tests whether a JavaScript value's type is the string type.
@@ -4651,7 +4651,7 @@ pub extern "C" fn js_value_is_number(
 pub extern "C" fn js_value_is_string(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueIsString"
+) -> Bool = "objc2_JSValueIsString"
 
 ///|
 /// Tests whether a JavaScript value's type is the symbol type.
@@ -4667,7 +4667,7 @@ pub extern "C" fn js_value_is_string(
 pub extern "C" fn js_value_is_symbol(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueIsSymbol"
+) -> Bool = "objc2_JSValueIsSymbol"
 
 ///|
 /// Tests whether a JavaScript value's type is the BigInt type.
@@ -4713,7 +4713,7 @@ extern "C" fn objc2_guarded_js_value_is_big_int(
 pub extern "C" fn js_value_is_object(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueIsObject"
+) -> Bool = "objc2_JSValueIsObject"
 
 ///|
 /// Tests whether a JavaScript value is an object with a given class in its class chain.
@@ -4731,7 +4731,7 @@ pub extern "C" fn js_value_is_object_of_class(
   ctx : JSContextRef,
   value : JSValueRef,
   js_class : JSClass,
-) -> Bool = "JSValueIsObjectOfClass"
+) -> Bool = "objc2_JSValueIsObjectOfClass"
 
 ///|
 /// Tests whether a JavaScript value is an array.
@@ -4747,7 +4747,7 @@ pub extern "C" fn js_value_is_object_of_class(
 pub extern "C" fn js_value_is_array(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueIsArray"
+) -> Bool = "objc2_JSValueIsArray"
 
 ///|
 /// Tests whether a JavaScript value is a date.
@@ -4763,7 +4763,7 @@ pub extern "C" fn js_value_is_array(
 pub extern "C" fn js_value_is_date(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueIsDate"
+) -> Bool = "objc2_JSValueIsDate"
 
 ///|
 #borrow(ctx, value)
@@ -4828,7 +4828,7 @@ pub extern "C" fn js_value_is_strict_equal(
   ctx : JSContextRef,
   a : JSValueRef,
   b : JSValueRef,
-) -> Bool = "JSValueIsStrictEqual"
+) -> Bool = "objc2_JSValueIsStrictEqual"
 
 ///|
 /// Tests whether a JavaScript value is an object constructed by a given constructor, as compared by the JS instanceof operator.
@@ -5022,7 +5022,7 @@ pub fn js_value_compare_double(
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluemakeundefined(_:)
 #borrow(ctx)
-pub extern "C" fn js_value_make_undefined(ctx : JSContextRef) -> JSValueRef = "JSValueMakeUndefined"
+pub extern "C" fn js_value_make_undefined(ctx : JSContextRef) -> JSValueRef = "objc2_JSValueMakeUndefined"
 
 ///|
 /// Creates a JavaScript value of the null type.
@@ -5034,7 +5034,7 @@ pub extern "C" fn js_value_make_undefined(ctx : JSContextRef) -> JSValueRef = "J
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluemakenull(_:)
 #borrow(ctx)
-pub extern "C" fn js_value_make_null(ctx : JSContextRef) -> JSValueRef = "JSValueMakeNull"
+pub extern "C" fn js_value_make_null(ctx : JSContextRef) -> JSValueRef = "objc2_JSValueMakeNull"
 
 ///|
 /// Creates a JavaScript value of the boolean type.
@@ -5050,7 +5050,7 @@ pub extern "C" fn js_value_make_null(ctx : JSContextRef) -> JSValueRef = "JSValu
 pub extern "C" fn js_value_make_boolean(
   ctx : JSContextRef,
   boolean : Bool,
-) -> JSValueRef = "JSValueMakeBoolean"
+) -> JSValueRef = "objc2_JSValueMakeBoolean"
 
 ///|
 /// Creates a JavaScript value of the number type.
@@ -5066,7 +5066,7 @@ pub extern "C" fn js_value_make_boolean(
 pub extern "C" fn js_value_make_number(
   ctx : JSContextRef,
   number : Double,
-) -> JSValueRef = "JSValueMakeNumber"
+) -> JSValueRef = "objc2_JSValueMakeNumber"
 
 ///|
 /// Creates a JavaScript value of the string type.
@@ -5083,7 +5083,7 @@ pub extern "C" fn js_value_make_number(
 pub extern "C" fn js_value_make_string(
   ctx : JSContextRef,
   string : JSString,
-) -> JSValueRef = "JSValueMakeString"
+) -> JSValueRef = "objc2_JSValueMakeString"
 
 ///|
 /// Creates a JavaScript value of the symbol type.
@@ -5099,7 +5099,7 @@ pub extern "C" fn js_value_make_string(
 pub extern "C" fn js_value_make_symbol(
   ctx : JSContextRef,
   description : JSString,
-) -> JSValueRef = "JSValueMakeSymbol"
+) -> JSValueRef = "objc2_JSValueMakeSymbol"
 
 ///|
 /// Creates a JavaScript BigInt with a double.
@@ -5251,7 +5251,7 @@ extern "C" fn objc2_guarded_js_big_int_create_with_string(
 pub extern "C" fn js_value_make_from_json_string(
   ctx : JSContextRef,
   string : JSString,
-) -> JSValueRef = "JSValueMakeFromJSONString"
+) -> JSValueRef = "objc2_JSValueMakeFromJSONString"
 
 ///|
 #borrow(ctx, value)
@@ -5295,7 +5295,7 @@ pub fn js_value_create_json_string(
 pub extern "C" fn js_value_to_boolean(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Bool = "JSValueToBoolean"
+) -> Bool = "objc2_JSValueToBoolean"
 
 ///|
 /// Converts a JavaScript value to number and returns the resulting number.
@@ -5498,7 +5498,7 @@ pub extern "C" fn js_value_to_object(
 pub extern "C" fn js_value_protect(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Unit = "JSValueProtect"
+) -> Unit = "objc2_JSValueProtect"
 
 ///|
 /// Unprotects a JavaScript value from garbage collection.
@@ -5515,7 +5515,7 @@ pub extern "C" fn js_value_protect(
 pub extern "C" fn js_value_unprotect(
   ctx : JSContextRef,
   value : JSValueRef,
-) -> Unit = "JSValueUnprotect"
+) -> Unit = "objc2_JSValueUnprotect"
 
 ///|
 /// Creates a JavaScript class suitable for use with JSObjectMake.
@@ -5527,7 +5527,7 @@ pub extern "C" fn js_value_unprotect(
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsclasscreate(_:)
 #borrow(definition)
-pub extern "C" fn js_class_create(definition : @Objc2Runtime.Ptr) -> JSClass = "JSClassCreate"
+pub extern "C" fn js_class_create(definition : @Objc2Runtime.Ptr) -> JSClass = "objc2_JSClassCreate"
 
 ///|
 /// Retains a JavaScript class.
@@ -5539,7 +5539,7 @@ pub extern "C" fn js_class_create(definition : @Objc2Runtime.Ptr) -> JSClass = "
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsclassretain(_:)
 #borrow(js_class)
-pub extern "C" fn js_class_retain(js_class : JSClass) -> JSClass = "JSClassRetain"
+pub extern "C" fn js_class_retain(js_class : JSClass) -> JSClass = "objc2_JSClassRetain"
 
 ///|
 /// Releases a JavaScript class.
@@ -5549,7 +5549,7 @@ pub extern "C" fn js_class_retain(js_class : JSClass) -> JSClass = "JSClassRetai
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsclassrelease(_:)
 #borrow(js_class)
-pub extern "C" fn js_class_release(js_class : JSClass) -> Unit = "JSClassRelease"
+pub extern "C" fn js_class_release(js_class : JSClass) -> Unit = "objc2_JSClassRelease"
 
 ///|
 /// Creates a JavaScript object.
@@ -5589,7 +5589,7 @@ pub extern "C" fn js_object_make_function_with_callback(
   ctx : JSContextRef,
   name : JSString,
   call_as_function : @Objc2Runtime.Ptr,
-) -> JSObject = "JSObjectMakeFunctionWithCallback"
+) -> JSObject = "objc2_JSObjectMakeFunctionWithCallback"
 
 ///|
 /// Convenience method for creating a JavaScript constructor.
@@ -5609,7 +5609,7 @@ pub extern "C" fn js_object_make_constructor(
   ctx : JSContextRef,
   js_class : JSClass,
   call_as_constructor : @Objc2Runtime.Ptr,
-) -> JSObject = "JSObjectMakeConstructor"
+) -> JSObject = "objc2_JSObjectMakeConstructor"
 
 ///|
 #borrow(ctx, arguments)
@@ -5850,7 +5850,7 @@ pub fn[S : @Objc2Runtime.IsCFType] js_object_make_function(
 pub extern "C" fn js_object_get_prototype(
   ctx : JSContextRef,
   object : JSObject,
-) -> JSValueRef = "JSObjectGetPrototype"
+) -> JSValueRef = "objc2_JSObjectGetPrototype"
 
 ///|
 /// Sets an object's prototype.
@@ -5866,7 +5866,7 @@ pub extern "C" fn js_object_set_prototype(
   ctx : JSContextRef,
   object : JSObject,
   value : JSValueRef,
-) -> Unit = "JSObjectSetPrototype"
+) -> Unit = "objc2_JSObjectSetPrototype"
 
 ///|
 /// Tests whether an object has a given property.
@@ -5883,7 +5883,7 @@ pub extern "C" fn js_object_has_property(
   ctx : JSContextRef,
   object : JSObject,
   property_name : JSString,
-) -> Bool = "JSObjectHasProperty"
+) -> Bool = "objc2_JSObjectHasProperty"
 
 ///|
 /// Gets a property from an object.
@@ -6143,7 +6143,7 @@ pub fn js_object_set_property_at_index(
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgetprivate(_:)
 #borrow(object)
-pub extern "C" fn js_object_get_private(object : JSObject) -> @Objc2Runtime.Ptr = "JSObjectGetPrivate"
+pub extern "C" fn js_object_get_private(object : JSObject) -> @Objc2Runtime.Ptr = "objc2_JSObjectGetPrivate"
 
 ///|
 /// Sets a pointer to private data on an object.
@@ -6177,7 +6177,7 @@ pub extern "C" fn js_object_set_private(
 pub extern "C" fn js_object_is_function(
   ctx : JSContextRef,
   object : JSObject,
-) -> Bool = "JSObjectIsFunction"
+) -> Bool = "objc2_JSObjectIsFunction"
 
 ///|
 #borrow(ctx, object, this_object, arguments)
@@ -6234,7 +6234,7 @@ pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_function(
 pub extern "C" fn js_object_is_constructor(
   ctx : JSContextRef,
   object : JSObject,
-) -> Bool = "JSObjectIsConstructor"
+) -> Bool = "objc2_JSObjectIsConstructor"
 
 ///|
 #borrow(ctx, object, arguments)
@@ -6287,7 +6287,7 @@ pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_constructor(
 pub extern "C" fn js_object_copy_property_names(
   ctx : JSContextRef,
   object : JSObject,
-) -> JSPropertyNameArray = "JSObjectCopyPropertyNames"
+) -> JSPropertyNameArray = "objc2_JSObjectCopyPropertyNames"
 
 ///|
 /// Retains a JavaScript property name array.
@@ -6301,7 +6301,7 @@ pub extern "C" fn js_object_copy_property_names(
 #borrow(array)
 pub extern "C" fn js_property_name_array_retain(
   array : JSPropertyNameArray,
-) -> JSPropertyNameArray = "JSPropertyNameArrayRetain"
+) -> JSPropertyNameArray = "objc2_JSPropertyNameArrayRetain"
 
 ///|
 /// Releases a JavaScript property name array.
@@ -6313,13 +6313,13 @@ pub extern "C" fn js_property_name_array_retain(
 #borrow(array)
 pub extern "C" fn js_property_name_array_release(
   array : JSPropertyNameArray,
-) -> Unit = "JSPropertyNameArrayRelease"
+) -> Unit = "objc2_JSPropertyNameArrayRelease"
 
 ///|
 #borrow(array)
 extern "C" fn objc2_ffi_js_property_name_array_get_count(
   array : JSPropertyNameArray,
-) -> Int64 = "JSPropertyNameArrayGetCount"
+) -> Int64 = "objc2_JSPropertyNameArrayGetCount"
 
 ///|
 /// Gets a count of the number of items in a JavaScript property name array.
@@ -6339,7 +6339,7 @@ pub fn js_property_name_array_get_count(array : JSPropertyNameArray) -> UInt64 {
 extern "C" fn objc2_ffi_js_property_name_array_get_name_at_index(
   array : JSPropertyNameArray,
   index : Int64,
-) -> JSString = "JSPropertyNameArrayGetNameAtIndex"
+) -> JSString = "objc2_JSPropertyNameArrayGetNameAtIndex"
 
 ///|
 /// Gets a property name at a given index in a JavaScript property name array.
@@ -6373,7 +6373,7 @@ pub fn js_property_name_array_get_name_at_index(
 pub extern "C" fn js_property_name_accumulator_add_name(
   accumulator : JSPropertyNameAccumulator,
   property_name : JSString,
-) -> Unit = "JSPropertyNameAccumulatorAddName"
+) -> Unit = "objc2_JSPropertyNameAccumulatorAddName"
 
 ///|
 /// Creates a JavaScript context group.
@@ -6392,7 +6392,7 @@ pub extern "C" fn js_property_name_accumulator_add_name(
 /// Returns: The created JSContextGroup.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontextgroupcreate()
-pub extern "C" fn js_context_group_create() -> JSContextGroup = "JSContextGroupCreate"
+pub extern "C" fn js_context_group_create() -> JSContextGroup = "objc2_JSContextGroupCreate"
 
 ///|
 /// Retains a JavaScript context group.
@@ -6406,7 +6406,7 @@ pub extern "C" fn js_context_group_create() -> JSContextGroup = "JSContextGroupC
 #borrow(group)
 pub extern "C" fn js_context_group_retain(
   group : JSContextGroup,
-) -> JSContextGroup = "JSContextGroupRetain"
+) -> JSContextGroup = "objc2_JSContextGroupRetain"
 
 ///|
 /// Releases a JavaScript context group.
@@ -6416,7 +6416,7 @@ pub extern "C" fn js_context_group_retain(
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontextgrouprelease(_:)
 #borrow(group)
-pub extern "C" fn js_context_group_release(group : JSContextGroup) -> Unit = "JSContextGroupRelease"
+pub extern "C" fn js_context_group_release(group : JSContextGroup) -> Unit = "objc2_JSContextGroupRelease"
 
 ///|
 /// Creates a global JavaScript execution context.
@@ -6438,7 +6438,7 @@ pub extern "C" fn js_context_group_release(group : JSContextGroup) -> Unit = "JS
 #borrow(global_object_class)
 pub extern "C" fn js_global_context_create(
   global_object_class : JSClass,
-) -> JSGlobalContext = "JSGlobalContextCreate"
+) -> JSGlobalContext = "objc2_JSGlobalContextCreate"
 
 ///|
 /// Creates a global JavaScript execution context in the context group provided.
@@ -6460,7 +6460,7 @@ pub extern "C" fn js_global_context_create(
 pub extern "C" fn js_global_context_create_in_group(
   group : JSContextGroup,
   global_object_class : JSClass,
-) -> JSGlobalContext = "JSGlobalContextCreateInGroup"
+) -> JSGlobalContext = "objc2_JSGlobalContextCreateInGroup"
 
 ///|
 /// Retains a global JavaScript execution context.
@@ -6474,7 +6474,7 @@ pub extern "C" fn js_global_context_create_in_group(
 #borrow(ctx)
 pub extern "C" fn js_global_context_retain(
   ctx : JSGlobalContext,
-) -> JSGlobalContext = "JSGlobalContextRetain"
+) -> JSGlobalContext = "objc2_JSGlobalContextRetain"
 
 ///|
 /// Releases a global JavaScript execution context.
@@ -6484,7 +6484,7 @@ pub extern "C" fn js_global_context_retain(
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsglobalcontextrelease(_:)
 #borrow(ctx)
-pub extern "C" fn js_global_context_release(ctx : JSGlobalContext) -> Unit = "JSGlobalContextRelease"
+pub extern "C" fn js_global_context_release(ctx : JSGlobalContext) -> Unit = "objc2_JSGlobalContextRelease"
 
 ///|
 /// Gets the global object of a JavaScript execution context.
@@ -6496,7 +6496,7 @@ pub extern "C" fn js_global_context_release(ctx : JSGlobalContext) -> Unit = "JS
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontextgetglobalobject(_:)
 #borrow(ctx)
-pub extern "C" fn js_context_get_global_object(ctx : JSContextRef) -> JSObject = "JSContextGetGlobalObject"
+pub extern "C" fn js_context_get_global_object(ctx : JSContextRef) -> JSObject = "objc2_JSContextGetGlobalObject"
 
 ///|
 /// Gets the context group to which a JavaScript execution context belongs.
@@ -6508,7 +6508,7 @@ pub extern "C" fn js_context_get_global_object(ctx : JSContextRef) -> JSObject =
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontextgetgroup(_:)
 #borrow(ctx)
-pub extern "C" fn js_context_get_group(ctx : JSContextRef) -> JSContextGroup = "JSContextGetGroup"
+pub extern "C" fn js_context_get_group(ctx : JSContextRef) -> JSContextGroup = "objc2_JSContextGetGroup"
 
 ///|
 /// Gets the global context of a JavaScript execution context.
@@ -6522,7 +6522,7 @@ pub extern "C" fn js_context_get_group(ctx : JSContextRef) -> JSContextGroup = "
 #borrow(ctx)
 pub extern "C" fn js_context_get_global_context(
   ctx : JSContextRef,
-) -> JSGlobalContext = "JSContextGetGlobalContext"
+) -> JSGlobalContext = "objc2_JSContextGetGlobalContext"
 
 ///|
 /// Gets a copy of the name of a context.
@@ -6538,7 +6538,7 @@ pub extern "C" fn js_context_get_global_context(
 #borrow(ctx)
 pub extern "C" fn js_global_context_copy_name(
   ctx : JSGlobalContext,
-) -> JSString = "JSGlobalContextCopyName"
+) -> JSString = "objc2_JSGlobalContextCopyName"
 
 ///|
 /// Sets the name exposed when inspecting a context.
@@ -6552,7 +6552,7 @@ pub extern "C" fn js_global_context_copy_name(
 pub extern "C" fn js_global_context_set_name(
   ctx : JSGlobalContext,
   name : JSString,
-) -> Unit = "JSGlobalContextSetName"
+) -> Unit = "objc2_JSGlobalContextSetName"
 
 ///|
 /// Gets whether the context is inspectable in Web Inspector.
@@ -6566,7 +6566,7 @@ pub extern "C" fn js_global_context_set_name(
 #borrow(ctx)
 pub extern "C" fn js_global_context_is_inspectable(
   ctx : JSGlobalContext,
-) -> Bool = "JSGlobalContextIsInspectable"
+) -> Bool = "objc2_JSGlobalContextIsInspectable"
 
 ///|
 /// Sets whether the context is inspectable in Web Inspector. Default value is NO.
@@ -6580,7 +6580,7 @@ pub extern "C" fn js_global_context_is_inspectable(
 pub extern "C" fn js_global_context_set_inspectable(
   ctx : JSGlobalContext,
   inspectable : Bool,
-) -> Unit = "JSGlobalContextSetInspectable"
+) -> Unit = "objc2_JSGlobalContextSetInspectable"
 
 ///|
 #borrow(chars_d, chars_i)
@@ -6626,7 +6626,7 @@ pub fn js_string_create_with_characters(chars : ArrayView[Int32]) -> JSString {
 #borrow(string)
 extern "C" fn objc2_ffi_js_string_create_with_utf8_c_string(
   string : Bytes,
-) -> JSString = "JSStringCreateWithUTF8CString"
+) -> JSString = "objc2_JSStringCreateWithUTF8CString"
 
 ///|
 /// Creates a JavaScript string from a null-terminated UTF8 string.
@@ -6651,7 +6651,7 @@ pub fn js_string_create_with_utf8_c_string(string : String) -> JSString {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringretain(_:)
 #borrow(string)
-pub extern "C" fn js_string_retain(string : JSString) -> JSString = "JSStringRetain"
+pub extern "C" fn js_string_retain(string : JSString) -> JSString = "objc2_JSStringRetain"
 
 ///|
 /// Releases a JavaScript string.
@@ -6661,11 +6661,11 @@ pub extern "C" fn js_string_retain(string : JSString) -> JSString = "JSStringRet
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringrelease(_:)
 #borrow(string)
-pub extern "C" fn js_string_release(string : JSString) -> Unit = "JSStringRelease"
+pub extern "C" fn js_string_release(string : JSString) -> Unit = "objc2_JSStringRelease"
 
 ///|
 #borrow(string)
-extern "C" fn objc2_ffi_js_string_get_length(string : JSString) -> Int64 = "JSStringGetLength"
+extern "C" fn objc2_ffi_js_string_get_length(string : JSString) -> Int64 = "objc2_JSStringGetLength"
 
 ///|
 /// Returns the number of Unicode characters in a JavaScript string.
@@ -6694,13 +6694,13 @@ pub fn js_string_get_length(string : JSString) -> UInt64 {
 #borrow(string)
 pub extern "C" fn js_string_get_characters_ptr(
   string : JSString,
-) -> @Objc2Runtime.Ptr = "JSStringGetCharactersPtr"
+) -> @Objc2Runtime.Ptr = "objc2_JSStringGetCharactersPtr"
 
 ///|
 #borrow(string)
 extern "C" fn objc2_ffi_js_string_get_maximum_utf8_c_string_size(
   string : JSString,
-) -> Int64 = "JSStringGetMaximumUTF8CStringSize"
+) -> Int64 = "objc2_JSStringGetMaximumUTF8CStringSize"
 
 ///|
 /// Returns the maximum number of bytes a JavaScript string will
@@ -6725,7 +6725,7 @@ extern "C" fn objc2_ffi_js_string_get_utf8_c_string(
   string : JSString,
   buffer : Bytes,
   buffer_size : Int64,
-) -> Int64 = "JSStringGetUTF8CString"
+) -> Int64 = "objc2_JSStringGetUTF8CString"
 
 ///|
 /// Converts a JavaScript string into a null-terminated UTF8 string,
@@ -6766,14 +6766,14 @@ pub fn js_string_get_utf8_c_string(
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringisequal(_:_:)
 #borrow(a, b)
-pub extern "C" fn js_string_is_equal(a : JSString, b : JSString) -> Bool = "JSStringIsEqual"
+pub extern "C" fn js_string_is_equal(a : JSString, b : JSString) -> Bool = "objc2_JSStringIsEqual"
 
 ///|
 #borrow(a, b)
 extern "C" fn objc2_ffi_js_string_is_equal_to_utf8_c_string(
   a : JSString,
   b : Bytes,
-) -> Bool = "JSStringIsEqualToUTF8CString"
+) -> Bool = "objc2_JSStringIsEqualToUTF8CString"
 
 ///|
 /// Tests whether a JavaScript string matches a null-terminated UTF8 string.
@@ -7139,7 +7139,7 @@ pub fn js_object_get_array_buffer_byte_length(
 #borrow(string)
 extern "C" fn objc2_cfp_js_string_create_with_cf_string(
   string : @CoreFoundation.CFString,
-) -> JSString = "JSStringCreateWithCFString"
+) -> JSString = "objc2_JSStringCreateWithCFString"
 
 ///|
 /// Creates a JavaScript string from a CFString.
@@ -7165,7 +7165,7 @@ pub fn[S : @CoreFoundation.AsCFString] js_string_create_with_cf_string(
 extern "C" fn objc2_ffi_js_string_copy_cf_string(
   alloc : @CoreFoundation.CFAllocator,
   string : JSString,
-) -> @CoreFoundation.CFString = "JSStringCopyCFString"
+) -> @CoreFoundation.CFString = "objc2_JSStringCopyCFString"
 
 ///|
 /// Creates a CFString from a JavaScript string.

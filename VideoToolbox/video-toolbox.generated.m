@@ -7,6 +7,7 @@
 #endif
 
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 
 enum {
   OBJC2_FAMILY_ALLOC = 0,
@@ -187,21 +188,75 @@ void *objc2_hop_strdup(const char *s);
 ///|
 
 ///|
-int32_t VTSessionCopySupportedPropertyDictionary(void *session, void **supported_property_dictionary_out);
+/* VTSessionCopySupportedPropertyDictionary: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTSessionCopySupportedPropertyDictionary(void *session, void **supported_property_dictionary_out) { objc2_symbol_missing("VTSessionCopySupportedPropertyDictionary"); }
+static void *objc2_wk_VTSessionCopySupportedPropertyDictionary;
+#define VTSessionCopySupportedPropertyDictionary ((int32_t (*)(void *session, void **supported_property_dictionary_out))objc2_weak_symbol(&objc2_wk_VTSessionCopySupportedPropertyDictionary, "VTSessionCopySupportedPropertyDictionary", (void *)objc2_na_VTSessionCopySupportedPropertyDictionary))
 ///|
-int32_t VTSessionCopyProperty(void *session, void *property_key, void *allocator, void **property_value_out);
+/* VTSessionSetProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTSessionSetProperty(void *session, void *property_key, void *property_value) { objc2_symbol_missing("VTSessionSetProperty"); }
+static void *objc2_wk_VTSessionSetProperty;
+#define VTSessionSetProperty ((int32_t (*)(void *session, void *property_key, void *property_value))objc2_weak_symbol(&objc2_wk_VTSessionSetProperty, "VTSessionSetProperty", (void *)objc2_na_VTSessionSetProperty))
 ///|
-int32_t VTSessionCopySerializableProperties(void *session, void *allocator, void **dictionary_out);
+/* VTSessionCopyProperty: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTSessionCopyProperty(void *session, void *property_key, void *allocator, void **property_value_out) { objc2_symbol_missing("VTSessionCopyProperty"); }
+static void *objc2_wk_VTSessionCopyProperty;
+#define VTSessionCopyProperty ((int32_t (*)(void *session, void *property_key, void *allocator, void **property_value_out))objc2_weak_symbol(&objc2_wk_VTSessionCopyProperty, "VTSessionCopyProperty", (void *)objc2_na_VTSessionCopyProperty))
 ///|
-int32_t VTCompressionSessionCreate(void *allocator, int32_t width, int32_t height, int32_t codec_type, void *encoder_specification, void *source_image_buffer_attributes, void *compressed_data_allocator, void *output_callback, void *output_callback_ref_con, void **compression_session_out);
+/* VTSessionSetProperties: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTSessionSetProperties(void *session, void *property_dictionary) { objc2_symbol_missing("VTSessionSetProperties"); }
+static void *objc2_wk_VTSessionSetProperties;
+#define VTSessionSetProperties ((int32_t (*)(void *session, void *property_dictionary))objc2_weak_symbol(&objc2_wk_VTSessionSetProperties, "VTSessionSetProperties", (void *)objc2_na_VTSessionSetProperties))
 ///|
-void VTCompressionSessionInvalidate(void *session);
+/* VTSessionCopySerializableProperties: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTSessionCopySerializableProperties(void *session, void *allocator, void **dictionary_out) { objc2_symbol_missing("VTSessionCopySerializableProperties"); }
+static void *objc2_wk_VTSessionCopySerializableProperties;
+#define VTSessionCopySerializableProperties ((int32_t (*)(void *session, void *allocator, void **dictionary_out))objc2_weak_symbol(&objc2_wk_VTSessionCopySerializableProperties, "VTSessionCopySerializableProperties", (void *)objc2_na_VTSessionCopySerializableProperties))
 ///|
-int32_t VTCompressionSessionEncodeFrame(void *session, void *image_buffer, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *source_frame_refcon, void *info_flags_out);
+/* VTCompressionSessionCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCompressionSessionCreate(void *allocator, int32_t width, int32_t height, int32_t codec_type, void *encoder_specification, void *source_image_buffer_attributes, void *compressed_data_allocator, void *output_callback, void *output_callback_ref_con, void **compression_session_out) { objc2_symbol_missing("VTCompressionSessionCreate"); }
+static void *objc2_wk_VTCompressionSessionCreate;
+#define VTCompressionSessionCreate ((int32_t (*)(void *allocator, int32_t width, int32_t height, int32_t codec_type, void *encoder_specification, void *source_image_buffer_attributes, void *compressed_data_allocator, void *output_callback, void *output_callback_ref_con, void **compression_session_out))objc2_weak_symbol(&objc2_wk_VTCompressionSessionCreate, "VTCompressionSessionCreate", (void *)objc2_na_VTCompressionSessionCreate))
 ///|
-int32_t VTCompressionSessionEncodeFrameWithOutputHandler(void *session, void *image_buffer, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *info_flags_out, void *output_handler);
+/* VTCompressionSessionInvalidate: not on every platform; resolved at run time. */
+static void objc2_na_VTCompressionSessionInvalidate(void *session) { objc2_symbol_missing("VTCompressionSessionInvalidate"); }
+static void *objc2_wk_VTCompressionSessionInvalidate;
+#define VTCompressionSessionInvalidate ((void (*)(void *session))objc2_weak_symbol(&objc2_wk_VTCompressionSessionInvalidate, "VTCompressionSessionInvalidate", (void *)objc2_na_VTCompressionSessionInvalidate))
 ///|
-int32_t VTCompressionSessionCompleteFrames(void *session, objc2_struct_CMTime complete_until_presentation_time_stamp);
+/* VTCompressionSessionGetTypeID: not on every platform; resolved at run time. */
+static int64_t objc2_na_VTCompressionSessionGetTypeID(void) { objc2_symbol_missing("VTCompressionSessionGetTypeID"); }
+static void *objc2_wk_VTCompressionSessionGetTypeID;
+#define VTCompressionSessionGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_VTCompressionSessionGetTypeID, "VTCompressionSessionGetTypeID", (void *)objc2_na_VTCompressionSessionGetTypeID))
+///|
+/* VTCompressionSessionGetPixelBufferPool: not on every platform; resolved at run time. */
+static void *objc2_na_VTCompressionSessionGetPixelBufferPool(void *session) { objc2_symbol_missing("VTCompressionSessionGetPixelBufferPool"); }
+static void *objc2_wk_VTCompressionSessionGetPixelBufferPool;
+#define VTCompressionSessionGetPixelBufferPool ((void * (*)(void *session))objc2_weak_symbol(&objc2_wk_VTCompressionSessionGetPixelBufferPool, "VTCompressionSessionGetPixelBufferPool", (void *)objc2_na_VTCompressionSessionGetPixelBufferPool))
+///|
+/* VTCompressionSessionPrepareToEncodeFrames: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCompressionSessionPrepareToEncodeFrames(void *session) { objc2_symbol_missing("VTCompressionSessionPrepareToEncodeFrames"); }
+static void *objc2_wk_VTCompressionSessionPrepareToEncodeFrames;
+#define VTCompressionSessionPrepareToEncodeFrames ((int32_t (*)(void *session))objc2_weak_symbol(&objc2_wk_VTCompressionSessionPrepareToEncodeFrames, "VTCompressionSessionPrepareToEncodeFrames", (void *)objc2_na_VTCompressionSessionPrepareToEncodeFrames))
+///|
+/* VTCompressionSessionEncodeFrame: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCompressionSessionEncodeFrame(void *session, void *image_buffer, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *source_frame_refcon, void *info_flags_out) { objc2_symbol_missing("VTCompressionSessionEncodeFrame"); }
+static void *objc2_wk_VTCompressionSessionEncodeFrame;
+#define VTCompressionSessionEncodeFrame ((int32_t (*)(void *session, void *image_buffer, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *source_frame_refcon, void *info_flags_out))objc2_weak_symbol(&objc2_wk_VTCompressionSessionEncodeFrame, "VTCompressionSessionEncodeFrame", (void *)objc2_na_VTCompressionSessionEncodeFrame))
+///|
+/* VTCompressionSessionEncodeFrameWithOutputHandler: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCompressionSessionEncodeFrameWithOutputHandler(void *session, void *image_buffer, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *info_flags_out, void *output_handler) { objc2_symbol_missing("VTCompressionSessionEncodeFrameWithOutputHandler"); }
+static void *objc2_wk_VTCompressionSessionEncodeFrameWithOutputHandler;
+#define VTCompressionSessionEncodeFrameWithOutputHandler ((int32_t (*)(void *session, void *image_buffer, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *info_flags_out, void *output_handler))objc2_weak_symbol(&objc2_wk_VTCompressionSessionEncodeFrameWithOutputHandler, "VTCompressionSessionEncodeFrameWithOutputHandler", (void *)objc2_na_VTCompressionSessionEncodeFrameWithOutputHandler))
+///|
+/* VTCompressionSessionCompleteFrames: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCompressionSessionCompleteFrames(void *session, objc2_struct_CMTime complete_until_presentation_time_stamp) { objc2_symbol_missing("VTCompressionSessionCompleteFrames"); }
+static void *objc2_wk_VTCompressionSessionCompleteFrames;
+#define VTCompressionSessionCompleteFrames ((int32_t (*)(void *session, objc2_struct_CMTime complete_until_presentation_time_stamp))objc2_weak_symbol(&objc2_wk_VTCompressionSessionCompleteFrames, "VTCompressionSessionCompleteFrames", (void *)objc2_na_VTCompressionSessionCompleteFrames))
+///|
+/* VTIsStereoMVHEVCEncodeSupported: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTIsStereoMVHEVCEncodeSupported(void) { objc2_symbol_missing("VTIsStereoMVHEVCEncodeSupported"); }
+static void *objc2_wk_VTIsStereoMVHEVCEncodeSupported;
+#define VTIsStereoMVHEVCEncodeSupported ((int32_t (*)(void))objc2_weak_symbol(&objc2_wk_VTIsStereoMVHEVCEncodeSupported, "VTIsStereoMVHEVCEncodeSupported", (void *)objc2_na_VTIsStereoMVHEVCEncodeSupported))
 ///|
 /* VTCompressionSessionEncodeMultiImageFrame: not on every platform; resolved at run time. */
 static int32_t objc2_na_VTCompressionSessionEncodeMultiImageFrame(void *session, void *tagged_buffer_group, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *source_frame_refcon, void *info_flags_out) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -213,23 +268,75 @@ static int32_t objc2_na_VTCompressionSessionEncodeMultiImageFrameWithOutputHandl
 static void *objc2_wk_VTCompressionSessionEncodeMultiImageFrameWithOutputHandler;
 #define VTCompressionSessionEncodeMultiImageFrameWithOutputHandler ((int32_t (*)(void *session, void *tagged_buffer_group, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *info_flags_out, void *output_handler))objc2_weak_symbol(&objc2_wk_VTCompressionSessionEncodeMultiImageFrameWithOutputHandler, "VTCompressionSessionEncodeMultiImageFrameWithOutputHandler", (void *)objc2_na_VTCompressionSessionEncodeMultiImageFrameWithOutputHandler))
 ///|
-int32_t VTCompressionSessionBeginPass(void *session, int32_t begin_pass_flags, void *reserved);
+/* VTCompressionSessionBeginPass: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCompressionSessionBeginPass(void *session, int32_t begin_pass_flags, void *reserved) { objc2_symbol_missing("VTCompressionSessionBeginPass"); }
+static void *objc2_wk_VTCompressionSessionBeginPass;
+#define VTCompressionSessionBeginPass ((int32_t (*)(void *session, int32_t begin_pass_flags, void *reserved))objc2_weak_symbol(&objc2_wk_VTCompressionSessionBeginPass, "VTCompressionSessionBeginPass", (void *)objc2_na_VTCompressionSessionBeginPass))
 ///|
-int32_t VTCompressionSessionEndPass(void *session, void *further_passes_requested_out, void *reserved);
+/* VTCompressionSessionEndPass: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCompressionSessionEndPass(void *session, void *further_passes_requested_out, void *reserved) { objc2_symbol_missing("VTCompressionSessionEndPass"); }
+static void *objc2_wk_VTCompressionSessionEndPass;
+#define VTCompressionSessionEndPass ((int32_t (*)(void *session, void *further_passes_requested_out, void *reserved))objc2_weak_symbol(&objc2_wk_VTCompressionSessionEndPass, "VTCompressionSessionEndPass", (void *)objc2_na_VTCompressionSessionEndPass))
 ///|
-int32_t VTCompressionSessionGetTimeRangesForNextPass(void *session, void *time_range_count_out, void *time_range_array_out);
+/* VTCompressionSessionGetTimeRangesForNextPass: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCompressionSessionGetTimeRangesForNextPass(void *session, void *time_range_count_out, void *time_range_array_out) { objc2_symbol_missing("VTCompressionSessionGetTimeRangesForNextPass"); }
+static void *objc2_wk_VTCompressionSessionGetTimeRangesForNextPass;
+#define VTCompressionSessionGetTimeRangesForNextPass ((int32_t (*)(void *session, void *time_range_count_out, void *time_range_array_out))objc2_weak_symbol(&objc2_wk_VTCompressionSessionGetTimeRangesForNextPass, "VTCompressionSessionGetTimeRangesForNextPass", (void *)objc2_na_VTCompressionSessionGetTimeRangesForNextPass))
 ///|
-int32_t VTDecompressionSessionCreate(void *allocator, void *video_format_description, void *video_decoder_specification, void *destination_image_buffer_attributes, void *output_callback, void **decompression_session_out);
+/* VTDecompressionSessionCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTDecompressionSessionCreate(void *allocator, void *video_format_description, void *video_decoder_specification, void *destination_image_buffer_attributes, void *output_callback, void **decompression_session_out) { objc2_symbol_missing("VTDecompressionSessionCreate"); }
+static void *objc2_wk_VTDecompressionSessionCreate;
+#define VTDecompressionSessionCreate ((int32_t (*)(void *allocator, void *video_format_description, void *video_decoder_specification, void *destination_image_buffer_attributes, void *output_callback, void **decompression_session_out))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionCreate, "VTDecompressionSessionCreate", (void *)objc2_na_VTDecompressionSessionCreate))
 ///|
-void VTDecompressionSessionInvalidate(void *session);
+/* VTDecompressionSessionInvalidate: not on every platform; resolved at run time. */
+static void objc2_na_VTDecompressionSessionInvalidate(void *session) { objc2_symbol_missing("VTDecompressionSessionInvalidate"); }
+static void *objc2_wk_VTDecompressionSessionInvalidate;
+#define VTDecompressionSessionInvalidate ((void (*)(void *session))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionInvalidate, "VTDecompressionSessionInvalidate", (void *)objc2_na_VTDecompressionSessionInvalidate))
 ///|
-int32_t VTDecompressionSessionDecodeFrame(void *session, void *sample_buffer, int32_t decode_flags, void *source_frame_ref_con, void *info_flags_out);
+/* VTDecompressionSessionGetTypeID: not on every platform; resolved at run time. */
+static int64_t objc2_na_VTDecompressionSessionGetTypeID(void) { objc2_symbol_missing("VTDecompressionSessionGetTypeID"); }
+static void *objc2_wk_VTDecompressionSessionGetTypeID;
+#define VTDecompressionSessionGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionGetTypeID, "VTDecompressionSessionGetTypeID", (void *)objc2_na_VTDecompressionSessionGetTypeID))
 ///|
-int32_t VTDecompressionSessionDecodeFrameWithOutputHandler(void *session, void *sample_buffer, int32_t decode_flags, void *info_flags_out, void *output_handler);
+/* VTDecompressionSessionDecodeFrame: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTDecompressionSessionDecodeFrame(void *session, void *sample_buffer, int32_t decode_flags, void *source_frame_ref_con, void *info_flags_out) { objc2_symbol_missing("VTDecompressionSessionDecodeFrame"); }
+static void *objc2_wk_VTDecompressionSessionDecodeFrame;
+#define VTDecompressionSessionDecodeFrame ((int32_t (*)(void *session, void *sample_buffer, int32_t decode_flags, void *source_frame_ref_con, void *info_flags_out))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionDecodeFrame, "VTDecompressionSessionDecodeFrame", (void *)objc2_na_VTDecompressionSessionDecodeFrame))
 ///|
-int32_t VTDecompressionSessionWaitForAsynchronousFrames(void *session);
+/* VTDecompressionSessionDecodeFrameWithOutputHandler: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTDecompressionSessionDecodeFrameWithOutputHandler(void *session, void *sample_buffer, int32_t decode_flags, void *info_flags_out, void *output_handler) { objc2_symbol_missing("VTDecompressionSessionDecodeFrameWithOutputHandler"); }
+static void *objc2_wk_VTDecompressionSessionDecodeFrameWithOutputHandler;
+#define VTDecompressionSessionDecodeFrameWithOutputHandler ((int32_t (*)(void *session, void *sample_buffer, int32_t decode_flags, void *info_flags_out, void *output_handler))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionDecodeFrameWithOutputHandler, "VTDecompressionSessionDecodeFrameWithOutputHandler", (void *)objc2_na_VTDecompressionSessionDecodeFrameWithOutputHandler))
 ///|
-int32_t VTDecompressionSessionCopyBlackPixelBuffer(void *session, void **pixel_buffer_out);
+/* VTDecompressionSessionFinishDelayedFrames: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTDecompressionSessionFinishDelayedFrames(void *session) { objc2_symbol_missing("VTDecompressionSessionFinishDelayedFrames"); }
+static void *objc2_wk_VTDecompressionSessionFinishDelayedFrames;
+#define VTDecompressionSessionFinishDelayedFrames ((int32_t (*)(void *session))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionFinishDelayedFrames, "VTDecompressionSessionFinishDelayedFrames", (void *)objc2_na_VTDecompressionSessionFinishDelayedFrames))
+///|
+/* VTDecompressionSessionCanAcceptFormatDescription: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTDecompressionSessionCanAcceptFormatDescription(void *session, void *new_format_desc) { objc2_symbol_missing("VTDecompressionSessionCanAcceptFormatDescription"); }
+static void *objc2_wk_VTDecompressionSessionCanAcceptFormatDescription;
+#define VTDecompressionSessionCanAcceptFormatDescription ((int32_t (*)(void *session, void *new_format_desc))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionCanAcceptFormatDescription, "VTDecompressionSessionCanAcceptFormatDescription", (void *)objc2_na_VTDecompressionSessionCanAcceptFormatDescription))
+///|
+/* VTDecompressionSessionWaitForAsynchronousFrames: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTDecompressionSessionWaitForAsynchronousFrames(void *session) { objc2_symbol_missing("VTDecompressionSessionWaitForAsynchronousFrames"); }
+static void *objc2_wk_VTDecompressionSessionWaitForAsynchronousFrames;
+#define VTDecompressionSessionWaitForAsynchronousFrames ((int32_t (*)(void *session))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionWaitForAsynchronousFrames, "VTDecompressionSessionWaitForAsynchronousFrames", (void *)objc2_na_VTDecompressionSessionWaitForAsynchronousFrames))
+///|
+/* VTDecompressionSessionCopyBlackPixelBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTDecompressionSessionCopyBlackPixelBuffer(void *session, void **pixel_buffer_out) { objc2_symbol_missing("VTDecompressionSessionCopyBlackPixelBuffer"); }
+static void *objc2_wk_VTDecompressionSessionCopyBlackPixelBuffer;
+#define VTDecompressionSessionCopyBlackPixelBuffer ((int32_t (*)(void *session, void **pixel_buffer_out))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionCopyBlackPixelBuffer, "VTDecompressionSessionCopyBlackPixelBuffer", (void *)objc2_na_VTDecompressionSessionCopyBlackPixelBuffer))
+///|
+/* VTIsHardwareDecodeSupported: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTIsHardwareDecodeSupported(int32_t codec_type) { objc2_symbol_missing("VTIsHardwareDecodeSupported"); }
+static void *objc2_wk_VTIsHardwareDecodeSupported;
+#define VTIsHardwareDecodeSupported ((int32_t (*)(int32_t codec_type))objc2_weak_symbol(&objc2_wk_VTIsHardwareDecodeSupported, "VTIsHardwareDecodeSupported", (void *)objc2_na_VTIsHardwareDecodeSupported))
+///|
+/* VTIsStereoMVHEVCDecodeSupported: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTIsStereoMVHEVCDecodeSupported(void) { objc2_symbol_missing("VTIsStereoMVHEVCDecodeSupported"); }
+static void *objc2_wk_VTIsStereoMVHEVCDecodeSupported;
+#define VTIsStereoMVHEVCDecodeSupported ((int32_t (*)(void))objc2_weak_symbol(&objc2_wk_VTIsStereoMVHEVCDecodeSupported, "VTIsStereoMVHEVCDecodeSupported", (void *)objc2_na_VTIsStereoMVHEVCDecodeSupported))
 ///|
 /* VTDecompressionSessionSetMultiImageCallback: not on every platform; resolved at run time. */
 static int32_t objc2_na_VTDecompressionSessionSetMultiImageCallback(void *decompression_session, void *output_multi_image_callback, void *output_multi_image_refcon) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -251,25 +358,110 @@ static int32_t objc2_na_VTDecompressionSessionDecodeFrameWithOptionsAndOutputHan
 static void *objc2_wk_VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler;
 #define VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler ((int32_t (*)(void *session, void *sample_buffer, int32_t decode_flags, void *frame_options, void *info_flags_out, void *output_handler))objc2_weak_symbol(&objc2_wk_VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler, "VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler", (void *)objc2_na_VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler))
 ///|
-int32_t VTPixelTransferSessionCreate(void *allocator, void **pixel_transfer_session_out);
+/* VTPixelTransferSessionCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTPixelTransferSessionCreate(void *allocator, void **pixel_transfer_session_out) { objc2_symbol_missing("VTPixelTransferSessionCreate"); }
+static void *objc2_wk_VTPixelTransferSessionCreate;
+#define VTPixelTransferSessionCreate ((int32_t (*)(void *allocator, void **pixel_transfer_session_out))objc2_weak_symbol(&objc2_wk_VTPixelTransferSessionCreate, "VTPixelTransferSessionCreate", (void *)objc2_na_VTPixelTransferSessionCreate))
 ///|
-int32_t VTCopyVideoEncoderList(void *options, void **list_of_video_encoders_out);
+/* VTPixelTransferSessionInvalidate: not on every platform; resolved at run time. */
+static void objc2_na_VTPixelTransferSessionInvalidate(void *session) { objc2_symbol_missing("VTPixelTransferSessionInvalidate"); }
+static void *objc2_wk_VTPixelTransferSessionInvalidate;
+#define VTPixelTransferSessionInvalidate ((void (*)(void *session))objc2_weak_symbol(&objc2_wk_VTPixelTransferSessionInvalidate, "VTPixelTransferSessionInvalidate", (void *)objc2_na_VTPixelTransferSessionInvalidate))
 ///|
-int32_t VTCopySupportedPropertyDictionaryForEncoder(int32_t width, int32_t height, int32_t codec_type, void *encoder_specification, void **encoder_id_out, void **supported_properties_out);
+/* VTPixelTransferSessionGetTypeID: not on every platform; resolved at run time. */
+static int64_t objc2_na_VTPixelTransferSessionGetTypeID(void) { objc2_symbol_missing("VTPixelTransferSessionGetTypeID"); }
+static void *objc2_wk_VTPixelTransferSessionGetTypeID;
+#define VTPixelTransferSessionGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_VTPixelTransferSessionGetTypeID, "VTPixelTransferSessionGetTypeID", (void *)objc2_na_VTPixelTransferSessionGetTypeID))
 ///|
-int32_t VTPixelRotationSessionCreate(void *allocator, void **pixel_rotation_session_out);
+/* VTPixelTransferSessionTransferImage: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTPixelTransferSessionTransferImage(void *session, void *source_buffer, void *destination_buffer) { objc2_symbol_missing("VTPixelTransferSessionTransferImage"); }
+static void *objc2_wk_VTPixelTransferSessionTransferImage;
+#define VTPixelTransferSessionTransferImage ((int32_t (*)(void *session, void *source_buffer, void *destination_buffer))objc2_weak_symbol(&objc2_wk_VTPixelTransferSessionTransferImage, "VTPixelTransferSessionTransferImage", (void *)objc2_na_VTPixelTransferSessionTransferImage))
 ///|
-int32_t VTFrameSiloCreate(void *allocator, void *file_url, objc2_struct_CMTimeRange time_range, void *options, void **frame_silo_out);
+/* VTCopyVideoEncoderList: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCopyVideoEncoderList(void *options, void **list_of_video_encoders_out) { objc2_symbol_missing("VTCopyVideoEncoderList"); }
+static void *objc2_wk_VTCopyVideoEncoderList;
+#define VTCopyVideoEncoderList ((int32_t (*)(void *options, void **list_of_video_encoders_out))objc2_weak_symbol(&objc2_wk_VTCopyVideoEncoderList, "VTCopyVideoEncoderList", (void *)objc2_na_VTCopyVideoEncoderList))
 ///|
-int32_t VTFrameSiloGetProgressOfCurrentPass(void *silo, void *progress_out);
+/* VTCopySupportedPropertyDictionaryForEncoder: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCopySupportedPropertyDictionaryForEncoder(int32_t width, int32_t height, int32_t codec_type, void *encoder_specification, void **encoder_id_out, void **supported_properties_out) { objc2_symbol_missing("VTCopySupportedPropertyDictionaryForEncoder"); }
+static void *objc2_wk_VTCopySupportedPropertyDictionaryForEncoder;
+#define VTCopySupportedPropertyDictionaryForEncoder ((int32_t (*)(int32_t width, int32_t height, int32_t codec_type, void *encoder_specification, void **encoder_id_out, void **supported_properties_out))objc2_weak_symbol(&objc2_wk_VTCopySupportedPropertyDictionaryForEncoder, "VTCopySupportedPropertyDictionaryForEncoder", (void *)objc2_na_VTCopySupportedPropertyDictionaryForEncoder))
 ///|
-int32_t VTFrameSiloCallFunctionForEachSampleBuffer(void *silo, objc2_struct_CMTimeRange time_range, void *refcon, void *callback);
+/* VTPixelRotationSessionCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTPixelRotationSessionCreate(void *allocator, void **pixel_rotation_session_out) { objc2_symbol_missing("VTPixelRotationSessionCreate"); }
+static void *objc2_wk_VTPixelRotationSessionCreate;
+#define VTPixelRotationSessionCreate ((int32_t (*)(void *allocator, void **pixel_rotation_session_out))objc2_weak_symbol(&objc2_wk_VTPixelRotationSessionCreate, "VTPixelRotationSessionCreate", (void *)objc2_na_VTPixelRotationSessionCreate))
 ///|
-int32_t VTFrameSiloCallBlockForEachSampleBuffer(void *silo, objc2_struct_CMTimeRange time_range, void *handler);
+/* VTPixelRotationSessionInvalidate: not on every platform; resolved at run time. */
+static void objc2_na_VTPixelRotationSessionInvalidate(void *session) { objc2_symbol_missing("VTPixelRotationSessionInvalidate"); }
+static void *objc2_wk_VTPixelRotationSessionInvalidate;
+#define VTPixelRotationSessionInvalidate ((void (*)(void *session))objc2_weak_symbol(&objc2_wk_VTPixelRotationSessionInvalidate, "VTPixelRotationSessionInvalidate", (void *)objc2_na_VTPixelRotationSessionInvalidate))
 ///|
-int32_t VTMultiPassStorageCreate(void *allocator, void *file_url, objc2_struct_CMTimeRange time_range, void *options, void **multi_pass_storage_out);
+/* VTPixelRotationSessionGetTypeID: not on every platform; resolved at run time. */
+static int64_t objc2_na_VTPixelRotationSessionGetTypeID(void) { objc2_symbol_missing("VTPixelRotationSessionGetTypeID"); }
+static void *objc2_wk_VTPixelRotationSessionGetTypeID;
+#define VTPixelRotationSessionGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_VTPixelRotationSessionGetTypeID, "VTPixelRotationSessionGetTypeID", (void *)objc2_na_VTPixelRotationSessionGetTypeID))
 ///|
-int32_t VTCreateCGImageFromCVPixelBuffer(void *pixel_buffer, void *options, void **image_out);
+/* VTPixelRotationSessionRotateImage: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTPixelRotationSessionRotateImage(void *session, void *source_buffer, void *destination_buffer) { objc2_symbol_missing("VTPixelRotationSessionRotateImage"); }
+static void *objc2_wk_VTPixelRotationSessionRotateImage;
+#define VTPixelRotationSessionRotateImage ((int32_t (*)(void *session, void *source_buffer, void *destination_buffer))objc2_weak_symbol(&objc2_wk_VTPixelRotationSessionRotateImage, "VTPixelRotationSessionRotateImage", (void *)objc2_na_VTPixelRotationSessionRotateImage))
+///|
+/* VTFrameSiloGetTypeID: not on every platform; resolved at run time. */
+static int64_t objc2_na_VTFrameSiloGetTypeID(void) { objc2_symbol_missing("VTFrameSiloGetTypeID"); }
+static void *objc2_wk_VTFrameSiloGetTypeID;
+#define VTFrameSiloGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_VTFrameSiloGetTypeID, "VTFrameSiloGetTypeID", (void *)objc2_na_VTFrameSiloGetTypeID))
+///|
+/* VTFrameSiloCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTFrameSiloCreate(void *allocator, void *file_url, objc2_struct_CMTimeRange time_range, void *options, void **frame_silo_out) { objc2_symbol_missing("VTFrameSiloCreate"); }
+static void *objc2_wk_VTFrameSiloCreate;
+#define VTFrameSiloCreate ((int32_t (*)(void *allocator, void *file_url, objc2_struct_CMTimeRange time_range, void *options, void **frame_silo_out))objc2_weak_symbol(&objc2_wk_VTFrameSiloCreate, "VTFrameSiloCreate", (void *)objc2_na_VTFrameSiloCreate))
+///|
+/* VTFrameSiloAddSampleBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTFrameSiloAddSampleBuffer(void *silo, void *sample_buffer) { objc2_symbol_missing("VTFrameSiloAddSampleBuffer"); }
+static void *objc2_wk_VTFrameSiloAddSampleBuffer;
+#define VTFrameSiloAddSampleBuffer ((int32_t (*)(void *silo, void *sample_buffer))objc2_weak_symbol(&objc2_wk_VTFrameSiloAddSampleBuffer, "VTFrameSiloAddSampleBuffer", (void *)objc2_na_VTFrameSiloAddSampleBuffer))
+///|
+/* VTFrameSiloSetTimeRangesForNextPass: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTFrameSiloSetTimeRangesForNextPass(void *silo, int64_t time_range_count, void *time_range_array) { objc2_symbol_missing("VTFrameSiloSetTimeRangesForNextPass"); }
+static void *objc2_wk_VTFrameSiloSetTimeRangesForNextPass;
+#define VTFrameSiloSetTimeRangesForNextPass ((int32_t (*)(void *silo, int64_t time_range_count, void *time_range_array))objc2_weak_symbol(&objc2_wk_VTFrameSiloSetTimeRangesForNextPass, "VTFrameSiloSetTimeRangesForNextPass", (void *)objc2_na_VTFrameSiloSetTimeRangesForNextPass))
+///|
+/* VTFrameSiloGetProgressOfCurrentPass: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTFrameSiloGetProgressOfCurrentPass(void *silo, void *progress_out) { objc2_symbol_missing("VTFrameSiloGetProgressOfCurrentPass"); }
+static void *objc2_wk_VTFrameSiloGetProgressOfCurrentPass;
+#define VTFrameSiloGetProgressOfCurrentPass ((int32_t (*)(void *silo, void *progress_out))objc2_weak_symbol(&objc2_wk_VTFrameSiloGetProgressOfCurrentPass, "VTFrameSiloGetProgressOfCurrentPass", (void *)objc2_na_VTFrameSiloGetProgressOfCurrentPass))
+///|
+/* VTFrameSiloCallFunctionForEachSampleBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTFrameSiloCallFunctionForEachSampleBuffer(void *silo, objc2_struct_CMTimeRange time_range, void *refcon, void *callback) { objc2_symbol_missing("VTFrameSiloCallFunctionForEachSampleBuffer"); }
+static void *objc2_wk_VTFrameSiloCallFunctionForEachSampleBuffer;
+#define VTFrameSiloCallFunctionForEachSampleBuffer ((int32_t (*)(void *silo, objc2_struct_CMTimeRange time_range, void *refcon, void *callback))objc2_weak_symbol(&objc2_wk_VTFrameSiloCallFunctionForEachSampleBuffer, "VTFrameSiloCallFunctionForEachSampleBuffer", (void *)objc2_na_VTFrameSiloCallFunctionForEachSampleBuffer))
+///|
+/* VTFrameSiloCallBlockForEachSampleBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTFrameSiloCallBlockForEachSampleBuffer(void *silo, objc2_struct_CMTimeRange time_range, void *handler) { objc2_symbol_missing("VTFrameSiloCallBlockForEachSampleBuffer"); }
+static void *objc2_wk_VTFrameSiloCallBlockForEachSampleBuffer;
+#define VTFrameSiloCallBlockForEachSampleBuffer ((int32_t (*)(void *silo, objc2_struct_CMTimeRange time_range, void *handler))objc2_weak_symbol(&objc2_wk_VTFrameSiloCallBlockForEachSampleBuffer, "VTFrameSiloCallBlockForEachSampleBuffer", (void *)objc2_na_VTFrameSiloCallBlockForEachSampleBuffer))
+///|
+/* VTMultiPassStorageGetTypeID: not on every platform; resolved at run time. */
+static int64_t objc2_na_VTMultiPassStorageGetTypeID(void) { objc2_symbol_missing("VTMultiPassStorageGetTypeID"); }
+static void *objc2_wk_VTMultiPassStorageGetTypeID;
+#define VTMultiPassStorageGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_VTMultiPassStorageGetTypeID, "VTMultiPassStorageGetTypeID", (void *)objc2_na_VTMultiPassStorageGetTypeID))
+///|
+/* VTMultiPassStorageCreate: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTMultiPassStorageCreate(void *allocator, void *file_url, objc2_struct_CMTimeRange time_range, void *options, void **multi_pass_storage_out) { objc2_symbol_missing("VTMultiPassStorageCreate"); }
+static void *objc2_wk_VTMultiPassStorageCreate;
+#define VTMultiPassStorageCreate ((int32_t (*)(void *allocator, void *file_url, objc2_struct_CMTimeRange time_range, void *options, void **multi_pass_storage_out))objc2_weak_symbol(&objc2_wk_VTMultiPassStorageCreate, "VTMultiPassStorageCreate", (void *)objc2_na_VTMultiPassStorageCreate))
+///|
+/* VTMultiPassStorageClose: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTMultiPassStorageClose(void *multi_pass_storage) { objc2_symbol_missing("VTMultiPassStorageClose"); }
+static void *objc2_wk_VTMultiPassStorageClose;
+#define VTMultiPassStorageClose ((int32_t (*)(void *multi_pass_storage))objc2_weak_symbol(&objc2_wk_VTMultiPassStorageClose, "VTMultiPassStorageClose", (void *)objc2_na_VTMultiPassStorageClose))
+///|
+/* VTCreateCGImageFromCVPixelBuffer: not on every platform; resolved at run time. */
+static int32_t objc2_na_VTCreateCGImageFromCVPixelBuffer(void *pixel_buffer, void *options, void **image_out) { objc2_symbol_missing("VTCreateCGImageFromCVPixelBuffer"); }
+static void *objc2_wk_VTCreateCGImageFromCVPixelBuffer;
+#define VTCreateCGImageFromCVPixelBuffer ((int32_t (*)(void *pixel_buffer, void *options, void **image_out))objc2_weak_symbol(&objc2_wk_VTCreateCGImageFromCVPixelBuffer, "VTCreateCGImageFromCVPixelBuffer", (void *)objc2_na_VTCreateCGImageFromCVPixelBuffer))
 ///|
 /* VTRegisterSupplementalVideoDecoderIfAvailable: not on every platform; resolved at run time. */
 static void objc2_na_VTRegisterSupplementalVideoDecoderIfAvailable(int32_t codec_type) {}
@@ -1417,6 +1609,12 @@ void *objc2_VTSessionCopySupportedPropertyDictionary(void *session) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_VTSessionSetProperty(void *session, void *property_key, void *property_value) {
+  return VTSessionSetProperty(session, property_key, property_value);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_VTSessionCopyProperty(void *session, void *property_key, void *allocator) {
   void *property_value_out = 0;
   int32_t os_status = VTSessionCopyProperty(session, property_key, allocator, &property_value_out);
@@ -1425,6 +1623,12 @@ void *objc2_VTSessionCopyProperty(void *session, void *property_key, void *alloc
     return 0;
   }
   return property_value_out;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTSessionSetProperties(void *session, void *property_dictionary) {
+  return VTSessionSetProperties(session, property_dictionary);
 }
 
 ///|
@@ -1456,6 +1660,24 @@ MOONBIT_FFI_EXPORT
 void objc2_VTCompressionSessionInvalidate(void *session) {
   int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   VTCompressionSessionInvalidate(session);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_VTCompressionSessionGetTypeID(void) {
+  return VTCompressionSessionGetTypeID();
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void *objc2_VTCompressionSessionGetPixelBufferPool(void *session) {
+  return VTCompressionSessionGetPixelBufferPool(session);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTCompressionSessionPrepareToEncodeFrames(void *session) {
+  return VTCompressionSessionPrepareToEncodeFrames(session);
 }
 
 ///|
@@ -1500,6 +1722,12 @@ int32_t objc2_VTCompressionSessionCompleteFrames(void *session, int64_t complete
   complete_until_presentation_time_stamp.epoch = complete_until_presentation_time_stamp_epoch;
   int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return VTCompressionSessionCompleteFrames(session, complete_until_presentation_time_stamp);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTIsStereoMVHEVCEncodeSupported(void) {
+  return VTIsStereoMVHEVCEncodeSupported();
 }
 
 ///|
@@ -1573,6 +1801,12 @@ void objc2_VTDecompressionSessionInvalidate(void *session) {
 
 ///|
 MOONBIT_FFI_EXPORT
+int64_t objc2_VTDecompressionSessionGetTypeID(void) {
+  return VTDecompressionSessionGetTypeID();
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_VTDecompressionSessionDecodeFrame(void *session, void *sample_buffer, int32_t decode_flags, void *source_frame_ref_con, void *info_flags_out) {
   return VTDecompressionSessionDecodeFrame(session, sample_buffer, decode_flags, source_frame_ref_con, objc2_bytes_or_null(info_flags_out));
 }
@@ -1581,6 +1815,18 @@ int32_t objc2_VTDecompressionSessionDecodeFrame(void *session, void *sample_buff
 MOONBIT_FFI_EXPORT
 int32_t objc2_VTDecompressionSessionDecodeFrameWithOutputHandler(void *session, void *sample_buffer, int32_t decode_flags, void *info_flags_out, void *output_handler) {
   return VTDecompressionSessionDecodeFrameWithOutputHandler(session, sample_buffer, decode_flags, objc2_bytes_or_null(info_flags_out), objc2_unwrap(output_handler));
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTDecompressionSessionFinishDelayedFrames(void *session) {
+  return VTDecompressionSessionFinishDelayedFrames(session);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTDecompressionSessionCanAcceptFormatDescription(void *session, void *new_format_desc) {
+  return VTDecompressionSessionCanAcceptFormatDescription(session, new_format_desc);
 }
 
 ///|
@@ -1600,6 +1846,18 @@ void *objc2_VTDecompressionSessionCopyBlackPixelBuffer(void *session) {
     return 0;
   }
   return pixel_buffer_out;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTIsHardwareDecodeSupported(int32_t codec_type) {
+  return VTIsHardwareDecodeSupported(codec_type);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTIsStereoMVHEVCDecodeSupported(void) {
+  return VTIsStereoMVHEVCDecodeSupported();
 }
 
 ///|
@@ -1636,6 +1894,24 @@ void *objc2_VTPixelTransferSessionCreate(void *allocator) {
     return 0;
   }
   return pixel_transfer_session_out;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_VTPixelTransferSessionInvalidate(void *session) {
+  VTPixelTransferSessionInvalidate(session);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_VTPixelTransferSessionGetTypeID(void) {
+  return VTPixelTransferSessionGetTypeID();
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTPixelTransferSessionTransferImage(void *session, void *source_buffer, void *destination_buffer) {
+  return VTPixelTransferSessionTransferImage(session, source_buffer, destination_buffer);
 }
 
 ///|
@@ -1679,6 +1955,30 @@ void *objc2_VTPixelRotationSessionCreate(void *allocator) {
 
 ///|
 MOONBIT_FFI_EXPORT
+void objc2_VTPixelRotationSessionInvalidate(void *session) {
+  VTPixelRotationSessionInvalidate(session);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_VTPixelRotationSessionGetTypeID(void) {
+  return VTPixelRotationSessionGetTypeID();
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTPixelRotationSessionRotateImage(void *session, void *source_buffer, void *destination_buffer) {
+  return VTPixelRotationSessionRotateImage(session, source_buffer, destination_buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int64_t objc2_VTFrameSiloGetTypeID(void) {
+  return VTFrameSiloGetTypeID();
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_VTFrameSiloCreate(void *allocator, void *file_url, int64_t time_range_start_value, int32_t time_range_start_timescale, uint32_t time_range_start_flags, int64_t time_range_start_epoch, int64_t time_range_duration_value, int32_t time_range_duration_timescale, uint32_t time_range_duration_flags, int64_t time_range_duration_epoch, void *options) {
   objc2_struct_CMTimeRange time_range;
   time_range.start_value = time_range_start_value;
@@ -1696,6 +1996,18 @@ void *objc2_VTFrameSiloCreate(void *allocator, void *file_url, int64_t time_rang
     return 0;
   }
   return frame_silo_out;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTFrameSiloAddSampleBuffer(void *silo, void *sample_buffer) {
+  return VTFrameSiloAddSampleBuffer(silo, sample_buffer);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTFrameSiloSetTimeRangesForNextPass(void *silo, int64_t time_range_count, void *time_range_array) {
+  return VTFrameSiloSetTimeRangesForNextPass(silo, time_range_count, time_range_array);
 }
 
 ///|
@@ -1736,6 +2048,12 @@ int32_t objc2_VTFrameSiloCallBlockForEachSampleBuffer(void *silo, int64_t time_r
 
 ///|
 MOONBIT_FFI_EXPORT
+int64_t objc2_VTMultiPassStorageGetTypeID(void) {
+  return VTMultiPassStorageGetTypeID();
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_VTMultiPassStorageCreate(void *allocator, void *file_url, int64_t time_range_start_value, int32_t time_range_start_timescale, uint32_t time_range_start_flags, int64_t time_range_start_epoch, int64_t time_range_duration_value, int32_t time_range_duration_timescale, uint32_t time_range_duration_flags, int64_t time_range_duration_epoch, void *options) {
   objc2_struct_CMTimeRange time_range;
   time_range.start_value = time_range_start_value;
@@ -1753,6 +2071,12 @@ void *objc2_VTMultiPassStorageCreate(void *allocator, void *file_url, int64_t ti
     return 0;
   }
   return multi_pass_storage_out;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_VTMultiPassStorageClose(void *multi_pass_storage) {
+  return VTMultiPassStorageClose(multi_pass_storage);
 }
 
 ///|

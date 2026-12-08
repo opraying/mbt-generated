@@ -2323,7 +2323,7 @@ pub fn ma_media_characteristic_transcribes_spoken_dialog_for_accessibility() -> 
 #borrow(strings)
 extern "C" fn objc2_cfp_ma_caption_appearance_did_display_captions(
   strings : @CoreFoundation.CFArray,
-) -> Unit = "MACaptionAppearanceDidDisplayCaptions"
+) -> Unit = "objc2_MACaptionAppearanceDidDisplayCaptions"
 
 ///|
 /// Called by clients to inform accessibility products that captions have been displayed onscreen.
@@ -2344,7 +2344,7 @@ pub fn[S : @CoreFoundation.AsCFArray] ma_caption_appearance_did_display_captions
 extern "C" fn objc2_ffi_ma_caption_appearance_add_selected_language(
   domain : Int64,
   language : @CoreFoundation.CFString,
-) -> Bool = "MACaptionAppearanceAddSelectedLanguage"
+) -> Bool = "objc2_MACaptionAppearanceAddSelectedLanguage"
 
 ///|
 /// Adds a user's selected caption language to stack of languages.
@@ -2381,7 +2381,7 @@ pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_add_selected_langua
 ///|
 extern "C" fn objc2_ffi_ma_caption_appearance_copy_selected_languages(
   domain : Int64,
-) -> @CoreFoundation.CFArray = "MACaptionAppearanceCopySelectedLanguages"
+) -> @CoreFoundation.CFArray = "objc2_MACaptionAppearanceCopySelectedLanguages"
 
 ///|
 /// Copies the user's preferred caption languages.
@@ -2407,7 +2407,7 @@ pub fn ma_caption_appearance_copy_selected_languages(
 ///|
 extern "C" fn objc2_ffi_ma_caption_appearance_get_display_type(
   domain : Int64,
-) -> Int64 = "MACaptionAppearanceGetDisplayType"
+) -> Int64 = "objc2_MACaptionAppearanceGetDisplayType"
 
 ///|
 /// User preference representing what type of captions should be displayed
@@ -2433,7 +2433,7 @@ pub fn ma_caption_appearance_get_display_type(
 extern "C" fn objc2_ffi_ma_caption_appearance_set_display_type(
   domain : Int64,
   display_type : Int64,
-) -> Unit = "MACaptionAppearanceSetDisplayType"
+) -> Unit = "objc2_MACaptionAppearanceSetDisplayType"
 
 ///|
 /// User preference representing what type of captions should be displayed
@@ -2456,7 +2456,7 @@ pub fn ma_caption_appearance_set_display_type(
 ///|
 extern "C" fn objc2_ffi_ma_caption_appearance_copy_preferred_captioning_media_characteristics(
   domain : Int64,
-) -> @CoreFoundation.CFArray = "MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics"
+) -> @CoreFoundation.CFArray = "objc2_MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics"
 
 ///|
 /// User preference for captioning media characteristic
@@ -3081,7 +3081,7 @@ pub fn ma_media_characteristic_describes_video_for_accessibility() -> @CoreFound
 }
 
 ///|
-extern "C" fn objc2_ffi_ma_audible_media_copy_preferred_characteristics() -> @CoreFoundation.CFArray = "MAAudibleMediaCopyPreferredCharacteristics"
+extern "C" fn objc2_ffi_ma_audible_media_copy_preferred_characteristics() -> @CoreFoundation.CFArray = "objc2_MAAudibleMediaCopyPreferredCharacteristics"
 
 ///|
 /// User preference for audible media characteristic
@@ -3205,7 +3205,7 @@ pub fn ma_image_captioning_set_caption(
 }
 
 ///|
-extern "C" fn objc2_ffi_ma_image_captioning_copy_metadata_tag_path() -> @CoreFoundation.CFString = "MAImageCaptioningCopyMetadataTagPath"
+extern "C" fn objc2_ffi_ma_image_captioning_copy_metadata_tag_path() -> @CoreFoundation.CFString = "objc2_MAImageCaptioningCopyMetadataTagPath"
 
 ///|
 /// Returns the metadata tagpath for this key.
@@ -3230,7 +3230,7 @@ pub fn ma_image_captioning_copy_metadata_tag_path() -> @Objc2Runtime.CFRetained[
 /// Returns: A boolean
 ///
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/madimflashinglightsenabled()
-pub extern "C" fn ma_dim_flashing_lights_enabled() -> Bool = "MADimFlashingLightsEnabled"
+pub extern "C" fn ma_dim_flashing_lights_enabled() -> Bool = "objc2_MADimFlashingLightsEnabled"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediaaccessibility/mamusichapticsmanager/activestatusdidchangenotification
