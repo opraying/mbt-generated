@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Microsoft_UI_Xaml_Controls",
+  "dlls": [],
+  "msvc_libs": ["runtimeobject.lib", "ole32.lib"]
+}
