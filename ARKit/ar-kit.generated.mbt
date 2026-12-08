@@ -42109,7 +42109,7 @@ extern "C" fn objc2_pack_ar_anchor_get_origin_from_anchor_transform(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_anchor_get_origin_from_anchor_transform
-pub fn ar_anchor_get_origin_from_anchor_transform(
+fn ar_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -42166,7 +42166,7 @@ pub fn ar_anchor_get_origin_from_anchor_transform(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_anchor_get_identifier
-pub fn ar_anchor_get_identifier(
+fn ar_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42196,7 +42196,7 @@ extern "C" fn objc2_guarded_ar_anchor_get_identifier(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_anchor_get_timestamp
-pub fn ar_anchor_get_timestamp(
+fn ar_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42222,7 +42222,7 @@ extern "C" fn objc2_guarded_ar_anchor_get_timestamp(anchor : Object) -> Double =
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_trackable_anchor_is_tracked
-pub fn ar_trackable_anchor_is_tracked(
+fn ar_trackable_anchor_is_tracked(
   anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42256,7 +42256,7 @@ extern "C" fn objc2_ffi_ar_authorization_result_get_authorization_type(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_result_get_authorization_type
-pub fn ar_authorization_result_get_authorization_type(
+fn ar_authorization_result_get_authorization_type(
   authorization_result : Object,
 ) -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42289,7 +42289,7 @@ extern "C" fn objc2_ffi_ar_authorization_result_get_status(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_result_get_status
-pub fn ar_authorization_result_get_status(
+fn ar_authorization_result_get_status(
   authorization_result : Object,
 ) -> ArAuthorizationStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42320,7 +42320,7 @@ extern "C" fn objc2_ffi_ar_authorization_results_get_count(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_results_get_count
-pub fn ar_authorization_results_get_count(
+fn ar_authorization_results_get_count(
   authorization_results : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42342,7 +42342,7 @@ pub fn ar_authorization_results_get_count(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_results_enumerate_results
-pub fn ar_authorization_results_enumerate_results(
+fn ar_authorization_results_enumerate_results(
   authorization_results : Object,
   authorization_results_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42363,7 +42363,7 @@ pub fn ar_authorization_results_enumerate_results(
 ///|
 /// Raw form of `ar_authorization_results_enumerate_results`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_authorization_results_enumerate_results_raw(
+fn ar_authorization_results_enumerate_results_raw(
   authorization_results : Object,
   authorization_results_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42436,7 +42436,7 @@ extern "C" fn objc2_ffi_ar_data_provider_get_state(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_get_state
-pub fn ar_data_provider_get_state(
+fn ar_data_provider_get_state(
   data_provider : Object,
 ) -> ArDataProviderState raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42467,7 +42467,7 @@ extern "C" fn objc2_ffi_ar_data_provider_get_required_authorization_type(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_get_required_authorization_type
-pub fn ar_data_provider_get_required_authorization_type(
+fn ar_data_provider_get_required_authorization_type(
   data_provider : Object,
 ) -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42495,7 +42495,7 @@ extern "C" fn objc2_ffi_ar_data_providers_create() -> NullableObject = "objc2_ar
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_providers_create
-pub fn ar_data_providers_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_data_providers_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_data_providers_create", b"ar_data_providers_create",
   )
@@ -42520,7 +42520,7 @@ pub fn ar_data_providers_create() -> @Foundation.NSObject raise @Objc2Runtime.Co
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_providers_add_data_provider
-pub fn ar_data_providers_add_data_provider(
+fn ar_data_providers_add_data_provider(
   data_providers : Object,
   data_provider_to_add : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42552,7 +42552,7 @@ extern "C" fn objc2_guarded_ar_data_providers_add_data_provider(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_providers_add_data_providers
-pub fn ar_data_providers_add_data_providers(
+fn ar_data_providers_add_data_providers(
   data_providers : Object,
   data_providers_to_add : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42584,7 +42584,7 @@ extern "C" fn objc2_guarded_ar_data_providers_add_data_providers(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_providers_remove_data_provider
-pub fn ar_data_providers_remove_data_provider(
+fn ar_data_providers_remove_data_provider(
   data_providers : Object,
   data_provider_to_remove : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42616,7 +42616,7 @@ extern "C" fn objc2_guarded_ar_data_providers_remove_data_provider(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_providers_remove_data_providers
-pub fn ar_data_providers_remove_data_providers(
+fn ar_data_providers_remove_data_providers(
   data_providers : Object,
   data_providers_to_remove : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42654,7 +42654,7 @@ extern "C" fn objc2_ffi_ar_data_providers_get_count(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_providers_get_count
-pub fn ar_data_providers_get_count(
+fn ar_data_providers_get_count(
   data_providers : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42676,7 +42676,7 @@ pub fn ar_data_providers_get_count(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_providers_enumerate_data_providers
-pub fn ar_data_providers_enumerate_data_providers(
+fn ar_data_providers_enumerate_data_providers(
   data_providers : Object,
   data_providers_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42697,7 +42697,7 @@ pub fn ar_data_providers_enumerate_data_providers(
 ///|
 /// Raw form of `ar_data_providers_enumerate_data_providers`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_data_providers_enumerate_data_providers_raw(
+fn ar_data_providers_enumerate_data_providers_raw(
   data_providers : Object,
   data_providers_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42764,7 +42764,7 @@ extern "C" fn objc2_guarded_ar_data_providers_enumerate_data_providers_f(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_error_get_error_code
-pub fn ar_error_get_error_code(
+fn ar_error_get_error_code(
   error : Object,
 ) -> Int64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42796,7 +42796,7 @@ extern "C" fn objc2_ffi_ar_error_copy_cf_error(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_error_copy_cf_error
-pub fn ar_error_copy_cf_error(
+fn ar_error_copy_cf_error(
   error : Object,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -42817,7 +42817,7 @@ extern "C" fn objc2_ffi_ar_session_create() -> NullableObject = "objc2_ar_sessio
 /// - Returns: An instance of `ar_session_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_create
-pub fn ar_session_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_session_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_session_create", b"ar_session_create")
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
@@ -42840,7 +42840,7 @@ pub fn ar_session_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaErro
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_set_data_provider_state_change_handler
-pub fn ar_session_set_data_provider_state_change_handler(
+fn ar_session_set_data_provider_state_change_handler(
   session : Object,
   queue : @Dispatch.DispatchQueue?,
   data_provider_state_change_handler : (
@@ -42881,7 +42881,7 @@ extern "C" fn objc2_ffi_ar_session_set_data_provider_state_change_handler(
 ///|
 /// Raw form of `ar_session_set_data_provider_state_change_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_session_set_data_provider_state_change_handler_raw(
+fn ar_session_set_data_provider_state_change_handler_raw(
   session : Object,
   queue : @Dispatch.DispatchQueue?,
   data_provider_state_change_handler : @Objc2Runtime.Block,
@@ -42953,7 +42953,7 @@ pub fn ar_session_set_data_provider_state_change_handler_f(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_run
-pub fn ar_session_run(
+fn ar_session_run(
   session : Object,
   data_providers : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -42977,7 +42977,7 @@ extern "C" fn objc2_guarded_ar_session_run(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_stop
-pub fn ar_session_stop(session : Object) -> Unit raise @Objc2Runtime.CocoaError {
+fn ar_session_stop(session : Object) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_session_stop", b"ar_session_stop")
   @Objc2Runtime.require_os("ar_session_stop", 260000, 0, 0, 0, 0, 260000)
   objc2_guarded_ar_session_stop(session)
@@ -43004,7 +43004,7 @@ extern "C" fn objc2_ffi_ar_session_copy_data_providers(
 /// Since: macOS 26.0, visionOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, visionOS 1.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_copy_data_providers
-pub fn ar_session_copy_data_providers(
+fn ar_session_copy_data_providers(
   session : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -43032,7 +43032,7 @@ pub fn ar_session_copy_data_providers(
 /// - Note: Setting this handler will override the function set using `ar_session_set_authorization_update_handler_f`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_set_authorization_update_handler
-pub fn ar_session_set_authorization_update_handler(
+fn ar_session_set_authorization_update_handler(
   session : Object,
   authorization_update_queue : @Dispatch.DispatchQueue?,
   authorization_update_handler : (Object) -> Unit,
@@ -43060,7 +43060,7 @@ extern "C" fn objc2_ffi_ar_session_set_authorization_update_handler(
 ///|
 /// Raw form of `ar_session_set_authorization_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_session_set_authorization_update_handler_raw(
+fn ar_session_set_authorization_update_handler_raw(
   session : Object,
   authorization_update_queue : @Dispatch.DispatchQueue?,
   authorization_update_handler : @Objc2Runtime.Block,
@@ -43126,7 +43126,7 @@ pub fn ar_session_set_authorization_update_handler_f(
 ///   - results_handler: The handler to be called upon completion of the request. This handler will be called on an arbitrary queue.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_query_authorization_results
-pub fn ar_session_query_authorization_results(
+fn ar_session_query_authorization_results(
   session : Object,
   authorization_types : ArAuthorizationType,
   results_handler : (Object, Object?) -> Unit,
@@ -43154,7 +43154,7 @@ extern "C" fn objc2_ffi_ar_session_query_authorization_results(
 ///|
 /// Raw form of `ar_session_query_authorization_results`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_session_query_authorization_results_raw(
+fn ar_session_query_authorization_results_raw(
   session : Object,
   authorization_types : ArAuthorizationType,
   results_handler : @Objc2Runtime.Block,
@@ -43181,7 +43181,7 @@ pub fn ar_session_query_authorization_results_raw(
 ///   - results_handler: The handler to be called upon completion of the request. This handler will be called on an arbitrary queue.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_request_authorization
-pub fn ar_session_request_authorization(
+fn ar_session_request_authorization(
   session : Object,
   authorization_types : ArAuthorizationType,
   results_handler : (Object, Object?) -> Unit,
@@ -43209,7 +43209,7 @@ extern "C" fn objc2_ffi_ar_session_request_authorization(
 ///|
 /// Raw form of `ar_session_request_authorization`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_session_request_authorization_raw(
+fn ar_session_request_authorization_raw(
   session : Object,
   authorization_types : ArAuthorizationType,
   results_handler : @Objc2Runtime.Block,
@@ -43313,7 +43313,7 @@ extern "C" fn objc2_ffi_ar_strings_get_count(strings : Object) -> Int64 = "objc2
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_strings_get_count
-pub fn ar_strings_get_count(
+fn ar_strings_get_count(
   strings : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_strings_get_count", b"ar_strings_get_count")
@@ -43331,7 +43331,7 @@ pub fn ar_strings_get_count(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_strings_enumerate_strings
-pub fn ar_strings_enumerate_strings(
+fn ar_strings_enumerate_strings(
   strings : Object,
   strings_enumerator : (Bytes) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43350,7 +43350,7 @@ pub fn ar_strings_enumerate_strings(
 ///|
 /// Raw form of `ar_strings_enumerate_strings`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_strings_enumerate_strings_raw(
+fn ar_strings_enumerate_strings_raw(
   strings : Object,
   strings_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43424,7 +43424,7 @@ extern "C" fn objc2_ffi_ar_accessory_is_equal_to_accessory(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_is_equal_to_accessory
-pub fn ar_accessory_is_equal_to_accessory(
+fn ar_accessory_is_equal_to_accessory(
   accessory : Object?,
   other_accessory : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -43450,7 +43450,7 @@ pub fn ar_accessory_is_equal_to_accessory(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_get_identifier
-pub fn ar_accessory_get_identifier(
+fn ar_accessory_get_identifier(
   accessory : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43484,7 +43484,7 @@ extern "C" fn objc2_ffi_ar_accessory_get_inherent_chirality(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_get_inherent_chirality
-pub fn ar_accessory_get_inherent_chirality(
+fn ar_accessory_get_inherent_chirality(
   accessory : Object,
 ) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -43511,7 +43511,7 @@ pub fn ar_accessory_get_inherent_chirality(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_get_name
-pub fn ar_accessory_get_name(
+fn ar_accessory_get_name(
   accessory : Object,
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -43543,7 +43543,7 @@ extern "C" fn objc2_ffi_ar_accessory_copy_location_names(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_copy_location_names
-pub fn ar_accessory_copy_location_names(
+fn ar_accessory_copy_location_names(
   accessory : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -43578,7 +43578,7 @@ extern "C" fn objc2_ffi_ar_accessory_get_usdz_file_path(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_get_usdz_file_path
-pub fn ar_accessory_get_usdz_file_path(
+fn ar_accessory_get_usdz_file_path(
   accessory : Object,
 ) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -43605,7 +43605,7 @@ pub fn ar_accessory_get_usdz_file_path(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_load_from_device
-pub fn ar_accessory_load_from_device(
+fn ar_accessory_load_from_device(
   device : @GameController.GCDevice,
   completion_handler : (@GameController.GCDevice, Bool, Object?, Object?) -> Unit,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43638,7 +43638,7 @@ extern "C" fn objc2_ffi_ar_accessory_load_from_device(
 ///|
 /// Raw form of `ar_accessory_load_from_device`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_accessory_load_from_device_raw(
+fn ar_accessory_load_from_device_raw(
   device : @GameController.GCDevice,
   completion_handler : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43707,7 +43707,7 @@ extern "C" fn objc2_ffi_ar_accessory_get_source_type(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_get_source_type
-pub fn ar_accessory_get_source_type(
+fn ar_accessory_get_source_type(
   accessory : Object,
 ) -> ArAccessorySourceType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -43738,7 +43738,7 @@ extern "C" fn objc2_ffi_ar_accessory_get_source_device(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_get_source_device
-pub fn ar_accessory_get_source_device(
+fn ar_accessory_get_source_device(
   accessory : Object,
 ) -> @GameController.GCDevice? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -43765,7 +43765,7 @@ extern "C" fn objc2_ffi_ar_accessories_create() -> NullableObject = "objc2_ar_ac
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessories_create
-pub fn ar_accessories_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_accessories_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_accessories_create", b"ar_accessories_create",
   )
@@ -43790,7 +43790,7 @@ pub fn ar_accessories_create() -> @Foundation.NSObject raise @Objc2Runtime.Cocoa
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessories_add_accessory
-pub fn ar_accessories_add_accessory(
+fn ar_accessories_add_accessory(
   accessories : Object,
   accessory_to_add : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43822,7 +43822,7 @@ extern "C" fn objc2_guarded_ar_accessories_add_accessory(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessories_add_accessories
-pub fn ar_accessories_add_accessories(
+fn ar_accessories_add_accessories(
   accessories : Object,
   accessories_to_add : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43854,7 +43854,7 @@ extern "C" fn objc2_guarded_ar_accessories_add_accessories(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessories_remove_accessory
-pub fn ar_accessories_remove_accessory(
+fn ar_accessories_remove_accessory(
   accessories : Object,
   accessory_to_remove : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43886,7 +43886,7 @@ extern "C" fn objc2_guarded_ar_accessories_remove_accessory(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessories_remove_accessories
-pub fn ar_accessories_remove_accessories(
+fn ar_accessories_remove_accessories(
   accessories : Object,
   accessories_to_remove : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43922,7 +43922,7 @@ extern "C" fn objc2_ffi_ar_accessories_get_count(accessories : Object) -> Int64 
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessories_get_count
-pub fn ar_accessories_get_count(
+fn ar_accessories_get_count(
   accessories : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -43942,7 +43942,7 @@ pub fn ar_accessories_get_count(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessories_enumerate_accessories
-pub fn ar_accessories_enumerate_accessories(
+fn ar_accessories_enumerate_accessories(
   accessories : Object,
   accessories_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -43963,7 +43963,7 @@ pub fn ar_accessories_enumerate_accessories(
 ///|
 /// Raw form of `ar_accessories_enumerate_accessories`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_accessories_enumerate_accessories_raw(
+fn ar_accessories_enumerate_accessories_raw(
   accessories : Object,
   accessories_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -44033,7 +44033,7 @@ extern "C" fn objc2_ffi_ar_accessory_anchor_create() -> NullableObject = "objc2_
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_create
-pub fn ar_accessory_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_accessory_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_accessory_anchor_create", b"ar_accessory_anchor_create",
   )
@@ -44065,7 +44065,7 @@ extern "C" fn objc2_ffi_ar_accessory_anchor_is_equal_to_accessory_anchor(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_is_equal_to_accessory_anchor
-pub fn ar_accessory_anchor_is_equal_to_accessory_anchor(
+fn ar_accessory_anchor_is_equal_to_accessory_anchor(
   anchor : Object?,
   other_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -44097,7 +44097,7 @@ extern "C" fn objc2_ffi_ar_accessory_anchor_get_accessory(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_accessory
-pub fn ar_accessory_anchor_get_accessory(
+fn ar_accessory_anchor_get_accessory(
   accessory_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44130,7 +44130,7 @@ extern "C" fn objc2_ffi_ar_accessory_anchor_get_tracking_state(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_tracking_state
-pub fn ar_accessory_anchor_get_tracking_state(
+fn ar_accessory_anchor_get_tracking_state(
   accessory_anchor : Object,
 ) -> ArAccessoryAnchorTrackingState raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44155,7 +44155,7 @@ pub fn ar_accessory_anchor_get_tracking_state(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_is_held
-pub fn ar_accessory_anchor_is_held(
+fn ar_accessory_anchor_is_held(
   accessory_anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44187,7 +44187,7 @@ extern "C" fn objc2_ffi_ar_accessory_anchor_get_held_chirality(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_held_chirality
-pub fn ar_accessory_anchor_get_held_chirality(
+fn ar_accessory_anchor_get_held_chirality(
   accessory_anchor : Object,
 ) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44218,7 +44218,7 @@ extern "C" fn objc2_pack_ar_accessory_anchor_get_velocity(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_velocity
-pub fn ar_accessory_anchor_get_velocity(
+fn ar_accessory_anchor_get_velocity(
   accessory_anchor : Object,
 ) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44247,7 +44247,7 @@ extern "C" fn objc2_pack_ar_accessory_anchor_get_angular_velocity(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_angular_velocity
-pub fn ar_accessory_anchor_get_angular_velocity(
+fn ar_accessory_anchor_get_angular_velocity(
   accessory_anchor : Object,
 ) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44272,7 +44272,7 @@ pub fn ar_accessory_anchor_get_angular_velocity(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_identifier
-pub fn ar_accessory_anchor_get_identifier(
+fn ar_accessory_anchor_get_identifier(
   accessory_anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -44313,7 +44313,7 @@ extern "C" fn objc2_pack_ar_accessory_anchor_get_origin_from_anchor_transform(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_origin_from_anchor_transform
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform(
+fn ar_accessory_anchor_get_origin_from_anchor_transform(
   accessory_anchor : Object,
 ) -> (
   Double,
@@ -44381,7 +44381,7 @@ extern "C" fn objc2_pack_ar_accessory_anchor_get_origin_from_anchor_transform_wi
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(
   accessory_anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -44454,7 +44454,7 @@ extern "C" fn objc2_pack_ar_accessory_anchor_get_anchor_from_location_transform_
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_anchor_from_location_transform_with_correction
-pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction(
+fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction(
   accessory_anchor : Object,
   location_name : String,
   transform_correction : ArTransformCorrection,
@@ -44518,7 +44518,7 @@ pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_timestamp
-pub fn ar_accessory_anchor_get_timestamp(
+fn ar_accessory_anchor_get_timestamp(
   accessory_anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44546,7 +44546,7 @@ extern "C" fn objc2_guarded_ar_accessory_anchor_get_timestamp(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_is_tracked
-pub fn ar_accessory_anchor_is_tracked(
+fn ar_accessory_anchor_is_tracked(
   accessory_anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44580,7 +44580,7 @@ extern "C" fn objc2_ffi_ar_accessory_anchors_get_count(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchors_get_count
-pub fn ar_accessory_anchors_get_count(
+fn ar_accessory_anchors_get_count(
   accessory_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44604,7 +44604,7 @@ pub fn ar_accessory_anchors_get_count(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchors_enumerate_anchors
-pub fn ar_accessory_anchors_enumerate_anchors(
+fn ar_accessory_anchors_enumerate_anchors(
   accessory_anchors : Object,
   accessory_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -44625,7 +44625,7 @@ pub fn ar_accessory_anchors_enumerate_anchors(
 ///|
 /// Raw form of `ar_accessory_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_accessory_anchors_enumerate_anchors_raw(
+fn ar_accessory_anchors_enumerate_anchors_raw(
   accessory_anchors : Object,
   accessory_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -44697,7 +44697,7 @@ extern "C" fn objc2_ffi_ar_accessory_tracking_configuration_create() -> Nullable
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_configuration_create
-pub fn ar_accessory_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_accessory_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_accessory_tracking_configuration_create", b"ar_accessory_tracking_configuration_create",
   )
@@ -44722,7 +44722,7 @@ pub fn ar_accessory_tracking_configuration_create() -> @Foundation.NSObject rais
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_configuration_set_accessories
-pub fn ar_accessory_tracking_configuration_set_accessories(
+fn ar_accessory_tracking_configuration_set_accessories(
   configuration : Object,
   accessories : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -44762,7 +44762,7 @@ extern "C" fn objc2_ffi_ar_accessory_tracking_provider_create(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_provider_create
-pub fn ar_accessory_tracking_provider_create(
+fn ar_accessory_tracking_provider_create(
   accessory_tracking_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -44794,7 +44794,7 @@ pub fn ar_accessory_tracking_provider_create(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_provider_set_update_handler
-pub fn ar_accessory_tracking_provider_set_update_handler(
+fn ar_accessory_tracking_provider_set_update_handler(
   accessory_tracking_provider : Object,
   accessory_tracking_updates_queue : @Dispatch.DispatchQueue?,
   accessory_tracking_update_handler : (Object, Object, Object) -> Unit,
@@ -44829,7 +44829,7 @@ extern "C" fn objc2_ffi_ar_accessory_tracking_provider_set_update_handler(
 ///|
 /// Raw form of `ar_accessory_tracking_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_accessory_tracking_provider_set_update_handler_raw(
+fn ar_accessory_tracking_provider_set_update_handler_raw(
   accessory_tracking_provider : Object,
   accessory_tracking_updates_queue : @Dispatch.DispatchQueue?,
   accessory_tracking_update_handler : @Objc2Runtime.Block,
@@ -44872,7 +44872,7 @@ pub fn ar_accessory_tracking_provider_set_update_handler_raw(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_provider_update_accessories
-pub fn ar_accessory_tracking_provider_update_accessories(
+fn ar_accessory_tracking_provider_update_accessories(
   accessory_tracking_provider : Object,
   accessories : Object,
   completion_handler : (Bool, Object?) -> Unit,
@@ -44893,7 +44893,7 @@ pub fn ar_accessory_tracking_provider_update_accessories(
 ///|
 /// Raw form of `ar_accessory_tracking_provider_update_accessories`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_accessory_tracking_provider_update_accessories_raw(
+fn ar_accessory_tracking_provider_update_accessories_raw(
   accessory_tracking_provider : Object,
   accessories : Object,
   completion_handler : @Objc2Runtime.Block,
@@ -45020,7 +45020,7 @@ extern "C" fn objc2_guarded_ar_accessory_tracking_provider_update_accessories_f(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_provider_is_supported
-pub fn ar_accessory_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_accessory_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_accessory_tracking_provider_is_supported", b"ar_accessory_tracking_provider_is_supported",
   )
@@ -45044,7 +45044,7 @@ extern "C" fn objc2_ffi_ar_accessory_tracking_provider_get_required_authorizatio
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_provider_get_required_authorization_type
-pub fn ar_accessory_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_accessory_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_accessory_tracking_provider_get_required_authorization_type", b"ar_accessory_tracking_provider_get_required_authorization_type",
   )
@@ -45080,7 +45080,7 @@ extern "C" fn objc2_ffi_ar_accessory_tracking_provider_get_latest_anchors(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_provider_get_latest_anchors
-pub fn ar_accessory_tracking_provider_get_latest_anchors(
+fn ar_accessory_tracking_provider_get_latest_anchors(
   accessory_tracking_provider : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45124,7 +45124,7 @@ pub fn ar_accessory_tracking_provider_get_latest_anchors(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_provider_predict_anchor_at_timestamp
-pub fn ar_accessory_tracking_provider_predict_anchor_at_timestamp(
+fn ar_accessory_tracking_provider_predict_anchor_at_timestamp(
   accessory_tracking_provider : Object,
   anchor : Object,
   timestamp : Double,
@@ -45159,7 +45159,7 @@ extern "C" fn objc2_guarded_ar_accessory_tracking_provider_predict_anchor_at_tim
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_get_bytes
-pub fn ar_data_get_bytes(
+fn ar_data_get_bytes(
   data : Object,
 ) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_data_get_bytes", b"ar_data_get_bytes")
@@ -45187,9 +45187,7 @@ extern "C" fn objc2_ffi_ar_data_get_length(data : Object) -> Int64 = "objc2_ar_d
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_get_length
-pub fn ar_data_get_length(
-  data : Object,
-) -> UInt64 raise @Objc2Runtime.CocoaError {
+fn ar_data_get_length(data : Object) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_data_get_length", b"ar_data_get_length")
   @Objc2Runtime.require_os("ar_data_get_length", 0, 0, 0, 0, 20000, 0)
   objc2_ffi_ar_data_get_length(data).reinterpret_as_uint64()
@@ -45211,7 +45209,7 @@ extern "C" fn objc2_ffi_ar_barcode_anchor_get_symbology(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_symbology
-pub fn ar_barcode_anchor_get_symbology(
+fn ar_barcode_anchor_get_symbology(
   barcode_anchor : Object,
 ) -> ArBarcodeDetectionSymbology raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45238,7 +45236,7 @@ pub fn ar_barcode_anchor_get_symbology(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_payload_string_value
-pub fn ar_barcode_anchor_get_payload_string_value(
+fn ar_barcode_anchor_get_payload_string_value(
   barcode_anchor : Object,
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45274,7 +45272,7 @@ extern "C" fn objc2_ffi_ar_barcode_anchor_copy_payload_data(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_copy_payload_data
-pub fn ar_barcode_anchor_copy_payload_data(
+fn ar_barcode_anchor_copy_payload_data(
   barcode_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45310,7 +45308,7 @@ extern "C" fn objc2_pack_ar_barcode_anchor_get_extent(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_extent
-pub fn ar_barcode_anchor_get_extent(
+fn ar_barcode_anchor_get_extent(
   barcode_anchor : Object,
 ) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45331,7 +45329,7 @@ pub fn ar_barcode_anchor_get_extent(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_identifier
-pub fn ar_barcode_anchor_get_identifier(
+fn ar_barcode_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -45367,7 +45365,7 @@ extern "C" fn objc2_pack_ar_barcode_anchor_get_origin_from_anchor_transform(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_origin_from_anchor_transform
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform(
+fn ar_barcode_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -45435,7 +45433,7 @@ extern "C" fn objc2_pack_ar_barcode_anchor_get_origin_from_anchor_transform_with
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(
   anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -45497,7 +45495,7 @@ pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_timestamp
-pub fn ar_barcode_anchor_get_timestamp(
+fn ar_barcode_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45531,7 +45529,7 @@ extern "C" fn objc2_ffi_ar_barcode_anchors_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchors_get_count
-pub fn ar_barcode_anchors_get_count(
+fn ar_barcode_anchors_get_count(
   barcode_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45551,7 +45549,7 @@ pub fn ar_barcode_anchors_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchors_enumerate_anchors
-pub fn ar_barcode_anchors_enumerate_anchors(
+fn ar_barcode_anchors_enumerate_anchors(
   barcode_anchors : Object,
   barcode_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -45572,7 +45570,7 @@ pub fn ar_barcode_anchors_enumerate_anchors(
 ///|
 /// Raw form of `ar_barcode_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_barcode_anchors_enumerate_anchors_raw(
+fn ar_barcode_anchors_enumerate_anchors_raw(
   barcode_anchors : Object,
   barcode_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -45642,7 +45640,7 @@ extern "C" fn objc2_ffi_ar_barcode_detection_configuration_create() -> NullableO
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_configuration_create
-pub fn ar_barcode_detection_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_barcode_detection_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_barcode_detection_configuration_create", b"ar_barcode_detection_configuration_create",
   )
@@ -45674,7 +45672,7 @@ extern "C" fn objc2_ffi_ar_barcode_detection_configuration_set_detection_symbolo
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_configuration_set_detection_symbology
-pub fn ar_barcode_detection_configuration_set_detection_symbology(
+fn ar_barcode_detection_configuration_set_detection_symbology(
   barcode_detection_configuration : Object,
   symbology : ArBarcodeDetectionSymbology,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -45709,7 +45707,7 @@ extern "C" fn objc2_ffi_ar_barcode_detection_provider_create(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_provider_create
-pub fn ar_barcode_detection_provider_create(
+fn ar_barcode_detection_provider_create(
   barcode_detection_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45736,7 +45734,7 @@ pub fn ar_barcode_detection_provider_create(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_provider_is_supported
-pub fn ar_barcode_detection_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_barcode_detection_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_barcode_detection_provider_is_supported", b"ar_barcode_detection_provider_is_supported",
   )
@@ -45763,7 +45761,7 @@ extern "C" fn objc2_guarded_ar_barcode_detection_provider_is_supported() -> Bool
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_provider_set_update_handler
-pub fn ar_barcode_detection_provider_set_update_handler(
+fn ar_barcode_detection_provider_set_update_handler(
   barcode_detection_provider : Object,
   barcode_detection_updates_queue : @Dispatch.DispatchQueue?,
   barcode_detection_update_handler : (Object, Object, Object) -> Unit,
@@ -45798,7 +45796,7 @@ extern "C" fn objc2_ffi_ar_barcode_detection_provider_set_update_handler(
 ///|
 /// Raw form of `ar_barcode_detection_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_barcode_detection_provider_set_update_handler_raw(
+fn ar_barcode_detection_provider_set_update_handler_raw(
   barcode_detection_provider : Object,
   barcode_detection_updates_queue : @Dispatch.DispatchQueue?,
   barcode_detection_update_handler : @Objc2Runtime.Block,
@@ -45874,7 +45872,7 @@ extern "C" fn objc2_ffi_ar_barcode_detection_provider_get_required_authorization
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_provider_get_required_authorization_type
-pub fn ar_barcode_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_barcode_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_barcode_detection_provider_get_required_authorization_type", b"ar_barcode_detection_provider_get_required_authorization_type",
   )
@@ -45907,7 +45905,7 @@ extern "C" fn objc2_ffi_ar_camera_video_format_is_equal_to_camera_video_format(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_is_equal_to_camera_video_format
-pub fn ar_camera_video_format_is_equal_to_camera_video_format(
+fn ar_camera_video_format_is_equal_to_camera_video_format(
   camera_video_format : Object?,
   other_camera_video_format : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -45934,7 +45932,7 @@ pub fn ar_camera_video_format_is_equal_to_camera_video_format(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_minimum_frame_duration
-pub fn ar_camera_video_format_get_minimum_frame_duration(
+fn ar_camera_video_format_get_minimum_frame_duration(
   video_format : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45962,7 +45960,7 @@ extern "C" fn objc2_guarded_ar_camera_video_format_get_minimum_frame_duration(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_maximum_frame_duration
-pub fn ar_camera_video_format_get_maximum_frame_duration(
+fn ar_camera_video_format_get_maximum_frame_duration(
   video_format : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -45996,7 +45994,7 @@ extern "C" fn objc2_pack_ar_camera_video_format_get_frame_size(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_frame_size
-pub fn ar_camera_video_format_get_frame_size(
+fn ar_camera_video_format_get_frame_size(
   video_format : Object,
 ) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46027,7 +46025,7 @@ extern "C" fn objc2_ffi_ar_camera_video_format_get_pixel_format(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_pixel_format
-pub fn ar_camera_video_format_get_pixel_format(
+fn ar_camera_video_format_get_pixel_format(
   video_format : Object,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46055,7 +46053,7 @@ extern "C" fn objc2_ffi_ar_camera_video_format_get_camera_type(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_camera_type
-pub fn ar_camera_video_format_get_camera_type(
+fn ar_camera_video_format_get_camera_type(
   video_format : Object,
 ) -> ArCameraType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46086,7 +46084,7 @@ extern "C" fn objc2_ffi_ar_camera_video_format_get_camera_position(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_camera_position
-pub fn ar_camera_video_format_get_camera_position(
+fn ar_camera_video_format_get_camera_position(
   video_format : Object,
 ) -> ArCameraPosition raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46117,7 +46115,7 @@ extern "C" fn objc2_ffi_ar_camera_video_format_get_camera_rectification_type(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_camera_rectification_type
-pub fn ar_camera_video_format_get_camera_rectification_type(
+fn ar_camera_video_format_get_camera_rectification_type(
   video_format : Object,
 ) -> ArCameraRectificationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46154,7 +46152,7 @@ extern "C" fn objc2_ffi_ar_camera_video_format_copy_supported_video_formats(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_copy_supported_video_formats
-pub fn ar_camera_video_format_copy_supported_video_formats(
+fn ar_camera_video_format_copy_supported_video_formats(
   camera_type : ArCameraType,
   camera_position : ArCameraPosition,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
@@ -46191,7 +46189,7 @@ extern "C" fn objc2_ffi_ar_camera_video_formats_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_formats_get_count
-pub fn ar_camera_video_formats_get_count(
+fn ar_camera_video_formats_get_count(
   camera_video_formats : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46213,7 +46211,7 @@ pub fn ar_camera_video_formats_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_formats_enumerate_video_formats
-pub fn ar_camera_video_formats_enumerate_video_formats(
+fn ar_camera_video_formats_enumerate_video_formats(
   camera_video_formats : Object,
   camera_video_formats_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -46234,7 +46232,7 @@ pub fn ar_camera_video_formats_enumerate_video_formats(
 ///|
 /// Raw form of `ar_camera_video_formats_enumerate_video_formats`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_camera_video_formats_enumerate_video_formats_raw(
+fn ar_camera_video_formats_enumerate_video_formats_raw(
   camera_video_formats : Object,
   camera_video_formats_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -46310,7 +46308,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_is_equal_to_camera_frame(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_is_equal_to_camera_frame
-pub fn ar_camera_frame_is_equal_to_camera_frame(
+fn ar_camera_frame_is_equal_to_camera_frame(
   camera_frame : Object?,
   other_camera_frame : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -46345,7 +46343,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_get_frame_sample(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_get_frame_sample
-pub fn ar_camera_frame_get_frame_sample(
+fn ar_camera_frame_get_frame_sample(
   camera_frame : Object,
   camera_position : ArCameraPosition,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
@@ -46379,7 +46377,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_get_primary_frame_sample(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_get_primary_frame_sample
-pub fn ar_camera_frame_get_primary_frame_sample(
+fn ar_camera_frame_get_primary_frame_sample(
   camera_frame : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46412,7 +46410,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_get_frame_samples(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_get_frame_samples
-pub fn ar_camera_frame_get_frame_samples(
+fn ar_camera_frame_get_frame_samples(
   camera_frame : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46439,7 +46437,7 @@ pub fn ar_camera_frame_get_frame_samples(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_samples_enumerate_frame_samples
-pub fn ar_camera_frame_samples_enumerate_frame_samples(
+fn ar_camera_frame_samples_enumerate_frame_samples(
   camera_frame_samples : Object,
   camera_frame_sample_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -46460,7 +46458,7 @@ pub fn ar_camera_frame_samples_enumerate_frame_samples(
 ///|
 /// Raw form of `ar_camera_frame_samples_enumerate_frame_samples`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_camera_frame_samples_enumerate_frame_samples_raw(
+fn ar_camera_frame_samples_enumerate_frame_samples_raw(
   camera_frame_samples : Object,
   camera_frame_sample_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -46533,7 +46531,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_samples_get_count(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_samples_get_count
-pub fn ar_camera_frame_samples_get_count(
+fn ar_camera_frame_samples_get_count(
   camera_frame_samples : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46564,7 +46562,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_sample_is_equal_to_camera_frame_sample(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_sample_is_equal_to_camera_frame_sample
-pub fn ar_camera_frame_sample_is_equal_to_camera_frame_sample(
+fn ar_camera_frame_sample_is_equal_to_camera_frame_sample(
   camera_frame_sample : Object?,
   other_camera_frame_sample : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -46591,7 +46589,7 @@ pub fn ar_camera_frame_sample_is_equal_to_camera_frame_sample(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_sample_get_pixel_buffer
-pub fn ar_camera_frame_sample_get_pixel_buffer(
+fn ar_camera_frame_sample_get_pixel_buffer(
   camera_frame_sample : Object,
 ) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46625,7 +46623,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_sample_get_camera_frame_parameters(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_sample_get_camera_frame_parameters
-pub fn ar_camera_frame_sample_get_camera_frame_parameters(
+fn ar_camera_frame_sample_get_camera_frame_parameters(
   camera_frame_sample : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46663,7 +46661,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_parameters_is_equal_to_camera_frame_para
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_is_equal_to_camera_frame_parameters
-pub fn ar_camera_frame_parameters_is_equal_to_camera_frame_parameters(
+fn ar_camera_frame_parameters_is_equal_to_camera_frame_parameters(
   camera_frame_parameters : Object?,
   other_camera_frame_parameters : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -46696,7 +46694,7 @@ extern "C" fn objc2_pack_ar_camera_frame_parameters_get_intrinsics(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_intrinsics
-pub fn ar_camera_frame_parameters_get_intrinsics(
+fn ar_camera_frame_parameters_get_intrinsics(
   camera_frame_parameters : Object,
 ) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46737,7 +46735,7 @@ extern "C" fn objc2_pack_ar_camera_frame_parameters_get_extrinsics(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_extrinsics
-pub fn ar_camera_frame_parameters_get_extrinsics(
+fn ar_camera_frame_parameters_get_extrinsics(
   camera_frame_parameters : Object,
 ) -> (
   Double,
@@ -46796,7 +46794,7 @@ pub fn ar_camera_frame_parameters_get_extrinsics(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_capture_timestamp
-pub fn ar_camera_frame_parameters_get_capture_timestamp(
+fn ar_camera_frame_parameters_get_capture_timestamp(
   camera_frame_parameters : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46826,7 +46824,7 @@ extern "C" fn objc2_guarded_ar_camera_frame_parameters_get_capture_timestamp(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_mid_exposure_timestamp
-pub fn ar_camera_frame_parameters_get_mid_exposure_timestamp(
+fn ar_camera_frame_parameters_get_mid_exposure_timestamp(
   camera_frame_parameters : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46862,7 +46860,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_parameters_get_color_temperature(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_color_temperature
-pub fn ar_camera_frame_parameters_get_color_temperature(
+fn ar_camera_frame_parameters_get_color_temperature(
   camera_frame_parameters : Object,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46886,7 +46884,7 @@ pub fn ar_camera_frame_parameters_get_color_temperature(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_exposure_duration
-pub fn ar_camera_frame_parameters_get_exposure_duration(
+fn ar_camera_frame_parameters_get_exposure_duration(
   camera_frame_parameters : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46922,7 +46920,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_parameters_get_camera_type(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_camera_type
-pub fn ar_camera_frame_parameters_get_camera_type(
+fn ar_camera_frame_parameters_get_camera_type(
   camera_frame_parameters : Object,
 ) -> ArCameraType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46955,7 +46953,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_parameters_get_camera_position(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_camera_position
-pub fn ar_camera_frame_parameters_get_camera_position(
+fn ar_camera_frame_parameters_get_camera_position(
   camera_frame_parameters : Object,
 ) -> ArCameraPosition raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -46987,7 +46985,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_provider_create() -> NullableObject = "o
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_provider_create
-pub fn ar_camera_frame_provider_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_camera_frame_provider_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_camera_frame_provider_create", b"ar_camera_frame_provider_create",
   )
@@ -47019,7 +47017,7 @@ pub fn ar_camera_frame_provider_create() -> @Foundation.NSObject raise @Objc2Run
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_provider_set_update_handler
-pub fn ar_camera_frame_provider_set_update_handler(
+fn ar_camera_frame_provider_set_update_handler(
   camera_frame_provider : Object,
   camera_video_format : Object,
   camera_frame_update_queue : @Dispatch.DispatchQueue?,
@@ -47053,7 +47051,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_provider_set_update_handler(
 ///|
 /// Raw form of `ar_camera_frame_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_camera_frame_provider_set_update_handler_raw(
+fn ar_camera_frame_provider_set_update_handler_raw(
   camera_frame_provider : Object,
   camera_video_format : Object,
   camera_frame_update_queue : @Dispatch.DispatchQueue?,
@@ -47134,7 +47132,7 @@ pub fn ar_camera_frame_provider_set_update_handler_f(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_provider_is_supported
-pub fn ar_camera_frame_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_camera_frame_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_camera_frame_provider_is_supported", b"ar_camera_frame_provider_is_supported",
   )
@@ -47158,7 +47156,7 @@ extern "C" fn objc2_ffi_ar_camera_frame_provider_get_required_authorization_type
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_provider_get_required_authorization_type
-pub fn ar_camera_frame_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_camera_frame_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_camera_frame_provider_get_required_authorization_type", b"ar_camera_frame_provider_get_required_authorization_type",
   )
@@ -47191,7 +47189,7 @@ extern "C" fn objc2_ffi_ar_camera_region_anchor_is_equal_to_camera_region_anchor
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_is_equal_to_camera_region_anchor
-pub fn ar_camera_region_anchor_is_equal_to_camera_region_anchor(
+fn ar_camera_region_anchor_is_equal_to_camera_region_anchor(
   camera_region_anchor : Object?,
   other_camera_region_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -47247,7 +47245,7 @@ extern "C" fn objc2_ffi_ar_camera_region_anchor_create_with_parameters(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_create_with_parameters
-pub fn ar_camera_region_anchor_create_with_parameters(
+fn ar_camera_region_anchor_create_with_parameters(
   origin_from_anchor_transform : (
     Double,
     Double,
@@ -47315,7 +47313,7 @@ pub fn ar_camera_region_anchor_create_with_parameters(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_width
-pub fn ar_camera_region_anchor_get_width(
+fn ar_camera_region_anchor_get_width(
   camera_region_anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -47344,7 +47342,7 @@ extern "C" fn objc2_guarded_ar_camera_region_anchor_get_width(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_height
-pub fn ar_camera_region_anchor_get_height(
+fn ar_camera_region_anchor_get_height(
   camera_region_anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -47378,7 +47376,7 @@ extern "C" fn objc2_ffi_ar_camera_region_anchor_get_camera_enhancement(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_camera_enhancement
-pub fn ar_camera_region_anchor_get_camera_enhancement(
+fn ar_camera_region_anchor_get_camera_enhancement(
   camera_region_anchor : Object,
 ) -> ArCameraRegionCameraEnhancement raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -47406,7 +47404,7 @@ pub fn ar_camera_region_anchor_get_camera_enhancement(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_pixel_buffer
-pub fn ar_camera_region_anchor_get_pixel_buffer(
+fn ar_camera_region_anchor_get_pixel_buffer(
   camera_region_anchor : Object,
 ) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -47434,7 +47432,7 @@ extern "C" fn objc2_guarded_ar_camera_region_anchor_get_pixel_buffer(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_identifier
-pub fn ar_camera_region_anchor_get_identifier(
+fn ar_camera_region_anchor_get_identifier(
   camera_region_anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -47472,7 +47470,7 @@ extern "C" fn objc2_pack_ar_camera_region_anchor_get_origin_from_anchor_transfor
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_origin_from_anchor_transform
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform(
+fn ar_camera_region_anchor_get_origin_from_anchor_transform(
   camera_region_anchor : Object,
 ) -> (
   Double,
@@ -47541,7 +47539,7 @@ extern "C" fn objc2_pack_ar_camera_region_anchor_get_origin_from_anchor_transfor
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(
   camera_region_anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -47603,7 +47601,7 @@ pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_timestamp
-pub fn ar_camera_region_anchor_get_timestamp(
+fn ar_camera_region_anchor_get_timestamp(
   camera_region_anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -47637,7 +47635,7 @@ extern "C" fn objc2_ffi_ar_camera_region_anchors_get_count(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchors_get_count
-pub fn ar_camera_region_anchors_get_count(
+fn ar_camera_region_anchors_get_count(
   camera_region_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -47659,7 +47657,7 @@ pub fn ar_camera_region_anchors_get_count(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchors_enumerate_anchors
-pub fn ar_camera_region_anchors_enumerate_anchors(
+fn ar_camera_region_anchors_enumerate_anchors(
   camera_region_anchors : Object,
   camera_region_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -47680,7 +47678,7 @@ pub fn ar_camera_region_anchors_enumerate_anchors(
 ///|
 /// Raw form of `ar_camera_region_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_camera_region_anchors_enumerate_anchors_raw(
+fn ar_camera_region_anchors_enumerate_anchors_raw(
   camera_region_anchors : Object,
   camera_region_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -47750,7 +47748,7 @@ extern "C" fn objc2_ffi_ar_camera_region_configuration_create() -> NullableObjec
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_configuration_create
-pub fn ar_camera_region_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_camera_region_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_camera_region_configuration_create", b"ar_camera_region_configuration_create",
   )
@@ -47783,7 +47781,7 @@ extern "C" fn objc2_ffi_ar_camera_region_provider_create(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_provider_create
-pub fn ar_camera_region_provider_create(
+fn ar_camera_region_provider_create(
   camera_region_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -47808,7 +47806,7 @@ pub fn ar_camera_region_provider_create(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_provider_is_supported
-pub fn ar_camera_region_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_camera_region_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_camera_region_provider_is_supported", b"ar_camera_region_provider_is_supported",
   )
@@ -47832,7 +47830,7 @@ extern "C" fn objc2_ffi_ar_camera_region_provider_get_required_authorization_typ
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_provider_get_required_authorization_type
-pub fn ar_camera_region_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_camera_region_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_camera_region_provider_get_required_authorization_type", b"ar_camera_region_provider_get_required_authorization_type",
   )
@@ -47858,7 +47856,7 @@ pub fn ar_camera_region_provider_get_required_authorization_type() -> ArAuthoriz
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_provider_set_update_handler_for_anchor_with_identifier
-pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier(
+fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier(
   camera_region_provider : Object,
   camera_region_anchor_identifier : Bytes,
   camera_region_anchor_updates_queue : @Dispatch.DispatchQueue?,
@@ -47891,7 +47889,7 @@ extern "C" fn objc2_ffi_ar_camera_region_provider_set_update_handler_for_anchor_
 ///|
 /// Raw form of `ar_camera_region_provider_set_update_handler_for_anchor_with_identifier`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_raw(
+fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_raw(
   camera_region_provider : Object,
   camera_region_anchor_identifier : Bytes,
   camera_region_anchor_updates_queue : @Dispatch.DispatchQueue?,
@@ -47977,7 +47975,7 @@ pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_f
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_provider_add_camera_region_anchor
-pub fn ar_camera_region_provider_add_camera_region_anchor(
+fn ar_camera_region_provider_add_camera_region_anchor(
   camera_region_provider : Object,
   camera_region_anchor : Object,
   add_anchor_completion_handler : (Object, Bool, Object?) -> Unit,
@@ -48000,7 +47998,7 @@ pub fn ar_camera_region_provider_add_camera_region_anchor(
 ///|
 /// Raw form of `ar_camera_region_provider_add_camera_region_anchor`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_camera_region_provider_add_camera_region_anchor_raw(
+fn ar_camera_region_provider_add_camera_region_anchor_raw(
   camera_region_provider : Object,
   camera_region_anchor : Object,
   add_anchor_completion_handler : @Objc2Runtime.Block,
@@ -48074,7 +48072,7 @@ extern "C" fn objc2_guarded_ar_camera_region_provider_add_camera_region_anchor_f
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_provider_remove_camera_region_anchor
-pub fn ar_camera_region_provider_remove_camera_region_anchor(
+fn ar_camera_region_provider_remove_camera_region_anchor(
   camera_region_provider : Object,
   camera_region_anchor : Object,
   remove_anchor_completion_handler : (Object, Bool, Object?) -> Unit,
@@ -48098,7 +48096,7 @@ pub fn ar_camera_region_provider_remove_camera_region_anchor(
 ///|
 /// Raw form of `ar_camera_region_provider_remove_camera_region_anchor`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_camera_region_provider_remove_camera_region_anchor_raw(
+fn ar_camera_region_provider_remove_camera_region_anchor_raw(
   camera_region_provider : Object,
   camera_region_anchor : Object,
   remove_anchor_completion_handler : @Objc2Runtime.Block,
@@ -48135,7 +48133,7 @@ extern "C" fn objc2_guarded_ar_camera_region_provider_remove_camera_region_ancho
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_provider_remove_camera_region_anchor_with_identifier
-pub fn ar_camera_region_provider_remove_camera_region_anchor_with_identifier(
+fn ar_camera_region_provider_remove_camera_region_anchor_with_identifier(
   camera_region_provider : Object,
   camera_region_anchor_identifier : Bytes,
   remove_anchor_with_identifier_completion_handler : @Objc2Runtime.Block,
@@ -48258,7 +48256,7 @@ extern "C" fn objc2_ffi_ar_environment_probe_anchor_is_equal_to_environment_prob
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchor_is_equal_to_environment_probe_anchor
-pub fn ar_environment_probe_anchor_is_equal_to_environment_probe_anchor(
+fn ar_environment_probe_anchor_is_equal_to_environment_probe_anchor(
   environment_probe_anchor : Object?,
   other_environment_probe_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -48297,7 +48295,7 @@ extern "C" fn objc2_ffi_ar_environment_probe_anchor_get_environment_texture(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchor_get_environment_texture
-pub fn ar_environment_probe_anchor_get_environment_texture(
+fn ar_environment_probe_anchor_get_environment_texture(
   environment_probe : Object,
 ) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -48327,7 +48325,7 @@ pub fn ar_environment_probe_anchor_get_environment_texture(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchor_get_camera_scale_reference
-pub fn ar_environment_probe_anchor_get_camera_scale_reference(
+fn ar_environment_probe_anchor_get_camera_scale_reference(
   environment_probe : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -48358,7 +48356,7 @@ extern "C" fn objc2_guarded_ar_environment_probe_anchor_get_camera_scale_referen
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchor_get_identifier
-pub fn ar_environment_probe_anchor_get_identifier(
+fn ar_environment_probe_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -48396,7 +48394,7 @@ extern "C" fn objc2_pack_ar_environment_probe_anchor_get_origin_from_anchor_tran
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchor_get_origin_from_anchor_transform
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform(
+fn ar_environment_probe_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -48465,7 +48463,7 @@ extern "C" fn objc2_pack_ar_environment_probe_anchor_get_origin_from_anchor_tran
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(
   anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -48528,7 +48526,7 @@ pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correct
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchor_get_timestamp
-pub fn ar_environment_probe_anchor_get_timestamp(
+fn ar_environment_probe_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -48562,7 +48560,7 @@ extern "C" fn objc2_ffi_ar_environment_probe_anchors_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchors_get_count
-pub fn ar_environment_probe_anchors_get_count(
+fn ar_environment_probe_anchors_get_count(
   environment_probe_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -48584,7 +48582,7 @@ pub fn ar_environment_probe_anchors_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchors_enumerate_anchors
-pub fn ar_environment_probe_anchors_enumerate_anchors(
+fn ar_environment_probe_anchors_enumerate_anchors(
   environment_probe_anchors : Object,
   environment_probe_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -48605,7 +48603,7 @@ pub fn ar_environment_probe_anchors_enumerate_anchors(
 ///|
 /// Raw form of `ar_environment_probe_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_environment_probe_anchors_enumerate_anchors_raw(
+fn ar_environment_probe_anchors_enumerate_anchors_raw(
   environment_probe_anchors : Object,
   environment_probe_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -48675,7 +48673,7 @@ extern "C" fn objc2_ffi_ar_environment_light_estimation_configuration_create() -
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_light_estimation_configuration_create
-pub fn ar_environment_light_estimation_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_environment_light_estimation_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_environment_light_estimation_configuration_create", b"ar_environment_light_estimation_configuration_create",
   )
@@ -48708,7 +48706,7 @@ extern "C" fn objc2_ffi_ar_environment_light_estimation_provider_create(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_light_estimation_provider_create
-pub fn ar_environment_light_estimation_provider_create(
+fn ar_environment_light_estimation_provider_create(
   environment_light_estimation_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -48735,7 +48733,7 @@ pub fn ar_environment_light_estimation_provider_create(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_light_estimation_provider_is_supported
-pub fn ar_environment_light_estimation_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_environment_light_estimation_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_environment_light_estimation_provider_is_supported", b"ar_environment_light_estimation_provider_is_supported",
   )
@@ -48763,7 +48761,7 @@ extern "C" fn objc2_guarded_ar_environment_light_estimation_provider_is_supporte
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_light_estimation_provider_set_update_handler
-pub fn ar_environment_light_estimation_provider_set_update_handler(
+fn ar_environment_light_estimation_provider_set_update_handler(
   environment_light_estimation_provider : Object,
   environment_light_estimation_anchor_updates_queue : @Dispatch.DispatchQueue?,
   environment_light_estimation_update_handler : (Object, Object, Object) -> Unit,
@@ -48799,7 +48797,7 @@ extern "C" fn objc2_ffi_ar_environment_light_estimation_provider_set_update_hand
 ///|
 /// Raw form of `ar_environment_light_estimation_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_environment_light_estimation_provider_set_update_handler_raw(
+fn ar_environment_light_estimation_provider_set_update_handler_raw(
   environment_light_estimation_provider : Object,
   environment_light_estimation_anchor_updates_queue : @Dispatch.DispatchQueue?,
   environment_light_estimation_update_handler : @Objc2Runtime.Block,
@@ -48881,7 +48879,7 @@ extern "C" fn objc2_ffi_ar_environment_light_estimation_provider_get_required_au
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_light_estimation_provider_get_required_authorization_type
-pub fn ar_environment_light_estimation_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_environment_light_estimation_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_environment_light_estimation_provider_get_required_authorization_type", b"ar_environment_light_estimation_provider_get_required_authorization_type",
   )
@@ -48914,7 +48912,7 @@ extern "C" fn objc2_ffi_ar_skeleton_joint_is_equal_to_skeleton_joint(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_is_equal_to_skeleton_joint
-pub fn ar_skeleton_joint_is_equal_to_skeleton_joint(
+fn ar_skeleton_joint_is_equal_to_skeleton_joint(
   skeleton_joint : Object?,
   other_skeleton_joint : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -48942,7 +48940,7 @@ extern "C" fn objc2_ffi_ar_skeleton_joint_get_index(joint : Object) -> Int64 = "
 /// - Returns: The index of the joint.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_get_index
-pub fn ar_skeleton_joint_get_index(
+fn ar_skeleton_joint_get_index(
   joint : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -48965,7 +48963,7 @@ extern "C" fn objc2_ffi_ar_skeleton_joint_get_parent(
 /// - Returns: Parent joint. This function will return `null` for the root node.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_get_parent
-pub fn ar_skeleton_joint_get_parent(
+fn ar_skeleton_joint_get_parent(
   joint : Object,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -48994,7 +48992,7 @@ extern "C" fn objc2_pack_ar_skeleton_joint_get_parent_from_joint_transform(
 /// root joint.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_get_parent_from_joint_transform
-pub fn ar_skeleton_joint_get_parent_from_joint_transform(
+fn ar_skeleton_joint_get_parent_from_joint_transform(
   joint : Object,
 ) -> (
   Double,
@@ -49063,7 +49061,7 @@ extern "C" fn objc2_pack_ar_skeleton_joint_get_parent_from_joint_transform_with_
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_get_parent_from_joint_transform_with_correction
-pub fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction(
+fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction(
   joint : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -49132,7 +49130,7 @@ extern "C" fn objc2_pack_ar_skeleton_joint_get_anchor_from_joint_transform(
 /// - Returns: The transform from the joint to the anchor's coordinate system.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_get_anchor_from_joint_transform
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform(
+fn ar_skeleton_joint_get_anchor_from_joint_transform(
   joint : Object,
 ) -> (
   Double,
@@ -49197,7 +49195,7 @@ extern "C" fn objc2_pack_ar_skeleton_joint_get_anchor_from_joint_transform_with_
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_get_anchor_from_joint_transform_with_correction
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(
+fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(
   joint : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -49258,7 +49256,7 @@ pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_is_tracked
 #borrow(joint)
-pub extern "C" fn ar_skeleton_joint_is_tracked(joint : Object) -> Bool = "objc2_ar_skeleton_joint_is_tracked"
+extern "C" fn ar_skeleton_joint_is_tracked(joint : Object) -> Bool = "objc2_ar_skeleton_joint_is_tracked"
 
 ///|
 extern "C" fn objc2_ffi_ar_hand_skeleton_create() -> NullableObject = "objc2_ar_hand_skeleton_create"
@@ -49271,7 +49269,7 @@ extern "C" fn objc2_ffi_ar_hand_skeleton_create() -> NullableObject = "objc2_ar_
 /// - Returns: An instance of `ar_hand_skeleton_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_create
-pub fn ar_hand_skeleton_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_hand_skeleton_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_hand_skeleton_create", b"ar_hand_skeleton_create",
   )
@@ -49302,7 +49300,7 @@ extern "C" fn objc2_ffi_ar_hand_skeleton_is_equal_to_hand_skeleton(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_is_equal_to_hand_skeleton
-pub fn ar_hand_skeleton_is_equal_to_hand_skeleton(
+fn ar_hand_skeleton_is_equal_to_hand_skeleton(
   hand_skeleton : Object?,
   other_hand_skeleton : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -49335,7 +49333,7 @@ extern "C" fn objc2_ffi_ar_hand_skeleton_get_joint_named(
 /// - Returns: An instance of `ar_skeleton_joint_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_get_joint_named
-pub fn ar_hand_skeleton_get_joint_named(
+fn ar_hand_skeleton_get_joint_named(
   hand_skeleton : Object,
   joint_name : ArHandSkeletonJointName,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
@@ -49367,7 +49365,7 @@ extern "C" fn objc2_ffi_ar_hand_skeleton_get_joint_count(
 /// - Returns: The number of joints.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_get_joint_count
-pub fn ar_hand_skeleton_get_joint_count(
+fn ar_hand_skeleton_get_joint_count(
   hand_skeleton : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -49384,7 +49382,7 @@ pub fn ar_hand_skeleton_get_joint_count(
 ///   - joint_enumerator: The enumerator block.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_enumerate_joints
-pub fn ar_hand_skeleton_enumerate_joints(
+fn ar_hand_skeleton_enumerate_joints(
   hand_skeleton : Object,
   joint_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -49403,7 +49401,7 @@ pub fn ar_hand_skeleton_enumerate_joints(
 /// Raw form of `ar_hand_skeleton_enumerate_joints`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(hand_skeleton, joint_enumerator)
-pub extern "C" fn ar_hand_skeleton_enumerate_joints_raw(
+extern "C" fn ar_hand_skeleton_enumerate_joints_raw(
   hand_skeleton : Object,
   joint_enumerator : @Objc2Runtime.Block,
 ) -> Unit = "objc2_ar_hand_skeleton_enumerate_joints"
@@ -49435,7 +49433,7 @@ extern "C" fn objc2_ffi_ar_hand_anchor_create() -> NullableObject = "objc2_ar_ha
 /// - Returns: An instance of `ar_hand_anchor_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_create
-pub fn ar_hand_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_hand_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_hand_anchor_create", b"ar_hand_anchor_create",
   )
@@ -49466,7 +49464,7 @@ extern "C" fn objc2_ffi_ar_hand_anchor_is_equal_to_hand_anchor(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_is_equal_to_hand_anchor
-pub fn ar_hand_anchor_is_equal_to_hand_anchor(
+fn ar_hand_anchor_is_equal_to_hand_anchor(
   anchor : Object?,
   other_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -49496,7 +49494,7 @@ extern "C" fn objc2_ffi_ar_hand_anchor_get_hand_skeleton(
 /// - Returns: The skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_hand_skeleton
-pub fn ar_hand_anchor_get_hand_skeleton(
+fn ar_hand_anchor_get_hand_skeleton(
   hand_anchor : Object,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -49521,7 +49519,7 @@ extern "C" fn objc2_ffi_ar_hand_anchor_get_chirality(
 /// - Returns: The chirality of the hand.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_chirality
-pub fn ar_hand_anchor_get_chirality(
+fn ar_hand_anchor_get_chirality(
   hand_anchor : Object,
 ) -> ArHandChirality raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -49549,7 +49547,7 @@ extern "C" fn objc2_ffi_ar_hand_anchor_get_fidelity(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_fidelity
-pub fn ar_hand_anchor_get_fidelity(
+fn ar_hand_anchor_get_fidelity(
   hand_anchor : Object,
 ) -> ArHandFidelity raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -49572,7 +49570,7 @@ pub fn ar_hand_anchor_get_fidelity(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_identifier
-pub fn ar_hand_anchor_get_identifier(
+fn ar_hand_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -49611,7 +49609,7 @@ extern "C" fn objc2_pack_ar_hand_anchor_get_origin_from_anchor_transform(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_origin_from_anchor_transform
-pub fn ar_hand_anchor_get_origin_from_anchor_transform(
+fn ar_hand_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -49679,7 +49677,7 @@ extern "C" fn objc2_pack_ar_hand_anchor_get_origin_from_anchor_transform_with_co
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction(
   hand_anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -49741,7 +49739,7 @@ pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_timestamp
-pub fn ar_hand_anchor_get_timestamp(
+fn ar_hand_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -49767,7 +49765,7 @@ extern "C" fn objc2_guarded_ar_hand_anchor_get_timestamp(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_is_tracked
-pub fn ar_hand_anchor_is_tracked(
+fn ar_hand_anchor_is_tracked(
   anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -49792,7 +49790,7 @@ extern "C" fn objc2_ffi_ar_hand_tracking_configuration_create() -> NullableObjec
 /// - Returns: An instance of `ar_hand_tracking_configuration_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_tracking_configuration_create
-pub fn ar_hand_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_hand_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_hand_tracking_configuration_create", b"ar_hand_tracking_configuration_create",
   )
@@ -49820,7 +49818,7 @@ extern "C" fn objc2_ffi_ar_hand_tracking_provider_create(
 /// - Returns: An instance of `ar_hand_tracking_provider_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_tracking_provider_create
-pub fn ar_hand_tracking_provider_create(
+fn ar_hand_tracking_provider_create(
   hand_tracking_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -49845,7 +49843,7 @@ pub fn ar_hand_tracking_provider_create(
 /// - Note: Setting this handler will override the function set using `ar_hand_tracking_provider_set_update_handler_f`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_tracking_provider_set_update_handler
-pub fn ar_hand_tracking_provider_set_update_handler(
+fn ar_hand_tracking_provider_set_update_handler(
   hand_tracking_provider : Object,
   hand_anchor_updates_queue : @Dispatch.DispatchQueue?,
   hand_tracking_update_handler : (Object, Object) -> Unit,
@@ -49873,7 +49871,7 @@ extern "C" fn objc2_ffi_ar_hand_tracking_provider_set_update_handler(
 ///|
 /// Raw form of `ar_hand_tracking_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_hand_tracking_provider_set_update_handler_raw(
+fn ar_hand_tracking_provider_set_update_handler_raw(
   hand_tracking_provider : Object,
   hand_anchor_updates_queue : @Dispatch.DispatchQueue?,
   hand_tracking_update_handler : @Objc2Runtime.Block,
@@ -49936,7 +49934,7 @@ pub fn ar_hand_tracking_provider_set_update_handler_f(
 /// - Returns: `true` if the hand tracking provider is supported on this device, `false` otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_tracking_provider_is_supported
-pub extern "C" fn ar_hand_tracking_provider_is_supported() -> Bool = "objc2_ar_hand_tracking_provider_is_supported"
+extern "C" fn ar_hand_tracking_provider_is_supported() -> Bool = "objc2_ar_hand_tracking_provider_is_supported"
 
 ///|
 /// Fill the given `ar_hand_anchor_t` instances with the latest hand tracking data. Subsequent calls will continue returning the latest hand tracking
@@ -49955,7 +49953,7 @@ pub extern "C" fn ar_hand_tracking_provider_is_supported() -> Bool = "objc2_ar_h
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_tracking_provider_get_latest_anchors
 #borrow(hand_tracking_provider, hand_anchor_left, hand_anchor_right)
-pub extern "C" fn ar_hand_tracking_provider_get_latest_anchors(
+extern "C" fn ar_hand_tracking_provider_get_latest_anchors(
   hand_tracking_provider : Object,
   hand_anchor_left : Object,
   hand_anchor_right : Object,
@@ -49999,7 +49997,7 @@ extern "C" fn objc2_ffi_ar_hand_tracking_provider_query_anchors_at_timestamp(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_tracking_provider_query_anchors_at_timestamp
-pub fn ar_hand_tracking_provider_query_anchors_at_timestamp(
+fn ar_hand_tracking_provider_query_anchors_at_timestamp(
   hand_tracking_provider : Object,
   timestamp : Double,
   hand_anchor_left : Object,
@@ -50028,7 +50026,7 @@ extern "C" fn objc2_ffi_ar_hand_tracking_provider_get_required_authorization_typ
 /// - Returns: The required authorization type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_tracking_provider_get_required_authorization_type
-pub fn ar_hand_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_hand_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_hand_tracking_provider_get_required_authorization_type", b"ar_hand_tracking_provider_get_required_authorization_type",
   )
@@ -50057,7 +50055,7 @@ extern "C" fn objc2_ffi_ar_identifiers_is_equal_to_identifiers(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_identifiers_is_equal_to_identifiers
-pub fn ar_identifiers_is_equal_to_identifiers(
+fn ar_identifiers_is_equal_to_identifiers(
   identifiers : Object?,
   other_identifiers : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -50087,7 +50085,7 @@ extern "C" fn objc2_ffi_ar_identifiers_get_count(identifiers : Object) -> Int64 
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_identifiers_get_count
-pub fn ar_identifiers_get_count(
+fn ar_identifiers_get_count(
   identifiers : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -50107,7 +50105,7 @@ pub fn ar_identifiers_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_identifiers_enumerate_identifiers
-pub fn ar_identifiers_enumerate_identifiers(
+fn ar_identifiers_enumerate_identifiers(
   identifiers : Object,
   identifiers_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -50183,7 +50181,7 @@ extern "C" fn objc2_ffi_ar_image_anchor_is_equal_to_image_anchor(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchor_is_equal_to_image_anchor
-pub fn ar_image_anchor_is_equal_to_image_anchor(
+fn ar_image_anchor_is_equal_to_image_anchor(
   anchor : Object?,
   other_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -50208,7 +50206,7 @@ pub fn ar_image_anchor_is_equal_to_image_anchor(
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchor_get_estimated_scale_factor
 #borrow(image_anchor)
-pub extern "C" fn ar_image_anchor_get_estimated_scale_factor(
+extern "C" fn ar_image_anchor_get_estimated_scale_factor(
   image_anchor : Object,
 ) -> Double = "objc2_ar_image_anchor_get_estimated_scale_factor"
 
@@ -50228,7 +50226,7 @@ extern "C" fn objc2_ffi_ar_image_anchor_get_reference_image(
 /// - Returns: An instance of `ar_reference_image_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchor_get_reference_image
-pub fn ar_image_anchor_get_reference_image(
+fn ar_image_anchor_get_reference_image(
   image_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -50252,7 +50250,7 @@ pub fn ar_image_anchor_get_reference_image(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchor_get_identifier
-pub fn ar_image_anchor_get_identifier(
+fn ar_image_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -50288,7 +50286,7 @@ extern "C" fn objc2_pack_ar_image_anchor_get_origin_from_anchor_transform(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchor_get_origin_from_anchor_transform
-pub fn ar_image_anchor_get_origin_from_anchor_transform(
+fn ar_image_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -50356,7 +50354,7 @@ extern "C" fn objc2_pack_ar_image_anchor_get_origin_from_anchor_transform_with_c
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_image_anchor_get_origin_from_anchor_transform_with_correction(
   image_anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -50418,7 +50416,7 @@ pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchor_get_timestamp
-pub fn ar_image_anchor_get_timestamp(
+fn ar_image_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -50446,7 +50444,7 @@ extern "C" fn objc2_guarded_ar_image_anchor_get_timestamp(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchor_is_tracked
-pub fn ar_image_anchor_is_tracked(
+fn ar_image_anchor_is_tracked(
   anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -50474,7 +50472,7 @@ extern "C" fn objc2_ffi_ar_image_anchors_get_count(
 /// - Returns: The number of image anchors in the collection.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchors_get_count
-pub fn ar_image_anchors_get_count(
+fn ar_image_anchors_get_count(
   image_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -50491,7 +50489,7 @@ pub fn ar_image_anchors_get_count(
 ///   - image_anchors_enumerator: The enumerator handler.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchors_enumerate_anchors
-pub fn ar_image_anchors_enumerate_anchors(
+fn ar_image_anchors_enumerate_anchors(
   image_anchors : Object,
   image_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -50510,7 +50508,7 @@ pub fn ar_image_anchors_enumerate_anchors(
 /// Raw form of `ar_image_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(image_anchors, image_anchors_enumerator)
-pub extern "C" fn ar_image_anchors_enumerate_anchors_raw(
+extern "C" fn ar_image_anchors_enumerate_anchors_raw(
   image_anchors : Object,
   image_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit = "objc2_ar_image_anchors_enumerate_anchors"
@@ -50552,7 +50550,7 @@ extern "C" fn objc2_ffi_ar_reference_image_create_from_pixel_buffer(
 /// - Returns: An instance of `ar_reference_image_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_create_from_pixel_buffer
-pub fn ar_reference_image_create_from_pixel_buffer(
+fn ar_reference_image_create_from_pixel_buffer(
   pixel_buffer : @CoreVideo.CVPixelBuffer,
   orientation : @ImageIO.CGImagePropertyOrientation,
   physical_width : Double,
@@ -50593,7 +50591,7 @@ extern "C" fn objc2_ffi_ar_reference_image_create_from_cgimage(
 /// - Returns: An instance of `ar_reference_image_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_create_from_cgimage
-pub fn ar_reference_image_create_from_cgimage(
+fn ar_reference_image_create_from_cgimage(
   image : @CoreGraphics.CGImage,
   orientation : @ImageIO.CGImagePropertyOrientation,
   physical_width : Double,
@@ -50632,7 +50630,7 @@ extern "C" fn objc2_ffi_ar_reference_image_is_equal_to_reference_image(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_is_equal_to_reference_image
-pub fn ar_reference_image_is_equal_to_reference_image(
+fn ar_reference_image_is_equal_to_reference_image(
   reference_image : Object?,
   other_reference_image : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -50657,7 +50655,7 @@ pub fn ar_reference_image_is_equal_to_reference_image(
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_set_name
 #borrow(reference_image, name)
-pub extern "C" fn ar_reference_image_set_name(
+extern "C" fn ar_reference_image_set_name(
   reference_image : Object,
   name : Bytes,
 ) -> Unit = "objc2_ar_reference_image_set_name"
@@ -50673,9 +50671,7 @@ pub extern "C" fn ar_reference_image_set_name(
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_get_name
 #borrow(reference_image)
-pub extern "C" fn ar_reference_image_get_name(
-  reference_image : Object,
-) -> Bytes = "objc2_ar_reference_image_get_name"
+extern "C" fn ar_reference_image_get_name(reference_image : Object) -> Bytes = "objc2_ar_reference_image_get_name"
 
 ///|
 /// Get a reference image's resource group name.
@@ -50690,7 +50686,7 @@ pub extern "C" fn ar_reference_image_get_name(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_get_resource_group_name
-pub fn ar_reference_image_get_resource_group_name(
+fn ar_reference_image_get_resource_group_name(
   reference_image : Object,
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -50717,7 +50713,7 @@ extern "C" fn objc2_guarded_ar_reference_image_get_resource_group_name(
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_get_physical_width
 #borrow(reference_image)
-pub extern "C" fn ar_reference_image_get_physical_width(
+extern "C" fn ar_reference_image_get_physical_width(
   reference_image : Object,
 ) -> Double = "objc2_ar_reference_image_get_physical_width"
 
@@ -50730,7 +50726,7 @@ pub extern "C" fn ar_reference_image_get_physical_width(
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_get_physical_height
 #borrow(reference_image)
-pub extern "C" fn ar_reference_image_get_physical_height(
+extern "C" fn ar_reference_image_get_physical_height(
   reference_image : Object,
 ) -> Double = "objc2_ar_reference_image_get_physical_height"
 
@@ -50745,7 +50741,7 @@ extern "C" fn objc2_ffi_ar_reference_images_create() -> NullableObject = "objc2_
 /// - Returns: An instance of `ar_reference_images_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_images_create
-pub fn ar_reference_images_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_reference_images_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_reference_images_create", b"ar_reference_images_create",
   )
@@ -50776,7 +50772,7 @@ extern "C" fn objc2_ffi_ar_reference_images_load_reference_images_in_group(
 /// - Returns: An instance of `ar_reference_images_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_images_load_reference_images_in_group
-pub fn ar_reference_images_load_reference_images_in_group(
+fn ar_reference_images_load_reference_images_in_group(
   group_name : String,
   bundle : @CoreFoundation.CFBundle?,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
@@ -50809,7 +50805,7 @@ pub fn ar_reference_images_load_reference_images_in_group(
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_images_add_image
 #borrow(reference_images, image_to_add)
-pub extern "C" fn ar_reference_images_add_image(
+extern "C" fn ar_reference_images_add_image(
   reference_images : Object,
   image_to_add : Object,
 ) -> Unit = "objc2_ar_reference_images_add_image"
@@ -50825,7 +50821,7 @@ pub extern "C" fn ar_reference_images_add_image(
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_images_add_images
 #borrow(reference_images, images_to_add)
-pub extern "C" fn ar_reference_images_add_images(
+extern "C" fn ar_reference_images_add_images(
   reference_images : Object,
   images_to_add : Object,
 ) -> Unit = "objc2_ar_reference_images_add_images"
@@ -50844,7 +50840,7 @@ extern "C" fn objc2_ffi_ar_reference_images_get_count(
 /// - Returns: The number of reference images in the collection.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_images_get_count
-pub fn ar_reference_images_get_count(
+fn ar_reference_images_get_count(
   reference_images : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -50861,7 +50857,7 @@ pub fn ar_reference_images_get_count(
 ///   - reference_images_enumerator: The enumerator handler.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_images_enumerate_images
-pub fn ar_reference_images_enumerate_images(
+fn ar_reference_images_enumerate_images(
   reference_images : Object,
   reference_images_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -50880,7 +50876,7 @@ pub fn ar_reference_images_enumerate_images(
 /// Raw form of `ar_reference_images_enumerate_images`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(reference_images, reference_images_enumerator)
-pub extern "C" fn ar_reference_images_enumerate_images_raw(
+extern "C" fn ar_reference_images_enumerate_images_raw(
   reference_images : Object,
   reference_images_enumerator : @Objc2Runtime.Block,
 ) -> Unit = "objc2_ar_reference_images_enumerate_images"
@@ -50912,7 +50908,7 @@ extern "C" fn objc2_ffi_ar_image_tracking_configuration_create() -> NullableObje
 /// - Returns: An instance of `ar_image_tracking_configuration_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_tracking_configuration_create
-pub fn ar_image_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_image_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_image_tracking_configuration_create", b"ar_image_tracking_configuration_create",
   )
@@ -50935,7 +50931,7 @@ pub fn ar_image_tracking_configuration_create() -> @Foundation.NSObject raise @O
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_tracking_configuration_add_reference_images
 #borrow(image_tracking_configuration, reference_images)
-pub extern "C" fn ar_image_tracking_configuration_add_reference_images(
+extern "C" fn ar_image_tracking_configuration_add_reference_images(
   image_tracking_configuration : Object,
   reference_images : Object,
 ) -> Unit = "objc2_ar_image_tracking_configuration_add_reference_images"
@@ -50956,7 +50952,7 @@ extern "C" fn objc2_ffi_ar_image_tracking_provider_create(
 /// - Returns: An instance of `ar_image_tracking_provider_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_tracking_provider_create
-pub fn ar_image_tracking_provider_create(
+fn ar_image_tracking_provider_create(
   image_tracking_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -50981,7 +50977,7 @@ pub fn ar_image_tracking_provider_create(
 /// - Note: Setting this handler will override the function set using `ar_image_tracking_provider_set_update_handler_f`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_tracking_provider_set_update_handler
-pub fn ar_image_tracking_provider_set_update_handler(
+fn ar_image_tracking_provider_set_update_handler(
   image_tracking_provider : Object,
   image_tracking_updates_queue : @Dispatch.DispatchQueue?,
   image_tracking_update_handler : (Object, Object, Object) -> Unit,
@@ -51013,7 +51009,7 @@ extern "C" fn objc2_ffi_ar_image_tracking_provider_set_update_handler(
 ///|
 /// Raw form of `ar_image_tracking_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_image_tracking_provider_set_update_handler_raw(
+fn ar_image_tracking_provider_set_update_handler_raw(
   image_tracking_provider : Object,
   image_tracking_updates_queue : @Dispatch.DispatchQueue?,
   image_tracking_update_handler : @Objc2Runtime.Block,
@@ -51087,7 +51083,7 @@ extern "C" fn objc2_ffi_ar_image_tracking_provider_copy_all_image_anchors(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_tracking_provider_copy_all_image_anchors
-pub fn ar_image_tracking_provider_copy_all_image_anchors(
+fn ar_image_tracking_provider_copy_all_image_anchors(
   image_tracking_provider : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51112,7 +51108,7 @@ pub fn ar_image_tracking_provider_copy_all_image_anchors(
 /// - Returns: `true` if the image tracking provider is supported on this device, `false` otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_tracking_provider_is_supported
-pub extern "C" fn ar_image_tracking_provider_is_supported() -> Bool = "objc2_ar_image_tracking_provider_is_supported"
+extern "C" fn ar_image_tracking_provider_is_supported() -> Bool = "objc2_ar_image_tracking_provider_is_supported"
 
 ///|
 extern "C" fn objc2_ffi_ar_image_tracking_provider_get_required_authorization_type() -> Int64 = "objc2_ar_image_tracking_provider_get_required_authorization_type"
@@ -51123,7 +51119,7 @@ extern "C" fn objc2_ffi_ar_image_tracking_provider_get_required_authorization_ty
 /// - Returns: The required authorization type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_tracking_provider_get_required_authorization_type
-pub fn ar_image_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_image_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_image_tracking_provider_get_required_authorization_type", b"ar_image_tracking_provider_get_required_authorization_type",
   )
@@ -51152,7 +51148,7 @@ extern "C" fn objc2_ffi_ar_object_axis_aligned_bounding_box_is_equal_to_bounding
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box
-pub fn ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box(
+fn ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box(
   bounding_box : Object?,
   other_bounding_box : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -51185,7 +51181,7 @@ extern "C" fn objc2_pack_ar_object_axis_aligned_bounding_box_get_min(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_axis_aligned_bounding_box_get_min
-pub fn ar_object_axis_aligned_bounding_box_get_min(
+fn ar_object_axis_aligned_bounding_box_get_min(
   bounding_box : Object,
 ) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51216,7 +51212,7 @@ extern "C" fn objc2_pack_ar_object_axis_aligned_bounding_box_get_max(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_axis_aligned_bounding_box_get_max
-pub fn ar_object_axis_aligned_bounding_box_get_max(
+fn ar_object_axis_aligned_bounding_box_get_max(
   bounding_box : Object,
 ) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51247,7 +51243,7 @@ extern "C" fn objc2_pack_ar_object_axis_aligned_bounding_box_get_center(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_axis_aligned_bounding_box_get_center
-pub fn ar_object_axis_aligned_bounding_box_get_center(
+fn ar_object_axis_aligned_bounding_box_get_center(
   bounding_box : Object,
 ) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51278,7 +51274,7 @@ extern "C" fn objc2_pack_ar_object_axis_aligned_bounding_box_get_extent(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_axis_aligned_bounding_box_get_extent
-pub fn ar_object_axis_aligned_bounding_box_get_extent(
+fn ar_object_axis_aligned_bounding_box_get_extent(
   bounding_box : Object,
 ) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51312,7 +51308,7 @@ extern "C" fn objc2_ffi_ar_object_anchor_is_equal_to_object_anchor(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchor_is_equal_to_object_anchor
-pub fn ar_object_anchor_is_equal_to_object_anchor(
+fn ar_object_anchor_is_equal_to_object_anchor(
   object_anchor : Object?,
   other_object_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -51344,7 +51340,7 @@ extern "C" fn objc2_ffi_ar_object_anchor_get_bounding_box(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchor_get_bounding_box
-pub fn ar_object_anchor_get_bounding_box(
+fn ar_object_anchor_get_bounding_box(
   object_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51377,7 +51373,7 @@ extern "C" fn objc2_ffi_ar_object_anchor_get_reference_object(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchor_get_reference_object
-pub fn ar_object_anchor_get_reference_object(
+fn ar_object_anchor_get_reference_object(
   object_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51410,7 +51406,7 @@ extern "C" fn objc2_ffi_ar_object_anchors_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchors_get_count
-pub fn ar_object_anchors_get_count(
+fn ar_object_anchors_get_count(
   object_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51430,7 +51426,7 @@ pub fn ar_object_anchors_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchor_get_identifier
-pub fn ar_object_anchor_get_identifier(
+fn ar_object_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -51466,7 +51462,7 @@ extern "C" fn objc2_pack_ar_object_anchor_get_origin_from_anchor_transform(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchor_get_origin_from_anchor_transform
-pub fn ar_object_anchor_get_origin_from_anchor_transform(
+fn ar_object_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -51534,7 +51530,7 @@ extern "C" fn objc2_pack_ar_object_anchor_get_origin_from_anchor_transform_with_
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_object_anchor_get_origin_from_anchor_transform_with_correction(
   object_anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -51596,7 +51592,7 @@ pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchor_get_timestamp
-pub fn ar_object_anchor_get_timestamp(
+fn ar_object_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51624,7 +51620,7 @@ extern "C" fn objc2_guarded_ar_object_anchor_get_timestamp(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchor_is_tracked
-pub fn ar_object_anchor_is_tracked(
+fn ar_object_anchor_is_tracked(
   anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51650,7 +51646,7 @@ extern "C" fn objc2_guarded_ar_object_anchor_is_tracked(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchors_enumerate_anchors
-pub fn ar_object_anchors_enumerate_anchors(
+fn ar_object_anchors_enumerate_anchors(
   object_anchors : Object,
   object_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -51671,7 +51667,7 @@ pub fn ar_object_anchors_enumerate_anchors(
 ///|
 /// Raw form of `ar_object_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_object_anchors_enumerate_anchors_raw(
+fn ar_object_anchors_enumerate_anchors_raw(
   object_anchors : Object,
   object_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -51747,7 +51743,7 @@ extern "C" fn objc2_ffi_ar_reference_object_is_equal_to_reference_object(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_is_equal_to_reference_object
-pub fn ar_reference_object_is_equal_to_reference_object(
+fn ar_reference_object_is_equal_to_reference_object(
   reference_object : Object?,
   other_reference_object : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -51773,7 +51769,7 @@ pub fn ar_reference_object_is_equal_to_reference_object(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_get_identifier
-pub fn ar_reference_object_get_identifier(
+fn ar_reference_object_get_identifier(
   reference_object : Object,
   out_uuid : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -51810,7 +51806,7 @@ extern "C" fn objc2_ffi_ar_reference_object_get_input_file_path(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_get_input_file_path
-pub fn ar_reference_object_get_input_file_path(
+fn ar_reference_object_get_input_file_path(
   reference_object : Object,
 ) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51846,7 +51842,7 @@ extern "C" fn objc2_ffi_ar_reference_object_get_usdz_file_path(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_get_usdz_file_path
-pub fn ar_reference_object_get_usdz_file_path(
+fn ar_reference_object_get_usdz_file_path(
   reference_object : Object,
 ) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51877,7 +51873,7 @@ pub fn ar_reference_object_get_usdz_file_path(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_get_name
-pub fn ar_reference_object_get_name(
+fn ar_reference_object_get_name(
   reference_object : Object,
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -51907,7 +51903,7 @@ extern "C" fn objc2_ffi_ar_reference_object_configuration_create() -> NullableOb
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_configuration_create
-pub fn ar_reference_object_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_reference_object_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_reference_object_configuration_create", b"ar_reference_object_configuration_create",
   )
@@ -51941,7 +51937,7 @@ extern "C" fn objc2_ffi_ar_reference_object_configuration_is_equal_to_reference_
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_configuration_is_equal_to_reference_object_configuration
-pub fn ar_reference_object_configuration_is_equal_to_reference_object_configuration(
+fn ar_reference_object_configuration_is_equal_to_reference_object_configuration(
   reference_object_configuration : Object?,
   other_reference_object_configuration : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -51969,7 +51965,7 @@ pub fn ar_reference_object_configuration_is_equal_to_reference_object_configurat
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_configuration_enable_high_frame_rate_tracking
-pub fn ar_reference_object_configuration_enable_high_frame_rate_tracking(
+fn ar_reference_object_configuration_enable_high_frame_rate_tracking(
   reference_object_configuration : Object,
   high_frame_rate_tracking_enabled : Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52002,7 +51998,7 @@ extern "C" fn objc2_guarded_ar_reference_object_configuration_enable_high_frame_
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_configuration_is_high_frame_rate_tracking_enabled
-pub fn ar_reference_object_configuration_is_high_frame_rate_tracking_enabled(
+fn ar_reference_object_configuration_is_high_frame_rate_tracking_enabled(
   reference_object_configuration : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -52033,7 +52029,7 @@ extern "C" fn objc2_guarded_ar_reference_object_configuration_is_high_frame_rate
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_load_from_url
-pub fn ar_reference_object_load_from_url(
+fn ar_reference_object_load_from_url(
   url : @CoreFoundation.CFURL,
   completion_handler : (@CoreFoundation.CFURL, Bool, Object?, Object?) -> Unit,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52052,7 +52048,7 @@ pub fn ar_reference_object_load_from_url(
 ///|
 /// Raw form of `ar_reference_object_load_from_url`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_reference_object_load_from_url_raw(
+fn ar_reference_object_load_from_url_raw(
   url : @CoreFoundation.CFURL,
   completion_handler : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52083,7 +52079,7 @@ extern "C" fn objc2_guarded_ar_reference_object_load_from_url_raw(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_load_from_url_with_configuration
-pub fn ar_reference_object_load_from_url_with_configuration(
+fn ar_reference_object_load_from_url_with_configuration(
   url : @CoreFoundation.CFURL,
   configuration : Object,
   completion_handler : (@CoreFoundation.CFURL, Bool, Object?, Object?) -> Unit,
@@ -52104,7 +52100,7 @@ pub fn ar_reference_object_load_from_url_with_configuration(
 ///|
 /// Raw form of `ar_reference_object_load_from_url_with_configuration`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_reference_object_load_from_url_with_configuration_raw(
+fn ar_reference_object_load_from_url_with_configuration_raw(
   url : @CoreFoundation.CFURL,
   configuration : Object,
   completion_handler : @Objc2Runtime.Block,
@@ -52214,7 +52210,7 @@ extern "C" fn objc2_guarded_ar_reference_object_load_from_url_with_configuration
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_load_with_name
-pub fn ar_reference_object_load_with_name(
+fn ar_reference_object_load_with_name(
   name : String,
   bundle : @CoreFoundation.CFBundle?,
   completion_handler : (Bytes, @CoreFoundation.CFBundle, Bool, Object?, Object?) -> Unit,
@@ -52243,7 +52239,7 @@ extern "C" fn objc2_ffi_ar_reference_object_load_with_name(
 ///|
 /// Raw form of `ar_reference_object_load_with_name`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_reference_object_load_with_name_raw(
+fn ar_reference_object_load_with_name_raw(
   name : String,
   bundle : @CoreFoundation.CFBundle?,
   completion_handler : @Objc2Runtime.Block,
@@ -52277,7 +52273,7 @@ pub fn ar_reference_object_load_with_name_raw(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_load_with_name_and_configuration
-pub fn ar_reference_object_load_with_name_and_configuration(
+fn ar_reference_object_load_with_name_and_configuration(
   name : String,
   bundle : @CoreFoundation.CFBundle?,
   configuration : Object,
@@ -52309,7 +52305,7 @@ extern "C" fn objc2_ffi_ar_reference_object_load_with_name_and_configuration(
 ///|
 /// Raw form of `ar_reference_object_load_with_name_and_configuration`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_reference_object_load_with_name_and_configuration_raw(
+fn ar_reference_object_load_with_name_and_configuration_raw(
   name : String,
   bundle : @CoreFoundation.CFBundle?,
   configuration : Object,
@@ -52442,7 +52438,7 @@ extern "C" fn objc2_ffi_ar_reference_objects_create() -> NullableObject = "objc2
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_objects_create
-pub fn ar_reference_objects_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_reference_objects_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_reference_objects_create", b"ar_reference_objects_create",
   )
@@ -52467,7 +52463,7 @@ pub fn ar_reference_objects_create() -> @Foundation.NSObject raise @Objc2Runtime
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_objects_add_object
-pub fn ar_reference_objects_add_object(
+fn ar_reference_objects_add_object(
   reference_objects : Object,
   object_to_add : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52501,7 +52497,7 @@ extern "C" fn objc2_guarded_ar_reference_objects_add_object(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_objects_add_objects
-pub fn ar_reference_objects_add_objects(
+fn ar_reference_objects_add_objects(
   reference_objects : Object,
   objects_to_add : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52539,7 +52535,7 @@ extern "C" fn objc2_ffi_ar_reference_objects_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_objects_get_count
-pub fn ar_reference_objects_get_count(
+fn ar_reference_objects_get_count(
   reference_objects : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -52561,7 +52557,7 @@ pub fn ar_reference_objects_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_objects_enumerate_objects
-pub fn ar_reference_objects_enumerate_objects(
+fn ar_reference_objects_enumerate_objects(
   reference_objects : Object,
   reference_objects_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52582,7 +52578,7 @@ pub fn ar_reference_objects_enumerate_objects(
 ///|
 /// Raw form of `ar_reference_objects_enumerate_objects`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_reference_objects_enumerate_objects_raw(
+fn ar_reference_objects_enumerate_objects_raw(
   reference_objects : Object,
   reference_objects_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52658,7 +52654,7 @@ extern "C" fn objc2_ffi_ar_object_tracking_configuration_create() -> NullableObj
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_create
-pub fn ar_object_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_object_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_object_tracking_configuration_create", b"ar_object_tracking_configuration_create",
   )
@@ -52683,7 +52679,7 @@ pub fn ar_object_tracking_configuration_create() -> @Foundation.NSObject raise @
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_add_reference_objects
-pub fn ar_object_tracking_configuration_add_reference_objects(
+fn ar_object_tracking_configuration_add_reference_objects(
   object_tracking_configuration : Object,
   reference_objects : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52720,7 +52716,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_add_reference_objec
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_set_maximum_trackable_instances
-pub fn ar_object_tracking_configuration_set_maximum_trackable_instances(
+fn ar_object_tracking_configuration_set_maximum_trackable_instances(
   object_tracking_configuration : Object,
   maximum_trackable_instances : Int32,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52753,7 +52749,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_set_maximum_trackab
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_get_maximum_trackable_instances
-pub fn ar_object_tracking_configuration_get_maximum_trackable_instances(
+fn ar_object_tracking_configuration_get_maximum_trackable_instances(
   object_tracking_configuration : Object,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -52788,7 +52784,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_get_maximum_trackab
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_set_maximum_instances_per_reference_object
-pub fn ar_object_tracking_configuration_set_maximum_instances_per_reference_object(
+fn ar_object_tracking_configuration_set_maximum_instances_per_reference_object(
   object_tracking_configuration : Object,
   maximum_instances_per_reference_object : Int32,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52822,7 +52818,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_set_maximum_instanc
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_get_maximum_instances_per_reference_object
-pub fn ar_object_tracking_configuration_get_maximum_instances_per_reference_object(
+fn ar_object_tracking_configuration_get_maximum_instances_per_reference_object(
   object_tracking_configuration : Object,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -52858,7 +52854,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_get_maximum_instanc
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_set_detection_rate
-pub fn ar_object_tracking_configuration_set_detection_rate(
+fn ar_object_tracking_configuration_set_detection_rate(
   object_tracking_configuration : Object,
   detection_rate : Double,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52890,7 +52886,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_set_detection_rate(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_get_detection_rate
-pub fn ar_object_tracking_configuration_get_detection_rate(
+fn ar_object_tracking_configuration_get_detection_rate(
   object_tracking_configuration : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -52926,7 +52922,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_get_detection_rate(
 /// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ar_reference_object_configuration_enable_high_frame_rate_tracking.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_set_stationary_object_tracking_rate
-pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate(
+fn ar_object_tracking_configuration_set_stationary_object_tracking_rate(
   object_tracking_configuration : Object,
   stationary_object_tracking_rate : Double,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52961,7 +52957,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_set_stationary_obje
 /// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_get_stationary_object_tracking_rate
-pub fn ar_object_tracking_configuration_get_stationary_object_tracking_rate(
+fn ar_object_tracking_configuration_get_stationary_object_tracking_rate(
   object_tracking_configuration : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -52998,7 +52994,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_get_stationary_obje
 /// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ar_reference_object_configuration_enable_high_frame_rate_tracking.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_set_moving_object_tracking_rate
-pub fn ar_object_tracking_configuration_set_moving_object_tracking_rate(
+fn ar_object_tracking_configuration_set_moving_object_tracking_rate(
   object_tracking_configuration : Object,
   moving_object_tracking_rate : Double,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -53033,7 +53029,7 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_set_moving_object_t
 /// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_get_moving_object_tracking_rate
-pub fn ar_object_tracking_configuration_get_moving_object_tracking_rate(
+fn ar_object_tracking_configuration_get_moving_object_tracking_rate(
   object_tracking_configuration : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53072,7 +53068,7 @@ extern "C" fn objc2_ffi_ar_object_tracking_provider_create(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_provider_create
-pub fn ar_object_tracking_provider_create(
+fn ar_object_tracking_provider_create(
   object_tracking_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53104,7 +53100,7 @@ pub fn ar_object_tracking_provider_create(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_provider_set_update_handler
-pub fn ar_object_tracking_provider_set_update_handler(
+fn ar_object_tracking_provider_set_update_handler(
   object_tracking_provider : Object,
   object_tracking_updates_queue : @Dispatch.DispatchQueue?,
   object_tracking_update_handler : (Object, Object, Object) -> Unit,
@@ -53139,7 +53135,7 @@ extern "C" fn objc2_ffi_ar_object_tracking_provider_set_update_handler(
 ///|
 /// Raw form of `ar_object_tracking_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_object_tracking_provider_set_update_handler_raw(
+fn ar_object_tracking_provider_set_update_handler_raw(
   object_tracking_provider : Object,
   object_tracking_updates_queue : @Dispatch.DispatchQueue?,
   object_tracking_update_handler : @Objc2Runtime.Block,
@@ -53221,7 +53217,7 @@ extern "C" fn objc2_ffi_ar_object_tracking_provider_copy_all_object_anchors(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_provider_copy_all_object_anchors
-pub fn ar_object_tracking_provider_copy_all_object_anchors(
+fn ar_object_tracking_provider_copy_all_object_anchors(
   object_tracking_provider : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53248,7 +53244,7 @@ pub fn ar_object_tracking_provider_copy_all_object_anchors(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_provider_is_supported
-pub fn ar_object_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_object_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_object_tracking_provider_is_supported", b"ar_object_tracking_provider_is_supported",
   )
@@ -53272,7 +53268,7 @@ extern "C" fn objc2_ffi_ar_object_tracking_provider_get_required_authorization_t
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_provider_get_required_authorization_type
-pub fn ar_object_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_object_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_object_tracking_provider_get_required_authorization_type", b"ar_object_tracking_provider_get_required_authorization_type",
   )
@@ -53305,7 +53301,7 @@ extern "C" fn objc2_ffi_ar_geometry_element_is_equal_to_geometry_element(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_element_is_equal_to_geometry_element
-pub fn ar_geometry_element_is_equal_to_geometry_element(
+fn ar_geometry_element_is_equal_to_geometry_element(
   geometry_element : Object?,
   other_geometry_element : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -53335,7 +53331,7 @@ extern "C" fn objc2_ffi_ar_geometry_element_get_buffer(
 /// - Returns: A Metal buffer.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_element_get_buffer
-pub fn ar_geometry_element_get_buffer(
+fn ar_geometry_element_get_buffer(
   geometry_element : Object,
 ) -> @Metal.MTLBuffer raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53363,7 +53359,7 @@ extern "C" fn objc2_ffi_ar_geometry_element_get_count(
 /// - Returns: The number of primitives in the geometry element.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_element_get_count
-pub fn ar_geometry_element_get_count(
+fn ar_geometry_element_get_count(
   geometry_element : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53386,7 +53382,7 @@ extern "C" fn objc2_ffi_ar_geometry_element_get_bytes_per_index(
 /// - Returns: The bytes per index value.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_element_get_bytes_per_index
-pub fn ar_geometry_element_get_bytes_per_index(
+fn ar_geometry_element_get_bytes_per_index(
   geometry_element : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53411,7 +53407,7 @@ extern "C" fn objc2_ffi_ar_geometry_element_get_index_count_per_primitive(
 /// - Returns: The number of indices for each of the geometry element's primitives.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_element_get_index_count_per_primitive
-pub fn ar_geometry_element_get_index_count_per_primitive(
+fn ar_geometry_element_get_index_count_per_primitive(
   geometry_element : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53434,7 +53430,7 @@ extern "C" fn objc2_ffi_ar_geometry_element_get_primitive_type(
 /// - Returns: The geometry element's primitive type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_element_get_primitive_type
-pub fn ar_geometry_element_get_primitive_type(
+fn ar_geometry_element_get_primitive_type(
   geometry_element : Object,
 ) -> ArGeometryPrimitiveType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53465,7 +53461,7 @@ extern "C" fn objc2_ffi_ar_geometry_source_is_equal_to_geometry_source(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_source_is_equal_to_geometry_source
-pub fn ar_geometry_source_is_equal_to_geometry_source(
+fn ar_geometry_source_is_equal_to_geometry_source(
   geometry_source : Object?,
   other_geometry_source : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -53495,7 +53491,7 @@ extern "C" fn objc2_ffi_ar_geometry_source_get_buffer(
 /// - Returns: A Metal buffer containing per-vector data.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_source_get_buffer
-pub fn ar_geometry_source_get_buffer(
+fn ar_geometry_source_get_buffer(
   geometry_source : Object,
 ) -> @Metal.MTLBuffer raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53523,7 +53519,7 @@ extern "C" fn objc2_ffi_ar_geometry_source_get_count(
 /// - Returns: The number of vectors in the geometry source.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_source_get_count
-pub fn ar_geometry_source_get_count(
+fn ar_geometry_source_get_count(
   geometry_source : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53546,7 +53542,7 @@ extern "C" fn objc2_ffi_ar_geometry_source_get_format(
 /// - Returns: The format of the vertex data.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_source_get_format
-pub fn ar_geometry_source_get_format(
+fn ar_geometry_source_get_format(
   geometry_source : Object,
 ) -> @Metal.MTLVertexFormat raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53572,7 +53568,7 @@ extern "C" fn objc2_ffi_ar_geometry_source_get_components_per_vector(
 /// - Returns: The number of scalar components in each vector of the geometry source.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_source_get_components_per_vector
-pub fn ar_geometry_source_get_components_per_vector(
+fn ar_geometry_source_get_components_per_vector(
   geometry_source : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53595,7 +53591,7 @@ extern "C" fn objc2_ffi_ar_geometry_source_get_offset(
 /// - Returns: The offset in bytes.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_source_get_offset
-pub fn ar_geometry_source_get_offset(
+fn ar_geometry_source_get_offset(
   geometry_source : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53618,7 +53614,7 @@ extern "C" fn objc2_ffi_ar_geometry_source_get_stride(
 /// - Returns: The stride between vectors, in bytes.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_source_get_stride
-pub fn ar_geometry_source_get_stride(
+fn ar_geometry_source_get_stride(
   geometry_source : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53646,7 +53642,7 @@ extern "C" fn objc2_ffi_ar_mesh_geometry_is_equal_to_mesh_geometry(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_geometry_is_equal_to_mesh_geometry
-pub fn ar_mesh_geometry_is_equal_to_mesh_geometry(
+fn ar_mesh_geometry_is_equal_to_mesh_geometry(
   mesh_geometry : Object?,
   other_mesh_geometry : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -53676,7 +53672,7 @@ extern "C" fn objc2_ffi_ar_mesh_geometry_get_vertices(
 /// - Returns: An instance of `ar_geometry_source_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_geometry_get_vertices
-pub fn ar_mesh_geometry_get_vertices(
+fn ar_mesh_geometry_get_vertices(
   mesh_geometry : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53704,7 +53700,7 @@ extern "C" fn objc2_ffi_ar_mesh_geometry_get_normals(
 /// - Returns: An instance of `ar_geometry_source_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_geometry_get_normals
-pub fn ar_mesh_geometry_get_normals(
+fn ar_mesh_geometry_get_normals(
   mesh_geometry : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53732,7 +53728,7 @@ extern "C" fn objc2_ffi_ar_mesh_geometry_get_faces(
 /// - Returns: An instance of `ar_geometry_element_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_geometry_get_faces
-pub fn ar_mesh_geometry_get_faces(
+fn ar_mesh_geometry_get_faces(
   mesh_geometry : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53760,7 +53756,7 @@ extern "C" fn objc2_ffi_ar_mesh_geometry_get_classification(
 /// - Returns: An instance of `ar_geometry_source_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_geometry_get_classification
-pub fn ar_mesh_geometry_get_classification(
+fn ar_mesh_geometry_get_classification(
   mesh_geometry : Object,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53787,7 +53783,7 @@ extern "C" fn objc2_ffi_ar_mesh_geometries_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_geometries_get_count
-pub fn ar_mesh_geometries_get_count(
+fn ar_mesh_geometries_get_count(
   mesh_geometries : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53807,7 +53803,7 @@ pub fn ar_mesh_geometries_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_geometries_enumerate_geometries
-pub fn ar_mesh_geometries_enumerate_geometries(
+fn ar_mesh_geometries_enumerate_geometries(
   mesh_geometries : Object,
   mesh_geometries_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -53828,7 +53824,7 @@ pub fn ar_mesh_geometries_enumerate_geometries(
 ///|
 /// Raw form of `ar_mesh_geometries_enumerate_geometries`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_mesh_geometries_enumerate_geometries_raw(
+fn ar_mesh_geometries_enumerate_geometries_raw(
   mesh_geometries : Object,
   mesh_geometries_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -53904,7 +53900,7 @@ extern "C" fn objc2_ffi_ar_mesh_anchor_is_equal_to_mesh_anchor(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_anchor_is_equal_to_mesh_anchor
-pub fn ar_mesh_anchor_is_equal_to_mesh_anchor(
+fn ar_mesh_anchor_is_equal_to_mesh_anchor(
   mesh_anchor : Object?,
   other_mesh_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -53934,7 +53930,7 @@ extern "C" fn objc2_ffi_ar_mesh_anchor_get_geometry(
 /// - Returns: An instance of `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_anchor_get_geometry
-pub fn ar_mesh_anchor_get_geometry(
+fn ar_mesh_anchor_get_geometry(
   mesh_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -53958,7 +53954,7 @@ pub fn ar_mesh_anchor_get_geometry(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_anchor_get_identifier
-pub fn ar_mesh_anchor_get_identifier(
+fn ar_mesh_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -53994,7 +53990,7 @@ extern "C" fn objc2_pack_ar_mesh_anchor_get_origin_from_anchor_transform(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_anchor_get_origin_from_anchor_transform
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform(
+fn ar_mesh_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -54062,7 +54058,7 @@ extern "C" fn objc2_pack_ar_mesh_anchor_get_origin_from_anchor_transform_with_co
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(
   anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -54124,7 +54120,7 @@ pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_anchor_get_timestamp
-pub fn ar_mesh_anchor_get_timestamp(
+fn ar_mesh_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54154,7 +54150,7 @@ extern "C" fn objc2_ffi_ar_mesh_anchors_get_count(
 /// - Returns: The number of mesh anchors in the collection.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_anchors_get_count
-pub fn ar_mesh_anchors_get_count(
+fn ar_mesh_anchors_get_count(
   mesh_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54171,7 +54167,7 @@ pub fn ar_mesh_anchors_get_count(
 ///   - mesh_anchors_enumerator: The enumerator handler.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_anchors_enumerate_anchors
-pub fn ar_mesh_anchors_enumerate_anchors(
+fn ar_mesh_anchors_enumerate_anchors(
   mesh_anchors : Object,
   mesh_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -54190,7 +54186,7 @@ pub fn ar_mesh_anchors_enumerate_anchors(
 /// Raw form of `ar_mesh_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(mesh_anchors, mesh_anchors_enumerator)
-pub extern "C" fn ar_mesh_anchors_enumerate_anchors_raw(
+extern "C" fn ar_mesh_anchors_enumerate_anchors_raw(
   mesh_anchors : Object,
   mesh_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit = "objc2_ar_mesh_anchors_enumerate_anchors"
@@ -54222,7 +54218,7 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_configuration_create() -> Nullab
 /// - Returns: An instance of `ar_scene_reconstruction_configuration_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_configuration_create
-pub fn ar_scene_reconstruction_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_scene_reconstruction_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_scene_reconstruction_configuration_create", b"ar_scene_reconstruction_configuration_create",
   )
@@ -54248,7 +54244,7 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_configuration_get_scene_reconstr
 /// - Returns: The scene reconstruction mode for the configuration.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_configuration_get_scene_reconstruction_mode
-pub fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(
+fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(
   scene_reconstruction_configuration : Object,
 ) -> ArSceneReconstructionMode raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54277,7 +54273,7 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_configuration_set_scene_reconstr
 ///   - scene_reconstruction_mode: The scene reconstruction mode to set.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_configuration_set_scene_reconstruction_mode
-pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(
+fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(
   scene_reconstruction_configuration : Object,
   scene_reconstruction_mode : ArSceneReconstructionMode,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -54306,7 +54302,7 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_provider_create(
 /// - Returns: An instance of `ar_scene_reconstruction_provider_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_provider_create
-pub fn ar_scene_reconstruction_provider_create(
+fn ar_scene_reconstruction_provider_create(
   scene_reconstruction_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54333,7 +54329,7 @@ pub fn ar_scene_reconstruction_provider_create(
 /// - Note: Setting this handler will override the function set using `ar_scene_reconstruction_provider_set_update_handler_f`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_provider_set_update_handler
-pub fn ar_scene_reconstruction_provider_set_update_handler(
+fn ar_scene_reconstruction_provider_set_update_handler(
   scene_reconstruction_provider : Object,
   scene_reconstruction_updates_queue : @Dispatch.DispatchQueue?,
   scene_reconstruction_update_handler : (Object, Object, Object) -> Unit,
@@ -54365,7 +54361,7 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_provider_set_update_handler(
 ///|
 /// Raw form of `ar_scene_reconstruction_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_scene_reconstruction_provider_set_update_handler_raw(
+fn ar_scene_reconstruction_provider_set_update_handler_raw(
   scene_reconstruction_provider : Object,
   scene_reconstruction_updates_queue : @Dispatch.DispatchQueue?,
   scene_reconstruction_update_handler : @Objc2Runtime.Block,
@@ -54439,7 +54435,7 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_provider_copy_all_mesh_anchors(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_provider_copy_all_mesh_anchors
-pub fn ar_scene_reconstruction_provider_copy_all_mesh_anchors(
+fn ar_scene_reconstruction_provider_copy_all_mesh_anchors(
   scene_reconstruction_provider : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54465,7 +54461,7 @@ pub fn ar_scene_reconstruction_provider_copy_all_mesh_anchors(
 /// - Returns: `true` if the scene reconstruction provider is supported on this device, `false` otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_provider_is_supported
-pub extern "C" fn ar_scene_reconstruction_provider_is_supported() -> Bool = "objc2_ar_scene_reconstruction_provider_is_supported"
+extern "C" fn ar_scene_reconstruction_provider_is_supported() -> Bool = "objc2_ar_scene_reconstruction_provider_is_supported"
 
 ///|
 extern "C" fn objc2_ffi_ar_scene_reconstruction_provider_get_required_authorization_type() -> Int64 = "objc2_ar_scene_reconstruction_provider_get_required_authorization_type"
@@ -54476,7 +54472,7 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_provider_get_required_authorizat
 /// - Returns: The required authorization type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_provider_get_required_authorization_type
-pub fn ar_scene_reconstruction_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_scene_reconstruction_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_scene_reconstruction_provider_get_required_authorization_type", b"ar_scene_reconstruction_provider_get_required_authorization_type",
   )
@@ -54498,7 +54494,7 @@ extern "C" fn objc2_ffi_ar_plane_detection_configuration_create() -> NullableObj
 /// - Returns: An instance of `ar_plane_detection_configuration_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_detection_configuration_create
-pub fn ar_plane_detection_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_plane_detection_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_plane_detection_configuration_create", b"ar_plane_detection_configuration_create",
   )
@@ -54525,7 +54521,7 @@ extern "C" fn objc2_ffi_ar_plane_detection_configuration_set_alignment(
 ///   - alignment: The plane alignments to detect.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_detection_configuration_set_alignment
-pub fn ar_plane_detection_configuration_set_alignment(
+fn ar_plane_detection_configuration_set_alignment(
   plane_detection_configuration : Object,
   alignment : ArPlaneAlignment,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -54557,7 +54553,7 @@ extern "C" fn objc2_ffi_ar_plane_anchor_is_equal_to_plane_anchor(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_is_equal_to_plane_anchor
-pub fn ar_plane_anchor_is_equal_to_plane_anchor(
+fn ar_plane_anchor_is_equal_to_plane_anchor(
   anchor : Object?,
   other_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -54587,7 +54583,7 @@ extern "C" fn objc2_ffi_ar_plane_anchor_get_alignment(
 /// - Returns: The anchor's plane alignment.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_alignment
-pub fn ar_plane_anchor_get_alignment(
+fn ar_plane_anchor_get_alignment(
   plane_anchor : Object,
 ) -> ArPlaneAlignment raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54613,7 +54609,7 @@ extern "C" fn objc2_ffi_ar_plane_anchor_get_geometry(
 /// - Returns: An instance of `ar_plane_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_geometry
-pub fn ar_plane_anchor_get_geometry(
+fn ar_plane_anchor_get_geometry(
   plane_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54643,7 +54639,7 @@ extern "C" fn objc2_ffi_ar_plane_anchor_get_plane_classification(
 /// Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_plane_classification
-pub fn ar_plane_anchor_get_plane_classification(
+fn ar_plane_anchor_get_plane_classification(
   plane_anchor : Object,
 ) -> ArPlaneClassification raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54671,7 +54667,7 @@ extern "C" fn objc2_ffi_ar_plane_anchor_get_surface_classification(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_surface_classification
-pub fn ar_plane_anchor_get_surface_classification(
+fn ar_plane_anchor_get_surface_classification(
   plane_anchor : Object,
 ) -> ArSurfaceClassification raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54696,7 +54692,7 @@ pub fn ar_plane_anchor_get_surface_classification(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_identifier
-pub fn ar_plane_anchor_get_identifier(
+fn ar_plane_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -54732,7 +54728,7 @@ extern "C" fn objc2_pack_ar_plane_anchor_get_origin_from_anchor_transform(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_origin_from_anchor_transform
-pub fn ar_plane_anchor_get_origin_from_anchor_transform(
+fn ar_plane_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -54800,7 +54796,7 @@ extern "C" fn objc2_pack_ar_plane_anchor_get_origin_from_anchor_transform_with_c
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction(
   anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -54862,7 +54858,7 @@ pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_timestamp
-pub fn ar_plane_anchor_get_timestamp(
+fn ar_plane_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54899,7 +54895,7 @@ extern "C" fn objc2_ffi_ar_plane_geometry_is_equal_to_plane_geometry(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_geometry_is_equal_to_plane_geometry
-pub fn ar_plane_geometry_is_equal_to_plane_geometry(
+fn ar_plane_geometry_is_equal_to_plane_geometry(
   plane_geometry : Object?,
   other_plane_geometry : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -54929,7 +54925,7 @@ extern "C" fn objc2_ffi_ar_plane_geometry_get_mesh_vertices(
 /// - Returns: An instance of `ar_geometry_source_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_geometry_get_mesh_vertices
-pub fn ar_plane_geometry_get_mesh_vertices(
+fn ar_plane_geometry_get_mesh_vertices(
   plane_geometry : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54957,7 +54953,7 @@ extern "C" fn objc2_ffi_ar_plane_geometry_get_mesh_faces(
 /// - Returns: An instance of `ar_geometry_element_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_geometry_get_mesh_faces
-pub fn ar_plane_geometry_get_mesh_faces(
+fn ar_plane_geometry_get_mesh_faces(
   plane_geometry : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -54985,7 +54981,7 @@ extern "C" fn objc2_ffi_ar_plane_geometry_get_plane_extent(
 /// - Returns: An instance of `ar_plane_extent_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_geometry_get_plane_extent
-pub fn ar_plane_geometry_get_plane_extent(
+fn ar_plane_geometry_get_plane_extent(
   plane_geometry : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -55018,7 +55014,7 @@ extern "C" fn objc2_ffi_ar_plane_extent_is_equal_to_plane_extent(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_extent_is_equal_to_plane_extent
-pub fn ar_plane_extent_is_equal_to_plane_extent(
+fn ar_plane_extent_is_equal_to_plane_extent(
   plane_extent : Object?,
   other_plane_extent : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -55043,7 +55039,7 @@ pub fn ar_plane_extent_is_equal_to_plane_extent(
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_extent_get_width
 #borrow(plane_extent)
-pub extern "C" fn ar_plane_extent_get_width(plane_extent : Object) -> Double = "objc2_ar_plane_extent_get_width"
+extern "C" fn ar_plane_extent_get_width(plane_extent : Object) -> Double = "objc2_ar_plane_extent_get_width"
 
 ///|
 /// Get the height of the plane extent.
@@ -55054,7 +55050,7 @@ pub extern "C" fn ar_plane_extent_get_width(plane_extent : Object) -> Double = "
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_extent_get_height
 #borrow(plane_extent)
-pub extern "C" fn ar_plane_extent_get_height(plane_extent : Object) -> Double = "objc2_ar_plane_extent_get_height"
+extern "C" fn ar_plane_extent_get_height(plane_extent : Object) -> Double = "objc2_ar_plane_extent_get_height"
 
 ///|
 #borrow(plane_extent)
@@ -55070,7 +55066,7 @@ extern "C" fn objc2_pack_ar_plane_extent_get_plane_anchor_from_plane_extent_tran
 /// - Returns: The transform from the plane extent to the plane anchor's coordinate system.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_extent_get_plane_anchor_from_plane_extent_transform
-pub fn ar_plane_extent_get_plane_anchor_from_plane_extent_transform(
+fn ar_plane_extent_get_plane_anchor_from_plane_extent_transform(
   plane_extent : Object,
 ) -> (
   Double,
@@ -55130,7 +55126,7 @@ extern "C" fn objc2_ffi_ar_plane_anchors_get_count(
 /// - Returns: The number of plane anchors in the collection.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchors_get_count
-pub fn ar_plane_anchors_get_count(
+fn ar_plane_anchors_get_count(
   plane_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -55147,7 +55143,7 @@ pub fn ar_plane_anchors_get_count(
 ///   - plane_anchors_enumerator: The enumerator handler.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchors_enumerate_anchors
-pub fn ar_plane_anchors_enumerate_anchors(
+fn ar_plane_anchors_enumerate_anchors(
   plane_anchors : Object,
   plane_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -55166,7 +55162,7 @@ pub fn ar_plane_anchors_enumerate_anchors(
 /// Raw form of `ar_plane_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(plane_anchors, plane_anchors_enumerator)
-pub extern "C" fn ar_plane_anchors_enumerate_anchors_raw(
+extern "C" fn ar_plane_anchors_enumerate_anchors_raw(
   plane_anchors : Object,
   plane_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit = "objc2_ar_plane_anchors_enumerate_anchors"
@@ -55203,7 +55199,7 @@ extern "C" fn objc2_ffi_ar_plane_detection_provider_create(
 /// - Returns: An instance of `ar_plane_detection_provider_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_detection_provider_create
-pub fn ar_plane_detection_provider_create(
+fn ar_plane_detection_provider_create(
   plane_detection_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -55230,7 +55226,7 @@ pub fn ar_plane_detection_provider_create(
 /// - Note: Setting this handler will override the function set using `ar_plane_detection_provider_set_update_handler_f`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_detection_provider_set_update_handler
-pub fn ar_plane_detection_provider_set_update_handler(
+fn ar_plane_detection_provider_set_update_handler(
   plane_detection_provider : Object,
   plane_detection_updates_queue : @Dispatch.DispatchQueue?,
   plane_detection_update_handler : (Object, Object, Object) -> Unit,
@@ -55262,7 +55258,7 @@ extern "C" fn objc2_ffi_ar_plane_detection_provider_set_update_handler(
 ///|
 /// Raw form of `ar_plane_detection_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_plane_detection_provider_set_update_handler_raw(
+fn ar_plane_detection_provider_set_update_handler_raw(
   plane_detection_provider : Object,
   plane_detection_updates_queue : @Dispatch.DispatchQueue?,
   plane_detection_update_handler : @Objc2Runtime.Block,
@@ -55336,7 +55332,7 @@ extern "C" fn objc2_ffi_ar_plane_detection_provider_copy_all_plane_anchors(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_detection_provider_copy_all_plane_anchors
-pub fn ar_plane_detection_provider_copy_all_plane_anchors(
+fn ar_plane_detection_provider_copy_all_plane_anchors(
   plane_detection_provider : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -55361,7 +55357,7 @@ pub fn ar_plane_detection_provider_copy_all_plane_anchors(
 /// - Returns: `true` if the plane detection provider is supported on this device, `false` otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_detection_provider_is_supported
-pub extern "C" fn ar_plane_detection_provider_is_supported() -> Bool = "objc2_ar_plane_detection_provider_is_supported"
+extern "C" fn ar_plane_detection_provider_is_supported() -> Bool = "objc2_ar_plane_detection_provider_is_supported"
 
 ///|
 extern "C" fn objc2_ffi_ar_plane_detection_provider_get_required_authorization_type() -> Int64 = "objc2_ar_plane_detection_provider_get_required_authorization_type"
@@ -55372,7 +55368,7 @@ extern "C" fn objc2_ffi_ar_plane_detection_provider_get_required_authorization_t
 /// - Returns: The required authorization type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_detection_provider_get_required_authorization_type
-pub fn ar_plane_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_plane_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_plane_detection_provider_get_required_authorization_type", b"ar_plane_detection_provider_get_required_authorization_type",
   )
@@ -55401,7 +55397,7 @@ extern "C" fn objc2_ffi_ar_room_anchor_is_equal_to_room_anchor(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_is_equal_to_room_anchor
-pub fn ar_room_anchor_is_equal_to_room_anchor(
+fn ar_room_anchor_is_equal_to_room_anchor(
   room_anchor : Object?,
   other_room_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -55427,7 +55423,7 @@ pub fn ar_room_anchor_is_equal_to_room_anchor(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_is_current_room
-pub fn ar_room_anchor_is_current_room(
+fn ar_room_anchor_is_current_room(
   room_anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -55461,7 +55457,7 @@ extern "C" fn objc2_ffi_ar_room_anchor_get_geometry(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_geometry
-pub fn ar_room_anchor_get_geometry(
+fn ar_room_anchor_get_geometry(
   room_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -55499,7 +55495,7 @@ extern "C" fn objc2_ffi_ar_room_anchor_get_mesh_geometries_for_classification(
 /// Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_mesh_geometries_for_classification
-pub fn ar_room_anchor_get_mesh_geometries_for_classification(
+fn ar_room_anchor_get_mesh_geometries_for_classification(
   room_anchor : Object,
   classification : ArMeshClassification,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
@@ -55541,7 +55537,7 @@ extern "C" fn objc2_ffi_ar_room_anchor_get_mesh_geometries_for_surface_classific
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_mesh_geometries_for_surface_classification
-pub fn ar_room_anchor_get_mesh_geometries_for_surface_classification(
+fn ar_room_anchor_get_mesh_geometries_for_surface_classification(
   room_anchor : Object,
   classification : ArSurfaceClassification,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
@@ -55584,7 +55580,7 @@ extern "C" fn objc2_ffi_ar_room_anchor_contains_point(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_contains_point
-pub fn ar_room_anchor_contains_point(
+fn ar_room_anchor_contains_point(
   room_anchor : Object,
   point : (Double, Double, Double),
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -55612,7 +55608,7 @@ pub fn ar_room_anchor_contains_point(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_identifier
-pub fn ar_room_anchor_get_identifier(
+fn ar_room_anchor_get_identifier(
   room_anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -55648,7 +55644,7 @@ extern "C" fn objc2_pack_ar_room_anchor_get_origin_from_anchor_transform(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_origin_from_anchor_transform
-pub fn ar_room_anchor_get_origin_from_anchor_transform(
+fn ar_room_anchor_get_origin_from_anchor_transform(
   room_anchor : Object,
 ) -> (
   Double,
@@ -55716,7 +55712,7 @@ extern "C" fn objc2_pack_ar_room_anchor_get_origin_from_anchor_transform_with_co
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_room_anchor_get_origin_from_anchor_transform_with_correction(
   room_anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -55778,7 +55774,7 @@ pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_timestamp
-pub fn ar_room_anchor_get_timestamp(
+fn ar_room_anchor_get_timestamp(
   room_anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -55810,7 +55806,7 @@ extern "C" fn objc2_ffi_ar_room_anchors_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchors_get_count
-pub fn ar_room_anchors_get_count(
+fn ar_room_anchors_get_count(
   room_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -55830,7 +55826,7 @@ pub fn ar_room_anchors_get_count(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchors_enumerate_anchors
-pub fn ar_room_anchors_enumerate_anchors(
+fn ar_room_anchors_enumerate_anchors(
   room_anchors : Object,
   room_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -55851,7 +55847,7 @@ pub fn ar_room_anchors_enumerate_anchors(
 ///|
 /// Raw form of `ar_room_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_room_anchors_enumerate_anchors_raw(
+fn ar_room_anchors_enumerate_anchors_raw(
   room_anchors : Object,
   room_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -55921,7 +55917,7 @@ extern "C" fn objc2_ffi_ar_room_tracking_configuration_create() -> NullableObjec
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_tracking_configuration_create
-pub fn ar_room_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_room_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_room_tracking_configuration_create", b"ar_room_tracking_configuration_create",
   )
@@ -55954,7 +55950,7 @@ extern "C" fn objc2_ffi_ar_room_tracking_provider_create(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_tracking_provider_create
-pub fn ar_room_tracking_provider_create(
+fn ar_room_tracking_provider_create(
   room_tracking_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -55984,7 +55980,7 @@ pub fn ar_room_tracking_provider_create(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_tracking_provider_set_update_handler
-pub fn ar_room_tracking_provider_set_update_handler(
+fn ar_room_tracking_provider_set_update_handler(
   room_tracking_provider : Object,
   room_tracking_updates_queue : @Dispatch.DispatchQueue?,
   room_tracking_update_handler : (Object, Object, Object) -> Unit,
@@ -56019,7 +56015,7 @@ extern "C" fn objc2_ffi_ar_room_tracking_provider_set_update_handler(
 ///|
 /// Raw form of `ar_room_tracking_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_room_tracking_provider_set_update_handler_raw(
+fn ar_room_tracking_provider_set_update_handler_raw(
   room_tracking_provider : Object,
   room_tracking_updates_queue : @Dispatch.DispatchQueue?,
   room_tracking_update_handler : @Objc2Runtime.Block,
@@ -56101,7 +56097,7 @@ extern "C" fn objc2_ffi_ar_room_tracking_provider_copy_current_room_anchor(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_tracking_provider_copy_current_room_anchor
-pub fn ar_room_tracking_provider_copy_current_room_anchor(
+fn ar_room_tracking_provider_copy_current_room_anchor(
   room_tracking_provider : Object,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56134,7 +56130,7 @@ extern "C" fn objc2_ffi_ar_room_tracking_provider_copy_all_room_anchors(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_tracking_provider_copy_all_room_anchors
-pub fn ar_room_tracking_provider_copy_all_room_anchors(
+fn ar_room_tracking_provider_copy_all_room_anchors(
   room_tracking_provider : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56169,7 +56165,7 @@ extern "C" fn objc2_ffi_ar_room_anchor_get_plane_anchor_identifiers(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_plane_anchor_identifiers
-pub fn ar_room_anchor_get_plane_anchor_identifiers(
+fn ar_room_anchor_get_plane_anchor_identifiers(
   room_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56202,7 +56198,7 @@ extern "C" fn objc2_ffi_ar_room_anchor_get_mesh_anchor_identifiers(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_mesh_anchor_identifiers
-pub fn ar_room_anchor_get_mesh_anchor_identifiers(
+fn ar_room_anchor_get_mesh_anchor_identifiers(
   room_anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56227,7 +56223,7 @@ pub fn ar_room_anchor_get_mesh_anchor_identifiers(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_tracking_provider_is_supported
-pub fn ar_room_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_room_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_room_tracking_provider_is_supported", b"ar_room_tracking_provider_is_supported",
   )
@@ -56251,7 +56247,7 @@ extern "C" fn objc2_ffi_ar_room_tracking_provider_get_required_authorization_typ
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_tracking_provider_get_required_authorization_type
-pub fn ar_room_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_room_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_room_tracking_provider_get_required_authorization_type", b"ar_room_tracking_provider_get_required_authorization_type",
   )
@@ -56284,7 +56280,7 @@ extern "C" fn objc2_ffi_ar_coordinate_space_data_copy_recipient_identifers(
 /// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_coordinate_space_data_copy_recipient_identifers
-pub fn ar_coordinate_space_data_copy_recipient_identifers(
+fn ar_coordinate_space_data_copy_recipient_identifers(
   shared_coordinate_space_data : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56320,7 +56316,7 @@ extern "C" fn objc2_ffi_ar_coordinate_space_data_copy_recipient_identifiers(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_coordinate_space_data_copy_recipient_identifiers
-pub fn ar_coordinate_space_data_copy_recipient_identifiers(
+fn ar_coordinate_space_data_copy_recipient_identifiers(
   shared_coordinate_space_data : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56357,10 +56353,9 @@ extern "C" fn objc2_ffi_ar_coordinate_space_data_create_from_cfdata(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_coordinate_space_data_create_from_cfdata
-pub fn[S : @CoreFoundation.AsCFData] ar_coordinate_space_data_create_from_cfdata(
-  cf_data : S,
+fn ar_coordinate_space_data_create_from_cfdata(
+  cf_data : @CoreFoundation.CFData,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  let cf_data = cf_data.as_cfdata()
   @Objc2Runtime.require_symbol(
     "ar_coordinate_space_data_create_from_cfdata", b"ar_coordinate_space_data_create_from_cfdata",
   )
@@ -56388,7 +56383,7 @@ extern "C" fn objc2_ffi_ar_coordinate_space_data_copy_cfdata(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_coordinate_space_data_copy_cfdata
-pub fn ar_coordinate_space_data_copy_cfdata(
+fn ar_coordinate_space_data_copy_cfdata(
   data : Object,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56415,7 +56410,7 @@ extern "C" fn objc2_ffi_ar_shared_coordinate_space_configuration_create() -> Nul
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_configuration_create
-pub fn ar_shared_coordinate_space_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_shared_coordinate_space_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_shared_coordinate_space_configuration_create", b"ar_shared_coordinate_space_configuration_create",
   )
@@ -56448,7 +56443,7 @@ extern "C" fn objc2_ffi_ar_shared_coordinate_space_provider_create(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_create
-pub fn ar_shared_coordinate_space_provider_create(
+fn ar_shared_coordinate_space_provider_create(
   shared_coordinate_space_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56477,7 +56472,7 @@ pub fn ar_shared_coordinate_space_provider_create(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_get_participant_identifier
-pub fn ar_shared_coordinate_space_provider_get_participant_identifier(
+fn ar_shared_coordinate_space_provider_get_participant_identifier(
   shared_coordinate_space_provider : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -56510,7 +56505,7 @@ extern "C" fn objc2_guarded_ar_shared_coordinate_space_provider_get_participant_
 /// Since: visionOS 26.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_is_sharing_enabled
-pub fn ar_shared_coordinate_space_provider_is_sharing_enabled(
+fn ar_shared_coordinate_space_provider_is_sharing_enabled(
   shared_coordinate_space_provider : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56541,7 +56536,7 @@ extern "C" fn objc2_guarded_ar_shared_coordinate_space_provider_is_sharing_enabl
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_push_data
-pub fn ar_shared_coordinate_space_provider_push_data(
+fn ar_shared_coordinate_space_provider_push_data(
   shared_coordinate_space_provider : Object,
   coordinate_space_data : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -56571,7 +56566,7 @@ extern "C" fn objc2_guarded_ar_shared_coordinate_space_provider_push_data(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_is_supported
-pub fn ar_shared_coordinate_space_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_shared_coordinate_space_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_shared_coordinate_space_provider_is_supported", b"ar_shared_coordinate_space_provider_is_supported",
   )
@@ -56602,7 +56597,7 @@ extern "C" fn objc2_ffi_ar_shared_coordinate_space_provider_copy_next_coordinate
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_copy_next_coordinate_space_data
-pub fn ar_shared_coordinate_space_provider_copy_next_coordinate_space_data(
+fn ar_shared_coordinate_space_provider_copy_next_coordinate_space_data(
   shared_coordinate_space_provider : Object,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -56630,7 +56625,7 @@ pub fn ar_shared_coordinate_space_provider_copy_next_coordinate_space_data(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_set_connected_participants_update_handler
-pub fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler(
+fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler(
   shared_coordinate_space_provider : Object,
   connected_participants_update_queue : @Dispatch.DispatchQueue?,
   connected_participants_update_handler : (Object) -> Unit,
@@ -56663,7 +56658,7 @@ extern "C" fn objc2_ffi_ar_shared_coordinate_space_provider_set_connected_partic
 ///|
 /// Raw form of `ar_shared_coordinate_space_provider_set_connected_participants_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler_raw(
+fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler_raw(
   shared_coordinate_space_provider : Object,
   connected_participants_update_queue : @Dispatch.DispatchQueue?,
   connected_participants_update_handler : @Objc2Runtime.Block,
@@ -56709,7 +56704,7 @@ extern "C" fn objc2_ffi_ar_shared_coordinate_provider_set_connected_participants
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_provider_set_connected_participants_update_handler_f
-pub fn ar_shared_coordinate_provider_set_connected_participants_update_handler_f(
+fn ar_shared_coordinate_provider_set_connected_participants_update_handler_f(
   shared_coordinate_space_provider : Object,
   connected_participants_update_queue : @Dispatch.DispatchQueue?,
   context : @Objc2Runtime.Ptr,
@@ -56748,7 +56743,7 @@ pub fn ar_shared_coordinate_provider_set_connected_participants_update_handler_f
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_set_sharing_status_update_handler
-pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler(
+fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler(
   shared_coordinate_space_provider : Object,
   status_updates_queue : @Dispatch.DispatchQueue?,
   sharing_status_update_handler : (Bool) -> Unit,
@@ -56778,7 +56773,7 @@ extern "C" fn objc2_ffi_ar_shared_coordinate_space_provider_set_sharing_status_u
 ///|
 /// Raw form of `ar_shared_coordinate_space_provider_set_sharing_status_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_raw(
+fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_raw(
   shared_coordinate_space_provider : Object,
   status_updates_queue : @Dispatch.DispatchQueue?,
   sharing_status_update_handler : @Objc2Runtime.Block,
@@ -56884,7 +56879,7 @@ extern "C" fn objc2_ffi_ar_shared_coordinate_space_provider_get_required_authori
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_get_required_authorization_type
-pub fn ar_shared_coordinate_space_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_shared_coordinate_space_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_shared_coordinate_space_provider_get_required_authorization_type", b"ar_shared_coordinate_space_provider_get_required_authorization_type",
   )
@@ -56909,7 +56904,7 @@ extern "C" fn objc2_ffi_ar_viewpoint_properties_create() -> NullableObject = "ob
 /// Since: visionOS 2.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_viewpoint_properties_create
-pub fn ar_viewpoint_properties_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_viewpoint_properties_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_viewpoint_properties_create", b"ar_viewpoint_properties_create",
   )
@@ -56940,7 +56935,7 @@ extern "C" fn objc2_pack_ar_viewpoint_properties_get_device_from_left_viewpoint_
 /// Since: visionOS 2.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_viewpoint_properties_get_device_from_left_viewpoint_transform
-pub fn ar_viewpoint_properties_get_device_from_left_viewpoint_transform(
+fn ar_viewpoint_properties_get_device_from_left_viewpoint_transform(
   viewpoint_properties : Object,
 ) -> (
   Double,
@@ -57006,7 +57001,7 @@ extern "C" fn objc2_pack_ar_viewpoint_properties_get_device_from_right_viewpoint
 /// Since: visionOS 2.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_viewpoint_properties_get_device_from_right_viewpoint_transform
-pub fn ar_viewpoint_properties_get_device_from_right_viewpoint_transform(
+fn ar_viewpoint_properties_get_device_from_right_viewpoint_transform(
   viewpoint_properties : Object,
 ) -> (
   Double,
@@ -57069,7 +57064,7 @@ extern "C" fn objc2_ffi_ar_stereo_properties_configuration_create() -> NullableO
 /// Since: visionOS 2.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_stereo_properties_configuration_create
-pub fn ar_stereo_properties_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_stereo_properties_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_stereo_properties_configuration_create", b"ar_stereo_properties_configuration_create",
   )
@@ -57102,7 +57097,7 @@ extern "C" fn objc2_ffi_ar_stereo_properties_provider_create(
 /// Since: visionOS 2.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_stereo_properties_provider_create
-pub fn ar_stereo_properties_provider_create(
+fn ar_stereo_properties_provider_create(
   configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -57127,7 +57122,7 @@ pub fn ar_stereo_properties_provider_create(
 /// Since: visionOS 2.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_stereo_properties_provider_is_supported
-pub fn ar_stereo_properties_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_stereo_properties_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_stereo_properties_provider_is_supported", b"ar_stereo_properties_provider_is_supported",
   )
@@ -57151,7 +57146,7 @@ extern "C" fn objc2_ffi_ar_stereo_properties_provider_get_required_authorization
 /// Since: visionOS 2.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_stereo_properties_provider_get_required_authorization_type
-pub fn ar_stereo_properties_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_stereo_properties_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_stereo_properties_provider_get_required_authorization_type", b"ar_stereo_properties_provider_get_required_authorization_type",
   )
@@ -57177,7 +57172,7 @@ pub fn ar_stereo_properties_provider_get_required_authorization_type() -> ArAuth
 /// Since: visionOS 2.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_stereo_properties_provider_get_viewpoint_properties
-pub fn ar_stereo_properties_provider_get_viewpoint_properties(
+fn ar_stereo_properties_provider_get_viewpoint_properties(
   stereo_properties_provider : Object,
   viewpoint_properties : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -57219,7 +57214,7 @@ extern "C" fn objc2_ffi_ar_world_anchor_is_equal_to_world_anchor(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_is_equal_to_world_anchor
-pub fn ar_world_anchor_is_equal_to_world_anchor(
+fn ar_world_anchor_is_equal_to_world_anchor(
   anchor : Object?,
   other_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -57265,7 +57260,7 @@ extern "C" fn objc2_ffi_ar_world_anchor_create_with_origin_from_anchor_transform
 /// - Returns: An instance of `ar_world_anchor_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_create_with_origin_from_anchor_transform
-pub fn ar_world_anchor_create_with_origin_from_anchor_transform(
+fn ar_world_anchor_create_with_origin_from_anchor_transform(
   origin_from_anchor_transform : (
     Double,
     Double,
@@ -57323,7 +57318,7 @@ pub fn ar_world_anchor_create_with_origin_from_anchor_transform(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_get_identifier
-pub fn ar_world_anchor_get_identifier(
+fn ar_world_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -57359,7 +57354,7 @@ extern "C" fn objc2_pack_ar_world_anchor_get_origin_from_anchor_transform(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_get_origin_from_anchor_transform
-pub fn ar_world_anchor_get_origin_from_anchor_transform(
+fn ar_world_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -57427,7 +57422,7 @@ extern "C" fn objc2_pack_ar_world_anchor_get_origin_from_anchor_transform_with_c
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_world_anchor_get_origin_from_anchor_transform_with_correction(
   anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -57489,7 +57484,7 @@ pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_get_timestamp
-pub fn ar_world_anchor_get_timestamp(
+fn ar_world_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -57517,7 +57512,7 @@ extern "C" fn objc2_guarded_ar_world_anchor_get_timestamp(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_is_tracked
-pub fn ar_world_anchor_is_tracked(
+fn ar_world_anchor_is_tracked(
   anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -57545,7 +57540,7 @@ extern "C" fn objc2_ffi_ar_world_anchors_get_count(
 /// - Returns: The number of world anchors in the collection.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchors_get_count
-pub fn ar_world_anchors_get_count(
+fn ar_world_anchors_get_count(
   world_anchors : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -57562,7 +57557,7 @@ pub fn ar_world_anchors_get_count(
 ///   - world_anchors_enumerator: The enumerator handler.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchors_enumerate_anchors
-pub fn ar_world_anchors_enumerate_anchors(
+fn ar_world_anchors_enumerate_anchors(
   world_anchors : Object,
   world_anchors_enumerator : (Object) -> Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -57581,7 +57576,7 @@ pub fn ar_world_anchors_enumerate_anchors(
 /// Raw form of `ar_world_anchors_enumerate_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(world_anchors, world_anchors_enumerator)
-pub extern "C" fn ar_world_anchors_enumerate_anchors_raw(
+extern "C" fn ar_world_anchors_enumerate_anchors_raw(
   world_anchors : Object,
   world_anchors_enumerator : @Objc2Runtime.Block,
 ) -> Unit = "objc2_ar_world_anchors_enumerate_anchors"
@@ -57615,7 +57610,7 @@ extern "C" fn objc2_ffi_ar_world_tracking_configuration_create() -> NullableObje
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_configuration_create
-pub fn ar_world_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_world_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_world_tracking_configuration_create", b"ar_world_tracking_configuration_create",
   )
@@ -57648,7 +57643,7 @@ extern "C" fn objc2_ffi_ar_world_tracking_provider_create(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_create
-pub fn ar_world_tracking_provider_create(
+fn ar_world_tracking_provider_create(
   world_tracking_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -57714,7 +57709,7 @@ extern "C" fn objc2_guarded_ar_world_tracking_provider_copy_all_world_anchors_f(
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_copy_all_world_anchors
-pub fn ar_world_tracking_provider_copy_all_world_anchors(
+fn ar_world_tracking_provider_copy_all_world_anchors(
   world_tracking_provider : Object,
   copy_all_anchors_completion_handler : (Object?) -> Unit,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -57733,7 +57728,7 @@ pub fn ar_world_tracking_provider_copy_all_world_anchors(
 ///|
 /// Raw form of `ar_world_tracking_provider_copy_all_world_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_world_tracking_provider_copy_all_world_anchors_raw(
+fn ar_world_tracking_provider_copy_all_world_anchors_raw(
   world_tracking_provider : Object,
   copy_all_anchors_completion_handler : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -57766,7 +57761,7 @@ extern "C" fn objc2_guarded_ar_world_tracking_provider_copy_all_world_anchors_ra
 /// - Note: Setting this handler will override the function set using `ar_world_tracking_provider_set_anchor_update_handler_f`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_set_anchor_update_handler
-pub fn ar_world_tracking_provider_set_anchor_update_handler(
+fn ar_world_tracking_provider_set_anchor_update_handler(
   world_tracking_provider : Object,
   world_tracking_updates_queue : @Dispatch.DispatchQueue?,
   world_tracking_anchor_update_handler : (Object, Object, Object) -> Unit,
@@ -57798,7 +57793,7 @@ extern "C" fn objc2_ffi_ar_world_tracking_provider_set_anchor_update_handler(
 ///|
 /// Raw form of `ar_world_tracking_provider_set_anchor_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_world_tracking_provider_set_anchor_update_handler_raw(
+fn ar_world_tracking_provider_set_anchor_update_handler_raw(
   world_tracking_provider : Object,
   world_tracking_updates_queue : @Dispatch.DispatchQueue?,
   world_tracking_anchor_update_handler : @Objc2Runtime.Block,
@@ -57863,7 +57858,7 @@ pub fn ar_world_tracking_provider_set_anchor_update_handler_f(
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_is_supported
-pub fn ar_world_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_world_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_world_tracking_provider_is_supported", b"ar_world_tracking_provider_is_supported",
   )
@@ -57885,7 +57880,7 @@ extern "C" fn objc2_guarded_ar_world_tracking_provider_is_supported() -> Bool = 
 ///   - add_anchor_completion_handler: The handler to be called after the request to add the world anchor to the world tracking provider completes.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_add_anchor
-pub fn ar_world_tracking_provider_add_anchor(
+fn ar_world_tracking_provider_add_anchor(
   world_tracking_provider : Object,
   world_anchor : Object,
   add_anchor_completion_handler : (Object, Bool, Object?) -> Unit,
@@ -57906,7 +57901,7 @@ pub fn ar_world_tracking_provider_add_anchor(
 /// Raw form of `ar_world_tracking_provider_add_anchor`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(world_tracking_provider, world_anchor, add_anchor_completion_handler)
-pub extern "C" fn ar_world_tracking_provider_add_anchor_raw(
+extern "C" fn ar_world_tracking_provider_add_anchor_raw(
   world_tracking_provider : Object,
   world_anchor : Object,
   add_anchor_completion_handler : @Objc2Runtime.Block,
@@ -57941,7 +57936,7 @@ pub extern "C" fn ar_world_tracking_provider_add_anchor_f(
 ///     completes.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_remove_anchor
-pub fn ar_world_tracking_provider_remove_anchor(
+fn ar_world_tracking_provider_remove_anchor(
   world_tracking_provider : Object,
   world_anchor : Object,
   remove_anchor_completion_handler : (Object, Bool, Object?) -> Unit,
@@ -57962,7 +57957,7 @@ pub fn ar_world_tracking_provider_remove_anchor(
 /// Raw form of `ar_world_tracking_provider_remove_anchor`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(world_tracking_provider, world_anchor, remove_anchor_completion_handler)
-pub extern "C" fn ar_world_tracking_provider_remove_anchor_raw(
+extern "C" fn ar_world_tracking_provider_remove_anchor_raw(
   world_tracking_provider : Object,
   world_anchor : Object,
   remove_anchor_completion_handler : @Objc2Runtime.Block,
@@ -57978,7 +57973,7 @@ pub extern "C" fn ar_world_tracking_provider_remove_anchor_raw(
 /// completes.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_remove_anchor_with_identifier
-pub fn ar_world_tracking_provider_remove_anchor_with_identifier(
+fn ar_world_tracking_provider_remove_anchor_with_identifier(
   world_tracking_provider : Object,
   anchor_identifier : Bytes,
   remove_anchor_completion_handler : (Object, Bool, Object?) -> Unit,
@@ -57999,7 +57994,7 @@ pub fn ar_world_tracking_provider_remove_anchor_with_identifier(
 /// Raw form of `ar_world_tracking_provider_remove_anchor_with_identifier`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(world_tracking_provider, anchor_identifier, remove_anchor_completion_handler)
-pub extern "C" fn ar_world_tracking_provider_remove_anchor_with_identifier_raw(
+extern "C" fn ar_world_tracking_provider_remove_anchor_with_identifier_raw(
   world_tracking_provider : Object,
   anchor_identifier : Bytes,
   remove_anchor_completion_handler : @Objc2Runtime.Block,
@@ -58075,7 +58070,7 @@ extern "C" fn objc2_guarded_ar_world_tracking_provider_remove_anchor_with_identi
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_remove_all_anchors
-pub fn ar_world_tracking_provider_remove_all_anchors(
+fn ar_world_tracking_provider_remove_all_anchors(
   world_tracking_provider : Object,
   remove_all_anchors_completion_handler : (Bool, Object?) -> Unit,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -58094,7 +58089,7 @@ pub fn ar_world_tracking_provider_remove_all_anchors(
 ///|
 /// Raw form of `ar_world_tracking_provider_remove_all_anchors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_world_tracking_provider_remove_all_anchors_raw(
+fn ar_world_tracking_provider_remove_all_anchors_raw(
   world_tracking_provider : Object,
   remove_all_anchors_completion_handler : @Objc2Runtime.Block,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -58212,7 +58207,7 @@ extern "C" fn objc2_ffi_ar_world_anchor_shared_with_nearby_participants_create(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_shared_with_nearby_participants_create
-pub fn ar_world_anchor_shared_with_nearby_participants_create(
+fn ar_world_anchor_shared_with_nearby_participants_create(
   origin_from_anchor_transform : (
     Double,
     Double,
@@ -58274,7 +58269,7 @@ pub fn ar_world_anchor_shared_with_nearby_participants_create(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_is_shared_with_nearby_participants
-pub fn ar_world_anchor_is_shared_with_nearby_participants(
+fn ar_world_anchor_is_shared_with_nearby_participants(
   world_anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -58303,7 +58298,7 @@ extern "C" fn objc2_guarded_ar_world_anchor_is_shared_with_nearby_participants(
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler(
+fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler(
   world_tracking_provider : Object,
   world_tracking_updates_queue : @Dispatch.DispatchQueue?,
   world_anchor_sharing_availability_update_handler : (
@@ -58342,7 +58337,7 @@ extern "C" fn objc2_ffi_ar_world_tracking_provider_set_world_anchor_sharing_avai
 ///|
 /// Raw form of `ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_raw(
+fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_raw(
   world_tracking_provider : Object,
   world_tracking_updates_queue : @Dispatch.DispatchQueue?,
   world_anchor_sharing_availability_update_handler : @Objc2Runtime.Block,
@@ -58422,7 +58417,7 @@ extern "C" fn objc2_ffi_ar_device_anchor_create() -> NullableObject = "objc2_ar_
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_create
-pub fn ar_device_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_device_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_device_anchor_create", b"ar_device_anchor_create",
   )
@@ -58447,7 +58442,7 @@ pub fn ar_device_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.Coc
 /// Since: macOS 26.0, visionOS 2.0, Mac Catalyst 26.0 (floor macOS 14.0, visionOS 1.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_get_identifier
-pub fn ar_device_anchor_get_identifier(
+fn ar_device_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -58483,7 +58478,7 @@ extern "C" fn objc2_pack_ar_device_anchor_get_origin_from_anchor_transform(
 /// Since: macOS 26.0, visionOS 2.0, Mac Catalyst 26.0 (floor macOS 14.0, visionOS 1.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_get_origin_from_anchor_transform
-pub fn ar_device_anchor_get_origin_from_anchor_transform(
+fn ar_device_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -58552,7 +58547,7 @@ extern "C" fn objc2_pack_ar_device_anchor_get_origin_from_anchor_transform_with_
 /// Since: macOS 27.0, visionOS 27.0, Mac Catalyst 27.0 (floor macOS 14.0, visionOS 1.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_device_anchor_get_origin_from_anchor_transform_with_correction(
   anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -58614,7 +58609,7 @@ pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction(
 /// Since: macOS 26.0, visionOS 2.0, Mac Catalyst 26.0 (floor macOS 14.0, visionOS 1.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_get_timestamp
-pub fn ar_device_anchor_get_timestamp(
+fn ar_device_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -58642,7 +58637,7 @@ extern "C" fn objc2_guarded_ar_device_anchor_get_timestamp(
 /// Since: macOS 26.0, visionOS 2.0, Mac Catalyst 26.0 (floor macOS 14.0, visionOS 1.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_is_tracked
-pub fn ar_device_anchor_is_tracked(
+fn ar_device_anchor_is_tracked(
   anchor : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -58676,7 +58671,7 @@ extern "C" fn objc2_ffi_ar_device_anchor_get_tracking_state(
 /// Since: macOS 26.0, visionOS 2.0, Mac Catalyst 26.0 (floor macOS 14.0, visionOS 1.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_get_tracking_state
-pub fn ar_device_anchor_get_tracking_state(
+fn ar_device_anchor_get_tracking_state(
   anchor : Object,
 ) -> ArDeviceAnchorTrackingState raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -58723,7 +58718,7 @@ extern "C" fn objc2_ffi_ar_world_tracking_provider_query_device_anchor_at_timest
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_query_device_anchor_at_timestamp
-pub fn ar_world_tracking_provider_query_device_anchor_at_timestamp(
+fn ar_world_tracking_provider_query_device_anchor_at_timestamp(
   world_tracking_provider : Object,
   timestamp : Double,
   device_anchor : Object,
@@ -58754,7 +58749,7 @@ extern "C" fn objc2_ffi_ar_world_tracking_provider_get_required_authorization_ty
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_get_required_authorization_type
-pub fn ar_world_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_world_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_world_tracking_provider_get_required_authorization_type", b"ar_world_tracking_provider_get_required_authorization_type",
   )
@@ -59331,7 +59326,7 @@ extern "C" fn objc2_ffi_ar_polygon_points_create() -> NullableObject = "objc2_ar
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_polygon_points_create
-pub fn ar_polygon_points_create() -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+fn ar_polygon_points_create() -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_polygon_points_create", b"ar_polygon_points_create",
   )
@@ -59357,7 +59352,7 @@ extern "C" fn objc2_ffi_ar_polygon_points_add_point(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_polygon_points_add_point
-pub fn ar_polygon_points_add_point(
+fn ar_polygon_points_add_point(
   polygon_points : Object,
   point : (Double, Double),
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -59387,7 +59382,7 @@ extern "C" fn objc2_ffi_ar_polygon_points_add_points(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_polygon_points_add_points
-pub fn ar_polygon_points_add_points(
+fn ar_polygon_points_add_points(
   polygon_points : Object,
   points : @Objc2Runtime.Ptr,
   point_count : UInt64,
@@ -59421,7 +59416,7 @@ extern "C" fn objc2_ffi_ar_polygon_points_get_count(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_polygon_points_get_count
-pub fn ar_polygon_points_get_count(
+fn ar_polygon_points_get_count(
   polygon_points : Object,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -59450,7 +59445,7 @@ extern "C" fn objc2_pack_ar_polygon_points_get_point_at_index(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_polygon_points_get_point_at_index
-pub fn ar_polygon_points_get_point_at_index(
+fn ar_polygon_points_get_point_at_index(
   polygon_points : Object,
   index : UInt64,
 ) -> (Double, Double) raise @Objc2Runtime.CocoaError {
@@ -59486,7 +59481,7 @@ extern "C" fn objc2_ffi_ar_polygon_points_is_equal_to_polygon_points(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_polygon_points_is_equal_to_polygon_points
-pub fn ar_polygon_points_is_equal_to_polygon_points(
+fn ar_polygon_points_is_equal_to_polygon_points(
   polygon_points : Object?,
   other_polygon_points : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -59515,7 +59510,7 @@ extern "C" fn objc2_ffi_ar_field_of_view_create_preset_a() -> NullableObject = "
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_create_preset_a
-pub fn ar_field_of_view_create_preset_a() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_field_of_view_create_preset_a() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_field_of_view_create_preset_a", b"ar_field_of_view_create_preset_a",
   )
@@ -59543,7 +59538,7 @@ extern "C" fn objc2_ffi_ar_field_of_view_create_preset_b() -> NullableObject = "
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_create_preset_b
-pub fn ar_field_of_view_create_preset_b() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_field_of_view_create_preset_b() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_field_of_view_create_preset_b", b"ar_field_of_view_create_preset_b",
   )
@@ -59571,7 +59566,7 @@ extern "C" fn objc2_ffi_ar_field_of_view_create_preset_c() -> NullableObject = "
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_create_preset_c
-pub fn ar_field_of_view_create_preset_c() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_field_of_view_create_preset_c() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_field_of_view_create_preset_c", b"ar_field_of_view_create_preset_c",
   )
@@ -59599,7 +59594,7 @@ extern "C" fn objc2_ffi_ar_field_of_view_create_preset_d() -> NullableObject = "
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_create_preset_d
-pub fn ar_field_of_view_create_preset_d() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_field_of_view_create_preset_d() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_field_of_view_create_preset_d", b"ar_field_of_view_create_preset_d",
   )
@@ -59644,7 +59639,7 @@ extern "C" fn objc2_ffi_ar_field_of_view_create_polygon(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_create_polygon
-pub fn ar_field_of_view_create_polygon(
+fn ar_field_of_view_create_polygon(
   polygon_points : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -59671,7 +59666,7 @@ pub fn ar_field_of_view_create_polygon(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_is_valid
-pub fn ar_field_of_view_is_valid(
+fn ar_field_of_view_is_valid(
   field_of_view : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -59697,7 +59692,7 @@ extern "C" fn objc2_guarded_ar_field_of_view_is_valid(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_anchor_get_identifier
-pub fn ar_field_of_view_anchor_get_identifier(
+fn ar_field_of_view_anchor_get_identifier(
   anchor : Object,
   out_identifier : Bytes,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -59727,7 +59722,7 @@ extern "C" fn objc2_guarded_ar_field_of_view_anchor_get_identifier(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_anchor_get_timestamp
-pub fn ar_field_of_view_anchor_get_timestamp(
+fn ar_field_of_view_anchor_get_timestamp(
   anchor : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -59761,7 +59756,7 @@ extern "C" fn objc2_pack_ar_field_of_view_anchor_get_origin_from_anchor_transfor
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_anchor_get_origin_from_anchor_transform
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform(
+fn ar_field_of_view_anchor_get_origin_from_anchor_transform(
   anchor : Object,
 ) -> (
   Double,
@@ -59830,7 +59825,7 @@ extern "C" fn objc2_pack_ar_field_of_view_anchor_get_origin_from_anchor_transfor
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(
+fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(
   anchor : Object,
   transform_correction : ArTransformCorrection,
 ) -> (
@@ -59901,7 +59896,7 @@ extern "C" fn objc2_ffi_ar_field_of_view_anchor_get_left_polygon_points(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_anchor_get_left_polygon_points
-pub fn ar_field_of_view_anchor_get_left_polygon_points(
+fn ar_field_of_view_anchor_get_left_polygon_points(
   anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -59937,7 +59932,7 @@ extern "C" fn objc2_ffi_ar_field_of_view_anchor_get_right_polygon_points(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_anchor_get_right_polygon_points
-pub fn ar_field_of_view_anchor_get_right_polygon_points(
+fn ar_field_of_view_anchor_get_right_polygon_points(
   anchor : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -59973,7 +59968,7 @@ extern "C" fn objc2_ffi_ar_field_of_view_anchor_is_equal_to_field_of_view_anchor
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_anchor_is_equal_to_field_of_view_anchor
-pub fn ar_field_of_view_anchor_is_equal_to_field_of_view_anchor(
+fn ar_field_of_view_anchor_is_equal_to_field_of_view_anchor(
   anchor : Object?,
   other_anchor : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -60000,7 +59995,7 @@ pub fn ar_field_of_view_anchor_is_equal_to_field_of_view_anchor(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_data_get_timestamp
-pub fn ar_visual_fidelity_data_get_timestamp(
+fn ar_visual_fidelity_data_get_timestamp(
   fidelity_data : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -60035,7 +60030,7 @@ extern "C" fn objc2_ffi_ar_visual_fidelity_data_get_device_fit_status(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_data_get_device_fit_status
-pub fn ar_visual_fidelity_data_get_device_fit_status(
+fn ar_visual_fidelity_data_get_device_fit_status(
   fidelity_data : Object,
 ) -> ArDeviceFitStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -60060,7 +60055,7 @@ pub fn ar_visual_fidelity_data_get_device_fit_status(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_data_is_field_of_view_valid
-pub fn ar_visual_fidelity_data_is_field_of_view_valid(
+fn ar_visual_fidelity_data_is_field_of_view_valid(
   fidelity_data : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -60097,7 +60092,7 @@ extern "C" fn objc2_ffi_ar_visual_fidelity_data_is_equal_to_visual_fidelity_data
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_data_is_equal_to_visual_fidelity_data
-pub fn ar_visual_fidelity_data_is_equal_to_visual_fidelity_data(
+fn ar_visual_fidelity_data_is_equal_to_visual_fidelity_data(
   fidelity_data : Object?,
   other_fidelity_data : Object?,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -60127,7 +60122,7 @@ extern "C" fn objc2_ffi_ar_visual_fidelity_configuration_create() -> NullableObj
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_configuration_create
-pub fn ar_visual_fidelity_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn ar_visual_fidelity_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_visual_fidelity_configuration_create", b"ar_visual_fidelity_configuration_create",
   )
@@ -60152,7 +60147,7 @@ pub fn ar_visual_fidelity_configuration_create() -> @Foundation.NSObject raise @
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_configuration_set_field_of_view
-pub fn ar_visual_fidelity_configuration_set_field_of_view(
+fn ar_visual_fidelity_configuration_set_field_of_view(
   visual_fidelity_configuration : Object,
   field_of_view : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -60184,7 +60179,7 @@ extern "C" fn objc2_guarded_ar_visual_fidelity_configuration_set_field_of_view(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_configuration_set_request_device_fit_updates
-pub fn ar_visual_fidelity_configuration_set_request_device_fit_updates(
+fn ar_visual_fidelity_configuration_set_request_device_fit_updates(
   visual_fidelity_configuration : Object,
   request_device_fit_updates : Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -60222,7 +60217,7 @@ extern "C" fn objc2_guarded_ar_visual_fidelity_configuration_set_request_device_
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_configuration_set_present_coaching_alerts
-pub fn ar_visual_fidelity_configuration_set_present_coaching_alerts(
+fn ar_visual_fidelity_configuration_set_present_coaching_alerts(
   visual_fidelity_configuration : Object,
   present_coaching_alerts : Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -60263,7 +60258,7 @@ extern "C" fn objc2_ffi_ar_visual_fidelity_provider_create(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_provider_create
-pub fn ar_visual_fidelity_provider_create(
+fn ar_visual_fidelity_provider_create(
   visual_fidelity_configuration : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -60290,7 +60285,7 @@ pub fn ar_visual_fidelity_provider_create(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_provider_is_supported
-pub fn ar_visual_fidelity_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+fn ar_visual_fidelity_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_visual_fidelity_provider_is_supported", b"ar_visual_fidelity_provider_is_supported",
   )
@@ -60314,7 +60309,7 @@ extern "C" fn objc2_ffi_ar_visual_fidelity_provider_get_required_authorization_t
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_provider_get_required_authorization_type
-pub fn ar_visual_fidelity_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+fn ar_visual_fidelity_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_visual_fidelity_provider_get_required_authorization_type", b"ar_visual_fidelity_provider_get_required_authorization_type",
   )
@@ -60339,7 +60334,7 @@ pub fn ar_visual_fidelity_provider_get_required_authorization_type() -> ArAuthor
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_provider_set_update_handler
-pub fn ar_visual_fidelity_provider_set_update_handler(
+fn ar_visual_fidelity_provider_set_update_handler(
   visual_fidelity_data_provider : Object,
   fidelity_data_updates_queue : @Dispatch.DispatchQueue?,
   fidelity_data_update_handler : (Object) -> Unit,
@@ -60370,7 +60365,7 @@ extern "C" fn objc2_ffi_ar_visual_fidelity_provider_set_update_handler(
 ///|
 /// Raw form of `ar_visual_fidelity_provider_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_visual_fidelity_provider_set_update_handler_raw(
+fn ar_visual_fidelity_provider_set_update_handler_raw(
   visual_fidelity_data_provider : Object,
   fidelity_data_updates_queue : @Dispatch.DispatchQueue?,
   fidelity_data_update_handler : @Objc2Runtime.Block,
@@ -60446,7 +60441,7 @@ pub fn ar_visual_fidelity_provider_set_update_handler_f(
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_provider_set_anchor_update_handler
-pub fn ar_visual_fidelity_provider_set_anchor_update_handler(
+fn ar_visual_fidelity_provider_set_anchor_update_handler(
   visual_fidelity_data_provider : Object,
   anchor_updates_queue : @Dispatch.DispatchQueue?,
   anchor_update_handler : (Object) -> Unit,
@@ -60478,7 +60473,7 @@ extern "C" fn objc2_ffi_ar_visual_fidelity_provider_set_anchor_update_handler(
 ///|
 /// Raw form of `ar_visual_fidelity_provider_set_anchor_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_visual_fidelity_provider_set_anchor_update_handler_raw(
+fn ar_visual_fidelity_provider_set_anchor_update_handler_raw(
   visual_fidelity_data_provider : Object,
   anchor_updates_queue : @Dispatch.DispatchQueue?,
   anchor_update_handler : @Objc2Runtime.Block,
@@ -60921,6 +60916,6482 @@ fn objc2_blk_v_of_ptr_bool_id(
 }
 
 ///|
+/// `ar_strings_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct Strings(Object)
+
+///|
+pub fn Strings::as_object(self : Strings) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_strings_t`.
+pub fn Strings::from_object(obj : Object) -> Strings {
+  Strings(obj)
+}
+
+///|
+/// `ar_data_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ARKitData(Object)
+
+///|
+pub fn ARKitData::as_object(self : ARKitData) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_data_t`.
+pub fn ARKitData::from_object(obj : Object) -> ARKitData {
+  ARKitData(obj)
+}
+
+///|
+/// `ar_accessory_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct Accessory(Object)
+
+///|
+pub fn Accessory::as_object(self : Accessory) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_accessory_t`.
+pub fn Accessory::from_object(obj : Object) -> Accessory {
+  Accessory(obj)
+}
+
+///|
+/// `ar_error_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ARKitError(Object)
+
+///|
+pub fn ARKitError::as_object(self : ARKitError) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_error_t`.
+pub fn ARKitError::from_object(obj : Object) -> ARKitError {
+  ARKitError(obj)
+}
+
+///|
+/// `ar_hand_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct HandAnchor(Object)
+
+///|
+pub fn HandAnchor::as_object(self : HandAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_hand_anchor_t`.
+pub fn HandAnchor::from_object(obj : Object) -> HandAnchor {
+  HandAnchor(obj)
+}
+
+///|
+/// `ar_mesh_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct MeshAnchor(Object)
+
+///|
+pub fn MeshAnchor::as_object(self : MeshAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_mesh_anchor_t`.
+pub fn MeshAnchor::from_object(obj : Object) -> MeshAnchor {
+  MeshAnchor(obj)
+}
+
+///|
+/// `ar_room_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct RoomAnchor(Object)
+
+///|
+pub fn RoomAnchor::as_object(self : RoomAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_room_anchor_t`.
+pub fn RoomAnchor::from_object(obj : Object) -> RoomAnchor {
+  RoomAnchor(obj)
+}
+
+///|
+/// `ar_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ARKitAnchor(Object)
+
+///|
+pub fn ARKitAnchor::as_object(self : ARKitAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_anchor_t`.
+pub fn ARKitAnchor::from_object(obj : Object) -> ARKitAnchor {
+  ARKitAnchor(obj)
+}
+
+///|
+/// `ar_accessories_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct Accessories(Object)
+
+///|
+pub fn Accessories::as_object(self : Accessories) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_accessories_t`.
+pub fn Accessories::from_object(obj : Object) -> Accessories {
+  Accessories(obj)
+}
+
+///|
+/// `ar_camera_frame_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraFrame(Object)
+
+///|
+pub fn CameraFrame::as_object(self : CameraFrame) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_frame_t`.
+pub fn CameraFrame::from_object(obj : Object) -> CameraFrame {
+  CameraFrame(obj)
+}
+
+///|
+/// `ar_field_of_view_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct FieldOfView(Object)
+
+///|
+pub fn FieldOfView::as_object(self : FieldOfView) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_field_of_view_t`.
+pub fn FieldOfView::from_object(obj : Object) -> FieldOfView {
+  FieldOfView(obj)
+}
+
+///|
+/// `ar_image_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ImageAnchor(Object)
+
+///|
+pub fn ImageAnchor::as_object(self : ImageAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_image_anchor_t`.
+pub fn ImageAnchor::from_object(obj : Object) -> ImageAnchor {
+  ImageAnchor(obj)
+}
+
+///|
+/// `ar_mesh_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct MeshAnchors(Object)
+
+///|
+pub fn MeshAnchors::as_object(self : MeshAnchors) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_mesh_anchors_t`.
+pub fn MeshAnchors::from_object(obj : Object) -> MeshAnchors {
+  MeshAnchors(obj)
+}
+
+///|
+/// `ar_plane_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct PlaneAnchor(Object)
+
+///|
+pub fn PlaneAnchor::as_object(self : PlaneAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_plane_anchor_t`.
+pub fn PlaneAnchor::from_object(obj : Object) -> PlaneAnchor {
+  PlaneAnchor(obj)
+}
+
+///|
+/// `ar_plane_extent_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct PlaneExtent(Object)
+
+///|
+pub fn PlaneExtent::as_object(self : PlaneExtent) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_plane_extent_t`.
+pub fn PlaneExtent::from_object(obj : Object) -> PlaneExtent {
+  PlaneExtent(obj)
+}
+
+///|
+/// `ar_room_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct RoomAnchors(Object)
+
+///|
+pub fn RoomAnchors::as_object(self : RoomAnchors) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_room_anchors_t`.
+pub fn RoomAnchors::from_object(obj : Object) -> RoomAnchors {
+  RoomAnchors(obj)
+}
+
+///|
+/// `ar_world_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct WorldAnchor(Object)
+
+///|
+pub fn WorldAnchor::as_object(self : WorldAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_world_anchor_t`.
+pub fn WorldAnchor::from_object(obj : Object) -> WorldAnchor {
+  WorldAnchor(obj)
+}
+
+///|
+/// `ar_session_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ARKitSession(Object)
+
+///|
+pub fn ARKitSession::as_object(self : ARKitSession) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_session_t`.
+pub fn ARKitSession::from_object(obj : Object) -> ARKitSession {
+  ARKitSession(obj)
+}
+
+///|
+/// `ar_data_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct DataProvider(Object)
+
+///|
+pub fn DataProvider::as_object(self : DataProvider) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_data_provider_t`.
+pub fn DataProvider::from_object(obj : Object) -> DataProvider {
+  DataProvider(obj)
+}
+
+///|
+/// `ar_device_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct DeviceAnchor(Object)
+
+///|
+pub fn DeviceAnchor::as_object(self : DeviceAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_device_anchor_t`.
+pub fn DeviceAnchor::from_object(obj : Object) -> DeviceAnchor {
+  DeviceAnchor(obj)
+}
+
+///|
+/// `ar_hand_skeleton_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct HandSkeleton(Object)
+
+///|
+pub fn HandSkeleton::as_object(self : HandSkeleton) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_hand_skeleton_t`.
+pub fn HandSkeleton::from_object(obj : Object) -> HandSkeleton {
+  HandSkeleton(obj)
+}
+
+///|
+/// `ar_image_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ImageAnchors(Object)
+
+///|
+pub fn ImageAnchors::as_object(self : ImageAnchors) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_image_anchors_t`.
+pub fn ImageAnchors::from_object(obj : Object) -> ImageAnchors {
+  ImageAnchors(obj)
+}
+
+///|
+/// `ar_mesh_geometry_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct MeshGeometry(Object)
+
+///|
+pub fn MeshGeometry::as_object(self : MeshGeometry) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_mesh_geometry_t`.
+pub fn MeshGeometry::from_object(obj : Object) -> MeshGeometry {
+  MeshGeometry(obj)
+}
+
+///|
+/// `ar_object_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ObjectAnchor(Object)
+
+///|
+pub fn ObjectAnchor::as_object(self : ObjectAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_object_anchor_t`.
+pub fn ObjectAnchor::from_object(obj : Object) -> ObjectAnchor {
+  ObjectAnchor(obj)
+}
+
+///|
+/// `ar_plane_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct PlaneAnchors(Object)
+
+///|
+pub fn PlaneAnchors::as_object(self : PlaneAnchors) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_plane_anchors_t`.
+pub fn PlaneAnchors::from_object(obj : Object) -> PlaneAnchors {
+  PlaneAnchors(obj)
+}
+
+///|
+/// `ar_world_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct WorldAnchors(Object)
+
+///|
+pub fn WorldAnchors::as_object(self : WorldAnchors) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_world_anchors_t`.
+pub fn WorldAnchors::from_object(obj : Object) -> WorldAnchors {
+  WorldAnchors(obj)
+}
+
+///|
+/// `ar_barcode_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct BarcodeAnchor(Object)
+
+///|
+pub fn BarcodeAnchor::as_object(self : BarcodeAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_barcode_anchor_t`.
+pub fn BarcodeAnchor::from_object(obj : Object) -> BarcodeAnchor {
+  BarcodeAnchor(obj)
+}
+
+///|
+/// `ar_data_providers_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct DataProviders(Object)
+
+///|
+pub fn DataProviders::as_object(self : DataProviders) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_data_providers_t`.
+pub fn DataProviders::from_object(obj : Object) -> DataProviders {
+  DataProviders(obj)
+}
+
+///|
+/// `ar_object_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ObjectAnchors(Object)
+
+///|
+pub fn ObjectAnchors::as_object(self : ObjectAnchors) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_object_anchors_t`.
+pub fn ObjectAnchors::from_object(obj : Object) -> ObjectAnchors {
+  ObjectAnchors(obj)
+}
+
+///|
+/// `ar_plane_geometry_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct PlaneGeometry(Object)
+
+///|
+pub fn PlaneGeometry::as_object(self : PlaneGeometry) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_plane_geometry_t`.
+pub fn PlaneGeometry::from_object(obj : Object) -> PlaneGeometry {
+  PlaneGeometry(obj)
+}
+
+///|
+/// `ar_polygon_points_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct PolygonPoints(Object)
+
+///|
+pub fn PolygonPoints::as_object(self : PolygonPoints) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_polygon_points_t`.
+pub fn PolygonPoints::from_object(obj : Object) -> PolygonPoints {
+  PolygonPoints(obj)
+}
+
+///|
+/// `ar_skeleton_joint_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SkeletonJoint(Object)
+
+///|
+pub fn SkeletonJoint::as_object(self : SkeletonJoint) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_skeleton_joint_t`.
+pub fn SkeletonJoint::from_object(obj : Object) -> SkeletonJoint {
+  SkeletonJoint(obj)
+}
+
+///|
+/// `ar_barcode_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct BarcodeAnchors(Object)
+
+///|
+pub fn BarcodeAnchors::as_object(self : BarcodeAnchors) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_barcode_anchors_t`.
+pub fn BarcodeAnchors::from_object(obj : Object) -> BarcodeAnchors {
+  BarcodeAnchors(obj)
+}
+
+///|
+/// `ar_geometry_source_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct GeometrySource(Object)
+
+///|
+pub fn GeometrySource::as_object(self : GeometrySource) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_geometry_source_t`.
+pub fn GeometrySource::from_object(obj : Object) -> GeometrySource {
+  GeometrySource(obj)
+}
+
+///|
+/// `ar_mesh_geometries_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct MeshGeometries(Object)
+
+///|
+pub fn MeshGeometries::as_object(self : MeshGeometries) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_mesh_geometries_t`.
+pub fn MeshGeometries::from_object(obj : Object) -> MeshGeometries {
+  MeshGeometries(obj)
+}
+
+///|
+/// `ar_reference_image_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ReferenceImage(Object)
+
+///|
+pub fn ReferenceImage::as_object(self : ReferenceImage) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_reference_image_t`.
+pub fn ReferenceImage::from_object(obj : Object) -> ReferenceImage {
+  ReferenceImage(obj)
+}
+
+///|
+/// `ar_accessory_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct AccessoryAnchor(Object)
+
+///|
+pub fn AccessoryAnchor::as_object(self : AccessoryAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_accessory_anchor_t`.
+pub fn AccessoryAnchor::from_object(obj : Object) -> AccessoryAnchor {
+  AccessoryAnchor(obj)
+}
+
+///|
+/// `ar_geometry_element_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct GeometryElement(Object)
+
+///|
+pub fn GeometryElement::as_object(self : GeometryElement) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_geometry_element_t`.
+pub fn GeometryElement::from_object(obj : Object) -> GeometryElement {
+  GeometryElement(obj)
+}
+
+///|
+/// `ar_reference_images_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ReferenceImages(Object)
+
+///|
+pub fn ReferenceImages::as_object(self : ReferenceImages) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_reference_images_t`.
+pub fn ReferenceImages::from_object(obj : Object) -> ReferenceImages {
+  ReferenceImages(obj)
+}
+
+///|
+/// `ar_reference_object_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ReferenceObject(Object)
+
+///|
+pub fn ReferenceObject::as_object(self : ReferenceObject) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_reference_object_t`.
+pub fn ReferenceObject::from_object(obj : Object) -> ReferenceObject {
+  ReferenceObject(obj)
+}
+
+///|
+/// `ar_identifiers_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ARKitIdentifiers(Object)
+
+///|
+pub fn ARKitIdentifiers::as_object(self : ARKitIdentifiers) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_identifiers_t`.
+pub fn ARKitIdentifiers::from_object(obj : Object) -> ARKitIdentifiers {
+  ARKitIdentifiers(obj)
+}
+
+///|
+/// `ar_accessory_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct AccessoryAnchors(Object)
+
+///|
+pub fn AccessoryAnchors::as_object(self : AccessoryAnchors) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_accessory_anchors_t`.
+pub fn AccessoryAnchors::from_object(obj : Object) -> AccessoryAnchors {
+  AccessoryAnchors(obj)
+}
+
+///|
+/// `ar_reference_objects_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ReferenceObjects(Object)
+
+///|
+pub fn ReferenceObjects::as_object(self : ReferenceObjects) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_reference_objects_t`.
+pub fn ReferenceObjects::from_object(obj : Object) -> ReferenceObjects {
+  ReferenceObjects(obj)
+}
+
+///|
+/// `ar_camera_frame_sample_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraFrameSample(Object)
+
+///|
+pub fn CameraFrameSample::as_object(self : CameraFrameSample) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_frame_sample_t`.
+pub fn CameraFrameSample::from_object(obj : Object) -> CameraFrameSample {
+  CameraFrameSample(obj)
+}
+
+///|
+/// `ar_camera_video_format_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraVideoFormat(Object)
+
+///|
+pub fn CameraVideoFormat::as_object(self : CameraVideoFormat) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_video_format_t`.
+pub fn CameraVideoFormat::from_object(obj : Object) -> CameraVideoFormat {
+  CameraVideoFormat(obj)
+}
+
+///|
+/// `ar_field_of_view_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct FieldOfViewAnchor(Object)
+
+///|
+pub fn FieldOfViewAnchor::as_object(self : FieldOfViewAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_field_of_view_anchor_t`.
+pub fn FieldOfViewAnchor::from_object(obj : Object) -> FieldOfViewAnchor {
+  FieldOfViewAnchor(obj)
+}
+
+///|
+/// `ar_camera_frame_samples_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraFrameSamples(Object)
+
+///|
+pub fn CameraFrameSamples::as_object(self : CameraFrameSamples) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_frame_samples_t`.
+pub fn CameraFrameSamples::from_object(obj : Object) -> CameraFrameSamples {
+  CameraFrameSamples(obj)
+}
+
+///|
+/// `ar_camera_region_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraRegionAnchor(Object)
+
+///|
+pub fn CameraRegionAnchor::as_object(self : CameraRegionAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_region_anchor_t`.
+pub fn CameraRegionAnchor::from_object(obj : Object) -> CameraRegionAnchor {
+  CameraRegionAnchor(obj)
+}
+
+///|
+/// `ar_camera_video_formats_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraVideoFormats(Object)
+
+///|
+pub fn CameraVideoFormats::as_object(self : CameraVideoFormats) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_video_formats_t`.
+pub fn CameraVideoFormats::from_object(obj : Object) -> CameraVideoFormats {
+  CameraVideoFormats(obj)
+}
+
+///|
+/// `ar_visual_fidelity_data_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct VisualFidelityData(Object)
+
+///|
+pub fn VisualFidelityData::as_object(self : VisualFidelityData) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_visual_fidelity_data_t`.
+pub fn VisualFidelityData::from_object(obj : Object) -> VisualFidelityData {
+  VisualFidelityData(obj)
+}
+
+///|
+/// `ar_authorization_result_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct AuthorizationResult(Object)
+
+///|
+pub fn AuthorizationResult::as_object(self : AuthorizationResult) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_authorization_result_t`.
+pub fn AuthorizationResult::from_object(obj : Object) -> AuthorizationResult {
+  AuthorizationResult(obj)
+}
+
+///|
+/// `ar_camera_frame_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraFrameProvider(Object)
+
+///|
+pub fn CameraFrameProvider::as_object(self : CameraFrameProvider) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_frame_provider_t`.
+pub fn CameraFrameProvider::from_object(obj : Object) -> CameraFrameProvider {
+  CameraFrameProvider(obj)
+}
+
+///|
+/// `ar_camera_region_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraRegionAnchors(Object)
+
+///|
+pub fn CameraRegionAnchors::as_object(self : CameraRegionAnchors) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_region_anchors_t`.
+pub fn CameraRegionAnchors::from_object(obj : Object) -> CameraRegionAnchors {
+  CameraRegionAnchors(obj)
+}
+
+///|
+/// `ar_coordinate_space_data_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CoordinateSpaceData(Object)
+
+///|
+pub fn CoordinateSpaceData::as_object(self : CoordinateSpaceData) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_coordinate_space_data_t`.
+pub fn CoordinateSpaceData::from_object(obj : Object) -> CoordinateSpaceData {
+  CoordinateSpaceData(obj)
+}
+
+///|
+/// `ar_viewpoint_properties_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ViewpointProperties(Object)
+
+///|
+pub fn ViewpointProperties::as_object(self : ViewpointProperties) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_viewpoint_properties_t`.
+pub fn ViewpointProperties::from_object(obj : Object) -> ViewpointProperties {
+  ViewpointProperties(obj)
+}
+
+///|
+/// `ar_trackable_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ARKitTrackableAnchor(Object)
+
+///|
+pub fn ARKitTrackableAnchor::as_object(self : ARKitTrackableAnchor) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_trackable_anchor_t`.
+pub fn ARKitTrackableAnchor::from_object(obj : Object) -> ARKitTrackableAnchor {
+  ARKitTrackableAnchor(obj)
+}
+
+///|
+/// `ar_authorization_results_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct AuthorizationResults(Object)
+
+///|
+pub fn AuthorizationResults::as_object(self : AuthorizationResults) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_authorization_results_t`.
+pub fn AuthorizationResults::from_object(obj : Object) -> AuthorizationResults {
+  AuthorizationResults(obj)
+}
+
+///|
+/// `ar_camera_region_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraRegionProvider(Object)
+
+///|
+pub fn CameraRegionProvider::as_object(self : CameraRegionProvider) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_region_provider_t`.
+pub fn CameraRegionProvider::from_object(obj : Object) -> CameraRegionProvider {
+  CameraRegionProvider(obj)
+}
+
+///|
+/// `ar_hand_tracking_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct HandTrackingProvider(Object)
+
+///|
+pub fn HandTrackingProvider::as_object(self : HandTrackingProvider) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_hand_tracking_provider_t`.
+pub fn HandTrackingProvider::from_object(obj : Object) -> HandTrackingProvider {
+  HandTrackingProvider(obj)
+}
+
+///|
+/// `ar_room_tracking_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct RoomTrackingProvider(Object)
+
+///|
+pub fn RoomTrackingProvider::as_object(self : RoomTrackingProvider) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_room_tracking_provider_t`.
+pub fn RoomTrackingProvider::from_object(obj : Object) -> RoomTrackingProvider {
+  RoomTrackingProvider(obj)
+}
+
+///|
+/// `ar_camera_frame_parameters_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraFrameParameters(Object)
+
+///|
+pub fn CameraFrameParameters::as_object(self : CameraFrameParameters) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_frame_parameters_t`.
+pub fn CameraFrameParameters::from_object(
+  obj : Object,
+) -> CameraFrameParameters {
+  CameraFrameParameters(obj)
+}
+
+///|
+/// `ar_image_tracking_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ImageTrackingProvider(Object)
+
+///|
+pub fn ImageTrackingProvider::as_object(self : ImageTrackingProvider) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_image_tracking_provider_t`.
+pub fn ImageTrackingProvider::from_object(
+  obj : Object,
+) -> ImageTrackingProvider {
+  ImageTrackingProvider(obj)
+}
+
+///|
+/// `ar_world_tracking_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct WorldTrackingProvider(Object)
+
+///|
+pub fn WorldTrackingProvider::as_object(self : WorldTrackingProvider) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_world_tracking_provider_t`.
+pub fn WorldTrackingProvider::from_object(
+  obj : Object,
+) -> WorldTrackingProvider {
+  WorldTrackingProvider(obj)
+}
+
+///|
+/// `ar_environment_probe_anchor_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct EnvironmentProbeAnchor(Object)
+
+///|
+pub fn EnvironmentProbeAnchor::as_object(
+  self : EnvironmentProbeAnchor,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_environment_probe_anchor_t`.
+pub fn EnvironmentProbeAnchor::from_object(
+  obj : Object,
+) -> EnvironmentProbeAnchor {
+  EnvironmentProbeAnchor(obj)
+}
+
+///|
+/// `ar_object_tracking_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ObjectTrackingProvider(Object)
+
+///|
+pub fn ObjectTrackingProvider::as_object(
+  self : ObjectTrackingProvider,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_object_tracking_provider_t`.
+pub fn ObjectTrackingProvider::from_object(
+  obj : Object,
+) -> ObjectTrackingProvider {
+  ObjectTrackingProvider(obj)
+}
+
+///|
+/// `ar_plane_detection_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct PlaneDetectionProvider(Object)
+
+///|
+pub fn PlaneDetectionProvider::as_object(
+  self : PlaneDetectionProvider,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_plane_detection_provider_t`.
+pub fn PlaneDetectionProvider::from_object(
+  obj : Object,
+) -> PlaneDetectionProvider {
+  PlaneDetectionProvider(obj)
+}
+
+///|
+/// `ar_visual_fidelity_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct VisualFidelityProvider(Object)
+
+///|
+pub fn VisualFidelityProvider::as_object(
+  self : VisualFidelityProvider,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_visual_fidelity_provider_t`.
+pub fn VisualFidelityProvider::from_object(
+  obj : Object,
+) -> VisualFidelityProvider {
+  VisualFidelityProvider(obj)
+}
+
+///|
+/// `ar_environment_probe_anchors_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct EnvironmentProbeAnchors(Object)
+
+///|
+pub fn EnvironmentProbeAnchors::as_object(
+  self : EnvironmentProbeAnchors,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_environment_probe_anchors_t`.
+pub fn EnvironmentProbeAnchors::from_object(
+  obj : Object,
+) -> EnvironmentProbeAnchors {
+  EnvironmentProbeAnchors(obj)
+}
+
+///|
+/// `ar_barcode_detection_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct BarcodeDetectionProvider(Object)
+
+///|
+pub fn BarcodeDetectionProvider::as_object(
+  self : BarcodeDetectionProvider,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_barcode_detection_provider_t`.
+pub fn BarcodeDetectionProvider::from_object(
+  obj : Object,
+) -> BarcodeDetectionProvider {
+  BarcodeDetectionProvider(obj)
+}
+
+///|
+/// `ar_stereo_properties_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct StereoPropertiesProvider(Object)
+
+///|
+pub fn StereoPropertiesProvider::as_object(
+  self : StereoPropertiesProvider,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_stereo_properties_provider_t`.
+pub fn StereoPropertiesProvider::from_object(
+  obj : Object,
+) -> StereoPropertiesProvider {
+  StereoPropertiesProvider(obj)
+}
+
+///|
+/// `ar_accessory_tracking_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct AccessoryTrackingProvider(Object)
+
+///|
+pub fn AccessoryTrackingProvider::as_object(
+  self : AccessoryTrackingProvider,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_accessory_tracking_provider_t`.
+pub fn AccessoryTrackingProvider::from_object(
+  obj : Object,
+) -> AccessoryTrackingProvider {
+  AccessoryTrackingProvider(obj)
+}
+
+///|
+/// `ar_camera_region_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct CameraRegionConfiguration(Object)
+
+///|
+pub fn CameraRegionConfiguration::as_object(
+  self : CameraRegionConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_camera_region_configuration_t`.
+pub fn CameraRegionConfiguration::from_object(
+  obj : Object,
+) -> CameraRegionConfiguration {
+  CameraRegionConfiguration(obj)
+}
+
+///|
+/// `ar_hand_tracking_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct HandTrackingConfiguration(Object)
+
+///|
+pub fn HandTrackingConfiguration::as_object(
+  self : HandTrackingConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_hand_tracking_configuration_t`.
+pub fn HandTrackingConfiguration::from_object(
+  obj : Object,
+) -> HandTrackingConfiguration {
+  HandTrackingConfiguration(obj)
+}
+
+///|
+/// `ar_room_tracking_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct RoomTrackingConfiguration(Object)
+
+///|
+pub fn RoomTrackingConfiguration::as_object(
+  self : RoomTrackingConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_room_tracking_configuration_t`.
+pub fn RoomTrackingConfiguration::from_object(
+  obj : Object,
+) -> RoomTrackingConfiguration {
+  RoomTrackingConfiguration(obj)
+}
+
+///|
+/// `ar_image_tracking_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ImageTrackingConfiguration(Object)
+
+///|
+pub fn ImageTrackingConfiguration::as_object(
+  self : ImageTrackingConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_image_tracking_configuration_t`.
+pub fn ImageTrackingConfiguration::from_object(
+  obj : Object,
+) -> ImageTrackingConfiguration {
+  ImageTrackingConfiguration(obj)
+}
+
+///|
+/// `ar_world_tracking_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct WorldTrackingConfiguration(Object)
+
+///|
+pub fn WorldTrackingConfiguration::as_object(
+  self : WorldTrackingConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_world_tracking_configuration_t`.
+pub fn WorldTrackingConfiguration::from_object(
+  obj : Object,
+) -> WorldTrackingConfiguration {
+  WorldTrackingConfiguration(obj)
+}
+
+///|
+/// `ar_object_tracking_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ObjectTrackingConfiguration(Object)
+
+///|
+pub fn ObjectTrackingConfiguration::as_object(
+  self : ObjectTrackingConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_object_tracking_configuration_t`.
+pub fn ObjectTrackingConfiguration::from_object(
+  obj : Object,
+) -> ObjectTrackingConfiguration {
+  ObjectTrackingConfiguration(obj)
+}
+
+///|
+/// `ar_plane_detection_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct PlaneDetectionConfiguration(Object)
+
+///|
+pub fn PlaneDetectionConfiguration::as_object(
+  self : PlaneDetectionConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_plane_detection_configuration_t`.
+pub fn PlaneDetectionConfiguration::from_object(
+  obj : Object,
+) -> PlaneDetectionConfiguration {
+  PlaneDetectionConfiguration(obj)
+}
+
+///|
+/// `ar_scene_reconstruction_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SceneReconstructionProvider(Object)
+
+///|
+pub fn SceneReconstructionProvider::as_object(
+  self : SceneReconstructionProvider,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_scene_reconstruction_provider_t`.
+pub fn SceneReconstructionProvider::from_object(
+  obj : Object,
+) -> SceneReconstructionProvider {
+  SceneReconstructionProvider(obj)
+}
+
+///|
+/// `ar_visual_fidelity_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct VisualFidelityConfiguration(Object)
+
+///|
+pub fn VisualFidelityConfiguration::as_object(
+  self : VisualFidelityConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_visual_fidelity_configuration_t`.
+pub fn VisualFidelityConfiguration::from_object(
+  obj : Object,
+) -> VisualFidelityConfiguration {
+  VisualFidelityConfiguration(obj)
+}
+
+///|
+/// `ar_object_axis_aligned_bounding_box_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ObjectAxisAlignedBoundingBox(Object)
+
+///|
+pub fn ObjectAxisAlignedBoundingBox::as_object(
+  self : ObjectAxisAlignedBoundingBox,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_object_axis_aligned_bounding_box_t`.
+pub fn ObjectAxisAlignedBoundingBox::from_object(
+  obj : Object,
+) -> ObjectAxisAlignedBoundingBox {
+  ObjectAxisAlignedBoundingBox(obj)
+}
+
+///|
+/// `ar_reference_object_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct ReferenceObjectConfiguration(Object)
+
+///|
+pub fn ReferenceObjectConfiguration::as_object(
+  self : ReferenceObjectConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_reference_object_configuration_t`.
+pub fn ReferenceObjectConfiguration::from_object(
+  obj : Object,
+) -> ReferenceObjectConfiguration {
+  ReferenceObjectConfiguration(obj)
+}
+
+///|
+/// `ar_barcode_detection_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct BarcodeDetectionConfiguration(Object)
+
+///|
+pub fn BarcodeDetectionConfiguration::as_object(
+  self : BarcodeDetectionConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_barcode_detection_configuration_t`.
+pub fn BarcodeDetectionConfiguration::from_object(
+  obj : Object,
+) -> BarcodeDetectionConfiguration {
+  BarcodeDetectionConfiguration(obj)
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SharedCoordinateSpaceProvider(Object)
+
+///|
+pub fn SharedCoordinateSpaceProvider::as_object(
+  self : SharedCoordinateSpaceProvider,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_shared_coordinate_space_provider_t`.
+pub fn SharedCoordinateSpaceProvider::from_object(
+  obj : Object,
+) -> SharedCoordinateSpaceProvider {
+  SharedCoordinateSpaceProvider(obj)
+}
+
+///|
+/// `ar_stereo_properties_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct StereoPropertiesConfiguration(Object)
+
+///|
+pub fn StereoPropertiesConfiguration::as_object(
+  self : StereoPropertiesConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_stereo_properties_configuration_t`.
+pub fn StereoPropertiesConfiguration::from_object(
+  obj : Object,
+) -> StereoPropertiesConfiguration {
+  StereoPropertiesConfiguration(obj)
+}
+
+///|
+/// `ar_accessory_tracking_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct AccessoryTrackingConfiguration(Object)
+
+///|
+pub fn AccessoryTrackingConfiguration::as_object(
+  self : AccessoryTrackingConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_accessory_tracking_configuration_t`.
+pub fn AccessoryTrackingConfiguration::from_object(
+  obj : Object,
+) -> AccessoryTrackingConfiguration {
+  AccessoryTrackingConfiguration(obj)
+}
+
+///|
+/// `ar_scene_reconstruction_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SceneReconstructionConfiguration(Object)
+
+///|
+pub fn SceneReconstructionConfiguration::as_object(
+  self : SceneReconstructionConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_scene_reconstruction_configuration_t`.
+pub fn SceneReconstructionConfiguration::from_object(
+  obj : Object,
+) -> SceneReconstructionConfiguration {
+  SceneReconstructionConfiguration(obj)
+}
+
+///|
+/// `ar_environment_light_estimation_provider_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct EnvironmentLightEstimationProvider(Object)
+
+///|
+pub fn EnvironmentLightEstimationProvider::as_object(
+  self : EnvironmentLightEstimationProvider,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_environment_light_estimation_provider_t`.
+pub fn EnvironmentLightEstimationProvider::from_object(
+  obj : Object,
+) -> EnvironmentLightEstimationProvider {
+  EnvironmentLightEstimationProvider(obj)
+}
+
+///|
+/// `ar_shared_coordinate_space_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SharedCoordinateSpaceConfiguration(Object)
+
+///|
+pub fn SharedCoordinateSpaceConfiguration::as_object(
+  self : SharedCoordinateSpaceConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_shared_coordinate_space_configuration_t`.
+pub fn SharedCoordinateSpaceConfiguration::from_object(
+  obj : Object,
+) -> SharedCoordinateSpaceConfiguration {
+  SharedCoordinateSpaceConfiguration(obj)
+}
+
+///|
+/// `ar_environment_light_estimation_configuration_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct EnvironmentLightEstimationConfiguration(Object)
+
+///|
+pub fn EnvironmentLightEstimationConfiguration::as_object(
+  self : EnvironmentLightEstimationConfiguration,
+) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `ar_environment_light_estimation_configuration_t`.
+pub fn EnvironmentLightEstimationConfiguration::from_object(
+  obj : Object,
+) -> EnvironmentLightEstimationConfiguration {
+  EnvironmentLightEstimationConfiguration(obj)
+}
+
+///|
+/// `ar_anchor_get_origin_from_anchor_transform` as a method.
+pub fn ARKitAnchor::origin_from_anchor_transform(
+  self : ARKitAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_anchor_get_identifier` as a method.
+pub fn ARKitAnchor::identifier(
+  self : ARKitAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_anchor_get_timestamp` as a method.
+pub fn ARKitAnchor::timestamp(
+  self : ARKitAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_trackable_anchor_is_tracked` as a method.
+pub fn ARKitTrackableAnchor::is_tracked(
+  self : ARKitTrackableAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_trackable_anchor_is_tracked(self.0)
+}
+
+///|
+/// `ar_authorization_result_get_authorization_type` as a method.
+pub fn AuthorizationResult::authorization_type(
+  self : AuthorizationResult,
+) -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_authorization_result_get_authorization_type(self.0)
+}
+
+///|
+/// `ar_authorization_result_get_status` as a method.
+pub fn AuthorizationResult::status(
+  self : AuthorizationResult,
+) -> ArAuthorizationStatus raise @Objc2Runtime.CocoaError {
+  ar_authorization_result_get_status(self.0)
+}
+
+///|
+/// `ar_authorization_results_get_count` as a method.
+pub fn AuthorizationResults::count(
+  self : AuthorizationResults,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_authorization_results_get_count(self.0)
+}
+
+///|
+/// `ar_authorization_results_enumerate_results` as a method.
+pub fn AuthorizationResults::enumerate_results(
+  self : AuthorizationResults,
+  authorization_results_enumerator : (AuthorizationResult) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_authorization_results_enumerate_results(self.0, fn(a0) {
+    authorization_results_enumerator(AuthorizationResult(a0))
+  })
+}
+
+///|
+/// `ar_data_provider_get_state` as a method.
+pub fn DataProvider::state(
+  self : DataProvider,
+) -> ArDataProviderState raise @Objc2Runtime.CocoaError {
+  ar_data_provider_get_state(self.0)
+}
+
+///|
+/// `ar_data_provider_get_required_authorization_type` as a method.
+pub fn DataProvider::required_authorization_type(
+  self : DataProvider,
+) -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_data_provider_get_required_authorization_type(self.0)
+}
+
+///|
+/// `ar_data_providers_create` as a method.
+pub fn DataProviders::new() -> DataProviders raise @Objc2Runtime.CocoaError {
+  DataProviders(ar_data_providers_create().as_object())
+}
+
+///|
+/// `ar_data_providers_add_data_provider` as a method.
+pub fn DataProviders::add_data_provider(
+  self : DataProviders,
+  data_provider_to_add : DataProvider,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_data_providers_add_data_provider(self.0, data_provider_to_add.0)
+}
+
+///|
+/// `ar_data_providers_add_data_providers` as a method.
+pub fn DataProviders::add_data_providers(
+  self : DataProviders,
+  data_providers_to_add : DataProviders,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_data_providers_add_data_providers(self.0, data_providers_to_add.0)
+}
+
+///|
+/// `ar_data_providers_remove_data_provider` as a method.
+pub fn DataProviders::remove_data_provider(
+  self : DataProviders,
+  data_provider_to_remove : DataProvider,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_data_providers_remove_data_provider(self.0, data_provider_to_remove.0)
+}
+
+///|
+/// `ar_data_providers_remove_data_providers` as a method.
+pub fn DataProviders::remove_data_providers(
+  self : DataProviders,
+  data_providers_to_remove : DataProviders,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_data_providers_remove_data_providers(self.0, data_providers_to_remove.0)
+}
+
+///|
+/// `ar_data_providers_get_count` as a method.
+pub fn DataProviders::count(
+  self : DataProviders,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_data_providers_get_count(self.0)
+}
+
+///|
+/// `ar_data_providers_enumerate_data_providers` as a method.
+pub fn DataProviders::enumerate_data_providers(
+  self : DataProviders,
+  data_providers_enumerator : (DataProvider) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_data_providers_enumerate_data_providers(self.0, fn(a0) {
+    data_providers_enumerator(DataProvider(a0))
+  })
+}
+
+///|
+/// `ar_error_get_error_code` as a method.
+pub fn ARKitError::error_code(
+  self : ARKitError,
+) -> Int64 raise @Objc2Runtime.CocoaError {
+  ar_error_get_error_code(self.0)
+}
+
+///|
+/// `ar_error_copy_cf_error` as a method.
+pub fn ARKitError::cf_error(
+  self : ARKitError,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]? raise @Objc2Runtime.CocoaError {
+  ar_error_copy_cf_error(self.0)
+}
+
+///|
+/// `ar_session_create` as a method.
+pub fn ARKitSession::new() -> ARKitSession raise @Objc2Runtime.CocoaError {
+  ARKitSession(ar_session_create().as_object())
+}
+
+///|
+/// `ar_session_set_data_provider_state_change_handler` as a method.
+pub fn ARKitSession::set_data_provider_state_change_handler(
+  self : ARKitSession,
+  queue : @Dispatch.DispatchQueue?,
+  data_provider_state_change_handler : (
+    DataProviders,
+    ArDataProviderState,
+    ARKitError?,
+    DataProvider?,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_session_set_data_provider_state_change_handler(self.0, queue, fn(
+    a0,
+    a1,
+    a2,
+    a3,
+  ) {
+    data_provider_state_change_handler(
+      DataProviders(a0),
+      a1,
+      a2.map(fn(x) { ARKitError(x) }),
+      a3.map(fn(x) { DataProvider(x) }),
+    )
+  })
+}
+
+///|
+/// `ar_session_run` as a method.
+pub fn ARKitSession::run(
+  self : ARKitSession,
+  data_providers : DataProviders,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_session_run(self.0, data_providers.0)
+}
+
+///|
+/// `ar_session_stop` as a method.
+pub fn ARKitSession::stop(
+  self : ARKitSession,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_session_stop(self.0)
+}
+
+///|
+/// `ar_session_copy_data_providers` as a method.
+pub fn ARKitSession::data_providers(
+  self : ARKitSession,
+) -> DataProviders raise @Objc2Runtime.CocoaError {
+  DataProviders(ar_session_copy_data_providers(self.0).as_object())
+}
+
+///|
+/// `ar_session_set_authorization_update_handler` as a method.
+pub fn ARKitSession::set_authorization_update_handler(
+  self : ARKitSession,
+  authorization_update_queue : @Dispatch.DispatchQueue?,
+  authorization_update_handler : (AuthorizationResult) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_session_set_authorization_update_handler(
+    self.0,
+    authorization_update_queue,
+    fn(a0) { authorization_update_handler(AuthorizationResult(a0)) },
+  )
+}
+
+///|
+/// `ar_session_query_authorization_results` as a method.
+pub fn ARKitSession::query_authorization_results(
+  self : ARKitSession,
+  authorization_types : ArAuthorizationType,
+  results_handler : (AuthorizationResults, ARKitError?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_session_query_authorization_results(self.0, authorization_types, fn(
+    a0,
+    a1,
+  ) {
+    results_handler(AuthorizationResults(a0), a1.map(fn(x) { ARKitError(x) }))
+  })
+}
+
+///|
+/// `ar_session_request_authorization` as a method.
+pub fn ARKitSession::request_authorization(
+  self : ARKitSession,
+  authorization_types : ArAuthorizationType,
+  results_handler : (AuthorizationResults, ARKitError?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_session_request_authorization(self.0, authorization_types, fn(a0, a1) {
+    results_handler(AuthorizationResults(a0), a1.map(fn(x) { ARKitError(x) }))
+  })
+}
+
+///|
+/// `ar_strings_get_count` as a method.
+pub fn Strings::count(self : Strings) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_strings_get_count(self.0)
+}
+
+///|
+/// `ar_strings_enumerate_strings` as a method.
+pub fn Strings::enumerate_strings(
+  self : Strings,
+  strings_enumerator : (Bytes) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_strings_enumerate_strings(self.0, strings_enumerator)
+}
+
+///|
+/// `ar_accessory_is_equal_to_accessory` as a method.
+pub fn Accessory::is_equal_to_accessory(
+  accessory? : Accessory,
+  other_accessory? : Accessory,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_accessory_is_equal_to_accessory(
+    accessory.map(fn(x) { x.0 }),
+    other_accessory.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_accessory_get_identifier` as a method.
+pub fn Accessory::identifier(
+  self : Accessory,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessory_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_accessory_get_inherent_chirality` as a method.
+pub fn Accessory::inherent_chirality(
+  self : Accessory,
+) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError {
+  ar_accessory_get_inherent_chirality(self.0)
+}
+
+///|
+/// `ar_accessory_get_name` as a method.
+pub fn Accessory::name(
+  self : Accessory,
+) -> Bytes raise @Objc2Runtime.CocoaError {
+  ar_accessory_get_name(self.0)
+}
+
+///|
+/// `ar_accessory_copy_location_names` as a method.
+pub fn Accessory::location_names(
+  self : Accessory,
+) -> Strings raise @Objc2Runtime.CocoaError {
+  Strings(ar_accessory_copy_location_names(self.0).as_object())
+}
+
+///|
+/// `ar_accessory_get_usdz_file_path` as a method.
+pub fn Accessory::usdz_file_path(
+  self : Accessory,
+) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError {
+  ar_accessory_get_usdz_file_path(self.0)
+}
+
+///|
+/// `ar_accessory_load_from_device` as a method.
+pub fn Accessory::load_from_device(
+  device : @GameController.GCDevice,
+  completion_handler : (@GameController.GCDevice, Bool, ARKitError?, Accessory?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessory_load_from_device(device, fn(a0, a1, a2, a3) {
+    completion_handler(
+      a0,
+      a1,
+      a2.map(fn(x) { ARKitError(x) }),
+      a3.map(fn(x) { Accessory(x) }),
+    )
+  })
+}
+
+///|
+/// `ar_accessory_get_source_type` as a method.
+pub fn Accessory::source_type(
+  self : Accessory,
+) -> ArAccessorySourceType raise @Objc2Runtime.CocoaError {
+  ar_accessory_get_source_type(self.0)
+}
+
+///|
+/// `ar_accessory_get_source_device` as a method.
+pub fn Accessory::source_device(
+  self : Accessory,
+) -> @GameController.GCDevice? raise @Objc2Runtime.CocoaError {
+  ar_accessory_get_source_device(self.0)
+}
+
+///|
+/// `ar_accessories_create` as a method.
+pub fn Accessories::new() -> Accessories raise @Objc2Runtime.CocoaError {
+  Accessories(ar_accessories_create().as_object())
+}
+
+///|
+/// `ar_accessories_add_accessory` as a method.
+pub fn Accessories::add_accessory(
+  self : Accessories,
+  accessory_to_add : Accessory,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessories_add_accessory(self.0, accessory_to_add.0)
+}
+
+///|
+/// `ar_accessories_add_accessories` as a method.
+pub fn Accessories::add_accessories(
+  self : Accessories,
+  accessories_to_add : Accessories,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessories_add_accessories(self.0, accessories_to_add.0)
+}
+
+///|
+/// `ar_accessories_remove_accessory` as a method.
+pub fn Accessories::remove_accessory(
+  self : Accessories,
+  accessory_to_remove : Accessory,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessories_remove_accessory(self.0, accessory_to_remove.0)
+}
+
+///|
+/// `ar_accessories_remove_accessories` as a method.
+pub fn Accessories::remove_accessories(
+  self : Accessories,
+  accessories_to_remove : Accessories,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessories_remove_accessories(self.0, accessories_to_remove.0)
+}
+
+///|
+/// `ar_accessories_get_count` as a method.
+pub fn Accessories::count(
+  self : Accessories,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_accessories_get_count(self.0)
+}
+
+///|
+/// `ar_accessories_enumerate_accessories` as a method.
+pub fn Accessories::enumerate_accessories(
+  self : Accessories,
+  accessories_enumerator : (Accessory) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessories_enumerate_accessories(self.0, fn(a0) {
+    accessories_enumerator(Accessory(a0))
+  })
+}
+
+///|
+/// `ar_accessory_anchor_create` as a method.
+pub fn AccessoryAnchor::new() -> AccessoryAnchor raise @Objc2Runtime.CocoaError {
+  AccessoryAnchor(ar_accessory_anchor_create().as_object())
+}
+
+///|
+/// `ar_accessory_anchor_is_equal_to_accessory_anchor` as a method.
+pub fn AccessoryAnchor::is_equal_to_accessory_anchor(
+  anchor? : AccessoryAnchor,
+  other_anchor? : AccessoryAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_is_equal_to_accessory_anchor(
+    anchor.map(fn(x) { x.0 }),
+    other_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_accessory_anchor_get_accessory` as a method.
+pub fn AccessoryAnchor::accessory(
+  self : AccessoryAnchor,
+) -> Accessory raise @Objc2Runtime.CocoaError {
+  Accessory(ar_accessory_anchor_get_accessory(self.0).as_object())
+}
+
+///|
+/// `ar_accessory_anchor_get_tracking_state` as a method.
+pub fn AccessoryAnchor::tracking_state(
+  self : AccessoryAnchor,
+) -> ArAccessoryAnchorTrackingState raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_get_tracking_state(self.0)
+}
+
+///|
+/// `ar_accessory_anchor_is_held` as a method.
+pub fn AccessoryAnchor::is_held(
+  self : AccessoryAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_is_held(self.0)
+}
+
+///|
+/// `ar_accessory_anchor_get_held_chirality` as a method.
+pub fn AccessoryAnchor::held_chirality(
+  self : AccessoryAnchor,
+) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_get_held_chirality(self.0)
+}
+
+///|
+/// `ar_accessory_anchor_get_velocity` as a method.
+pub fn AccessoryAnchor::velocity(
+  self : AccessoryAnchor,
+) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_get_velocity(self.0)
+}
+
+///|
+/// `ar_accessory_anchor_get_angular_velocity` as a method.
+pub fn AccessoryAnchor::angular_velocity(
+  self : AccessoryAnchor,
+) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_get_angular_velocity(self.0)
+}
+
+///|
+/// `ar_accessory_anchor_get_identifier` as a method.
+pub fn AccessoryAnchor::identifier(
+  self : AccessoryAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_accessory_anchor_get_origin_from_anchor_transform` as a method.
+pub fn AccessoryAnchor::origin_from_anchor_transform(
+  self : AccessoryAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_accessory_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn AccessoryAnchor::origin_from_anchor_transform_with_correction(
+  self : AccessoryAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_accessory_anchor_get_anchor_from_location_transform_with_correction` as a method.
+pub fn AccessoryAnchor::anchor_from_location_transform_with_correction(
+  self : AccessoryAnchor,
+  location_name : String,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_get_anchor_from_location_transform_with_correction(
+    self.0,
+    location_name,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_accessory_anchor_get_timestamp` as a method.
+pub fn AccessoryAnchor::timestamp(
+  self : AccessoryAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_accessory_anchor_is_tracked` as a method.
+pub fn AccessoryAnchor::is_tracked(
+  self : AccessoryAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchor_is_tracked(self.0)
+}
+
+///|
+/// `ar_accessory_anchors_get_count` as a method.
+pub fn AccessoryAnchors::count(
+  self : AccessoryAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_accessory_anchors_enumerate_anchors` as a method.
+pub fn AccessoryAnchors::enumerate_anchors(
+  self : AccessoryAnchors,
+  accessory_anchors_enumerator : (AccessoryAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessory_anchors_enumerate_anchors(self.0, fn(a0) {
+    accessory_anchors_enumerator(AccessoryAnchor(a0))
+  })
+}
+
+///|
+/// `ar_accessory_tracking_configuration_create` as a method.
+pub fn AccessoryTrackingConfiguration::new() -> AccessoryTrackingConfiguration raise @Objc2Runtime.CocoaError {
+  AccessoryTrackingConfiguration(
+    ar_accessory_tracking_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_accessory_tracking_configuration_set_accessories` as a method.
+pub fn AccessoryTrackingConfiguration::set_accessories(
+  self : AccessoryTrackingConfiguration,
+  accessories : Accessories,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessory_tracking_configuration_set_accessories(self.0, accessories.0)
+}
+
+///|
+/// `ar_accessory_tracking_provider_create` as a method.
+pub fn AccessoryTrackingProvider::new(
+  accessory_tracking_configuration : AccessoryTrackingConfiguration,
+) -> AccessoryTrackingProvider raise @Objc2Runtime.CocoaError {
+  AccessoryTrackingProvider(
+    ar_accessory_tracking_provider_create(accessory_tracking_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_accessory_tracking_provider_set_update_handler` as a method.
+pub fn AccessoryTrackingProvider::set_update_handler(
+  self : AccessoryTrackingProvider,
+  accessory_tracking_updates_queue : @Dispatch.DispatchQueue?,
+  accessory_tracking_update_handler : (
+    AccessoryAnchors,
+    AccessoryAnchors,
+    AccessoryAnchors,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessory_tracking_provider_set_update_handler(
+    self.0,
+    accessory_tracking_updates_queue,
+    fn(a0, a1, a2) {
+      accessory_tracking_update_handler(
+        AccessoryAnchors(a0),
+        AccessoryAnchors(a1),
+        AccessoryAnchors(a2),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_accessory_tracking_provider_update_accessories` as a method.
+pub fn AccessoryTrackingProvider::update_accessories(
+  self : AccessoryTrackingProvider,
+  accessories : Accessories,
+  completion_handler : (Bool, ARKitError?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_accessory_tracking_provider_update_accessories(self.0, accessories.0, fn(
+    a0,
+    a1,
+  ) {
+    completion_handler(a0, a1.map(fn(x) { ARKitError(x) }))
+  })
+}
+
+///|
+/// `ar_accessory_tracking_provider_is_supported` as a method.
+pub fn AccessoryTrackingProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_accessory_tracking_provider_is_supported()
+}
+
+///|
+/// `ar_accessory_tracking_provider_get_required_authorization_type` as a method.
+pub fn AccessoryTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_accessory_tracking_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_accessory_tracking_provider_get_latest_anchors` as a method.
+pub fn AccessoryTrackingProvider::latest_anchors(
+  self : AccessoryTrackingProvider,
+) -> AccessoryAnchors raise @Objc2Runtime.CocoaError {
+  AccessoryAnchors(
+    ar_accessory_tracking_provider_get_latest_anchors(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_accessory_tracking_provider_predict_anchor_at_timestamp` as a method.
+pub fn AccessoryTrackingProvider::predict_anchor_at_timestamp(
+  self : AccessoryTrackingProvider,
+  anchor : AccessoryAnchor,
+  timestamp : Double,
+  predicted_anchor : AccessoryAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_accessory_tracking_provider_predict_anchor_at_timestamp(
+    self.0,
+    anchor.0,
+    timestamp,
+    predicted_anchor.0,
+  )
+}
+
+///|
+/// `ar_data_get_bytes` as a method.
+pub fn ARKitData::bytes(
+  self : ARKitData,
+) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
+  ar_data_get_bytes(self.0)
+}
+
+///|
+/// `ar_data_get_length` as a method.
+pub fn ARKitData::length(
+  self : ARKitData,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_data_get_length(self.0)
+}
+
+///|
+/// `ar_barcode_anchor_get_symbology` as a method.
+pub fn BarcodeAnchor::symbology(
+  self : BarcodeAnchor,
+) -> ArBarcodeDetectionSymbology raise @Objc2Runtime.CocoaError {
+  ar_barcode_anchor_get_symbology(self.0)
+}
+
+///|
+/// `ar_barcode_anchor_get_payload_string_value` as a method.
+pub fn BarcodeAnchor::payload_string_value(
+  self : BarcodeAnchor,
+) -> Bytes raise @Objc2Runtime.CocoaError {
+  ar_barcode_anchor_get_payload_string_value(self.0)
+}
+
+///|
+/// `ar_barcode_anchor_copy_payload_data` as a method.
+pub fn BarcodeAnchor::payload_data(
+  self : BarcodeAnchor,
+) -> ARKitData raise @Objc2Runtime.CocoaError {
+  ARKitData(ar_barcode_anchor_copy_payload_data(self.0).as_object())
+}
+
+///|
+/// `ar_barcode_anchor_get_extent` as a method.
+pub fn BarcodeAnchor::extent(
+  self : BarcodeAnchor,
+) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
+  ar_barcode_anchor_get_extent(self.0)
+}
+
+///|
+/// `ar_barcode_anchor_get_identifier` as a method.
+pub fn BarcodeAnchor::identifier(
+  self : BarcodeAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_barcode_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_barcode_anchor_get_origin_from_anchor_transform` as a method.
+pub fn BarcodeAnchor::origin_from_anchor_transform(
+  self : BarcodeAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_barcode_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_barcode_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn BarcodeAnchor::origin_from_anchor_transform_with_correction(
+  self : BarcodeAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_barcode_anchor_get_timestamp` as a method.
+pub fn BarcodeAnchor::timestamp(
+  self : BarcodeAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_barcode_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_barcode_anchors_get_count` as a method.
+pub fn BarcodeAnchors::count(
+  self : BarcodeAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_barcode_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_barcode_anchors_enumerate_anchors` as a method.
+pub fn BarcodeAnchors::enumerate_anchors(
+  self : BarcodeAnchors,
+  barcode_anchors_enumerator : (BarcodeAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_barcode_anchors_enumerate_anchors(self.0, fn(a0) {
+    barcode_anchors_enumerator(BarcodeAnchor(a0))
+  })
+}
+
+///|
+/// `ar_barcode_detection_configuration_create` as a method.
+pub fn BarcodeDetectionConfiguration::new() -> BarcodeDetectionConfiguration raise @Objc2Runtime.CocoaError {
+  BarcodeDetectionConfiguration(
+    ar_barcode_detection_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_barcode_detection_configuration_set_detection_symbology` as a method.
+pub fn BarcodeDetectionConfiguration::set_detection_symbology(
+  self : BarcodeDetectionConfiguration,
+  symbology : ArBarcodeDetectionSymbology,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_barcode_detection_configuration_set_detection_symbology(self.0, symbology)
+}
+
+///|
+/// `ar_barcode_detection_provider_create` as a method.
+pub fn BarcodeDetectionProvider::new(
+  barcode_detection_configuration : BarcodeDetectionConfiguration,
+) -> BarcodeDetectionProvider raise @Objc2Runtime.CocoaError {
+  BarcodeDetectionProvider(
+    ar_barcode_detection_provider_create(barcode_detection_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_barcode_detection_provider_is_supported` as a method.
+pub fn BarcodeDetectionProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_barcode_detection_provider_is_supported()
+}
+
+///|
+/// `ar_barcode_detection_provider_set_update_handler` as a method.
+pub fn BarcodeDetectionProvider::set_update_handler(
+  self : BarcodeDetectionProvider,
+  barcode_detection_updates_queue : @Dispatch.DispatchQueue?,
+  barcode_detection_update_handler : (
+    BarcodeAnchors,
+    BarcodeAnchors,
+    BarcodeAnchors,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_barcode_detection_provider_set_update_handler(
+    self.0,
+    barcode_detection_updates_queue,
+    fn(a0, a1, a2) {
+      barcode_detection_update_handler(
+        BarcodeAnchors(a0),
+        BarcodeAnchors(a1),
+        BarcodeAnchors(a2),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_barcode_detection_provider_get_required_authorization_type` as a method.
+pub fn BarcodeDetectionProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_barcode_detection_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_camera_video_format_is_equal_to_camera_video_format` as a method.
+pub fn CameraVideoFormat::is_equal_to_camera_video_format(
+  camera_video_format? : CameraVideoFormat,
+  other_camera_video_format? : CameraVideoFormat,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_camera_video_format_is_equal_to_camera_video_format(
+    camera_video_format.map(fn(x) { x.0 }),
+    other_camera_video_format.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_camera_video_format_get_minimum_frame_duration` as a method.
+pub fn CameraVideoFormat::minimum_frame_duration(
+  self : CameraVideoFormat,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_camera_video_format_get_minimum_frame_duration(self.0)
+}
+
+///|
+/// `ar_camera_video_format_get_maximum_frame_duration` as a method.
+pub fn CameraVideoFormat::maximum_frame_duration(
+  self : CameraVideoFormat,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_camera_video_format_get_maximum_frame_duration(self.0)
+}
+
+///|
+/// `ar_camera_video_format_get_frame_size` as a method.
+pub fn CameraVideoFormat::frame_size(
+  self : CameraVideoFormat,
+) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
+  ar_camera_video_format_get_frame_size(self.0)
+}
+
+///|
+/// `ar_camera_video_format_get_pixel_format` as a method.
+pub fn CameraVideoFormat::pixel_format(
+  self : CameraVideoFormat,
+) -> UInt32 raise @Objc2Runtime.CocoaError {
+  ar_camera_video_format_get_pixel_format(self.0)
+}
+
+///|
+/// `ar_camera_video_format_get_camera_type` as a method.
+pub fn CameraVideoFormat::camera_type(
+  self : CameraVideoFormat,
+) -> ArCameraType raise @Objc2Runtime.CocoaError {
+  ar_camera_video_format_get_camera_type(self.0)
+}
+
+///|
+/// `ar_camera_video_format_get_camera_position` as a method.
+pub fn CameraVideoFormat::camera_position(
+  self : CameraVideoFormat,
+) -> ArCameraPosition raise @Objc2Runtime.CocoaError {
+  ar_camera_video_format_get_camera_position(self.0)
+}
+
+///|
+/// `ar_camera_video_format_get_camera_rectification_type` as a method.
+pub fn CameraVideoFormat::camera_rectification_type(
+  self : CameraVideoFormat,
+) -> ArCameraRectificationType raise @Objc2Runtime.CocoaError {
+  ar_camera_video_format_get_camera_rectification_type(self.0)
+}
+
+///|
+/// `ar_camera_video_format_copy_supported_video_formats` as a method.
+pub fn CameraVideoFormat::copy_supported_video_formats(
+  camera_type : ArCameraType,
+  camera_position : ArCameraPosition,
+) -> CameraVideoFormats raise @Objc2Runtime.CocoaError {
+  CameraVideoFormats(
+    ar_camera_video_format_copy_supported_video_formats(
+      camera_type, camera_position,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_camera_video_formats_get_count` as a method.
+pub fn CameraVideoFormats::count(
+  self : CameraVideoFormats,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_camera_video_formats_get_count(self.0)
+}
+
+///|
+/// `ar_camera_video_formats_enumerate_video_formats` as a method.
+pub fn CameraVideoFormats::enumerate_video_formats(
+  self : CameraVideoFormats,
+  camera_video_formats_enumerator : (CameraVideoFormat) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_camera_video_formats_enumerate_video_formats(self.0, fn(a0) {
+    camera_video_formats_enumerator(CameraVideoFormat(a0))
+  })
+}
+
+///|
+/// `ar_camera_frame_is_equal_to_camera_frame` as a method.
+pub fn CameraFrame::is_equal_to_camera_frame(
+  camera_frame? : CameraFrame,
+  other_camera_frame? : CameraFrame,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_is_equal_to_camera_frame(
+    camera_frame.map(fn(x) { x.0 }),
+    other_camera_frame.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_camera_frame_get_frame_sample` as a method.
+pub fn CameraFrame::frame_sample(
+  self : CameraFrame,
+  camera_position : ArCameraPosition,
+) -> CameraFrameSample? raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_get_frame_sample(self.0, camera_position).map(fn(o) {
+    CameraFrameSample(o.as_object())
+  })
+}
+
+///|
+/// `ar_camera_frame_get_primary_frame_sample` as a method.
+pub fn CameraFrame::primary_frame_sample(
+  self : CameraFrame,
+) -> CameraFrameSample raise @Objc2Runtime.CocoaError {
+  CameraFrameSample(
+    ar_camera_frame_get_primary_frame_sample(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_camera_frame_get_frame_samples` as a method.
+pub fn CameraFrame::frame_samples(
+  self : CameraFrame,
+) -> CameraFrameSamples raise @Objc2Runtime.CocoaError {
+  CameraFrameSamples(ar_camera_frame_get_frame_samples(self.0).as_object())
+}
+
+///|
+/// `ar_camera_frame_samples_enumerate_frame_samples` as a method.
+pub fn CameraFrameSamples::enumerate_frame_samples(
+  self : CameraFrameSamples,
+  camera_frame_sample_enumerator : (CameraFrameSample) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_samples_enumerate_frame_samples(self.0, fn(a0) {
+    camera_frame_sample_enumerator(CameraFrameSample(a0))
+  })
+}
+
+///|
+/// `ar_camera_frame_samples_get_count` as a method.
+pub fn CameraFrameSamples::count(
+  self : CameraFrameSamples,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_samples_get_count(self.0)
+}
+
+///|
+/// `ar_camera_frame_sample_is_equal_to_camera_frame_sample` as a method.
+pub fn CameraFrameSample::is_equal_to_camera_frame_sample(
+  camera_frame_sample? : CameraFrameSample,
+  other_camera_frame_sample? : CameraFrameSample,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_sample_is_equal_to_camera_frame_sample(
+    camera_frame_sample.map(fn(x) { x.0 }),
+    other_camera_frame_sample.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_camera_frame_sample_get_pixel_buffer` as a method.
+pub fn CameraFrameSample::pixel_buffer(
+  self : CameraFrameSample,
+) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_sample_get_pixel_buffer(self.0)
+}
+
+///|
+/// `ar_camera_frame_sample_get_camera_frame_parameters` as a method.
+pub fn CameraFrameSample::camera_frame_parameters(
+  self : CameraFrameSample,
+) -> CameraFrameParameters raise @Objc2Runtime.CocoaError {
+  CameraFrameParameters(
+    ar_camera_frame_sample_get_camera_frame_parameters(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_camera_frame_parameters_is_equal_to_camera_frame_parameters` as a method.
+pub fn CameraFrameParameters::is_equal_to_camera_frame_parameters(
+  camera_frame_parameters? : CameraFrameParameters,
+  other_camera_frame_parameters? : CameraFrameParameters,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_parameters_is_equal_to_camera_frame_parameters(
+    camera_frame_parameters.map(fn(x) { x.0 }),
+    other_camera_frame_parameters.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_camera_frame_parameters_get_intrinsics` as a method.
+pub fn CameraFrameParameters::intrinsics(
+  self : CameraFrameParameters,
+) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_parameters_get_intrinsics(self.0)
+}
+
+///|
+/// `ar_camera_frame_parameters_get_extrinsics` as a method.
+pub fn CameraFrameParameters::extrinsics(
+  self : CameraFrameParameters,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_parameters_get_extrinsics(self.0)
+}
+
+///|
+/// `ar_camera_frame_parameters_get_capture_timestamp` as a method.
+pub fn CameraFrameParameters::capture_timestamp(
+  self : CameraFrameParameters,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_parameters_get_capture_timestamp(self.0)
+}
+
+///|
+/// `ar_camera_frame_parameters_get_mid_exposure_timestamp` as a method.
+pub fn CameraFrameParameters::mid_exposure_timestamp(
+  self : CameraFrameParameters,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_parameters_get_mid_exposure_timestamp(self.0)
+}
+
+///|
+/// `ar_camera_frame_parameters_get_color_temperature` as a method.
+pub fn CameraFrameParameters::color_temperature(
+  self : CameraFrameParameters,
+) -> UInt32 raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_parameters_get_color_temperature(self.0)
+}
+
+///|
+/// `ar_camera_frame_parameters_get_exposure_duration` as a method.
+pub fn CameraFrameParameters::exposure_duration(
+  self : CameraFrameParameters,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_parameters_get_exposure_duration(self.0)
+}
+
+///|
+/// `ar_camera_frame_parameters_get_camera_type` as a method.
+pub fn CameraFrameParameters::camera_type(
+  self : CameraFrameParameters,
+) -> ArCameraType raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_parameters_get_camera_type(self.0)
+}
+
+///|
+/// `ar_camera_frame_parameters_get_camera_position` as a method.
+pub fn CameraFrameParameters::camera_position(
+  self : CameraFrameParameters,
+) -> ArCameraPosition raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_parameters_get_camera_position(self.0)
+}
+
+///|
+/// `ar_camera_frame_provider_create` as a method.
+pub fn CameraFrameProvider::new() -> CameraFrameProvider raise @Objc2Runtime.CocoaError {
+  CameraFrameProvider(ar_camera_frame_provider_create().as_object())
+}
+
+///|
+/// `ar_camera_frame_provider_set_update_handler` as a method.
+pub fn CameraFrameProvider::set_update_handler(
+  self : CameraFrameProvider,
+  camera_video_format : CameraVideoFormat,
+  camera_frame_update_queue : @Dispatch.DispatchQueue?,
+  camera_frame_update_handler : (CameraFrame) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_provider_set_update_handler(
+    self.0,
+    camera_video_format.0,
+    camera_frame_update_queue,
+    fn(a0) { camera_frame_update_handler(CameraFrame(a0)) },
+  )
+}
+
+///|
+/// `ar_camera_frame_provider_is_supported` as a method.
+pub fn CameraFrameProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_provider_is_supported()
+}
+
+///|
+/// `ar_camera_frame_provider_get_required_authorization_type` as a method.
+pub fn CameraFrameProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_camera_frame_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_camera_region_anchor_is_equal_to_camera_region_anchor` as a method.
+pub fn CameraRegionAnchor::is_equal_to_camera_region_anchor(
+  camera_region_anchor? : CameraRegionAnchor,
+  other_camera_region_anchor? : CameraRegionAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchor_is_equal_to_camera_region_anchor(
+    camera_region_anchor.map(fn(x) { x.0 }),
+    other_camera_region_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_camera_region_anchor_create_with_parameters` as a method.
+pub fn CameraRegionAnchor::with_parameters(
+  origin_from_anchor_transform : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+  width : Double,
+  height : Double,
+  camera_enhancement : ArCameraRegionCameraEnhancement,
+) -> CameraRegionAnchor raise @Objc2Runtime.CocoaError {
+  CameraRegionAnchor(
+    ar_camera_region_anchor_create_with_parameters(
+      origin_from_anchor_transform, width, height, camera_enhancement,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_camera_region_anchor_get_width` as a method.
+pub fn CameraRegionAnchor::width(
+  self : CameraRegionAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchor_get_width(self.0)
+}
+
+///|
+/// `ar_camera_region_anchor_get_height` as a method.
+pub fn CameraRegionAnchor::height(
+  self : CameraRegionAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchor_get_height(self.0)
+}
+
+///|
+/// `ar_camera_region_anchor_get_camera_enhancement` as a method.
+pub fn CameraRegionAnchor::camera_enhancement(
+  self : CameraRegionAnchor,
+) -> ArCameraRegionCameraEnhancement raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchor_get_camera_enhancement(self.0)
+}
+
+///|
+/// `ar_camera_region_anchor_get_pixel_buffer` as a method.
+pub fn CameraRegionAnchor::pixel_buffer(
+  self : CameraRegionAnchor,
+) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchor_get_pixel_buffer(self.0)
+}
+
+///|
+/// `ar_camera_region_anchor_get_identifier` as a method.
+pub fn CameraRegionAnchor::identifier(
+  self : CameraRegionAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_camera_region_anchor_get_origin_from_anchor_transform` as a method.
+pub fn CameraRegionAnchor::origin_from_anchor_transform(
+  self : CameraRegionAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn CameraRegionAnchor::origin_from_anchor_transform_with_correction(
+  self : CameraRegionAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_camera_region_anchor_get_timestamp` as a method.
+pub fn CameraRegionAnchor::timestamp(
+  self : CameraRegionAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_camera_region_anchors_get_count` as a method.
+pub fn CameraRegionAnchors::count(
+  self : CameraRegionAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_camera_region_anchors_enumerate_anchors` as a method.
+pub fn CameraRegionAnchors::enumerate_anchors(
+  self : CameraRegionAnchors,
+  camera_region_anchors_enumerator : (CameraRegionAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_camera_region_anchors_enumerate_anchors(self.0, fn(a0) {
+    camera_region_anchors_enumerator(CameraRegionAnchor(a0))
+  })
+}
+
+///|
+/// `ar_camera_region_configuration_create` as a method.
+pub fn CameraRegionConfiguration::new() -> CameraRegionConfiguration raise @Objc2Runtime.CocoaError {
+  CameraRegionConfiguration(ar_camera_region_configuration_create().as_object())
+}
+
+///|
+/// `ar_camera_region_provider_create` as a method.
+pub fn CameraRegionProvider::new(
+  camera_region_configuration : CameraRegionConfiguration,
+) -> CameraRegionProvider raise @Objc2Runtime.CocoaError {
+  CameraRegionProvider(
+    ar_camera_region_provider_create(camera_region_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_camera_region_provider_is_supported` as a method.
+pub fn CameraRegionProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_camera_region_provider_is_supported()
+}
+
+///|
+/// `ar_camera_region_provider_get_required_authorization_type` as a method.
+pub fn CameraRegionProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_camera_region_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_camera_region_provider_set_update_handler_for_anchor_with_identifier` as a method.
+pub fn CameraRegionProvider::set_update_handler_for_anchor_with_identifier(
+  self : CameraRegionProvider,
+  camera_region_anchor_identifier : Bytes,
+  camera_region_anchor_updates_queue : @Dispatch.DispatchQueue?,
+  camera_region_anchor_update_handler : (
+    CameraRegionAnchor?,
+    CameraRegionAnchor?,
+    CameraRegionAnchor?,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_camera_region_provider_set_update_handler_for_anchor_with_identifier(
+    self.0,
+    camera_region_anchor_identifier,
+    camera_region_anchor_updates_queue,
+    fn(a0, a1, a2) {
+      camera_region_anchor_update_handler(
+        a0.map(fn(x) { CameraRegionAnchor(x) }),
+        a1.map(fn(x) { CameraRegionAnchor(x) }),
+        a2.map(fn(x) { CameraRegionAnchor(x) }),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_camera_region_provider_add_camera_region_anchor` as a method.
+pub fn CameraRegionProvider::add_camera_region_anchor(
+  self : CameraRegionProvider,
+  camera_region_anchor : CameraRegionAnchor,
+  add_anchor_completion_handler : (CameraRegionAnchor, Bool, ARKitError?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_camera_region_provider_add_camera_region_anchor(
+    self.0,
+    camera_region_anchor.0,
+    fn(a0, a1, a2) {
+      add_anchor_completion_handler(
+        CameraRegionAnchor(a0),
+        a1,
+        a2.map(fn(x) { ARKitError(x) }),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_camera_region_provider_remove_camera_region_anchor` as a method.
+pub fn CameraRegionProvider::remove_camera_region_anchor(
+  self : CameraRegionProvider,
+  camera_region_anchor : CameraRegionAnchor,
+  remove_anchor_completion_handler : (CameraRegionAnchor, Bool, ARKitError?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_camera_region_provider_remove_camera_region_anchor(
+    self.0,
+    camera_region_anchor.0,
+    fn(a0, a1, a2) {
+      remove_anchor_completion_handler(
+        CameraRegionAnchor(a0),
+        a1,
+        a2.map(fn(x) { ARKitError(x) }),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_camera_region_provider_remove_camera_region_anchor_with_identifier` as a method.
+pub fn CameraRegionProvider::remove_camera_region_anchor_with_identifier(
+  self : CameraRegionProvider,
+  camera_region_anchor_identifier : Bytes,
+  remove_anchor_with_identifier_completion_handler : @Objc2Runtime.Block,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_camera_region_provider_remove_camera_region_anchor_with_identifier(
+    self.0,
+    camera_region_anchor_identifier,
+    remove_anchor_with_identifier_completion_handler,
+  )
+}
+
+///|
+/// `ar_environment_probe_anchor_is_equal_to_environment_probe_anchor` as a method.
+pub fn EnvironmentProbeAnchor::is_equal_to_environment_probe_anchor(
+  environment_probe_anchor? : EnvironmentProbeAnchor,
+  other_environment_probe_anchor? : EnvironmentProbeAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_environment_probe_anchor_is_equal_to_environment_probe_anchor(
+    environment_probe_anchor.map(fn(x) { x.0 }),
+    other_environment_probe_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_environment_probe_anchor_get_environment_texture` as a method.
+pub fn EnvironmentProbeAnchor::environment_texture(
+  self : EnvironmentProbeAnchor,
+) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError {
+  ar_environment_probe_anchor_get_environment_texture(self.0)
+}
+
+///|
+/// `ar_environment_probe_anchor_get_camera_scale_reference` as a method.
+pub fn EnvironmentProbeAnchor::camera_scale_reference(
+  self : EnvironmentProbeAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_environment_probe_anchor_get_camera_scale_reference(self.0)
+}
+
+///|
+/// `ar_environment_probe_anchor_get_identifier` as a method.
+pub fn EnvironmentProbeAnchor::identifier(
+  self : EnvironmentProbeAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_environment_probe_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_environment_probe_anchor_get_origin_from_anchor_transform` as a method.
+pub fn EnvironmentProbeAnchor::origin_from_anchor_transform(
+  self : EnvironmentProbeAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_environment_probe_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn EnvironmentProbeAnchor::origin_from_anchor_transform_with_correction(
+  self : EnvironmentProbeAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_environment_probe_anchor_get_timestamp` as a method.
+pub fn EnvironmentProbeAnchor::timestamp(
+  self : EnvironmentProbeAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_environment_probe_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_environment_probe_anchors_get_count` as a method.
+pub fn EnvironmentProbeAnchors::count(
+  self : EnvironmentProbeAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_environment_probe_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_environment_probe_anchors_enumerate_anchors` as a method.
+pub fn EnvironmentProbeAnchors::enumerate_anchors(
+  self : EnvironmentProbeAnchors,
+  environment_probe_anchors_enumerator : (EnvironmentProbeAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_environment_probe_anchors_enumerate_anchors(self.0, fn(a0) {
+    environment_probe_anchors_enumerator(EnvironmentProbeAnchor(a0))
+  })
+}
+
+///|
+/// `ar_environment_light_estimation_configuration_create` as a method.
+pub fn EnvironmentLightEstimationConfiguration::new() -> EnvironmentLightEstimationConfiguration raise @Objc2Runtime.CocoaError {
+  EnvironmentLightEstimationConfiguration(
+    ar_environment_light_estimation_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_environment_light_estimation_provider_create` as a method.
+pub fn EnvironmentLightEstimationProvider::new(
+  environment_light_estimation_configuration : EnvironmentLightEstimationConfiguration,
+) -> EnvironmentLightEstimationProvider raise @Objc2Runtime.CocoaError {
+  EnvironmentLightEstimationProvider(
+    ar_environment_light_estimation_provider_create(
+      environment_light_estimation_configuration.0,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_environment_light_estimation_provider_is_supported` as a method.
+pub fn EnvironmentLightEstimationProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_environment_light_estimation_provider_is_supported()
+}
+
+///|
+/// `ar_environment_light_estimation_provider_set_update_handler` as a method.
+pub fn EnvironmentLightEstimationProvider::set_update_handler(
+  self : EnvironmentLightEstimationProvider,
+  environment_light_estimation_anchor_updates_queue : @Dispatch.DispatchQueue?,
+  environment_light_estimation_update_handler : (
+    EnvironmentProbeAnchors,
+    EnvironmentProbeAnchors,
+    EnvironmentProbeAnchors,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_environment_light_estimation_provider_set_update_handler(
+    self.0,
+    environment_light_estimation_anchor_updates_queue,
+    fn(a0, a1, a2) {
+      environment_light_estimation_update_handler(
+        EnvironmentProbeAnchors(a0),
+        EnvironmentProbeAnchors(a1),
+        EnvironmentProbeAnchors(a2),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_environment_light_estimation_provider_get_required_authorization_type` as a method.
+pub fn EnvironmentLightEstimationProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_environment_light_estimation_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_skeleton_joint_is_equal_to_skeleton_joint` as a method.
+pub fn SkeletonJoint::is_equal_to_skeleton_joint(
+  skeleton_joint? : SkeletonJoint,
+  other_skeleton_joint? : SkeletonJoint,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_skeleton_joint_is_equal_to_skeleton_joint(
+    skeleton_joint.map(fn(x) { x.0 }),
+    other_skeleton_joint.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_skeleton_joint_get_index` as a method.
+pub fn SkeletonJoint::index(
+  self : SkeletonJoint,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_skeleton_joint_get_index(self.0)
+}
+
+///|
+/// `ar_skeleton_joint_get_parent` as a method.
+pub fn SkeletonJoint::parent(
+  self : SkeletonJoint,
+) -> SkeletonJoint? raise @Objc2Runtime.CocoaError {
+  ar_skeleton_joint_get_parent(self.0).map(fn(o) {
+    SkeletonJoint(o.as_object())
+  })
+}
+
+///|
+/// `ar_skeleton_joint_get_parent_from_joint_transform` as a method.
+pub fn SkeletonJoint::parent_from_joint_transform(
+  self : SkeletonJoint,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_skeleton_joint_get_parent_from_joint_transform(self.0)
+}
+
+///|
+/// `ar_skeleton_joint_get_parent_from_joint_transform_with_correction` as a method.
+pub fn SkeletonJoint::parent_from_joint_transform_with_correction(
+  self : SkeletonJoint,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_skeleton_joint_get_parent_from_joint_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_skeleton_joint_get_anchor_from_joint_transform` as a method.
+pub fn SkeletonJoint::anchor_from_joint_transform(
+  self : SkeletonJoint,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_skeleton_joint_get_anchor_from_joint_transform(self.0)
+}
+
+///|
+/// `ar_skeleton_joint_get_anchor_from_joint_transform_with_correction` as a method.
+pub fn SkeletonJoint::anchor_from_joint_transform_with_correction(
+  self : SkeletonJoint,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_skeleton_joint_is_tracked` as a method.
+pub fn SkeletonJoint::is_tracked(self : SkeletonJoint) -> Bool {
+  ar_skeleton_joint_is_tracked(self.0)
+}
+
+///|
+/// `ar_hand_skeleton_create` as a method.
+pub fn HandSkeleton::new() -> HandSkeleton raise @Objc2Runtime.CocoaError {
+  HandSkeleton(ar_hand_skeleton_create().as_object())
+}
+
+///|
+/// `ar_hand_skeleton_is_equal_to_hand_skeleton` as a method.
+pub fn HandSkeleton::is_equal_to_hand_skeleton(
+  hand_skeleton? : HandSkeleton,
+  other_hand_skeleton? : HandSkeleton,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_hand_skeleton_is_equal_to_hand_skeleton(
+    hand_skeleton.map(fn(x) { x.0 }),
+    other_hand_skeleton.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_hand_skeleton_get_joint_named` as a method.
+pub fn HandSkeleton::joint_named(
+  self : HandSkeleton,
+  joint_name : ArHandSkeletonJointName,
+) -> SkeletonJoint raise @Objc2Runtime.CocoaError {
+  SkeletonJoint(
+    ar_hand_skeleton_get_joint_named(self.0, joint_name).as_object(),
+  )
+}
+
+///|
+/// `ar_hand_skeleton_get_joint_count` as a method.
+pub fn HandSkeleton::joint_count(
+  self : HandSkeleton,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_hand_skeleton_get_joint_count(self.0)
+}
+
+///|
+/// `ar_hand_skeleton_enumerate_joints` as a method.
+pub fn HandSkeleton::enumerate_joints(
+  self : HandSkeleton,
+  joint_enumerator : (SkeletonJoint) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_hand_skeleton_enumerate_joints(self.0, fn(a0) {
+    joint_enumerator(SkeletonJoint(a0))
+  })
+}
+
+///|
+/// `ar_hand_anchor_create` as a method.
+pub fn HandAnchor::new() -> HandAnchor raise @Objc2Runtime.CocoaError {
+  HandAnchor(ar_hand_anchor_create().as_object())
+}
+
+///|
+/// `ar_hand_anchor_is_equal_to_hand_anchor` as a method.
+pub fn HandAnchor::is_equal_to_hand_anchor(
+  anchor? : HandAnchor,
+  other_anchor? : HandAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_hand_anchor_is_equal_to_hand_anchor(
+    anchor.map(fn(x) { x.0 }),
+    other_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_hand_anchor_get_hand_skeleton` as a method.
+pub fn HandAnchor::hand_skeleton(
+  self : HandAnchor,
+) -> HandSkeleton? raise @Objc2Runtime.CocoaError {
+  ar_hand_anchor_get_hand_skeleton(self.0).map(fn(o) {
+    HandSkeleton(o.as_object())
+  })
+}
+
+///|
+/// `ar_hand_anchor_get_chirality` as a method.
+pub fn HandAnchor::chirality(
+  self : HandAnchor,
+) -> ArHandChirality raise @Objc2Runtime.CocoaError {
+  ar_hand_anchor_get_chirality(self.0)
+}
+
+///|
+/// `ar_hand_anchor_get_fidelity` as a method.
+pub fn HandAnchor::fidelity(
+  self : HandAnchor,
+) -> ArHandFidelity raise @Objc2Runtime.CocoaError {
+  ar_hand_anchor_get_fidelity(self.0)
+}
+
+///|
+/// `ar_hand_anchor_get_identifier` as a method.
+pub fn HandAnchor::identifier(
+  self : HandAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_hand_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_hand_anchor_get_origin_from_anchor_transform` as a method.
+pub fn HandAnchor::origin_from_anchor_transform(
+  self : HandAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_hand_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_hand_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn HandAnchor::origin_from_anchor_transform_with_correction(
+  self : HandAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_hand_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_hand_anchor_get_timestamp` as a method.
+pub fn HandAnchor::timestamp(
+  self : HandAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_hand_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_hand_anchor_is_tracked` as a method.
+pub fn HandAnchor::is_tracked(
+  self : HandAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_hand_anchor_is_tracked(self.0)
+}
+
+///|
+/// `ar_hand_tracking_configuration_create` as a method.
+pub fn HandTrackingConfiguration::new() -> HandTrackingConfiguration raise @Objc2Runtime.CocoaError {
+  HandTrackingConfiguration(ar_hand_tracking_configuration_create().as_object())
+}
+
+///|
+/// `ar_hand_tracking_provider_create` as a method.
+pub fn HandTrackingProvider::new(
+  hand_tracking_configuration : HandTrackingConfiguration,
+) -> HandTrackingProvider raise @Objc2Runtime.CocoaError {
+  HandTrackingProvider(
+    ar_hand_tracking_provider_create(hand_tracking_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_hand_tracking_provider_set_update_handler` as a method.
+pub fn HandTrackingProvider::set_update_handler(
+  self : HandTrackingProvider,
+  hand_anchor_updates_queue : @Dispatch.DispatchQueue?,
+  hand_tracking_update_handler : (HandAnchor, HandAnchor) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_hand_tracking_provider_set_update_handler(
+    self.0,
+    hand_anchor_updates_queue,
+    fn(a0, a1) { hand_tracking_update_handler(HandAnchor(a0), HandAnchor(a1)) },
+  )
+}
+
+///|
+/// `ar_hand_tracking_provider_is_supported` as a method.
+pub fn HandTrackingProvider::is_supported() -> Bool {
+  ar_hand_tracking_provider_is_supported()
+}
+
+///|
+/// `ar_hand_tracking_provider_get_latest_anchors` as a method.
+pub fn HandTrackingProvider::latest_anchors(
+  self : HandTrackingProvider,
+  hand_anchor_left : HandAnchor,
+  hand_anchor_right : HandAnchor,
+) -> Bool {
+  ar_hand_tracking_provider_get_latest_anchors(
+    self.0,
+    hand_anchor_left.0,
+    hand_anchor_right.0,
+  )
+}
+
+///|
+/// `ar_hand_tracking_provider_query_anchors_at_timestamp` as a method.
+pub fn HandTrackingProvider::query_anchors_at_timestamp(
+  self : HandTrackingProvider,
+  timestamp : Double,
+  hand_anchor_left : HandAnchor,
+  hand_anchor_right : HandAnchor,
+) -> ArHandAnchorQueryStatus raise @Objc2Runtime.CocoaError {
+  ar_hand_tracking_provider_query_anchors_at_timestamp(
+    self.0,
+    timestamp,
+    hand_anchor_left.0,
+    hand_anchor_right.0,
+  )
+}
+
+///|
+/// `ar_hand_tracking_provider_get_required_authorization_type` as a method.
+pub fn HandTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_hand_tracking_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_identifiers_is_equal_to_identifiers` as a method.
+pub fn ARKitIdentifiers::is_equal_to_identifiers(
+  identifiers? : ARKitIdentifiers,
+  other_identifiers? : ARKitIdentifiers,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_identifiers_is_equal_to_identifiers(
+    identifiers.map(fn(x) { x.0 }),
+    other_identifiers.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_identifiers_get_count` as a method.
+pub fn ARKitIdentifiers::count(
+  self : ARKitIdentifiers,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_identifiers_get_count(self.0)
+}
+
+///|
+/// `ar_identifiers_enumerate_identifiers` as a method.
+pub fn ARKitIdentifiers::enumerate_identifiers(
+  self : ARKitIdentifiers,
+  identifiers_enumerator : @Objc2Runtime.Block,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_identifiers_enumerate_identifiers(self.0, identifiers_enumerator)
+}
+
+///|
+/// `ar_image_anchor_is_equal_to_image_anchor` as a method.
+pub fn ImageAnchor::is_equal_to_image_anchor(
+  anchor? : ImageAnchor,
+  other_anchor? : ImageAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_image_anchor_is_equal_to_image_anchor(
+    anchor.map(fn(x) { x.0 }),
+    other_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_image_anchor_get_estimated_scale_factor` as a method.
+pub fn ImageAnchor::estimated_scale_factor(self : ImageAnchor) -> Double {
+  ar_image_anchor_get_estimated_scale_factor(self.0)
+}
+
+///|
+/// `ar_image_anchor_get_reference_image` as a method.
+pub fn ImageAnchor::reference_image(
+  self : ImageAnchor,
+) -> ReferenceImage raise @Objc2Runtime.CocoaError {
+  ReferenceImage(ar_image_anchor_get_reference_image(self.0).as_object())
+}
+
+///|
+/// `ar_image_anchor_get_identifier` as a method.
+pub fn ImageAnchor::identifier(
+  self : ImageAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_image_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_image_anchor_get_origin_from_anchor_transform` as a method.
+pub fn ImageAnchor::origin_from_anchor_transform(
+  self : ImageAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_image_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_image_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn ImageAnchor::origin_from_anchor_transform_with_correction(
+  self : ImageAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_image_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_image_anchor_get_timestamp` as a method.
+pub fn ImageAnchor::timestamp(
+  self : ImageAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_image_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_image_anchor_is_tracked` as a method.
+pub fn ImageAnchor::is_tracked(
+  self : ImageAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_image_anchor_is_tracked(self.0)
+}
+
+///|
+/// `ar_image_anchors_get_count` as a method.
+pub fn ImageAnchors::count(
+  self : ImageAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_image_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_image_anchors_enumerate_anchors` as a method.
+pub fn ImageAnchors::enumerate_anchors(
+  self : ImageAnchors,
+  image_anchors_enumerator : (ImageAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_image_anchors_enumerate_anchors(self.0, fn(a0) {
+    image_anchors_enumerator(ImageAnchor(a0))
+  })
+}
+
+///|
+/// `ar_reference_image_create_from_pixel_buffer` as a method.
+pub fn ReferenceImage::from_pixel_buffer(
+  pixel_buffer : @CoreVideo.CVPixelBuffer,
+  orientation : @ImageIO.CGImagePropertyOrientation,
+  physical_width : Double,
+) -> ReferenceImage raise @Objc2Runtime.CocoaError {
+  ReferenceImage(
+    ar_reference_image_create_from_pixel_buffer(
+      pixel_buffer, orientation, physical_width,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_reference_image_create_from_cgimage` as a method.
+pub fn ReferenceImage::from_cgimage(
+  image : @CoreGraphics.CGImage,
+  orientation : @ImageIO.CGImagePropertyOrientation,
+  physical_width : Double,
+) -> ReferenceImage raise @Objc2Runtime.CocoaError {
+  ReferenceImage(
+    ar_reference_image_create_from_cgimage(image, orientation, physical_width).as_object(),
+  )
+}
+
+///|
+/// `ar_reference_image_is_equal_to_reference_image` as a method.
+pub fn ReferenceImage::is_equal_to_reference_image(
+  reference_image? : ReferenceImage,
+  other_reference_image? : ReferenceImage,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_reference_image_is_equal_to_reference_image(
+    reference_image.map(fn(x) { x.0 }),
+    other_reference_image.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_reference_image_set_name` as a method.
+pub fn ReferenceImage::set_name(self : ReferenceImage, name : Bytes) -> Unit {
+  ar_reference_image_set_name(self.0, name)
+}
+
+///|
+/// `ar_reference_image_get_name` as a method.
+pub fn ReferenceImage::name(self : ReferenceImage) -> Bytes {
+  ar_reference_image_get_name(self.0)
+}
+
+///|
+/// `ar_reference_image_get_resource_group_name` as a method.
+pub fn ReferenceImage::resource_group_name(
+  self : ReferenceImage,
+) -> Bytes raise @Objc2Runtime.CocoaError {
+  ar_reference_image_get_resource_group_name(self.0)
+}
+
+///|
+/// `ar_reference_image_get_physical_width` as a method.
+pub fn ReferenceImage::physical_width(self : ReferenceImage) -> Double {
+  ar_reference_image_get_physical_width(self.0)
+}
+
+///|
+/// `ar_reference_image_get_physical_height` as a method.
+pub fn ReferenceImage::physical_height(self : ReferenceImage) -> Double {
+  ar_reference_image_get_physical_height(self.0)
+}
+
+///|
+/// `ar_reference_images_create` as a method.
+pub fn ReferenceImages::new() -> ReferenceImages raise @Objc2Runtime.CocoaError {
+  ReferenceImages(ar_reference_images_create().as_object())
+}
+
+///|
+/// `ar_reference_images_load_reference_images_in_group` as a method.
+pub fn ReferenceImages::load_reference_images_in_group(
+  group_name : String,
+  bundle? : @CoreFoundation.CFBundle,
+) -> ReferenceImages raise @Objc2Runtime.CocoaError {
+  ReferenceImages(
+    ar_reference_images_load_reference_images_in_group(group_name, bundle).as_object(),
+  )
+}
+
+///|
+/// `ar_reference_images_add_image` as a method.
+pub fn ReferenceImages::add_image(
+  self : ReferenceImages,
+  image_to_add : ReferenceImage,
+) -> Unit {
+  ar_reference_images_add_image(self.0, image_to_add.0)
+}
+
+///|
+/// `ar_reference_images_add_images` as a method.
+pub fn ReferenceImages::add_images(
+  self : ReferenceImages,
+  images_to_add : ReferenceImages,
+) -> Unit {
+  ar_reference_images_add_images(self.0, images_to_add.0)
+}
+
+///|
+/// `ar_reference_images_get_count` as a method.
+pub fn ReferenceImages::count(
+  self : ReferenceImages,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_reference_images_get_count(self.0)
+}
+
+///|
+/// `ar_reference_images_enumerate_images` as a method.
+pub fn ReferenceImages::enumerate_images(
+  self : ReferenceImages,
+  reference_images_enumerator : (ReferenceImage) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_images_enumerate_images(self.0, fn(a0) {
+    reference_images_enumerator(ReferenceImage(a0))
+  })
+}
+
+///|
+/// `ar_image_tracking_configuration_create` as a method.
+pub fn ImageTrackingConfiguration::new() -> ImageTrackingConfiguration raise @Objc2Runtime.CocoaError {
+  ImageTrackingConfiguration(
+    ar_image_tracking_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_image_tracking_configuration_add_reference_images` as a method.
+pub fn ImageTrackingConfiguration::add_reference_images(
+  self : ImageTrackingConfiguration,
+  reference_images : ReferenceImages,
+) -> Unit {
+  ar_image_tracking_configuration_add_reference_images(
+    self.0,
+    reference_images.0,
+  )
+}
+
+///|
+/// `ar_image_tracking_provider_create` as a method.
+pub fn ImageTrackingProvider::new(
+  image_tracking_configuration : ImageTrackingConfiguration,
+) -> ImageTrackingProvider raise @Objc2Runtime.CocoaError {
+  ImageTrackingProvider(
+    ar_image_tracking_provider_create(image_tracking_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_image_tracking_provider_set_update_handler` as a method.
+pub fn ImageTrackingProvider::set_update_handler(
+  self : ImageTrackingProvider,
+  image_tracking_updates_queue : @Dispatch.DispatchQueue?,
+  image_tracking_update_handler : (ImageAnchors, ImageAnchors, ImageAnchors) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_image_tracking_provider_set_update_handler(
+    self.0,
+    image_tracking_updates_queue,
+    fn(a0, a1, a2) {
+      image_tracking_update_handler(
+        ImageAnchors(a0),
+        ImageAnchors(a1),
+        ImageAnchors(a2),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_image_tracking_provider_copy_all_image_anchors` as a method.
+pub fn ImageTrackingProvider::all_image_anchors(
+  self : ImageTrackingProvider,
+) -> ImageAnchors raise @Objc2Runtime.CocoaError {
+  ImageAnchors(
+    ar_image_tracking_provider_copy_all_image_anchors(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_image_tracking_provider_is_supported` as a method.
+pub fn ImageTrackingProvider::is_supported() -> Bool {
+  ar_image_tracking_provider_is_supported()
+}
+
+///|
+/// `ar_image_tracking_provider_get_required_authorization_type` as a method.
+pub fn ImageTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_image_tracking_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box` as a method.
+pub fn ObjectAxisAlignedBoundingBox::is_equal_to_bounding_box(
+  bounding_box? : ObjectAxisAlignedBoundingBox,
+  other_bounding_box? : ObjectAxisAlignedBoundingBox,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box(
+    bounding_box.map(fn(x) { x.0 }),
+    other_bounding_box.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_object_axis_aligned_bounding_box_get_min` as a method.
+pub fn ObjectAxisAlignedBoundingBox::min(
+  self : ObjectAxisAlignedBoundingBox,
+) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
+  ar_object_axis_aligned_bounding_box_get_min(self.0)
+}
+
+///|
+/// `ar_object_axis_aligned_bounding_box_get_max` as a method.
+pub fn ObjectAxisAlignedBoundingBox::max(
+  self : ObjectAxisAlignedBoundingBox,
+) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
+  ar_object_axis_aligned_bounding_box_get_max(self.0)
+}
+
+///|
+/// `ar_object_axis_aligned_bounding_box_get_center` as a method.
+pub fn ObjectAxisAlignedBoundingBox::center(
+  self : ObjectAxisAlignedBoundingBox,
+) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
+  ar_object_axis_aligned_bounding_box_get_center(self.0)
+}
+
+///|
+/// `ar_object_axis_aligned_bounding_box_get_extent` as a method.
+pub fn ObjectAxisAlignedBoundingBox::extent(
+  self : ObjectAxisAlignedBoundingBox,
+) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError {
+  ar_object_axis_aligned_bounding_box_get_extent(self.0)
+}
+
+///|
+/// `ar_object_anchor_is_equal_to_object_anchor` as a method.
+pub fn ObjectAnchor::is_equal_to_object_anchor(
+  object_anchor? : ObjectAnchor,
+  other_object_anchor? : ObjectAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_object_anchor_is_equal_to_object_anchor(
+    object_anchor.map(fn(x) { x.0 }),
+    other_object_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_object_anchor_get_bounding_box` as a method.
+pub fn ObjectAnchor::bounding_box(
+  self : ObjectAnchor,
+) -> ObjectAxisAlignedBoundingBox raise @Objc2Runtime.CocoaError {
+  ObjectAxisAlignedBoundingBox(
+    ar_object_anchor_get_bounding_box(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_object_anchor_get_reference_object` as a method.
+pub fn ObjectAnchor::reference_object(
+  self : ObjectAnchor,
+) -> ReferenceObject raise @Objc2Runtime.CocoaError {
+  ReferenceObject(ar_object_anchor_get_reference_object(self.0).as_object())
+}
+
+///|
+/// `ar_object_anchors_get_count` as a method.
+pub fn ObjectAnchors::count(
+  self : ObjectAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_object_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_object_anchor_get_identifier` as a method.
+pub fn ObjectAnchor::identifier(
+  self : ObjectAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_object_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_object_anchor_get_origin_from_anchor_transform` as a method.
+pub fn ObjectAnchor::origin_from_anchor_transform(
+  self : ObjectAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_object_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_object_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn ObjectAnchor::origin_from_anchor_transform_with_correction(
+  self : ObjectAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_object_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_object_anchor_get_timestamp` as a method.
+pub fn ObjectAnchor::timestamp(
+  self : ObjectAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_object_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_object_anchor_is_tracked` as a method.
+pub fn ObjectAnchor::is_tracked(
+  self : ObjectAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_object_anchor_is_tracked(self.0)
+}
+
+///|
+/// `ar_object_anchors_enumerate_anchors` as a method.
+pub fn ObjectAnchors::enumerate_anchors(
+  self : ObjectAnchors,
+  object_anchors_enumerator : (ObjectAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_object_anchors_enumerate_anchors(self.0, fn(a0) {
+    object_anchors_enumerator(ObjectAnchor(a0))
+  })
+}
+
+///|
+/// `ar_reference_object_is_equal_to_reference_object` as a method.
+pub fn ReferenceObject::is_equal_to_reference_object(
+  reference_object? : ReferenceObject,
+  other_reference_object? : ReferenceObject,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_reference_object_is_equal_to_reference_object(
+    reference_object.map(fn(x) { x.0 }),
+    other_reference_object.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_reference_object_get_identifier` as a method.
+pub fn ReferenceObject::identifier(
+  self : ReferenceObject,
+  out_uuid : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_object_get_identifier(self.0, out_uuid)
+}
+
+///|
+/// `ar_reference_object_get_input_file_path` as a method.
+pub fn ReferenceObject::input_file_path(
+  self : ReferenceObject,
+) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError {
+  ar_reference_object_get_input_file_path(self.0)
+}
+
+///|
+/// `ar_reference_object_get_usdz_file_path` as a method.
+pub fn ReferenceObject::usdz_file_path(
+  self : ReferenceObject,
+) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError {
+  ar_reference_object_get_usdz_file_path(self.0)
+}
+
+///|
+/// `ar_reference_object_get_name` as a method.
+pub fn ReferenceObject::name(
+  self : ReferenceObject,
+) -> Bytes raise @Objc2Runtime.CocoaError {
+  ar_reference_object_get_name(self.0)
+}
+
+///|
+/// `ar_reference_object_configuration_create` as a method.
+pub fn ReferenceObjectConfiguration::new() -> ReferenceObjectConfiguration raise @Objc2Runtime.CocoaError {
+  ReferenceObjectConfiguration(
+    ar_reference_object_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_reference_object_configuration_is_equal_to_reference_object_configuration` as a method.
+pub fn ReferenceObjectConfiguration::is_equal_to_reference_object_configuration(
+  reference_object_configuration? : ReferenceObjectConfiguration,
+  other_reference_object_configuration? : ReferenceObjectConfiguration,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_reference_object_configuration_is_equal_to_reference_object_configuration(
+    reference_object_configuration.map(fn(x) { x.0 }),
+    other_reference_object_configuration.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_reference_object_configuration_enable_high_frame_rate_tracking` as a method.
+pub fn ReferenceObjectConfiguration::enable_high_frame_rate_tracking(
+  self : ReferenceObjectConfiguration,
+  high_frame_rate_tracking_enabled : Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_object_configuration_enable_high_frame_rate_tracking(
+    self.0,
+    high_frame_rate_tracking_enabled,
+  )
+}
+
+///|
+/// `ar_reference_object_configuration_is_high_frame_rate_tracking_enabled` as a method.
+pub fn ReferenceObjectConfiguration::is_high_frame_rate_tracking_enabled(
+  self : ReferenceObjectConfiguration,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_reference_object_configuration_is_high_frame_rate_tracking_enabled(self.0)
+}
+
+///|
+/// `ar_reference_object_load_from_url` as a method.
+pub fn ReferenceObject::load_from_url(
+  url : @CoreFoundation.CFURL,
+  completion_handler : (
+    @CoreFoundation.CFURL,
+    Bool,
+    ARKitError?,
+    ReferenceObject?,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_object_load_from_url(url, fn(a0, a1, a2, a3) {
+    completion_handler(
+      a0,
+      a1,
+      a2.map(fn(x) { ARKitError(x) }),
+      a3.map(fn(x) { ReferenceObject(x) }),
+    )
+  })
+}
+
+///|
+/// `ar_reference_object_load_from_url_with_configuration` as a method.
+pub fn ReferenceObject::load_from_url_with_configuration(
+  url : @CoreFoundation.CFURL,
+  configuration : ReferenceObjectConfiguration,
+  completion_handler : (
+    @CoreFoundation.CFURL,
+    Bool,
+    ARKitError?,
+    ReferenceObject?,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_object_load_from_url_with_configuration(url, configuration.0, fn(
+    a0,
+    a1,
+    a2,
+    a3,
+  ) {
+    completion_handler(
+      a0,
+      a1,
+      a2.map(fn(x) { ARKitError(x) }),
+      a3.map(fn(x) { ReferenceObject(x) }),
+    )
+  })
+}
+
+///|
+/// `ar_reference_object_load_with_name` as a method.
+pub fn ReferenceObject::load_with_name(
+  name : String,
+  bundle : @CoreFoundation.CFBundle?,
+  completion_handler : (
+    Bytes,
+    @CoreFoundation.CFBundle,
+    Bool,
+    ARKitError?,
+    ReferenceObject?,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_object_load_with_name(name, bundle, fn(a0, a1, a2, a3, a4) {
+    completion_handler(
+      a0,
+      a1,
+      a2,
+      a3.map(fn(x) { ARKitError(x) }),
+      a4.map(fn(x) { ReferenceObject(x) }),
+    )
+  })
+}
+
+///|
+/// `ar_reference_object_load_with_name_and_configuration` as a method.
+pub fn ReferenceObject::load_with_name_and_configuration(
+  name : String,
+  bundle : @CoreFoundation.CFBundle?,
+  configuration : ReferenceObjectConfiguration,
+  completion_handler : (
+    Bytes,
+    @CoreFoundation.CFBundle,
+    Bool,
+    ARKitError?,
+    ReferenceObject?,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_object_load_with_name_and_configuration(
+    name,
+    bundle,
+    configuration.0,
+    fn(a0, a1, a2, a3, a4) {
+      completion_handler(
+        a0,
+        a1,
+        a2,
+        a3.map(fn(x) { ARKitError(x) }),
+        a4.map(fn(x) { ReferenceObject(x) }),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_reference_objects_create` as a method.
+pub fn ReferenceObjects::new() -> ReferenceObjects raise @Objc2Runtime.CocoaError {
+  ReferenceObjects(ar_reference_objects_create().as_object())
+}
+
+///|
+/// `ar_reference_objects_add_object` as a method.
+pub fn ReferenceObjects::add_object(
+  self : ReferenceObjects,
+  object_to_add : ReferenceObject,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_objects_add_object(self.0, object_to_add.0)
+}
+
+///|
+/// `ar_reference_objects_add_objects` as a method.
+pub fn ReferenceObjects::add_objects(
+  self : ReferenceObjects,
+  objects_to_add : ReferenceObjects,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_objects_add_objects(self.0, objects_to_add.0)
+}
+
+///|
+/// `ar_reference_objects_get_count` as a method.
+pub fn ReferenceObjects::count(
+  self : ReferenceObjects,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_reference_objects_get_count(self.0)
+}
+
+///|
+/// `ar_reference_objects_enumerate_objects` as a method.
+pub fn ReferenceObjects::enumerate_objects(
+  self : ReferenceObjects,
+  reference_objects_enumerator : (ReferenceObject) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_reference_objects_enumerate_objects(self.0, fn(a0) {
+    reference_objects_enumerator(ReferenceObject(a0))
+  })
+}
+
+///|
+/// `ar_object_tracking_configuration_create` as a method.
+pub fn ObjectTrackingConfiguration::new() -> ObjectTrackingConfiguration raise @Objc2Runtime.CocoaError {
+  ObjectTrackingConfiguration(
+    ar_object_tracking_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_object_tracking_configuration_add_reference_objects` as a method.
+pub fn ObjectTrackingConfiguration::add_reference_objects(
+  self : ObjectTrackingConfiguration,
+  reference_objects : ReferenceObjects,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_add_reference_objects(
+    self.0,
+    reference_objects.0,
+  )
+}
+
+///|
+/// `ar_object_tracking_configuration_set_maximum_trackable_instances` as a method.
+pub fn ObjectTrackingConfiguration::set_maximum_trackable_instances(
+  self : ObjectTrackingConfiguration,
+  maximum_trackable_instances : Int32,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_set_maximum_trackable_instances(
+    self.0,
+    maximum_trackable_instances,
+  )
+}
+
+///|
+/// `ar_object_tracking_configuration_get_maximum_trackable_instances` as a method.
+pub fn ObjectTrackingConfiguration::maximum_trackable_instances(
+  self : ObjectTrackingConfiguration,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_get_maximum_trackable_instances(self.0)
+}
+
+///|
+/// `ar_object_tracking_configuration_set_maximum_instances_per_reference_object` as a method.
+pub fn ObjectTrackingConfiguration::set_maximum_instances_per_reference_object(
+  self : ObjectTrackingConfiguration,
+  maximum_instances_per_reference_object : Int32,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_set_maximum_instances_per_reference_object(
+    self.0,
+    maximum_instances_per_reference_object,
+  )
+}
+
+///|
+/// `ar_object_tracking_configuration_get_maximum_instances_per_reference_object` as a method.
+pub fn ObjectTrackingConfiguration::maximum_instances_per_reference_object(
+  self : ObjectTrackingConfiguration,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_get_maximum_instances_per_reference_object(
+    self.0,
+  )
+}
+
+///|
+/// `ar_object_tracking_configuration_set_detection_rate` as a method.
+pub fn ObjectTrackingConfiguration::set_detection_rate(
+  self : ObjectTrackingConfiguration,
+  detection_rate : Double,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_set_detection_rate(self.0, detection_rate)
+}
+
+///|
+/// `ar_object_tracking_configuration_get_detection_rate` as a method.
+pub fn ObjectTrackingConfiguration::detection_rate(
+  self : ObjectTrackingConfiguration,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_get_detection_rate(self.0)
+}
+
+///|
+/// `ar_object_tracking_configuration_set_stationary_object_tracking_rate` as a method.
+pub fn ObjectTrackingConfiguration::set_stationary_object_tracking_rate(
+  self : ObjectTrackingConfiguration,
+  stationary_object_tracking_rate : Double,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_set_stationary_object_tracking_rate(
+    self.0,
+    stationary_object_tracking_rate,
+  )
+}
+
+///|
+/// `ar_object_tracking_configuration_get_stationary_object_tracking_rate` as a method.
+pub fn ObjectTrackingConfiguration::stationary_object_tracking_rate(
+  self : ObjectTrackingConfiguration,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_get_stationary_object_tracking_rate(self.0)
+}
+
+///|
+/// `ar_object_tracking_configuration_set_moving_object_tracking_rate` as a method.
+pub fn ObjectTrackingConfiguration::set_moving_object_tracking_rate(
+  self : ObjectTrackingConfiguration,
+  moving_object_tracking_rate : Double,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_set_moving_object_tracking_rate(
+    self.0,
+    moving_object_tracking_rate,
+  )
+}
+
+///|
+/// `ar_object_tracking_configuration_get_moving_object_tracking_rate` as a method.
+pub fn ObjectTrackingConfiguration::moving_object_tracking_rate(
+  self : ObjectTrackingConfiguration,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_configuration_get_moving_object_tracking_rate(self.0)
+}
+
+///|
+/// `ar_object_tracking_provider_create` as a method.
+pub fn ObjectTrackingProvider::new(
+  object_tracking_configuration : ObjectTrackingConfiguration,
+) -> ObjectTrackingProvider raise @Objc2Runtime.CocoaError {
+  ObjectTrackingProvider(
+    ar_object_tracking_provider_create(object_tracking_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_object_tracking_provider_set_update_handler` as a method.
+pub fn ObjectTrackingProvider::set_update_handler(
+  self : ObjectTrackingProvider,
+  object_tracking_updates_queue : @Dispatch.DispatchQueue?,
+  object_tracking_update_handler : (ObjectAnchors, ObjectAnchors, ObjectAnchors) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_provider_set_update_handler(
+    self.0,
+    object_tracking_updates_queue,
+    fn(a0, a1, a2) {
+      object_tracking_update_handler(
+        ObjectAnchors(a0),
+        ObjectAnchors(a1),
+        ObjectAnchors(a2),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_object_tracking_provider_copy_all_object_anchors` as a method.
+pub fn ObjectTrackingProvider::all_object_anchors(
+  self : ObjectTrackingProvider,
+) -> ObjectAnchors raise @Objc2Runtime.CocoaError {
+  ObjectAnchors(
+    ar_object_tracking_provider_copy_all_object_anchors(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_object_tracking_provider_is_supported` as a method.
+pub fn ObjectTrackingProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_provider_is_supported()
+}
+
+///|
+/// `ar_object_tracking_provider_get_required_authorization_type` as a method.
+pub fn ObjectTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_object_tracking_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_geometry_element_is_equal_to_geometry_element` as a method.
+pub fn GeometryElement::is_equal_to_geometry_element(
+  geometry_element? : GeometryElement,
+  other_geometry_element? : GeometryElement,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_geometry_element_is_equal_to_geometry_element(
+    geometry_element.map(fn(x) { x.0 }),
+    other_geometry_element.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_geometry_element_get_buffer` as a method.
+pub fn GeometryElement::buffer(
+  self : GeometryElement,
+) -> @Metal.MTLBuffer raise @Objc2Runtime.CocoaError {
+  ar_geometry_element_get_buffer(self.0)
+}
+
+///|
+/// `ar_geometry_element_get_count` as a method.
+pub fn GeometryElement::count(
+  self : GeometryElement,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_geometry_element_get_count(self.0)
+}
+
+///|
+/// `ar_geometry_element_get_bytes_per_index` as a method.
+pub fn GeometryElement::bytes_per_index(
+  self : GeometryElement,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_geometry_element_get_bytes_per_index(self.0)
+}
+
+///|
+/// `ar_geometry_element_get_index_count_per_primitive` as a method.
+pub fn GeometryElement::index_count_per_primitive(
+  self : GeometryElement,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_geometry_element_get_index_count_per_primitive(self.0)
+}
+
+///|
+/// `ar_geometry_element_get_primitive_type` as a method.
+pub fn GeometryElement::primitive_type(
+  self : GeometryElement,
+) -> ArGeometryPrimitiveType raise @Objc2Runtime.CocoaError {
+  ar_geometry_element_get_primitive_type(self.0)
+}
+
+///|
+/// `ar_geometry_source_is_equal_to_geometry_source` as a method.
+pub fn GeometrySource::is_equal_to_geometry_source(
+  geometry_source? : GeometrySource,
+  other_geometry_source? : GeometrySource,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_geometry_source_is_equal_to_geometry_source(
+    geometry_source.map(fn(x) { x.0 }),
+    other_geometry_source.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_geometry_source_get_buffer` as a method.
+pub fn GeometrySource::buffer(
+  self : GeometrySource,
+) -> @Metal.MTLBuffer raise @Objc2Runtime.CocoaError {
+  ar_geometry_source_get_buffer(self.0)
+}
+
+///|
+/// `ar_geometry_source_get_count` as a method.
+pub fn GeometrySource::count(
+  self : GeometrySource,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_geometry_source_get_count(self.0)
+}
+
+///|
+/// `ar_geometry_source_get_format` as a method.
+pub fn GeometrySource::format(
+  self : GeometrySource,
+) -> @Metal.MTLVertexFormat raise @Objc2Runtime.CocoaError {
+  ar_geometry_source_get_format(self.0)
+}
+
+///|
+/// `ar_geometry_source_get_components_per_vector` as a method.
+pub fn GeometrySource::components_per_vector(
+  self : GeometrySource,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_geometry_source_get_components_per_vector(self.0)
+}
+
+///|
+/// `ar_geometry_source_get_offset` as a method.
+pub fn GeometrySource::offset(
+  self : GeometrySource,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_geometry_source_get_offset(self.0)
+}
+
+///|
+/// `ar_geometry_source_get_stride` as a method.
+pub fn GeometrySource::stride(
+  self : GeometrySource,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_geometry_source_get_stride(self.0)
+}
+
+///|
+/// `ar_mesh_geometry_is_equal_to_mesh_geometry` as a method.
+pub fn MeshGeometry::is_equal_to_mesh_geometry(
+  mesh_geometry? : MeshGeometry,
+  other_mesh_geometry? : MeshGeometry,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_mesh_geometry_is_equal_to_mesh_geometry(
+    mesh_geometry.map(fn(x) { x.0 }),
+    other_mesh_geometry.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_mesh_geometry_get_vertices` as a method.
+pub fn MeshGeometry::vertices(
+  self : MeshGeometry,
+) -> GeometrySource raise @Objc2Runtime.CocoaError {
+  GeometrySource(ar_mesh_geometry_get_vertices(self.0).as_object())
+}
+
+///|
+/// `ar_mesh_geometry_get_normals` as a method.
+pub fn MeshGeometry::normals(
+  self : MeshGeometry,
+) -> GeometrySource raise @Objc2Runtime.CocoaError {
+  GeometrySource(ar_mesh_geometry_get_normals(self.0).as_object())
+}
+
+///|
+/// `ar_mesh_geometry_get_faces` as a method.
+pub fn MeshGeometry::faces(
+  self : MeshGeometry,
+) -> GeometryElement raise @Objc2Runtime.CocoaError {
+  GeometryElement(ar_mesh_geometry_get_faces(self.0).as_object())
+}
+
+///|
+/// `ar_mesh_geometry_get_classification` as a method.
+pub fn MeshGeometry::classification(
+  self : MeshGeometry,
+) -> GeometrySource? raise @Objc2Runtime.CocoaError {
+  ar_mesh_geometry_get_classification(self.0).map(fn(o) {
+    GeometrySource(o.as_object())
+  })
+}
+
+///|
+/// `ar_mesh_geometries_get_count` as a method.
+pub fn MeshGeometries::count(
+  self : MeshGeometries,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_mesh_geometries_get_count(self.0)
+}
+
+///|
+/// `ar_mesh_geometries_enumerate_geometries` as a method.
+pub fn MeshGeometries::enumerate_geometries(
+  self : MeshGeometries,
+  mesh_geometries_enumerator : (MeshGeometry) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_mesh_geometries_enumerate_geometries(self.0, fn(a0) {
+    mesh_geometries_enumerator(MeshGeometry(a0))
+  })
+}
+
+///|
+/// `ar_mesh_anchor_is_equal_to_mesh_anchor` as a method.
+pub fn MeshAnchor::is_equal_to_mesh_anchor(
+  mesh_anchor? : MeshAnchor,
+  other_mesh_anchor? : MeshAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_mesh_anchor_is_equal_to_mesh_anchor(
+    mesh_anchor.map(fn(x) { x.0 }),
+    other_mesh_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_mesh_anchor_get_geometry` as a method.
+pub fn MeshAnchor::geometry(
+  self : MeshAnchor,
+) -> MeshGeometry raise @Objc2Runtime.CocoaError {
+  MeshGeometry(ar_mesh_anchor_get_geometry(self.0).as_object())
+}
+
+///|
+/// `ar_mesh_anchor_get_identifier` as a method.
+pub fn MeshAnchor::identifier(
+  self : MeshAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_mesh_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_mesh_anchor_get_origin_from_anchor_transform` as a method.
+pub fn MeshAnchor::origin_from_anchor_transform(
+  self : MeshAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_mesh_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_mesh_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn MeshAnchor::origin_from_anchor_transform_with_correction(
+  self : MeshAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_mesh_anchor_get_timestamp` as a method.
+pub fn MeshAnchor::timestamp(
+  self : MeshAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_mesh_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_mesh_anchors_get_count` as a method.
+pub fn MeshAnchors::count(
+  self : MeshAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_mesh_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_mesh_anchors_enumerate_anchors` as a method.
+pub fn MeshAnchors::enumerate_anchors(
+  self : MeshAnchors,
+  mesh_anchors_enumerator : (MeshAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_mesh_anchors_enumerate_anchors(self.0, fn(a0) {
+    mesh_anchors_enumerator(MeshAnchor(a0))
+  })
+}
+
+///|
+/// `ar_scene_reconstruction_configuration_create` as a method.
+pub fn SceneReconstructionConfiguration::new() -> SceneReconstructionConfiguration raise @Objc2Runtime.CocoaError {
+  SceneReconstructionConfiguration(
+    ar_scene_reconstruction_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_scene_reconstruction_configuration_get_scene_reconstruction_mode` as a method.
+pub fn SceneReconstructionConfiguration::scene_reconstruction_mode(
+  self : SceneReconstructionConfiguration,
+) -> ArSceneReconstructionMode raise @Objc2Runtime.CocoaError {
+  ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(self.0)
+}
+
+///|
+/// `ar_scene_reconstruction_configuration_set_scene_reconstruction_mode` as a method.
+pub fn SceneReconstructionConfiguration::set_scene_reconstruction_mode(
+  self : SceneReconstructionConfiguration,
+  scene_reconstruction_mode : ArSceneReconstructionMode,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(
+    self.0,
+    scene_reconstruction_mode,
+  )
+}
+
+///|
+/// `ar_scene_reconstruction_provider_create` as a method.
+pub fn SceneReconstructionProvider::new(
+  scene_reconstruction_configuration : SceneReconstructionConfiguration,
+) -> SceneReconstructionProvider raise @Objc2Runtime.CocoaError {
+  SceneReconstructionProvider(
+    ar_scene_reconstruction_provider_create(
+      scene_reconstruction_configuration.0,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_scene_reconstruction_provider_set_update_handler` as a method.
+pub fn SceneReconstructionProvider::set_update_handler(
+  self : SceneReconstructionProvider,
+  scene_reconstruction_updates_queue : @Dispatch.DispatchQueue?,
+  scene_reconstruction_update_handler : (MeshAnchors, MeshAnchors, MeshAnchors) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_scene_reconstruction_provider_set_update_handler(
+    self.0,
+    scene_reconstruction_updates_queue,
+    fn(a0, a1, a2) {
+      scene_reconstruction_update_handler(
+        MeshAnchors(a0),
+        MeshAnchors(a1),
+        MeshAnchors(a2),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_scene_reconstruction_provider_copy_all_mesh_anchors` as a method.
+pub fn SceneReconstructionProvider::all_mesh_anchors(
+  self : SceneReconstructionProvider,
+) -> MeshAnchors raise @Objc2Runtime.CocoaError {
+  MeshAnchors(
+    ar_scene_reconstruction_provider_copy_all_mesh_anchors(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_scene_reconstruction_provider_is_supported` as a method.
+pub fn SceneReconstructionProvider::is_supported() -> Bool {
+  ar_scene_reconstruction_provider_is_supported()
+}
+
+///|
+/// `ar_scene_reconstruction_provider_get_required_authorization_type` as a method.
+pub fn SceneReconstructionProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_scene_reconstruction_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_plane_detection_configuration_create` as a method.
+pub fn PlaneDetectionConfiguration::new() -> PlaneDetectionConfiguration raise @Objc2Runtime.CocoaError {
+  PlaneDetectionConfiguration(
+    ar_plane_detection_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_plane_detection_configuration_set_alignment` as a method.
+pub fn PlaneDetectionConfiguration::set_alignment(
+  self : PlaneDetectionConfiguration,
+  alignment : ArPlaneAlignment,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_plane_detection_configuration_set_alignment(self.0, alignment)
+}
+
+///|
+/// `ar_plane_anchor_is_equal_to_plane_anchor` as a method.
+pub fn PlaneAnchor::is_equal_to_plane_anchor(
+  anchor? : PlaneAnchor,
+  other_anchor? : PlaneAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_plane_anchor_is_equal_to_plane_anchor(
+    anchor.map(fn(x) { x.0 }),
+    other_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_plane_anchor_get_alignment` as a method.
+pub fn PlaneAnchor::alignment(
+  self : PlaneAnchor,
+) -> ArPlaneAlignment raise @Objc2Runtime.CocoaError {
+  ar_plane_anchor_get_alignment(self.0)
+}
+
+///|
+/// `ar_plane_anchor_get_geometry` as a method.
+pub fn PlaneAnchor::geometry(
+  self : PlaneAnchor,
+) -> PlaneGeometry raise @Objc2Runtime.CocoaError {
+  PlaneGeometry(ar_plane_anchor_get_geometry(self.0).as_object())
+}
+
+///|
+/// `ar_plane_anchor_get_plane_classification` as a method.
+pub fn PlaneAnchor::plane_classification(
+  self : PlaneAnchor,
+) -> ArPlaneClassification raise @Objc2Runtime.CocoaError {
+  ar_plane_anchor_get_plane_classification(self.0)
+}
+
+///|
+/// `ar_plane_anchor_get_surface_classification` as a method.
+pub fn PlaneAnchor::surface_classification(
+  self : PlaneAnchor,
+) -> ArSurfaceClassification raise @Objc2Runtime.CocoaError {
+  ar_plane_anchor_get_surface_classification(self.0)
+}
+
+///|
+/// `ar_plane_anchor_get_identifier` as a method.
+pub fn PlaneAnchor::identifier(
+  self : PlaneAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_plane_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_plane_anchor_get_origin_from_anchor_transform` as a method.
+pub fn PlaneAnchor::origin_from_anchor_transform(
+  self : PlaneAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_plane_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_plane_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn PlaneAnchor::origin_from_anchor_transform_with_correction(
+  self : PlaneAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_plane_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_plane_anchor_get_timestamp` as a method.
+pub fn PlaneAnchor::timestamp(
+  self : PlaneAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_plane_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_plane_geometry_is_equal_to_plane_geometry` as a method.
+pub fn PlaneGeometry::is_equal_to_plane_geometry(
+  plane_geometry? : PlaneGeometry,
+  other_plane_geometry? : PlaneGeometry,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_plane_geometry_is_equal_to_plane_geometry(
+    plane_geometry.map(fn(x) { x.0 }),
+    other_plane_geometry.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_plane_geometry_get_mesh_vertices` as a method.
+pub fn PlaneGeometry::mesh_vertices(
+  self : PlaneGeometry,
+) -> GeometrySource raise @Objc2Runtime.CocoaError {
+  GeometrySource(ar_plane_geometry_get_mesh_vertices(self.0).as_object())
+}
+
+///|
+/// `ar_plane_geometry_get_mesh_faces` as a method.
+pub fn PlaneGeometry::mesh_faces(
+  self : PlaneGeometry,
+) -> GeometryElement raise @Objc2Runtime.CocoaError {
+  GeometryElement(ar_plane_geometry_get_mesh_faces(self.0).as_object())
+}
+
+///|
+/// `ar_plane_geometry_get_plane_extent` as a method.
+pub fn PlaneGeometry::plane_extent(
+  self : PlaneGeometry,
+) -> PlaneExtent raise @Objc2Runtime.CocoaError {
+  PlaneExtent(ar_plane_geometry_get_plane_extent(self.0).as_object())
+}
+
+///|
+/// `ar_plane_extent_is_equal_to_plane_extent` as a method.
+pub fn PlaneExtent::is_equal_to_plane_extent(
+  plane_extent? : PlaneExtent,
+  other_plane_extent? : PlaneExtent,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_plane_extent_is_equal_to_plane_extent(
+    plane_extent.map(fn(x) { x.0 }),
+    other_plane_extent.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_plane_extent_get_width` as a method.
+pub fn PlaneExtent::width(self : PlaneExtent) -> Double {
+  ar_plane_extent_get_width(self.0)
+}
+
+///|
+/// `ar_plane_extent_get_height` as a method.
+pub fn PlaneExtent::height(self : PlaneExtent) -> Double {
+  ar_plane_extent_get_height(self.0)
+}
+
+///|
+/// `ar_plane_extent_get_plane_anchor_from_plane_extent_transform` as a method.
+pub fn PlaneExtent::plane_anchor_from_plane_extent_transform(
+  self : PlaneExtent,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_plane_extent_get_plane_anchor_from_plane_extent_transform(self.0)
+}
+
+///|
+/// `ar_plane_anchors_get_count` as a method.
+pub fn PlaneAnchors::count(
+  self : PlaneAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_plane_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_plane_anchors_enumerate_anchors` as a method.
+pub fn PlaneAnchors::enumerate_anchors(
+  self : PlaneAnchors,
+  plane_anchors_enumerator : (PlaneAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_plane_anchors_enumerate_anchors(self.0, fn(a0) {
+    plane_anchors_enumerator(PlaneAnchor(a0))
+  })
+}
+
+///|
+/// `ar_plane_detection_provider_create` as a method.
+pub fn PlaneDetectionProvider::new(
+  plane_detection_configuration : PlaneDetectionConfiguration,
+) -> PlaneDetectionProvider raise @Objc2Runtime.CocoaError {
+  PlaneDetectionProvider(
+    ar_plane_detection_provider_create(plane_detection_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_plane_detection_provider_set_update_handler` as a method.
+pub fn PlaneDetectionProvider::set_update_handler(
+  self : PlaneDetectionProvider,
+  plane_detection_updates_queue : @Dispatch.DispatchQueue?,
+  plane_detection_update_handler : (PlaneAnchors, PlaneAnchors, PlaneAnchors) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_plane_detection_provider_set_update_handler(
+    self.0,
+    plane_detection_updates_queue,
+    fn(a0, a1, a2) {
+      plane_detection_update_handler(
+        PlaneAnchors(a0),
+        PlaneAnchors(a1),
+        PlaneAnchors(a2),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_plane_detection_provider_copy_all_plane_anchors` as a method.
+pub fn PlaneDetectionProvider::all_plane_anchors(
+  self : PlaneDetectionProvider,
+) -> PlaneAnchors raise @Objc2Runtime.CocoaError {
+  PlaneAnchors(
+    ar_plane_detection_provider_copy_all_plane_anchors(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_plane_detection_provider_is_supported` as a method.
+pub fn PlaneDetectionProvider::is_supported() -> Bool {
+  ar_plane_detection_provider_is_supported()
+}
+
+///|
+/// `ar_plane_detection_provider_get_required_authorization_type` as a method.
+pub fn PlaneDetectionProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_plane_detection_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_room_anchor_is_equal_to_room_anchor` as a method.
+pub fn RoomAnchor::is_equal_to_room_anchor(
+  room_anchor? : RoomAnchor,
+  other_room_anchor? : RoomAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_room_anchor_is_equal_to_room_anchor(
+    room_anchor.map(fn(x) { x.0 }),
+    other_room_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_room_anchor_is_current_room` as a method.
+pub fn RoomAnchor::is_current_room(
+  self : RoomAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_room_anchor_is_current_room(self.0)
+}
+
+///|
+/// `ar_room_anchor_get_geometry` as a method.
+pub fn RoomAnchor::geometry(
+  self : RoomAnchor,
+) -> MeshGeometry raise @Objc2Runtime.CocoaError {
+  MeshGeometry(ar_room_anchor_get_geometry(self.0).as_object())
+}
+
+///|
+/// `ar_room_anchor_get_mesh_geometries_for_classification` as a method.
+pub fn RoomAnchor::mesh_geometries_for_classification(
+  self : RoomAnchor,
+  classification : ArMeshClassification,
+) -> MeshGeometries raise @Objc2Runtime.CocoaError {
+  MeshGeometries(
+    ar_room_anchor_get_mesh_geometries_for_classification(
+      self.0,
+      classification,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_room_anchor_get_mesh_geometries_for_surface_classification` as a method.
+pub fn RoomAnchor::mesh_geometries_for_surface_classification(
+  self : RoomAnchor,
+  classification : ArSurfaceClassification,
+) -> MeshGeometries raise @Objc2Runtime.CocoaError {
+  MeshGeometries(
+    ar_room_anchor_get_mesh_geometries_for_surface_classification(
+      self.0,
+      classification,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_room_anchor_contains_point` as a method.
+pub fn RoomAnchor::contains_point(
+  self : RoomAnchor,
+  point : (Double, Double, Double),
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_room_anchor_contains_point(self.0, point)
+}
+
+///|
+/// `ar_room_anchor_get_identifier` as a method.
+pub fn RoomAnchor::identifier(
+  self : RoomAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_room_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_room_anchor_get_origin_from_anchor_transform` as a method.
+pub fn RoomAnchor::origin_from_anchor_transform(
+  self : RoomAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_room_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_room_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn RoomAnchor::origin_from_anchor_transform_with_correction(
+  self : RoomAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_room_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_room_anchor_get_timestamp` as a method.
+pub fn RoomAnchor::timestamp(
+  self : RoomAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_room_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_room_anchors_get_count` as a method.
+pub fn RoomAnchors::count(
+  self : RoomAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_room_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_room_anchors_enumerate_anchors` as a method.
+pub fn RoomAnchors::enumerate_anchors(
+  self : RoomAnchors,
+  room_anchors_enumerator : (RoomAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_room_anchors_enumerate_anchors(self.0, fn(a0) {
+    room_anchors_enumerator(RoomAnchor(a0))
+  })
+}
+
+///|
+/// `ar_room_tracking_configuration_create` as a method.
+pub fn RoomTrackingConfiguration::new() -> RoomTrackingConfiguration raise @Objc2Runtime.CocoaError {
+  RoomTrackingConfiguration(ar_room_tracking_configuration_create().as_object())
+}
+
+///|
+/// `ar_room_tracking_provider_create` as a method.
+pub fn RoomTrackingProvider::new(
+  room_tracking_configuration : RoomTrackingConfiguration,
+) -> RoomTrackingProvider raise @Objc2Runtime.CocoaError {
+  RoomTrackingProvider(
+    ar_room_tracking_provider_create(room_tracking_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_room_tracking_provider_set_update_handler` as a method.
+pub fn RoomTrackingProvider::set_update_handler(
+  self : RoomTrackingProvider,
+  room_tracking_updates_queue : @Dispatch.DispatchQueue?,
+  room_tracking_update_handler : (RoomAnchors, RoomAnchors, RoomAnchors) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_room_tracking_provider_set_update_handler(
+    self.0,
+    room_tracking_updates_queue,
+    fn(a0, a1, a2) {
+      room_tracking_update_handler(
+        RoomAnchors(a0),
+        RoomAnchors(a1),
+        RoomAnchors(a2),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_room_tracking_provider_copy_current_room_anchor` as a method.
+pub fn RoomTrackingProvider::current_room_anchor(
+  self : RoomTrackingProvider,
+) -> RoomAnchor? raise @Objc2Runtime.CocoaError {
+  ar_room_tracking_provider_copy_current_room_anchor(self.0).map(fn(o) {
+    RoomAnchor(o.as_object())
+  })
+}
+
+///|
+/// `ar_room_tracking_provider_copy_all_room_anchors` as a method.
+pub fn RoomTrackingProvider::all_room_anchors(
+  self : RoomTrackingProvider,
+) -> RoomAnchors raise @Objc2Runtime.CocoaError {
+  RoomAnchors(
+    ar_room_tracking_provider_copy_all_room_anchors(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_room_anchor_get_plane_anchor_identifiers` as a method.
+pub fn RoomAnchor::plane_anchor_identifiers(
+  self : RoomAnchor,
+) -> ARKitIdentifiers raise @Objc2Runtime.CocoaError {
+  ARKitIdentifiers(
+    ar_room_anchor_get_plane_anchor_identifiers(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_room_anchor_get_mesh_anchor_identifiers` as a method.
+pub fn RoomAnchor::mesh_anchor_identifiers(
+  self : RoomAnchor,
+) -> ARKitIdentifiers raise @Objc2Runtime.CocoaError {
+  ARKitIdentifiers(
+    ar_room_anchor_get_mesh_anchor_identifiers(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_room_tracking_provider_is_supported` as a method.
+pub fn RoomTrackingProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_room_tracking_provider_is_supported()
+}
+
+///|
+/// `ar_room_tracking_provider_get_required_authorization_type` as a method.
+pub fn RoomTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_room_tracking_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_coordinate_space_data_copy_recipient_identifers` as a method.
+pub fn CoordinateSpaceData::recipient_identifers(
+  self : CoordinateSpaceData,
+) -> ARKitIdentifiers raise @Objc2Runtime.CocoaError {
+  ARKitIdentifiers(
+    ar_coordinate_space_data_copy_recipient_identifers(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_coordinate_space_data_copy_recipient_identifiers` as a method.
+pub fn CoordinateSpaceData::recipient_identifiers(
+  self : CoordinateSpaceData,
+) -> ARKitIdentifiers raise @Objc2Runtime.CocoaError {
+  ARKitIdentifiers(
+    ar_coordinate_space_data_copy_recipient_identifiers(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_coordinate_space_data_create_from_cfdata` as a method.
+pub fn[S : @CoreFoundation.AsCFData] CoordinateSpaceData::from_cfdata(
+  cf_data : S,
+) -> CoordinateSpaceData? raise @Objc2Runtime.CocoaError {
+  let cf_data = cf_data.as_cfdata()
+  ar_coordinate_space_data_create_from_cfdata(cf_data).map(fn(o) {
+    CoordinateSpaceData(o.as_object())
+  })
+}
+
+///|
+/// `ar_coordinate_space_data_copy_cfdata` as a method.
+pub fn CoordinateSpaceData::cfdata(
+  self : CoordinateSpaceData,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+  ar_coordinate_space_data_copy_cfdata(self.0)
+}
+
+///|
+/// `ar_shared_coordinate_space_configuration_create` as a method.
+pub fn SharedCoordinateSpaceConfiguration::new() -> SharedCoordinateSpaceConfiguration raise @Objc2Runtime.CocoaError {
+  SharedCoordinateSpaceConfiguration(
+    ar_shared_coordinate_space_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_create` as a method.
+pub fn SharedCoordinateSpaceProvider::new(
+  shared_coordinate_space_configuration : SharedCoordinateSpaceConfiguration,
+) -> SharedCoordinateSpaceProvider raise @Objc2Runtime.CocoaError {
+  SharedCoordinateSpaceProvider(
+    ar_shared_coordinate_space_provider_create(
+      shared_coordinate_space_configuration.0,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_get_participant_identifier` as a method.
+pub fn SharedCoordinateSpaceProvider::participant_identifier(
+  self : SharedCoordinateSpaceProvider,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_shared_coordinate_space_provider_get_participant_identifier(
+    self.0,
+    out_identifier,
+  )
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_is_sharing_enabled` as a method.
+pub fn SharedCoordinateSpaceProvider::is_sharing_enabled(
+  self : SharedCoordinateSpaceProvider,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_shared_coordinate_space_provider_is_sharing_enabled(self.0)
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_push_data` as a method.
+pub fn SharedCoordinateSpaceProvider::push_data(
+  self : SharedCoordinateSpaceProvider,
+  coordinate_space_data : CoordinateSpaceData,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_shared_coordinate_space_provider_push_data(self.0, coordinate_space_data.0)
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_is_supported` as a method.
+pub fn SharedCoordinateSpaceProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_shared_coordinate_space_provider_is_supported()
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_copy_next_coordinate_space_data` as a method.
+pub fn SharedCoordinateSpaceProvider::next_coordinate_space_data(
+  self : SharedCoordinateSpaceProvider,
+) -> CoordinateSpaceData? raise @Objc2Runtime.CocoaError {
+  ar_shared_coordinate_space_provider_copy_next_coordinate_space_data(self.0).map(fn(
+      o,
+    ) {
+      CoordinateSpaceData(o.as_object())
+    },
+  )
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_set_connected_participants_update_handler` as a method.
+pub fn SharedCoordinateSpaceProvider::set_connected_participants_update_handler(
+  self : SharedCoordinateSpaceProvider,
+  connected_participants_update_queue : @Dispatch.DispatchQueue?,
+  connected_participants_update_handler : (ARKitIdentifiers) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_shared_coordinate_space_provider_set_connected_participants_update_handler(
+    self.0,
+    connected_participants_update_queue,
+    fn(a0) { connected_participants_update_handler(ARKitIdentifiers(a0)) },
+  )
+}
+
+///|
+/// `ar_shared_coordinate_provider_set_connected_participants_update_handler_f` as a method.
+pub fn SharedCoordinateSpaceProvider::shared_coordinate_provider_set_connected_participants_update_handler_f(
+  self : SharedCoordinateSpaceProvider,
+  connected_participants_update_queue : @Dispatch.DispatchQueue?,
+  context : @Objc2Runtime.Ptr,
+  connected_participants_update_handler_function : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_shared_coordinate_provider_set_connected_participants_update_handler_f(
+    self.0,
+    connected_participants_update_queue,
+    context,
+    connected_participants_update_handler_function,
+  )
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_set_sharing_status_update_handler` as a method.
+pub fn SharedCoordinateSpaceProvider::set_sharing_status_update_handler(
+  self : SharedCoordinateSpaceProvider,
+  status_updates_queue : @Dispatch.DispatchQueue?,
+  sharing_status_update_handler : (Bool) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_shared_coordinate_space_provider_set_sharing_status_update_handler(
+    self.0,
+    status_updates_queue,
+    sharing_status_update_handler,
+  )
+}
+
+///|
+/// `ar_shared_coordinate_space_provider_get_required_authorization_type` as a method.
+pub fn SharedCoordinateSpaceProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_shared_coordinate_space_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_viewpoint_properties_create` as a method.
+pub fn ViewpointProperties::new() -> ViewpointProperties raise @Objc2Runtime.CocoaError {
+  ViewpointProperties(ar_viewpoint_properties_create().as_object())
+}
+
+///|
+/// `ar_viewpoint_properties_get_device_from_left_viewpoint_transform` as a method.
+pub fn ViewpointProperties::device_from_left_viewpoint_transform(
+  self : ViewpointProperties,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_viewpoint_properties_get_device_from_left_viewpoint_transform(self.0)
+}
+
+///|
+/// `ar_viewpoint_properties_get_device_from_right_viewpoint_transform` as a method.
+pub fn ViewpointProperties::device_from_right_viewpoint_transform(
+  self : ViewpointProperties,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_viewpoint_properties_get_device_from_right_viewpoint_transform(self.0)
+}
+
+///|
+/// `ar_stereo_properties_configuration_create` as a method.
+pub fn StereoPropertiesConfiguration::new() -> StereoPropertiesConfiguration raise @Objc2Runtime.CocoaError {
+  StereoPropertiesConfiguration(
+    ar_stereo_properties_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_stereo_properties_provider_create` as a method.
+pub fn StereoPropertiesProvider::new(
+  configuration : StereoPropertiesConfiguration,
+) -> StereoPropertiesProvider raise @Objc2Runtime.CocoaError {
+  StereoPropertiesProvider(
+    ar_stereo_properties_provider_create(configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_stereo_properties_provider_is_supported` as a method.
+pub fn StereoPropertiesProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_stereo_properties_provider_is_supported()
+}
+
+///|
+/// `ar_stereo_properties_provider_get_required_authorization_type` as a method.
+pub fn StereoPropertiesProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_stereo_properties_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_stereo_properties_provider_get_viewpoint_properties` as a method.
+pub fn StereoPropertiesProvider::viewpoint_properties(
+  self : StereoPropertiesProvider,
+  viewpoint_properties : ViewpointProperties,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_stereo_properties_provider_get_viewpoint_properties(
+    self.0,
+    viewpoint_properties.0,
+  )
+}
+
+///|
+/// `ar_world_anchor_is_equal_to_world_anchor` as a method.
+pub fn WorldAnchor::is_equal_to_world_anchor(
+  anchor? : WorldAnchor,
+  other_anchor? : WorldAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_world_anchor_is_equal_to_world_anchor(
+    anchor.map(fn(x) { x.0 }),
+    other_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_world_anchor_create_with_origin_from_anchor_transform` as a method.
+pub fn WorldAnchor::with_origin_from_anchor_transform(
+  origin_from_anchor_transform : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> WorldAnchor raise @Objc2Runtime.CocoaError {
+  WorldAnchor(
+    ar_world_anchor_create_with_origin_from_anchor_transform(
+      origin_from_anchor_transform,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_world_anchor_get_identifier` as a method.
+pub fn WorldAnchor::identifier(
+  self : WorldAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_world_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_world_anchor_get_origin_from_anchor_transform` as a method.
+pub fn WorldAnchor::origin_from_anchor_transform(
+  self : WorldAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_world_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_world_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn WorldAnchor::origin_from_anchor_transform_with_correction(
+  self : WorldAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_world_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_world_anchor_get_timestamp` as a method.
+pub fn WorldAnchor::timestamp(
+  self : WorldAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_world_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_world_anchor_is_tracked` as a method.
+pub fn WorldAnchor::is_tracked(
+  self : WorldAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_world_anchor_is_tracked(self.0)
+}
+
+///|
+/// `ar_world_anchors_get_count` as a method.
+pub fn WorldAnchors::count(
+  self : WorldAnchors,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_world_anchors_get_count(self.0)
+}
+
+///|
+/// `ar_world_anchors_enumerate_anchors` as a method.
+pub fn WorldAnchors::enumerate_anchors(
+  self : WorldAnchors,
+  world_anchors_enumerator : (WorldAnchor) -> Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_world_anchors_enumerate_anchors(self.0, fn(a0) {
+    world_anchors_enumerator(WorldAnchor(a0))
+  })
+}
+
+///|
+/// `ar_world_tracking_configuration_create` as a method.
+pub fn WorldTrackingConfiguration::new() -> WorldTrackingConfiguration raise @Objc2Runtime.CocoaError {
+  WorldTrackingConfiguration(
+    ar_world_tracking_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_world_tracking_provider_create` as a method.
+pub fn WorldTrackingProvider::new(
+  world_tracking_configuration : WorldTrackingConfiguration,
+) -> WorldTrackingProvider raise @Objc2Runtime.CocoaError {
+  WorldTrackingProvider(
+    ar_world_tracking_provider_create(world_tracking_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_world_tracking_provider_copy_all_world_anchors` as a method.
+pub fn WorldTrackingProvider::all_world_anchors(
+  self : WorldTrackingProvider,
+  copy_all_anchors_completion_handler : (WorldAnchors?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_copy_all_world_anchors(self.0, fn(a0) {
+    copy_all_anchors_completion_handler(a0.map(fn(x) { WorldAnchors(x) }))
+  })
+}
+
+///|
+/// `ar_world_tracking_provider_set_anchor_update_handler` as a method.
+pub fn WorldTrackingProvider::set_anchor_update_handler(
+  self : WorldTrackingProvider,
+  world_tracking_updates_queue : @Dispatch.DispatchQueue?,
+  world_tracking_anchor_update_handler : (
+    WorldAnchors,
+    WorldAnchors,
+    WorldAnchors,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_set_anchor_update_handler(
+    self.0,
+    world_tracking_updates_queue,
+    fn(a0, a1, a2) {
+      world_tracking_anchor_update_handler(
+        WorldAnchors(a0),
+        WorldAnchors(a1),
+        WorldAnchors(a2),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_world_tracking_provider_is_supported` as a method.
+pub fn WorldTrackingProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_is_supported()
+}
+
+///|
+/// `ar_world_tracking_provider_add_anchor` as a method.
+pub fn WorldTrackingProvider::add_anchor(
+  self : WorldTrackingProvider,
+  world_anchor : WorldAnchor,
+  add_anchor_completion_handler : (WorldAnchor, Bool, ARKitError?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_add_anchor(self.0, world_anchor.0, fn(a0, a1, a2) {
+    add_anchor_completion_handler(
+      WorldAnchor(a0),
+      a1,
+      a2.map(fn(x) { ARKitError(x) }),
+    )
+  })
+}
+
+///|
+/// `ar_world_tracking_provider_remove_anchor` as a method.
+pub fn WorldTrackingProvider::remove_anchor(
+  self : WorldTrackingProvider,
+  world_anchor : WorldAnchor,
+  remove_anchor_completion_handler : (WorldAnchor, Bool, ARKitError?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_remove_anchor(self.0, world_anchor.0, fn(
+    a0,
+    a1,
+    a2,
+  ) {
+    remove_anchor_completion_handler(
+      WorldAnchor(a0),
+      a1,
+      a2.map(fn(x) { ARKitError(x) }),
+    )
+  })
+}
+
+///|
+/// `ar_world_tracking_provider_remove_anchor_with_identifier` as a method.
+pub fn WorldTrackingProvider::remove_anchor_with_identifier(
+  self : WorldTrackingProvider,
+  anchor_identifier : Bytes,
+  remove_anchor_completion_handler : (WorldAnchor, Bool, ARKitError?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_remove_anchor_with_identifier(
+    self.0,
+    anchor_identifier,
+    fn(a0, a1, a2) {
+      remove_anchor_completion_handler(
+        WorldAnchor(a0),
+        a1,
+        a2.map(fn(x) { ARKitError(x) }),
+      )
+    },
+  )
+}
+
+///|
+/// `ar_world_tracking_provider_remove_all_anchors` as a method.
+pub fn WorldTrackingProvider::remove_all_anchors(
+  self : WorldTrackingProvider,
+  remove_all_anchors_completion_handler : (Bool, ARKitError?) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_remove_all_anchors(self.0, fn(a0, a1) {
+    remove_all_anchors_completion_handler(a0, a1.map(fn(x) { ARKitError(x) }))
+  })
+}
+
+///|
+/// `ar_world_anchor_shared_with_nearby_participants_create` as a method.
+pub fn WorldAnchor::shared_with_nearby_participants_create(
+  origin_from_anchor_transform : (
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ),
+) -> WorldAnchor raise @Objc2Runtime.CocoaError {
+  WorldAnchor(
+    ar_world_anchor_shared_with_nearby_participants_create(
+      origin_from_anchor_transform,
+    ).as_object(),
+  )
+}
+
+///|
+/// `ar_world_anchor_is_shared_with_nearby_participants` as a method.
+pub fn WorldAnchor::is_shared_with_nearby_participants(
+  self : WorldAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_world_anchor_is_shared_with_nearby_participants(self.0)
+}
+
+///|
+/// `ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler` as a method.
+pub fn WorldTrackingProvider::set_world_anchor_sharing_availability_update_handler(
+  self : WorldTrackingProvider,
+  world_tracking_updates_queue : @Dispatch.DispatchQueue?,
+  world_anchor_sharing_availability_update_handler : (
+    ArWorldAnchorSharingAvailability,
+  ) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler(
+    self.0,
+    world_tracking_updates_queue,
+    world_anchor_sharing_availability_update_handler,
+  )
+}
+
+///|
+/// `ar_device_anchor_create` as a method.
+pub fn DeviceAnchor::new() -> DeviceAnchor raise @Objc2Runtime.CocoaError {
+  DeviceAnchor(ar_device_anchor_create().as_object())
+}
+
+///|
+/// `ar_device_anchor_get_identifier` as a method.
+pub fn DeviceAnchor::identifier(
+  self : DeviceAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_device_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_device_anchor_get_origin_from_anchor_transform` as a method.
+pub fn DeviceAnchor::origin_from_anchor_transform(
+  self : DeviceAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_device_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_device_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn DeviceAnchor::origin_from_anchor_transform_with_correction(
+  self : DeviceAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_device_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_device_anchor_get_timestamp` as a method.
+pub fn DeviceAnchor::timestamp(
+  self : DeviceAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_device_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_device_anchor_is_tracked` as a method.
+pub fn DeviceAnchor::is_tracked(
+  self : DeviceAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_device_anchor_is_tracked(self.0)
+}
+
+///|
+/// `ar_device_anchor_get_tracking_state` as a method.
+pub fn DeviceAnchor::tracking_state(
+  self : DeviceAnchor,
+) -> ArDeviceAnchorTrackingState raise @Objc2Runtime.CocoaError {
+  ar_device_anchor_get_tracking_state(self.0)
+}
+
+///|
+/// `ar_world_tracking_provider_query_device_anchor_at_timestamp` as a method.
+pub fn WorldTrackingProvider::query_device_anchor_at_timestamp(
+  self : WorldTrackingProvider,
+  timestamp : Double,
+  device_anchor : DeviceAnchor,
+) -> ArDeviceAnchorQueryStatus raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_query_device_anchor_at_timestamp(
+    self.0,
+    timestamp,
+    device_anchor.0,
+  )
+}
+
+///|
+/// `ar_world_tracking_provider_get_required_authorization_type` as a method.
+pub fn WorldTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_world_tracking_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_polygon_points_create` as a method.
+pub fn PolygonPoints::new() -> PolygonPoints? raise @Objc2Runtime.CocoaError {
+  ar_polygon_points_create().map(fn(o) { PolygonPoints(o.as_object()) })
+}
+
+///|
+/// `ar_polygon_points_add_point` as a method.
+pub fn PolygonPoints::add_point(
+  self : PolygonPoints,
+  point : (Double, Double),
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_polygon_points_add_point(self.0, point)
+}
+
+///|
+/// `ar_polygon_points_add_points` as a method.
+pub fn PolygonPoints::add_points(
+  self : PolygonPoints,
+  points : @Objc2Runtime.Ptr,
+  point_count : UInt64,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_polygon_points_add_points(self.0, points, point_count)
+}
+
+///|
+/// `ar_polygon_points_get_count` as a method.
+pub fn PolygonPoints::count(
+  self : PolygonPoints,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  ar_polygon_points_get_count(self.0)
+}
+
+///|
+/// `ar_polygon_points_get_point_at_index` as a method.
+pub fn PolygonPoints::point_at_index(
+  self : PolygonPoints,
+  index : UInt64,
+) -> (Double, Double) raise @Objc2Runtime.CocoaError {
+  ar_polygon_points_get_point_at_index(self.0, index)
+}
+
+///|
+/// `ar_polygon_points_is_equal_to_polygon_points` as a method.
+pub fn PolygonPoints::is_equal_to_polygon_points(
+  polygon_points? : PolygonPoints,
+  other_polygon_points? : PolygonPoints,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_polygon_points_is_equal_to_polygon_points(
+    polygon_points.map(fn(x) { x.0 }),
+    other_polygon_points.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_field_of_view_create_preset_a` as a method.
+pub fn FieldOfView::preset_a() -> FieldOfView raise @Objc2Runtime.CocoaError {
+  FieldOfView(ar_field_of_view_create_preset_a().as_object())
+}
+
+///|
+/// `ar_field_of_view_create_preset_b` as a method.
+pub fn FieldOfView::preset_b() -> FieldOfView raise @Objc2Runtime.CocoaError {
+  FieldOfView(ar_field_of_view_create_preset_b().as_object())
+}
+
+///|
+/// `ar_field_of_view_create_preset_c` as a method.
+pub fn FieldOfView::preset_c() -> FieldOfView raise @Objc2Runtime.CocoaError {
+  FieldOfView(ar_field_of_view_create_preset_c().as_object())
+}
+
+///|
+/// `ar_field_of_view_create_preset_d` as a method.
+pub fn FieldOfView::preset_d() -> FieldOfView raise @Objc2Runtime.CocoaError {
+  FieldOfView(ar_field_of_view_create_preset_d().as_object())
+}
+
+///|
+/// `ar_field_of_view_create_polygon` as a method.
+pub fn FieldOfView::polygon(
+  polygon_points : PolygonPoints,
+) -> FieldOfView raise @Objc2Runtime.CocoaError {
+  FieldOfView(ar_field_of_view_create_polygon(polygon_points.0).as_object())
+}
+
+///|
+/// `ar_field_of_view_is_valid` as a method.
+pub fn FieldOfView::is_valid(
+  self : FieldOfView,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_field_of_view_is_valid(self.0)
+}
+
+///|
+/// `ar_field_of_view_anchor_get_identifier` as a method.
+pub fn FieldOfViewAnchor::identifier(
+  self : FieldOfViewAnchor,
+  out_identifier : Bytes,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_field_of_view_anchor_get_identifier(self.0, out_identifier)
+}
+
+///|
+/// `ar_field_of_view_anchor_get_timestamp` as a method.
+pub fn FieldOfViewAnchor::timestamp(
+  self : FieldOfViewAnchor,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_field_of_view_anchor_get_timestamp(self.0)
+}
+
+///|
+/// `ar_field_of_view_anchor_get_origin_from_anchor_transform` as a method.
+pub fn FieldOfViewAnchor::origin_from_anchor_transform(
+  self : FieldOfViewAnchor,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_field_of_view_anchor_get_origin_from_anchor_transform(self.0)
+}
+
+///|
+/// `ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction` as a method.
+pub fn FieldOfViewAnchor::origin_from_anchor_transform_with_correction(
+  self : FieldOfViewAnchor,
+  transform_correction : ArTransformCorrection,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) raise @Objc2Runtime.CocoaError {
+  ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(
+    self.0,
+    transform_correction,
+  )
+}
+
+///|
+/// `ar_field_of_view_anchor_get_left_polygon_points` as a method.
+pub fn FieldOfViewAnchor::left_polygon_points(
+  self : FieldOfViewAnchor,
+) -> PolygonPoints raise @Objc2Runtime.CocoaError {
+  PolygonPoints(
+    ar_field_of_view_anchor_get_left_polygon_points(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_field_of_view_anchor_get_right_polygon_points` as a method.
+pub fn FieldOfViewAnchor::right_polygon_points(
+  self : FieldOfViewAnchor,
+) -> PolygonPoints raise @Objc2Runtime.CocoaError {
+  PolygonPoints(
+    ar_field_of_view_anchor_get_right_polygon_points(self.0).as_object(),
+  )
+}
+
+///|
+/// `ar_field_of_view_anchor_is_equal_to_field_of_view_anchor` as a method.
+pub fn FieldOfViewAnchor::is_equal_to_field_of_view_anchor(
+  anchor? : FieldOfViewAnchor,
+  other_anchor? : FieldOfViewAnchor,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_field_of_view_anchor_is_equal_to_field_of_view_anchor(
+    anchor.map(fn(x) { x.0 }),
+    other_anchor.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_visual_fidelity_data_get_timestamp` as a method.
+pub fn VisualFidelityData::timestamp(
+  self : VisualFidelityData,
+) -> Double raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_data_get_timestamp(self.0)
+}
+
+///|
+/// `ar_visual_fidelity_data_get_device_fit_status` as a method.
+pub fn VisualFidelityData::device_fit_status(
+  self : VisualFidelityData,
+) -> ArDeviceFitStatus raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_data_get_device_fit_status(self.0)
+}
+
+///|
+/// `ar_visual_fidelity_data_is_field_of_view_valid` as a method.
+pub fn VisualFidelityData::is_field_of_view_valid(
+  self : VisualFidelityData,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_data_is_field_of_view_valid(self.0)
+}
+
+///|
+/// `ar_visual_fidelity_data_is_equal_to_visual_fidelity_data` as a method.
+pub fn VisualFidelityData::is_equal_to_visual_fidelity_data(
+  fidelity_data? : VisualFidelityData,
+  other_fidelity_data? : VisualFidelityData,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_data_is_equal_to_visual_fidelity_data(
+    fidelity_data.map(fn(x) { x.0 }),
+    other_fidelity_data.map(fn(x) { x.0 }),
+  )
+}
+
+///|
+/// `ar_visual_fidelity_configuration_create` as a method.
+pub fn VisualFidelityConfiguration::new() -> VisualFidelityConfiguration raise @Objc2Runtime.CocoaError {
+  VisualFidelityConfiguration(
+    ar_visual_fidelity_configuration_create().as_object(),
+  )
+}
+
+///|
+/// `ar_visual_fidelity_configuration_set_field_of_view` as a method.
+pub fn VisualFidelityConfiguration::set_field_of_view(
+  self : VisualFidelityConfiguration,
+  field_of_view : FieldOfView,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_configuration_set_field_of_view(self.0, field_of_view.0)
+}
+
+///|
+/// `ar_visual_fidelity_configuration_set_request_device_fit_updates` as a method.
+pub fn VisualFidelityConfiguration::set_request_device_fit_updates(
+  self : VisualFidelityConfiguration,
+  request_device_fit_updates : Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_configuration_set_request_device_fit_updates(
+    self.0,
+    request_device_fit_updates,
+  )
+}
+
+///|
+/// `ar_visual_fidelity_configuration_set_present_coaching_alerts` as a method.
+pub fn VisualFidelityConfiguration::set_present_coaching_alerts(
+  self : VisualFidelityConfiguration,
+  present_coaching_alerts : Bool,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_configuration_set_present_coaching_alerts(
+    self.0,
+    present_coaching_alerts,
+  )
+}
+
+///|
+/// `ar_visual_fidelity_provider_create` as a method.
+pub fn VisualFidelityProvider::new(
+  visual_fidelity_configuration : VisualFidelityConfiguration,
+) -> VisualFidelityProvider raise @Objc2Runtime.CocoaError {
+  VisualFidelityProvider(
+    ar_visual_fidelity_provider_create(visual_fidelity_configuration.0).as_object(),
+  )
+}
+
+///|
+/// `ar_visual_fidelity_provider_is_supported` as a method.
+pub fn VisualFidelityProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_provider_is_supported()
+}
+
+///|
+/// `ar_visual_fidelity_provider_get_required_authorization_type` as a method.
+pub fn VisualFidelityProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_provider_get_required_authorization_type()
+}
+
+///|
+/// `ar_visual_fidelity_provider_set_update_handler` as a method.
+pub fn VisualFidelityProvider::set_update_handler(
+  self : VisualFidelityProvider,
+  fidelity_data_updates_queue : @Dispatch.DispatchQueue?,
+  fidelity_data_update_handler : (VisualFidelityData) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_provider_set_update_handler(
+    self.0,
+    fidelity_data_updates_queue,
+    fn(a0) { fidelity_data_update_handler(VisualFidelityData(a0)) },
+  )
+}
+
+///|
+/// `ar_visual_fidelity_provider_set_anchor_update_handler` as a method.
+pub fn VisualFidelityProvider::set_anchor_update_handler(
+  self : VisualFidelityProvider,
+  anchor_updates_queue : @Dispatch.DispatchQueue?,
+  anchor_update_handler : (FieldOfViewAnchor) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ar_visual_fidelity_provider_set_anchor_update_handler(
+    self.0,
+    anchor_updates_queue,
+    fn(a0) { anchor_update_handler(FieldOfViewAnchor(a0)) },
+  )
+}
+
+///|
 /// Whether `ARSessionObserver::session_did_change_view_rotation_angle` is available on the running OS.
 pub fn ARSessionObserver::session_did_change_view_rotation_angle_available() -> Bool {
   @Objc2Runtime.os_available(0, 270000, 270000, 270000, 0, 270000)
@@ -61053,71 +67524,6 @@ pub fn ARVideoFormat::default_photo_settings_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_anchor_get_origin_from_anchor_transform")
-}
-
-///|
-/// Whether `ar_anchor_get_identifier` is available on the running OS.
-pub fn ar_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_anchor_get_timestamp` is available on the running OS.
-pub fn ar_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_trackable_anchor_is_tracked` is available on the running OS.
-pub fn ar_trackable_anchor_is_tracked_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_trackable_anchor_is_tracked")
-}
-
-///|
-/// Whether `ar_authorization_result_get_authorization_type` is available on the running OS.
-pub fn ar_authorization_result_get_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_authorization_result_get_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_authorization_result_get_status` is available on the running OS.
-pub fn ar_authorization_result_get_status_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_authorization_result_get_status")
-}
-
-///|
-/// Whether `ar_authorization_results_get_count` is available on the running OS.
-pub fn ar_authorization_results_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_authorization_results_get_count")
-}
-
-///|
-/// Whether `ar_authorization_results_enumerate_results` is available on the running OS.
-pub fn ar_authorization_results_enumerate_results_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_authorization_results_enumerate_results")
-}
-
-///|
-/// Whether `ar_authorization_results_enumerate_results_raw` is available on the running OS.
-pub fn ar_authorization_results_enumerate_results_raw_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_authorization_results_enumerate_results")
-}
-
-///|
 /// Whether `ar_authorization_results_enumerate_results_f` is available on the running OS.
 pub fn ar_authorization_results_enumerate_results_f_available() -> Bool {
   @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
@@ -61127,121 +67533,11 @@ pub fn ar_authorization_results_enumerate_results_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_data_provider_get_state` is available on the running OS.
-pub fn ar_data_provider_get_state_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_data_provider_get_state")
-}
-
-///|
-/// Whether `ar_data_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_data_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_data_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_data_providers_create` is available on the running OS.
-pub fn ar_data_providers_create_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_data_providers_create")
-}
-
-///|
-/// Whether `ar_data_providers_add_data_provider` is available on the running OS.
-pub fn ar_data_providers_add_data_provider_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_data_providers_add_data_provider")
-}
-
-///|
-/// Whether `ar_data_providers_add_data_providers` is available on the running OS.
-pub fn ar_data_providers_add_data_providers_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_data_providers_add_data_providers")
-}
-
-///|
-/// Whether `ar_data_providers_remove_data_provider` is available on the running OS.
-pub fn ar_data_providers_remove_data_provider_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_data_providers_remove_data_provider")
-}
-
-///|
-/// Whether `ar_data_providers_remove_data_providers` is available on the running OS.
-pub fn ar_data_providers_remove_data_providers_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_data_providers_remove_data_providers")
-}
-
-///|
-/// Whether `ar_data_providers_get_count` is available on the running OS.
-pub fn ar_data_providers_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_data_providers_get_count")
-}
-
-///|
-/// Whether `ar_data_providers_enumerate_data_providers` is available on the running OS.
-pub fn ar_data_providers_enumerate_data_providers_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_data_providers_enumerate_data_providers")
-}
-
-///|
-/// Whether `ar_data_providers_enumerate_data_providers_raw` is available on the running OS.
-pub fn ar_data_providers_enumerate_data_providers_raw_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_data_providers_enumerate_data_providers")
-}
-
-///|
 /// Whether `ar_data_providers_enumerate_data_providers_f` is available on the running OS.
 pub fn ar_data_providers_enumerate_data_providers_f_available() -> Bool {
   @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
   @Objc2Runtime.symbol_available(
     b"ar_data_providers_enumerate_data_providers_f",
-  )
-}
-
-///|
-/// Whether `ar_error_get_error_code` is available on the running OS.
-pub fn ar_error_get_error_code_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_error_get_error_code")
-}
-
-///|
-/// Whether `ar_error_copy_cf_error` is available on the running OS.
-pub fn ar_error_copy_cf_error_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_error_copy_cf_error")
-}
-
-///|
-/// Whether `ar_session_create` is available on the running OS.
-pub fn ar_session_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_session_create")
-}
-
-///|
-/// Whether `ar_session_set_data_provider_state_change_handler` is available on the running OS.
-pub fn ar_session_set_data_provider_state_change_handler_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_session_set_data_provider_state_change_handler",
-  )
-}
-
-///|
-/// Whether `ar_session_set_data_provider_state_change_handler_raw` is available on the running OS.
-pub fn ar_session_set_data_provider_state_change_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_session_set_data_provider_state_change_handler",
   )
 }
 
@@ -61255,68 +67551,11 @@ pub fn ar_session_set_data_provider_state_change_handler_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_session_run` is available on the running OS.
-pub fn ar_session_run_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_session_run")
-}
-
-///|
-/// Whether `ar_session_stop` is available on the running OS.
-pub fn ar_session_stop_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_session_stop")
-}
-
-///|
-/// Whether `ar_session_copy_data_providers` is available on the running OS.
-pub fn ar_session_copy_data_providers_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_session_copy_data_providers")
-}
-
-///|
-/// Whether `ar_session_set_authorization_update_handler` is available on the running OS.
-pub fn ar_session_set_authorization_update_handler_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_session_set_authorization_update_handler")
-}
-
-///|
-/// Whether `ar_session_set_authorization_update_handler_raw` is available on the running OS.
-pub fn ar_session_set_authorization_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_session_set_authorization_update_handler")
-}
-
-///|
 /// Whether `ar_session_set_authorization_update_handler_f` is available on the running OS.
 pub fn ar_session_set_authorization_update_handler_f_available() -> Bool {
   @Objc2Runtime.symbol_available(
     b"ar_session_set_authorization_update_handler_f",
   )
-}
-
-///|
-/// Whether `ar_session_query_authorization_results` is available on the running OS.
-pub fn ar_session_query_authorization_results_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_session_query_authorization_results")
-}
-
-///|
-/// Whether `ar_session_query_authorization_results_raw` is available on the running OS.
-pub fn ar_session_query_authorization_results_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_session_query_authorization_results")
-}
-
-///|
-/// Whether `ar_session_request_authorization` is available on the running OS.
-pub fn ar_session_request_authorization_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_session_request_authorization")
-}
-
-///|
-/// Whether `ar_session_request_authorization_raw` is available on the running OS.
-pub fn ar_session_request_authorization_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_session_request_authorization")
 }
 
 ///|
@@ -61332,87 +67571,10 @@ pub fn ar_session_request_authorization_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_strings_get_count` is available on the running OS.
-pub fn ar_strings_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_strings_get_count")
-}
-
-///|
-/// Whether `ar_strings_enumerate_strings` is available on the running OS.
-pub fn ar_strings_enumerate_strings_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_strings_enumerate_strings")
-}
-
-///|
-/// Whether `ar_strings_enumerate_strings_raw` is available on the running OS.
-pub fn ar_strings_enumerate_strings_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_strings_enumerate_strings")
-}
-
-///|
 /// Whether `ar_strings_enumerate_strings_f` is available on the running OS.
 pub fn ar_strings_enumerate_strings_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
   @Objc2Runtime.symbol_available(b"ar_strings_enumerate_strings_f")
-}
-
-///|
-/// Whether `ar_accessory_is_equal_to_accessory` is available on the running OS.
-pub fn ar_accessory_is_equal_to_accessory_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_is_equal_to_accessory")
-}
-
-///|
-/// Whether `ar_accessory_get_identifier` is available on the running OS.
-pub fn ar_accessory_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_get_identifier")
-}
-
-///|
-/// Whether `ar_accessory_get_inherent_chirality` is available on the running OS.
-pub fn ar_accessory_get_inherent_chirality_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_get_inherent_chirality")
-}
-
-///|
-/// Whether `ar_accessory_get_name` is available on the running OS.
-pub fn ar_accessory_get_name_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_get_name")
-}
-
-///|
-/// Whether `ar_accessory_copy_location_names` is available on the running OS.
-pub fn ar_accessory_copy_location_names_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_copy_location_names")
-}
-
-///|
-/// Whether `ar_accessory_get_usdz_file_path` is available on the running OS.
-pub fn ar_accessory_get_usdz_file_path_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_get_usdz_file_path")
-}
-
-///|
-/// Whether `ar_accessory_load_from_device` is available on the running OS.
-pub fn ar_accessory_load_from_device_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_load_from_device")
-}
-
-///|
-/// Whether `ar_accessory_load_from_device_raw` is available on the running OS.
-pub fn ar_accessory_load_from_device_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_load_from_device")
 }
 
 ///|
@@ -61423,76 +67585,6 @@ pub fn ar_accessory_load_from_device_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_accessory_get_source_type` is available on the running OS.
-pub fn ar_accessory_get_source_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_get_source_type")
-}
-
-///|
-/// Whether `ar_accessory_get_source_device` is available on the running OS.
-pub fn ar_accessory_get_source_device_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_get_source_device")
-}
-
-///|
-/// Whether `ar_accessories_create` is available on the running OS.
-pub fn ar_accessories_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessories_create")
-}
-
-///|
-/// Whether `ar_accessories_add_accessory` is available on the running OS.
-pub fn ar_accessories_add_accessory_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessories_add_accessory")
-}
-
-///|
-/// Whether `ar_accessories_add_accessories` is available on the running OS.
-pub fn ar_accessories_add_accessories_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessories_add_accessories")
-}
-
-///|
-/// Whether `ar_accessories_remove_accessory` is available on the running OS.
-pub fn ar_accessories_remove_accessory_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessories_remove_accessory")
-}
-
-///|
-/// Whether `ar_accessories_remove_accessories` is available on the running OS.
-pub fn ar_accessories_remove_accessories_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessories_remove_accessories")
-}
-
-///|
-/// Whether `ar_accessories_get_count` is available on the running OS.
-pub fn ar_accessories_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessories_get_count")
-}
-
-///|
-/// Whether `ar_accessories_enumerate_accessories` is available on the running OS.
-pub fn ar_accessories_enumerate_accessories_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessories_enumerate_accessories")
-}
-
-///|
-/// Whether `ar_accessories_enumerate_accessories_raw` is available on the running OS.
-pub fn ar_accessories_enumerate_accessories_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessories_enumerate_accessories")
-}
-
-///|
 /// Whether `ar_accessories_enumerate_accessories_f` is available on the running OS.
 pub fn ar_accessories_enumerate_accessories_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
@@ -61500,196 +67592,10 @@ pub fn ar_accessories_enumerate_accessories_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_accessory_anchor_create` is available on the running OS.
-pub fn ar_accessory_anchor_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_create")
-}
-
-///|
-/// Whether `ar_accessory_anchor_is_equal_to_accessory_anchor` is available on the running OS.
-pub fn ar_accessory_anchor_is_equal_to_accessory_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_anchor_is_equal_to_accessory_anchor",
-  )
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_accessory` is available on the running OS.
-pub fn ar_accessory_anchor_get_accessory_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_get_accessory")
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_tracking_state` is available on the running OS.
-pub fn ar_accessory_anchor_get_tracking_state_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_get_tracking_state")
-}
-
-///|
-/// Whether `ar_accessory_anchor_is_held` is available on the running OS.
-pub fn ar_accessory_anchor_is_held_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_is_held")
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_held_chirality` is available on the running OS.
-pub fn ar_accessory_anchor_get_held_chirality_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_get_held_chirality")
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_velocity` is available on the running OS.
-pub fn ar_accessory_anchor_get_velocity_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_get_velocity")
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_angular_velocity` is available on the running OS.
-pub fn ar_accessory_anchor_get_angular_velocity_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_get_angular_velocity")
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_identifier` is available on the running OS.
-pub fn ar_accessory_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_anchor_from_location_transform_with_correction` is available on the running OS.
-pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_anchor_get_anchor_from_location_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_accessory_anchor_get_timestamp` is available on the running OS.
-pub fn ar_accessory_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_accessory_anchor_is_tracked` is available on the running OS.
-pub fn ar_accessory_anchor_is_tracked_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchor_is_tracked")
-}
-
-///|
-/// Whether `ar_accessory_anchors_get_count` is available on the running OS.
-pub fn ar_accessory_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchors_get_count")
-}
-
-///|
-/// Whether `ar_accessory_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_accessory_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchors_enumerate_anchors")
-}
-
-///|
-/// Whether `ar_accessory_anchors_enumerate_anchors_raw` is available on the running OS.
-pub fn ar_accessory_anchors_enumerate_anchors_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_anchors_enumerate_anchors")
-}
-
-///|
 /// Whether `ar_accessory_anchors_enumerate_anchors_f` is available on the running OS.
 pub fn ar_accessory_anchors_enumerate_anchors_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
   @Objc2Runtime.symbol_available(b"ar_accessory_anchors_enumerate_anchors_f")
-}
-
-///|
-/// Whether `ar_accessory_tracking_configuration_create` is available on the running OS.
-pub fn ar_accessory_tracking_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_tracking_configuration_create")
-}
-
-///|
-/// Whether `ar_accessory_tracking_configuration_set_accessories` is available on the running OS.
-pub fn ar_accessory_tracking_configuration_set_accessories_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_tracking_configuration_set_accessories",
-  )
-}
-
-///|
-/// Whether `ar_accessory_tracking_provider_create` is available on the running OS.
-pub fn ar_accessory_tracking_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_tracking_provider_create")
-}
-
-///|
-/// Whether `ar_accessory_tracking_provider_set_update_handler` is available on the running OS.
-pub fn ar_accessory_tracking_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_tracking_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_accessory_tracking_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_accessory_tracking_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_tracking_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_accessory_tracking_provider_update_accessories` is available on the running OS.
-pub fn ar_accessory_tracking_provider_update_accessories_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_tracking_provider_update_accessories",
-  )
-}
-
-///|
-/// Whether `ar_accessory_tracking_provider_update_accessories_raw` is available on the running OS.
-pub fn ar_accessory_tracking_provider_update_accessories_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_tracking_provider_update_accessories",
-  )
 }
 
 ///|
@@ -61711,187 +67617,10 @@ pub fn ar_accessory_tracking_provider_update_accessories_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_accessory_tracking_provider_is_supported` is available on the running OS.
-pub fn ar_accessory_tracking_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_accessory_tracking_provider_is_supported")
-}
-
-///|
-/// Whether `ar_accessory_tracking_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_accessory_tracking_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_tracking_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_accessory_tracking_provider_get_latest_anchors` is available on the running OS.
-pub fn ar_accessory_tracking_provider_get_latest_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_tracking_provider_get_latest_anchors",
-  )
-}
-
-///|
-/// Whether `ar_accessory_tracking_provider_predict_anchor_at_timestamp` is available on the running OS.
-pub fn ar_accessory_tracking_provider_predict_anchor_at_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_accessory_tracking_provider_predict_anchor_at_timestamp",
-  )
-}
-
-///|
-/// Whether `ar_data_get_bytes` is available on the running OS.
-pub fn ar_data_get_bytes_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_data_get_bytes")
-}
-
-///|
-/// Whether `ar_data_get_length` is available on the running OS.
-pub fn ar_data_get_length_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_data_get_length")
-}
-
-///|
-/// Whether `ar_barcode_anchor_get_symbology` is available on the running OS.
-pub fn ar_barcode_anchor_get_symbology_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_anchor_get_symbology")
-}
-
-///|
-/// Whether `ar_barcode_anchor_get_payload_string_value` is available on the running OS.
-pub fn ar_barcode_anchor_get_payload_string_value_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_anchor_get_payload_string_value")
-}
-
-///|
-/// Whether `ar_barcode_anchor_copy_payload_data` is available on the running OS.
-pub fn ar_barcode_anchor_copy_payload_data_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_anchor_copy_payload_data")
-}
-
-///|
-/// Whether `ar_barcode_anchor_get_extent` is available on the running OS.
-pub fn ar_barcode_anchor_get_extent_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_anchor_get_extent")
-}
-
-///|
-/// Whether `ar_barcode_anchor_get_identifier` is available on the running OS.
-pub fn ar_barcode_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_barcode_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_barcode_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_barcode_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_barcode_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_barcode_anchor_get_timestamp` is available on the running OS.
-pub fn ar_barcode_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_barcode_anchors_get_count` is available on the running OS.
-pub fn ar_barcode_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_anchors_get_count")
-}
-
-///|
-/// Whether `ar_barcode_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_barcode_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_anchors_enumerate_anchors")
-}
-
-///|
-/// Whether `ar_barcode_anchors_enumerate_anchors_raw` is available on the running OS.
-pub fn ar_barcode_anchors_enumerate_anchors_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_anchors_enumerate_anchors")
-}
-
-///|
 /// Whether `ar_barcode_anchors_enumerate_anchors_f` is available on the running OS.
 pub fn ar_barcode_anchors_enumerate_anchors_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
   @Objc2Runtime.symbol_available(b"ar_barcode_anchors_enumerate_anchors_f")
-}
-
-///|
-/// Whether `ar_barcode_detection_configuration_create` is available on the running OS.
-pub fn ar_barcode_detection_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_detection_configuration_create")
-}
-
-///|
-/// Whether `ar_barcode_detection_configuration_set_detection_symbology` is available on the running OS.
-pub fn ar_barcode_detection_configuration_set_detection_symbology_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_barcode_detection_configuration_set_detection_symbology",
-  )
-}
-
-///|
-/// Whether `ar_barcode_detection_provider_create` is available on the running OS.
-pub fn ar_barcode_detection_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_detection_provider_create")
-}
-
-///|
-/// Whether `ar_barcode_detection_provider_is_supported` is available on the running OS.
-pub fn ar_barcode_detection_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_barcode_detection_provider_is_supported")
-}
-
-///|
-/// Whether `ar_barcode_detection_provider_set_update_handler` is available on the running OS.
-pub fn ar_barcode_detection_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_barcode_detection_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_barcode_detection_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_barcode_detection_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_barcode_detection_provider_set_update_handler",
-  )
 }
 
 ///|
@@ -61900,113 +67629,6 @@ pub fn ar_barcode_detection_provider_set_update_handler_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_barcode_detection_provider_set_update_handler_f",
-  )
-}
-
-///|
-/// Whether `ar_barcode_detection_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_barcode_detection_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_barcode_detection_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_camera_video_format_is_equal_to_camera_video_format` is available on the running OS.
-pub fn ar_camera_video_format_is_equal_to_camera_video_format_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_video_format_is_equal_to_camera_video_format",
-  )
-}
-
-///|
-/// Whether `ar_camera_video_format_get_minimum_frame_duration` is available on the running OS.
-pub fn ar_camera_video_format_get_minimum_frame_duration_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_video_format_get_minimum_frame_duration",
-  )
-}
-
-///|
-/// Whether `ar_camera_video_format_get_maximum_frame_duration` is available on the running OS.
-pub fn ar_camera_video_format_get_maximum_frame_duration_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_video_format_get_maximum_frame_duration",
-  )
-}
-
-///|
-/// Whether `ar_camera_video_format_get_frame_size` is available on the running OS.
-pub fn ar_camera_video_format_get_frame_size_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_video_format_get_frame_size")
-}
-
-///|
-/// Whether `ar_camera_video_format_get_pixel_format` is available on the running OS.
-pub fn ar_camera_video_format_get_pixel_format_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_video_format_get_pixel_format")
-}
-
-///|
-/// Whether `ar_camera_video_format_get_camera_type` is available on the running OS.
-pub fn ar_camera_video_format_get_camera_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_video_format_get_camera_type")
-}
-
-///|
-/// Whether `ar_camera_video_format_get_camera_position` is available on the running OS.
-pub fn ar_camera_video_format_get_camera_position_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_video_format_get_camera_position")
-}
-
-///|
-/// Whether `ar_camera_video_format_get_camera_rectification_type` is available on the running OS.
-pub fn ar_camera_video_format_get_camera_rectification_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_video_format_get_camera_rectification_type",
-  )
-}
-
-///|
-/// Whether `ar_camera_video_format_copy_supported_video_formats` is available on the running OS.
-pub fn ar_camera_video_format_copy_supported_video_formats_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_video_format_copy_supported_video_formats",
-  )
-}
-
-///|
-/// Whether `ar_camera_video_formats_get_count` is available on the running OS.
-pub fn ar_camera_video_formats_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_video_formats_get_count")
-}
-
-///|
-/// Whether `ar_camera_video_formats_enumerate_video_formats` is available on the running OS.
-pub fn ar_camera_video_formats_enumerate_video_formats_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_video_formats_enumerate_video_formats",
-  )
-}
-
-///|
-/// Whether `ar_camera_video_formats_enumerate_video_formats_raw` is available on the running OS.
-pub fn ar_camera_video_formats_enumerate_video_formats_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_video_formats_enumerate_video_formats",
   )
 }
 
@@ -62020,186 +67642,12 @@ pub fn ar_camera_video_formats_enumerate_video_formats_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_camera_frame_is_equal_to_camera_frame` is available on the running OS.
-pub fn ar_camera_frame_is_equal_to_camera_frame_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_is_equal_to_camera_frame")
-}
-
-///|
-/// Whether `ar_camera_frame_get_frame_sample` is available on the running OS.
-pub fn ar_camera_frame_get_frame_sample_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_get_frame_sample")
-}
-
-///|
-/// Whether `ar_camera_frame_get_primary_frame_sample` is available on the running OS.
-pub fn ar_camera_frame_get_primary_frame_sample_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_get_primary_frame_sample")
-}
-
-///|
-/// Whether `ar_camera_frame_get_frame_samples` is available on the running OS.
-pub fn ar_camera_frame_get_frame_samples_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_get_frame_samples")
-}
-
-///|
-/// Whether `ar_camera_frame_samples_enumerate_frame_samples` is available on the running OS.
-pub fn ar_camera_frame_samples_enumerate_frame_samples_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_samples_enumerate_frame_samples",
-  )
-}
-
-///|
-/// Whether `ar_camera_frame_samples_enumerate_frame_samples_raw` is available on the running OS.
-pub fn ar_camera_frame_samples_enumerate_frame_samples_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_samples_enumerate_frame_samples",
-  )
-}
-
-///|
 /// Whether `ar_camera_frame_samples_enumerate_frame_samples_f` is available on the running OS.
 pub fn ar_camera_frame_samples_enumerate_frame_samples_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_camera_frame_samples_enumerate_frame_samples_f",
   )
-}
-
-///|
-/// Whether `ar_camera_frame_samples_get_count` is available on the running OS.
-pub fn ar_camera_frame_samples_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_samples_get_count")
-}
-
-///|
-/// Whether `ar_camera_frame_sample_is_equal_to_camera_frame_sample` is available on the running OS.
-pub fn ar_camera_frame_sample_is_equal_to_camera_frame_sample_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_sample_is_equal_to_camera_frame_sample",
-  )
-}
-
-///|
-/// Whether `ar_camera_frame_sample_get_pixel_buffer` is available on the running OS.
-pub fn ar_camera_frame_sample_get_pixel_buffer_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_sample_get_pixel_buffer")
-}
-
-///|
-/// Whether `ar_camera_frame_sample_get_camera_frame_parameters` is available on the running OS.
-pub fn ar_camera_frame_sample_get_camera_frame_parameters_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_sample_get_camera_frame_parameters",
-  )
-}
-
-///|
-/// Whether `ar_camera_frame_parameters_is_equal_to_camera_frame_parameters` is available on the running OS.
-pub fn ar_camera_frame_parameters_is_equal_to_camera_frame_parameters_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_parameters_is_equal_to_camera_frame_parameters",
-  )
-}
-
-///|
-/// Whether `ar_camera_frame_parameters_get_intrinsics` is available on the running OS.
-pub fn ar_camera_frame_parameters_get_intrinsics_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_parameters_get_intrinsics")
-}
-
-///|
-/// Whether `ar_camera_frame_parameters_get_extrinsics` is available on the running OS.
-pub fn ar_camera_frame_parameters_get_extrinsics_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_parameters_get_extrinsics")
-}
-
-///|
-/// Whether `ar_camera_frame_parameters_get_capture_timestamp` is available on the running OS.
-pub fn ar_camera_frame_parameters_get_capture_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_parameters_get_capture_timestamp",
-  )
-}
-
-///|
-/// Whether `ar_camera_frame_parameters_get_mid_exposure_timestamp` is available on the running OS.
-pub fn ar_camera_frame_parameters_get_mid_exposure_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_parameters_get_mid_exposure_timestamp",
-  )
-}
-
-///|
-/// Whether `ar_camera_frame_parameters_get_color_temperature` is available on the running OS.
-pub fn ar_camera_frame_parameters_get_color_temperature_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_parameters_get_color_temperature",
-  )
-}
-
-///|
-/// Whether `ar_camera_frame_parameters_get_exposure_duration` is available on the running OS.
-pub fn ar_camera_frame_parameters_get_exposure_duration_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_parameters_get_exposure_duration",
-  )
-}
-
-///|
-/// Whether `ar_camera_frame_parameters_get_camera_type` is available on the running OS.
-pub fn ar_camera_frame_parameters_get_camera_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_parameters_get_camera_type")
-}
-
-///|
-/// Whether `ar_camera_frame_parameters_get_camera_position` is available on the running OS.
-pub fn ar_camera_frame_parameters_get_camera_position_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_parameters_get_camera_position",
-  )
-}
-
-///|
-/// Whether `ar_camera_frame_provider_create` is available on the running OS.
-pub fn ar_camera_frame_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_provider_create")
-}
-
-///|
-/// Whether `ar_camera_frame_provider_set_update_handler` is available on the running OS.
-pub fn ar_camera_frame_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_provider_set_update_handler")
-}
-
-///|
-/// Whether `ar_camera_frame_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_camera_frame_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_provider_set_update_handler")
 }
 
 ///|
@@ -62212,176 +67660,11 @@ pub fn ar_camera_frame_provider_set_update_handler_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_camera_frame_provider_is_supported` is available on the running OS.
-pub fn ar_camera_frame_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_frame_provider_is_supported")
-}
-
-///|
-/// Whether `ar_camera_frame_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_camera_frame_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_frame_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_anchor_is_equal_to_camera_region_anchor` is available on the running OS.
-pub fn ar_camera_region_anchor_is_equal_to_camera_region_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_anchor_is_equal_to_camera_region_anchor",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_anchor_create_with_parameters` is available on the running OS.
-pub fn ar_camera_region_anchor_create_with_parameters_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_anchor_create_with_parameters",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_anchor_get_width` is available on the running OS.
-pub fn ar_camera_region_anchor_get_width_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_anchor_get_width")
-}
-
-///|
-/// Whether `ar_camera_region_anchor_get_height` is available on the running OS.
-pub fn ar_camera_region_anchor_get_height_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_anchor_get_height")
-}
-
-///|
-/// Whether `ar_camera_region_anchor_get_camera_enhancement` is available on the running OS.
-pub fn ar_camera_region_anchor_get_camera_enhancement_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_anchor_get_camera_enhancement",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_anchor_get_pixel_buffer` is available on the running OS.
-pub fn ar_camera_region_anchor_get_pixel_buffer_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_anchor_get_pixel_buffer")
-}
-
-///|
-/// Whether `ar_camera_region_anchor_get_identifier` is available on the running OS.
-pub fn ar_camera_region_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_camera_region_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_anchor_get_timestamp` is available on the running OS.
-pub fn ar_camera_region_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_camera_region_anchors_get_count` is available on the running OS.
-pub fn ar_camera_region_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_anchors_get_count")
-}
-
-///|
-/// Whether `ar_camera_region_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_camera_region_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_anchors_enumerate_anchors")
-}
-
-///|
-/// Whether `ar_camera_region_anchors_enumerate_anchors_raw` is available on the running OS.
-pub fn ar_camera_region_anchors_enumerate_anchors_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_anchors_enumerate_anchors")
-}
-
-///|
 /// Whether `ar_camera_region_anchors_enumerate_anchors_f` is available on the running OS.
 pub fn ar_camera_region_anchors_enumerate_anchors_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_camera_region_anchors_enumerate_anchors_f",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_configuration_create` is available on the running OS.
-pub fn ar_camera_region_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_configuration_create")
-}
-
-///|
-/// Whether `ar_camera_region_provider_create` is available on the running OS.
-pub fn ar_camera_region_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_provider_create")
-}
-
-///|
-/// Whether `ar_camera_region_provider_is_supported` is available on the running OS.
-pub fn ar_camera_region_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_camera_region_provider_is_supported")
-}
-
-///|
-/// Whether `ar_camera_region_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_camera_region_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_provider_set_update_handler_for_anchor_with_identifier` is available on the running OS.
-pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_provider_set_update_handler_for_anchor_with_identifier",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_raw` is available on the running OS.
-pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_provider_set_update_handler_for_anchor_with_identifier",
   )
 }
 
@@ -62395,56 +67678,11 @@ pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_f
 }
 
 ///|
-/// Whether `ar_camera_region_provider_add_camera_region_anchor` is available on the running OS.
-pub fn ar_camera_region_provider_add_camera_region_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_provider_add_camera_region_anchor",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_provider_add_camera_region_anchor_raw` is available on the running OS.
-pub fn ar_camera_region_provider_add_camera_region_anchor_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_provider_add_camera_region_anchor",
-  )
-}
-
-///|
 /// Whether `ar_camera_region_provider_add_camera_region_anchor_f` is available on the running OS.
 pub fn ar_camera_region_provider_add_camera_region_anchor_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_camera_region_provider_add_camera_region_anchor_f",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_provider_remove_camera_region_anchor` is available on the running OS.
-pub fn ar_camera_region_provider_remove_camera_region_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_provider_remove_camera_region_anchor",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_provider_remove_camera_region_anchor_raw` is available on the running OS.
-pub fn ar_camera_region_provider_remove_camera_region_anchor_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_provider_remove_camera_region_anchor",
-  )
-}
-
-///|
-/// Whether `ar_camera_region_provider_remove_camera_region_anchor_with_identifier` is available on the running OS.
-pub fn ar_camera_region_provider_remove_camera_region_anchor_with_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_camera_region_provider_remove_camera_region_anchor_with_identifier",
   )
 }
 
@@ -62467,140 +67705,11 @@ pub fn ar_camera_region_provider_remove_camera_region_anchor_with_identifier_f_a
 }
 
 ///|
-/// Whether `ar_environment_probe_anchor_is_equal_to_environment_probe_anchor` is available on the running OS.
-pub fn ar_environment_probe_anchor_is_equal_to_environment_probe_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_probe_anchor_is_equal_to_environment_probe_anchor",
-  )
-}
-
-///|
-/// Whether `ar_environment_probe_anchor_get_environment_texture` is available on the running OS.
-pub fn ar_environment_probe_anchor_get_environment_texture_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_probe_anchor_get_environment_texture",
-  )
-}
-
-///|
-/// Whether `ar_environment_probe_anchor_get_camera_scale_reference` is available on the running OS.
-pub fn ar_environment_probe_anchor_get_camera_scale_reference_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_probe_anchor_get_camera_scale_reference",
-  )
-}
-
-///|
-/// Whether `ar_environment_probe_anchor_get_identifier` is available on the running OS.
-pub fn ar_environment_probe_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_environment_probe_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_environment_probe_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_probe_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_environment_probe_anchor_get_timestamp` is available on the running OS.
-pub fn ar_environment_probe_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_environment_probe_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_environment_probe_anchors_get_count` is available on the running OS.
-pub fn ar_environment_probe_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_environment_probe_anchors_get_count")
-}
-
-///|
-/// Whether `ar_environment_probe_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_environment_probe_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_probe_anchors_enumerate_anchors",
-  )
-}
-
-///|
-/// Whether `ar_environment_probe_anchors_enumerate_anchors_raw` is available on the running OS.
-pub fn ar_environment_probe_anchors_enumerate_anchors_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_probe_anchors_enumerate_anchors",
-  )
-}
-
-///|
 /// Whether `ar_environment_probe_anchors_enumerate_anchors_f` is available on the running OS.
 pub fn ar_environment_probe_anchors_enumerate_anchors_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_environment_probe_anchors_enumerate_anchors_f",
-  )
-}
-
-///|
-/// Whether `ar_environment_light_estimation_configuration_create` is available on the running OS.
-pub fn ar_environment_light_estimation_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_light_estimation_configuration_create",
-  )
-}
-
-///|
-/// Whether `ar_environment_light_estimation_provider_create` is available on the running OS.
-pub fn ar_environment_light_estimation_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_light_estimation_provider_create",
-  )
-}
-
-///|
-/// Whether `ar_environment_light_estimation_provider_is_supported` is available on the running OS.
-pub fn ar_environment_light_estimation_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_light_estimation_provider_is_supported",
-  )
-}
-
-///|
-/// Whether `ar_environment_light_estimation_provider_set_update_handler` is available on the running OS.
-pub fn ar_environment_light_estimation_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_light_estimation_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_environment_light_estimation_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_environment_light_estimation_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_light_estimation_provider_set_update_handler",
   )
 }
 
@@ -62614,200 +67723,6 @@ pub fn ar_environment_light_estimation_provider_set_update_handler_f_available()
 }
 
 ///|
-/// Whether `ar_environment_light_estimation_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_environment_light_estimation_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_environment_light_estimation_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_skeleton_joint_is_equal_to_skeleton_joint` is available on the running OS.
-pub fn ar_skeleton_joint_is_equal_to_skeleton_joint_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_skeleton_joint_is_equal_to_skeleton_joint",
-  )
-}
-
-///|
-/// Whether `ar_skeleton_joint_get_index` is available on the running OS.
-pub fn ar_skeleton_joint_get_index_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_skeleton_joint_get_index")
-}
-
-///|
-/// Whether `ar_skeleton_joint_get_parent` is available on the running OS.
-pub fn ar_skeleton_joint_get_parent_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_skeleton_joint_get_parent")
-}
-
-///|
-/// Whether `ar_skeleton_joint_get_parent_from_joint_transform` is available on the running OS.
-pub fn ar_skeleton_joint_get_parent_from_joint_transform_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_skeleton_joint_get_parent_from_joint_transform",
-  )
-}
-
-///|
-/// Whether `ar_skeleton_joint_get_parent_from_joint_transform_with_correction` is available on the running OS.
-pub fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_skeleton_joint_get_parent_from_joint_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_skeleton_joint_get_anchor_from_joint_transform` is available on the running OS.
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_skeleton_joint_get_anchor_from_joint_transform",
-  )
-}
-
-///|
-/// Whether `ar_skeleton_joint_get_anchor_from_joint_transform_with_correction` is available on the running OS.
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_skeleton_joint_get_anchor_from_joint_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_hand_skeleton_create` is available on the running OS.
-pub fn ar_hand_skeleton_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_hand_skeleton_create")
-}
-
-///|
-/// Whether `ar_hand_skeleton_is_equal_to_hand_skeleton` is available on the running OS.
-pub fn ar_hand_skeleton_is_equal_to_hand_skeleton_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_hand_skeleton_is_equal_to_hand_skeleton")
-}
-
-///|
-/// Whether `ar_hand_skeleton_get_joint_named` is available on the running OS.
-pub fn ar_hand_skeleton_get_joint_named_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_hand_skeleton_get_joint_named")
-}
-
-///|
-/// Whether `ar_hand_skeleton_get_joint_count` is available on the running OS.
-pub fn ar_hand_skeleton_get_joint_count_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_hand_skeleton_get_joint_count")
-}
-
-///|
-/// Whether `ar_hand_skeleton_enumerate_joints` is available on the running OS.
-pub fn ar_hand_skeleton_enumerate_joints_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_hand_skeleton_enumerate_joints")
-}
-
-///|
-/// Whether `ar_hand_anchor_create` is available on the running OS.
-pub fn ar_hand_anchor_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_hand_anchor_create")
-}
-
-///|
-/// Whether `ar_hand_anchor_is_equal_to_hand_anchor` is available on the running OS.
-pub fn ar_hand_anchor_is_equal_to_hand_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_hand_anchor_is_equal_to_hand_anchor")
-}
-
-///|
-/// Whether `ar_hand_anchor_get_hand_skeleton` is available on the running OS.
-pub fn ar_hand_anchor_get_hand_skeleton_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_hand_anchor_get_hand_skeleton")
-}
-
-///|
-/// Whether `ar_hand_anchor_get_chirality` is available on the running OS.
-pub fn ar_hand_anchor_get_chirality_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_hand_anchor_get_chirality")
-}
-
-///|
-/// Whether `ar_hand_anchor_get_fidelity` is available on the running OS.
-pub fn ar_hand_anchor_get_fidelity_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_hand_anchor_get_fidelity")
-}
-
-///|
-/// Whether `ar_hand_anchor_get_identifier` is available on the running OS.
-pub fn ar_hand_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_hand_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_hand_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_hand_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_hand_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_hand_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_hand_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_hand_anchor_get_timestamp` is available on the running OS.
-pub fn ar_hand_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_hand_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_hand_anchor_is_tracked` is available on the running OS.
-pub fn ar_hand_anchor_is_tracked_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_hand_anchor_is_tracked")
-}
-
-///|
-/// Whether `ar_hand_tracking_configuration_create` is available on the running OS.
-pub fn ar_hand_tracking_configuration_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_hand_tracking_configuration_create")
-}
-
-///|
-/// Whether `ar_hand_tracking_provider_create` is available on the running OS.
-pub fn ar_hand_tracking_provider_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_hand_tracking_provider_create")
-}
-
-///|
-/// Whether `ar_hand_tracking_provider_set_update_handler` is available on the running OS.
-pub fn ar_hand_tracking_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_hand_tracking_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_hand_tracking_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_hand_tracking_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_hand_tracking_provider_set_update_handler",
-  )
-}
-
-///|
 /// Whether `ar_hand_tracking_provider_set_update_handler_f` is available on the running OS.
 pub fn ar_hand_tracking_provider_set_update_handler_f_available() -> Bool {
   @Objc2Runtime.symbol_available(
@@ -62816,194 +67731,10 @@ pub fn ar_hand_tracking_provider_set_update_handler_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_hand_tracking_provider_query_anchors_at_timestamp` is available on the running OS.
-pub fn ar_hand_tracking_provider_query_anchors_at_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_hand_tracking_provider_query_anchors_at_timestamp",
-  )
-}
-
-///|
-/// Whether `ar_hand_tracking_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_hand_tracking_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_hand_tracking_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_identifiers_is_equal_to_identifiers` is available on the running OS.
-pub fn ar_identifiers_is_equal_to_identifiers_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_identifiers_is_equal_to_identifiers")
-}
-
-///|
-/// Whether `ar_identifiers_get_count` is available on the running OS.
-pub fn ar_identifiers_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_identifiers_get_count")
-}
-
-///|
-/// Whether `ar_identifiers_enumerate_identifiers` is available on the running OS.
-pub fn ar_identifiers_enumerate_identifiers_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_identifiers_enumerate_identifiers")
-}
-
-///|
 /// Whether `ar_identifiers_enumerate_identifiers_f` is available on the running OS.
 pub fn ar_identifiers_enumerate_identifiers_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
   @Objc2Runtime.symbol_available(b"ar_identifiers_enumerate_identifiers_f")
-}
-
-///|
-/// Whether `ar_image_anchor_is_equal_to_image_anchor` is available on the running OS.
-pub fn ar_image_anchor_is_equal_to_image_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_image_anchor_is_equal_to_image_anchor")
-}
-
-///|
-/// Whether `ar_image_anchor_get_reference_image` is available on the running OS.
-pub fn ar_image_anchor_get_reference_image_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_image_anchor_get_reference_image")
-}
-
-///|
-/// Whether `ar_image_anchor_get_identifier` is available on the running OS.
-pub fn ar_image_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_image_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_image_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_image_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_image_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_image_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_image_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_image_anchor_get_timestamp` is available on the running OS.
-pub fn ar_image_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_image_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_image_anchor_is_tracked` is available on the running OS.
-pub fn ar_image_anchor_is_tracked_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_image_anchor_is_tracked")
-}
-
-///|
-/// Whether `ar_image_anchors_get_count` is available on the running OS.
-pub fn ar_image_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_image_anchors_get_count")
-}
-
-///|
-/// Whether `ar_image_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_image_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_image_anchors_enumerate_anchors")
-}
-
-///|
-/// Whether `ar_reference_image_create_from_pixel_buffer` is available on the running OS.
-pub fn ar_reference_image_create_from_pixel_buffer_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_reference_image_create_from_pixel_buffer")
-}
-
-///|
-/// Whether `ar_reference_image_create_from_cgimage` is available on the running OS.
-pub fn ar_reference_image_create_from_cgimage_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_reference_image_create_from_cgimage")
-}
-
-///|
-/// Whether `ar_reference_image_is_equal_to_reference_image` is available on the running OS.
-pub fn ar_reference_image_is_equal_to_reference_image_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_image_is_equal_to_reference_image",
-  )
-}
-
-///|
-/// Whether `ar_reference_image_get_resource_group_name` is available on the running OS.
-pub fn ar_reference_image_get_resource_group_name_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_image_get_resource_group_name")
-}
-
-///|
-/// Whether `ar_reference_images_create` is available on the running OS.
-pub fn ar_reference_images_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_reference_images_create")
-}
-
-///|
-/// Whether `ar_reference_images_load_reference_images_in_group` is available on the running OS.
-pub fn ar_reference_images_load_reference_images_in_group_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_images_load_reference_images_in_group",
-  )
-}
-
-///|
-/// Whether `ar_reference_images_get_count` is available on the running OS.
-pub fn ar_reference_images_get_count_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_reference_images_get_count")
-}
-
-///|
-/// Whether `ar_reference_images_enumerate_images` is available on the running OS.
-pub fn ar_reference_images_enumerate_images_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_reference_images_enumerate_images")
-}
-
-///|
-/// Whether `ar_image_tracking_configuration_create` is available on the running OS.
-pub fn ar_image_tracking_configuration_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_image_tracking_configuration_create")
-}
-
-///|
-/// Whether `ar_image_tracking_provider_create` is available on the running OS.
-pub fn ar_image_tracking_provider_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_image_tracking_provider_create")
-}
-
-///|
-/// Whether `ar_image_tracking_provider_set_update_handler` is available on the running OS.
-pub fn ar_image_tracking_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_image_tracking_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_image_tracking_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_image_tracking_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_image_tracking_provider_set_update_handler",
-  )
 }
 
 ///|
@@ -63015,252 +67746,10 @@ pub fn ar_image_tracking_provider_set_update_handler_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_image_tracking_provider_copy_all_image_anchors` is available on the running OS.
-pub fn ar_image_tracking_provider_copy_all_image_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_image_tracking_provider_copy_all_image_anchors",
-  )
-}
-
-///|
-/// Whether `ar_image_tracking_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_image_tracking_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_image_tracking_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box` is available on the running OS.
-pub fn ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box",
-  )
-}
-
-///|
-/// Whether `ar_object_axis_aligned_bounding_box_get_min` is available on the running OS.
-pub fn ar_object_axis_aligned_bounding_box_get_min_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_axis_aligned_bounding_box_get_min")
-}
-
-///|
-/// Whether `ar_object_axis_aligned_bounding_box_get_max` is available on the running OS.
-pub fn ar_object_axis_aligned_bounding_box_get_max_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_axis_aligned_bounding_box_get_max")
-}
-
-///|
-/// Whether `ar_object_axis_aligned_bounding_box_get_center` is available on the running OS.
-pub fn ar_object_axis_aligned_bounding_box_get_center_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_axis_aligned_bounding_box_get_center",
-  )
-}
-
-///|
-/// Whether `ar_object_axis_aligned_bounding_box_get_extent` is available on the running OS.
-pub fn ar_object_axis_aligned_bounding_box_get_extent_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_axis_aligned_bounding_box_get_extent",
-  )
-}
-
-///|
-/// Whether `ar_object_anchor_is_equal_to_object_anchor` is available on the running OS.
-pub fn ar_object_anchor_is_equal_to_object_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_anchor_is_equal_to_object_anchor")
-}
-
-///|
-/// Whether `ar_object_anchor_get_bounding_box` is available on the running OS.
-pub fn ar_object_anchor_get_bounding_box_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_anchor_get_bounding_box")
-}
-
-///|
-/// Whether `ar_object_anchor_get_reference_object` is available on the running OS.
-pub fn ar_object_anchor_get_reference_object_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_anchor_get_reference_object")
-}
-
-///|
-/// Whether `ar_object_anchors_get_count` is available on the running OS.
-pub fn ar_object_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_anchors_get_count")
-}
-
-///|
-/// Whether `ar_object_anchor_get_identifier` is available on the running OS.
-pub fn ar_object_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_object_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_object_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_object_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_object_anchor_get_timestamp` is available on the running OS.
-pub fn ar_object_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_object_anchor_is_tracked` is available on the running OS.
-pub fn ar_object_anchor_is_tracked_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_anchor_is_tracked")
-}
-
-///|
-/// Whether `ar_object_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_object_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_anchors_enumerate_anchors")
-}
-
-///|
-/// Whether `ar_object_anchors_enumerate_anchors_raw` is available on the running OS.
-pub fn ar_object_anchors_enumerate_anchors_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_anchors_enumerate_anchors")
-}
-
-///|
 /// Whether `ar_object_anchors_enumerate_anchors_f` is available on the running OS.
 pub fn ar_object_anchors_enumerate_anchors_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
   @Objc2Runtime.symbol_available(b"ar_object_anchors_enumerate_anchors_f")
-}
-
-///|
-/// Whether `ar_reference_object_is_equal_to_reference_object` is available on the running OS.
-pub fn ar_reference_object_is_equal_to_reference_object_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_object_is_equal_to_reference_object",
-  )
-}
-
-///|
-/// Whether `ar_reference_object_get_identifier` is available on the running OS.
-pub fn ar_reference_object_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_object_get_identifier")
-}
-
-///|
-/// Whether `ar_reference_object_get_input_file_path` is available on the running OS.
-pub fn ar_reference_object_get_input_file_path_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_object_get_input_file_path")
-}
-
-///|
-/// Whether `ar_reference_object_get_usdz_file_path` is available on the running OS.
-pub fn ar_reference_object_get_usdz_file_path_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_object_get_usdz_file_path")
-}
-
-///|
-/// Whether `ar_reference_object_get_name` is available on the running OS.
-pub fn ar_reference_object_get_name_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_object_get_name")
-}
-
-///|
-/// Whether `ar_reference_object_configuration_create` is available on the running OS.
-pub fn ar_reference_object_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_object_configuration_create")
-}
-
-///|
-/// Whether `ar_reference_object_configuration_is_equal_to_reference_object_configuration` is available on the running OS.
-pub fn ar_reference_object_configuration_is_equal_to_reference_object_configuration_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_object_configuration_is_equal_to_reference_object_configuration",
-  )
-}
-
-///|
-/// Whether `ar_reference_object_configuration_enable_high_frame_rate_tracking` is available on the running OS.
-pub fn ar_reference_object_configuration_enable_high_frame_rate_tracking_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_object_configuration_enable_high_frame_rate_tracking",
-  )
-}
-
-///|
-/// Whether `ar_reference_object_configuration_is_high_frame_rate_tracking_enabled` is available on the running OS.
-pub fn ar_reference_object_configuration_is_high_frame_rate_tracking_enabled_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_object_configuration_is_high_frame_rate_tracking_enabled",
-  )
-}
-
-///|
-/// Whether `ar_reference_object_load_from_url` is available on the running OS.
-pub fn ar_reference_object_load_from_url_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_object_load_from_url")
-}
-
-///|
-/// Whether `ar_reference_object_load_from_url_raw` is available on the running OS.
-pub fn ar_reference_object_load_from_url_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_object_load_from_url")
-}
-
-///|
-/// Whether `ar_reference_object_load_from_url_with_configuration` is available on the running OS.
-pub fn ar_reference_object_load_from_url_with_configuration_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_object_load_from_url_with_configuration",
-  )
-}
-
-///|
-/// Whether `ar_reference_object_load_from_url_with_configuration_raw` is available on the running OS.
-pub fn ar_reference_object_load_from_url_with_configuration_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_object_load_from_url_with_configuration",
-  )
 }
 
 ///|
@@ -63276,38 +67765,6 @@ pub fn ar_reference_object_load_from_url_with_configuration_f_available() -> Boo
   @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_reference_object_load_from_url_with_configuration_f",
-  )
-}
-
-///|
-/// Whether `ar_reference_object_load_with_name` is available on the running OS.
-pub fn ar_reference_object_load_with_name_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_object_load_with_name")
-}
-
-///|
-/// Whether `ar_reference_object_load_with_name_raw` is available on the running OS.
-pub fn ar_reference_object_load_with_name_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_object_load_with_name")
-}
-
-///|
-/// Whether `ar_reference_object_load_with_name_and_configuration` is available on the running OS.
-pub fn ar_reference_object_load_with_name_and_configuration_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_object_load_with_name_and_configuration",
-  )
-}
-
-///|
-/// Whether `ar_reference_object_load_with_name_and_configuration_raw` is available on the running OS.
-pub fn ar_reference_object_load_with_name_and_configuration_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_reference_object_load_with_name_and_configuration",
   )
 }
 
@@ -63328,183 +67785,10 @@ pub fn ar_reference_object_load_with_name_and_configuration_f_available() -> Boo
 }
 
 ///|
-/// Whether `ar_reference_objects_create` is available on the running OS.
-pub fn ar_reference_objects_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_objects_create")
-}
-
-///|
-/// Whether `ar_reference_objects_add_object` is available on the running OS.
-pub fn ar_reference_objects_add_object_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_objects_add_object")
-}
-
-///|
-/// Whether `ar_reference_objects_add_objects` is available on the running OS.
-pub fn ar_reference_objects_add_objects_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_objects_add_objects")
-}
-
-///|
-/// Whether `ar_reference_objects_get_count` is available on the running OS.
-pub fn ar_reference_objects_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_objects_get_count")
-}
-
-///|
-/// Whether `ar_reference_objects_enumerate_objects` is available on the running OS.
-pub fn ar_reference_objects_enumerate_objects_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_objects_enumerate_objects")
-}
-
-///|
-/// Whether `ar_reference_objects_enumerate_objects_raw` is available on the running OS.
-pub fn ar_reference_objects_enumerate_objects_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_reference_objects_enumerate_objects")
-}
-
-///|
 /// Whether `ar_reference_objects_enumerate_objects_f` is available on the running OS.
 pub fn ar_reference_objects_enumerate_objects_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
   @Objc2Runtime.symbol_available(b"ar_reference_objects_enumerate_objects_f")
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_create` is available on the running OS.
-pub fn ar_object_tracking_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_tracking_configuration_create")
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_add_reference_objects` is available on the running OS.
-pub fn ar_object_tracking_configuration_add_reference_objects_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_add_reference_objects",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_set_maximum_trackable_instances` is available on the running OS.
-pub fn ar_object_tracking_configuration_set_maximum_trackable_instances_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_set_maximum_trackable_instances",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_get_maximum_trackable_instances` is available on the running OS.
-pub fn ar_object_tracking_configuration_get_maximum_trackable_instances_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_get_maximum_trackable_instances",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_set_maximum_instances_per_reference_object` is available on the running OS.
-pub fn ar_object_tracking_configuration_set_maximum_instances_per_reference_object_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_set_maximum_instances_per_reference_object",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_get_maximum_instances_per_reference_object` is available on the running OS.
-pub fn ar_object_tracking_configuration_get_maximum_instances_per_reference_object_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_get_maximum_instances_per_reference_object",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_set_detection_rate` is available on the running OS.
-pub fn ar_object_tracking_configuration_set_detection_rate_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_set_detection_rate",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_get_detection_rate` is available on the running OS.
-pub fn ar_object_tracking_configuration_get_detection_rate_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_get_detection_rate",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_set_stationary_object_tracking_rate` is available on the running OS.
-pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_set_stationary_object_tracking_rate",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_get_stationary_object_tracking_rate` is available on the running OS.
-pub fn ar_object_tracking_configuration_get_stationary_object_tracking_rate_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_get_stationary_object_tracking_rate",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_set_moving_object_tracking_rate` is available on the running OS.
-pub fn ar_object_tracking_configuration_set_moving_object_tracking_rate_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_set_moving_object_tracking_rate",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_configuration_get_moving_object_tracking_rate` is available on the running OS.
-pub fn ar_object_tracking_configuration_get_moving_object_tracking_rate_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_configuration_get_moving_object_tracking_rate",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_provider_create` is available on the running OS.
-pub fn ar_object_tracking_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_tracking_provider_create")
-}
-
-///|
-/// Whether `ar_object_tracking_provider_set_update_handler` is available on the running OS.
-pub fn ar_object_tracking_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_object_tracking_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_provider_set_update_handler",
-  )
 }
 
 ///|
@@ -63517,171 +67801,6 @@ pub fn ar_object_tracking_provider_set_update_handler_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_object_tracking_provider_copy_all_object_anchors` is available on the running OS.
-pub fn ar_object_tracking_provider_copy_all_object_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_provider_copy_all_object_anchors",
-  )
-}
-
-///|
-/// Whether `ar_object_tracking_provider_is_supported` is available on the running OS.
-pub fn ar_object_tracking_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_object_tracking_provider_is_supported")
-}
-
-///|
-/// Whether `ar_object_tracking_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_object_tracking_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_object_tracking_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_geometry_element_is_equal_to_geometry_element` is available on the running OS.
-pub fn ar_geometry_element_is_equal_to_geometry_element_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_geometry_element_is_equal_to_geometry_element",
-  )
-}
-
-///|
-/// Whether `ar_geometry_element_get_buffer` is available on the running OS.
-pub fn ar_geometry_element_get_buffer_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_geometry_element_get_buffer")
-}
-
-///|
-/// Whether `ar_geometry_element_get_count` is available on the running OS.
-pub fn ar_geometry_element_get_count_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_geometry_element_get_count")
-}
-
-///|
-/// Whether `ar_geometry_element_get_bytes_per_index` is available on the running OS.
-pub fn ar_geometry_element_get_bytes_per_index_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_geometry_element_get_bytes_per_index")
-}
-
-///|
-/// Whether `ar_geometry_element_get_index_count_per_primitive` is available on the running OS.
-pub fn ar_geometry_element_get_index_count_per_primitive_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_geometry_element_get_index_count_per_primitive",
-  )
-}
-
-///|
-/// Whether `ar_geometry_element_get_primitive_type` is available on the running OS.
-pub fn ar_geometry_element_get_primitive_type_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_geometry_element_get_primitive_type")
-}
-
-///|
-/// Whether `ar_geometry_source_is_equal_to_geometry_source` is available on the running OS.
-pub fn ar_geometry_source_is_equal_to_geometry_source_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_geometry_source_is_equal_to_geometry_source",
-  )
-}
-
-///|
-/// Whether `ar_geometry_source_get_buffer` is available on the running OS.
-pub fn ar_geometry_source_get_buffer_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_geometry_source_get_buffer")
-}
-
-///|
-/// Whether `ar_geometry_source_get_count` is available on the running OS.
-pub fn ar_geometry_source_get_count_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_geometry_source_get_count")
-}
-
-///|
-/// Whether `ar_geometry_source_get_format` is available on the running OS.
-pub fn ar_geometry_source_get_format_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_geometry_source_get_format")
-}
-
-///|
-/// Whether `ar_geometry_source_get_components_per_vector` is available on the running OS.
-pub fn ar_geometry_source_get_components_per_vector_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_geometry_source_get_components_per_vector",
-  )
-}
-
-///|
-/// Whether `ar_geometry_source_get_offset` is available on the running OS.
-pub fn ar_geometry_source_get_offset_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_geometry_source_get_offset")
-}
-
-///|
-/// Whether `ar_geometry_source_get_stride` is available on the running OS.
-pub fn ar_geometry_source_get_stride_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_geometry_source_get_stride")
-}
-
-///|
-/// Whether `ar_mesh_geometry_is_equal_to_mesh_geometry` is available on the running OS.
-pub fn ar_mesh_geometry_is_equal_to_mesh_geometry_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_mesh_geometry_is_equal_to_mesh_geometry")
-}
-
-///|
-/// Whether `ar_mesh_geometry_get_vertices` is available on the running OS.
-pub fn ar_mesh_geometry_get_vertices_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_mesh_geometry_get_vertices")
-}
-
-///|
-/// Whether `ar_mesh_geometry_get_normals` is available on the running OS.
-pub fn ar_mesh_geometry_get_normals_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_mesh_geometry_get_normals")
-}
-
-///|
-/// Whether `ar_mesh_geometry_get_faces` is available on the running OS.
-pub fn ar_mesh_geometry_get_faces_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_mesh_geometry_get_faces")
-}
-
-///|
-/// Whether `ar_mesh_geometry_get_classification` is available on the running OS.
-pub fn ar_mesh_geometry_get_classification_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_mesh_geometry_get_classification")
-}
-
-///|
-/// Whether `ar_mesh_geometries_get_count` is available on the running OS.
-pub fn ar_mesh_geometries_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_mesh_geometries_get_count")
-}
-
-///|
-/// Whether `ar_mesh_geometries_enumerate_geometries` is available on the running OS.
-pub fn ar_mesh_geometries_enumerate_geometries_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_mesh_geometries_enumerate_geometries")
-}
-
-///|
-/// Whether `ar_mesh_geometries_enumerate_geometries_raw` is available on the running OS.
-pub fn ar_mesh_geometries_enumerate_geometries_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_mesh_geometries_enumerate_geometries")
-}
-
-///|
 /// Whether `ar_mesh_geometries_enumerate_geometries_f` is available on the running OS.
 pub fn ar_mesh_geometries_enumerate_geometries_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
@@ -63689,284 +67808,10 @@ pub fn ar_mesh_geometries_enumerate_geometries_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_mesh_anchor_is_equal_to_mesh_anchor` is available on the running OS.
-pub fn ar_mesh_anchor_is_equal_to_mesh_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_mesh_anchor_is_equal_to_mesh_anchor")
-}
-
-///|
-/// Whether `ar_mesh_anchor_get_geometry` is available on the running OS.
-pub fn ar_mesh_anchor_get_geometry_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_mesh_anchor_get_geometry")
-}
-
-///|
-/// Whether `ar_mesh_anchor_get_identifier` is available on the running OS.
-pub fn ar_mesh_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_mesh_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_mesh_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_mesh_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_mesh_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_mesh_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_mesh_anchor_get_timestamp` is available on the running OS.
-pub fn ar_mesh_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_mesh_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_mesh_anchors_get_count` is available on the running OS.
-pub fn ar_mesh_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_mesh_anchors_get_count")
-}
-
-///|
-/// Whether `ar_mesh_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_mesh_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_mesh_anchors_enumerate_anchors")
-}
-
-///|
-/// Whether `ar_scene_reconstruction_configuration_create` is available on the running OS.
-pub fn ar_scene_reconstruction_configuration_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_scene_reconstruction_configuration_create",
-  )
-}
-
-///|
-/// Whether `ar_scene_reconstruction_configuration_get_scene_reconstruction_mode` is available on the running OS.
-pub fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_scene_reconstruction_configuration_get_scene_reconstruction_mode",
-  )
-}
-
-///|
-/// Whether `ar_scene_reconstruction_configuration_set_scene_reconstruction_mode` is available on the running OS.
-pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_scene_reconstruction_configuration_set_scene_reconstruction_mode",
-  )
-}
-
-///|
-/// Whether `ar_scene_reconstruction_provider_create` is available on the running OS.
-pub fn ar_scene_reconstruction_provider_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_scene_reconstruction_provider_create")
-}
-
-///|
-/// Whether `ar_scene_reconstruction_provider_set_update_handler` is available on the running OS.
-pub fn ar_scene_reconstruction_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_scene_reconstruction_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_scene_reconstruction_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_scene_reconstruction_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_scene_reconstruction_provider_set_update_handler",
-  )
-}
-
-///|
 /// Whether `ar_scene_reconstruction_provider_set_update_handler_f` is available on the running OS.
 pub fn ar_scene_reconstruction_provider_set_update_handler_f_available() -> Bool {
   @Objc2Runtime.symbol_available(
     b"ar_scene_reconstruction_provider_set_update_handler_f",
-  )
-}
-
-///|
-/// Whether `ar_scene_reconstruction_provider_copy_all_mesh_anchors` is available on the running OS.
-pub fn ar_scene_reconstruction_provider_copy_all_mesh_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_scene_reconstruction_provider_copy_all_mesh_anchors",
-  )
-}
-
-///|
-/// Whether `ar_scene_reconstruction_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_scene_reconstruction_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_scene_reconstruction_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_plane_detection_configuration_create` is available on the running OS.
-pub fn ar_plane_detection_configuration_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_detection_configuration_create")
-}
-
-///|
-/// Whether `ar_plane_detection_configuration_set_alignment` is available on the running OS.
-pub fn ar_plane_detection_configuration_set_alignment_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_plane_detection_configuration_set_alignment",
-  )
-}
-
-///|
-/// Whether `ar_plane_anchor_is_equal_to_plane_anchor` is available on the running OS.
-pub fn ar_plane_anchor_is_equal_to_plane_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_plane_anchor_is_equal_to_plane_anchor")
-}
-
-///|
-/// Whether `ar_plane_anchor_get_alignment` is available on the running OS.
-pub fn ar_plane_anchor_get_alignment_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_anchor_get_alignment")
-}
-
-///|
-/// Whether `ar_plane_anchor_get_geometry` is available on the running OS.
-pub fn ar_plane_anchor_get_geometry_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_anchor_get_geometry")
-}
-
-///|
-/// Whether `ar_plane_anchor_get_plane_classification` is available on the running OS.
-pub fn ar_plane_anchor_get_plane_classification_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_anchor_get_plane_classification")
-}
-
-///|
-/// Whether `ar_plane_anchor_get_surface_classification` is available on the running OS.
-pub fn ar_plane_anchor_get_surface_classification_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_plane_anchor_get_surface_classification")
-}
-
-///|
-/// Whether `ar_plane_anchor_get_identifier` is available on the running OS.
-pub fn ar_plane_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_plane_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_plane_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_plane_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_plane_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_plane_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_plane_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_plane_anchor_get_timestamp` is available on the running OS.
-pub fn ar_plane_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_plane_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_plane_geometry_is_equal_to_plane_geometry` is available on the running OS.
-pub fn ar_plane_geometry_is_equal_to_plane_geometry_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_plane_geometry_is_equal_to_plane_geometry",
-  )
-}
-
-///|
-/// Whether `ar_plane_geometry_get_mesh_vertices` is available on the running OS.
-pub fn ar_plane_geometry_get_mesh_vertices_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_geometry_get_mesh_vertices")
-}
-
-///|
-/// Whether `ar_plane_geometry_get_mesh_faces` is available on the running OS.
-pub fn ar_plane_geometry_get_mesh_faces_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_geometry_get_mesh_faces")
-}
-
-///|
-/// Whether `ar_plane_geometry_get_plane_extent` is available on the running OS.
-pub fn ar_plane_geometry_get_plane_extent_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_geometry_get_plane_extent")
-}
-
-///|
-/// Whether `ar_plane_extent_is_equal_to_plane_extent` is available on the running OS.
-pub fn ar_plane_extent_is_equal_to_plane_extent_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_plane_extent_is_equal_to_plane_extent")
-}
-
-///|
-/// Whether `ar_plane_extent_get_plane_anchor_from_plane_extent_transform` is available on the running OS.
-pub fn ar_plane_extent_get_plane_anchor_from_plane_extent_transform_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_plane_extent_get_plane_anchor_from_plane_extent_transform",
-  )
-}
-
-///|
-/// Whether `ar_plane_anchors_get_count` is available on the running OS.
-pub fn ar_plane_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_anchors_get_count")
-}
-
-///|
-/// Whether `ar_plane_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_plane_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_anchors_enumerate_anchors")
-}
-
-///|
-/// Whether `ar_plane_detection_provider_create` is available on the running OS.
-pub fn ar_plane_detection_provider_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_plane_detection_provider_create")
-}
-
-///|
-/// Whether `ar_plane_detection_provider_set_update_handler` is available on the running OS.
-pub fn ar_plane_detection_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_plane_detection_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_plane_detection_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_plane_detection_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_plane_detection_provider_set_update_handler",
   )
 }
 
@@ -63979,158 +67824,10 @@ pub fn ar_plane_detection_provider_set_update_handler_f_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_plane_detection_provider_copy_all_plane_anchors` is available on the running OS.
-pub fn ar_plane_detection_provider_copy_all_plane_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_plane_detection_provider_copy_all_plane_anchors",
-  )
-}
-
-///|
-/// Whether `ar_plane_detection_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_plane_detection_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_plane_detection_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_room_anchor_is_equal_to_room_anchor` is available on the running OS.
-pub fn ar_room_anchor_is_equal_to_room_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchor_is_equal_to_room_anchor")
-}
-
-///|
-/// Whether `ar_room_anchor_is_current_room` is available on the running OS.
-pub fn ar_room_anchor_is_current_room_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchor_is_current_room")
-}
-
-///|
-/// Whether `ar_room_anchor_get_geometry` is available on the running OS.
-pub fn ar_room_anchor_get_geometry_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchor_get_geometry")
-}
-
-///|
-/// Whether `ar_room_anchor_get_mesh_geometries_for_classification` is available on the running OS.
-pub fn ar_room_anchor_get_mesh_geometries_for_classification_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_room_anchor_get_mesh_geometries_for_classification",
-  )
-}
-
-///|
-/// Whether `ar_room_anchor_get_mesh_geometries_for_surface_classification` is available on the running OS.
-pub fn ar_room_anchor_get_mesh_geometries_for_surface_classification_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_room_anchor_get_mesh_geometries_for_surface_classification",
-  )
-}
-
-///|
-/// Whether `ar_room_anchor_contains_point` is available on the running OS.
-pub fn ar_room_anchor_contains_point_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchor_contains_point")
-}
-
-///|
-/// Whether `ar_room_anchor_get_identifier` is available on the running OS.
-pub fn ar_room_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_room_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_room_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_room_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_room_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_room_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_room_anchor_get_timestamp` is available on the running OS.
-pub fn ar_room_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_room_anchors_get_count` is available on the running OS.
-pub fn ar_room_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchors_get_count")
-}
-
-///|
-/// Whether `ar_room_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_room_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchors_enumerate_anchors")
-}
-
-///|
-/// Whether `ar_room_anchors_enumerate_anchors_raw` is available on the running OS.
-pub fn ar_room_anchors_enumerate_anchors_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchors_enumerate_anchors")
-}
-
-///|
 /// Whether `ar_room_anchors_enumerate_anchors_f` is available on the running OS.
 pub fn ar_room_anchors_enumerate_anchors_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
   @Objc2Runtime.symbol_available(b"ar_room_anchors_enumerate_anchors_f")
-}
-
-///|
-/// Whether `ar_room_tracking_configuration_create` is available on the running OS.
-pub fn ar_room_tracking_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_tracking_configuration_create")
-}
-
-///|
-/// Whether `ar_room_tracking_provider_create` is available on the running OS.
-pub fn ar_room_tracking_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_tracking_provider_create")
-}
-
-///|
-/// Whether `ar_room_tracking_provider_set_update_handler` is available on the running OS.
-pub fn ar_room_tracking_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_room_tracking_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_room_tracking_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_room_tracking_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_room_tracking_provider_set_update_handler",
-  )
 }
 
 ///|
@@ -64139,192 +67836,6 @@ pub fn ar_room_tracking_provider_set_update_handler_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_room_tracking_provider_set_update_handler_f",
-  )
-}
-
-///|
-/// Whether `ar_room_tracking_provider_copy_current_room_anchor` is available on the running OS.
-pub fn ar_room_tracking_provider_copy_current_room_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_room_tracking_provider_copy_current_room_anchor",
-  )
-}
-
-///|
-/// Whether `ar_room_tracking_provider_copy_all_room_anchors` is available on the running OS.
-pub fn ar_room_tracking_provider_copy_all_room_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_room_tracking_provider_copy_all_room_anchors",
-  )
-}
-
-///|
-/// Whether `ar_room_anchor_get_plane_anchor_identifiers` is available on the running OS.
-pub fn ar_room_anchor_get_plane_anchor_identifiers_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchor_get_plane_anchor_identifiers")
-}
-
-///|
-/// Whether `ar_room_anchor_get_mesh_anchor_identifiers` is available on the running OS.
-pub fn ar_room_anchor_get_mesh_anchor_identifiers_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_anchor_get_mesh_anchor_identifiers")
-}
-
-///|
-/// Whether `ar_room_tracking_provider_is_supported` is available on the running OS.
-pub fn ar_room_tracking_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_room_tracking_provider_is_supported")
-}
-
-///|
-/// Whether `ar_room_tracking_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_room_tracking_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_room_tracking_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_coordinate_space_data_copy_recipient_identifers` is available on the running OS.
-pub fn ar_coordinate_space_data_copy_recipient_identifers_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_coordinate_space_data_copy_recipient_identifers",
-  )
-}
-
-///|
-/// Whether `ar_coordinate_space_data_copy_recipient_identifiers` is available on the running OS.
-pub fn ar_coordinate_space_data_copy_recipient_identifiers_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_coordinate_space_data_copy_recipient_identifiers",
-  )
-}
-
-///|
-/// Whether `ar_coordinate_space_data_create_from_cfdata` is available on the running OS.
-pub fn ar_coordinate_space_data_create_from_cfdata_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_coordinate_space_data_create_from_cfdata")
-}
-
-///|
-/// Whether `ar_coordinate_space_data_copy_cfdata` is available on the running OS.
-pub fn ar_coordinate_space_data_copy_cfdata_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_coordinate_space_data_copy_cfdata")
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_configuration_create` is available on the running OS.
-pub fn ar_shared_coordinate_space_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_configuration_create",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_create` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_shared_coordinate_space_provider_create")
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_get_participant_identifier` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_get_participant_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_get_participant_identifier",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_is_sharing_enabled` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_is_sharing_enabled_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260400, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_is_sharing_enabled",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_push_data` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_push_data_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_push_data",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_is_supported` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_is_supported",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_copy_next_coordinate_space_data` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_copy_next_coordinate_space_data_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_copy_next_coordinate_space_data",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_set_connected_participants_update_handler` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_set_connected_participants_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_set_connected_participants_update_handler_raw` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_set_connected_participants_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_provider_set_connected_participants_update_handler_f` is available on the running OS.
-pub fn ar_shared_coordinate_provider_set_connected_participants_update_handler_f_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_provider_set_connected_participants_update_handler_f",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_set_sharing_status_update_handler` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_set_sharing_status_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_shared_coordinate_space_provider_set_sharing_status_update_handler_raw` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_set_sharing_status_update_handler",
   )
 }
 
@@ -64347,198 +67858,11 @@ pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_f_r
 }
 
 ///|
-/// Whether `ar_shared_coordinate_space_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_shared_coordinate_space_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_shared_coordinate_space_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_viewpoint_properties_create` is available on the running OS.
-pub fn ar_viewpoint_properties_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20400, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_viewpoint_properties_create")
-}
-
-///|
-/// Whether `ar_viewpoint_properties_get_device_from_left_viewpoint_transform` is available on the running OS.
-pub fn ar_viewpoint_properties_get_device_from_left_viewpoint_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20400, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_viewpoint_properties_get_device_from_left_viewpoint_transform",
-  )
-}
-
-///|
-/// Whether `ar_viewpoint_properties_get_device_from_right_viewpoint_transform` is available on the running OS.
-pub fn ar_viewpoint_properties_get_device_from_right_viewpoint_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20400, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_viewpoint_properties_get_device_from_right_viewpoint_transform",
-  )
-}
-
-///|
-/// Whether `ar_stereo_properties_configuration_create` is available on the running OS.
-pub fn ar_stereo_properties_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20400, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_stereo_properties_configuration_create")
-}
-
-///|
-/// Whether `ar_stereo_properties_provider_create` is available on the running OS.
-pub fn ar_stereo_properties_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20400, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_stereo_properties_provider_create")
-}
-
-///|
-/// Whether `ar_stereo_properties_provider_is_supported` is available on the running OS.
-pub fn ar_stereo_properties_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20400, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_stereo_properties_provider_is_supported")
-}
-
-///|
-/// Whether `ar_stereo_properties_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_stereo_properties_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20400, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_stereo_properties_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_stereo_properties_provider_get_viewpoint_properties` is available on the running OS.
-pub fn ar_stereo_properties_provider_get_viewpoint_properties_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20400, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_stereo_properties_provider_get_viewpoint_properties",
-  )
-}
-
-///|
-/// Whether `ar_world_anchor_is_equal_to_world_anchor` is available on the running OS.
-pub fn ar_world_anchor_is_equal_to_world_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_world_anchor_is_equal_to_world_anchor")
-}
-
-///|
-/// Whether `ar_world_anchor_create_with_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_world_anchor_create_with_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_world_anchor_create_with_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_world_anchor_get_identifier` is available on the running OS.
-pub fn ar_world_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_world_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_world_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_world_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_world_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_world_anchor_get_timestamp` is available on the running OS.
-pub fn ar_world_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_world_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_world_anchor_is_tracked` is available on the running OS.
-pub fn ar_world_anchor_is_tracked_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_world_anchor_is_tracked")
-}
-
-///|
-/// Whether `ar_world_anchors_get_count` is available on the running OS.
-pub fn ar_world_anchors_get_count_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_world_anchors_get_count")
-}
-
-///|
-/// Whether `ar_world_anchors_enumerate_anchors` is available on the running OS.
-pub fn ar_world_anchors_enumerate_anchors_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_world_anchors_enumerate_anchors")
-}
-
-///|
-/// Whether `ar_world_tracking_configuration_create` is available on the running OS.
-pub fn ar_world_tracking_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_world_tracking_configuration_create")
-}
-
-///|
-/// Whether `ar_world_tracking_provider_create` is available on the running OS.
-pub fn ar_world_tracking_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_world_tracking_provider_create")
-}
-
-///|
 /// Whether `ar_world_tracking_provider_copy_all_world_anchors_f` is available on the running OS.
 pub fn ar_world_tracking_provider_copy_all_world_anchors_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_world_tracking_provider_copy_all_world_anchors_f",
-  )
-}
-
-///|
-/// Whether `ar_world_tracking_provider_copy_all_world_anchors` is available on the running OS.
-pub fn ar_world_tracking_provider_copy_all_world_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_copy_all_world_anchors",
-  )
-}
-
-///|
-/// Whether `ar_world_tracking_provider_copy_all_world_anchors_raw` is available on the running OS.
-pub fn ar_world_tracking_provider_copy_all_world_anchors_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_copy_all_world_anchors",
-  )
-}
-
-///|
-/// Whether `ar_world_tracking_provider_set_anchor_update_handler` is available on the running OS.
-pub fn ar_world_tracking_provider_set_anchor_update_handler_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_set_anchor_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_world_tracking_provider_set_anchor_update_handler_raw` is available on the running OS.
-pub fn ar_world_tracking_provider_set_anchor_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_set_anchor_update_handler",
   )
 }
 
@@ -64551,56 +67875,11 @@ pub fn ar_world_tracking_provider_set_anchor_update_handler_f_available() -> Boo
 }
 
 ///|
-/// Whether `ar_world_tracking_provider_is_supported` is available on the running OS.
-pub fn ar_world_tracking_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_world_tracking_provider_is_supported")
-}
-
-///|
-/// Whether `ar_world_tracking_provider_add_anchor` is available on the running OS.
-pub fn ar_world_tracking_provider_add_anchor_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_world_tracking_provider_add_anchor")
-}
-
-///|
-/// Whether `ar_world_tracking_provider_remove_anchor` is available on the running OS.
-pub fn ar_world_tracking_provider_remove_anchor_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"ar_world_tracking_provider_remove_anchor")
-}
-
-///|
-/// Whether `ar_world_tracking_provider_remove_anchor_with_identifier` is available on the running OS.
-pub fn ar_world_tracking_provider_remove_anchor_with_identifier_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_remove_anchor_with_identifier",
-  )
-}
-
-///|
 /// Whether `ar_world_tracking_provider_remove_anchor_with_identifier_f` is available on the running OS.
 pub fn ar_world_tracking_provider_remove_anchor_with_identifier_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_world_tracking_provider_remove_anchor_with_identifier_f",
-  )
-}
-
-///|
-/// Whether `ar_world_tracking_provider_remove_all_anchors` is available on the running OS.
-pub fn ar_world_tracking_provider_remove_all_anchors_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_remove_all_anchors",
-  )
-}
-
-///|
-/// Whether `ar_world_tracking_provider_remove_all_anchors_raw` is available on the running OS.
-pub fn ar_world_tracking_provider_remove_all_anchors_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_remove_all_anchors",
   )
 }
 
@@ -64623,118 +67902,11 @@ pub fn ar_world_tracking_provider_remove_all_anchors_f_raw_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_world_anchor_shared_with_nearby_participants_create` is available on the running OS.
-pub fn ar_world_anchor_shared_with_nearby_participants_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_anchor_shared_with_nearby_participants_create",
-  )
-}
-
-///|
-/// Whether `ar_world_anchor_is_shared_with_nearby_participants` is available on the running OS.
-pub fn ar_world_anchor_is_shared_with_nearby_participants_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_anchor_is_shared_with_nearby_participants",
-  )
-}
-
-///|
-/// Whether `ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler` is available on the running OS.
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_raw` is available on the running OS.
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler",
-  )
-}
-
-///|
 /// Whether `ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_f` is available on the running OS.
 pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_f",
-  )
-}
-
-///|
-/// Whether `ar_device_anchor_create` is available on the running OS.
-pub fn ar_device_anchor_create_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_device_anchor_create")
-}
-
-///|
-/// Whether `ar_device_anchor_get_identifier` is available on the running OS.
-pub fn ar_device_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 20000, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_device_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_device_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_device_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 20000, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_device_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_device_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(270000, 0, 0, 0, 270000, 270000) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_device_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_device_anchor_get_timestamp` is available on the running OS.
-pub fn ar_device_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 20000, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_device_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_device_anchor_is_tracked` is available on the running OS.
-pub fn ar_device_anchor_is_tracked_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 20000, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_device_anchor_is_tracked")
-}
-
-///|
-/// Whether `ar_device_anchor_get_tracking_state` is available on the running OS.
-pub fn ar_device_anchor_get_tracking_state_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 20000, 260000) &&
-  @Objc2Runtime.symbol_available(b"ar_device_anchor_get_tracking_state")
-}
-
-///|
-/// Whether `ar_world_tracking_provider_query_device_anchor_at_timestamp` is available on the running OS.
-pub fn ar_world_tracking_provider_query_device_anchor_at_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_query_device_anchor_at_timestamp",
-  )
-}
-
-///|
-/// Whether `ar_world_tracking_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_world_tracking_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 0, 0, 0, 0, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_world_tracking_provider_get_required_authorization_type",
   )
 }
 
@@ -64745,283 +67917,11 @@ pub fn ar_skeleton_joint_name_for_recognized_point_key_available() -> Bool {
 }
 
 ///|
-/// Whether `ar_polygon_points_create` is available on the running OS.
-pub fn ar_polygon_points_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_polygon_points_create")
-}
-
-///|
-/// Whether `ar_polygon_points_add_point` is available on the running OS.
-pub fn ar_polygon_points_add_point_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_polygon_points_add_point")
-}
-
-///|
-/// Whether `ar_polygon_points_add_points` is available on the running OS.
-pub fn ar_polygon_points_add_points_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_polygon_points_add_points")
-}
-
-///|
-/// Whether `ar_polygon_points_get_count` is available on the running OS.
-pub fn ar_polygon_points_get_count_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_polygon_points_get_count")
-}
-
-///|
-/// Whether `ar_polygon_points_get_point_at_index` is available on the running OS.
-pub fn ar_polygon_points_get_point_at_index_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_polygon_points_get_point_at_index")
-}
-
-///|
-/// Whether `ar_polygon_points_is_equal_to_polygon_points` is available on the running OS.
-pub fn ar_polygon_points_is_equal_to_polygon_points_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_polygon_points_is_equal_to_polygon_points",
-  )
-}
-
-///|
-/// Whether `ar_field_of_view_create_preset_a` is available on the running OS.
-pub fn ar_field_of_view_create_preset_a_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_field_of_view_create_preset_a")
-}
-
-///|
-/// Whether `ar_field_of_view_create_preset_b` is available on the running OS.
-pub fn ar_field_of_view_create_preset_b_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_field_of_view_create_preset_b")
-}
-
-///|
-/// Whether `ar_field_of_view_create_preset_c` is available on the running OS.
-pub fn ar_field_of_view_create_preset_c_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_field_of_view_create_preset_c")
-}
-
-///|
-/// Whether `ar_field_of_view_create_preset_d` is available on the running OS.
-pub fn ar_field_of_view_create_preset_d_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_field_of_view_create_preset_d")
-}
-
-///|
-/// Whether `ar_field_of_view_create_polygon` is available on the running OS.
-pub fn ar_field_of_view_create_polygon_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_field_of_view_create_polygon")
-}
-
-///|
-/// Whether `ar_field_of_view_is_valid` is available on the running OS.
-pub fn ar_field_of_view_is_valid_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_field_of_view_is_valid")
-}
-
-///|
-/// Whether `ar_field_of_view_anchor_get_identifier` is available on the running OS.
-pub fn ar_field_of_view_anchor_get_identifier_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_field_of_view_anchor_get_identifier")
-}
-
-///|
-/// Whether `ar_field_of_view_anchor_get_timestamp` is available on the running OS.
-pub fn ar_field_of_view_anchor_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_field_of_view_anchor_get_timestamp")
-}
-
-///|
-/// Whether `ar_field_of_view_anchor_get_origin_from_anchor_transform` is available on the running OS.
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_field_of_view_anchor_get_origin_from_anchor_transform",
-  )
-}
-
-///|
-/// Whether `ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction` is available on the running OS.
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction",
-  )
-}
-
-///|
-/// Whether `ar_field_of_view_anchor_get_left_polygon_points` is available on the running OS.
-pub fn ar_field_of_view_anchor_get_left_polygon_points_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_field_of_view_anchor_get_left_polygon_points",
-  )
-}
-
-///|
-/// Whether `ar_field_of_view_anchor_get_right_polygon_points` is available on the running OS.
-pub fn ar_field_of_view_anchor_get_right_polygon_points_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_field_of_view_anchor_get_right_polygon_points",
-  )
-}
-
-///|
-/// Whether `ar_field_of_view_anchor_is_equal_to_field_of_view_anchor` is available on the running OS.
-pub fn ar_field_of_view_anchor_is_equal_to_field_of_view_anchor_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_field_of_view_anchor_is_equal_to_field_of_view_anchor",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_data_get_timestamp` is available on the running OS.
-pub fn ar_visual_fidelity_data_get_timestamp_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_visual_fidelity_data_get_timestamp")
-}
-
-///|
-/// Whether `ar_visual_fidelity_data_get_device_fit_status` is available on the running OS.
-pub fn ar_visual_fidelity_data_get_device_fit_status_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_data_get_device_fit_status",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_data_is_field_of_view_valid` is available on the running OS.
-pub fn ar_visual_fidelity_data_is_field_of_view_valid_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_data_is_field_of_view_valid",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_data_is_equal_to_visual_fidelity_data` is available on the running OS.
-pub fn ar_visual_fidelity_data_is_equal_to_visual_fidelity_data_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_data_is_equal_to_visual_fidelity_data",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_configuration_create` is available on the running OS.
-pub fn ar_visual_fidelity_configuration_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_visual_fidelity_configuration_create")
-}
-
-///|
-/// Whether `ar_visual_fidelity_configuration_set_field_of_view` is available on the running OS.
-pub fn ar_visual_fidelity_configuration_set_field_of_view_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_configuration_set_field_of_view",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_configuration_set_request_device_fit_updates` is available on the running OS.
-pub fn ar_visual_fidelity_configuration_set_request_device_fit_updates_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_configuration_set_request_device_fit_updates",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_configuration_set_present_coaching_alerts` is available on the running OS.
-pub fn ar_visual_fidelity_configuration_set_present_coaching_alerts_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_configuration_set_present_coaching_alerts",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_provider_create` is available on the running OS.
-pub fn ar_visual_fidelity_provider_create_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_visual_fidelity_provider_create")
-}
-
-///|
-/// Whether `ar_visual_fidelity_provider_is_supported` is available on the running OS.
-pub fn ar_visual_fidelity_provider_is_supported_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(b"ar_visual_fidelity_provider_is_supported")
-}
-
-///|
-/// Whether `ar_visual_fidelity_provider_get_required_authorization_type` is available on the running OS.
-pub fn ar_visual_fidelity_provider_get_required_authorization_type_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_provider_get_required_authorization_type",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_provider_set_update_handler` is available on the running OS.
-pub fn ar_visual_fidelity_provider_set_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_provider_set_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_provider_set_update_handler_raw` is available on the running OS.
-pub fn ar_visual_fidelity_provider_set_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_provider_set_update_handler",
-  )
-}
-
-///|
 /// Whether `ar_visual_fidelity_provider_set_update_handler_f` is available on the running OS.
 pub fn ar_visual_fidelity_provider_set_update_handler_f_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
   @Objc2Runtime.symbol_available(
     b"ar_visual_fidelity_provider_set_update_handler_f",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_provider_set_anchor_update_handler` is available on the running OS.
-pub fn ar_visual_fidelity_provider_set_anchor_update_handler_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_provider_set_anchor_update_handler",
-  )
-}
-
-///|
-/// Whether `ar_visual_fidelity_provider_set_anchor_update_handler_raw` is available on the running OS.
-pub fn ar_visual_fidelity_provider_set_anchor_update_handler_raw_available() -> Bool {
-  @Objc2Runtime.os_available(0, 0, 0, 0, 270000, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"ar_visual_fidelity_provider_set_anchor_update_handler",
   )
 }
 

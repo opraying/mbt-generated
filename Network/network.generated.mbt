@@ -2798,7 +2798,7 @@ extern "C" fn objc2_ffi_nw_txt_record_create_with_bytes(
 ///    Returns NULL on failure. Fails if txt_bytes is NULL or if txt_len is 0.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_create_with_bytes(_:_:)
-pub fn nw_txt_record_create_with_bytes(
+fn nw_txt_record_create_with_bytes(
   txt_bytes : Bytes,
   txt_len : UInt64,
 ) -> @Foundation.NSObject {
@@ -2825,7 +2825,7 @@ extern "C" fn objc2_ffi_nw_txt_record_create_dictionary() -> NullableObject = "o
 ///    [obj release]. These objects support ARC.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_create_dictionary()
-pub fn nw_txt_record_create_dictionary() -> @Foundation.NSObject {
+fn nw_txt_record_create_dictionary() -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_txt_record_create_dictionary(),
@@ -2853,7 +2853,7 @@ extern "C" fn objc2_ffi_nw_txt_record_copy(
 ///    [obj release]. These objects support ARC.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_copy(_:)
-pub fn nw_txt_record_copy(txt_record : Object?) -> @Foundation.NSObject? {
+fn nw_txt_record_copy(txt_record : Object?) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
     objc2_ffi_nw_txt_record_copy(@Objc2Runtime.object_or_none(txt_record)),
   )
@@ -2882,7 +2882,7 @@ extern "C" fn objc2_ffi_nw_txt_record_find_key(
 ///    empty associated value, or have a non-empty associated value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_find_key(_:_:)
-pub fn nw_txt_record_find_key(
+fn nw_txt_record_find_key(
   txt_record : Object,
   key : String,
 ) -> NwTxtRecordFindKey {
@@ -2908,7 +2908,7 @@ pub fn nw_txt_record_find_key(
 ///    value defined by the user.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_access_key(_:_:_:)
-pub fn nw_txt_record_access_key(
+fn nw_txt_record_access_key(
   txt_record : Object,
   key : String,
   access_value : (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool,
@@ -2943,7 +2943,7 @@ extern "C" fn objc2_ffi_nw_txt_record_access_key(
 ///|
 /// Raw form of `nw_txt_record_access_key`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_txt_record_access_key_raw(
+fn nw_txt_record_access_key_raw(
   txt_record : Object,
   key : String,
   access_value : @Objc2Runtime.Block,
@@ -2991,7 +2991,7 @@ extern "C" fn objc2_ffi_nw_txt_record_set_key(
 ///    UINT8_MAX.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_set_key(_:_:_:_:)
-pub fn nw_txt_record_set_key(
+fn nw_txt_record_set_key(
   txt_record : Object,
   key : String,
   value : Bytes,
@@ -3029,7 +3029,7 @@ extern "C" fn objc2_ffi_nw_txt_record_remove_key(
 ///    non-ASCII characters, or has length greater than UINT8_MAX.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_remove_key(_:_:)
-pub fn nw_txt_record_remove_key(txt_record : Object, key : String) -> Bool {
+fn nw_txt_record_remove_key(txt_record : Object, key : String) -> Bool {
   objc2_ffi_nw_txt_record_remove_key(txt_record, @Objc2Runtime.cstring(key))
 }
 
@@ -3050,7 +3050,7 @@ extern "C" fn objc2_ffi_nw_txt_record_get_key_count(
 ///    The number of keys in the TXT record object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_get_key_count(_:)
-pub fn nw_txt_record_get_key_count(txt_record : Object?) -> UInt64 {
+fn nw_txt_record_get_key_count(txt_record : Object?) -> UInt64 {
   objc2_ffi_nw_txt_record_get_key_count(
     @Objc2Runtime.object_or_none(txt_record),
   ).reinterpret_as_uint64()
@@ -3073,7 +3073,7 @@ pub fn nw_txt_record_get_key_count(txt_record : Object?) -> UInt64 {
 ///    operation succeeds.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_access_bytes(_:_:)
-pub fn nw_txt_record_access_bytes(
+fn nw_txt_record_access_bytes(
   txt_record : Object,
   access_bytes : (@Objc2Runtime.Ptr, UInt64) -> Bool,
 ) -> Bool {
@@ -3089,7 +3089,7 @@ pub fn nw_txt_record_access_bytes(
 /// Raw form of `nw_txt_record_access_bytes`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(txt_record, access_bytes)
-pub extern "C" fn nw_txt_record_access_bytes_raw(
+extern "C" fn nw_txt_record_access_bytes_raw(
   txt_record : Object,
   access_bytes : @Objc2Runtime.Block,
 ) -> Bool = "objc2_nw_txt_record_access_bytes"
@@ -3110,7 +3110,7 @@ pub extern "C" fn nw_txt_record_access_bytes_raw(
 ///    returns false.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_apply(_:_:)
-pub fn nw_txt_record_apply(
+fn nw_txt_record_apply(
   txt_record : Object,
   applier : (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool,
 ) -> Bool {
@@ -3136,7 +3136,7 @@ pub fn nw_txt_record_apply(
 /// Raw form of `nw_txt_record_apply`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(txt_record, applier)
-pub extern "C" fn nw_txt_record_apply_raw(
+extern "C" fn nw_txt_record_apply_raw(
   txt_record : Object,
   applier : @Objc2Runtime.Block,
 ) -> Bool = "objc2_nw_txt_record_apply"
@@ -3166,7 +3166,7 @@ extern "C" fn objc2_ffi_nw_txt_record_is_equal(
 ///    pairs does not matter.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_is_equal(_:_:)
-pub fn nw_txt_record_is_equal(left : Object?, right : Object?) -> Bool {
+fn nw_txt_record_is_equal(left : Object?, right : Object?) -> Bool {
   objc2_ffi_nw_txt_record_is_equal(
     @Objc2Runtime.object_or_none(left),
     @Objc2Runtime.object_or_none(right),
@@ -3187,7 +3187,7 @@ pub fn nw_txt_record_is_equal(left : Object?, right : Object?) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_is_dictionary(_:)
 #borrow(txt_record)
-pub extern "C" fn nw_txt_record_is_dictionary(txt_record : Object) -> Bool = "objc2_nw_txt_record_is_dictionary"
+extern "C" fn nw_txt_record_is_dictionary(txt_record : Object) -> Bool = "objc2_nw_txt_record_is_dictionary"
 
 ///|
 #borrow(name, type_, domain)
@@ -3221,7 +3221,7 @@ extern "C" fn objc2_ffi_nw_advertise_descriptor_create_bonjour_service(
 ///    An instantiated browse descriptor object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_create_bonjour_service(_:_:_:)
-pub fn nw_advertise_descriptor_create_bonjour_service(
+fn nw_advertise_descriptor_create_bonjour_service(
   name : Bytes,
   type_ : String,
   domain : Bytes,
@@ -3261,7 +3261,7 @@ extern "C" fn objc2_ffi_nw_advertise_descriptor_set_txt_record(
 ///   1300 bytes is not recommended at this time.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_set_txt_record(_:_:_:)
-pub fn nw_advertise_descriptor_set_txt_record(
+fn nw_advertise_descriptor_set_txt_record(
   advertise_descriptor : Object,
   txt_record : @Objc2Runtime.Ptr,
   txt_length : UInt64,
@@ -3286,7 +3286,7 @@ pub fn nw_advertise_descriptor_set_txt_record(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_set_no_auto_rename(_:_:)
 #borrow(advertise_descriptor)
-pub extern "C" fn nw_advertise_descriptor_set_no_auto_rename(
+extern "C" fn nw_advertise_descriptor_set_no_auto_rename(
   advertise_descriptor : Object,
   no_auto_rename : Bool,
 ) -> Unit = "objc2_nw_advertise_descriptor_set_no_auto_rename"
@@ -3303,7 +3303,7 @@ pub extern "C" fn nw_advertise_descriptor_set_no_auto_rename(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_get_no_auto_rename(_:)
 #borrow(advertise_descriptor)
-pub extern "C" fn nw_advertise_descriptor_get_no_auto_rename(
+extern "C" fn nw_advertise_descriptor_get_no_auto_rename(
   advertise_descriptor : Object,
 ) -> Bool = "objc2_nw_advertise_descriptor_get_no_auto_rename"
 
@@ -3326,7 +3326,7 @@ extern "C" fn objc2_ffi_nw_advertise_descriptor_set_txt_record_object(
 ///   current TXT record object will be removed.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_set_txt_record_object(_:_:)
-pub fn nw_advertise_descriptor_set_txt_record_object(
+fn nw_advertise_descriptor_set_txt_record_object(
   advertise_descriptor : Object,
   txt_record : Object?,
 ) -> Unit {
@@ -3354,7 +3354,7 @@ extern "C" fn objc2_ffi_nw_advertise_descriptor_copy_txt_record_object(
 ///    does not have an associated TXT record.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_copy_txt_record_object(_:)
-pub fn nw_advertise_descriptor_copy_txt_record_object(
+fn nw_advertise_descriptor_copy_txt_record_object(
   advertise_descriptor : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -3381,7 +3381,7 @@ extern "C" fn objc2_ffi_nw_advertise_descriptor_create_application_service(
 ///    An instantiated advertise descriptor object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_create_application_service(_:)
-pub fn nw_advertise_descriptor_create_application_service(
+fn nw_advertise_descriptor_create_application_service(
   application_service_name : String,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -3406,7 +3406,7 @@ pub fn nw_advertise_descriptor_create_application_service(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_get_application_service_name(_:)
 #borrow(advertise_descriptor)
-pub extern "C" fn nw_advertise_descriptor_get_application_service_name(
+extern "C" fn nw_advertise_descriptor_get_application_service_name(
   advertise_descriptor : Object,
 ) -> Bytes = "objc2_nw_advertise_descriptor_get_application_service_name"
 
@@ -3425,7 +3425,7 @@ pub extern "C" fn nw_advertise_descriptor_get_application_service_name(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_definition_is_equal(_:_:)
 #borrow(definition1, definition2)
-pub extern "C" fn nw_protocol_definition_is_equal(
+extern "C" fn nw_protocol_definition_is_equal(
   definition1 : Object,
   definition2 : Object,
 ) -> Bool = "objc2_nw_protocol_definition_is_equal"
@@ -3447,7 +3447,7 @@ extern "C" fn objc2_ffi_nw_protocol_options_copy_definition(
 ///    Returns a reference-counted protocol definition object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_options_copy_definition(_:)
-pub fn nw_protocol_options_copy_definition(
+fn nw_protocol_options_copy_definition(
   options : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -3475,7 +3475,7 @@ extern "C" fn objc2_ffi_nw_protocol_metadata_copy_definition(
 ///    Returns a reference-counted protocol definition object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_metadata_copy_definition(_:)
-pub fn nw_protocol_metadata_copy_definition(
+fn nw_protocol_metadata_copy_definition(
   metadata : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -3505,7 +3505,7 @@ extern "C" fn objc2_ffi_nw_interface_get_type(interface : Object) -> Int32 = "ob
 ///    Returns the type of the interface.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_get_type(_:)
-pub fn nw_interface_get_type(interface : Object) -> NwInterfaceType {
+fn nw_interface_get_type(interface : Object) -> NwInterfaceType {
   (
     @Objc2Runtime.enum_from_i32(objc2_ffi_nw_interface_get_type(interface)) :
     NwInterfaceType)
@@ -3525,7 +3525,7 @@ pub fn nw_interface_get_type(interface : Object) -> NwInterfaceType {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_get_name(_:)
 #borrow(interface)
-pub extern "C" fn nw_interface_get_name(interface : Object) -> Bytes = "objc2_nw_interface_get_name"
+extern "C" fn nw_interface_get_name(interface : Object) -> Bytes = "objc2_nw_interface_get_name"
 
 ///|
 #borrow(interface)
@@ -3543,7 +3543,7 @@ extern "C" fn objc2_ffi_nw_interface_get_index(interface : Object) -> Int32 = "o
 ///    Returns the index of the interface, or 0 if the interface is NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_get_index(_:)
-pub fn nw_interface_get_index(interface : Object) -> UInt32 {
+fn nw_interface_get_index(interface : Object) -> UInt32 {
   objc2_ffi_nw_interface_get_index(interface).reinterpret_as_uint()
 }
 
@@ -3562,7 +3562,7 @@ extern "C" fn objc2_ffi_nw_endpoint_get_type(endpoint : Object) -> Int32 = "objc
 ///    Returns the type of the network endpoint.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_type(_:)
-pub fn nw_endpoint_get_type(endpoint : Object) -> NwEndpointType {
+fn nw_endpoint_get_type(endpoint : Object) -> NwEndpointType {
   (
     @Objc2Runtime.enum_from_i32(objc2_ffi_nw_endpoint_get_type(endpoint)) :
     NwEndpointType)
@@ -3597,7 +3597,7 @@ extern "C" fn objc2_ffi_nw_endpoint_create_host(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_create_host(_:_:)
-pub fn nw_endpoint_create_host(
+fn nw_endpoint_create_host(
   hostname : String,
   port : String,
 ) -> @Foundation.NSObject {
@@ -3628,7 +3628,7 @@ pub fn nw_endpoint_create_host(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_hostname(_:)
 #borrow(endpoint)
-pub extern "C" fn nw_endpoint_get_hostname(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_hostname"
+extern "C" fn nw_endpoint_get_hostname(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_hostname"
 
 ///|
 ///    Returns an allocated port string for a network endpoint with
@@ -3645,7 +3645,7 @@ pub extern "C" fn nw_endpoint_get_hostname(endpoint : Object) -> Bytes = "objc2_
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_copy_port_string(_:)
 #borrow(endpoint)
-pub extern "C" fn nw_endpoint_copy_port_string(endpoint : Object) -> Bytes = "objc2_nw_endpoint_copy_port_string"
+extern "C" fn nw_endpoint_copy_port_string(endpoint : Object) -> Bytes = "objc2_nw_endpoint_copy_port_string"
 
 ///|
 #borrow(endpoint)
@@ -3666,7 +3666,7 @@ extern "C" fn objc2_ffi_nw_endpoint_get_port(endpoint : Object) -> Int32 = "objc
 ///    The port will be returned in Host Byte Order.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_port(_:)
-pub fn nw_endpoint_get_port(endpoint : Object) -> UInt16 {
+fn nw_endpoint_get_port(endpoint : Object) -> UInt16 {
   objc2_ffi_nw_endpoint_get_port(endpoint).to_uint16()
 }
 
@@ -3705,7 +3705,7 @@ extern "C" fn objc2_ffi_nw_endpoint_create_address(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_create_address(_:)
-pub fn nw_endpoint_create_address(
+fn nw_endpoint_create_address(
   address : (
     Byte,
     Byte,
@@ -3765,7 +3765,7 @@ pub fn nw_endpoint_create_address(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_copy_address_string(_:)
 #borrow(endpoint)
-pub extern "C" fn nw_endpoint_copy_address_string(endpoint : Object) -> Bytes = "objc2_nw_endpoint_copy_address_string"
+extern "C" fn nw_endpoint_copy_address_string(endpoint : Object) -> Bytes = "objc2_nw_endpoint_copy_address_string"
 
 ///|
 ///    Retrieves the sockaddr struct for a network endpoint with
@@ -3781,9 +3781,7 @@ pub extern "C" fn nw_endpoint_copy_address_string(endpoint : Object) -> Bytes = 
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_address(_:)
 #borrow(endpoint)
-pub extern "C" fn nw_endpoint_get_address(
-  endpoint : Object,
-) -> @Objc2Runtime.Ptr = "objc2_nw_endpoint_get_address"
+extern "C" fn nw_endpoint_get_address(endpoint : Object) -> @Objc2Runtime.Ptr = "objc2_nw_endpoint_get_address"
 
 ///|
 #borrow(name, type_, domain)
@@ -3814,7 +3812,7 @@ extern "C" fn objc2_ffi_nw_endpoint_create_bonjour_service(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_create_bonjour_service(_:_:_:)
-pub fn nw_endpoint_create_bonjour_service(
+fn nw_endpoint_create_bonjour_service(
   name : String,
   type_ : String,
   domain : String,
@@ -3845,9 +3843,7 @@ pub fn nw_endpoint_create_bonjour_service(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_bonjour_service_name(_:)
 #borrow(endpoint)
-pub extern "C" fn nw_endpoint_get_bonjour_service_name(
-  endpoint : Object,
-) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_name"
+extern "C" fn nw_endpoint_get_bonjour_service_name(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_name"
 
 ///|
 ///    Retrieves the Bonjour Service type string for a network
@@ -3863,9 +3859,7 @@ pub extern "C" fn nw_endpoint_get_bonjour_service_name(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_bonjour_service_type(_:)
 #borrow(endpoint)
-pub extern "C" fn nw_endpoint_get_bonjour_service_type(
-  endpoint : Object,
-) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_type"
+extern "C" fn nw_endpoint_get_bonjour_service_type(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_type"
 
 ///|
 ///    Retrieves the Bonjour Service domain string for a network
@@ -3881,7 +3875,7 @@ pub extern "C" fn nw_endpoint_get_bonjour_service_type(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_bonjour_service_domain(_:)
 #borrow(endpoint)
-pub extern "C" fn nw_endpoint_get_bonjour_service_domain(
+extern "C" fn nw_endpoint_get_bonjour_service_domain(
   endpoint : Object,
 ) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_domain"
 
@@ -3904,7 +3898,7 @@ extern "C" fn objc2_ffi_nw_endpoint_create_url(url : Bytes) -> NullableObject = 
 ///    Returns NULL on failure. Fails due to invalid parameters, or due to URL parsing failure.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_create_url(_:)
-pub fn nw_endpoint_create_url(url : String) -> @Foundation.NSObject {
+fn nw_endpoint_create_url(url : String) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_endpoint_create_url(@Objc2Runtime.cstring(url)),
@@ -3927,7 +3921,7 @@ pub fn nw_endpoint_create_url(url : String) -> @Foundation.NSObject {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_url(_:)
 #borrow(endpoint)
-pub extern "C" fn nw_endpoint_get_url(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_url"
+extern "C" fn nw_endpoint_get_url(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_url"
 
 ///|
 #borrow(endpoint)
@@ -3949,7 +3943,7 @@ extern "C" fn objc2_ffi_nw_endpoint_copy_txt_record(
 ///    is associated with this endpoint, or NULL otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_copy_txt_record(_:)
-pub fn nw_endpoint_copy_txt_record(endpoint : Object) -> @Foundation.NSObject? {
+fn nw_endpoint_copy_txt_record(endpoint : Object) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(objc2_ffi_nw_endpoint_copy_txt_record(endpoint))
 }
 
@@ -3975,7 +3969,7 @@ extern "C" fn objc2_ffi_nw_endpoint_get_signature(
 ///    or NULL if the endpoint is not signed.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_signature(_:_:)
-pub fn nw_endpoint_get_signature(
+fn nw_endpoint_get_signature(
   endpoint : Object,
   out_signature_length : Ref[UInt64],
 ) -> @Objc2Runtime.Ptr {
@@ -4007,7 +4001,7 @@ extern "C" fn objc2_ffi_nw_resolver_config_create_https(
 ///    Returns an allocated nw_resolver_config_t object on success.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolver_config_create_https(_:)
-pub fn nw_resolver_config_create_https(
+fn nw_resolver_config_create_https(
   url_endpoint : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -4037,7 +4031,7 @@ extern "C" fn objc2_ffi_nw_resolver_config_create_tls(
 ///    Returns an allocated nw_resolver_config_t object on success.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolver_config_create_tls(_:)
-pub fn nw_resolver_config_create_tls(
+fn nw_resolver_config_create_tls(
   server_endpoint : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -4060,7 +4054,7 @@ pub fn nw_resolver_config_create_tls(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolver_config_add_server_address(_:_:)
 #borrow(config, server_address)
-pub extern "C" fn nw_resolver_config_add_server_address(
+extern "C" fn nw_resolver_config_add_server_address(
   config : Object,
   server_address : Object,
 ) -> Unit = "objc2_nw_resolver_config_add_server_address"
@@ -4094,7 +4088,7 @@ extern "C" fn objc2_ffi_nw_relay_hop_create(
 ///    Returns an allocated `nw_relay_hop_t` object on success.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_relay_hop_create(_:_:_:)
-pub fn nw_relay_hop_create(
+fn nw_relay_hop_create(
   http3_relay_endpoint : Object?,
   http2_relay_endpoint : Object?,
   relay_tls_options : Object?,
@@ -4134,7 +4128,7 @@ extern "C" fn objc2_ffi_nw_relay_hop_add_additional_http_header_field(
 ///   The HTTP header field value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_relay_hop_add_additional_http_header_field(_:_:_:)
-pub fn nw_relay_hop_add_additional_http_header_field(
+fn nw_relay_hop_add_additional_http_header_field(
   relay_hop : Object,
   field_name : String,
   field_value : String,
@@ -4167,7 +4161,7 @@ extern "C" fn objc2_ffi_nw_proxy_config_create_relay(
 ///    Returns an allocated `nw_proxy_config_t` object on success.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_create_relay(_:_:)
-pub fn nw_proxy_config_create_relay(
+fn nw_proxy_config_create_relay(
   first_hop : Object,
   second_hop : Object?,
 ) -> @Foundation.NSObject {
@@ -4214,7 +4208,7 @@ extern "C" fn objc2_ffi_nw_proxy_config_create_oblivious_http(
 ///    Returns an allocated `nw_proxy_config_t` object on success.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_create_oblivious_http(_:_:_:_:)
-pub fn nw_proxy_config_create_oblivious_http(
+fn nw_proxy_config_create_oblivious_http(
   relay : Object,
   relay_resource_path : String,
   gateway_key_config : Bytes,
@@ -4256,7 +4250,7 @@ extern "C" fn objc2_ffi_nw_proxy_config_create_http_connect(
 ///    Returns an allocated `nw_proxy_config_t` object on success.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_create_http_connect(_:_:)
-pub fn nw_proxy_config_create_http_connect(
+fn nw_proxy_config_create_http_connect(
   proxy_endpoint : Object,
   proxy_tls_options : Object?,
 ) -> @Foundation.NSObject {
@@ -4288,7 +4282,7 @@ extern "C" fn objc2_ffi_nw_proxy_config_create_socksv5(
 ///    Returns an allocated `nw_proxy_config_t` object on success.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_create_socksv5(_:)
-pub fn nw_proxy_config_create_socksv5(
+fn nw_proxy_config_create_socksv5(
   proxy_endpoint : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -4321,7 +4315,7 @@ extern "C" fn objc2_ffi_nw_proxy_config_set_username_and_password(
 ///   A proxy authentication password.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_set_username_and_password(_:_:_:)
-pub fn nw_proxy_config_set_username_and_password(
+fn nw_proxy_config_set_username_and_password(
   proxy_config : Object,
   username : String,
   password : Bytes,
@@ -4346,7 +4340,7 @@ pub fn nw_proxy_config_set_username_and_password(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_set_failover_allowed(_:_:)
 #borrow(proxy_config)
-pub extern "C" fn nw_proxy_config_set_failover_allowed(
+extern "C" fn nw_proxy_config_set_failover_allowed(
   proxy_config : Object,
   failover_allowed : Bool,
 ) -> Unit = "objc2_nw_proxy_config_set_failover_allowed"
@@ -4363,7 +4357,7 @@ pub extern "C" fn nw_proxy_config_set_failover_allowed(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_get_failover_allowed(_:)
 #borrow(proxy_config)
-pub extern "C" fn nw_proxy_config_get_failover_allowed(
+extern "C" fn nw_proxy_config_get_failover_allowed(
   proxy_config : Object,
 ) -> Bool = "objc2_nw_proxy_config_get_failover_allowed"
 
@@ -4385,7 +4379,7 @@ extern "C" fn objc2_ffi_nw_proxy_config_add_match_domain(
 ///   The domain suffix to match hostnames against, as a string.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_add_match_domain(_:_:)
-pub fn nw_proxy_config_add_match_domain(
+fn nw_proxy_config_add_match_domain(
   config : Object,
   match_domain : String,
 ) -> Unit {
@@ -4404,7 +4398,7 @@ pub fn nw_proxy_config_add_match_domain(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_clear_match_domains(_:)
 #borrow(config)
-pub extern "C" fn nw_proxy_config_clear_match_domains(config : Object) -> Unit = "objc2_nw_proxy_config_clear_match_domains"
+extern "C" fn nw_proxy_config_clear_match_domains(config : Object) -> Unit = "objc2_nw_proxy_config_clear_match_domains"
 
 ///|
 #borrow(config, excluded_domain)
@@ -4424,7 +4418,7 @@ extern "C" fn objc2_ffi_nw_proxy_config_add_excluded_domain(
 ///   The domain suffix to match hostnames against, as a string.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_add_excluded_domain(_:_:)
-pub fn nw_proxy_config_add_excluded_domain(
+fn nw_proxy_config_add_excluded_domain(
   config : Object,
   excluded_domain : String,
 ) -> Unit {
@@ -4443,9 +4437,7 @@ pub fn nw_proxy_config_add_excluded_domain(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_clear_excluded_domains(_:)
 #borrow(config)
-pub extern "C" fn nw_proxy_config_clear_excluded_domains(
-  config : Object,
-) -> Unit = "objc2_nw_proxy_config_clear_excluded_domains"
+extern "C" fn nw_proxy_config_clear_excluded_domains(config : Object) -> Unit = "objc2_nw_proxy_config_clear_excluded_domains"
 
 ///|
 ///    Enumerate all match domains set on the proxy configuration.
@@ -4458,7 +4450,7 @@ pub extern "C" fn nw_proxy_config_clear_excluded_domains(
 ///   A block that will get invoked for every domain that was added to the proxy configuration.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_enumerate_match_domains(_:_:)
-pub fn nw_proxy_config_enumerate_match_domains(
+fn nw_proxy_config_enumerate_match_domains(
   config : Object,
   enumerator : (Bytes) -> Unit,
 ) -> Unit {
@@ -4472,7 +4464,7 @@ pub fn nw_proxy_config_enumerate_match_domains(
 /// Raw form of `nw_proxy_config_enumerate_match_domains`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(config, enumerator)
-pub extern "C" fn nw_proxy_config_enumerate_match_domains_raw(
+extern "C" fn nw_proxy_config_enumerate_match_domains_raw(
   config : Object,
   enumerator : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_proxy_config_enumerate_match_domains"
@@ -4488,7 +4480,7 @@ pub extern "C" fn nw_proxy_config_enumerate_match_domains_raw(
 ///   A block that will get invoked for every domain that was added to the proxy configuration.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_proxy_config_enumerate_excluded_domains(_:_:)
-pub fn nw_proxy_config_enumerate_excluded_domains(
+fn nw_proxy_config_enumerate_excluded_domains(
   config : Object,
   enumerator : (Bytes) -> Unit,
 ) -> Unit {
@@ -4502,7 +4494,7 @@ pub fn nw_proxy_config_enumerate_excluded_domains(
 /// Raw form of `nw_proxy_config_enumerate_excluded_domains`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(config, enumerator)
-pub extern "C" fn nw_proxy_config_enumerate_excluded_domains_raw(
+extern "C" fn nw_proxy_config_enumerate_excluded_domains_raw(
   config : Object,
   enumerator : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_proxy_config_enumerate_excluded_domains"
@@ -4527,7 +4519,7 @@ extern "C" fn objc2_ffi_nw_privacy_context_create(
 ///    Returns an allocated nw_privacy_context_t object on success.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_privacy_context_create(_:)
-pub fn nw_privacy_context_create(description : String) -> @Foundation.NSObject {
+fn nw_privacy_context_create(description : String) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_privacy_context_create(@Objc2Runtime.cstring(description)),
@@ -4547,9 +4539,7 @@ pub fn nw_privacy_context_create(description : String) -> @Foundation.NSObject {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_privacy_context_flush_cache(_:)
 #borrow(privacy_context)
-pub extern "C" fn nw_privacy_context_flush_cache(
-  privacy_context : Object,
-) -> Unit = "objc2_nw_privacy_context_flush_cache"
+extern "C" fn nw_privacy_context_flush_cache(privacy_context : Object) -> Unit = "objc2_nw_privacy_context_flush_cache"
 
 ///|
 ///     Disable logging for connections and listeners associated with this context. Logging
@@ -4561,7 +4551,7 @@ pub extern "C" fn nw_privacy_context_flush_cache(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_privacy_context_disable_logging(_:)
 #borrow(privacy_context)
-pub extern "C" fn nw_privacy_context_disable_logging(
+extern "C" fn nw_privacy_context_disable_logging(
   privacy_context : Object,
 ) -> Unit = "objc2_nw_privacy_context_disable_logging"
 
@@ -4597,7 +4587,7 @@ extern "C" fn objc2_ffi_nw_privacy_context_require_encrypted_name_resolution(
 ///   name resolution will be blocked.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_privacy_context_require_encrypted_name_resolution(_:_:_:)
-pub fn nw_privacy_context_require_encrypted_name_resolution(
+fn nw_privacy_context_require_encrypted_name_resolution(
   privacy_context : Object,
   require_encrypted_name_resolution : Bool,
   fallback_resolver_config : Object?,
@@ -4623,7 +4613,7 @@ pub fn nw_privacy_context_require_encrypted_name_resolution(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_privacy_context_add_proxy(_:_:)
 #borrow(privacy_context, proxy_config)
-pub extern "C" fn nw_privacy_context_add_proxy(
+extern "C" fn nw_privacy_context_add_proxy(
   privacy_context : Object,
   proxy_config : Object,
 ) -> Unit = "objc2_nw_privacy_context_add_proxy"
@@ -4637,7 +4627,7 @@ pub extern "C" fn nw_privacy_context_add_proxy(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_privacy_context_clear_proxies(_:)
 #borrow(privacy_context)
-pub extern "C" fn nw_privacy_context_clear_proxies(
+extern "C" fn nw_privacy_context_clear_proxies(
   privacy_context : Object,
 ) -> Unit = "objc2_nw_privacy_context_clear_proxies"
 
@@ -4666,7 +4656,7 @@ pub extern "C" fn nw_privacy_context_clear_proxies(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_create_secure_tcp(_:_:)
-pub fn nw_parameters_create_secure_tcp(
+fn nw_parameters_create_secure_tcp(
   configure_tls : (Object) -> Unit,
   configure_tcp : (Object) -> Unit,
 ) -> @Foundation.NSObject {
@@ -4686,7 +4676,7 @@ extern "C" fn objc2_ffi_nw_parameters_create_secure_tcp(
 ///|
 /// Raw form of `nw_parameters_create_secure_tcp`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_parameters_create_secure_tcp_raw(
+fn nw_parameters_create_secure_tcp_raw(
   configure_tls : @Objc2Runtime.Block,
   configure_tcp : @Objc2Runtime.Block,
 ) -> @Foundation.NSObject {
@@ -4723,7 +4713,7 @@ pub fn nw_parameters_create_secure_tcp_raw(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_create_secure_udp(_:_:)
-pub fn nw_parameters_create_secure_udp(
+fn nw_parameters_create_secure_udp(
   configure_dtls : (Object) -> Unit,
   configure_udp : (Object) -> Unit,
 ) -> @Foundation.NSObject {
@@ -4743,7 +4733,7 @@ extern "C" fn objc2_ffi_nw_parameters_create_secure_udp(
 ///|
 /// Raw form of `nw_parameters_create_secure_udp`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_parameters_create_secure_udp_raw(
+fn nw_parameters_create_secure_udp_raw(
   configure_dtls : @Objc2Runtime.Block,
   configure_udp : @Objc2Runtime.Block,
 ) -> @Foundation.NSObject {
@@ -4783,7 +4773,7 @@ pub fn nw_parameters_create_secure_udp_raw(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_create_custom_ip(_:_:)
-pub fn nw_parameters_create_custom_ip(
+fn nw_parameters_create_custom_ip(
   custom_ip_protocol_number : Int32,
   configure_ip : (Object) -> Unit,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
@@ -4806,7 +4796,7 @@ extern "C" fn objc2_ffi_nw_parameters_create_custom_ip(
 ///|
 /// Raw form of `nw_parameters_create_custom_ip`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_parameters_create_custom_ip_raw(
+fn nw_parameters_create_custom_ip_raw(
   custom_ip_protocol_number : Int32,
   configure_ip : @Objc2Runtime.Block,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
@@ -4839,7 +4829,7 @@ pub fn nw_parameters_create_custom_ip_raw(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_create_quic(_:)
-pub fn nw_parameters_create_quic(
+fn nw_parameters_create_quic(
   configure_quic : (Object) -> Unit,
 ) -> @Foundation.NSObject {
   nw_parameters_create_quic_raw(
@@ -4856,7 +4846,7 @@ extern "C" fn objc2_ffi_nw_parameters_create_quic(
 ///|
 /// Raw form of `nw_parameters_create_quic`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_parameters_create_quic_raw(
+fn nw_parameters_create_quic_raw(
   configure_quic : @Objc2Runtime.Block,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -4879,7 +4869,7 @@ extern "C" fn objc2_ffi_nw_parameters_create_application_service() -> NullableOb
 ///    These objects support ARC.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_create_application_service()
-pub fn nw_parameters_create_application_service() -> @Foundation.NSObject {
+fn nw_parameters_create_application_service() -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_parameters_create_application_service(),
@@ -4904,7 +4894,7 @@ extern "C" fn objc2_ffi_nw_parameters_create() -> NullableObject = "objc2_nw_par
 ///    These objects support ARC.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_create()
-pub fn nw_parameters_create() -> @Foundation.NSObject {
+fn nw_parameters_create() -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_parameters_create(),
@@ -4933,7 +4923,7 @@ extern "C" fn objc2_ffi_nw_parameters_copy(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_copy(_:)
-pub fn nw_parameters_copy(parameters : Object) -> @Foundation.NSObject {
+fn nw_parameters_copy(parameters : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_parameters_copy(parameters),
@@ -4959,7 +4949,7 @@ pub fn nw_parameters_copy(parameters : Object) -> @Foundation.NSObject {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_privacy_context(_:_:)
 #borrow(parameters, privacy_context)
-pub extern "C" fn nw_parameters_set_privacy_context(
+extern "C" fn nw_parameters_set_privacy_context(
   parameters : Object,
   privacy_context : Object,
 ) -> Unit = "objc2_nw_parameters_set_privacy_context"
@@ -4979,7 +4969,7 @@ pub extern "C" fn nw_parameters_set_privacy_context(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_attribution(_:_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_set_attribution(
+extern "C" fn nw_parameters_set_attribution(
   parameters : Object,
   attribution : Int32,
 ) -> Unit = "objc2_nw_parameters_set_attribution"
@@ -4996,7 +4986,7 @@ pub extern "C" fn nw_parameters_set_attribution(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_attribution(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_get_attribution(parameters : Object) -> Int32 = "objc2_nw_parameters_get_attribution"
+extern "C" fn nw_parameters_get_attribution(parameters : Object) -> Int32 = "objc2_nw_parameters_get_attribution"
 
 ///|
 #borrow(parameters, interface)
@@ -5018,7 +5008,7 @@ extern "C" fn objc2_ffi_nw_parameters_require_interface(
 ///   allow any interface.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_require_interface(_:_:)
-pub fn nw_parameters_require_interface(
+fn nw_parameters_require_interface(
   parameters : Object,
   interface : Object?,
 ) -> Unit {
@@ -5046,7 +5036,7 @@ extern "C" fn objc2_ffi_nw_parameters_copy_required_interface(
 ///    NULL if no interface is required.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_copy_required_interface(_:)
-pub fn nw_parameters_copy_required_interface(
+fn nw_parameters_copy_required_interface(
   parameters : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -5067,7 +5057,7 @@ pub fn nw_parameters_copy_required_interface(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_prohibit_interface(_:_:)
 #borrow(parameters, interface)
-pub extern "C" fn nw_parameters_prohibit_interface(
+extern "C" fn nw_parameters_prohibit_interface(
   parameters : Object,
   interface : Object,
 ) -> Unit = "objc2_nw_parameters_prohibit_interface"
@@ -5081,7 +5071,7 @@ pub extern "C" fn nw_parameters_prohibit_interface(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_clear_prohibited_interfaces(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_clear_prohibited_interfaces(
+extern "C" fn nw_parameters_clear_prohibited_interfaces(
   parameters : Object,
 ) -> Unit = "objc2_nw_parameters_clear_prohibited_interfaces"
 
@@ -5098,7 +5088,7 @@ pub extern "C" fn nw_parameters_clear_prohibited_interfaces(
 ///   iterating.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_iterate_prohibited_interfaces(_:_:)
-pub fn nw_parameters_iterate_prohibited_interfaces(
+fn nw_parameters_iterate_prohibited_interfaces(
   parameters : Object,
   iterate_block : (Object) -> Bool,
 ) -> Unit {
@@ -5114,7 +5104,7 @@ pub fn nw_parameters_iterate_prohibited_interfaces(
 /// Raw form of `nw_parameters_iterate_prohibited_interfaces`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(parameters, iterate_block)
-pub extern "C" fn nw_parameters_iterate_prohibited_interfaces_raw(
+extern "C" fn nw_parameters_iterate_prohibited_interfaces_raw(
   parameters : Object,
   iterate_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_parameters_iterate_prohibited_interfaces"
@@ -5138,7 +5128,7 @@ extern "C" fn objc2_ffi_nw_parameters_set_required_interface_type(
 ///   The interface type to require for connections or listeners.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_required_interface_type(_:_:)
-pub fn nw_parameters_set_required_interface_type(
+fn nw_parameters_set_required_interface_type(
   parameters : Object,
   interface_type : NwInterfaceType,
 ) -> Unit {
@@ -5166,7 +5156,7 @@ extern "C" fn objc2_ffi_nw_parameters_get_required_interface_type(
 ///    nw_interface_type_other_t if no interface type is required.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_required_interface_type(_:)
-pub fn nw_parameters_get_required_interface_type(
+fn nw_parameters_get_required_interface_type(
   parameters : Object,
 ) -> NwInterfaceType {
   (
@@ -5194,7 +5184,7 @@ extern "C" fn objc2_ffi_nw_parameters_prohibit_interface_type(
 ///   The interface type to prohibit for connections or listeners.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_prohibit_interface_type(_:_:)
-pub fn nw_parameters_prohibit_interface_type(
+fn nw_parameters_prohibit_interface_type(
   parameters : Object,
   interface_type : NwInterfaceType,
 ) -> Unit {
@@ -5213,7 +5203,7 @@ pub fn nw_parameters_prohibit_interface_type(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_clear_prohibited_interface_types(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_clear_prohibited_interface_types(
+extern "C" fn nw_parameters_clear_prohibited_interface_types(
   parameters : Object,
 ) -> Unit = "objc2_nw_parameters_clear_prohibited_interface_types"
 
@@ -5230,7 +5220,7 @@ pub extern "C" fn nw_parameters_clear_prohibited_interface_types(
 ///   iterating.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_iterate_prohibited_interface_types(_:_:)
-pub fn nw_parameters_iterate_prohibited_interface_types(
+fn nw_parameters_iterate_prohibited_interface_types(
   parameters : Object,
   iterate_block : (NwInterfaceType) -> Bool,
 ) -> Unit {
@@ -5248,7 +5238,7 @@ pub fn nw_parameters_iterate_prohibited_interface_types(
 /// Raw form of `nw_parameters_iterate_prohibited_interface_types`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(parameters, iterate_block)
-pub extern "C" fn nw_parameters_iterate_prohibited_interface_types_raw(
+extern "C" fn nw_parameters_iterate_prohibited_interface_types_raw(
   parameters : Object,
   iterate_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_parameters_iterate_prohibited_interface_types"
@@ -5267,7 +5257,7 @@ pub extern "C" fn nw_parameters_iterate_prohibited_interface_types_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_prohibit_expensive(_:_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_set_prohibit_expensive(
+extern "C" fn nw_parameters_set_prohibit_expensive(
   parameters : Object,
   prohibit_expensive : Bool,
 ) -> Unit = "objc2_nw_parameters_set_prohibit_expensive"
@@ -5285,9 +5275,7 @@ pub extern "C" fn nw_parameters_set_prohibit_expensive(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_prohibit_expensive(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_get_prohibit_expensive(
-  parameters : Object,
-) -> Bool = "objc2_nw_parameters_get_prohibit_expensive"
+extern "C" fn nw_parameters_get_prohibit_expensive(parameters : Object) -> Bool = "objc2_nw_parameters_get_prohibit_expensive"
 
 ///|
 ///    Prohibit any connections or listeners using these parameters from using
@@ -5303,7 +5291,7 @@ pub extern "C" fn nw_parameters_get_prohibit_expensive(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_prohibit_constrained(_:_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_set_prohibit_constrained(
+extern "C" fn nw_parameters_set_prohibit_constrained(
   parameters : Object,
   prohibit_constrained : Bool,
 ) -> Unit = "objc2_nw_parameters_set_prohibit_constrained"
@@ -5321,7 +5309,7 @@ pub extern "C" fn nw_parameters_set_prohibit_constrained(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_prohibit_constrained(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_get_prohibit_constrained(
+extern "C" fn nw_parameters_get_prohibit_constrained(
   parameters : Object,
 ) -> Bool = "objc2_nw_parameters_get_prohibit_constrained"
 
@@ -5339,7 +5327,7 @@ pub extern "C" fn nw_parameters_get_prohibit_constrained(
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_allow_ultra_constrained(_:_:)
-pub fn nw_parameters_set_allow_ultra_constrained(
+fn nw_parameters_set_allow_ultra_constrained(
   parameters : Object,
   allow_ultra_constrained : Bool,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -5376,7 +5364,7 @@ extern "C" fn objc2_guarded_nw_parameters_set_allow_ultra_constrained(
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_allow_ultra_constrained(_:)
-pub fn nw_parameters_get_allow_ultra_constrained(
+fn nw_parameters_get_allow_ultra_constrained(
   parameters : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -5409,7 +5397,7 @@ extern "C" fn objc2_guarded_nw_parameters_get_allow_ultra_constrained(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_reuse_local_address(_:_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_set_reuse_local_address(
+extern "C" fn nw_parameters_set_reuse_local_address(
   parameters : Object,
   reuse_local_address : Bool,
 ) -> Unit = "objc2_nw_parameters_set_reuse_local_address"
@@ -5427,7 +5415,7 @@ pub extern "C" fn nw_parameters_set_reuse_local_address(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_reuse_local_address(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_get_reuse_local_address(
+extern "C" fn nw_parameters_get_reuse_local_address(
   parameters : Object,
 ) -> Bool = "objc2_nw_parameters_get_reuse_local_address"
 
@@ -5453,7 +5441,7 @@ extern "C" fn objc2_ffi_nw_parameters_set_local_endpoint(
 ///   clear the local endpoint.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_local_endpoint(_:_:)
-pub fn nw_parameters_set_local_endpoint(
+fn nw_parameters_set_local_endpoint(
   parameters : Object,
   local_endpoint : Object?,
 ) -> Unit {
@@ -5481,7 +5469,7 @@ extern "C" fn objc2_ffi_nw_parameters_copy_local_endpoint(
 ///    NULL if no local endpoint is set.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_copy_local_endpoint(_:)
-pub fn nw_parameters_copy_local_endpoint(
+fn nw_parameters_copy_local_endpoint(
   parameters : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -5506,7 +5494,7 @@ pub fn nw_parameters_copy_local_endpoint(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_include_peer_to_peer(_:_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_set_include_peer_to_peer(
+extern "C" fn nw_parameters_set_include_peer_to_peer(
   parameters : Object,
   include_peer_to_peer : Bool,
 ) -> Unit = "objc2_nw_parameters_set_include_peer_to_peer"
@@ -5525,7 +5513,7 @@ pub extern "C" fn nw_parameters_set_include_peer_to_peer(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_include_peer_to_peer(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_get_include_peer_to_peer(
+extern "C" fn nw_parameters_get_include_peer_to_peer(
   parameters : Object,
 ) -> Bool = "objc2_nw_parameters_get_include_peer_to_peer"
 
@@ -5555,7 +5543,7 @@ pub extern "C" fn nw_parameters_get_include_peer_to_peer(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_fast_open_enabled(_:_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_set_fast_open_enabled(
+extern "C" fn nw_parameters_set_fast_open_enabled(
   parameters : Object,
   fast_open_enabled : Bool,
 ) -> Unit = "objc2_nw_parameters_set_fast_open_enabled"
@@ -5574,9 +5562,7 @@ pub extern "C" fn nw_parameters_set_fast_open_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_fast_open_enabled(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_get_fast_open_enabled(
-  parameters : Object,
-) -> Bool = "objc2_nw_parameters_get_fast_open_enabled"
+extern "C" fn nw_parameters_get_fast_open_enabled(parameters : Object) -> Bool = "objc2_nw_parameters_get_fast_open_enabled"
 
 ///|
 #borrow(parameters)
@@ -5596,7 +5582,7 @@ extern "C" fn objc2_ffi_nw_parameters_set_service_class(
 ///   The service class value to use for connections. Defaults to nw_service_class_best_effort.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_service_class(_:_:)
-pub fn nw_parameters_set_service_class(
+fn nw_parameters_set_service_class(
   parameters : Object,
   service_class : NwServiceClass,
 ) -> Unit {
@@ -5623,7 +5609,7 @@ extern "C" fn objc2_ffi_nw_parameters_get_service_class(
 ///    Returns the effective service class configured on the parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_service_class(_:)
-pub fn nw_parameters_get_service_class(parameters : Object) -> NwServiceClass {
+fn nw_parameters_get_service_class(parameters : Object) -> NwServiceClass {
   (
     @Objc2Runtime.enum_from_i32(
       objc2_ffi_nw_parameters_get_service_class(parameters),
@@ -5648,7 +5634,7 @@ extern "C" fn objc2_ffi_nw_parameters_set_multipath_service(
 ///   The multipath service value to use for connections. Defaults to nw_multipath_service_disabled.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_multipath_service(_:_:)
-pub fn nw_parameters_set_multipath_service(
+fn nw_parameters_set_multipath_service(
   parameters : Object,
   multipath_service : NwMultipathService,
 ) -> Unit {
@@ -5675,7 +5661,7 @@ extern "C" fn objc2_ffi_nw_parameters_get_multipath_service(
 ///    Returns the multipath service configured on the parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_multipath_service(_:)
-pub fn nw_parameters_get_multipath_service(
+fn nw_parameters_get_multipath_service(
   parameters : Object,
 ) -> NwMultipathService {
   (
@@ -5705,7 +5691,7 @@ extern "C" fn objc2_ffi_nw_parameters_copy_default_protocol_stack(
 ///    Returns an nw_protocol_stack_t object that can be inspected and modified.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_copy_default_protocol_stack(_:)
-pub fn nw_parameters_copy_default_protocol_stack(
+fn nw_parameters_copy_default_protocol_stack(
   parameters : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -5729,7 +5715,7 @@ pub fn nw_parameters_copy_default_protocol_stack(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_stack_prepend_application_protocol(_:_:)
 #borrow(stack, protocol)
-pub extern "C" fn nw_protocol_stack_prepend_application_protocol(
+extern "C" fn nw_protocol_stack_prepend_application_protocol(
   stack : Object,
   protocol : Object,
 ) -> Unit = "objc2_nw_protocol_stack_prepend_application_protocol"
@@ -5743,7 +5729,7 @@ pub extern "C" fn nw_protocol_stack_prepend_application_protocol(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_stack_clear_application_protocols(_:)
 #borrow(stack)
-pub extern "C" fn nw_protocol_stack_clear_application_protocols(
+extern "C" fn nw_protocol_stack_clear_application_protocols(
   stack : Object,
 ) -> Unit = "objc2_nw_protocol_stack_clear_application_protocols"
 
@@ -5758,7 +5744,7 @@ pub extern "C" fn nw_protocol_stack_clear_application_protocols(
 ///   A block that will return the protocols attached to the stack.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_stack_iterate_application_protocols(_:_:)
-pub fn nw_protocol_stack_iterate_application_protocols(
+fn nw_protocol_stack_iterate_application_protocols(
   stack : Object,
   iterate_block : (Object) -> Unit,
 ) -> Unit {
@@ -5772,7 +5758,7 @@ pub fn nw_protocol_stack_iterate_application_protocols(
 /// Raw form of `nw_protocol_stack_iterate_application_protocols`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(stack, iterate_block)
-pub extern "C" fn nw_protocol_stack_iterate_application_protocols_raw(
+extern "C" fn nw_protocol_stack_iterate_application_protocols_raw(
   stack : Object,
   iterate_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_protocol_stack_iterate_application_protocols"
@@ -5795,7 +5781,7 @@ extern "C" fn objc2_ffi_nw_protocol_stack_copy_transport_protocol(
 ///    or NULL if no transport protocol is set.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_stack_copy_transport_protocol(_:)
-pub fn nw_protocol_stack_copy_transport_protocol(
+fn nw_protocol_stack_copy_transport_protocol(
   stack : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -5816,7 +5802,7 @@ pub fn nw_protocol_stack_copy_transport_protocol(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_stack_set_transport_protocol(_:_:)
 #borrow(stack, protocol)
-pub extern "C" fn nw_protocol_stack_set_transport_protocol(
+extern "C" fn nw_protocol_stack_set_transport_protocol(
   stack : Object,
   protocol : Object,
 ) -> Unit = "objc2_nw_protocol_stack_set_transport_protocol"
@@ -5840,7 +5826,7 @@ extern "C" fn objc2_ffi_nw_protocol_stack_copy_internet_protocol(
 ///    be NULL, unless a specific IP family is being selected.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_stack_copy_internet_protocol(_:)
-pub fn nw_protocol_stack_copy_internet_protocol(
+fn nw_protocol_stack_copy_internet_protocol(
   stack : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -5861,7 +5847,7 @@ pub fn nw_protocol_stack_copy_internet_protocol(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_local_only(_:_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_set_local_only(
+extern "C" fn nw_parameters_set_local_only(
   parameters : Object,
   local_only : Bool,
 ) -> Unit = "objc2_nw_parameters_set_local_only"
@@ -5879,7 +5865,7 @@ pub extern "C" fn nw_parameters_set_local_only(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_local_only(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_get_local_only(parameters : Object) -> Bool = "objc2_nw_parameters_get_local_only"
+extern "C" fn nw_parameters_get_local_only(parameters : Object) -> Bool = "objc2_nw_parameters_get_local_only"
 
 ///|
 ///    Set to true to attempt connections without using proxies, only using any configured proxies if the connections
@@ -5894,7 +5880,7 @@ pub extern "C" fn nw_parameters_get_local_only(parameters : Object) -> Bool = "o
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_prefer_no_proxy(_:_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_set_prefer_no_proxy(
+extern "C" fn nw_parameters_set_prefer_no_proxy(
   parameters : Object,
   prefer_no_proxy : Bool,
 ) -> Unit = "objc2_nw_parameters_set_prefer_no_proxy"
@@ -5913,9 +5899,7 @@ pub extern "C" fn nw_parameters_set_prefer_no_proxy(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_prefer_no_proxy(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_get_prefer_no_proxy(
-  parameters : Object,
-) -> Bool = "objc2_nw_parameters_get_prefer_no_proxy"
+extern "C" fn nw_parameters_get_prefer_no_proxy(parameters : Object) -> Bool = "objc2_nw_parameters_get_prefer_no_proxy"
 
 ///|
 #borrow(parameters)
@@ -5942,7 +5926,7 @@ extern "C" fn objc2_ffi_nw_parameters_set_expired_dns_behavior(
 ///   Allow, prohibit, or use system default behavior for expired DNS answers.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_expired_dns_behavior(_:_:)
-pub fn nw_parameters_set_expired_dns_behavior(
+fn nw_parameters_set_expired_dns_behavior(
   parameters : Object,
   expired_dns_behavior : NwParametersExpiredDnsBehavior,
 ) -> Unit {
@@ -5971,7 +5955,7 @@ extern "C" fn objc2_ffi_nw_parameters_get_expired_dns_behavior(
 ///    Returns the current effective expired DNS answer behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_expired_dns_behavior(_:)
-pub fn nw_parameters_get_expired_dns_behavior(
+fn nw_parameters_get_expired_dns_behavior(
   parameters : Object,
 ) -> NwParametersExpiredDnsBehavior {
   (
@@ -6011,7 +5995,7 @@ pub fn nw_parameters_get_expired_dns_behavior(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_requires_dnssec_validation(_:_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_set_requires_dnssec_validation(
+extern "C" fn nw_parameters_set_requires_dnssec_validation(
   parameters : Object,
   requires_dnssec_validation : Bool,
 ) -> Unit = "objc2_nw_parameters_set_requires_dnssec_validation"
@@ -6028,7 +6012,7 @@ pub extern "C" fn nw_parameters_set_requires_dnssec_validation(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_requires_dnssec_validation(_:)
 #borrow(parameters)
-pub extern "C" fn nw_parameters_requires_dnssec_validation(
+extern "C" fn nw_parameters_requires_dnssec_validation(
   parameters : Object,
 ) -> Bool = "objc2_nw_parameters_requires_dnssec_validation"
 
@@ -6055,7 +6039,7 @@ extern "C" fn objc2_ffi_nw_browse_descriptor_create_bonjour_service(
 ///    An instantiated browse descriptor object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_create_bonjour_service(_:_:)
-pub fn nw_browse_descriptor_create_bonjour_service(
+fn nw_browse_descriptor_create_bonjour_service(
   type_ : String,
   domain : Bytes,
 ) -> @Foundation.NSObject {
@@ -6082,7 +6066,7 @@ pub fn nw_browse_descriptor_create_bonjour_service(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_get_bonjour_service_type(_:)
 #borrow(descriptor)
-pub extern "C" fn nw_browse_descriptor_get_bonjour_service_type(
+extern "C" fn nw_browse_descriptor_get_bonjour_service_type(
   descriptor : Object,
 ) -> Bytes = "objc2_nw_browse_descriptor_get_bonjour_service_type"
 
@@ -6099,7 +6083,7 @@ pub extern "C" fn nw_browse_descriptor_get_bonjour_service_type(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_get_bonjour_service_domain(_:)
 #borrow(descriptor)
-pub extern "C" fn nw_browse_descriptor_get_bonjour_service_domain(
+extern "C" fn nw_browse_descriptor_get_bonjour_service_domain(
   descriptor : Object,
 ) -> Bytes = "objc2_nw_browse_descriptor_get_bonjour_service_domain"
 
@@ -6120,7 +6104,7 @@ pub extern "C" fn nw_browse_descriptor_get_bonjour_service_domain(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_set_include_txt_record(_:_:)
 #borrow(descriptor)
-pub extern "C" fn nw_browse_descriptor_set_include_txt_record(
+extern "C" fn nw_browse_descriptor_set_include_txt_record(
   descriptor : Object,
   include_txt_record : Bool,
 ) -> Unit = "objc2_nw_browse_descriptor_set_include_txt_record"
@@ -6137,7 +6121,7 @@ pub extern "C" fn nw_browse_descriptor_set_include_txt_record(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_get_include_txt_record(_:)
 #borrow(descriptor)
-pub extern "C" fn nw_browse_descriptor_get_include_txt_record(
+extern "C" fn nw_browse_descriptor_get_include_txt_record(
   descriptor : Object,
 ) -> Bool = "objc2_nw_browse_descriptor_get_include_txt_record"
 
@@ -6158,7 +6142,7 @@ extern "C" fn objc2_ffi_nw_browse_descriptor_create_application_service(
 ///    An instantiated browse descriptor object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_create_application_service(_:)
-pub fn nw_browse_descriptor_create_application_service(
+fn nw_browse_descriptor_create_application_service(
   application_service_name : String,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -6183,7 +6167,7 @@ pub fn nw_browse_descriptor_create_application_service(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_get_application_service_name(_:)
 #borrow(descriptor)
-pub extern "C" fn nw_browse_descriptor_get_application_service_name(
+extern "C" fn nw_browse_descriptor_get_application_service_name(
   descriptor : Object,
 ) -> Bytes = "objc2_nw_browse_descriptor_get_application_service_name"
 
@@ -6204,7 +6188,7 @@ extern "C" fn objc2_ffi_nw_browse_result_copy_endpoint(
 ///    The associated endpoint.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_result_copy_endpoint(_:)
-pub fn nw_browse_result_copy_endpoint(result : Object) -> @Foundation.NSObject {
+fn nw_browse_result_copy_endpoint(result : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_browse_result_copy_endpoint(result),
@@ -6238,7 +6222,7 @@ extern "C" fn objc2_ffi_nw_browse_result_get_changes(
 ///    A nw_browse_result_change_t describing all changes that occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_result_get_changes(_:_:)
-pub fn nw_browse_result_get_changes(
+fn nw_browse_result_get_changes(
   old_result : Object?,
   new_result : Object?,
 ) -> UInt64 {
@@ -6265,7 +6249,7 @@ extern "C" fn objc2_ffi_nw_browse_result_get_interfaces_count(
 ///    The number of interfaces available.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_result_get_interfaces_count(_:)
-pub fn nw_browse_result_get_interfaces_count(result : Object) -> UInt64 {
+fn nw_browse_result_get_interfaces_count(result : Object) -> UInt64 {
   objc2_ffi_nw_browse_result_get_interfaces_count(result).reinterpret_as_uint64()
 }
 
@@ -6287,7 +6271,7 @@ extern "C" fn objc2_ffi_nw_browse_result_copy_txt_record_object(
 ///    have an associated TXT record.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_result_copy_txt_record_object(_:)
-pub fn nw_browse_result_copy_txt_record_object(
+fn nw_browse_result_copy_txt_record_object(
   result : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -6306,7 +6290,7 @@ pub fn nw_browse_result_copy_txt_record_object(
 ///   The enumerator block.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_result_enumerate_interfaces(_:_:)
-pub fn nw_browse_result_enumerate_interfaces(
+fn nw_browse_result_enumerate_interfaces(
   result : Object,
   enumerator : (Object) -> Bool,
 ) -> Unit {
@@ -6320,7 +6304,7 @@ pub fn nw_browse_result_enumerate_interfaces(
 /// Raw form of `nw_browse_result_enumerate_interfaces`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(result, enumerator)
-pub extern "C" fn nw_browse_result_enumerate_interfaces_raw(
+extern "C" fn nw_browse_result_enumerate_interfaces_raw(
   result : Object,
   enumerator : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_browse_result_enumerate_interfaces"
@@ -6340,7 +6324,7 @@ extern "C" fn objc2_ffi_nw_error_get_error_domain(error : Object) -> Int32 = "ob
 ///    The error domain.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_error_get_error_domain(_:)
-pub fn nw_error_get_error_domain(error : Object) -> NwErrorDomain {
+fn nw_error_get_error_domain(error : Object) -> NwErrorDomain {
   (
     @Objc2Runtime.enum_from_i32(objc2_ffi_nw_error_get_error_domain(error)) :
     NwErrorDomain)
@@ -6358,7 +6342,7 @@ pub fn nw_error_get_error_domain(error : Object) -> NwErrorDomain {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_error_get_error_code(_:)
 #borrow(error)
-pub extern "C" fn nw_error_get_error_code(error : Object) -> Int32 = "objc2_nw_error_get_error_code"
+extern "C" fn nw_error_get_error_code(error : Object) -> Int32 = "objc2_nw_error_get_error_code"
 
 ///|
 #borrow(error)
@@ -6377,7 +6361,7 @@ extern "C" fn objc2_ffi_nw_error_copy_cf_error(
 ///    The CFErrorRef. The caller is responsible for calling CFRelease on the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_error_copy_cf_error(_:)
-pub fn nw_error_copy_cf_error(
+fn nw_error_copy_cf_error(
   error : Object,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_nw_error_copy_cf_error(error))
@@ -6407,7 +6391,7 @@ extern "C" fn objc2_ffi_nw_browser_create(
 ///    An instantiated browser object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_create(_:_:)
-pub fn nw_browser_create(
+fn nw_browser_create(
   descriptor : Object,
   parameters : Object?,
 ) -> @Foundation.NSObject {
@@ -6441,7 +6425,7 @@ extern "C" fn objc2_ffi_nw_browser_set_queue(
 ///   The client's callback queue.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_set_queue(_:_:)
-pub fn nw_browser_set_queue(
+fn nw_browser_set_queue(
   browser : Object,
   queue : @Dispatch.DispatchQueue,
 ) -> Unit {
@@ -6462,7 +6446,7 @@ pub fn nw_browser_set_queue(
 ///   changed browse result.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_set_browse_results_changed_handler(_:_:)
-pub fn nw_browser_set_browse_results_changed_handler(
+fn nw_browser_set_browse_results_changed_handler(
   browser : Object,
   handler : (Object, Object, Bool) -> Unit,
 ) -> Unit {
@@ -6478,7 +6462,7 @@ pub fn nw_browser_set_browse_results_changed_handler(
 /// Raw form of `nw_browser_set_browse_results_changed_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(browser, handler)
-pub extern "C" fn nw_browser_set_browse_results_changed_handler_raw(
+extern "C" fn nw_browser_set_browse_results_changed_handler_raw(
   browser : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_browser_set_browse_results_changed_handler"
@@ -6498,7 +6482,7 @@ pub extern "C" fn nw_browser_set_browse_results_changed_handler_raw(
 ///   Pass NULL to remove the event handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_set_state_changed_handler(_:_:)
-pub fn nw_browser_set_state_changed_handler(
+fn nw_browser_set_state_changed_handler(
   browser : Object,
   state_changed_handler : (NwBrowserState, Object?) -> Unit,
 ) -> Unit {
@@ -6517,7 +6501,7 @@ pub fn nw_browser_set_state_changed_handler(
 /// Raw form of `nw_browser_set_state_changed_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(browser, state_changed_handler)
-pub extern "C" fn nw_browser_set_state_changed_handler_raw(
+extern "C" fn nw_browser_set_state_changed_handler_raw(
   browser : Object,
   state_changed_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_browser_set_state_changed_handler"
@@ -6532,7 +6516,7 @@ pub extern "C" fn nw_browser_set_state_changed_handler_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_start(_:)
 #borrow(browser)
-pub extern "C" fn nw_browser_start(browser : Object) -> Unit = "objc2_nw_browser_start"
+extern "C" fn nw_browser_start(browser : Object) -> Unit = "objc2_nw_browser_start"
 
 ///|
 ///    Cancels the browser. The process of cancellation will be completed
@@ -6547,7 +6531,7 @@ pub extern "C" fn nw_browser_start(browser : Object) -> Unit = "objc2_nw_browser
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_cancel(_:)
 #borrow(browser)
-pub extern "C" fn nw_browser_cancel(browser : Object) -> Unit = "objc2_nw_browser_cancel"
+extern "C" fn nw_browser_cancel(browser : Object) -> Unit = "objc2_nw_browser_cancel"
 
 ///|
 #borrow(browser)
@@ -6566,7 +6550,7 @@ extern "C" fn objc2_ffi_nw_browser_copy_parameters(
 ///    Returns an nw_parameters_t object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_copy_parameters(_:)
-pub fn nw_browser_copy_parameters(browser : Object) -> @Foundation.NSObject {
+fn nw_browser_copy_parameters(browser : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_browser_copy_parameters(browser),
@@ -6592,9 +6576,7 @@ extern "C" fn objc2_ffi_nw_browser_copy_browse_descriptor(
 ///    Returns a copy of the browse_descriptor passed to nw_browser_create().
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_copy_browse_descriptor(_:)
-pub fn nw_browser_copy_browse_descriptor(
-  browser : Object,
-) -> @Foundation.NSObject {
+fn nw_browser_copy_browse_descriptor(browser : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_browser_copy_browse_descriptor(browser),
@@ -6620,7 +6602,7 @@ extern "C" fn objc2_ffi_nw_path_get_status(path : Object) -> Int32 = "objc2_nw_p
 ///    Returns the status of the path, or nw_path_status_invalid if the object is NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_get_status(_:)
-pub fn nw_path_get_status(path : Object) -> NwPathStatus {
+fn nw_path_get_status(path : Object) -> NwPathStatus {
   (
     @Objc2Runtime.enum_from_i32(objc2_ffi_nw_path_get_status(path)) :
     NwPathStatus)
@@ -6644,7 +6626,7 @@ extern "C" fn objc2_ffi_nw_path_get_unsatisfied_reason(path : Object) -> Int32 =
 ///    Returns a reason the path is unsatisfied or nw_path_unsatisfied_reason_not_available if a reason is not available.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_get_unsatisfied_reason(_:)
-pub fn nw_path_get_unsatisfied_reason(path : Object) -> NwPathUnsatisfiedReason {
+fn nw_path_get_unsatisfied_reason(path : Object) -> NwPathUnsatisfiedReason {
   (
     @Objc2Runtime.enum_from_i32(objc2_ffi_nw_path_get_unsatisfied_reason(path)) :
     NwPathUnsatisfiedReason)
@@ -6663,7 +6645,7 @@ pub fn nw_path_get_unsatisfied_reason(path : Object) -> NwPathUnsatisfiedReason 
 ///   enumerating.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_enumerate_interfaces(_:_:)
-pub fn nw_path_enumerate_interfaces(
+fn nw_path_enumerate_interfaces(
   path : Object,
   enumerate_block : (Object) -> Bool,
 ) -> Unit {
@@ -6679,7 +6661,7 @@ pub fn nw_path_enumerate_interfaces(
 /// Raw form of `nw_path_enumerate_interfaces`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(path, enumerate_block)
-pub extern "C" fn nw_path_enumerate_interfaces_raw(
+extern "C" fn nw_path_enumerate_interfaces_raw(
   path : Object,
   enumerate_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_path_enumerate_interfaces"
@@ -6701,7 +6683,7 @@ pub extern "C" fn nw_path_enumerate_interfaces_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_is_equal(_:_:)
 #borrow(path, other_path)
-pub extern "C" fn nw_path_is_equal(path : Object, other_path : Object) -> Bool = "objc2_nw_path_is_equal"
+extern "C" fn nw_path_is_equal(path : Object, other_path : Object) -> Bool = "objc2_nw_path_is_equal"
 
 ///|
 ///    Checks if the path uses any network interfaces that are considered expensive
@@ -6717,7 +6699,7 @@ pub extern "C" fn nw_path_is_equal(path : Object, other_path : Object) -> Bool =
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_is_expensive(_:)
 #borrow(path)
-pub extern "C" fn nw_path_is_expensive(path : Object) -> Bool = "objc2_nw_path_is_expensive"
+extern "C" fn nw_path_is_expensive(path : Object) -> Bool = "objc2_nw_path_is_expensive"
 
 ///|
 ///    Checks if the path uses any network interfaces that are considered constrained
@@ -6733,7 +6715,7 @@ pub extern "C" fn nw_path_is_expensive(path : Object) -> Bool = "objc2_nw_path_i
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_is_constrained(_:)
 #borrow(path)
-pub extern "C" fn nw_path_is_constrained(path : Object) -> Bool = "objc2_nw_path_is_constrained"
+extern "C" fn nw_path_is_constrained(path : Object) -> Bool = "objc2_nw_path_is_constrained"
 
 ///|
 ///    Checks if the path uses any network interfaces that are considered ultra-constrained.
@@ -6749,7 +6731,7 @@ pub extern "C" fn nw_path_is_constrained(path : Object) -> Bool = "objc2_nw_path
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_is_ultra_constrained(_:)
-pub fn nw_path_is_ultra_constrained(
+fn nw_path_is_ultra_constrained(
   path : Object,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -6778,7 +6760,7 @@ extern "C" fn objc2_guarded_nw_path_is_ultra_constrained(path : Object) -> Bool 
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_has_ipv4(_:)
 #borrow(path)
-pub extern "C" fn nw_path_has_ipv4(path : Object) -> Bool = "objc2_nw_path_has_ipv4"
+extern "C" fn nw_path_has_ipv4(path : Object) -> Bool = "objc2_nw_path_has_ipv4"
 
 ///|
 ///    Checks if the path uses a network interface that supports IPv6 connectivity.
@@ -6793,7 +6775,7 @@ pub extern "C" fn nw_path_has_ipv4(path : Object) -> Bool = "objc2_nw_path_has_i
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_has_ipv6(_:)
 #borrow(path)
-pub extern "C" fn nw_path_has_ipv6(path : Object) -> Bool = "objc2_nw_path_has_ipv6"
+extern "C" fn nw_path_has_ipv6(path : Object) -> Bool = "objc2_nw_path_has_ipv6"
 
 ///|
 ///    Checks if the path has a DNS server configuration set.
@@ -6808,7 +6790,7 @@ pub extern "C" fn nw_path_has_ipv6(path : Object) -> Bool = "objc2_nw_path_has_i
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_has_dns(_:)
 #borrow(path)
-pub extern "C" fn nw_path_has_dns(path : Object) -> Bool = "objc2_nw_path_has_dns"
+extern "C" fn nw_path_has_dns(path : Object) -> Bool = "objc2_nw_path_has_dns"
 
 ///|
 #borrow(path)
@@ -6829,7 +6811,7 @@ extern "C" fn objc2_ffi_nw_path_uses_interface_type(
 ///    false otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_uses_interface_type(_:_:)
-pub fn nw_path_uses_interface_type(
+fn nw_path_uses_interface_type(
   path : Object,
   interface_type : NwInterfaceType,
 ) -> Bool {
@@ -6859,7 +6841,7 @@ extern "C" fn objc2_ffi_nw_path_copy_effective_local_endpoint(
 ///    or NULL if the path does not have a fixed local endpoint.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_copy_effective_local_endpoint(_:)
-pub fn nw_path_copy_effective_local_endpoint(
+fn nw_path_copy_effective_local_endpoint(
   path : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -6887,7 +6869,7 @@ extern "C" fn objc2_ffi_nw_path_copy_effective_remote_endpoint(
 ///    or NULL if the path does not have a fixed remote endpoint.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_copy_effective_remote_endpoint(_:)
-pub fn nw_path_copy_effective_remote_endpoint(
+fn nw_path_copy_effective_remote_endpoint(
   path : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -6908,7 +6890,7 @@ pub fn nw_path_copy_effective_remote_endpoint(
 ///   enumerating.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_enumerate_gateways(_:_:)
-pub fn nw_path_enumerate_gateways(
+fn nw_path_enumerate_gateways(
   path : Object,
   enumerate_block : (Object) -> Bool,
 ) -> Unit {
@@ -6924,7 +6906,7 @@ pub fn nw_path_enumerate_gateways(
 /// Raw form of `nw_path_enumerate_gateways`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(path, enumerate_block)
-pub extern "C" fn nw_path_enumerate_gateways_raw(
+extern "C" fn nw_path_enumerate_gateways_raw(
   path : Object,
   enumerate_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_path_enumerate_gateways"
@@ -6947,7 +6929,7 @@ pub extern "C" fn nw_path_enumerate_gateways_raw(
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_get_link_quality(_:)
-pub fn nw_path_get_link_quality(
+fn nw_path_get_link_quality(
   path : Object,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -6981,7 +6963,7 @@ extern "C" fn objc2_ffi_nw_content_context_create(
 /// Returns: Returns a new context context object
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_create(_:)
-pub fn nw_content_context_create(
+fn nw_content_context_create(
   context_identifier : String,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -7001,7 +6983,7 @@ pub fn nw_content_context_create(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_get_identifier(_:)
 #borrow(context)
-pub extern "C" fn nw_content_context_get_identifier(context : Object) -> Bytes = "objc2_nw_content_context_get_identifier"
+extern "C" fn nw_content_context_get_identifier(context : Object) -> Bytes = "objc2_nw_content_context_get_identifier"
 
 ///|
 /// Check if this is the final context for a connection. When receiving,
@@ -7016,7 +6998,7 @@ pub extern "C" fn nw_content_context_get_identifier(context : Object) -> Bytes =
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_get_is_final(_:)
 #borrow(context)
-pub extern "C" fn nw_content_context_get_is_final(context : Object) -> Bool = "objc2_nw_content_context_get_is_final"
+extern "C" fn nw_content_context_get_is_final(context : Object) -> Bool = "objc2_nw_content_context_get_is_final"
 
 ///|
 /// Mark whether or not this context is the final context for a
@@ -7031,7 +7013,7 @@ pub extern "C" fn nw_content_context_get_is_final(context : Object) -> Bool = "o
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_set_is_final(_:_:)
 #borrow(context)
-pub extern "C" fn nw_content_context_set_is_final(
+extern "C" fn nw_content_context_set_is_final(
   context : Object,
   is_final : Bool,
 ) -> Unit = "objc2_nw_content_context_set_is_final"
@@ -7052,9 +7034,7 @@ extern "C" fn objc2_ffi_nw_content_context_get_expiration_milliseconds(
 /// Returns: Returns content expiration, or 0 if not set.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_get_expiration_milliseconds(_:)
-pub fn nw_content_context_get_expiration_milliseconds(
-  context : Object,
-) -> UInt64 {
+fn nw_content_context_get_expiration_milliseconds(context : Object) -> UInt64 {
   objc2_ffi_nw_content_context_get_expiration_milliseconds(context).reinterpret_as_uint64()
 }
 
@@ -7076,7 +7056,7 @@ extern "C" fn objc2_ffi_nw_content_context_set_expiration_milliseconds(
 /// - `expiration_milliseconds`: The number of milliseconds after which content will expire
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_set_expiration_milliseconds(_:_:)
-pub fn nw_content_context_set_expiration_milliseconds(
+fn nw_content_context_set_expiration_milliseconds(
   context : Object,
   expiration_milliseconds : UInt64,
 ) -> Unit {
@@ -7098,7 +7078,7 @@ pub fn nw_content_context_set_expiration_milliseconds(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_get_relative_priority(_:)
 #borrow(context)
-pub extern "C" fn nw_content_context_get_relative_priority(
+extern "C" fn nw_content_context_get_relative_priority(
   context : Object,
 ) -> Double = "objc2_nw_content_context_get_relative_priority"
 
@@ -7116,7 +7096,7 @@ pub extern "C" fn nw_content_context_get_relative_priority(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_set_relative_priority(_:_:)
 #borrow(context)
-pub extern "C" fn nw_content_context_set_relative_priority(
+extern "C" fn nw_content_context_set_relative_priority(
   context : Object,
   relative_priority : Double,
 ) -> Unit = "objc2_nw_content_context_set_relative_priority"
@@ -7140,7 +7120,7 @@ extern "C" fn objc2_ffi_nw_content_context_set_antecedent(
 ///   this content.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_set_antecedent(_:_:)
-pub fn nw_content_context_set_antecedent(
+fn nw_content_context_set_antecedent(
   context : Object,
   antecedent_context : Object?,
 ) -> Unit {
@@ -7166,7 +7146,7 @@ extern "C" fn objc2_ffi_nw_content_context_copy_antecedent(
 /// Returns: Returns a context object set as the antecedent, or NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_copy_antecedent(_:)
-pub fn nw_content_context_copy_antecedent(
+fn nw_content_context_copy_antecedent(
   context : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -7185,7 +7165,7 @@ pub fn nw_content_context_copy_antecedent(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_set_metadata_for_protocol(_:_:)
 #borrow(context, protocol_metadata)
-pub extern "C" fn nw_content_context_set_metadata_for_protocol(
+extern "C" fn nw_content_context_set_metadata_for_protocol(
   context : Object,
   protocol_metadata : Object,
 ) -> Unit = "objc2_nw_content_context_set_metadata_for_protocol"
@@ -7207,7 +7187,7 @@ extern "C" fn objc2_ffi_nw_content_context_copy_protocol_metadata(
 /// Returns: Returns the metadata registered for the protocol, or NULL if there is none
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_copy_protocol_metadata(_:_:)
-pub fn nw_content_context_copy_protocol_metadata(
+fn nw_content_context_copy_protocol_metadata(
   context : Object,
   protocol : Object,
 ) -> @Foundation.NSObject? {
@@ -7224,7 +7204,7 @@ pub fn nw_content_context_copy_protocol_metadata(
 /// - `foreach_block`: A block in which protocol definition and metadata will be sent
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_foreach_protocol_metadata(_:_:)
-pub fn nw_content_context_foreach_protocol_metadata(
+fn nw_content_context_foreach_protocol_metadata(
   context : Object,
   foreach_block : (Object, Object) -> Unit,
 ) -> Unit {
@@ -7240,7 +7220,7 @@ pub fn nw_content_context_foreach_protocol_metadata(
 /// Raw form of `nw_content_context_foreach_protocol_metadata`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(context, foreach_block)
-pub extern "C" fn nw_content_context_foreach_protocol_metadata_raw(
+extern "C" fn nw_content_context_foreach_protocol_metadata_raw(
   context : Object,
   foreach_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_content_context_foreach_protocol_metadata"
@@ -7270,7 +7250,7 @@ extern "C" fn objc2_ffi_nw_connection_create(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_create(_:_:)
-pub fn nw_connection_create(
+fn nw_connection_create(
   endpoint : Object,
   parameters : Object,
 ) -> @Foundation.NSObject {
@@ -7300,7 +7280,7 @@ extern "C" fn objc2_ffi_nw_connection_copy_endpoint(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_copy_endpoint(_:)
-pub fn nw_connection_copy_endpoint(connection : Object) -> @Foundation.NSObject {
+fn nw_connection_copy_endpoint(connection : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_connection_copy_endpoint(connection),
@@ -7327,9 +7307,7 @@ extern "C" fn objc2_ffi_nw_connection_copy_parameters(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_copy_parameters(_:)
-pub fn nw_connection_copy_parameters(
-  connection : Object,
-) -> @Foundation.NSObject {
+fn nw_connection_copy_parameters(connection : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_connection_copy_parameters(connection),
@@ -7352,7 +7330,7 @@ pub fn nw_connection_copy_parameters(
 ///   Pass NULL to remove the state changed handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_set_state_changed_handler(_:_:)
-pub fn nw_connection_set_state_changed_handler(
+fn nw_connection_set_state_changed_handler(
   connection : Object,
   handler : (NwConnectionState, Object?) -> Unit,
 ) -> Unit {
@@ -7371,7 +7349,7 @@ pub fn nw_connection_set_state_changed_handler(
 /// Raw form of `nw_connection_set_state_changed_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(connection, handler)
-pub extern "C" fn nw_connection_set_state_changed_handler_raw(
+extern "C" fn nw_connection_set_state_changed_handler_raw(
   connection : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_connection_set_state_changed_handler"
@@ -7391,7 +7369,7 @@ pub extern "C" fn nw_connection_set_state_changed_handler_raw(
 ///   Pass NULL to remove the event handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_set_viability_changed_handler(_:_:)
-pub fn nw_connection_set_viability_changed_handler(
+fn nw_connection_set_viability_changed_handler(
   connection : Object,
   handler : (Bool) -> Unit,
 ) -> Unit {
@@ -7405,7 +7383,7 @@ pub fn nw_connection_set_viability_changed_handler(
 /// Raw form of `nw_connection_set_viability_changed_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(connection, handler)
-pub extern "C" fn nw_connection_set_viability_changed_handler_raw(
+extern "C" fn nw_connection_set_viability_changed_handler_raw(
   connection : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_connection_set_viability_changed_handler"
@@ -7425,7 +7403,7 @@ pub extern "C" fn nw_connection_set_viability_changed_handler_raw(
 ///   Pass NULL to remove the event handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_set_better_path_available_handler(_:_:)
-pub fn nw_connection_set_better_path_available_handler(
+fn nw_connection_set_better_path_available_handler(
   connection : Object,
   handler : (Bool) -> Unit,
 ) -> Unit {
@@ -7439,7 +7417,7 @@ pub fn nw_connection_set_better_path_available_handler(
 /// Raw form of `nw_connection_set_better_path_available_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(connection, handler)
-pub extern "C" fn nw_connection_set_better_path_available_handler_raw(
+extern "C" fn nw_connection_set_better_path_available_handler_raw(
   connection : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_connection_set_better_path_available_handler"
@@ -7456,7 +7434,7 @@ pub extern "C" fn nw_connection_set_better_path_available_handler_raw(
 ///   Pass NULL to remove the event handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_set_path_changed_handler(_:_:)
-pub fn nw_connection_set_path_changed_handler(
+fn nw_connection_set_path_changed_handler(
   connection : Object,
   handler : (Object) -> Unit,
 ) -> Unit {
@@ -7470,7 +7448,7 @@ pub fn nw_connection_set_path_changed_handler(
 /// Raw form of `nw_connection_set_path_changed_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(connection, handler)
-pub extern "C" fn nw_connection_set_path_changed_handler_raw(
+extern "C" fn nw_connection_set_path_changed_handler_raw(
   connection : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_connection_set_path_changed_handler"
@@ -7494,7 +7472,7 @@ extern "C" fn objc2_ffi_nw_connection_set_queue(
 ///   The client's dispatch queue.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_set_queue(_:_:)
-pub fn nw_connection_set_queue(
+fn nw_connection_set_queue(
   connection : Object,
   queue : @Dispatch.DispatchQueue,
 ) -> Unit {
@@ -7514,7 +7492,7 @@ pub fn nw_connection_set_queue(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_start(_:)
 #borrow(connection)
-pub extern "C" fn nw_connection_start(connection : Object) -> Unit = "objc2_nw_connection_start"
+extern "C" fn nw_connection_start(connection : Object) -> Unit = "objc2_nw_connection_start"
 
 ///|
 ///    Connections in the waiting state will normally re-attempt
@@ -7530,7 +7508,7 @@ pub extern "C" fn nw_connection_start(connection : Object) -> Unit = "objc2_nw_c
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_restart(_:)
 #borrow(connection)
-pub extern "C" fn nw_connection_restart(connection : Object) -> Unit = "objc2_nw_connection_restart"
+extern "C" fn nw_connection_restart(connection : Object) -> Unit = "objc2_nw_connection_restart"
 
 ///|
 ///    Cancel the connection. This will close the connection, and negotiate over the network
@@ -7549,7 +7527,7 @@ pub extern "C" fn nw_connection_restart(connection : Object) -> Unit = "objc2_nw
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_cancel(_:)
 #borrow(connection)
-pub extern "C" fn nw_connection_cancel(connection : Object) -> Unit = "objc2_nw_connection_cancel"
+extern "C" fn nw_connection_cancel(connection : Object) -> Unit = "objc2_nw_connection_cancel"
 
 ///|
 ///    A variant of nw_connection_cancel() that indicates that the protocol stack should
@@ -7563,7 +7541,7 @@ pub extern "C" fn nw_connection_cancel(connection : Object) -> Unit = "objc2_nw_
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_force_cancel(_:)
 #borrow(connection)
-pub extern "C" fn nw_connection_force_cancel(connection : Object) -> Unit = "objc2_nw_connection_force_cancel"
+extern "C" fn nw_connection_force_cancel(connection : Object) -> Unit = "objc2_nw_connection_force_cancel"
 
 ///|
 ///    Cancel the currently connected endpoint, causing the connection
@@ -7579,7 +7557,7 @@ pub extern "C" fn nw_connection_force_cancel(connection : Object) -> Unit = "obj
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_cancel_current_endpoint(_:)
 #borrow(connection)
-pub extern "C" fn nw_connection_cancel_current_endpoint(
+extern "C" fn nw_connection_cancel_current_endpoint(
   connection : Object,
 ) -> Unit = "objc2_nw_connection_cancel_current_endpoint"
 
@@ -7610,7 +7588,7 @@ pub extern "C" fn nw_connection_cancel_current_endpoint(
 ///   A callback to be called when content has been received.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_receive(_:_:_:_:)
-pub fn nw_connection_receive(
+fn nw_connection_receive(
   connection : Object,
   minimum_incomplete_length : UInt32,
   maximum_length : UInt32,
@@ -7643,7 +7621,7 @@ extern "C" fn objc2_ffi_nw_connection_receive(
 ///|
 /// Raw form of `nw_connection_receive`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_connection_receive_raw(
+fn nw_connection_receive_raw(
   connection : Object,
   minimum_incomplete_length : UInt32,
   maximum_length : UInt32,
@@ -7672,7 +7650,7 @@ pub fn nw_connection_receive_raw(
 ///   has occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_receive_message(_:_:)
-pub fn nw_connection_receive_message(
+fn nw_connection_receive_message(
   connection : Object,
   completion : (@Dispatch.DispatchData?, Object?, Bool, Object?) -> Unit,
 ) -> Unit {
@@ -7693,7 +7671,7 @@ pub fn nw_connection_receive_message(
 /// Raw form of `nw_connection_receive_message`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(connection, completion)
-pub extern "C" fn nw_connection_receive_message_raw(
+extern "C" fn nw_connection_receive_message_raw(
   connection : Object,
   completion : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_connection_receive_message"
@@ -7742,7 +7720,7 @@ pub extern "C" fn nw_connection_receive_message_raw(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_send(_:_:_:_:_:)
-pub fn nw_connection_send(
+fn nw_connection_send(
   connection : Object,
   content : @Dispatch.DispatchData?,
   context : Object,
@@ -7771,7 +7749,7 @@ extern "C" fn objc2_ffi_nw_connection_send(
 ///|
 /// Raw form of `nw_connection_send`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_connection_send_raw(
+fn nw_connection_send_raw(
   connection : Object,
   content : @Dispatch.DispatchData?,
   context : Object,
@@ -7803,10 +7781,7 @@ pub fn nw_connection_send_raw(
 ///   batch these operations when the block returns.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_batch(_:_:)
-pub fn nw_connection_batch(
-  connection : Object,
-  batch_block : () -> Unit,
-) -> Unit {
+fn nw_connection_batch(connection : Object, batch_block : () -> Unit) -> Unit {
   nw_connection_batch_raw(
     connection,
     @Objc2Runtime.block_void(batch_block).unwrap(),
@@ -7817,7 +7792,7 @@ pub fn nw_connection_batch(
 /// Raw form of `nw_connection_batch`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(connection, batch_block)
-pub extern "C" fn nw_connection_batch_raw(
+extern "C" fn nw_connection_batch_raw(
   connection : Object,
   batch_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_connection_batch"
@@ -7835,7 +7810,7 @@ pub extern "C" fn nw_connection_batch_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_copy_description(_:)
 #borrow(connection)
-pub extern "C" fn nw_connection_copy_description(connection : Object) -> Bytes = "objc2_nw_connection_copy_description"
+extern "C" fn nw_connection_copy_description(connection : Object) -> Bytes = "objc2_nw_connection_copy_description"
 
 ///|
 #borrow(connection)
@@ -7856,7 +7831,7 @@ extern "C" fn objc2_ffi_nw_connection_copy_current_path(
 ///    has not been started or has been cancelled.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_copy_current_path(_:)
-pub fn nw_connection_copy_current_path(
+fn nw_connection_copy_current_path(
   connection : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -7890,7 +7865,7 @@ extern "C" fn objc2_ffi_nw_connection_copy_protocol_metadata(
 ///    has not been established yet or is cancelled.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_copy_protocol_metadata(_:_:)
-pub fn nw_connection_copy_protocol_metadata(
+fn nw_connection_copy_protocol_metadata(
   connection : Object,
   definition : Object,
 ) -> @Foundation.NSObject? {
@@ -7919,7 +7894,7 @@ extern "C" fn objc2_ffi_nw_connection_get_maximum_datagram_size(
 ///    overhead of the protocols being used.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_get_maximum_datagram_size(_:)
-pub fn nw_connection_get_maximum_datagram_size(connection : Object) -> UInt32 {
+fn nw_connection_get_maximum_datagram_size(connection : Object) -> UInt32 {
   objc2_ffi_nw_connection_get_maximum_datagram_size(connection).reinterpret_as_uint()
 }
 
@@ -7944,7 +7919,7 @@ extern "C" fn objc2_ffi_nw_group_descriptor_create_multiplex(
 ///    endpoint is not valid.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_group_descriptor_create_multiplex(_:)
-pub fn nw_group_descriptor_create_multiplex(
+fn nw_group_descriptor_create_multiplex(
   remote_endpoint : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -7975,7 +7950,7 @@ extern "C" fn objc2_ffi_nw_group_descriptor_create_multicast(
 ///    group.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_group_descriptor_create_multicast(_:)
-pub fn nw_group_descriptor_create_multicast(
+fn nw_group_descriptor_create_multicast(
   multicast_group : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -8001,7 +7976,7 @@ pub fn nw_group_descriptor_create_multicast(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_group_descriptor_add_endpoint(_:_:)
 #borrow(descriptor, endpoint)
-pub extern "C" fn nw_group_descriptor_add_endpoint(
+extern "C" fn nw_group_descriptor_add_endpoint(
   descriptor : Object,
   endpoint : Object,
 ) -> Bool = "objc2_nw_group_descriptor_add_endpoint"
@@ -8019,7 +7994,7 @@ pub extern "C" fn nw_group_descriptor_add_endpoint(
 ///   enumerating.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_group_descriptor_enumerate_endpoints(_:_:)
-pub fn nw_group_descriptor_enumerate_endpoints(
+fn nw_group_descriptor_enumerate_endpoints(
   descriptor : Object,
   enumerate_block : (Object) -> Bool,
 ) -> Unit {
@@ -8035,7 +8010,7 @@ pub fn nw_group_descriptor_enumerate_endpoints(
 /// Raw form of `nw_group_descriptor_enumerate_endpoints`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(descriptor, enumerate_block)
-pub extern "C" fn nw_group_descriptor_enumerate_endpoints_raw(
+extern "C" fn nw_group_descriptor_enumerate_endpoints_raw(
   descriptor : Object,
   enumerate_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_group_descriptor_enumerate_endpoints"
@@ -8052,7 +8027,7 @@ pub extern "C" fn nw_group_descriptor_enumerate_endpoints_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_multicast_group_descriptor_set_specific_source(_:_:)
 #borrow(multicast_descriptor, source)
-pub extern "C" fn nw_multicast_group_descriptor_set_specific_source(
+extern "C" fn nw_multicast_group_descriptor_set_specific_source(
   multicast_descriptor : Object,
   source : Object,
 ) -> Unit = "objc2_nw_multicast_group_descriptor_set_specific_source"
@@ -8069,7 +8044,7 @@ pub extern "C" fn nw_multicast_group_descriptor_set_specific_source(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_multicast_group_descriptor_set_disable_unicast_traffic(_:_:)
 #borrow(multicast_descriptor)
-pub extern "C" fn nw_multicast_group_descriptor_set_disable_unicast_traffic(
+extern "C" fn nw_multicast_group_descriptor_set_disable_unicast_traffic(
   multicast_descriptor : Object,
   disable_unicast_traffic : Bool,
 ) -> Unit = "objc2_nw_multicast_group_descriptor_set_disable_unicast_traffic"
@@ -8085,7 +8060,7 @@ pub extern "C" fn nw_multicast_group_descriptor_set_disable_unicast_traffic(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_multicast_group_descriptor_get_disable_unicast_traffic(_:)
 #borrow(multicast_descriptor)
-pub extern "C" fn nw_multicast_group_descriptor_get_disable_unicast_traffic(
+extern "C" fn nw_multicast_group_descriptor_get_disable_unicast_traffic(
   multicast_descriptor : Object,
 ) -> Bool = "objc2_nw_multicast_group_descriptor_get_disable_unicast_traffic"
 
@@ -8117,7 +8092,7 @@ extern "C" fn objc2_ffi_nw_connection_group_create(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_create(_:_:)
-pub fn nw_connection_group_create(
+fn nw_connection_group_create(
   group_descriptor : Object,
   parameters : Object,
 ) -> @Foundation.NSObject {
@@ -8146,9 +8121,7 @@ extern "C" fn objc2_ffi_nw_connection_group_copy_descriptor(
 ///    Returns the descriptor with which the connection group was created.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_copy_descriptor(_:)
-pub fn nw_connection_group_copy_descriptor(
-  group : Object,
-) -> @Foundation.NSObject {
+fn nw_connection_group_copy_descriptor(group : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_connection_group_copy_descriptor(group),
@@ -8174,9 +8147,7 @@ extern "C" fn objc2_ffi_nw_connection_group_copy_parameters(
 ///    Returns an nw_parameters_t object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_copy_parameters(_:)
-pub fn nw_connection_group_copy_parameters(
-  group : Object,
-) -> @Foundation.NSObject {
+fn nw_connection_group_copy_parameters(group : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_connection_group_copy_parameters(group),
@@ -8204,7 +8175,7 @@ extern "C" fn objc2_ffi_nw_connection_group_set_queue(
 ///   The client's callback queue.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_set_queue(_:_:)
-pub fn nw_connection_group_set_queue(
+fn nw_connection_group_set_queue(
   group : Object,
   queue : @Dispatch.DispatchQueue,
 ) -> Unit {
@@ -8225,7 +8196,7 @@ pub fn nw_connection_group_set_queue(
 ///   Pass NULL to remove the event handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_set_state_changed_handler(_:_:)
-pub fn nw_connection_group_set_state_changed_handler(
+fn nw_connection_group_set_state_changed_handler(
   group : Object,
   state_changed_handler : (NwConnectionGroupState, Object?) -> Unit,
 ) -> Unit {
@@ -8246,7 +8217,7 @@ pub fn nw_connection_group_set_state_changed_handler(
 /// Raw form of `nw_connection_group_set_state_changed_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(group, state_changed_handler)
-pub extern "C" fn nw_connection_group_set_state_changed_handler_raw(
+extern "C" fn nw_connection_group_set_state_changed_handler_raw(
   group : Object,
   state_changed_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_connection_group_set_state_changed_handler"
@@ -8276,7 +8247,7 @@ pub extern "C" fn nw_connection_group_set_state_changed_handler_raw(
 ///   Pass NULL to remove the handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_set_receive_handler(_:_:_:_:)
-pub fn nw_connection_group_set_receive_handler(
+fn nw_connection_group_set_receive_handler(
   group : Object,
   maximum_message_size : UInt32,
   reject_oversized_messages : Bool,
@@ -8308,7 +8279,7 @@ extern "C" fn objc2_ffi_nw_connection_group_set_receive_handler(
 ///|
 /// Raw form of `nw_connection_group_set_receive_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_connection_group_set_receive_handler_raw(
+fn nw_connection_group_set_receive_handler_raw(
   group : Object,
   maximum_message_size : UInt32,
   reject_oversized_messages : Bool,
@@ -8333,7 +8304,7 @@ pub fn nw_connection_group_set_receive_handler_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_start(_:)
 #borrow(group)
-pub extern "C" fn nw_connection_group_start(group : Object) -> Unit = "objc2_nw_connection_group_start"
+extern "C" fn nw_connection_group_start(group : Object) -> Unit = "objc2_nw_connection_group_start"
 
 ///|
 ///    Cancels the connection group. The process of cancellation will be completed
@@ -8348,7 +8319,7 @@ pub extern "C" fn nw_connection_group_start(group : Object) -> Unit = "objc2_nw_
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_cancel(_:)
 #borrow(group)
-pub extern "C" fn nw_connection_group_cancel(group : Object) -> Unit = "objc2_nw_connection_group_cancel"
+extern "C" fn nw_connection_group_cancel(group : Object) -> Unit = "objc2_nw_connection_group_cancel"
 
 ///|
 #borrow(group, context)
@@ -8372,7 +8343,7 @@ extern "C" fn objc2_ffi_nw_connection_group_copy_remote_endpoint_for_message(
 ///    inbound message received from this connection group.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_copy_remote_endpoint_for_message(_:_:)
-pub fn nw_connection_group_copy_remote_endpoint_for_message(
+fn nw_connection_group_copy_remote_endpoint_for_message(
   group : Object,
   context : Object,
 ) -> @Foundation.NSObject? {
@@ -8405,7 +8376,7 @@ extern "C" fn objc2_ffi_nw_connection_group_copy_local_endpoint_for_message(
 ///    inbound message received from this connection group.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_copy_local_endpoint_for_message(_:_:)
-pub fn nw_connection_group_copy_local_endpoint_for_message(
+fn nw_connection_group_copy_local_endpoint_for_message(
   group : Object,
   context : Object,
 ) -> @Foundation.NSObject? {
@@ -8438,7 +8409,7 @@ extern "C" fn objc2_ffi_nw_connection_group_copy_path_for_message(
 ///    is not a valid inbound message received from this connection group.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_copy_path_for_message(_:_:)
-pub fn nw_connection_group_copy_path_for_message(
+fn nw_connection_group_copy_path_for_message(
   group : Object,
   context : Object,
 ) -> @Foundation.NSObject? {
@@ -8469,7 +8440,7 @@ extern "C" fn objc2_ffi_nw_connection_group_copy_protocol_metadata_for_message(
 ///    Returns a retained protocol metadata object, or NULL if not found.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_copy_protocol_metadata_for_message(_:_:_:)
-pub fn nw_connection_group_copy_protocol_metadata_for_message(
+fn nw_connection_group_copy_protocol_metadata_for_message(
   group : Object,
   context : Object,
   definition : Object,
@@ -8513,7 +8484,7 @@ extern "C" fn objc2_ffi_nw_connection_group_extract_connection_for_message(
 ///    this connection group.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_extract_connection_for_message(_:_:)
-pub fn nw_connection_group_extract_connection_for_message(
+fn nw_connection_group_extract_connection_for_message(
   group : Object,
   context : Object,
 ) -> @Foundation.NSObject? {
@@ -8558,7 +8529,7 @@ extern "C" fn objc2_ffi_nw_connection_group_reply(
 ///   context represents a metadata only message that contains no body data.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_reply(_:_:_:_:)
-pub fn nw_connection_group_reply(
+fn nw_connection_group_reply(
   group : Object,
   inbound_message : Object,
   outbound_message : Object,
@@ -8604,7 +8575,7 @@ extern "C" fn objc2_ffi_nw_connection_group_extract_connection(
 ///      Returns the connection from the connection group.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_extract_connection(_:_:_:)
-pub fn nw_connection_group_extract_connection(
+fn nw_connection_group_extract_connection(
   group : Object,
   endpoint : Object?,
   protocol_options : Object?,
@@ -8637,7 +8608,7 @@ pub fn nw_connection_group_extract_connection(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_reinsert_extracted_connection(_:_:)
 #borrow(group, connection)
-pub extern "C" fn nw_connection_group_reinsert_extracted_connection(
+extern "C" fn nw_connection_group_reinsert_extracted_connection(
   group : Object,
   connection : Object,
 ) -> Bool = "objc2_nw_connection_group_reinsert_extracted_connection"
@@ -8684,7 +8655,7 @@ pub extern "C" fn nw_connection_group_reinsert_extracted_connection(
 ///   enqueued to be sent.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_send_message(_:_:_:_:_:)
-pub fn nw_connection_group_send_message(
+fn nw_connection_group_send_message(
   group : Object,
   content : @Dispatch.DispatchData?,
   endpoint : Object?,
@@ -8713,7 +8684,7 @@ extern "C" fn objc2_ffi_nw_connection_group_send_message(
 ///|
 /// Raw form of `nw_connection_group_send_message`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_connection_group_send_message_raw(
+fn nw_connection_group_send_message_raw(
   group : Object,
   content : @Dispatch.DispatchData?,
   endpoint : Object?,
@@ -8743,7 +8714,7 @@ pub fn nw_connection_group_send_message_raw(
 ///   Pass NULL to remove the handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_set_new_connection_handler(_:_:)
-pub fn nw_connection_group_set_new_connection_handler(
+fn nw_connection_group_set_new_connection_handler(
   group : Object,
   new_connection_handler : (Object) -> Unit,
 ) -> Unit {
@@ -8759,7 +8730,7 @@ pub fn nw_connection_group_set_new_connection_handler(
 /// Raw form of `nw_connection_group_set_new_connection_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(group, new_connection_handler)
-pub extern "C" fn nw_connection_group_set_new_connection_handler_raw(
+extern "C" fn nw_connection_group_set_new_connection_handler_raw(
   group : Object,
   new_connection_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_connection_group_set_new_connection_handler"
@@ -8786,7 +8757,7 @@ extern "C" fn objc2_ffi_nw_connection_group_copy_protocol_metadata(
 ///    group has not been established yet or is cancelled.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_copy_protocol_metadata(_:_:)
-pub fn nw_connection_group_copy_protocol_metadata(
+fn nw_connection_group_copy_protocol_metadata(
   group : Object,
   definition : Object,
 ) -> @Foundation.NSObject? {
@@ -8813,7 +8784,7 @@ pub fn nw_connection_group_copy_protocol_metadata(
 ///   connection not ready.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_access_establishment_report(_:_:_:)
-pub fn nw_connection_access_establishment_report(
+fn nw_connection_access_establishment_report(
   connection : Object,
   queue : @Dispatch.DispatchQueue,
   access_block : (Object?) -> Unit,
@@ -8836,7 +8807,7 @@ extern "C" fn objc2_ffi_nw_connection_access_establishment_report(
 ///|
 /// Raw form of `nw_connection_access_establishment_report`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_connection_access_establishment_report_raw(
+fn nw_connection_access_establishment_report_raw(
   connection : Object,
   queue : @Dispatch.DispatchQueue,
   access_block : @Objc2Runtime.Block,
@@ -8868,9 +8839,7 @@ extern "C" fn objc2_ffi_nw_establishment_report_get_duration_milliseconds(
 ///    Returns the number of milliseconds the connection took to establish.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_get_duration_milliseconds(_:)
-pub fn nw_establishment_report_get_duration_milliseconds(
-  report : Object,
-) -> UInt64 {
+fn nw_establishment_report_get_duration_milliseconds(report : Object) -> UInt64 {
   objc2_ffi_nw_establishment_report_get_duration_milliseconds(report).reinterpret_as_uint64()
 }
 
@@ -8895,7 +8864,7 @@ extern "C" fn objc2_ffi_nw_establishment_report_get_attempt_started_after_millis
 ///    of the successful connection attempt.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_get_attempt_started_after_milliseconds(_:)
-pub fn nw_establishment_report_get_attempt_started_after_milliseconds(
+fn nw_establishment_report_get_attempt_started_after_milliseconds(
   report : Object,
 ) -> UInt64 {
   objc2_ffi_nw_establishment_report_get_attempt_started_after_milliseconds(
@@ -8923,7 +8892,7 @@ extern "C" fn objc2_ffi_nw_establishment_report_get_previous_attempt_count(
 ///    Returns the number of connection attempts made before the successful attempt.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_get_previous_attempt_count(_:)
-pub fn nw_establishment_report_get_previous_attempt_count(
+fn nw_establishment_report_get_previous_attempt_count(
   report : Object,
 ) -> UInt32 {
   objc2_ffi_nw_establishment_report_get_previous_attempt_count(report).reinterpret_as_uint()
@@ -8941,9 +8910,7 @@ pub fn nw_establishment_report_get_previous_attempt_count(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_get_used_proxy(_:)
 #borrow(report)
-pub extern "C" fn nw_establishment_report_get_used_proxy(
-  report : Object,
-) -> Bool = "objc2_nw_establishment_report_get_used_proxy"
+extern "C" fn nw_establishment_report_get_used_proxy(report : Object) -> Bool = "objc2_nw_establishment_report_get_used_proxy"
 
 ///|
 ///    Check if a proxy configuration applied to the connection,
@@ -8960,7 +8927,7 @@ pub extern "C" fn nw_establishment_report_get_used_proxy(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_get_proxy_configured(_:)
 #borrow(report)
-pub extern "C" fn nw_establishment_report_get_proxy_configured(
+extern "C" fn nw_establishment_report_get_proxy_configured(
   report : Object,
 ) -> Bool = "objc2_nw_establishment_report_get_proxy_configured"
 
@@ -8984,7 +8951,7 @@ extern "C" fn objc2_ffi_nw_establishment_report_copy_proxy_endpoint(
 ///    These objects support ARC.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_copy_proxy_endpoint(_:)
-pub fn nw_establishment_report_copy_proxy_endpoint(
+fn nw_establishment_report_copy_proxy_endpoint(
   report : Object,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
@@ -9009,7 +8976,7 @@ extern "C" fn objc2_ffi_nw_resolution_report_get_source(
 ///    The source of the resolution (query or cache).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolution_report_get_source(_:)
-pub fn nw_resolution_report_get_source(
+fn nw_resolution_report_get_source(
   resolution_report : Object,
 ) -> NwReportResolutionSource {
   (
@@ -9035,9 +9002,7 @@ extern "C" fn objc2_ffi_nw_resolution_report_get_milliseconds(
 ///    The number of milliseconds spent on this resolution step.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolution_report_get_milliseconds(_:)
-pub fn nw_resolution_report_get_milliseconds(
-  resolution_report : Object,
-) -> UInt64 {
+fn nw_resolution_report_get_milliseconds(resolution_report : Object) -> UInt64 {
   objc2_ffi_nw_resolution_report_get_milliseconds(resolution_report).reinterpret_as_uint64()
 }
 
@@ -9058,7 +9023,7 @@ extern "C" fn objc2_ffi_nw_resolution_report_get_endpoint_count(
 ///    The number of resolved endpoints discovered by the resolution step.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolution_report_get_endpoint_count(_:)
-pub fn nw_resolution_report_get_endpoint_count(
+fn nw_resolution_report_get_endpoint_count(
   resolution_report : Object,
 ) -> UInt32 {
   objc2_ffi_nw_resolution_report_get_endpoint_count(resolution_report).reinterpret_as_uint()
@@ -9081,7 +9046,7 @@ extern "C" fn objc2_ffi_nw_resolution_report_copy_successful_endpoint(
 ///    The resolved endpoint that led to a successful connection.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolution_report_copy_successful_endpoint(_:)
-pub fn nw_resolution_report_copy_successful_endpoint(
+fn nw_resolution_report_copy_successful_endpoint(
   resolution_report : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -9109,7 +9074,7 @@ extern "C" fn objc2_ffi_nw_resolution_report_copy_preferred_endpoint(
 ///    The first resolved endpoint attempted.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolution_report_copy_preferred_endpoint(_:)
-pub fn nw_resolution_report_copy_preferred_endpoint(
+fn nw_resolution_report_copy_preferred_endpoint(
   resolution_report : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -9137,7 +9102,7 @@ extern "C" fn objc2_ffi_nw_resolution_report_get_protocol(
 ///    The protocol used for endpoint resolution.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolution_report_get_protocol(_:)
-pub fn nw_resolution_report_get_protocol(
+fn nw_resolution_report_get_protocol(
   resolution_report : Object,
 ) -> NwReportResolutionProtocol {
   (
@@ -9170,7 +9135,7 @@ pub fn nw_resolution_report_get_protocol(
 ///    Returning false indicates that the enumeration should stop.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_enumerate_resolutions(_:_:)
-pub fn nw_establishment_report_enumerate_resolutions(
+fn nw_establishment_report_enumerate_resolutions(
   report : Object,
   enumerate_block : (NwReportResolutionSource, UInt64, UInt32, Object, Object) -> Bool,
 ) -> Unit {
@@ -9200,7 +9165,7 @@ pub fn nw_establishment_report_enumerate_resolutions(
 /// Raw form of `nw_establishment_report_enumerate_resolutions`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(report, enumerate_block)
-pub extern "C" fn nw_establishment_report_enumerate_resolutions_raw(
+extern "C" fn nw_establishment_report_enumerate_resolutions_raw(
   report : Object,
   enumerate_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_establishment_report_enumerate_resolutions"
@@ -9225,7 +9190,7 @@ pub extern "C" fn nw_establishment_report_enumerate_resolutions_raw(
 ///    Returning false indicates that the enumeration should stop.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_enumerate_resolution_reports(_:_:)
-pub fn nw_establishment_report_enumerate_resolution_reports(
+fn nw_establishment_report_enumerate_resolution_reports(
   report : Object,
   enumerate_block : (Object) -> Bool,
 ) -> Unit {
@@ -9241,7 +9206,7 @@ pub fn nw_establishment_report_enumerate_resolution_reports(
 /// Raw form of `nw_establishment_report_enumerate_resolution_reports`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(report, enumerate_block)
-pub extern "C" fn nw_establishment_report_enumerate_resolution_reports_raw(
+extern "C" fn nw_establishment_report_enumerate_resolution_reports_raw(
   report : Object,
   enumerate_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_establishment_report_enumerate_resolution_reports"
@@ -9267,7 +9232,7 @@ pub extern "C" fn nw_establishment_report_enumerate_resolution_reports_raw(
 ///    Returning false indicates that the enumeration should stop.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_enumerate_protocols(_:_:)
-pub fn nw_establishment_report_enumerate_protocols(
+fn nw_establishment_report_enumerate_protocols(
   report : Object,
   enumerate_block : (Object, UInt64, UInt64) -> Bool,
 ) -> Unit {
@@ -9287,7 +9252,7 @@ pub fn nw_establishment_report_enumerate_protocols(
 /// Raw form of `nw_establishment_report_enumerate_protocols`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(report, enumerate_block)
-pub extern "C" fn nw_establishment_report_enumerate_protocols_raw(
+extern "C" fn nw_establishment_report_enumerate_protocols_raw(
   report : Object,
   enumerate_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_establishment_report_enumerate_protocols"
@@ -9318,7 +9283,7 @@ extern "C" fn objc2_ffi_nw_connection_create_new_data_transfer_report(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_create_new_data_transfer_report(_:)
-pub fn nw_connection_create_new_data_transfer_report(
+fn nw_connection_create_new_data_transfer_report(
   connection : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -9347,7 +9312,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_state(
 ///    Returns the current state of the data transfer report.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_state(_:)
-pub fn nw_data_transfer_report_get_state(
+fn nw_data_transfer_report_get_state(
   report : Object,
 ) -> NwDataTransferReportState {
   (
@@ -9376,7 +9341,7 @@ pub fn nw_data_transfer_report_get_state(
 ///   A block to invoke once the report has been collected.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_collect(_:_:_:)
-pub fn nw_data_transfer_report_collect(
+fn nw_data_transfer_report_collect(
   report : Object,
   queue : @Dispatch.DispatchQueue,
   collect_block : (Object) -> Unit,
@@ -9399,7 +9364,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_collect(
 ///|
 /// Raw form of `nw_data_transfer_report_collect`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_data_transfer_report_collect_raw(
+fn nw_data_transfer_report_collect_raw(
   report : Object,
   queue : @Dispatch.DispatchQueue,
   collect_block : @Objc2Runtime.Block,
@@ -9436,9 +9401,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_duration_milliseconds(
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_duration_milliseconds(_:)
-pub fn nw_data_transfer_report_get_duration_milliseconds(
-  report : Object,
-) -> UInt64 {
+fn nw_data_transfer_report_get_duration_milliseconds(report : Object) -> UInt64 {
   objc2_ffi_nw_data_transfer_report_get_duration_milliseconds(report).reinterpret_as_uint64()
 }
 
@@ -9464,7 +9427,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_path_count(
 ///    functions. Returns 0 if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_path_count(_:)
-pub fn nw_data_transfer_report_get_path_count(report : Object) -> UInt32 {
+fn nw_data_transfer_report_get_path_count(report : Object) -> UInt32 {
   objc2_ffi_nw_data_transfer_report_get_path_count(report).reinterpret_as_uint()
 }
 
@@ -9493,7 +9456,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_received_ip_packet_count(
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_received_ip_packet_count(_:_:)
-pub fn nw_data_transfer_report_get_received_ip_packet_count(
+fn nw_data_transfer_report_get_received_ip_packet_count(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9528,7 +9491,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_sent_ip_packet_count(
 ///    in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_sent_ip_packet_count(_:_:)
-pub fn nw_data_transfer_report_get_sent_ip_packet_count(
+fn nw_data_transfer_report_get_sent_ip_packet_count(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9563,7 +9526,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_received_transport_byte_coun
 ///    report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_received_transport_byte_count(_:_:)
-pub fn nw_data_transfer_report_get_received_transport_byte_count(
+fn nw_data_transfer_report_get_received_transport_byte_count(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9598,7 +9561,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_received_transport_duplicate
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_received_transport_duplicate_byte_count(_:_:)
-pub fn nw_data_transfer_report_get_received_transport_duplicate_byte_count(
+fn nw_data_transfer_report_get_received_transport_duplicate_byte_count(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9633,7 +9596,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_received_transport_out_of_or
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_received_transport_out_of_order_byte_count(_:_:)
-pub fn nw_data_transfer_report_get_received_transport_out_of_order_byte_count(
+fn nw_data_transfer_report_get_received_transport_out_of_order_byte_count(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9668,7 +9631,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_sent_transport_byte_count(
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_sent_transport_byte_count(_:_:)
-pub fn nw_data_transfer_report_get_sent_transport_byte_count(
+fn nw_data_transfer_report_get_sent_transport_byte_count(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9703,7 +9666,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_sent_transport_retransmitted
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_sent_transport_retransmitted_byte_count(_:_:)
-pub fn nw_data_transfer_report_get_sent_transport_retransmitted_byte_count(
+fn nw_data_transfer_report_get_sent_transport_retransmitted_byte_count(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9739,7 +9702,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_transport_smoothed_rtt_milli
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds(_:_:)
-pub fn nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds(
+fn nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9775,7 +9738,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_transport_minimum_rtt_millis
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_transport_minimum_rtt_milliseconds(_:_:)
-pub fn nw_data_transfer_report_get_transport_minimum_rtt_milliseconds(
+fn nw_data_transfer_report_get_transport_minimum_rtt_milliseconds(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9811,7 +9774,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_transport_rtt_variance(
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_transport_rtt_variance(_:_:)
-pub fn nw_data_transfer_report_get_transport_rtt_variance(
+fn nw_data_transfer_report_get_transport_rtt_variance(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9846,7 +9809,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_received_application_byte_co
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_received_application_byte_count(_:_:)
-pub fn nw_data_transfer_report_get_received_application_byte_count(
+fn nw_data_transfer_report_get_received_application_byte_count(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9881,7 +9844,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_sent_application_byte_count(
 ///    if the report is not in the "collected" state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_sent_application_byte_count(_:_:)
-pub fn nw_data_transfer_report_get_sent_application_byte_count(
+fn nw_data_transfer_report_get_sent_application_byte_count(
   report : Object,
   path_index : UInt32,
 ) -> UInt64 {
@@ -9918,7 +9881,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_copy_path_interface(
 ///    Returns NULL on failure. Fails if the report is not yet collected.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_copy_path_interface(_:_:)
-pub fn nw_data_transfer_report_copy_path_interface(
+fn nw_data_transfer_report_copy_path_interface(
   report : Object,
   path_index : UInt32,
 ) -> @Foundation.NSObject {
@@ -9959,7 +9922,7 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_path_radio_type(
 ///    Fails if the report is not yet collected.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_path_radio_type(_:_:)
-pub fn nw_data_transfer_report_get_path_radio_type(
+fn nw_data_transfer_report_get_path_radio_type(
   report : Object,
   path_index : UInt32,
 ) -> NwInterfaceRadioType {
@@ -10005,7 +9968,7 @@ extern "C" fn objc2_ffi_nw_ethernet_channel_create(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_create(_:_:)
-pub fn nw_ethernet_channel_create(
+fn nw_ethernet_channel_create(
   ether_type : UInt16,
   interface : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
@@ -10057,7 +10020,7 @@ extern "C" fn objc2_ffi_nw_ethernet_channel_create_with_parameters(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_create_with_parameters(_:_:_:)
-pub fn nw_ethernet_channel_create_with_parameters(
+fn nw_ethernet_channel_create_with_parameters(
   ether_type : UInt16,
   interface : Object,
   parameters : Object,
@@ -10091,7 +10054,7 @@ pub fn nw_ethernet_channel_create_with_parameters(
 ///   Pass NULL to remove the state changed handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_set_state_changed_handler(_:_:)
-pub fn nw_ethernet_channel_set_state_changed_handler(
+fn nw_ethernet_channel_set_state_changed_handler(
   ethernet_channel : Object,
   handler : (NwEthernetChannelState, Object?) -> Unit,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -10115,7 +10078,7 @@ pub fn nw_ethernet_channel_set_state_changed_handler(
 /// Raw form of `nw_ethernet_channel_set_state_changed_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(ethernet_channel, handler)
-pub extern "C" fn nw_ethernet_channel_set_state_changed_handler_raw(
+extern "C" fn nw_ethernet_channel_set_state_changed_handler_raw(
   ethernet_channel : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_ethernet_channel_set_state_changed_handler"
@@ -10139,7 +10102,7 @@ extern "C" fn objc2_ffi_nw_ethernet_channel_set_queue(
 ///   The client's dispatch queue.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_set_queue(_:_:)
-pub fn nw_ethernet_channel_set_queue(
+fn nw_ethernet_channel_set_queue(
   ethernet_channel : Object,
   queue : @Dispatch.DispatchQueue,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -10169,7 +10132,7 @@ extern "C" fn objc2_ffi_nw_ethernet_channel_get_maximum_payload_size(
 ///    Returns a payload size based on the current MTU of the channel.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_get_maximum_payload_size(_:)
-pub fn nw_ethernet_channel_get_maximum_payload_size(
+fn nw_ethernet_channel_get_maximum_payload_size(
   ethernet_channel : Object,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -10188,7 +10151,7 @@ pub fn nw_ethernet_channel_get_maximum_payload_size(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_start(_:)
 #borrow(ethernet_channel)
-pub extern "C" fn nw_ethernet_channel_start(ethernet_channel : Object) -> Unit = "objc2_nw_ethernet_channel_start"
+extern "C" fn nw_ethernet_channel_start(ethernet_channel : Object) -> Unit = "objc2_nw_ethernet_channel_start"
 
 ///|
 ///    Cancel the Ethernet channel. This will close the channel. The process of cancellation will be
@@ -10206,7 +10169,7 @@ pub extern "C" fn nw_ethernet_channel_start(ethernet_channel : Object) -> Unit =
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_cancel(_:)
 #borrow(ethernet_channel)
-pub extern "C" fn nw_ethernet_channel_cancel(ethernet_channel : Object) -> Unit = "objc2_nw_ethernet_channel_cancel"
+extern "C" fn nw_ethernet_channel_cancel(ethernet_channel : Object) -> Unit = "objc2_nw_ethernet_channel_cancel"
 
 ///|
 ///    Sets the Ethernet channel receive handler. Should be called before nw_ethernet_channel_start.
@@ -10221,7 +10184,7 @@ pub extern "C" fn nw_ethernet_channel_cancel(ethernet_channel : Object) -> Unit 
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_set_receive_handler(_:_:)
 #borrow(ethernet_channel, handler)
-pub extern "C" fn nw_ethernet_channel_set_receive_handler(
+extern "C" fn nw_ethernet_channel_set_receive_handler(
   ethernet_channel : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_ethernet_channel_set_receive_handler"
@@ -10255,7 +10218,7 @@ pub extern "C" fn nw_ethernet_channel_set_receive_handler(
 ///   This callback does indicate that the data has been sent.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_send(_:_:_:_:_:)
-pub fn nw_ethernet_channel_send(
+fn nw_ethernet_channel_send(
   ethernet_channel : Object,
   content : @Dispatch.DispatchData,
   vlan_tag : UInt16,
@@ -10287,7 +10250,7 @@ extern "C" fn objc2_ffi_nw_ethernet_channel_send(
 ///|
 /// Raw form of `nw_ethernet_channel_send`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_ethernet_channel_send_raw(
+fn nw_ethernet_channel_send_raw(
   ethernet_channel : Object,
   content : @Dispatch.DispatchData,
   vlan_tag : UInt16,
@@ -10328,7 +10291,7 @@ extern "C" fn objc2_ffi_nw_framer_protocol_create_message(
 ///    Returns a retained protocol metadata object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_protocol_create_message(_:)
-pub fn nw_framer_protocol_create_message(
+fn nw_framer_protocol_create_message(
   definition : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -10354,9 +10317,7 @@ pub fn nw_framer_protocol_create_message(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_metadata_is_framer_message(_:)
 #borrow(metadata)
-pub extern "C" fn nw_protocol_metadata_is_framer_message(
-  metadata : Object,
-) -> Bool = "objc2_nw_protocol_metadata_is_framer_message"
+extern "C" fn nw_protocol_metadata_is_framer_message(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_framer_message"
 
 ///|
 #borrow(framer)
@@ -10378,7 +10339,7 @@ extern "C" fn objc2_ffi_nw_framer_message_create(
 ///    Returns a retained framer message object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_message_create(_:)
-pub fn nw_framer_message_create(framer : Object) -> @Foundation.NSObject {
+fn nw_framer_message_create(framer : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_framer_message_create(framer),
@@ -10405,7 +10366,7 @@ pub fn nw_framer_message_create(framer : Object) -> @Foundation.NSObject {
 ///   A block to invoke to dispose the stored value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_message_set_value(_:_:_:_:)
-pub fn nw_framer_message_set_value(
+fn nw_framer_message_set_value(
   message : Object,
   key : String,
   value : Bytes,
@@ -10431,7 +10392,7 @@ extern "C" fn objc2_ffi_nw_framer_message_set_value(
 ///|
 /// Raw form of `nw_framer_message_set_value`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_framer_message_set_value_raw(
+fn nw_framer_message_set_value_raw(
   message : Object,
   key : String,
   value : Bytes,
@@ -10464,7 +10425,7 @@ pub fn nw_framer_message_set_value_raw(
 ///    or else false if the parameters were invalid.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_message_access_value(_:_:_:)
-pub fn nw_framer_message_access_value(
+fn nw_framer_message_access_value(
   message : Object,
   key : String,
   access_value : (@Objc2Runtime.Ptr) -> Bool,
@@ -10487,7 +10448,7 @@ extern "C" fn objc2_ffi_nw_framer_message_access_value(
 ///|
 /// Raw form of `nw_framer_message_access_value`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_framer_message_access_value_raw(
+fn nw_framer_message_access_value_raw(
   message : Object,
   key : String,
   access_value : @Objc2Runtime.Block,
@@ -10522,7 +10483,7 @@ extern "C" fn objc2_ffi_nw_framer_message_set_object_value(
 ///   A reference counted object to store.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_message_set_object_value(_:_:_:)
-pub fn nw_framer_message_set_object_value(
+fn nw_framer_message_set_object_value(
   message : Object,
   key : String,
   value : Object?,
@@ -10556,7 +10517,7 @@ extern "C" fn objc2_ffi_nw_framer_message_copy_object_value(
 ///    or NULL if no value was found for the specified key.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_message_copy_object_value(_:_:)
-pub fn nw_framer_message_copy_object_value(
+fn nw_framer_message_copy_object_value(
   message : Object,
   key : String,
 ) -> Object? {
@@ -10683,7 +10644,7 @@ extern "C" fn objc2_ffi_nw_framer_options_set_object_value(
 ///   A reference counted object to store.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_options_set_object_value(_:_:_:)
-pub fn nw_framer_options_set_object_value(
+fn nw_framer_options_set_object_value(
   options : Object,
   key : String,
   value : Object?,
@@ -10717,7 +10678,7 @@ extern "C" fn objc2_ffi_nw_framer_options_copy_object_value(
 ///    or NULL if no value was found for the specified key.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_options_copy_object_value(_:_:)
-pub fn nw_framer_options_copy_object_value(
+fn nw_framer_options_copy_object_value(
   options : Object,
   key : String,
 ) -> Object? {
@@ -10754,7 +10715,7 @@ pub fn nw_framer_options_copy_object_value(
 ///   The block to invoke whenever new input data is available.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_set_input_handler(_:_:)
-pub fn nw_framer_set_input_handler(
+fn nw_framer_set_input_handler(
   framer : Object,
   input_handler : (Object) -> UInt64,
 ) -> Unit {
@@ -10768,7 +10729,7 @@ pub fn nw_framer_set_input_handler(
 /// Raw form of `nw_framer_set_input_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(framer, input_handler)
-pub extern "C" fn nw_framer_set_input_handler_raw(
+extern "C" fn nw_framer_set_input_handler_raw(
   framer : Object,
   input_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_framer_set_input_handler"
@@ -10792,7 +10753,7 @@ pub extern "C" fn nw_framer_set_input_handler_raw(
 ///   to be sent.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_set_output_handler(_:_:)
-pub fn nw_framer_set_output_handler(
+fn nw_framer_set_output_handler(
   framer : Object,
   output_handler : (Object, Object, UInt64, Bool) -> Unit,
 ) -> Unit {
@@ -10813,7 +10774,7 @@ pub fn nw_framer_set_output_handler(
 /// Raw form of `nw_framer_set_output_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(framer, output_handler)
-pub extern "C" fn nw_framer_set_output_handler_raw(
+extern "C" fn nw_framer_set_output_handler_raw(
   framer : Object,
   output_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_framer_set_output_handler"
@@ -10836,7 +10797,7 @@ pub extern "C" fn nw_framer_set_output_handler_raw(
 ///   nw_framer_schedule_wakeup() is reached.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_set_wakeup_handler(_:_:)
-pub fn nw_framer_set_wakeup_handler(
+fn nw_framer_set_wakeup_handler(
   framer : Object,
   wakeup_handler : (Object) -> Unit,
 ) -> Unit {
@@ -10850,7 +10811,7 @@ pub fn nw_framer_set_wakeup_handler(
 /// Raw form of `nw_framer_set_wakeup_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(framer, wakeup_handler)
-pub extern "C" fn nw_framer_set_wakeup_handler_raw(
+extern "C" fn nw_framer_set_wakeup_handler_raw(
   framer : Object,
   wakeup_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_framer_set_wakeup_handler"
@@ -10872,7 +10833,7 @@ pub extern "C" fn nw_framer_set_wakeup_handler_raw(
 ///   The block to invoke when the connection is disconnected.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_set_stop_handler(_:_:)
-pub fn nw_framer_set_stop_handler(
+fn nw_framer_set_stop_handler(
   framer : Object,
   stop_handler : (Object) -> Bool,
 ) -> Unit {
@@ -10888,7 +10849,7 @@ pub fn nw_framer_set_stop_handler(
 /// Raw form of `nw_framer_set_stop_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(framer, stop_handler)
-pub extern "C" fn nw_framer_set_stop_handler_raw(
+extern "C" fn nw_framer_set_stop_handler_raw(
   framer : Object,
   stop_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_framer_set_stop_handler"
@@ -10911,7 +10872,7 @@ pub extern "C" fn nw_framer_set_stop_handler_raw(
 ///   The block to invoke when the protocol stack is being deallocated.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_set_cleanup_handler(_:_:)
-pub fn nw_framer_set_cleanup_handler(
+fn nw_framer_set_cleanup_handler(
   framer : Object,
   cleanup_handler : (Object) -> Unit,
 ) -> Unit {
@@ -10925,7 +10886,7 @@ pub fn nw_framer_set_cleanup_handler(
 /// Raw form of `nw_framer_set_cleanup_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(framer, cleanup_handler)
-pub extern "C" fn nw_framer_set_cleanup_handler_raw(
+extern "C" fn nw_framer_set_cleanup_handler_raw(
   framer : Object,
   cleanup_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_framer_set_cleanup_handler"
@@ -10948,7 +10909,7 @@ pub extern "C" fn nw_framer_set_cleanup_handler_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_mark_ready(_:)
 #borrow(framer)
-pub extern "C" fn nw_framer_mark_ready(framer : Object) -> Unit = "objc2_nw_framer_mark_ready"
+extern "C" fn nw_framer_mark_ready(framer : Object) -> Unit = "objc2_nw_framer_mark_ready"
 
 ///|
 ///    Dynamically add a protocol to a connection establishment
@@ -10979,7 +10940,7 @@ pub extern "C" fn nw_framer_mark_ready(framer : Object) -> Unit = "objc2_nw_fram
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_prepend_application_protocol(_:_:)
 #borrow(framer, protocol_options)
-pub extern "C" fn nw_framer_prepend_application_protocol(
+extern "C" fn nw_framer_prepend_application_protocol(
   framer : Object,
   protocol_options : Object,
 ) -> Bool = "objc2_nw_framer_prepend_application_protocol"
@@ -11001,7 +10962,7 @@ pub extern "C" fn nw_framer_prepend_application_protocol(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_mark_failed_with_error(_:_:)
 #borrow(framer)
-pub extern "C" fn nw_framer_mark_failed_with_error(
+extern "C" fn nw_framer_mark_failed_with_error(
   framer : Object,
   error_code : Int32,
 ) -> Unit = "objc2_nw_framer_mark_failed_with_error"
@@ -11049,7 +11010,7 @@ pub extern "C" fn nw_framer_mark_failed_with_error(
 ///    bytes were available.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_parse_input(_:_:_:_:_:)
-pub fn nw_framer_parse_input(
+fn nw_framer_parse_input(
   framer : Object,
   minimum_incomplete_length : UInt64,
   maximum_length : UInt64,
@@ -11080,7 +11041,7 @@ extern "C" fn objc2_ffi_nw_framer_parse_input(
 ///|
 /// Raw form of `nw_framer_parse_input`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_framer_parse_input_raw(
+fn nw_framer_parse_input_raw(
   framer : Object,
   minimum_incomplete_length : UInt64,
   maximum_length : UInt64,
@@ -11135,7 +11096,7 @@ extern "C" fn objc2_ffi_nw_framer_deliver_input(
 ///   the end of the message.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_deliver_input(_:_:_:_:_:)
-pub fn nw_framer_deliver_input(
+fn nw_framer_deliver_input(
   framer : Object,
   input_buffer : Bytes,
   input_length : UInt64,
@@ -11194,7 +11155,7 @@ extern "C" fn objc2_ffi_nw_framer_deliver_input_no_copy(
 ///    false if it will be delivered once more bytes become available.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_deliver_input_no_copy(_:_:_:_:)
-pub fn nw_framer_deliver_input_no_copy(
+fn nw_framer_deliver_input_no_copy(
   framer : Object,
   input_length : UInt64,
   message : Object,
@@ -11223,7 +11184,7 @@ pub fn nw_framer_deliver_input_no_copy(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_pass_through_input(_:)
 #borrow(framer)
-pub extern "C" fn nw_framer_pass_through_input(framer : Object) -> Unit = "objc2_nw_framer_pass_through_input"
+extern "C" fn nw_framer_pass_through_input(framer : Object) -> Unit = "objc2_nw_framer_pass_through_input"
 
 ///|
 ///    Parse currently available output from a message from the location
@@ -11267,7 +11228,7 @@ pub extern "C" fn nw_framer_pass_through_input(framer : Object) -> Unit = "objc2
 ///    bytes were available.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_parse_output(_:_:_:_:_:)
-pub fn nw_framer_parse_output(
+fn nw_framer_parse_output(
   framer : Object,
   minimum_incomplete_length : UInt64,
   maximum_length : UInt64,
@@ -11298,7 +11259,7 @@ extern "C" fn objc2_ffi_nw_framer_parse_output(
 ///|
 /// Raw form of `nw_framer_parse_output`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_framer_parse_output_raw(
+fn nw_framer_parse_output_raw(
   framer : Object,
   minimum_incomplete_length : UInt64,
   maximum_length : UInt64,
@@ -11349,7 +11310,7 @@ extern "C" fn objc2_ffi_nw_framer_write_output(
 ///   The length of output_buffer.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_write_output(_:_:_:)
-pub fn nw_framer_write_output(
+fn nw_framer_write_output(
   framer : Object,
   output_buffer : Bytes,
   output_length : UInt64,
@@ -11394,7 +11355,7 @@ extern "C" fn objc2_ffi_nw_framer_write_output_data(
 ///   A dispatch_data_t to write.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_write_output_data(_:_:)
-pub fn nw_framer_write_output_data(
+fn nw_framer_write_output_data(
   framer : Object,
   output_data : @Dispatch.DispatchData,
 ) -> Unit {
@@ -11435,7 +11396,7 @@ extern "C" fn objc2_ffi_nw_framer_write_output_no_copy(
 ///    or with an invalid number of bytes.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_write_output_no_copy(_:_:)
-pub fn nw_framer_write_output_no_copy(
+fn nw_framer_write_output_no_copy(
   framer : Object,
   output_length : UInt64,
 ) -> Bool {
@@ -11460,7 +11421,7 @@ pub fn nw_framer_write_output_no_copy(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_pass_through_output(_:)
 #borrow(framer)
-pub extern "C" fn nw_framer_pass_through_output(framer : Object) -> Unit = "objc2_nw_framer_pass_through_output"
+extern "C" fn nw_framer_pass_through_output(framer : Object) -> Unit = "objc2_nw_framer_pass_through_output"
 
 ///|
 #borrow(framer)
@@ -11490,10 +11451,7 @@ extern "C" fn objc2_ffi_nw_framer_schedule_wakeup(
 ///   out to "forever", effectively unscheduling the timer.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_schedule_wakeup(_:_:)
-pub fn nw_framer_schedule_wakeup(
-  framer : Object,
-  milliseconds : UInt64,
-) -> Unit {
+fn nw_framer_schedule_wakeup(framer : Object, milliseconds : UInt64) -> Unit {
   objc2_ffi_nw_framer_schedule_wakeup(
     framer,
     milliseconds.reinterpret_as_int64(),
@@ -11515,7 +11473,7 @@ pub fn nw_framer_schedule_wakeup(
 ///   framer instance.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_async(_:_:)
-pub fn nw_framer_async(framer : Object, async_block : () -> Unit) -> Unit {
+fn nw_framer_async(framer : Object, async_block : () -> Unit) -> Unit {
   nw_framer_async_raw(framer, @Objc2Runtime.block_void(async_block).unwrap())
 }
 
@@ -11523,7 +11481,7 @@ pub fn nw_framer_async(framer : Object, async_block : () -> Unit) -> Unit {
 /// Raw form of `nw_framer_async`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(framer, async_block)
-pub extern "C" fn nw_framer_async_raw(
+extern "C" fn nw_framer_async_raw(
   framer : Object,
   async_block : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_framer_async"
@@ -11551,7 +11509,7 @@ extern "C" fn objc2_ffi_nw_framer_copy_remote_endpoint(
 ///    the remote side of a connection.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_copy_remote_endpoint(_:)
-pub fn nw_framer_copy_remote_endpoint(framer : Object) -> @Foundation.NSObject {
+fn nw_framer_copy_remote_endpoint(framer : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_framer_copy_remote_endpoint(framer),
@@ -11583,7 +11541,7 @@ extern "C" fn objc2_ffi_nw_framer_copy_local_endpoint(
 ///    the local side of a connection.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_copy_local_endpoint(_:)
-pub fn nw_framer_copy_local_endpoint(framer : Object) -> @Foundation.NSObject {
+fn nw_framer_copy_local_endpoint(framer : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_framer_copy_local_endpoint(framer),
@@ -11614,7 +11572,7 @@ extern "C" fn objc2_ffi_nw_framer_copy_parameters(
 ///    Returns a retained parameters object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_copy_parameters(_:)
-pub fn nw_framer_copy_parameters(framer : Object) -> @Foundation.NSObject {
+fn nw_framer_copy_parameters(framer : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_framer_copy_parameters(framer),
@@ -11641,7 +11599,7 @@ extern "C" fn objc2_ffi_nw_framer_copy_options(
 ///    Returns a retained protocol options object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_copy_options(_:)
-pub fn nw_framer_copy_options(framer : Object) -> @Foundation.NSObject {
+fn nw_framer_copy_options(framer : Object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_framer_copy_options(framer),
@@ -11691,10 +11649,7 @@ extern "C" fn objc2_ffi_nw_ip_options_set_version(
 ///   A specific, restricted IP version.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_options_set_version(_:_:)
-pub fn nw_ip_options_set_version(
-  options : Object,
-  version : NwIpVersion,
-) -> Unit {
+fn nw_ip_options_set_version(options : Object, version : NwIpVersion) -> Unit {
   objc2_ffi_nw_ip_options_set_version(
     options,
     @Objc2Runtime.enum_to_i32(version),
@@ -11713,7 +11668,7 @@ pub fn nw_ip_options_set_version(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_options_set_hop_limit(_:_:)
 #borrow(options)
-pub extern "C" fn nw_ip_options_set_hop_limit(
+extern "C" fn nw_ip_options_set_hop_limit(
   options : Object,
   hop_limit : Int32,
 ) -> Unit = "objc2_nw_ip_options_set_hop_limit"
@@ -11733,7 +11688,7 @@ pub extern "C" fn nw_ip_options_set_hop_limit(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_options_set_use_minimum_mtu(_:_:)
 #borrow(options)
-pub extern "C" fn nw_ip_options_set_use_minimum_mtu(
+extern "C" fn nw_ip_options_set_use_minimum_mtu(
   options : Object,
   use_minimum_mtu : Bool,
 ) -> Unit = "objc2_nw_ip_options_set_use_minimum_mtu"
@@ -11752,7 +11707,7 @@ pub extern "C" fn nw_ip_options_set_use_minimum_mtu(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_options_set_disable_fragmentation(_:_:)
 #borrow(options)
-pub extern "C" fn nw_ip_options_set_disable_fragmentation(
+extern "C" fn nw_ip_options_set_disable_fragmentation(
   options : Object,
   disable_fragmentation : Bool,
 ) -> Unit = "objc2_nw_ip_options_set_disable_fragmentation"
@@ -11771,7 +11726,7 @@ pub extern "C" fn nw_ip_options_set_disable_fragmentation(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_options_set_calculate_receive_time(_:_:)
 #borrow(options)
-pub extern "C" fn nw_ip_options_set_calculate_receive_time(
+extern "C" fn nw_ip_options_set_calculate_receive_time(
   options : Object,
   calculate_receive_time : Bool,
 ) -> Unit = "objc2_nw_ip_options_set_calculate_receive_time"
@@ -11795,7 +11750,7 @@ extern "C" fn objc2_ffi_nw_ip_options_set_local_address_preference(
 ///   Preference for how to select local addresses.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_options_set_local_address_preference(_:_:)
-pub fn nw_ip_options_set_local_address_preference(
+fn nw_ip_options_set_local_address_preference(
   options : Object,
   preference : NwIpLocalAddressPreference,
 ) -> Unit {
@@ -11822,7 +11777,7 @@ pub fn nw_ip_options_set_local_address_preference(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_options_set_disable_multicast_loopback(_:_:)
 #borrow(options)
-pub extern "C" fn nw_ip_options_set_disable_multicast_loopback(
+extern "C" fn nw_ip_options_set_disable_multicast_loopback(
   options : Object,
   disable_multicast_loopback : Bool,
 ) -> Unit = "objc2_nw_ip_options_set_disable_multicast_loopback"
@@ -11859,7 +11814,7 @@ pub fn nw_ip_create_metadata() -> @Foundation.NSObject {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_metadata_is_ip(_:)
 #borrow(metadata)
-pub extern "C" fn nw_protocol_metadata_is_ip(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_ip"
+extern "C" fn nw_protocol_metadata_is_ip(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_ip"
 
 ///|
 #borrow(metadata)
@@ -11880,7 +11835,7 @@ extern "C" fn objc2_ffi_nw_ip_metadata_set_ecn_flag(
 ///   The ECN flag to apply to packets.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_metadata_set_ecn_flag(_:_:)
-pub fn nw_ip_metadata_set_ecn_flag(
+fn nw_ip_metadata_set_ecn_flag(
   metadata : Object,
   ecn_flag : NwIpEcnFlag,
 ) -> Unit {
@@ -11906,7 +11861,7 @@ extern "C" fn objc2_ffi_nw_ip_metadata_get_ecn_flag(metadata : Object) -> Int32 
 ///    Returns the ECN flag received from a packet.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_metadata_get_ecn_flag(_:)
-pub fn nw_ip_metadata_get_ecn_flag(metadata : Object) -> NwIpEcnFlag {
+fn nw_ip_metadata_get_ecn_flag(metadata : Object) -> NwIpEcnFlag {
   (
     @Objc2Runtime.enum_from_i32(objc2_ffi_nw_ip_metadata_get_ecn_flag(metadata)) :
     NwIpEcnFlag)
@@ -11933,7 +11888,7 @@ extern "C" fn objc2_ffi_nw_ip_metadata_set_service_class(
 ///   The service class to apply to packets.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_metadata_set_service_class(_:_:)
-pub fn nw_ip_metadata_set_service_class(
+fn nw_ip_metadata_set_service_class(
   metadata : Object,
   service_class : NwServiceClass,
 ) -> Unit {
@@ -11962,7 +11917,7 @@ extern "C" fn objc2_ffi_nw_ip_metadata_get_service_class(
 ///    Returns the service class set on a packet.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_metadata_get_service_class(_:)
-pub fn nw_ip_metadata_get_service_class(metadata : Object) -> NwServiceClass {
+fn nw_ip_metadata_get_service_class(metadata : Object) -> NwServiceClass {
   (
     @Objc2Runtime.enum_from_i32(
       objc2_ffi_nw_ip_metadata_get_service_class(metadata),
@@ -11991,7 +11946,7 @@ extern "C" fn objc2_ffi_nw_ip_metadata_get_receive_time(
 ///    Returns the time that the packet was received.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_metadata_get_receive_time(_:)
-pub fn nw_ip_metadata_get_receive_time(metadata : Object) -> UInt64 {
+fn nw_ip_metadata_get_receive_time(metadata : Object) -> UInt64 {
   objc2_ffi_nw_ip_metadata_get_receive_time(metadata).reinterpret_as_uint64()
 }
 
@@ -12021,7 +11976,7 @@ extern "C" fn objc2_ffi_nw_listener_create_with_port(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_create_with_port(_:_:)
-pub fn nw_listener_create_with_port(
+fn nw_listener_create_with_port(
   port : String,
   parameters : Object,
 ) -> @Foundation.NSObject? {
@@ -12058,7 +12013,7 @@ extern "C" fn objc2_ffi_nw_listener_create_with_launchd_key(
 ///    These objects support ARC.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_create_with_launchd_key(_:_:)
-pub fn nw_listener_create_with_launchd_key(
+fn nw_listener_create_with_launchd_key(
   parameters : Object,
   launchd_key : String,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
@@ -12098,7 +12053,7 @@ extern "C" fn objc2_ffi_nw_listener_create(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_create(_:)
-pub fn nw_listener_create(parameters : Object) -> @Foundation.NSObject? {
+fn nw_listener_create(parameters : Object) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(objc2_ffi_nw_listener_create(parameters))
 }
 
@@ -12131,7 +12086,7 @@ extern "C" fn objc2_ffi_nw_listener_create_with_connection(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_create_with_connection(_:_:)
-pub fn nw_listener_create_with_connection(
+fn nw_listener_create_with_connection(
   connection : Object,
   parameters : Object,
 ) -> @Foundation.NSObject? {
@@ -12159,7 +12114,7 @@ extern "C" fn objc2_ffi_nw_listener_set_queue(
 ///   The client's dispatch queue.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_set_queue(_:_:)
-pub fn nw_listener_set_queue(
+fn nw_listener_set_queue(
   listener : Object,
   queue : @Dispatch.DispatchQueue,
 ) -> Unit {
@@ -12180,7 +12135,7 @@ pub fn nw_listener_set_queue(
 ///   Pass NULL to remove the event handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_set_state_changed_handler(_:_:)
-pub fn nw_listener_set_state_changed_handler(
+fn nw_listener_set_state_changed_handler(
   listener : Object,
   handler : (NwListenerState, Object?) -> Unit,
 ) -> Unit {
@@ -12199,7 +12154,7 @@ pub fn nw_listener_set_state_changed_handler(
 /// Raw form of `nw_listener_set_state_changed_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(listener, handler)
-pub extern "C" fn nw_listener_set_state_changed_handler_raw(
+extern "C" fn nw_listener_set_state_changed_handler_raw(
   listener : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_listener_set_state_changed_handler"
@@ -12217,7 +12172,7 @@ pub extern "C" fn nw_listener_set_state_changed_handler_raw(
 ///   Pass NULL to remove the new connection handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_set_new_connection_handler(_:_:)
-pub fn nw_listener_set_new_connection_handler(
+fn nw_listener_set_new_connection_handler(
   listener : Object,
   handler : (Object) -> Unit,
 ) -> Unit {
@@ -12231,7 +12186,7 @@ pub fn nw_listener_set_new_connection_handler(
 /// Raw form of `nw_listener_set_new_connection_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(listener, handler)
-pub extern "C" fn nw_listener_set_new_connection_handler_raw(
+extern "C" fn nw_listener_set_new_connection_handler_raw(
   listener : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_listener_set_new_connection_handler"
@@ -12253,7 +12208,7 @@ pub extern "C" fn nw_listener_set_new_connection_handler_raw(
 ///   Pass NULL to remove the new connection group handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_set_new_connection_group_handler(_:_:)
-pub fn nw_listener_set_new_connection_group_handler(
+fn nw_listener_set_new_connection_group_handler(
   listener : Object,
   handler : (Object) -> Unit,
 ) -> Unit {
@@ -12267,7 +12222,7 @@ pub fn nw_listener_set_new_connection_group_handler(
 /// Raw form of `nw_listener_set_new_connection_group_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(listener, handler)
-pub extern "C" fn nw_listener_set_new_connection_group_handler_raw(
+extern "C" fn nw_listener_set_new_connection_group_handler_raw(
   listener : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_listener_set_new_connection_group_handler"
@@ -12298,7 +12253,7 @@ extern "C" fn objc2_ffi_nw_listener_get_new_connection_limit(
 ///    Returns current new connection limit
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_get_new_connection_limit(_:)
-pub fn nw_listener_get_new_connection_limit(listener : Object) -> UInt32 {
+fn nw_listener_get_new_connection_limit(listener : Object) -> UInt32 {
   objc2_ffi_nw_listener_get_new_connection_limit(listener).reinterpret_as_uint()
 }
 
@@ -12328,7 +12283,7 @@ extern "C" fn objc2_ffi_nw_listener_set_new_connection_limit(
 ///   to disable new connection limiting.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_set_new_connection_limit(_:_:)
-pub fn nw_listener_set_new_connection_limit(
+fn nw_listener_set_new_connection_limit(
   listener : Object,
   new_connection_limit : UInt32,
 ) -> Unit {
@@ -12357,7 +12312,7 @@ extern "C" fn objc2_ffi_nw_listener_set_advertise_descriptor(
 ///   The advertise_descriptor or NULL to prevent or remove registration of a service.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_set_advertise_descriptor(_:_:)
-pub fn nw_listener_set_advertise_descriptor(
+fn nw_listener_set_advertise_descriptor(
   listener : Object,
   advertise_descriptor : Object?,
 ) -> Unit {
@@ -12380,7 +12335,7 @@ pub fn nw_listener_set_advertise_descriptor(
 ///   Pass NULL to remove the handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_set_advertised_endpoint_changed_handler(_:_:)
-pub fn nw_listener_set_advertised_endpoint_changed_handler(
+fn nw_listener_set_advertised_endpoint_changed_handler(
   listener : Object,
   handler : (Object, Bool) -> Unit,
 ) -> Unit {
@@ -12396,7 +12351,7 @@ pub fn nw_listener_set_advertised_endpoint_changed_handler(
 /// Raw form of `nw_listener_set_advertised_endpoint_changed_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(listener, handler)
-pub extern "C" fn nw_listener_set_advertised_endpoint_changed_handler_raw(
+extern "C" fn nw_listener_set_advertised_endpoint_changed_handler_raw(
   listener : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_listener_set_advertised_endpoint_changed_handler"
@@ -12418,7 +12373,7 @@ extern "C" fn objc2_ffi_nw_listener_get_port(listener : Object) -> Int32 = "objc
 ///    Returns a port in host byte order.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_get_port(_:)
-pub fn nw_listener_get_port(listener : Object) -> UInt16 {
+fn nw_listener_get_port(listener : Object) -> UInt16 {
   objc2_ffi_nw_listener_get_port(listener).to_uint16()
 }
 
@@ -12432,7 +12387,7 @@ pub fn nw_listener_get_port(listener : Object) -> UInt16 {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_start(_:)
 #borrow(listener)
-pub extern "C" fn nw_listener_start(listener : Object) -> Unit = "objc2_nw_listener_start"
+extern "C" fn nw_listener_start(listener : Object) -> Unit = "objc2_nw_listener_start"
 
 ///|
 ///    Cancel the listener. This will de-register the listener from the system. The process
@@ -12446,7 +12401,7 @@ pub extern "C" fn nw_listener_start(listener : Object) -> Unit = "objc2_nw_liste
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_cancel(_:)
 #borrow(listener)
-pub extern "C" fn nw_listener_cancel(listener : Object) -> Unit = "objc2_nw_listener_cancel"
+extern "C" fn nw_listener_cancel(listener : Object) -> Unit = "objc2_nw_listener_cancel"
 
 ///|
 extern "C" fn objc2_ffi_nw_path_monitor_create() -> NullableObject = "objc2_nw_path_monitor_create"
@@ -12462,7 +12417,7 @@ extern "C" fn objc2_ffi_nw_path_monitor_create() -> NullableObject = "objc2_nw_p
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_create()
-pub fn nw_path_monitor_create() -> @Foundation.NSObject {
+fn nw_path_monitor_create() -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_path_monitor_create(),
@@ -12491,7 +12446,7 @@ extern "C" fn objc2_ffi_nw_path_monitor_create_with_type(
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_create_with_type(_:)
-pub fn nw_path_monitor_create_with_type(
+fn nw_path_monitor_create_with_type(
   required_interface_type : NwInterfaceType,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -12518,7 +12473,7 @@ extern "C" fn objc2_ffi_nw_path_monitor_create_for_ethernet_channel() -> Nullabl
 ///    Returns NULL on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_create_for_ethernet_channel()
-pub fn nw_path_monitor_create_for_ethernet_channel() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+fn nw_path_monitor_create_for_ethernet_channel() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "nw_path_monitor_create_for_ethernet_channel", b"nw_path_monitor_create_for_ethernet_channel",
   )
@@ -12549,7 +12504,7 @@ extern "C" fn objc2_ffi_nw_path_monitor_prohibit_interface_type(
 ///   The interface type to prohibit for the path monitor.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_prohibit_interface_type(_:_:)
-pub fn nw_path_monitor_prohibit_interface_type(
+fn nw_path_monitor_prohibit_interface_type(
   monitor : Object,
   interface_type : NwInterfaceType,
 ) -> Unit {
@@ -12572,7 +12527,7 @@ pub fn nw_path_monitor_prohibit_interface_type(
 ///   The block to call upon cancellation. Pass NULL to remove the cancel handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_set_cancel_handler(_:_:)
-pub fn nw_path_monitor_set_cancel_handler(
+fn nw_path_monitor_set_cancel_handler(
   monitor : Object,
   cancel_handler : () -> Unit,
 ) -> Unit {
@@ -12586,7 +12541,7 @@ pub fn nw_path_monitor_set_cancel_handler(
 /// Raw form of `nw_path_monitor_set_cancel_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(monitor, cancel_handler)
-pub extern "C" fn nw_path_monitor_set_cancel_handler_raw(
+extern "C" fn nw_path_monitor_set_cancel_handler_raw(
   monitor : Object,
   cancel_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_path_monitor_set_cancel_handler"
@@ -12603,7 +12558,7 @@ pub extern "C" fn nw_path_monitor_set_cancel_handler_raw(
 ///   The block to call when the path changes.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_set_update_handler(_:_:)
-pub fn nw_path_monitor_set_update_handler(
+fn nw_path_monitor_set_update_handler(
   monitor : Object,
   update_handler : (Object) -> Unit,
 ) -> Unit {
@@ -12617,7 +12572,7 @@ pub fn nw_path_monitor_set_update_handler(
 /// Raw form of `nw_path_monitor_set_update_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(monitor, update_handler)
-pub extern "C" fn nw_path_monitor_set_update_handler_raw(
+extern "C" fn nw_path_monitor_set_update_handler_raw(
   monitor : Object,
   update_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_nw_path_monitor_set_update_handler"
@@ -12641,7 +12596,7 @@ extern "C" fn objc2_ffi_nw_path_monitor_set_queue(
 ///   The dispatch queue on which to call the update and cancel handlers.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_set_queue(_:_:)
-pub fn nw_path_monitor_set_queue(
+fn nw_path_monitor_set_queue(
   monitor : Object,
   queue : @Dispatch.DispatchQueue,
 ) -> Unit {
@@ -12657,7 +12612,7 @@ pub fn nw_path_monitor_set_queue(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_start(_:)
 #borrow(monitor)
-pub extern "C" fn nw_path_monitor_start(monitor : Object) -> Unit = "objc2_nw_path_monitor_start"
+extern "C" fn nw_path_monitor_start(monitor : Object) -> Unit = "objc2_nw_path_monitor_start"
 
 ///|
 ///    Cancel the path monitor.
@@ -12668,7 +12623,7 @@ pub extern "C" fn nw_path_monitor_start(monitor : Object) -> Unit = "objc2_nw_pa
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_cancel(_:)
 #borrow(monitor)
-pub extern "C" fn nw_path_monitor_cancel(monitor : Object) -> Unit = "objc2_nw_path_monitor_cancel"
+extern "C" fn nw_path_monitor_cancel(monitor : Object) -> Unit = "objc2_nw_path_monitor_cancel"
 
 ///|
 extern "C" fn objc2_ffi_nw_protocol_copy_quic_definition() -> NullableObject = "objc2_nw_protocol_copy_quic_definition"
@@ -12720,7 +12675,7 @@ pub fn nw_quic_create_options() -> @Foundation.NSObject {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_options_is_quic(_:)
 #borrow(options)
-pub extern "C" fn nw_protocol_options_is_quic(options : Object) -> Bool = "objc2_nw_protocol_options_is_quic"
+extern "C" fn nw_protocol_options_is_quic(options : Object) -> Bool = "objc2_nw_protocol_options_is_quic"
 
 ///|
 #borrow(options, application_protocol)
@@ -12737,7 +12692,7 @@ extern "C" fn objc2_ffi_nw_quic_add_tls_application_protocol(
 ///   An nw_protocol_options_t for QUIC.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_add_tls_application_protocol(_:_:)
-pub fn nw_quic_add_tls_application_protocol(
+fn nw_quic_add_tls_application_protocol(
   options : Object,
   application_protocol : String,
 ) -> Unit {
@@ -12759,9 +12714,7 @@ pub fn nw_quic_add_tls_application_protocol(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_stream_is_unidirectional(_:)
 #borrow(options)
-pub extern "C" fn nw_quic_get_stream_is_unidirectional(
-  options : Object,
-) -> Bool = "objc2_nw_quic_get_stream_is_unidirectional"
+extern "C" fn nw_quic_get_stream_is_unidirectional(options : Object) -> Bool = "objc2_nw_quic_get_stream_is_unidirectional"
 
 ///|
 ///    Set whether or not a QUIC stream should be unidirectional.
@@ -12775,7 +12728,7 @@ pub extern "C" fn nw_quic_get_stream_is_unidirectional(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_stream_is_unidirectional(_:_:)
 #borrow(options)
-pub extern "C" fn nw_quic_set_stream_is_unidirectional(
+extern "C" fn nw_quic_set_stream_is_unidirectional(
   options : Object,
   is_unidirectional : Bool,
 ) -> Unit = "objc2_nw_quic_set_stream_is_unidirectional"
@@ -12792,7 +12745,7 @@ pub extern "C" fn nw_quic_set_stream_is_unidirectional(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_stream_is_datagram(_:)
 #borrow(options)
-pub extern "C" fn nw_quic_get_stream_is_datagram(options : Object) -> Bool = "objc2_nw_quic_get_stream_is_datagram"
+extern "C" fn nw_quic_get_stream_is_datagram(options : Object) -> Bool = "objc2_nw_quic_get_stream_is_datagram"
 
 ///|
 ///    Set whether or not the QUIC stream should be a QUIC datagram flow.
@@ -12807,7 +12760,7 @@ pub extern "C" fn nw_quic_get_stream_is_datagram(options : Object) -> Bool = "ob
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_stream_is_datagram(_:_:)
 #borrow(options)
-pub extern "C" fn nw_quic_set_stream_is_datagram(
+extern "C" fn nw_quic_set_stream_is_datagram(
   options : Object,
   is_datagram : Bool,
 ) -> Unit = "objc2_nw_quic_set_stream_is_datagram"
@@ -12829,7 +12782,7 @@ extern "C" fn objc2_ffi_nw_quic_get_initial_max_data(options : Object) -> Int64 
 ///    is willing to receive on a connection.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_initial_max_data(_:)
-pub fn nw_quic_get_initial_max_data(options : Object) -> UInt64 {
+fn nw_quic_get_initial_max_data(options : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_initial_max_data(options).reinterpret_as_uint64()
 }
 
@@ -12856,7 +12809,7 @@ extern "C" fn objc2_ffi_nw_quic_set_initial_max_data(
 ///   is willing to receive on a connection.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_initial_max_data(_:_:)
-pub fn nw_quic_set_initial_max_data(
+fn nw_quic_set_initial_max_data(
   options : Object,
   initial_max_data : UInt64,
 ) -> Unit {
@@ -12884,7 +12837,7 @@ extern "C" fn objc2_ffi_nw_quic_get_max_udp_payload_size(
 ///    The max_udp_payload_size value, in bytes.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_max_udp_payload_size(_:)
-pub fn nw_quic_get_max_udp_payload_size(options : Object) -> UInt16 {
+fn nw_quic_get_max_udp_payload_size(options : Object) -> UInt16 {
   objc2_ffi_nw_quic_get_max_udp_payload_size(options).to_uint16()
 }
 
@@ -12907,7 +12860,7 @@ extern "C" fn objc2_ffi_nw_quic_set_max_udp_payload_size(
 ///   The max_udp_payload_size value, in bytes.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_max_udp_payload_size(_:_:)
-pub fn nw_quic_set_max_udp_payload_size(
+fn nw_quic_set_max_udp_payload_size(
   options : Object,
   max_udp_payload_size : UInt16,
 ) -> Unit {
@@ -12933,7 +12886,7 @@ extern "C" fn objc2_ffi_nw_quic_get_idle_timeout(options : Object) -> Int32 = "o
 ///    The idle_timeout value, in milliseconds.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_idle_timeout(_:)
-pub fn nw_quic_get_idle_timeout(options : Object) -> UInt32 {
+fn nw_quic_get_idle_timeout(options : Object) -> UInt32 {
   objc2_ffi_nw_quic_get_idle_timeout(options).reinterpret_as_uint()
 }
 
@@ -12956,10 +12909,7 @@ extern "C" fn objc2_ffi_nw_quic_set_idle_timeout(
 ///   The idle_timeout value, in milliseconds.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_idle_timeout(_:_:)
-pub fn nw_quic_set_idle_timeout(
-  options : Object,
-  idle_timeout : UInt32,
-) -> Unit {
+fn nw_quic_set_idle_timeout(options : Object, idle_timeout : UInt32) -> Unit {
   objc2_ffi_nw_quic_set_idle_timeout(options, idle_timeout.reinterpret_as_int())
 }
 
@@ -12981,9 +12931,7 @@ extern "C" fn objc2_ffi_nw_quic_get_initial_max_streams_bidirectional(
 ///    The initial value for the maximum concurrent bidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_initial_max_streams_bidirectional(_:)
-pub fn nw_quic_get_initial_max_streams_bidirectional(
-  options : Object,
-) -> UInt64 {
+fn nw_quic_get_initial_max_streams_bidirectional(options : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_initial_max_streams_bidirectional(options).reinterpret_as_uint64()
 }
 
@@ -13006,7 +12954,7 @@ extern "C" fn objc2_ffi_nw_quic_set_initial_max_streams_bidirectional(
 ///   The initial value for the maximum concurrent bidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_initial_max_streams_bidirectional(_:_:)
-pub fn nw_quic_set_initial_max_streams_bidirectional(
+fn nw_quic_set_initial_max_streams_bidirectional(
   options : Object,
   initial_max_streams_bidirectional : UInt64,
 ) -> Unit {
@@ -13034,9 +12982,7 @@ extern "C" fn objc2_ffi_nw_quic_get_initial_max_streams_unidirectional(
 ///    The initial value for the maximum concurrent unidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_initial_max_streams_unidirectional(_:)
-pub fn nw_quic_get_initial_max_streams_unidirectional(
-  options : Object,
-) -> UInt64 {
+fn nw_quic_get_initial_max_streams_unidirectional(options : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_initial_max_streams_unidirectional(options).reinterpret_as_uint64()
 }
 
@@ -13059,7 +13005,7 @@ extern "C" fn objc2_ffi_nw_quic_set_initial_max_streams_unidirectional(
 ///   The initial value for the maximum concurrent unidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_initial_max_streams_unidirectional(_:_:)
-pub fn nw_quic_set_initial_max_streams_unidirectional(
+fn nw_quic_set_initial_max_streams_unidirectional(
   options : Object,
   initial_max_streams_unidirectional : UInt64,
 ) -> Unit {
@@ -13087,7 +13033,7 @@ extern "C" fn objc2_ffi_nw_quic_get_initial_max_stream_data_bidirectional_local(
 ///    How much data the client is willing to receive on a locally initiated stream.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_initial_max_stream_data_bidirectional_local(_:)
-pub fn nw_quic_get_initial_max_stream_data_bidirectional_local(
+fn nw_quic_get_initial_max_stream_data_bidirectional_local(
   options : Object,
 ) -> UInt64 {
   objc2_ffi_nw_quic_get_initial_max_stream_data_bidirectional_local(options).reinterpret_as_uint64()
@@ -13113,7 +13059,7 @@ extern "C" fn objc2_ffi_nw_quic_set_initial_max_stream_data_bidirectional_local(
 ///   the client is willing to receive on a locally initiated stream.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_initial_max_stream_data_bidirectional_local(_:_:)
-pub fn nw_quic_set_initial_max_stream_data_bidirectional_local(
+fn nw_quic_set_initial_max_stream_data_bidirectional_local(
   options : Object,
   initial_max_stream_data_bidirectional_local : UInt64,
 ) -> Unit {
@@ -13141,7 +13087,7 @@ extern "C" fn objc2_ffi_nw_quic_get_initial_max_stream_data_bidirectional_remote
 ///    How much data the client is willing to receive on a remotely initiated stream.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_initial_max_stream_data_bidirectional_remote(_:)
-pub fn nw_quic_get_initial_max_stream_data_bidirectional_remote(
+fn nw_quic_get_initial_max_stream_data_bidirectional_remote(
   options : Object,
 ) -> UInt64 {
   objc2_ffi_nw_quic_get_initial_max_stream_data_bidirectional_remote(options).reinterpret_as_uint64()
@@ -13167,7 +13113,7 @@ extern "C" fn objc2_ffi_nw_quic_set_initial_max_stream_data_bidirectional_remote
 ///   the client is willing to receive on a remotely initiated stream.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_initial_max_stream_data_bidirectional_remote(_:_:)
-pub fn nw_quic_set_initial_max_stream_data_bidirectional_remote(
+fn nw_quic_set_initial_max_stream_data_bidirectional_remote(
   options : Object,
   initial_max_stream_data_bidirectional_remote : UInt64,
 ) -> Unit {
@@ -13195,7 +13141,7 @@ extern "C" fn objc2_ffi_nw_quic_get_initial_max_stream_data_unidirectional(
 ///    How much data the client is willing to receive on a unidirectional stream.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_initial_max_stream_data_unidirectional(_:)
-pub fn nw_quic_get_initial_max_stream_data_unidirectional(
+fn nw_quic_get_initial_max_stream_data_unidirectional(
   options : Object,
 ) -> UInt64 {
   objc2_ffi_nw_quic_get_initial_max_stream_data_unidirectional(options).reinterpret_as_uint64()
@@ -13221,7 +13167,7 @@ extern "C" fn objc2_ffi_nw_quic_set_initial_max_stream_data_unidirectional(
 ///   the client is willing to receive on a unidirectional stream.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_initial_max_stream_data_unidirectional(_:_:)
-pub fn nw_quic_set_initial_max_stream_data_unidirectional(
+fn nw_quic_set_initial_max_stream_data_unidirectional(
   options : Object,
   initial_max_stream_data_unidirectional : UInt64,
 ) -> Unit {
@@ -13251,7 +13197,7 @@ extern "C" fn objc2_ffi_nw_quic_get_max_datagram_frame_size(
 ///     of bytes that a single DATAGRAM frame can contain.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_max_datagram_frame_size(_:)
-pub fn nw_quic_get_max_datagram_frame_size(options : Object) -> UInt16 {
+fn nw_quic_get_max_datagram_frame_size(options : Object) -> UInt16 {
   objc2_ffi_nw_quic_get_max_datagram_frame_size(options).to_uint16()
 }
 
@@ -13276,7 +13222,7 @@ extern "C" fn objc2_ffi_nw_quic_set_max_datagram_frame_size(
 ///   of bytes that a single DATAGRAM frame can contain.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_max_datagram_frame_size(_:_:)
-pub fn nw_quic_set_max_datagram_frame_size(
+fn nw_quic_set_max_datagram_frame_size(
   options : Object,
   max_datagram_frame_size : UInt16,
 ) -> Unit {
@@ -13297,7 +13243,7 @@ pub fn nw_quic_set_max_datagram_frame_size(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_metadata_is_quic(_:)
 #borrow(metadata)
-pub extern "C" fn nw_protocol_metadata_is_quic(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_quic"
+extern "C" fn nw_protocol_metadata_is_quic(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_quic"
 
 ///|
 #borrow(metadata)
@@ -13314,7 +13260,7 @@ extern "C" fn objc2_ffi_nw_quic_get_stream_id(metadata : Object) -> Int64 = "obj
 ///    Returns the QUIC stream id.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_stream_id(_:)
-pub fn nw_quic_get_stream_id(metadata : Object) -> UInt64 {
+fn nw_quic_get_stream_id(metadata : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_stream_id(metadata).reinterpret_as_uint64()
 }
 
@@ -13331,7 +13277,7 @@ pub fn nw_quic_get_stream_id(metadata : Object) -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_stream_type(_:)
 #borrow(stream_metadata)
-pub extern "C" fn nw_quic_get_stream_type(stream_metadata : Object) -> Int32 = "objc2_nw_quic_get_stream_type"
+extern "C" fn nw_quic_get_stream_type(stream_metadata : Object) -> Int32 = "objc2_nw_quic_get_stream_type"
 
 ///|
 #borrow(metadata)
@@ -13352,7 +13298,7 @@ extern "C" fn objc2_ffi_nw_quic_get_stream_application_error(
 ///    or UINT64_MAX if no error has been received.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_stream_application_error(_:)
-pub fn nw_quic_get_stream_application_error(metadata : Object) -> UInt64 {
+fn nw_quic_get_stream_application_error(metadata : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_stream_application_error(metadata).reinterpret_as_uint64()
 }
 
@@ -13375,7 +13321,7 @@ extern "C" fn objc2_ffi_nw_quic_set_stream_application_error(
 ///   An application-specific error code value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_stream_application_error(_:_:)
-pub fn nw_quic_set_stream_application_error(
+fn nw_quic_set_stream_application_error(
   metadata : Object,
   application_error : UInt64,
 ) -> Unit {
@@ -13402,7 +13348,7 @@ extern "C" fn objc2_ffi_nw_quic_get_local_max_streams_bidirectional(
 ///    Returns the most recent value of the peer's max number of bidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_local_max_streams_bidirectional(_:)
-pub fn nw_quic_get_local_max_streams_bidirectional(metadata : Object) -> UInt64 {
+fn nw_quic_get_local_max_streams_bidirectional(metadata : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_local_max_streams_bidirectional(metadata).reinterpret_as_uint64()
 }
 
@@ -13424,7 +13370,7 @@ extern "C" fn objc2_ffi_nw_quic_set_local_max_streams_bidirectional(
 ///   The new number of maximum bidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_local_max_streams_bidirectional(_:_:)
-pub fn nw_quic_set_local_max_streams_bidirectional(
+fn nw_quic_set_local_max_streams_bidirectional(
   metadata : Object,
   max_streams_bidirectional : UInt64,
 ) -> Unit {
@@ -13451,9 +13397,7 @@ extern "C" fn objc2_ffi_nw_quic_get_local_max_streams_unidirectional(
 ///    Returns the most recent value of the peer's max number of unidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_local_max_streams_unidirectional(_:)
-pub fn nw_quic_get_local_max_streams_unidirectional(
-  metadata : Object,
-) -> UInt64 {
+fn nw_quic_get_local_max_streams_unidirectional(metadata : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_local_max_streams_unidirectional(metadata).reinterpret_as_uint64()
 }
 
@@ -13475,7 +13419,7 @@ extern "C" fn objc2_ffi_nw_quic_set_local_max_streams_unidirectional(
 ///   The new number of maximum unidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_local_max_streams_unidirectional(_:_:)
-pub fn nw_quic_set_local_max_streams_unidirectional(
+fn nw_quic_set_local_max_streams_unidirectional(
   metadata : Object,
   max_streams_unidirectional : UInt64,
 ) -> Unit {
@@ -13510,9 +13454,7 @@ extern "C" fn objc2_ffi_nw_quic_get_remote_max_streams_bidirectional(
 ///    Returns the most recent value of the peer's advertised max number of bidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_remote_max_streams_bidirectional(_:)
-pub fn nw_quic_get_remote_max_streams_bidirectional(
-  metadata : Object,
-) -> UInt64 {
+fn nw_quic_get_remote_max_streams_bidirectional(metadata : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_remote_max_streams_bidirectional(metadata).reinterpret_as_uint64()
 }
 
@@ -13541,9 +13483,7 @@ extern "C" fn objc2_ffi_nw_quic_get_remote_max_streams_unidirectional(
 ///    Returns the most recent value of the peer's advertised max number of unidirectional streams.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_remote_max_streams_unidirectional(_:)
-pub fn nw_quic_get_remote_max_streams_unidirectional(
-  metadata : Object,
-) -> UInt64 {
+fn nw_quic_get_remote_max_streams_unidirectional(metadata : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_remote_max_streams_unidirectional(metadata).reinterpret_as_uint64()
 }
 
@@ -13564,9 +13504,7 @@ extern "C" fn objc2_ffi_nw_quic_get_stream_usable_datagram_frame_size(
 ///    Returns the usable datagram frame size.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_stream_usable_datagram_frame_size(_:)
-pub fn nw_quic_get_stream_usable_datagram_frame_size(
-  metadata : Object,
-) -> UInt16 {
+fn nw_quic_get_stream_usable_datagram_frame_size(metadata : Object) -> UInt16 {
   objc2_ffi_nw_quic_get_stream_usable_datagram_frame_size(metadata).to_uint16()
 }
 
@@ -13589,7 +13527,7 @@ extern "C" fn objc2_ffi_nw_quic_get_application_error(
 ///    or UINT64_MAX if no  error has been received.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_application_error(_:)
-pub fn nw_quic_get_application_error(metadata : Object) -> UInt64 {
+fn nw_quic_get_application_error(metadata : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_application_error(metadata).reinterpret_as_uint64()
 }
 
@@ -13607,9 +13545,7 @@ pub fn nw_quic_get_application_error(metadata : Object) -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_application_error_reason(_:)
 #borrow(metadata)
-pub extern "C" fn nw_quic_get_application_error_reason(
-  metadata : Object,
-) -> Bytes = "objc2_nw_quic_get_application_error_reason"
+extern "C" fn nw_quic_get_application_error_reason(metadata : Object) -> Bytes = "objc2_nw_quic_get_application_error_reason"
 
 ///|
 #borrow(metadata, reason)
@@ -13634,7 +13570,7 @@ extern "C" fn objc2_ffi_nw_quic_set_application_error(
 ///   An optional reason string to associate with the error.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_application_error(_:_:_:)
-pub fn nw_quic_set_application_error(
+fn nw_quic_set_application_error(
   metadata : Object,
   application_error : UInt64,
   reason : Bytes,
@@ -13664,7 +13600,7 @@ extern "C" fn objc2_ffi_nw_quic_get_keepalive_interval(
 ///    or 0 if the keep-alive timer is disabled.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_keepalive_interval(_:)
-pub fn nw_quic_get_keepalive_interval(metadata : Object) -> UInt16 {
+fn nw_quic_get_keepalive_interval(metadata : Object) -> UInt16 {
   objc2_ffi_nw_quic_get_keepalive_interval(metadata).to_uint16()
 }
 
@@ -13701,7 +13637,7 @@ extern "C" fn objc2_ffi_nw_quic_set_keepalive_interval(
 ///   keep-alive interval.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_set_keepalive_interval(_:_:)
-pub fn nw_quic_set_keepalive_interval(
+fn nw_quic_set_keepalive_interval(
   metadata : Object,
   keepalive_interval : UInt16,
 ) -> Unit {
@@ -13729,7 +13665,7 @@ extern "C" fn objc2_ffi_nw_quic_get_remote_idle_timeout(
 ///    Returns the idle_timeout value in milliseconds received from the peer.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_remote_idle_timeout(_:)
-pub fn nw_quic_get_remote_idle_timeout(metadata : Object) -> UInt64 {
+fn nw_quic_get_remote_idle_timeout(metadata : Object) -> UInt64 {
   objc2_ffi_nw_quic_get_remote_idle_timeout(metadata).reinterpret_as_uint64()
 }
 
@@ -13789,7 +13725,7 @@ pub fn nw_tcp_create_options() -> @Foundation.NSObject {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_no_delay(_:_:)
 #borrow(options)
-pub extern "C" fn nw_tcp_options_set_no_delay(
+extern "C" fn nw_tcp_options_set_no_delay(
   options : Object,
   no_delay : Bool,
 ) -> Unit = "objc2_nw_tcp_options_set_no_delay"
@@ -13807,7 +13743,7 @@ pub extern "C" fn nw_tcp_options_set_no_delay(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_no_push(_:_:)
 #borrow(options)
-pub extern "C" fn nw_tcp_options_set_no_push(
+extern "C" fn nw_tcp_options_set_no_push(
   options : Object,
   no_push : Bool,
 ) -> Unit = "objc2_nw_tcp_options_set_no_push"
@@ -13824,7 +13760,7 @@ pub extern "C" fn nw_tcp_options_set_no_push(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_no_options(_:_:)
 #borrow(options)
-pub extern "C" fn nw_tcp_options_set_no_options(
+extern "C" fn nw_tcp_options_set_no_options(
   options : Object,
   no_options : Bool,
 ) -> Unit = "objc2_nw_tcp_options_set_no_options"
@@ -13841,7 +13777,7 @@ pub extern "C" fn nw_tcp_options_set_no_options(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_enable_keepalive(_:_:)
 #borrow(options)
-pub extern "C" fn nw_tcp_options_set_enable_keepalive(
+extern "C" fn nw_tcp_options_set_enable_keepalive(
   options : Object,
   enable_keepalive : Bool,
 ) -> Unit = "objc2_nw_tcp_options_set_enable_keepalive"
@@ -13867,7 +13803,7 @@ extern "C" fn objc2_ffi_nw_tcp_options_set_keepalive_count(
 ///   the connection.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_keepalive_count(_:_:)
-pub fn nw_tcp_options_set_keepalive_count(
+fn nw_tcp_options_set_keepalive_count(
   options : Object,
   keepalive_count : UInt32,
 ) -> Unit {
@@ -13897,7 +13833,7 @@ extern "C" fn objc2_ffi_nw_tcp_options_set_keepalive_idle_time(
 ///   probes are sent by TCP.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_keepalive_idle_time(_:_:)
-pub fn nw_tcp_options_set_keepalive_idle_time(
+fn nw_tcp_options_set_keepalive_idle_time(
   options : Object,
   keepalive_idle_time : UInt32,
 ) -> Unit {
@@ -13927,7 +13863,7 @@ extern "C" fn objc2_ffi_nw_tcp_options_set_keepalive_interval(
 ///   keepalive probes.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_keepalive_interval(_:_:)
-pub fn nw_tcp_options_set_keepalive_interval(
+fn nw_tcp_options_set_keepalive_interval(
   options : Object,
   keepalive_interval : UInt32,
 ) -> Unit {
@@ -13956,7 +13892,7 @@ extern "C" fn objc2_ffi_nw_tcp_options_set_maximum_segment_size(
 ///   The maximum segment size in bytes.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_maximum_segment_size(_:_:)
-pub fn nw_tcp_options_set_maximum_segment_size(
+fn nw_tcp_options_set_maximum_segment_size(
   options : Object,
   maximum_segment_size : UInt32,
 ) -> Unit {
@@ -13985,7 +13921,7 @@ extern "C" fn objc2_ffi_nw_tcp_options_set_connection_timeout(
 ///   A timeout for TCP connection establishment, in seconds.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_connection_timeout(_:_:)
-pub fn nw_tcp_options_set_connection_timeout(
+fn nw_tcp_options_set_connection_timeout(
   options : Object,
   connection_timeout : UInt32,
 ) -> Unit {
@@ -14014,7 +13950,7 @@ extern "C" fn objc2_ffi_nw_tcp_options_set_persist_timeout(
 ///   The TCP persist timeout, in seconds.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_persist_timeout(_:_:)
-pub fn nw_tcp_options_set_persist_timeout(
+fn nw_tcp_options_set_persist_timeout(
   options : Object,
   persist_timeout : UInt32,
 ) -> Unit {
@@ -14043,7 +13979,7 @@ extern "C" fn objc2_ffi_nw_tcp_options_set_retransmit_connection_drop_time(
 ///   A timeout for TCP retransmission attempts, in seconds.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_retransmit_connection_drop_time(_:_:)
-pub fn nw_tcp_options_set_retransmit_connection_drop_time(
+fn nw_tcp_options_set_retransmit_connection_drop_time(
   options : Object,
   retransmit_connection_drop_time : UInt32,
 ) -> Unit {
@@ -14067,7 +14003,7 @@ pub fn nw_tcp_options_set_retransmit_connection_drop_time(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_retransmit_fin_drop(_:_:)
 #borrow(options)
-pub extern "C" fn nw_tcp_options_set_retransmit_fin_drop(
+extern "C" fn nw_tcp_options_set_retransmit_fin_drop(
   options : Object,
   retransmit_fin_drop : Bool,
 ) -> Unit = "objc2_nw_tcp_options_set_retransmit_fin_drop"
@@ -14085,7 +14021,7 @@ pub extern "C" fn nw_tcp_options_set_retransmit_fin_drop(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_disable_ack_stretching(_:_:)
 #borrow(options)
-pub extern "C" fn nw_tcp_options_set_disable_ack_stretching(
+extern "C" fn nw_tcp_options_set_disable_ack_stretching(
   options : Object,
   disable_ack_stretching : Bool,
 ) -> Unit = "objc2_nw_tcp_options_set_disable_ack_stretching"
@@ -14110,7 +14046,7 @@ pub extern "C" fn nw_tcp_options_set_disable_ack_stretching(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_enable_fast_open(_:_:)
 #borrow(options)
-pub extern "C" fn nw_tcp_options_set_enable_fast_open(
+extern "C" fn nw_tcp_options_set_enable_fast_open(
   options : Object,
   enable_fast_open : Bool,
 ) -> Unit = "objc2_nw_tcp_options_set_enable_fast_open"
@@ -14128,7 +14064,7 @@ pub extern "C" fn nw_tcp_options_set_enable_fast_open(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_disable_ecn(_:_:)
 #borrow(options)
-pub extern "C" fn nw_tcp_options_set_disable_ecn(
+extern "C" fn nw_tcp_options_set_disable_ecn(
   options : Object,
   disable_ecn : Bool,
 ) -> Unit = "objc2_nw_tcp_options_set_disable_ecn"
@@ -14152,7 +14088,7 @@ extern "C" fn objc2_ffi_nw_tcp_options_set_multipath_force_version(
 ///   The MPTCP version.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_multipath_force_version(_:_:)
-pub fn nw_tcp_options_set_multipath_force_version(
+fn nw_tcp_options_set_multipath_force_version(
   options : Object,
   multipath_force_version : NwMultipathVersion,
 ) -> Unit {
@@ -14173,7 +14109,7 @@ pub fn nw_tcp_options_set_multipath_force_version(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_metadata_is_tcp(_:)
 #borrow(metadata)
-pub extern "C" fn nw_protocol_metadata_is_tcp(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_tcp"
+extern "C" fn nw_protocol_metadata_is_tcp(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_tcp"
 
 ///|
 #borrow(metadata)
@@ -14188,7 +14124,7 @@ extern "C" fn objc2_ffi_nw_tcp_get_available_receive_buffer(
 ///    The number of bytes available in the receive buffer.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_get_available_receive_buffer(_:)
-pub fn nw_tcp_get_available_receive_buffer(metadata : Object) -> UInt32 {
+fn nw_tcp_get_available_receive_buffer(metadata : Object) -> UInt32 {
   objc2_ffi_nw_tcp_get_available_receive_buffer(metadata).reinterpret_as_uint()
 }
 
@@ -14205,7 +14141,7 @@ extern "C" fn objc2_ffi_nw_tcp_get_available_send_buffer(
 ///    The number of bytes waiting to be acknowledged.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_get_available_send_buffer(_:)
-pub fn nw_tcp_get_available_send_buffer(metadata : Object) -> UInt32 {
+fn nw_tcp_get_available_send_buffer(metadata : Object) -> UInt32 {
   objc2_ffi_nw_tcp_get_available_send_buffer(metadata).reinterpret_as_uint()
 }
 
@@ -14251,7 +14187,7 @@ extern "C" fn objc2_ffi_nw_tcp_set_max_pacing_rate(
 ///    error).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_set_max_pacing_rate(_:_:)
-pub fn nw_tcp_set_max_pacing_rate(
+fn nw_tcp_set_max_pacing_rate(
   metadata : Object,
   max_pacing_rate : UInt64,
 ) -> Int32 {
@@ -14314,7 +14250,7 @@ pub fn nw_tls_create_options() -> @Foundation.NSObject {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_metadata_is_tls(_:)
 #borrow(metadata)
-pub extern "C" fn nw_protocol_metadata_is_tls(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_tls"
+extern "C" fn nw_protocol_metadata_is_tls(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_tls"
 
 ///|
 extern "C" fn objc2_ffi_nw_protocol_copy_udp_definition() -> NullableObject = "objc2_nw_protocol_copy_udp_definition"
@@ -14372,7 +14308,7 @@ pub fn nw_udp_create_options() -> @Foundation.NSObject {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_udp_options_set_prefer_no_checksum(_:_:)
 #borrow(options)
-pub extern "C" fn nw_udp_options_set_prefer_no_checksum(
+extern "C" fn nw_udp_options_set_prefer_no_checksum(
   options : Object,
   prefer_no_checksum : Bool,
 ) -> Unit = "objc2_nw_udp_options_set_prefer_no_checksum"
@@ -14409,7 +14345,7 @@ pub fn nw_udp_create_metadata() -> @Foundation.NSObject {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_metadata_is_udp(_:)
 #borrow(metadata)
-pub extern "C" fn nw_protocol_metadata_is_udp(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_udp"
+extern "C" fn nw_protocol_metadata_is_udp(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_udp"
 
 ///|
 extern "C" fn objc2_ffi_nw_protocol_copy_ws_definition() -> NullableObject = "objc2_nw_protocol_copy_ws_definition"
@@ -14476,7 +14412,7 @@ extern "C" fn objc2_ffi_nw_ws_options_add_additional_header(
 ///   The HTTP header value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_options_add_additional_header(_:_:_:)
-pub fn nw_ws_options_add_additional_header(
+fn nw_ws_options_add_additional_header(
   options : Object,
   name : String,
   value : String,
@@ -14507,7 +14443,7 @@ extern "C" fn objc2_ffi_nw_ws_options_add_subprotocol(
 ///   The subprotocol supported by the client.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_options_add_subprotocol(_:_:)
-pub fn nw_ws_options_add_subprotocol(
+fn nw_ws_options_add_subprotocol(
   options : Object,
   subprotocol : String,
 ) -> Unit {
@@ -14533,7 +14469,7 @@ pub fn nw_ws_options_add_subprotocol(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_options_set_auto_reply_ping(_:_:)
 #borrow(options)
-pub extern "C" fn nw_ws_options_set_auto_reply_ping(
+extern "C" fn nw_ws_options_set_auto_reply_ping(
   options : Object,
   auto_reply_ping : Bool,
 ) -> Unit = "objc2_nw_ws_options_set_auto_reply_ping"
@@ -14551,7 +14487,7 @@ pub extern "C" fn nw_ws_options_set_auto_reply_ping(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_options_set_skip_handshake(_:_:)
 #borrow(options)
-pub extern "C" fn nw_ws_options_set_skip_handshake(
+extern "C" fn nw_ws_options_set_skip_handshake(
   options : Object,
   skip_handshake : Bool,
 ) -> Unit = "objc2_nw_ws_options_set_skip_handshake"
@@ -14576,7 +14512,7 @@ extern "C" fn objc2_ffi_nw_ws_options_set_maximum_message_size(
 ///   there is no receive limit. The default maximum message size is 0.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_options_set_maximum_message_size(_:_:)
-pub fn nw_ws_options_set_maximum_message_size(
+fn nw_ws_options_set_maximum_message_size(
   options : Object,
   maximum_message_size : UInt64,
 ) -> Unit {
@@ -14597,7 +14533,7 @@ pub fn nw_ws_options_set_maximum_message_size(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_protocol_metadata_is_ws(_:)
 #borrow(metadata)
-pub extern "C" fn nw_protocol_metadata_is_ws(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_ws"
+extern "C" fn nw_protocol_metadata_is_ws(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_ws"
 
 ///|
 extern "C" fn objc2_ffi_nw_ws_create_metadata(opcode : Int32) -> NullableObject = "objc2_nw_ws_create_metadata"
@@ -14638,7 +14574,7 @@ extern "C" fn objc2_ffi_nw_ws_metadata_get_opcode(metadata : Object) -> Int32 = 
 ///    The opcode on the WebSocket frame.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_metadata_get_opcode(_:)
-pub fn nw_ws_metadata_get_opcode(metadata : Object) -> NwWsOpcode {
+fn nw_ws_metadata_get_opcode(metadata : Object) -> NwWsOpcode {
   (
     @Objc2Runtime.enum_from_i32(objc2_ffi_nw_ws_metadata_get_opcode(metadata)) :
     NwWsOpcode)
@@ -14663,7 +14599,7 @@ extern "C" fn objc2_ffi_nw_ws_metadata_set_close_code(
 ///   The close code on the WebSocket frame.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_metadata_set_close_code(_:_:)
-pub fn nw_ws_metadata_set_close_code(
+fn nw_ws_metadata_set_close_code(
   metadata : Object,
   close_code : NwWsCloseCode,
 ) -> Unit {
@@ -14692,7 +14628,7 @@ extern "C" fn objc2_ffi_nw_ws_metadata_get_close_code(
 ///    The close code on the WebSocket frame.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_metadata_get_close_code(_:)
-pub fn nw_ws_metadata_get_close_code(metadata : Object) -> NwWsCloseCode {
+fn nw_ws_metadata_get_close_code(metadata : Object) -> NwWsCloseCode {
   (
     @Objc2Runtime.enum_from_i32(
       objc2_ffi_nw_ws_metadata_get_close_code(metadata),
@@ -14715,7 +14651,7 @@ pub fn nw_ws_metadata_get_close_code(metadata : Object) -> NwWsCloseCode {
 ///   The handler that gets called when a pong reply is received.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_metadata_set_pong_handler(_:_:_:)
-pub fn nw_ws_metadata_set_pong_handler(
+fn nw_ws_metadata_set_pong_handler(
   metadata : Object,
   client_queue : @Dispatch.DispatchQueue,
   pong_handler : (Object?) -> Unit,
@@ -14738,7 +14674,7 @@ extern "C" fn objc2_ffi_nw_ws_metadata_set_pong_handler(
 ///|
 /// Raw form of `nw_ws_metadata_set_pong_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_ws_metadata_set_pong_handler_raw(
+fn nw_ws_metadata_set_pong_handler_raw(
   metadata : Object,
   client_queue : @Dispatch.DispatchQueue,
   pong_handler : @Objc2Runtime.Block,
@@ -14764,7 +14700,7 @@ pub fn nw_ws_metadata_set_pong_handler_raw(
 ///    Whether the enumeration completed.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_request_enumerate_subprotocols(_:_:)
-pub fn nw_ws_request_enumerate_subprotocols(
+fn nw_ws_request_enumerate_subprotocols(
   request : Object,
   enumerator : (Bytes) -> Bool,
 ) -> Bool {
@@ -14778,7 +14714,7 @@ pub fn nw_ws_request_enumerate_subprotocols(
 /// Raw form of `nw_ws_request_enumerate_subprotocols`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(request, enumerator)
-pub extern "C" fn nw_ws_request_enumerate_subprotocols_raw(
+extern "C" fn nw_ws_request_enumerate_subprotocols_raw(
   request : Object,
   enumerator : @Objc2Runtime.Block,
 ) -> Bool = "objc2_nw_ws_request_enumerate_subprotocols"
@@ -14797,7 +14733,7 @@ pub extern "C" fn nw_ws_request_enumerate_subprotocols_raw(
 ///    Whether the enumeration completed.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_request_enumerate_additional_headers(_:_:)
-pub fn nw_ws_request_enumerate_additional_headers(
+fn nw_ws_request_enumerate_additional_headers(
   request : Object,
   enumerator : (Bytes, Bytes) -> Bool,
 ) -> Bool {
@@ -14811,7 +14747,7 @@ pub fn nw_ws_request_enumerate_additional_headers(
 /// Raw form of `nw_ws_request_enumerate_additional_headers`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(request, enumerator)
-pub extern "C" fn nw_ws_request_enumerate_additional_headers_raw(
+extern "C" fn nw_ws_request_enumerate_additional_headers_raw(
   request : Object,
   enumerator : @Objc2Runtime.Block,
 ) -> Bool = "objc2_nw_ws_request_enumerate_additional_headers"
@@ -14844,7 +14780,7 @@ extern "C" fn objc2_ffi_nw_ws_response_create(
 ///      An instantiated WebSocket server response object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_create(_:_:)
-pub fn nw_ws_response_create(
+fn nw_ws_response_create(
   status : NwWsResponseStatus,
   selected_subprotocol : Bytes,
 ) -> @Foundation.NSObject {
@@ -14875,7 +14811,7 @@ extern "C" fn objc2_ffi_nw_ws_response_get_status(response : Object) -> Int32 = 
 ///    The status of the server's response.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_get_status(_:)
-pub fn nw_ws_response_get_status(response : Object?) -> NwWsResponseStatus {
+fn nw_ws_response_get_status(response : Object?) -> NwWsResponseStatus {
   (
     @Objc2Runtime.enum_from_i32(
       objc2_ffi_nw_ws_response_get_status(
@@ -14896,7 +14832,7 @@ pub fn nw_ws_response_get_status(response : Object?) -> NwWsResponseStatus {
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_get_selected_subprotocol(_:)
 #borrow(response)
-pub extern "C" fn nw_ws_response_get_selected_subprotocol(
+extern "C" fn nw_ws_response_get_selected_subprotocol(
   response : Object,
 ) -> Bytes = "objc2_nw_ws_response_get_selected_subprotocol"
 
@@ -14923,7 +14859,7 @@ extern "C" fn objc2_ffi_nw_ws_response_add_additional_header(
 ///   The HTTP value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_add_additional_header(_:_:_:)
-pub fn nw_ws_response_add_additional_header(
+fn nw_ws_response_add_additional_header(
   response : Object,
   name : String,
   value : String,
@@ -14954,7 +14890,7 @@ extern "C" fn objc2_ffi_nw_ws_metadata_copy_server_response(
 ///    The server response.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_metadata_copy_server_response(_:)
-pub fn nw_ws_metadata_copy_server_response(
+fn nw_ws_metadata_copy_server_response(
   metadata : Object,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -14979,7 +14915,7 @@ pub fn nw_ws_metadata_copy_server_response(
 ///    Whether the enumeration completed.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_enumerate_additional_headers(_:_:)
-pub fn nw_ws_response_enumerate_additional_headers(
+fn nw_ws_response_enumerate_additional_headers(
   response : Object,
   enumerator : (Bytes, Bytes) -> Bool,
 ) -> Bool {
@@ -14993,7 +14929,7 @@ pub fn nw_ws_response_enumerate_additional_headers(
 /// Raw form of `nw_ws_response_enumerate_additional_headers`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(response, enumerator)
-pub extern "C" fn nw_ws_response_enumerate_additional_headers_raw(
+extern "C" fn nw_ws_response_enumerate_additional_headers_raw(
   response : Object,
   enumerator : @Objc2Runtime.Block,
 ) -> Bool = "objc2_nw_ws_response_enumerate_additional_headers"
@@ -15013,7 +14949,7 @@ pub extern "C" fn nw_ws_response_enumerate_additional_headers_raw(
 ///   The callback handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_options_set_client_request_handler(_:_:_:)
-pub fn nw_ws_options_set_client_request_handler(
+fn nw_ws_options_set_client_request_handler(
   options : Object,
   client_queue : @Dispatch.DispatchQueue,
   handler : (Object) -> Object?,
@@ -15036,7 +14972,7 @@ extern "C" fn objc2_ffi_nw_ws_options_set_client_request_handler(
 ///|
 /// Raw form of `nw_ws_options_set_client_request_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn nw_ws_options_set_client_request_handler_raw(
+fn nw_ws_options_set_client_request_handler_raw(
   options : Object,
   client_queue : @Dispatch.DispatchQueue,
   handler : @Objc2Runtime.Block,
@@ -15526,7 +15462,7 @@ fn objc2_blk_bool_of_cstr_cstr(
 }
 
 ///|
-/// `nw_path_t`: a distinct handle over the Network / dispatch object
+/// `nw_path_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWPath(Object)
 
@@ -15542,7 +15478,7 @@ pub fn NWPath::from_object(obj : Object) -> NWPath {
 }
 
 ///|
-/// `nw_error_t`: a distinct handle over the Network / dispatch object
+/// `nw_error_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWError(Object)
 
@@ -15558,7 +15494,7 @@ pub fn NWError::from_object(obj : Object) -> NWError {
 }
 
 ///|
-/// `nw_framer_t`: a distinct handle over the Network / dispatch object
+/// `nw_framer_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWFramer(Object)
 
@@ -15574,7 +15510,7 @@ pub fn NWFramer::from_object(obj : Object) -> NWFramer {
 }
 
 ///|
-/// `nw_browser_t`: a distinct handle over the Network / dispatch object
+/// `nw_browser_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWBrowser(Object)
 
@@ -15590,7 +15526,7 @@ pub fn NWBrowser::from_object(obj : Object) -> NWBrowser {
 }
 
 ///|
-/// `nw_endpoint_t`: a distinct handle over the Network / dispatch object
+/// `nw_endpoint_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWEndpoint(Object)
 
@@ -15606,7 +15542,7 @@ pub fn NWEndpoint::from_object(obj : Object) -> NWEndpoint {
 }
 
 ///|
-/// `nw_listener_t`: a distinct handle over the Network / dispatch object
+/// `nw_listener_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWListener(Object)
 
@@ -15622,7 +15558,7 @@ pub fn NWListener::from_object(obj : Object) -> NWListener {
 }
 
 ///|
-/// `nw_relay_hop_t`: a distinct handle over the Network / dispatch object
+/// `nw_relay_hop_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWRelayHop(Object)
 
@@ -15638,7 +15574,7 @@ pub fn NWRelayHop::from_object(obj : Object) -> NWRelayHop {
 }
 
 ///|
-/// `nw_interface_t`: a distinct handle over the Network / dispatch object
+/// `nw_interface_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWInterface(Object)
 
@@ -15654,7 +15590,7 @@ pub fn NWInterface::from_object(obj : Object) -> NWInterface {
 }
 
 ///|
-/// `nw_txt_record_t`: a distinct handle over the Network / dispatch object
+/// `nw_txt_record_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWTxtRecord(Object)
 
@@ -15670,7 +15606,7 @@ pub fn NWTxtRecord::from_object(obj : Object) -> NWTxtRecord {
 }
 
 ///|
-/// `nw_ws_request_t`: a distinct handle over the Network / dispatch object
+/// `nw_ws_request_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWWsRequest(Object)
 
@@ -15686,7 +15622,7 @@ pub fn NWWsRequest::from_object(obj : Object) -> NWWsRequest {
 }
 
 ///|
-/// `nw_connection_t`: a distinct handle over the Network / dispatch object
+/// `nw_connection_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWConnection(Object)
 
@@ -15702,7 +15638,7 @@ pub fn NWConnection::from_object(obj : Object) -> NWConnection {
 }
 
 ///|
-/// `nw_parameters_t`: a distinct handle over the Network / dispatch object
+/// `nw_parameters_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWParameters(Object)
 
@@ -15718,7 +15654,7 @@ pub fn NWParameters::from_object(obj : Object) -> NWParameters {
 }
 
 ///|
-/// `nw_ws_response_t`: a distinct handle over the Network / dispatch object
+/// `nw_ws_response_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWWsResponse(Object)
 
@@ -15734,7 +15670,7 @@ pub fn NWWsResponse::from_object(obj : Object) -> NWWsResponse {
 }
 
 ///|
-/// `nw_path_monitor_t`: a distinct handle over the Network / dispatch object
+/// `nw_path_monitor_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWPathMonitor(Object)
 
@@ -15750,7 +15686,7 @@ pub fn NWPathMonitor::from_object(obj : Object) -> NWPathMonitor {
 }
 
 ///|
-/// `nw_proxy_config_t`: a distinct handle over the Network / dispatch object
+/// `nw_proxy_config_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWProxyConfig(Object)
 
@@ -15766,7 +15702,7 @@ pub fn NWProxyConfig::from_object(obj : Object) -> NWProxyConfig {
 }
 
 ///|
-/// `nw_browse_result_t`: a distinct handle over the Network / dispatch object
+/// `nw_browse_result_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWBrowseResult(Object)
 
@@ -15782,7 +15718,7 @@ pub fn NWBrowseResult::from_object(obj : Object) -> NWBrowseResult {
 }
 
 ///|
-/// `nw_framer_message_t`: a distinct handle over the Network / dispatch object
+/// `nw_framer_message_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWFramerMessage(Object)
 
@@ -15798,7 +15734,7 @@ pub fn NWFramerMessage::from_object(obj : Object) -> NWFramerMessage {
 }
 
 ///|
-/// `nw_protocol_stack_t`: a distinct handle over the Network / dispatch object
+/// `nw_protocol_stack_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWProtocolStack(Object)
 
@@ -15814,7 +15750,7 @@ pub fn NWProtocolStack::from_object(obj : Object) -> NWProtocolStack {
 }
 
 ///|
-/// `nw_content_context_t`: a distinct handle over the Network / dispatch object
+/// `nw_content_context_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWContentContext(Object)
 
@@ -15830,7 +15766,7 @@ pub fn NWContentContext::from_object(obj : Object) -> NWContentContext {
 }
 
 ///|
-/// `nw_privacy_context_t`: a distinct handle over the Network / dispatch object
+/// `nw_privacy_context_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWPrivacyContext(Object)
 
@@ -15846,7 +15782,7 @@ pub fn NWPrivacyContext::from_object(obj : Object) -> NWPrivacyContext {
 }
 
 ///|
-/// `nw_resolver_config_t`: a distinct handle over the Network / dispatch object
+/// `nw_resolver_config_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWResolverConfig(Object)
 
@@ -15862,7 +15798,7 @@ pub fn NWResolverConfig::from_object(obj : Object) -> NWResolverConfig {
 }
 
 ///|
-/// `nw_connection_group_t`: a distinct handle over the Network / dispatch object
+/// `nw_connection_group_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWConnectionGroup(Object)
 
@@ -15878,7 +15814,7 @@ pub fn NWConnectionGroup::from_object(obj : Object) -> NWConnectionGroup {
 }
 
 ///|
-/// `nw_ethernet_channel_t`: a distinct handle over the Network / dispatch object
+/// `nw_ethernet_channel_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWEthernetChannel(Object)
 
@@ -15894,7 +15830,7 @@ pub fn NWEthernetChannel::from_object(obj : Object) -> NWEthernetChannel {
 }
 
 ///|
-/// `nw_group_descriptor_t`: a distinct handle over the Network / dispatch object
+/// `nw_group_descriptor_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWGroupDescriptor(Object)
 
@@ -15910,7 +15846,7 @@ pub fn NWGroupDescriptor::from_object(obj : Object) -> NWGroupDescriptor {
 }
 
 ///|
-/// `nw_protocol_options_t`: a distinct handle over the Network / dispatch object
+/// `nw_protocol_options_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWProtocolOptions(Object)
 
@@ -15926,7 +15862,7 @@ pub fn NWProtocolOptions::from_object(obj : Object) -> NWProtocolOptions {
 }
 
 ///|
-/// `nw_browse_descriptor_t`: a distinct handle over the Network / dispatch object
+/// `nw_browse_descriptor_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWBrowseDescriptor(Object)
 
@@ -15942,7 +15878,7 @@ pub fn NWBrowseDescriptor::from_object(obj : Object) -> NWBrowseDescriptor {
 }
 
 ///|
-/// `nw_protocol_metadata_t`: a distinct handle over the Network / dispatch object
+/// `nw_protocol_metadata_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWProtocolMetadata(Object)
 
@@ -15958,7 +15894,7 @@ pub fn NWProtocolMetadata::from_object(obj : Object) -> NWProtocolMetadata {
 }
 
 ///|
-/// `nw_resolution_report_t`: a distinct handle over the Network / dispatch object
+/// `nw_resolution_report_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWResolutionReport(Object)
 
@@ -15974,7 +15910,7 @@ pub fn NWResolutionReport::from_object(obj : Object) -> NWResolutionReport {
 }
 
 ///|
-/// `nw_data_transfer_report_t`: a distinct handle over the Network / dispatch object
+/// `nw_data_transfer_report_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWDataTransferReport(Object)
 
@@ -15990,7 +15926,7 @@ pub fn NWDataTransferReport::from_object(obj : Object) -> NWDataTransferReport {
 }
 
 ///|
-/// `nw_protocol_definition_t`: a distinct handle over the Network / dispatch object
+/// `nw_protocol_definition_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWProtocolDefinition(Object)
 
@@ -16006,7 +15942,7 @@ pub fn NWProtocolDefinition::from_object(obj : Object) -> NWProtocolDefinition {
 }
 
 ///|
-/// `nw_advertise_descriptor_t`: a distinct handle over the Network / dispatch object
+/// `nw_advertise_descriptor_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWAdvertiseDescriptor(Object)
 
@@ -16024,7 +15960,7 @@ pub fn NWAdvertiseDescriptor::from_object(
 }
 
 ///|
-/// `nw_establishment_report_t`: a distinct handle over the Network / dispatch object
+/// `nw_establishment_report_t`: a distinct handle over the C API object
 /// (GC-retained like any `Object`).
 pub struct NWEstablishmentReport(Object)
 
@@ -16054,6 +15990,14 @@ pub fn NWTxtRecord::with_bytes(
 /// `nw_txt_record_create_dictionary` as a method.
 pub fn NWTxtRecord::dictionary() -> NWTxtRecord {
   NWTxtRecord(nw_txt_record_create_dictionary().as_object())
+}
+
+///|
+/// `nw_txt_record_copy` as a method.
+pub fn NWTxtRecord::copy(txt_record? : NWTxtRecord) -> NWTxtRecord? {
+  nw_txt_record_copy(txt_record.map(fn(x) { x.0 })).map(fn(o) {
+    NWTxtRecord(o.as_object())
+  })
 }
 
 ///|
@@ -16093,6 +16037,12 @@ pub fn NWTxtRecord::remove_key(self : NWTxtRecord, key : String) -> Bool {
 }
 
 ///|
+/// `nw_txt_record_get_key_count` as a method.
+pub fn NWTxtRecord::key_count(txt_record? : NWTxtRecord) -> UInt64 {
+  nw_txt_record_get_key_count(txt_record.map(fn(x) { x.0 }))
+}
+
+///|
 /// `nw_txt_record_access_bytes` as a method.
 pub fn NWTxtRecord::access_bytes(
   self : NWTxtRecord,
@@ -16108,6 +16058,12 @@ pub fn NWTxtRecord::apply(
   applier : (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool,
 ) -> Bool {
   nw_txt_record_apply(self.0, applier)
+}
+
+///|
+/// `nw_txt_record_is_equal` as a method.
+pub fn NWTxtRecord::is_equal(left? : NWTxtRecord, right? : NWTxtRecord) -> Bool {
+  nw_txt_record_is_equal(left.map(fn(x) { x.0 }), right.map(fn(x) { x.0 }))
 }
 
 ///|
@@ -16254,13 +16210,13 @@ pub fn NWEndpoint::host(hostname : String, port : String) -> NWEndpoint {
 
 ///|
 /// `nw_endpoint_get_hostname` as a method.
-pub fn NWEndpoint::hostname(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::get_hostname(self : NWEndpoint) -> Bytes {
   nw_endpoint_get_hostname(self.0)
 }
 
 ///|
 /// `nw_endpoint_copy_port_string` as a method.
-pub fn NWEndpoint::port_string(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::copy_port_string(self : NWEndpoint) -> Bytes {
   nw_endpoint_copy_port_string(self.0)
 }
 
@@ -16297,7 +16253,7 @@ pub fn NWEndpoint::address(
 
 ///|
 /// `nw_endpoint_copy_address_string` as a method.
-pub fn NWEndpoint::address_string(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::copy_address_string(self : NWEndpoint) -> Bytes {
   nw_endpoint_copy_address_string(self.0)
 }
 
@@ -16321,19 +16277,19 @@ pub fn NWEndpoint::bonjour_service(
 
 ///|
 /// `nw_endpoint_get_bonjour_service_name` as a method.
-pub fn NWEndpoint::bonjour_service_name(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::get_bonjour_service_name(self : NWEndpoint) -> Bytes {
   nw_endpoint_get_bonjour_service_name(self.0)
 }
 
 ///|
 /// `nw_endpoint_get_bonjour_service_type` as a method.
-pub fn NWEndpoint::bonjour_service_type(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::get_bonjour_service_type(self : NWEndpoint) -> Bytes {
   nw_endpoint_get_bonjour_service_type(self.0)
 }
 
 ///|
 /// `nw_endpoint_get_bonjour_service_domain` as a method.
-pub fn NWEndpoint::bonjour_service_domain(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::get_bonjour_service_domain(self : NWEndpoint) -> Bytes {
   nw_endpoint_get_bonjour_service_domain(self.0)
 }
 
@@ -16613,10 +16569,12 @@ pub fn NWParameters::secure_udp(
 pub fn NWParameters::custom_ip(
   custom_ip_protocol_number : Int32,
   configure_ip : (NWProtocolOptions) -> Unit,
-) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
-  nw_parameters_create_custom_ip(custom_ip_protocol_number, fn(a0) {
-    configure_ip(NWProtocolOptions(a0))
-  })
+) -> NWParameters raise @Objc2Runtime.CocoaError {
+  NWParameters(
+    nw_parameters_create_custom_ip(custom_ip_protocol_number, fn(a0) {
+      configure_ip(NWProtocolOptions(a0))
+    }).as_object(),
+  )
 }
 
 ///|
@@ -17094,6 +17052,18 @@ pub fn NWBrowseDescriptor::application_service_name(
 /// `nw_browse_result_copy_endpoint` as a method.
 pub fn NWBrowseResult::endpoint(self : NWBrowseResult) -> NWEndpoint {
   NWEndpoint(nw_browse_result_copy_endpoint(self.0).as_object())
+}
+
+///|
+/// `nw_browse_result_get_changes` as a method.
+pub fn NWBrowseResult::changes(
+  old_result? : NWBrowseResult,
+  new_result? : NWBrowseResult,
+) -> UInt64 {
+  nw_browse_result_get_changes(
+    old_result.map(fn(x) { x.0 }),
+    new_result.map(fn(x) { x.0 }),
+  )
 }
 
 ///|
@@ -17661,6 +17631,35 @@ pub fn NWGroupDescriptor::enumerate_endpoints(
 }
 
 ///|
+/// `nw_multicast_group_descriptor_set_specific_source` as a method.
+pub fn NWGroupDescriptor::multicast_group_descriptor_set_specific_source(
+  self : NWGroupDescriptor,
+  source : NWEndpoint,
+) -> Unit {
+  nw_multicast_group_descriptor_set_specific_source(self.0, source.0)
+}
+
+///|
+/// `nw_multicast_group_descriptor_set_disable_unicast_traffic` as a method.
+pub fn NWGroupDescriptor::multicast_group_descriptor_set_disable_unicast_traffic(
+  self : NWGroupDescriptor,
+  disable_unicast_traffic : Bool,
+) -> Unit {
+  nw_multicast_group_descriptor_set_disable_unicast_traffic(
+    self.0,
+    disable_unicast_traffic,
+  )
+}
+
+///|
+/// `nw_multicast_group_descriptor_get_disable_unicast_traffic` as a method.
+pub fn NWGroupDescriptor::multicast_group_descriptor_get_disable_unicast_traffic(
+  self : NWGroupDescriptor,
+) -> Bool {
+  nw_multicast_group_descriptor_get_disable_unicast_traffic(self.0)
+}
+
+///|
 /// `nw_connection_group_create` as a method.
 pub fn NWConnectionGroup::new(
   group_descriptor : NWGroupDescriptor,
@@ -18214,8 +18213,10 @@ pub fn NWDataTransferReport::path_radio_type(
 pub fn NWEthernetChannel::new(
   ether_type : UInt16,
   interface : NWInterface,
-) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
-  nw_ethernet_channel_create(ether_type, interface.0)
+) -> NWEthernetChannel raise @Objc2Runtime.CocoaError {
+  NWEthernetChannel(
+    nw_ethernet_channel_create(ether_type, interface.0).as_object(),
+  )
 }
 
 ///|
@@ -18224,11 +18225,13 @@ pub fn NWEthernetChannel::with_parameters(
   ether_type : UInt16,
   interface : NWInterface,
   parameters : NWParameters,
-) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
-  nw_ethernet_channel_create_with_parameters(
-    ether_type,
-    interface.0,
-    parameters.0,
+) -> NWEthernetChannel raise @Objc2Runtime.CocoaError {
+  NWEthernetChannel(
+    nw_ethernet_channel_create_with_parameters(
+      ether_type,
+      interface.0,
+      parameters.0,
+    ).as_object(),
   )
 }
 
@@ -18296,6 +18299,16 @@ pub fn NWEthernetChannel::send(
 }
 
 ///|
+/// `nw_framer_protocol_create_message` as a method.
+pub fn NWFramer::protocol_create_message(
+  definition : NWProtocolDefinition,
+) -> NWProtocolMetadata {
+  NWProtocolMetadata(
+    nw_framer_protocol_create_message(definition.0).as_object(),
+  )
+}
+
+///|
 /// `nw_protocol_metadata_is_framer_message` as a method.
 pub fn NWProtocolMetadata::is_framer_message(self : NWProtocolMetadata) -> Bool {
   nw_protocol_metadata_is_framer_message(self.0)
@@ -18305,6 +18318,65 @@ pub fn NWProtocolMetadata::is_framer_message(self : NWProtocolMetadata) -> Bool 
 /// `nw_framer_message_create` as a method.
 pub fn NWFramer::message_create(self : NWFramer) -> NWProtocolMetadata {
   NWProtocolMetadata(nw_framer_message_create(self.0).as_object())
+}
+
+///|
+/// `nw_framer_message_set_value` as a method.
+pub fn NWFramerMessage::set_value(
+  message : NWProtocolMetadata,
+  key : String,
+  value : Bytes,
+  dispose_value : (@Objc2Runtime.Ptr) -> Unit,
+) -> Unit {
+  nw_framer_message_set_value(message.0, key, value, dispose_value)
+}
+
+///|
+/// `nw_framer_message_access_value` as a method.
+pub fn NWFramerMessage::access_value(
+  message : NWProtocolMetadata,
+  key : String,
+  access_value : (@Objc2Runtime.Ptr) -> Bool,
+) -> Bool {
+  nw_framer_message_access_value(message.0, key, access_value)
+}
+
+///|
+/// `nw_framer_message_set_object_value` as a method.
+pub fn NWFramerMessage::set_object_value(
+  message : NWProtocolMetadata,
+  key : String,
+  value? : Object,
+) -> Unit {
+  nw_framer_message_set_object_value(message.0, key, value)
+}
+
+///|
+/// `nw_framer_message_copy_object_value` as a method.
+pub fn NWFramerMessage::copy_object_value(
+  message : NWProtocolMetadata,
+  key : String,
+) -> Object? {
+  nw_framer_message_copy_object_value(message.0, key)
+}
+
+///|
+/// `nw_framer_options_set_object_value` as a method.
+pub fn NWFramer::options_set_object_value(
+  options : NWProtocolOptions,
+  key : String,
+  value? : Object,
+) -> Unit {
+  nw_framer_options_set_object_value(options.0, key, value)
+}
+
+///|
+/// `nw_framer_options_copy_object_value` as a method.
+pub fn NWFramer::options_copy_object_value(
+  options : NWProtocolOptions,
+  key : String,
+) -> Object? {
+  nw_framer_options_copy_object_value(options.0, key)
 }
 
 ///|
@@ -18523,9 +18595,117 @@ pub fn NWFramer::options(self : NWFramer) -> NWProtocolOptions {
 }
 
 ///|
+/// `nw_ip_options_set_version` as a method.
+pub fn NWProtocolOptions::ip_options_set_version(
+  self : NWProtocolOptions,
+  version : NwIpVersion,
+) -> Unit {
+  nw_ip_options_set_version(self.0, version)
+}
+
+///|
+/// `nw_ip_options_set_hop_limit` as a method.
+pub fn NWProtocolOptions::ip_options_set_hop_limit(
+  self : NWProtocolOptions,
+  hop_limit : Int32,
+) -> Unit {
+  nw_ip_options_set_hop_limit(self.0, hop_limit)
+}
+
+///|
+/// `nw_ip_options_set_use_minimum_mtu` as a method.
+pub fn NWProtocolOptions::ip_options_set_use_minimum_mtu(
+  self : NWProtocolOptions,
+  use_minimum_mtu : Bool,
+) -> Unit {
+  nw_ip_options_set_use_minimum_mtu(self.0, use_minimum_mtu)
+}
+
+///|
+/// `nw_ip_options_set_disable_fragmentation` as a method.
+pub fn NWProtocolOptions::ip_options_set_disable_fragmentation(
+  self : NWProtocolOptions,
+  disable_fragmentation : Bool,
+) -> Unit {
+  nw_ip_options_set_disable_fragmentation(self.0, disable_fragmentation)
+}
+
+///|
+/// `nw_ip_options_set_calculate_receive_time` as a method.
+pub fn NWProtocolOptions::ip_options_set_calculate_receive_time(
+  self : NWProtocolOptions,
+  calculate_receive_time : Bool,
+) -> Unit {
+  nw_ip_options_set_calculate_receive_time(self.0, calculate_receive_time)
+}
+
+///|
+/// `nw_ip_options_set_local_address_preference` as a method.
+pub fn NWProtocolOptions::ip_options_set_local_address_preference(
+  self : NWProtocolOptions,
+  preference : NwIpLocalAddressPreference,
+) -> Unit {
+  nw_ip_options_set_local_address_preference(self.0, preference)
+}
+
+///|
+/// `nw_ip_options_set_disable_multicast_loopback` as a method.
+pub fn NWProtocolOptions::ip_options_set_disable_multicast_loopback(
+  self : NWProtocolOptions,
+  disable_multicast_loopback : Bool,
+) -> Unit {
+  nw_ip_options_set_disable_multicast_loopback(
+    self.0,
+    disable_multicast_loopback,
+  )
+}
+
+///|
 /// `nw_protocol_metadata_is_ip` as a method.
 pub fn NWProtocolMetadata::is_ip(self : NWProtocolMetadata) -> Bool {
   nw_protocol_metadata_is_ip(self.0)
+}
+
+///|
+/// `nw_ip_metadata_set_ecn_flag` as a method.
+pub fn NWProtocolMetadata::ip_metadata_set_ecn_flag(
+  self : NWProtocolMetadata,
+  ecn_flag : NwIpEcnFlag,
+) -> Unit {
+  nw_ip_metadata_set_ecn_flag(self.0, ecn_flag)
+}
+
+///|
+/// `nw_ip_metadata_get_ecn_flag` as a method.
+pub fn NWProtocolMetadata::ip_metadata_get_ecn_flag(
+  self : NWProtocolMetadata,
+) -> NwIpEcnFlag {
+  nw_ip_metadata_get_ecn_flag(self.0)
+}
+
+///|
+/// `nw_ip_metadata_set_service_class` as a method.
+pub fn NWProtocolMetadata::ip_metadata_set_service_class(
+  self : NWProtocolMetadata,
+  service_class : NwServiceClass,
+) -> Unit {
+  nw_ip_metadata_set_service_class(self.0, service_class)
+}
+
+///|
+/// `nw_ip_metadata_get_service_class` as a method.
+pub fn NWProtocolMetadata::ip_metadata_get_service_class(
+  self : NWProtocolMetadata,
+) -> NwServiceClass {
+  nw_ip_metadata_get_service_class(self.0)
+}
+
+///|
+/// `nw_ip_metadata_get_receive_time` as a method.
+pub fn NWProtocolMetadata::ip_metadata_get_receive_time(
+  self : NWProtocolMetadata,
+) -> UInt64 {
+  nw_ip_metadata_get_receive_time(self.0)
 }
 
 ///|
@@ -18544,8 +18724,10 @@ pub fn NWListener::with_port(
 pub fn NWListener::with_launchd_key(
   parameters : NWParameters,
   launchd_key : String,
-) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
-  nw_listener_create_with_launchd_key(parameters.0, launchd_key)
+) -> NWListener raise @Objc2Runtime.CocoaError {
+  NWListener(
+    nw_listener_create_with_launchd_key(parameters.0, launchd_key).as_object(),
+  )
 }
 
 ///|
@@ -18681,8 +18863,8 @@ pub fn NWPathMonitor::with_type(
 
 ///|
 /// `nw_path_monitor_create_for_ethernet_channel` as a method.
-pub fn NWPathMonitor::for_ethernet_channel() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
-  nw_path_monitor_create_for_ethernet_channel()
+pub fn NWPathMonitor::for_ethernet_channel() -> NWPathMonitor raise @Objc2Runtime.CocoaError {
+  NWPathMonitor(nw_path_monitor_create_for_ethernet_channel().as_object())
 }
 
 ///|
@@ -18742,9 +18924,512 @@ pub fn NWProtocolOptions::is_quic(self : NWProtocolOptions) -> Bool {
 }
 
 ///|
+/// `nw_quic_add_tls_application_protocol` as a method.
+pub fn NWProtocolOptions::quic_add_tls_application_protocol(
+  self : NWProtocolOptions,
+  application_protocol : String,
+) -> Unit {
+  nw_quic_add_tls_application_protocol(self.0, application_protocol)
+}
+
+///|
+/// `nw_quic_get_stream_is_unidirectional` as a method.
+pub fn NWProtocolOptions::quic_get_stream_is_unidirectional(
+  self : NWProtocolOptions,
+) -> Bool {
+  nw_quic_get_stream_is_unidirectional(self.0)
+}
+
+///|
+/// `nw_quic_set_stream_is_unidirectional` as a method.
+pub fn NWProtocolOptions::quic_set_stream_is_unidirectional(
+  self : NWProtocolOptions,
+  is_unidirectional : Bool,
+) -> Unit {
+  nw_quic_set_stream_is_unidirectional(self.0, is_unidirectional)
+}
+
+///|
+/// `nw_quic_get_stream_is_datagram` as a method.
+pub fn NWProtocolOptions::quic_get_stream_is_datagram(
+  self : NWProtocolOptions,
+) -> Bool {
+  nw_quic_get_stream_is_datagram(self.0)
+}
+
+///|
+/// `nw_quic_set_stream_is_datagram` as a method.
+pub fn NWProtocolOptions::quic_set_stream_is_datagram(
+  self : NWProtocolOptions,
+  is_datagram : Bool,
+) -> Unit {
+  nw_quic_set_stream_is_datagram(self.0, is_datagram)
+}
+
+///|
+/// `nw_quic_get_initial_max_data` as a method.
+pub fn NWProtocolOptions::quic_get_initial_max_data(
+  self : NWProtocolOptions,
+) -> UInt64 {
+  nw_quic_get_initial_max_data(self.0)
+}
+
+///|
+/// `nw_quic_set_initial_max_data` as a method.
+pub fn NWProtocolOptions::quic_set_initial_max_data(
+  self : NWProtocolOptions,
+  initial_max_data : UInt64,
+) -> Unit {
+  nw_quic_set_initial_max_data(self.0, initial_max_data)
+}
+
+///|
+/// `nw_quic_get_max_udp_payload_size` as a method.
+pub fn NWProtocolOptions::quic_get_max_udp_payload_size(
+  self : NWProtocolOptions,
+) -> UInt16 {
+  nw_quic_get_max_udp_payload_size(self.0)
+}
+
+///|
+/// `nw_quic_set_max_udp_payload_size` as a method.
+pub fn NWProtocolOptions::quic_set_max_udp_payload_size(
+  self : NWProtocolOptions,
+  max_udp_payload_size : UInt16,
+) -> Unit {
+  nw_quic_set_max_udp_payload_size(self.0, max_udp_payload_size)
+}
+
+///|
+/// `nw_quic_get_idle_timeout` as a method.
+pub fn NWProtocolOptions::quic_get_idle_timeout(
+  self : NWProtocolOptions,
+) -> UInt32 {
+  nw_quic_get_idle_timeout(self.0)
+}
+
+///|
+/// `nw_quic_set_idle_timeout` as a method.
+pub fn NWProtocolOptions::quic_set_idle_timeout(
+  self : NWProtocolOptions,
+  idle_timeout : UInt32,
+) -> Unit {
+  nw_quic_set_idle_timeout(self.0, idle_timeout)
+}
+
+///|
+/// `nw_quic_get_initial_max_streams_bidirectional` as a method.
+pub fn NWProtocolOptions::quic_get_initial_max_streams_bidirectional(
+  self : NWProtocolOptions,
+) -> UInt64 {
+  nw_quic_get_initial_max_streams_bidirectional(self.0)
+}
+
+///|
+/// `nw_quic_set_initial_max_streams_bidirectional` as a method.
+pub fn NWProtocolOptions::quic_set_initial_max_streams_bidirectional(
+  self : NWProtocolOptions,
+  initial_max_streams_bidirectional : UInt64,
+) -> Unit {
+  nw_quic_set_initial_max_streams_bidirectional(
+    self.0,
+    initial_max_streams_bidirectional,
+  )
+}
+
+///|
+/// `nw_quic_get_initial_max_streams_unidirectional` as a method.
+pub fn NWProtocolOptions::quic_get_initial_max_streams_unidirectional(
+  self : NWProtocolOptions,
+) -> UInt64 {
+  nw_quic_get_initial_max_streams_unidirectional(self.0)
+}
+
+///|
+/// `nw_quic_set_initial_max_streams_unidirectional` as a method.
+pub fn NWProtocolOptions::quic_set_initial_max_streams_unidirectional(
+  self : NWProtocolOptions,
+  initial_max_streams_unidirectional : UInt64,
+) -> Unit {
+  nw_quic_set_initial_max_streams_unidirectional(
+    self.0,
+    initial_max_streams_unidirectional,
+  )
+}
+
+///|
+/// `nw_quic_get_initial_max_stream_data_bidirectional_local` as a method.
+pub fn NWProtocolOptions::quic_get_initial_max_stream_data_bidirectional_local(
+  self : NWProtocolOptions,
+) -> UInt64 {
+  nw_quic_get_initial_max_stream_data_bidirectional_local(self.0)
+}
+
+///|
+/// `nw_quic_set_initial_max_stream_data_bidirectional_local` as a method.
+pub fn NWProtocolOptions::quic_set_initial_max_stream_data_bidirectional_local(
+  self : NWProtocolOptions,
+  initial_max_stream_data_bidirectional_local : UInt64,
+) -> Unit {
+  nw_quic_set_initial_max_stream_data_bidirectional_local(
+    self.0,
+    initial_max_stream_data_bidirectional_local,
+  )
+}
+
+///|
+/// `nw_quic_get_initial_max_stream_data_bidirectional_remote` as a method.
+pub fn NWProtocolOptions::quic_get_initial_max_stream_data_bidirectional_remote(
+  self : NWProtocolOptions,
+) -> UInt64 {
+  nw_quic_get_initial_max_stream_data_bidirectional_remote(self.0)
+}
+
+///|
+/// `nw_quic_set_initial_max_stream_data_bidirectional_remote` as a method.
+pub fn NWProtocolOptions::quic_set_initial_max_stream_data_bidirectional_remote(
+  self : NWProtocolOptions,
+  initial_max_stream_data_bidirectional_remote : UInt64,
+) -> Unit {
+  nw_quic_set_initial_max_stream_data_bidirectional_remote(
+    self.0,
+    initial_max_stream_data_bidirectional_remote,
+  )
+}
+
+///|
+/// `nw_quic_get_initial_max_stream_data_unidirectional` as a method.
+pub fn NWProtocolOptions::quic_get_initial_max_stream_data_unidirectional(
+  self : NWProtocolOptions,
+) -> UInt64 {
+  nw_quic_get_initial_max_stream_data_unidirectional(self.0)
+}
+
+///|
+/// `nw_quic_set_initial_max_stream_data_unidirectional` as a method.
+pub fn NWProtocolOptions::quic_set_initial_max_stream_data_unidirectional(
+  self : NWProtocolOptions,
+  initial_max_stream_data_unidirectional : UInt64,
+) -> Unit {
+  nw_quic_set_initial_max_stream_data_unidirectional(
+    self.0,
+    initial_max_stream_data_unidirectional,
+  )
+}
+
+///|
+/// `nw_quic_get_max_datagram_frame_size` as a method.
+pub fn NWProtocolOptions::quic_get_max_datagram_frame_size(
+  self : NWProtocolOptions,
+) -> UInt16 {
+  nw_quic_get_max_datagram_frame_size(self.0)
+}
+
+///|
+/// `nw_quic_set_max_datagram_frame_size` as a method.
+pub fn NWProtocolOptions::quic_set_max_datagram_frame_size(
+  self : NWProtocolOptions,
+  max_datagram_frame_size : UInt16,
+) -> Unit {
+  nw_quic_set_max_datagram_frame_size(self.0, max_datagram_frame_size)
+}
+
+///|
 /// `nw_protocol_metadata_is_quic` as a method.
 pub fn NWProtocolMetadata::is_quic(self : NWProtocolMetadata) -> Bool {
   nw_protocol_metadata_is_quic(self.0)
+}
+
+///|
+/// `nw_quic_get_stream_id` as a method.
+pub fn NWProtocolMetadata::quic_get_stream_id(
+  self : NWProtocolMetadata,
+) -> UInt64 {
+  nw_quic_get_stream_id(self.0)
+}
+
+///|
+/// `nw_quic_get_stream_type` as a method.
+pub fn NWProtocolMetadata::quic_get_stream_type(
+  self : NWProtocolMetadata,
+) -> Int32 {
+  nw_quic_get_stream_type(self.0)
+}
+
+///|
+/// `nw_quic_get_stream_application_error` as a method.
+pub fn NWProtocolMetadata::quic_get_stream_application_error(
+  self : NWProtocolMetadata,
+) -> UInt64 {
+  nw_quic_get_stream_application_error(self.0)
+}
+
+///|
+/// `nw_quic_set_stream_application_error` as a method.
+pub fn NWProtocolMetadata::quic_set_stream_application_error(
+  self : NWProtocolMetadata,
+  application_error : UInt64,
+) -> Unit {
+  nw_quic_set_stream_application_error(self.0, application_error)
+}
+
+///|
+/// `nw_quic_get_local_max_streams_bidirectional` as a method.
+pub fn NWProtocolMetadata::quic_get_local_max_streams_bidirectional(
+  self : NWProtocolMetadata,
+) -> UInt64 {
+  nw_quic_get_local_max_streams_bidirectional(self.0)
+}
+
+///|
+/// `nw_quic_set_local_max_streams_bidirectional` as a method.
+pub fn NWProtocolMetadata::quic_set_local_max_streams_bidirectional(
+  self : NWProtocolMetadata,
+  max_streams_bidirectional : UInt64,
+) -> Unit {
+  nw_quic_set_local_max_streams_bidirectional(self.0, max_streams_bidirectional)
+}
+
+///|
+/// `nw_quic_get_local_max_streams_unidirectional` as a method.
+pub fn NWProtocolMetadata::quic_get_local_max_streams_unidirectional(
+  self : NWProtocolMetadata,
+) -> UInt64 {
+  nw_quic_get_local_max_streams_unidirectional(self.0)
+}
+
+///|
+/// `nw_quic_set_local_max_streams_unidirectional` as a method.
+pub fn NWProtocolMetadata::quic_set_local_max_streams_unidirectional(
+  self : NWProtocolMetadata,
+  max_streams_unidirectional : UInt64,
+) -> Unit {
+  nw_quic_set_local_max_streams_unidirectional(
+    self.0,
+    max_streams_unidirectional,
+  )
+}
+
+///|
+/// `nw_quic_get_remote_max_streams_bidirectional` as a method.
+pub fn NWProtocolMetadata::quic_get_remote_max_streams_bidirectional(
+  self : NWProtocolMetadata,
+) -> UInt64 {
+  nw_quic_get_remote_max_streams_bidirectional(self.0)
+}
+
+///|
+/// `nw_quic_get_remote_max_streams_unidirectional` as a method.
+pub fn NWProtocolMetadata::quic_get_remote_max_streams_unidirectional(
+  self : NWProtocolMetadata,
+) -> UInt64 {
+  nw_quic_get_remote_max_streams_unidirectional(self.0)
+}
+
+///|
+/// `nw_quic_get_stream_usable_datagram_frame_size` as a method.
+pub fn NWProtocolMetadata::quic_get_stream_usable_datagram_frame_size(
+  self : NWProtocolMetadata,
+) -> UInt16 {
+  nw_quic_get_stream_usable_datagram_frame_size(self.0)
+}
+
+///|
+/// `nw_quic_get_application_error` as a method.
+pub fn NWProtocolMetadata::quic_get_application_error(
+  self : NWProtocolMetadata,
+) -> UInt64 {
+  nw_quic_get_application_error(self.0)
+}
+
+///|
+/// `nw_quic_get_application_error_reason` as a method.
+pub fn NWProtocolMetadata::quic_get_application_error_reason(
+  self : NWProtocolMetadata,
+) -> Bytes {
+  nw_quic_get_application_error_reason(self.0)
+}
+
+///|
+/// `nw_quic_set_application_error` as a method.
+pub fn NWProtocolMetadata::quic_set_application_error(
+  self : NWProtocolMetadata,
+  application_error : UInt64,
+  reason : Bytes,
+) -> Unit {
+  nw_quic_set_application_error(self.0, application_error, reason)
+}
+
+///|
+/// `nw_quic_get_keepalive_interval` as a method.
+pub fn NWProtocolMetadata::quic_get_keepalive_interval(
+  self : NWProtocolMetadata,
+) -> UInt16 {
+  nw_quic_get_keepalive_interval(self.0)
+}
+
+///|
+/// `nw_quic_set_keepalive_interval` as a method.
+pub fn NWProtocolMetadata::quic_set_keepalive_interval(
+  self : NWProtocolMetadata,
+  keepalive_interval : UInt16,
+) -> Unit {
+  nw_quic_set_keepalive_interval(self.0, keepalive_interval)
+}
+
+///|
+/// `nw_quic_get_remote_idle_timeout` as a method.
+pub fn NWProtocolMetadata::quic_get_remote_idle_timeout(
+  self : NWProtocolMetadata,
+) -> UInt64 {
+  nw_quic_get_remote_idle_timeout(self.0)
+}
+
+///|
+/// `nw_tcp_options_set_no_delay` as a method.
+pub fn NWProtocolOptions::tcp_options_set_no_delay(
+  self : NWProtocolOptions,
+  no_delay : Bool,
+) -> Unit {
+  nw_tcp_options_set_no_delay(self.0, no_delay)
+}
+
+///|
+/// `nw_tcp_options_set_no_push` as a method.
+pub fn NWProtocolOptions::tcp_options_set_no_push(
+  self : NWProtocolOptions,
+  no_push : Bool,
+) -> Unit {
+  nw_tcp_options_set_no_push(self.0, no_push)
+}
+
+///|
+/// `nw_tcp_options_set_no_options` as a method.
+pub fn NWProtocolOptions::tcp_options_set_no_options(
+  self : NWProtocolOptions,
+  no_options : Bool,
+) -> Unit {
+  nw_tcp_options_set_no_options(self.0, no_options)
+}
+
+///|
+/// `nw_tcp_options_set_enable_keepalive` as a method.
+pub fn NWProtocolOptions::tcp_options_set_enable_keepalive(
+  self : NWProtocolOptions,
+  enable_keepalive : Bool,
+) -> Unit {
+  nw_tcp_options_set_enable_keepalive(self.0, enable_keepalive)
+}
+
+///|
+/// `nw_tcp_options_set_keepalive_count` as a method.
+pub fn NWProtocolOptions::tcp_options_set_keepalive_count(
+  self : NWProtocolOptions,
+  keepalive_count : UInt32,
+) -> Unit {
+  nw_tcp_options_set_keepalive_count(self.0, keepalive_count)
+}
+
+///|
+/// `nw_tcp_options_set_keepalive_idle_time` as a method.
+pub fn NWProtocolOptions::tcp_options_set_keepalive_idle_time(
+  self : NWProtocolOptions,
+  keepalive_idle_time : UInt32,
+) -> Unit {
+  nw_tcp_options_set_keepalive_idle_time(self.0, keepalive_idle_time)
+}
+
+///|
+/// `nw_tcp_options_set_keepalive_interval` as a method.
+pub fn NWProtocolOptions::tcp_options_set_keepalive_interval(
+  self : NWProtocolOptions,
+  keepalive_interval : UInt32,
+) -> Unit {
+  nw_tcp_options_set_keepalive_interval(self.0, keepalive_interval)
+}
+
+///|
+/// `nw_tcp_options_set_maximum_segment_size` as a method.
+pub fn NWProtocolOptions::tcp_options_set_maximum_segment_size(
+  self : NWProtocolOptions,
+  maximum_segment_size : UInt32,
+) -> Unit {
+  nw_tcp_options_set_maximum_segment_size(self.0, maximum_segment_size)
+}
+
+///|
+/// `nw_tcp_options_set_connection_timeout` as a method.
+pub fn NWProtocolOptions::tcp_options_set_connection_timeout(
+  self : NWProtocolOptions,
+  connection_timeout : UInt32,
+) -> Unit {
+  nw_tcp_options_set_connection_timeout(self.0, connection_timeout)
+}
+
+///|
+/// `nw_tcp_options_set_persist_timeout` as a method.
+pub fn NWProtocolOptions::tcp_options_set_persist_timeout(
+  self : NWProtocolOptions,
+  persist_timeout : UInt32,
+) -> Unit {
+  nw_tcp_options_set_persist_timeout(self.0, persist_timeout)
+}
+
+///|
+/// `nw_tcp_options_set_retransmit_connection_drop_time` as a method.
+pub fn NWProtocolOptions::tcp_options_set_retransmit_connection_drop_time(
+  self : NWProtocolOptions,
+  retransmit_connection_drop_time : UInt32,
+) -> Unit {
+  nw_tcp_options_set_retransmit_connection_drop_time(
+    self.0,
+    retransmit_connection_drop_time,
+  )
+}
+
+///|
+/// `nw_tcp_options_set_retransmit_fin_drop` as a method.
+pub fn NWProtocolOptions::tcp_options_set_retransmit_fin_drop(
+  self : NWProtocolOptions,
+  retransmit_fin_drop : Bool,
+) -> Unit {
+  nw_tcp_options_set_retransmit_fin_drop(self.0, retransmit_fin_drop)
+}
+
+///|
+/// `nw_tcp_options_set_disable_ack_stretching` as a method.
+pub fn NWProtocolOptions::tcp_options_set_disable_ack_stretching(
+  self : NWProtocolOptions,
+  disable_ack_stretching : Bool,
+) -> Unit {
+  nw_tcp_options_set_disable_ack_stretching(self.0, disable_ack_stretching)
+}
+
+///|
+/// `nw_tcp_options_set_enable_fast_open` as a method.
+pub fn NWProtocolOptions::tcp_options_set_enable_fast_open(
+  self : NWProtocolOptions,
+  enable_fast_open : Bool,
+) -> Unit {
+  nw_tcp_options_set_enable_fast_open(self.0, enable_fast_open)
+}
+
+///|
+/// `nw_tcp_options_set_disable_ecn` as a method.
+pub fn NWProtocolOptions::tcp_options_set_disable_ecn(
+  self : NWProtocolOptions,
+  disable_ecn : Bool,
+) -> Unit {
+  nw_tcp_options_set_disable_ecn(self.0, disable_ecn)
+}
+
+///|
+/// `nw_tcp_options_set_multipath_force_version` as a method.
+pub fn NWProtocolOptions::tcp_options_set_multipath_force_version(
+  self : NWProtocolOptions,
+  multipath_force_version : NwMultipathVersion,
+) -> Unit {
+  nw_tcp_options_set_multipath_force_version(self.0, multipath_force_version)
 }
 
 ///|
@@ -18754,9 +19439,43 @@ pub fn NWProtocolMetadata::is_tcp(self : NWProtocolMetadata) -> Bool {
 }
 
 ///|
+/// `nw_tcp_get_available_receive_buffer` as a method.
+pub fn NWProtocolMetadata::tcp_get_available_receive_buffer(
+  self : NWProtocolMetadata,
+) -> UInt32 {
+  nw_tcp_get_available_receive_buffer(self.0)
+}
+
+///|
+/// `nw_tcp_get_available_send_buffer` as a method.
+pub fn NWProtocolMetadata::tcp_get_available_send_buffer(
+  self : NWProtocolMetadata,
+) -> UInt32 {
+  nw_tcp_get_available_send_buffer(self.0)
+}
+
+///|
+/// `nw_tcp_set_max_pacing_rate` as a method.
+pub fn NWProtocolMetadata::tcp_set_max_pacing_rate(
+  self : NWProtocolMetadata,
+  max_pacing_rate : UInt64,
+) -> Int32 {
+  nw_tcp_set_max_pacing_rate(self.0, max_pacing_rate)
+}
+
+///|
 /// `nw_protocol_metadata_is_tls` as a method.
 pub fn NWProtocolMetadata::is_tls(self : NWProtocolMetadata) -> Bool {
   nw_protocol_metadata_is_tls(self.0)
+}
+
+///|
+/// `nw_udp_options_set_prefer_no_checksum` as a method.
+pub fn NWProtocolOptions::udp_options_set_prefer_no_checksum(
+  self : NWProtocolOptions,
+  prefer_no_checksum : Bool,
+) -> Unit {
+  nw_udp_options_set_prefer_no_checksum(self.0, prefer_no_checksum)
 }
 
 ///|
@@ -18766,9 +19485,92 @@ pub fn NWProtocolMetadata::is_udp(self : NWProtocolMetadata) -> Bool {
 }
 
 ///|
+/// `nw_ws_options_add_additional_header` as a method.
+pub fn NWProtocolOptions::ws_options_add_additional_header(
+  self : NWProtocolOptions,
+  name : String,
+  value : String,
+) -> Unit {
+  nw_ws_options_add_additional_header(self.0, name, value)
+}
+
+///|
+/// `nw_ws_options_add_subprotocol` as a method.
+pub fn NWProtocolOptions::ws_options_add_subprotocol(
+  self : NWProtocolOptions,
+  subprotocol : String,
+) -> Unit {
+  nw_ws_options_add_subprotocol(self.0, subprotocol)
+}
+
+///|
+/// `nw_ws_options_set_auto_reply_ping` as a method.
+pub fn NWProtocolOptions::ws_options_set_auto_reply_ping(
+  self : NWProtocolOptions,
+  auto_reply_ping : Bool,
+) -> Unit {
+  nw_ws_options_set_auto_reply_ping(self.0, auto_reply_ping)
+}
+
+///|
+/// `nw_ws_options_set_skip_handshake` as a method.
+pub fn NWProtocolOptions::ws_options_set_skip_handshake(
+  self : NWProtocolOptions,
+  skip_handshake : Bool,
+) -> Unit {
+  nw_ws_options_set_skip_handshake(self.0, skip_handshake)
+}
+
+///|
+/// `nw_ws_options_set_maximum_message_size` as a method.
+pub fn NWProtocolOptions::ws_options_set_maximum_message_size(
+  self : NWProtocolOptions,
+  maximum_message_size : UInt64,
+) -> Unit {
+  nw_ws_options_set_maximum_message_size(self.0, maximum_message_size)
+}
+
+///|
 /// `nw_protocol_metadata_is_ws` as a method.
 pub fn NWProtocolMetadata::is_ws(self : NWProtocolMetadata) -> Bool {
   nw_protocol_metadata_is_ws(self.0)
+}
+
+///|
+/// `nw_ws_metadata_get_opcode` as a method.
+pub fn NWProtocolMetadata::ws_metadata_get_opcode(
+  self : NWProtocolMetadata,
+) -> NwWsOpcode {
+  nw_ws_metadata_get_opcode(self.0)
+}
+
+///|
+/// `nw_ws_metadata_set_close_code` as a method.
+pub fn NWProtocolMetadata::ws_metadata_set_close_code(
+  self : NWProtocolMetadata,
+  close_code : NwWsCloseCode,
+) -> Unit {
+  nw_ws_metadata_set_close_code(self.0, close_code)
+}
+
+///|
+/// `nw_ws_metadata_get_close_code` as a method.
+pub fn NWProtocolMetadata::ws_metadata_get_close_code(
+  self : NWProtocolMetadata,
+) -> NwWsCloseCode {
+  nw_ws_metadata_get_close_code(self.0)
+}
+
+///|
+/// `nw_ws_metadata_set_pong_handler` as a method.
+pub fn NWProtocolMetadata::ws_metadata_set_pong_handler(
+  self : NWProtocolMetadata,
+  client_queue : @Dispatch.DispatchQueue,
+  pong_handler : (NWError?) -> Unit,
+) -> Unit {
+  nw_ws_metadata_set_pong_handler(self.0, client_queue, fn(a0) {
+    pong_handler(a0.map(fn(x) { NWError(x) }))
+  })
 }
 
 ///|
@@ -18799,6 +19601,12 @@ pub fn NWWsResponse::new(
 }
 
 ///|
+/// `nw_ws_response_get_status` as a method.
+pub fn NWWsResponse::status(response? : NWWsResponse) -> NwWsResponseStatus {
+  nw_ws_response_get_status(response.map(fn(x) { x.0 }))
+}
+
+///|
 /// `nw_ws_response_get_selected_subprotocol` as a method.
 pub fn NWWsResponse::selected_subprotocol(self : NWWsResponse) -> Bytes {
   nw_ws_response_get_selected_subprotocol(self.0)
@@ -18815,6 +19623,14 @@ pub fn NWWsResponse::add_additional_header(
 }
 
 ///|
+/// `nw_ws_metadata_copy_server_response` as a method.
+pub fn NWProtocolMetadata::ws_metadata_copy_server_response(
+  self : NWProtocolMetadata,
+) -> NWWsResponse {
+  NWWsResponse(nw_ws_metadata_copy_server_response(self.0).as_object())
+}
+
+///|
 /// `nw_ws_response_enumerate_additional_headers` as a method.
 pub fn NWWsResponse::enumerate_additional_headers(
   self : NWWsResponse,
@@ -18824,99 +19640,13 @@ pub fn NWWsResponse::enumerate_additional_headers(
 }
 
 ///|
-/// Whether `nw_parameters_create_custom_ip` is available on the running OS.
-pub fn nw_parameters_create_custom_ip_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"nw_parameters_create_custom_ip")
-}
-
-///|
-/// Whether `nw_parameters_create_custom_ip_raw` is available on the running OS.
-pub fn nw_parameters_create_custom_ip_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"nw_parameters_create_custom_ip")
-}
-
-///|
-/// Whether `nw_parameters_set_allow_ultra_constrained` is available on the running OS.
-pub fn nw_parameters_set_allow_ultra_constrained_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"nw_parameters_set_allow_ultra_constrained")
-}
-
-///|
-/// Whether `nw_parameters_get_allow_ultra_constrained` is available on the running OS.
-pub fn nw_parameters_get_allow_ultra_constrained_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"nw_parameters_get_allow_ultra_constrained")
-}
-
-///|
-/// Whether `nw_path_is_ultra_constrained` is available on the running OS.
-pub fn nw_path_is_ultra_constrained_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"nw_path_is_ultra_constrained")
-}
-
-///|
-/// Whether `nw_path_get_link_quality` is available on the running OS.
-pub fn nw_path_get_link_quality_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"nw_path_get_link_quality")
-}
-
-///|
-/// Whether `nw_ethernet_channel_create` is available on the running OS.
-pub fn nw_ethernet_channel_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"nw_ethernet_channel_create")
-}
-
-///|
-/// Whether `nw_ethernet_channel_create_with_parameters` is available on the running OS.
-pub fn nw_ethernet_channel_create_with_parameters_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"nw_ethernet_channel_create_with_parameters")
-}
-
-///|
-/// Whether `nw_ethernet_channel_set_state_changed_handler` is available on the running OS.
-pub fn nw_ethernet_channel_set_state_changed_handler_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"nw_ethernet_channel_set_state_changed_handler",
-  )
-}
-
-///|
-/// Whether `nw_ethernet_channel_set_queue` is available on the running OS.
-pub fn nw_ethernet_channel_set_queue_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"nw_ethernet_channel_set_queue")
-}
-
-///|
-/// Whether `nw_ethernet_channel_get_maximum_payload_size` is available on the running OS.
-pub fn nw_ethernet_channel_get_maximum_payload_size_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"nw_ethernet_channel_get_maximum_payload_size",
-  )
-}
-
-///|
-/// Whether `nw_ethernet_channel_send` is available on the running OS.
-pub fn nw_ethernet_channel_send_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"nw_ethernet_channel_send")
-}
-
-///|
-/// Whether `nw_ethernet_channel_send_raw` is available on the running OS.
-pub fn nw_ethernet_channel_send_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"nw_ethernet_channel_send")
-}
-
-///|
-/// Whether `nw_listener_create_with_launchd_key` is available on the running OS.
-pub fn nw_listener_create_with_launchd_key_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"nw_listener_create_with_launchd_key")
-}
-
-///|
-/// Whether `nw_path_monitor_create_for_ethernet_channel` is available on the running OS.
-pub fn nw_path_monitor_create_for_ethernet_channel_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"nw_path_monitor_create_for_ethernet_channel")
+/// `nw_ws_options_set_client_request_handler` as a method.
+pub fn NWProtocolOptions::ws_options_set_client_request_handler(
+  self : NWProtocolOptions,
+  client_queue : @Dispatch.DispatchQueue,
+  handler : (NWWsRequest) -> Object?,
+) -> Unit {
+  nw_ws_options_set_client_request_handler(self.0, client_queue, fn(a0) {
+    handler(NWWsRequest(a0))
+  })
 }

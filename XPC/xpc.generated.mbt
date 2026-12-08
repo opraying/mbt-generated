@@ -510,7 +510,7 @@ pub fn xpc_activity_check_in() -> @Foundation.NSObject? {
 ///
 /// The handler block is never invoked reentrantly. It will be invoked on a
 /// dispatch queue with an appropriate priority to perform the activity.
-pub fn xpc_activity_register(
+fn xpc_activity_register(
   identifier : String,
   criteria : Object,
   handler : (Object) -> Unit,
@@ -536,7 +536,7 @@ extern "C" fn objc2_ffi_xpc_activity_register(
 ///|
 /// Raw form of `xpc_activity_register`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn xpc_activity_register_raw(
+fn xpc_activity_register_raw(
   identifier : String,
   criteria : Object,
   handler : @Objc2Runtime.Block,
@@ -561,7 +561,7 @@ extern "C" fn objc2_ffi_xpc_activity_copy_criteria(
 /// Returns an XPC dictionary describing the execution criteria of an activity.
 /// This will return NULL in cases where the activity has already completed, e.g.
 /// when checking in to an event that finished and was not rescheduled.
-pub fn xpc_activity_copy_criteria(
+fn xpc_activity_copy_criteria(
   activity : Object,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -573,7 +573,7 @@ pub fn xpc_activity_copy_criteria(
 ///|
 /// Modifies the execution criteria of an activity.
 #borrow(activity, criteria)
-pub extern "C" fn xpc_activity_set_criteria(
+extern "C" fn xpc_activity_set_criteria(
   activity : Object,
   criteria : Object,
 ) -> Unit = "objc2_xpc_activity_set_criteria"
@@ -581,7 +581,7 @@ pub extern "C" fn xpc_activity_set_criteria(
 ///|
 /// Returns the current state of an activity.
 #borrow(activity)
-pub extern "C" fn xpc_activity_get_state(activity : Object) -> Int64 = "objc2_xpc_activity_get_state"
+extern "C" fn xpc_activity_get_state(activity : Object) -> Int64 = "objc2_xpc_activity_get_state"
 
 ///|
 /// Updates the current state of an activity.
@@ -590,10 +590,7 @@ pub extern "C" fn xpc_activity_get_state(activity : Object) -> Int64 = "objc2_xp
 /// Returns true if the state was successfully updated; otherwise, returns
 /// false if the requested state transition is not valid.
 #borrow(activity)
-pub extern "C" fn xpc_activity_set_state(
-  activity : Object,
-  state : Int64,
-) -> Bool = "objc2_xpc_activity_set_state"
+extern "C" fn xpc_activity_set_state(activity : Object, state : Int64) -> Bool = "objc2_xpc_activity_set_state"
 
 ///|
 /// Test whether an activity should be deferred.
@@ -609,7 +606,7 @@ pub extern "C" fn xpc_activity_set_state(
 /// Returns:
 /// Returns true if the activity should be deferred.
 #borrow(activity)
-pub extern "C" fn xpc_activity_should_defer(activity : Object) -> Bool = "objc2_xpc_activity_should_defer"
+extern "C" fn xpc_activity_should_defer(activity : Object) -> Bool = "objc2_xpc_activity_should_defer"
 
 ///|
 #borrow(identifier)
@@ -629,7 +626,7 @@ extern "C" fn objc2_ffi_xpc_activity_unregister(identifier : Bytes) -> Unit = "o
 /// Parameters:
 /// - `identifier`
 ///   The identifier of the activity to unregister.
-pub fn xpc_activity_unregister(
+fn xpc_activity_unregister(
   identifier : String,
 ) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -666,7 +663,7 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_entitlement_exists(
 /// invalid.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_entitlement_exists(
+fn xpc_peer_requirement_create_entitlement_exists(
   entitlement : String,
   error_out : @Objc2Runtime.Ptr,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
@@ -719,7 +716,7 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_entitlement_matches_value(
 /// invalid.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_entitlement_matches_value(
+fn xpc_peer_requirement_create_entitlement_matches_value(
   entitlement : String,
   value : Object,
   error_out : @Objc2Runtime.Ptr,
@@ -774,7 +771,7 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_team_identity(
 /// only)
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_team_identity(
+fn xpc_peer_requirement_create_team_identity(
   signing_identifier : Bytes,
   error_out : @Objc2Runtime.Ptr,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
@@ -823,7 +820,7 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_platform_identity(
 /// invalid.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_platform_identity(
+fn xpc_peer_requirement_create_platform_identity(
   signing_identifier : Bytes,
   error_out : @Objc2Runtime.Ptr,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
@@ -888,7 +885,7 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_lwcr(
 /// ```
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_lwcr(
+fn xpc_peer_requirement_create_lwcr(
   lwcr : Object,
   error_out : @Objc2Runtime.Ptr,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
@@ -922,7 +919,7 @@ pub fn xpc_peer_requirement_create_lwcr(
 /// if set, error_out will be set to an error describing the failure.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_match_received_message(
+fn xpc_peer_requirement_match_received_message(
   peer_requirement : Object,
   message : Object,
   error_out : @Objc2Runtime.Ptr,
@@ -2048,7 +2045,7 @@ pub extern "C" fn xpc_connection_copy_invalidation_reason(
 ///
 /// This will return NULL if a string description could not be generated.
 #borrow(error)
-pub extern "C" fn xpc_rich_error_copy_description(error : Object) -> Bytes = "objc2_xpc_rich_error_copy_description"
+extern "C" fn xpc_rich_error_copy_description(error : Object) -> Bytes = "objc2_xpc_rich_error_copy_description"
 
 ///|
 /// Whether the operation the error originated from can be retried.
@@ -2060,7 +2057,7 @@ pub extern "C" fn xpc_rich_error_copy_description(error : Object) -> Bytes = "ob
 /// Returns:
 /// Whether the operation the error originated from can be retried.
 #borrow(error)
-pub extern "C" fn xpc_rich_error_can_retry(error : Object) -> Bool = "objc2_xpc_rich_error_can_retry"
+extern "C" fn xpc_rich_error_can_retry(error : Object) -> Bool = "objc2_xpc_rich_error_can_retry"
 
 ///|
 /// Copy the string description of the session.
@@ -2074,7 +2071,7 @@ pub extern "C" fn xpc_rich_error_can_retry(error : Object) -> Bool = "objc2_xpc_
 /// should be disposed of with free(3) when done. This will return NULL if a
 /// string description could not be generated.
 #borrow(session)
-pub extern "C" fn xpc_session_copy_description(session : Object) -> Bytes = "objc2_xpc_session_copy_description"
+extern "C" fn xpc_session_copy_description(session : Object) -> Bytes = "objc2_xpc_session_copy_description"
 
 ///|
 #borrow(name, target_queue, error_out)
@@ -2114,7 +2111,7 @@ extern "C" fn objc2_ffi_xpc_session_create_xpc_service(
 ///
 /// This will fail if the specified XPC service is either not found or is
 /// unavailable.
-pub fn xpc_session_create_xpc_service(
+fn xpc_session_create_xpc_service(
   name : String,
   target_queue : @Dispatch.DispatchQueue?,
   flags : XpcSessionCreateFlags,
@@ -2173,7 +2170,7 @@ extern "C" fn objc2_ffi_xpc_session_create_mach_service(
 ///
 /// This will fail if the specified Mach service is either not found in the
 /// bootstrap or is otherwise unavailable.
-pub fn xpc_session_create_mach_service(
+fn xpc_session_create_mach_service(
   mach_service : String,
   target_queue : @Dispatch.DispatchQueue?,
   flags : XpcSessionCreateFlags,
@@ -2205,7 +2202,7 @@ pub fn xpc_session_create_mach_service(
 ///
 /// This can only be called on an inactive session. Calling this on a session
 /// with an existing event handler will replace it.
-pub fn xpc_session_set_incoming_message_handler(
+fn xpc_session_set_incoming_message_handler(
   session : Object,
   handler : (Object) -> Unit,
 ) -> Unit {
@@ -2219,7 +2216,7 @@ pub fn xpc_session_set_incoming_message_handler(
 /// Raw form of `xpc_session_set_incoming_message_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(session, handler)
-pub extern "C" fn xpc_session_set_incoming_message_handler_raw(
+extern "C" fn xpc_session_set_incoming_message_handler_raw(
   session : Object,
   handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_xpc_session_set_incoming_message_handler"
@@ -2237,7 +2234,7 @@ pub extern "C" fn xpc_session_set_incoming_message_handler_raw(
 /// This can only be called on an inactive session. Calling this on a session
 /// with an existing cancel handler will replace the existing cancel handler with
 /// the one provided.
-pub fn xpc_session_set_cancel_handler(
+fn xpc_session_set_cancel_handler(
   session : Object,
   cancel_handler : (Object) -> Unit,
 ) -> Unit {
@@ -2251,7 +2248,7 @@ pub fn xpc_session_set_cancel_handler(
 /// Raw form of `xpc_session_set_cancel_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(session, cancel_handler)
-pub extern "C" fn xpc_session_set_cancel_handler_raw(
+extern "C" fn xpc_session_set_cancel_handler_raw(
   session : Object,
   cancel_handler : @Objc2Runtime.Block,
 ) -> Unit = "objc2_xpc_session_set_cancel_handler"
@@ -2279,7 +2276,7 @@ extern "C" fn objc2_ffi_xpc_session_set_target_queue(
 /// This can only be called on an inactive session. Calling this on a session
 /// with an existing target queue will replace the existing target queue with
 /// the one provided.
-pub fn xpc_session_set_target_queue(
+fn xpc_session_set_target_queue(
   session : Object,
   target_queue : @Dispatch.DispatchQueue?,
 ) -> Unit {
@@ -2309,7 +2306,7 @@ pub fn xpc_session_set_target_queue(
 ///
 /// If activation fails, the session is automatically cancelled.
 #borrow(session, error_out)
-pub extern "C" fn xpc_session_activate(
+extern "C" fn xpc_session_activate(
   session : Object,
   error_out : @Objc2Runtime.Ptr,
 ) -> Bool = "objc2_xpc_session_activate"
@@ -2328,7 +2325,7 @@ pub extern "C" fn xpc_session_activate(
 /// before the last reference can be released. Cancellation is asynchronous and
 /// non-preemptive.
 #borrow(session)
-pub extern "C" fn xpc_session_cancel(session : Object) -> Unit = "objc2_xpc_session_cancel"
+extern "C" fn xpc_session_cancel(session : Object) -> Unit = "objc2_xpc_session_cancel"
 
 ///|
 #borrow(session, message)
@@ -2361,7 +2358,7 @@ extern "C" fn objc2_ffi_xpc_session_send_message(
 /// If this is invoked on an inactive session, one created using the
 /// XPC_SESSION_CREATE_INACTIVE flag and hasn't yet been activated, the process
 /// will crash.
-pub fn xpc_session_send_message(
+fn xpc_session_send_message(
   session : Object,
   message : Object,
 ) -> @Foundation.NSObject? {
@@ -2412,7 +2409,7 @@ extern "C" fn objc2_ffi_xpc_session_send_message_with_reply_sync(
 /// are using it to implement an API that can be called from the main queue, you
 /// may wish to consider allowing the API to take a queue and callback block so
 /// that results may be delivered asynchronously if possible.
-pub fn xpc_session_send_message_with_reply_sync(
+fn xpc_session_send_message_with_reply_sync(
   session : Object,
   message : Object,
   error_out : @Objc2Runtime.Ptr,
@@ -2448,7 +2445,7 @@ pub fn xpc_session_send_message_with_reply_sync(
 ///
 /// If this is invoked on a cancelled session, this will generate a simulated
 /// crash.
-pub fn xpc_session_send_message_with_reply_async(
+fn xpc_session_send_message_with_reply_async(
   session : Object,
   message : Object,
   reply_handler : (Object?, Object?) -> Unit,
@@ -2464,7 +2461,7 @@ pub fn xpc_session_send_message_with_reply_async(
 /// Raw form of `xpc_session_send_message_with_reply_async`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(session, message, reply_handler)
-pub extern "C" fn xpc_session_send_message_with_reply_async_raw(
+extern "C" fn xpc_session_send_message_with_reply_async_raw(
   session : Object,
   message : Object,
   reply_handler : @Objc2Runtime.Block,
@@ -2508,7 +2505,7 @@ extern "C" fn objc2_ffi_xpc_session_set_peer_code_signing_requirement(
 /// https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements
 ///
 /// Since: macOS 14.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_session_set_peer_code_signing_requirement(
+fn xpc_session_set_peer_code_signing_requirement(
   session : Object,
   requirement : String,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -2546,7 +2543,7 @@ pub fn xpc_session_set_peer_code_signing_requirement(
 /// rich error describing the peer code signing error.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_session_set_peer_requirement(
+fn xpc_session_set_peer_requirement(
   session : Object,
   requirement : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -2578,7 +2575,7 @@ extern "C" fn objc2_guarded_xpc_session_set_peer_requirement(
 /// should be disposed of with free(3) when done. This will return NULL if a
 /// string description could not be generated.
 #borrow(listener)
-pub extern "C" fn xpc_listener_copy_description(listener : Object) -> Bytes = "objc2_xpc_listener_copy_description"
+extern "C" fn xpc_listener_copy_description(listener : Object) -> Bytes = "objc2_xpc_listener_copy_description"
 
 ///|
 /// Creates a listener with the service defined by the provided name.
@@ -2622,7 +2619,7 @@ pub extern "C" fn xpc_listener_copy_description(listener : Object) -> Bytes = "o
 ///
 /// When the `incoming_session_handler` returns, the peer session will
 /// …
-pub fn xpc_listener_create(
+fn xpc_listener_create(
   service : String,
   target_queue : @Dispatch.DispatchQueue?,
   flags : XpcListenerCreateFlags,
@@ -2654,7 +2651,7 @@ extern "C" fn objc2_ffi_xpc_listener_create(
 ///|
 /// Raw form of `xpc_listener_create`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn xpc_listener_create_raw(
+fn xpc_listener_create_raw(
   service : String,
   target_queue : @Dispatch.DispatchQueue?,
   flags : XpcListenerCreateFlags,
@@ -2693,7 +2690,7 @@ pub fn xpc_listener_create_raw(
 /// activated. Releasing the last reference on an inactive listener that was
 /// created with an xpc_listener_create() is undefined.
 #borrow(listener, error_out)
-pub extern "C" fn xpc_listener_activate(
+extern "C" fn xpc_listener_activate(
   listener : Object,
   error_out : @Objc2Runtime.Ptr,
 ) -> Bool = "objc2_xpc_listener_activate"
@@ -2712,7 +2709,7 @@ pub extern "C" fn xpc_listener_activate(
 /// to be explicitly cancelled and the process can safely terminate
 /// without cancelling the listener.
 #borrow(listener)
-pub extern "C" fn xpc_listener_cancel(listener : Object) -> Unit = "objc2_xpc_listener_cancel"
+extern "C" fn xpc_listener_cancel(listener : Object) -> Unit = "objc2_xpc_listener_cancel"
 
 ///|
 #borrow(peer, reason)
@@ -2736,7 +2733,7 @@ extern "C" fn objc2_ffi_xpc_listener_reject_peer(
 ///
 /// An incoming session that is not rejected will automatically be accepted
 /// after returning from the incoming peer handler.
-pub fn xpc_listener_reject_peer(
+fn xpc_listener_reject_peer(
   peer : Object,
   reason : String,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -2780,7 +2777,7 @@ extern "C" fn objc2_ffi_xpc_listener_set_peer_code_signing_requirement(
 /// https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements
 ///
 /// Since: macOS 14.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_listener_set_peer_code_signing_requirement(
+fn xpc_listener_set_peer_code_signing_requirement(
   listener : Object,
   requirement : String,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -2816,7 +2813,7 @@ pub fn xpc_listener_set_peer_code_signing_requirement(
 /// Peer sessions created from the listener do not inherit the requirement.
 ///
 /// Since: macOS 26.0, iOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_listener_set_peer_requirement(
+fn xpc_listener_set_peer_requirement(
   listener : Object,
   requirement : Object,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -5601,81 +5598,422 @@ fn objc2_blk_bool_of_cstr_id(
 }
 
 ///|
+/// `xpc_session_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct XPCSession(Object)
+
+///|
+pub fn XPCSession::as_object(self : XPCSession) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `xpc_session_t`.
+pub fn XPCSession::from_object(obj : Object) -> XPCSession {
+  XPCSession(obj)
+}
+
+///|
+/// `xpc_activity_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct XPCActivity(Object)
+
+///|
+pub fn XPCActivity::as_object(self : XPCActivity) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `xpc_activity_t`.
+pub fn XPCActivity::from_object(obj : Object) -> XPCActivity {
+  XPCActivity(obj)
+}
+
+///|
+/// `xpc_listener_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct XPCListener(Object)
+
+///|
+pub fn XPCListener::as_object(self : XPCListener) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `xpc_listener_t`.
+pub fn XPCListener::from_object(obj : Object) -> XPCListener {
+  XPCListener(obj)
+}
+
+///|
+/// `xpc_rich_error_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct XPCRichError(Object)
+
+///|
+pub fn XPCRichError::as_object(self : XPCRichError) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `xpc_rich_error_t`.
+pub fn XPCRichError::from_object(obj : Object) -> XPCRichError {
+  XPCRichError(obj)
+}
+
+///|
+/// `xpc_peer_requirement_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct XPCPeerRequirement(Object)
+
+///|
+pub fn XPCPeerRequirement::as_object(self : XPCPeerRequirement) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `xpc_peer_requirement_t`.
+pub fn XPCPeerRequirement::from_object(obj : Object) -> XPCPeerRequirement {
+  XPCPeerRequirement(obj)
+}
+
+///|
+/// `xpc_activity_register` as a method.
+pub fn XPCActivity::register(
+  identifier : String,
+  criteria : Object,
+  handler : (XPCActivity) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  xpc_activity_register(identifier, criteria, fn(a0) {
+    handler(XPCActivity(a0))
+  })
+}
+
+///|
+/// `xpc_activity_copy_criteria` as a method.
+pub fn XPCActivity::copy_criteria(
+  activity : Object,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  xpc_activity_copy_criteria(activity)
+}
+
+///|
+/// `xpc_activity_set_criteria` as a method.
+pub fn XPCActivity::set_criteria(activity : Object, criteria : Object) -> Unit {
+  xpc_activity_set_criteria(activity, criteria)
+}
+
+///|
+/// `xpc_activity_get_state` as a method.
+pub fn XPCActivity::state(activity : Object) -> Int64 {
+  xpc_activity_get_state(activity)
+}
+
+///|
+/// `xpc_activity_set_state` as a method.
+pub fn XPCActivity::set_state(activity : Object, state : Int64) -> Bool {
+  xpc_activity_set_state(activity, state)
+}
+
+///|
+/// `xpc_activity_should_defer` as a method.
+pub fn XPCActivity::should_defer(activity : Object) -> Bool {
+  xpc_activity_should_defer(activity)
+}
+
+///|
+/// `xpc_activity_unregister` as a method.
+pub fn XPCActivity::unregister(
+  identifier : String,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  xpc_activity_unregister(identifier)
+}
+
+///|
+/// `xpc_peer_requirement_create_entitlement_exists` as a method.
+pub fn XPCPeerRequirement::entitlement_exists(
+  entitlement : String,
+  error_out : @Objc2Runtime.Ptr,
+) -> XPCPeerRequirement? raise @Objc2Runtime.CocoaError {
+  xpc_peer_requirement_create_entitlement_exists(entitlement, error_out).map(fn(
+    o,
+  ) {
+    XPCPeerRequirement(o.as_object())
+  })
+}
+
+///|
+/// `xpc_peer_requirement_create_entitlement_matches_value` as a method.
+pub fn XPCPeerRequirement::entitlement_matches_value(
+  entitlement : String,
+  value : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> XPCPeerRequirement? raise @Objc2Runtime.CocoaError {
+  xpc_peer_requirement_create_entitlement_matches_value(
+    entitlement, value, error_out,
+  ).map(fn(o) { XPCPeerRequirement(o.as_object()) })
+}
+
+///|
+/// `xpc_peer_requirement_create_team_identity` as a method.
+pub fn XPCPeerRequirement::team_identity(
+  signing_identifier : Bytes,
+  error_out : @Objc2Runtime.Ptr,
+) -> XPCPeerRequirement? raise @Objc2Runtime.CocoaError {
+  xpc_peer_requirement_create_team_identity(signing_identifier, error_out).map(fn(
+    o,
+  ) {
+    XPCPeerRequirement(o.as_object())
+  })
+}
+
+///|
+/// `xpc_peer_requirement_create_platform_identity` as a method.
+pub fn XPCPeerRequirement::platform_identity(
+  signing_identifier : Bytes,
+  error_out : @Objc2Runtime.Ptr,
+) -> XPCPeerRequirement? raise @Objc2Runtime.CocoaError {
+  xpc_peer_requirement_create_platform_identity(signing_identifier, error_out).map(fn(
+      o,
+    ) {
+      XPCPeerRequirement(o.as_object())
+    },
+  )
+}
+
+///|
+/// `xpc_peer_requirement_create_lwcr` as a method.
+pub fn XPCPeerRequirement::lwcr(
+  lwcr : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> XPCPeerRequirement? raise @Objc2Runtime.CocoaError {
+  xpc_peer_requirement_create_lwcr(lwcr, error_out).map(fn(o) {
+    XPCPeerRequirement(o.as_object())
+  })
+}
+
+///|
+/// `xpc_peer_requirement_match_received_message` as a method.
+pub fn XPCPeerRequirement::match_received_message(
+  self : XPCPeerRequirement,
+  message : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  xpc_peer_requirement_match_received_message(self.0, message, error_out)
+}
+
+///|
+/// `xpc_rich_error_copy_description` as a method.
+pub fn XPCRichError::copy_description(error : Object) -> Bytes {
+  xpc_rich_error_copy_description(error)
+}
+
+///|
+/// `xpc_rich_error_can_retry` as a method.
+pub fn XPCRichError::can_retry(error : Object) -> Bool {
+  xpc_rich_error_can_retry(error)
+}
+
+///|
+/// `xpc_session_copy_description` as a method.
+pub fn XPCSession::description(self : XPCSession) -> Bytes {
+  xpc_session_copy_description(self.0)
+}
+
+///|
+/// `xpc_session_create_xpc_service` as a method.
+pub fn XPCSession::xpc_service(
+  name : String,
+  target_queue : @Dispatch.DispatchQueue?,
+  flags : XpcSessionCreateFlags,
+  error_out : @Objc2Runtime.Ptr,
+) -> XPCSession? raise @Objc2Runtime.CocoaError {
+  xpc_session_create_xpc_service(name, target_queue, flags, error_out).map(fn(
+    o,
+  ) {
+    XPCSession(o.as_object())
+  })
+}
+
+///|
+/// `xpc_session_create_mach_service` as a method.
+pub fn XPCSession::mach_service(
+  mach_service : String,
+  target_queue : @Dispatch.DispatchQueue?,
+  flags : XpcSessionCreateFlags,
+  error_out : @Objc2Runtime.Ptr,
+) -> XPCSession? raise @Objc2Runtime.CocoaError {
+  xpc_session_create_mach_service(mach_service, target_queue, flags, error_out).map(fn(
+      o,
+    ) {
+      XPCSession(o.as_object())
+    },
+  )
+}
+
+///|
+/// `xpc_session_set_incoming_message_handler` as a method.
+pub fn XPCSession::set_incoming_message_handler(
+  self : XPCSession,
+  handler : (Object) -> Unit,
+) -> Unit {
+  xpc_session_set_incoming_message_handler(self.0, handler)
+}
+
+///|
+/// `xpc_session_set_cancel_handler` as a method.
+pub fn XPCSession::set_cancel_handler(
+  self : XPCSession,
+  cancel_handler : (XPCRichError) -> Unit,
+) -> Unit {
+  xpc_session_set_cancel_handler(self.0, fn(a0) {
+    cancel_handler(XPCRichError(a0))
+  })
+}
+
+///|
+/// `xpc_session_set_target_queue` as a method.
+pub fn XPCSession::set_target_queue(
+  self : XPCSession,
+  target_queue : @Dispatch.DispatchQueue?,
+) -> Unit {
+  xpc_session_set_target_queue(self.0, target_queue)
+}
+
+///|
+/// `xpc_session_activate` as a method.
+pub fn XPCSession::activate(
+  self : XPCSession,
+  error_out : @Objc2Runtime.Ptr,
+) -> Bool {
+  xpc_session_activate(self.0, error_out)
+}
+
+///|
+/// `xpc_session_cancel` as a method.
+pub fn XPCSession::cancel(self : XPCSession) -> Unit {
+  xpc_session_cancel(self.0)
+}
+
+///|
+/// `xpc_session_send_message` as a method.
+pub fn XPCSession::send_message(
+  self : XPCSession,
+  message : Object,
+) -> @Foundation.NSObject? {
+  xpc_session_send_message(self.0, message)
+}
+
+///|
+/// `xpc_session_send_message_with_reply_sync` as a method.
+pub fn XPCSession::send_message_with_reply_sync(
+  self : XPCSession,
+  message : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? {
+  xpc_session_send_message_with_reply_sync(self.0, message, error_out)
+}
+
+///|
+/// `xpc_session_send_message_with_reply_async` as a method.
+pub fn XPCSession::send_message_with_reply_async(
+  self : XPCSession,
+  message : Object,
+  reply_handler : (Object?, XPCRichError?) -> Unit,
+) -> Unit {
+  xpc_session_send_message_with_reply_async(self.0, message, fn(a0, a1) {
+    reply_handler(a0, a1.map(fn(x) { XPCRichError(x) }))
+  })
+}
+
+///|
+/// `xpc_session_set_peer_code_signing_requirement` as a method.
+pub fn XPCSession::set_peer_code_signing_requirement(
+  self : XPCSession,
+  requirement : String,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  xpc_session_set_peer_code_signing_requirement(self.0, requirement)
+}
+
+///|
+/// `xpc_session_set_peer_requirement` as a method.
+pub fn XPCSession::set_peer_requirement(
+  self : XPCSession,
+  requirement : XPCPeerRequirement,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  xpc_session_set_peer_requirement(self.0, requirement.0)
+}
+
+///|
+/// `xpc_listener_copy_description` as a method.
+pub fn XPCListener::description(self : XPCListener) -> Bytes {
+  xpc_listener_copy_description(self.0)
+}
+
+///|
+/// `xpc_listener_create` as a method.
+pub fn XPCListener::new(
+  service : String,
+  target_queue : @Dispatch.DispatchQueue?,
+  flags : XpcListenerCreateFlags,
+  incoming_session_handler : (XPCSession) -> Unit,
+  error_out : @Objc2Runtime.Ptr,
+) -> XPCListener? raise @Objc2Runtime.CocoaError {
+  xpc_listener_create(
+    service,
+    target_queue,
+    flags,
+    fn(a0) { incoming_session_handler(XPCSession(a0)) },
+    error_out,
+  ).map(fn(o) { XPCListener(o.as_object()) })
+}
+
+///|
+/// `xpc_listener_activate` as a method.
+pub fn XPCListener::activate(
+  self : XPCListener,
+  error_out : @Objc2Runtime.Ptr,
+) -> Bool {
+  xpc_listener_activate(self.0, error_out)
+}
+
+///|
+/// `xpc_listener_cancel` as a method.
+pub fn XPCListener::cancel(self : XPCListener) -> Unit {
+  xpc_listener_cancel(self.0)
+}
+
+///|
+/// `xpc_listener_reject_peer` as a method.
+pub fn XPCListener::reject_peer(
+  peer : XPCSession,
+  reason : String,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  xpc_listener_reject_peer(peer.0, reason)
+}
+
+///|
+/// `xpc_listener_set_peer_code_signing_requirement` as a method.
+pub fn XPCListener::set_peer_code_signing_requirement(
+  self : XPCListener,
+  requirement : String,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  xpc_listener_set_peer_code_signing_requirement(self.0, requirement)
+}
+
+///|
+/// `xpc_listener_set_peer_requirement` as a method.
+pub fn XPCListener::set_peer_requirement(
+  self : XPCListener,
+  requirement : XPCPeerRequirement,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  xpc_listener_set_peer_requirement(self.0, requirement.0)
+}
+
+///|
 /// Method form of `xpc_type_get_name`.
 pub fn XpcType::name(self : XpcType) -> Bytes {
   xpc_type_get_name(self)
-}
-
-///|
-/// Whether `xpc_activity_register` is available on the running OS.
-pub fn xpc_activity_register_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_activity_register")
-}
-
-///|
-/// Whether `xpc_activity_register_raw` is available on the running OS.
-pub fn xpc_activity_register_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_activity_register")
-}
-
-///|
-/// Whether `xpc_activity_copy_criteria` is available on the running OS.
-pub fn xpc_activity_copy_criteria_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_activity_copy_criteria")
-}
-
-///|
-/// Whether `xpc_activity_unregister` is available on the running OS.
-pub fn xpc_activity_unregister_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_activity_unregister")
-}
-
-///|
-/// Whether `xpc_peer_requirement_create_entitlement_exists` is available on the running OS.
-pub fn xpc_peer_requirement_create_entitlement_exists_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"xpc_peer_requirement_create_entitlement_exists",
-  )
-}
-
-///|
-/// Whether `xpc_peer_requirement_create_entitlement_matches_value` is available on the running OS.
-pub fn xpc_peer_requirement_create_entitlement_matches_value_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"xpc_peer_requirement_create_entitlement_matches_value",
-  )
-}
-
-///|
-/// Whether `xpc_peer_requirement_create_team_identity` is available on the running OS.
-pub fn xpc_peer_requirement_create_team_identity_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"xpc_peer_requirement_create_team_identity")
-}
-
-///|
-/// Whether `xpc_peer_requirement_create_platform_identity` is available on the running OS.
-pub fn xpc_peer_requirement_create_platform_identity_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(
-    b"xpc_peer_requirement_create_platform_identity",
-  )
-}
-
-///|
-/// Whether `xpc_peer_requirement_create_lwcr` is available on the running OS.
-pub fn xpc_peer_requirement_create_lwcr_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"xpc_peer_requirement_create_lwcr")
-}
-
-///|
-/// Whether `xpc_peer_requirement_match_received_message` is available on the running OS.
-pub fn xpc_peer_requirement_match_received_message_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"xpc_peer_requirement_match_received_message")
 }
 
 ///|
@@ -5742,68 +6080,6 @@ pub fn xpc_connection_set_peer_lightweight_code_requirement_available() -> Bool 
 pub fn xpc_connection_set_peer_requirement_available() -> Bool {
   @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
   @Objc2Runtime.symbol_available(b"xpc_connection_set_peer_requirement")
-}
-
-///|
-/// Whether `xpc_session_create_xpc_service` is available on the running OS.
-pub fn xpc_session_create_xpc_service_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_session_create_xpc_service")
-}
-
-///|
-/// Whether `xpc_session_create_mach_service` is available on the running OS.
-pub fn xpc_session_create_mach_service_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_session_create_mach_service")
-}
-
-///|
-/// Whether `xpc_session_set_peer_code_signing_requirement` is available on the running OS.
-pub fn xpc_session_set_peer_code_signing_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(140400, 0, 0, 0, 0, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"xpc_session_set_peer_code_signing_requirement",
-  )
-}
-
-///|
-/// Whether `xpc_session_set_peer_requirement` is available on the running OS.
-pub fn xpc_session_set_peer_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"xpc_session_set_peer_requirement")
-}
-
-///|
-/// Whether `xpc_listener_create` is available on the running OS.
-pub fn xpc_listener_create_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_listener_create")
-}
-
-///|
-/// Whether `xpc_listener_create_raw` is available on the running OS.
-pub fn xpc_listener_create_raw_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_listener_create")
-}
-
-///|
-/// Whether `xpc_listener_reject_peer` is available on the running OS.
-pub fn xpc_listener_reject_peer_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_listener_reject_peer")
-}
-
-///|
-/// Whether `xpc_listener_set_peer_code_signing_requirement` is available on the running OS.
-pub fn xpc_listener_set_peer_code_signing_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(140400, 0, 0, 0, 0, 0) &&
-  @Objc2Runtime.symbol_available(
-    b"xpc_listener_set_peer_code_signing_requirement",
-  )
-}
-
-///|
-/// Whether `xpc_listener_set_peer_requirement` is available on the running OS.
-pub fn xpc_listener_set_peer_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 0, 0, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"xpc_listener_set_peer_requirement")
 }
 
 ///|

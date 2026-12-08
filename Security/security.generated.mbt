@@ -26222,7 +26222,7 @@ extern "C" fn objc2_ffi_sec_trust_create(trust : SecTrust) -> NullableObject = "
 /// Returns: a `sec_trust_t` instance.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_trust_create(_:)
-pub fn sec_trust_create(trust : SecTrust) -> Object? {
+fn sec_trust_create(trust : SecTrust) -> Object? {
   @Objc2Runtime.adopt_object(objc2_ffi_sec_trust_create(trust))
 }
 
@@ -26240,9 +26240,7 @@ extern "C" fn objc2_ffi_sec_trust_copy_ref(trust : Object) -> SecTrust = "objc2_
 /// Returns: The underlying `SecTrustRef` instance.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_trust_copy_ref(_:)
-pub fn sec_trust_copy_ref(
-  trust : Object,
-) -> @Objc2Runtime.CFRetained[SecTrust]? {
+fn sec_trust_copy_ref(trust : Object) -> @Objc2Runtime.CFRetained[SecTrust]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sec_trust_copy_ref(trust))
 }
 
@@ -26287,11 +26285,10 @@ extern "C" fn objc2_ffi_sec_identity_create_with_certificates(
 /// Returns: a `sec_identity_t` instance.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_identity_create_with_certificates(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] sec_identity_create_with_certificates(
+fn sec_identity_create_with_certificates(
   identity : SecIdentity,
-  certificates : S,
+  certificates : @CoreFoundation.CFArray,
 ) -> Object? {
-  let certificates = certificates.as_cfarray()
   @Objc2Runtime.adopt_object(
     objc2_ffi_sec_identity_create_with_certificates(identity, certificates),
   )
@@ -26310,7 +26307,7 @@ pub fn[S : @CoreFoundation.AsCFArray] sec_identity_create_with_certificates(
 /// Returns: Returns true if the peer certificates were accessible, false otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_identity_access_certificates(_:_:)
-pub fn sec_identity_access_certificates(
+fn sec_identity_access_certificates(
   identity : Object,
   handler : (Object) -> Unit,
 ) -> Bool {
@@ -26324,7 +26321,7 @@ pub fn sec_identity_access_certificates(
 /// Raw form of `sec_identity_access_certificates`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(identity, handler)
-pub extern "C" fn sec_identity_access_certificates_raw(
+extern "C" fn sec_identity_access_certificates_raw(
   identity : Object,
   handler : @Objc2Runtime.Block,
 ) -> Bool = "objc2_sec_identity_access_certificates"
@@ -26343,7 +26340,7 @@ extern "C" fn objc2_ffi_sec_identity_copy_ref(identity : Object) -> SecIdentity 
 /// Returns: The underlying `SecIdentityRef` instance.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_identity_copy_ref(_:)
-pub fn sec_identity_copy_ref(
+fn sec_identity_copy_ref(
   identity : Object,
 ) -> @Objc2Runtime.CFRetained[SecIdentity]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_sec_identity_copy_ref(identity))
@@ -26365,7 +26362,7 @@ extern "C" fn objc2_ffi_sec_identity_copy_certificates_ref(
 /// Returns: The underlying `CFArrayRef` container with `SecCertificateRef` instances.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_identity_copy_certificates_ref(_:)
-pub fn sec_identity_copy_certificates_ref(
+fn sec_identity_copy_certificates_ref(
   identity : Object,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   @Objc2Runtime.CFRetained::adopt(
@@ -26389,7 +26386,7 @@ extern "C" fn objc2_ffi_sec_certificate_create(
 /// Returns: a `sec_certificate_t` instance.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_certificate_create(_:)
-pub fn sec_certificate_create(certificate : SecCertificate) -> Object? {
+fn sec_certificate_create(certificate : SecCertificate) -> Object? {
   @Objc2Runtime.adopt_object(objc2_ffi_sec_certificate_create(certificate))
 }
 
@@ -26409,7 +26406,7 @@ extern "C" fn objc2_ffi_sec_certificate_copy_ref(
 /// Returns: The underlying `SecCertificateRef` instance.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_certificate_copy_ref(_:)
-pub fn sec_certificate_copy_ref(
+fn sec_certificate_copy_ref(
   certificate : Object,
 ) -> @Objc2Runtime.CFRetained[SecCertificate]? {
   @Objc2Runtime.CFRetained::adopt(
@@ -26430,7 +26427,7 @@ pub fn sec_certificate_copy_ref(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_protocol(_:)
 #borrow(metadata)
-pub extern "C" fn sec_protocol_metadata_get_negotiated_protocol(
+extern "C" fn sec_protocol_metadata_get_negotiated_protocol(
   metadata : Object,
 ) -> Bytes = "objc2_sec_protocol_metadata_get_negotiated_protocol"
 
@@ -26447,7 +26444,7 @@ pub extern "C" fn sec_protocol_metadata_get_negotiated_protocol(
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_copy_negotiated_protocol(_:)
-pub fn sec_protocol_metadata_copy_negotiated_protocol(
+fn sec_protocol_metadata_copy_negotiated_protocol(
   metadata : Object,
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -26482,7 +26479,7 @@ extern "C" fn objc2_ffi_sec_protocol_metadata_get_negotiated_tls_protocol_versio
 /// Returns: A `tls_protocol_version_t` value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_tls_protocol_version(_:)
-pub fn sec_protocol_metadata_get_negotiated_tls_protocol_version(
+fn sec_protocol_metadata_get_negotiated_tls_protocol_version(
   metadata : Object,
 ) -> TlsProtocolVersion {
   (
@@ -26511,8 +26508,7 @@ extern "C" fn objc2_ffi_sec_protocol_metadata_get_negotiated_protocol_version(
 /// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_protocol_version(_:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
-pub fn sec_protocol_metadata_get_negotiated_protocol_version(
+fn sec_protocol_metadata_get_negotiated_protocol_version(
   metadata : Object,
 ) -> SSLProtocol {
   (
@@ -26537,7 +26533,7 @@ extern "C" fn objc2_ffi_sec_protocol_metadata_get_negotiated_tls_ciphersuite(
 /// Returns: A `tls_ciphersuite_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_tls_ciphersuite(_:)
-pub fn sec_protocol_metadata_get_negotiated_tls_ciphersuite(
+fn sec_protocol_metadata_get_negotiated_tls_ciphersuite(
   metadata : Object,
 ) -> TlsCiphersuite {
   (
@@ -26564,8 +26560,7 @@ extern "C" fn objc2_ffi_sec_protocol_metadata_get_negotiated_ciphersuite(
 /// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_ciphersuite(_:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
-pub fn sec_protocol_metadata_get_negotiated_ciphersuite(
+fn sec_protocol_metadata_get_negotiated_ciphersuite(
   metadata : Object,
 ) -> UInt16 {
   objc2_ffi_sec_protocol_metadata_get_negotiated_ciphersuite(metadata).to_uint16()
@@ -26582,7 +26577,7 @@ pub fn sec_protocol_metadata_get_negotiated_ciphersuite(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_early_data_accepted(_:)
 #borrow(metadata)
-pub extern "C" fn sec_protocol_metadata_get_early_data_accepted(
+extern "C" fn sec_protocol_metadata_get_early_data_accepted(
   metadata : Object,
 ) -> Bool = "objc2_sec_protocol_metadata_get_early_data_accepted"
 
@@ -26599,7 +26594,7 @@ pub extern "C" fn sec_protocol_metadata_get_early_data_accepted(
 /// Returns: Returns true if the peer certificates were accessible, false otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_access_peer_certificate_chain(_:_:)
-pub fn sec_protocol_metadata_access_peer_certificate_chain(
+fn sec_protocol_metadata_access_peer_certificate_chain(
   metadata : Object,
   handler : (Object) -> Unit,
 ) -> Bool {
@@ -26613,7 +26608,7 @@ pub fn sec_protocol_metadata_access_peer_certificate_chain(
 /// Raw form of `sec_protocol_metadata_access_peer_certificate_chain`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(metadata, handler)
-pub extern "C" fn sec_protocol_metadata_access_peer_certificate_chain_raw(
+extern "C" fn sec_protocol_metadata_access_peer_certificate_chain_raw(
   metadata : Object,
   handler : @Objc2Runtime.Block,
 ) -> Bool = "objc2_sec_protocol_metadata_access_peer_certificate_chain"
@@ -26635,7 +26630,7 @@ pub extern "C" fn sec_protocol_metadata_access_peer_certificate_chain_raw(
 /// Returns: Returns true if the supported signature list was accessible, false otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_access_supported_signature_algorithms(_:_:)
-pub fn sec_protocol_metadata_access_supported_signature_algorithms(
+fn sec_protocol_metadata_access_supported_signature_algorithms(
   metadata : Object,
   handler : (UInt16) -> Unit,
 ) -> Bool {
@@ -26649,7 +26644,7 @@ pub fn sec_protocol_metadata_access_supported_signature_algorithms(
 /// Raw form of `sec_protocol_metadata_access_supported_signature_algorithms`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(metadata, handler)
-pub extern "C" fn sec_protocol_metadata_access_supported_signature_algorithms_raw(
+extern "C" fn sec_protocol_metadata_access_supported_signature_algorithms_raw(
   metadata : Object,
   handler : @Objc2Runtime.Block,
 ) -> Bool = "objc2_sec_protocol_metadata_access_supported_signature_algorithms"
@@ -26670,9 +26665,7 @@ pub extern "C" fn sec_protocol_metadata_access_supported_signature_algorithms_ra
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_server_name(_:)
 #borrow(metadata)
-pub extern "C" fn sec_protocol_metadata_get_server_name(
-  metadata : Object,
-) -> Bytes = "objc2_sec_protocol_metadata_get_server_name"
+extern "C" fn sec_protocol_metadata_get_server_name(metadata : Object) -> Bytes = "objc2_sec_protocol_metadata_get_server_name"
 
 ///|
 ///      Obtain a copy of the server name offered by a client or server during
@@ -26690,7 +26683,7 @@ pub extern "C" fn sec_protocol_metadata_get_server_name(
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_copy_server_name(_:)
-pub fn sec_protocol_metadata_copy_server_name(
+fn sec_protocol_metadata_copy_server_name(
   metadata : Object,
 ) -> Bytes raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -26724,7 +26717,7 @@ extern "C" fn objc2_guarded_sec_protocol_metadata_copy_server_name(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_peers_are_equal(_:_:)
 #borrow(metadata_a, metadata_b)
-pub extern "C" fn sec_protocol_metadata_peers_are_equal(
+extern "C" fn sec_protocol_metadata_peers_are_equal(
   metadata_a : Object,
   metadata_b : Object,
 ) -> Bool = "objc2_sec_protocol_metadata_peers_are_equal"
@@ -26747,7 +26740,7 @@ pub extern "C" fn sec_protocol_metadata_peers_are_equal(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_challenge_parameters_are_equal(_:_:)
 #borrow(metadata_a, metadata_b)
-pub extern "C" fn sec_protocol_metadata_challenge_parameters_are_equal(
+extern "C" fn sec_protocol_metadata_challenge_parameters_are_equal(
   metadata_a : Object,
   metadata_b : Object,
 ) -> Bool = "objc2_sec_protocol_metadata_challenge_parameters_are_equal"
@@ -26766,7 +26759,7 @@ pub extern "C" fn sec_protocol_metadata_challenge_parameters_are_equal(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_are_equal(_:_:)
 #borrow(options_a, options_b)
-pub extern "C" fn sec_protocol_options_are_equal(
+extern "C" fn sec_protocol_options_are_equal(
   options_a : Object,
   options_b : Object,
 ) -> Bool = "objc2_sec_protocol_options_are_equal"
@@ -26783,7 +26776,7 @@ pub extern "C" fn sec_protocol_options_are_equal(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_local_identity(_:_:)
 #borrow(options, identity)
-pub extern "C" fn sec_protocol_options_set_local_identity(
+extern "C" fn sec_protocol_options_set_local_identity(
   options : Object,
   identity : Object,
 ) -> Unit = "objc2_sec_protocol_options_set_local_identity"
@@ -26806,7 +26799,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_append_tls_ciphersuite(
 ///   A `tls_ciphersuite_t` value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_append_tls_ciphersuite(_:_:)
-pub fn sec_protocol_options_append_tls_ciphersuite(
+fn sec_protocol_options_append_tls_ciphersuite(
   options : Object,
   ciphersuite : TlsCiphersuite,
 ) -> Unit {
@@ -26836,8 +26829,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_add_tls_ciphersuite(
 /// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use sec_protocol_options_append_tls_ciphersuite.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_add_tls_ciphersuite(_:_:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use sec_protocol_options_append_tls_ciphersuite.")
-pub fn sec_protocol_options_add_tls_ciphersuite(
+fn sec_protocol_options_add_tls_ciphersuite(
   options : Object,
   ciphersuite : UInt16,
 ) -> Unit {
@@ -26865,7 +26857,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_append_tls_ciphersuite_group(
 ///   A tls_ciphersuite_group_t value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_append_tls_ciphersuite_group(_:_:)
-pub fn sec_protocol_options_append_tls_ciphersuite_group(
+fn sec_protocol_options_append_tls_ciphersuite_group(
   options : Object,
   group : TlsCiphersuiteGroup,
 ) -> Unit {
@@ -26895,8 +26887,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_add_tls_ciphersuite_group(
 /// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use sec_protocol_options_append_tls_ciphersuite_group.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_add_tls_ciphersuite_group(_:_:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use sec_protocol_options_append_tls_ciphersuite_group.")
-pub fn sec_protocol_options_add_tls_ciphersuite_group(
+fn sec_protocol_options_add_tls_ciphersuite_group(
   options : Object,
   group : SSLCiphersuiteGroup,
 ) -> Unit {
@@ -26926,8 +26917,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_set_tls_min_version(
 /// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_min_version(_:_:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
-pub fn sec_protocol_options_set_tls_min_version(
+fn sec_protocol_options_set_tls_min_version(
   options : Object,
   version : SSLProtocol,
 ) -> Unit {
@@ -26955,7 +26945,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_set_min_tls_protocol_version(
 ///   A tls_protocol_version_t enum value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_min_tls_protocol_version(_:_:)
-pub fn sec_protocol_options_set_min_tls_protocol_version(
+fn sec_protocol_options_set_min_tls_protocol_version(
   options : Object,
   version : TlsProtocolVersion,
 ) -> Unit {
@@ -26974,7 +26964,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_get_default_min_tls_protocol_versio
 /// Returns: The default minimum TLS version.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_default_min_tls_protocol_version()
-pub fn sec_protocol_options_get_default_min_tls_protocol_version() -> TlsProtocolVersion {
+fn sec_protocol_options_get_default_min_tls_protocol_version() -> TlsProtocolVersion {
   (
     @Objc2Runtime.enum_from_i32(
       objc2_ffi_sec_protocol_options_get_default_min_tls_protocol_version(),
@@ -26990,7 +26980,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_get_default_min_dtls_protocol_versi
 /// Returns: The default minimum DTLS version.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_default_min_dtls_protocol_version()
-pub fn sec_protocol_options_get_default_min_dtls_protocol_version() -> TlsProtocolVersion {
+fn sec_protocol_options_get_default_min_dtls_protocol_version() -> TlsProtocolVersion {
   (
     @Objc2Runtime.enum_from_i32(
       objc2_ffi_sec_protocol_options_get_default_min_dtls_protocol_version(),
@@ -27017,8 +27007,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_set_tls_max_version(
 /// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_max_version(_:_:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
-pub fn sec_protocol_options_set_tls_max_version(
+fn sec_protocol_options_set_tls_max_version(
   options : Object,
   version : SSLProtocol,
 ) -> Unit {
@@ -27046,7 +27035,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_set_max_tls_protocol_version(
 ///   A tls_protocol_version_t enum value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_max_tls_protocol_version(_:_:)
-pub fn sec_protocol_options_set_max_tls_protocol_version(
+fn sec_protocol_options_set_max_tls_protocol_version(
   options : Object,
   version : TlsProtocolVersion,
 ) -> Unit {
@@ -27065,7 +27054,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_get_default_max_tls_protocol_versio
 /// Returns: The default maximum TLS version.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_default_max_tls_protocol_version()
-pub fn sec_protocol_options_get_default_max_tls_protocol_version() -> TlsProtocolVersion {
+fn sec_protocol_options_get_default_max_tls_protocol_version() -> TlsProtocolVersion {
   (
     @Objc2Runtime.enum_from_i32(
       objc2_ffi_sec_protocol_options_get_default_max_tls_protocol_version(),
@@ -27081,7 +27070,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_get_default_max_dtls_protocol_versi
 /// Returns: The default maximum DTLS version.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_default_max_dtls_protocol_version()
-pub fn sec_protocol_options_get_default_max_dtls_protocol_version() -> TlsProtocolVersion {
+fn sec_protocol_options_get_default_max_dtls_protocol_version() -> TlsProtocolVersion {
   (
     @Objc2Runtime.enum_from_i32(
       objc2_ffi_sec_protocol_options_get_default_max_dtls_protocol_version(),
@@ -27095,7 +27084,7 @@ pub fn sec_protocol_options_get_default_max_dtls_protocol_version() -> TlsProtoc
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_enable_encrypted_client_hello
 #borrow(options)
-pub extern "C" fn sec_protocol_options_get_enable_encrypted_client_hello(
+extern "C" fn sec_protocol_options_get_enable_encrypted_client_hello(
   options : Object,
 ) -> Bool = "objc2_sec_protocol_options_get_enable_encrypted_client_hello"
 
@@ -27107,7 +27096,7 @@ pub extern "C" fn sec_protocol_options_get_enable_encrypted_client_hello(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_quic_use_legacy_codepoint
 #borrow(options)
-pub extern "C" fn sec_protocol_options_get_quic_use_legacy_codepoint(
+extern "C" fn sec_protocol_options_get_quic_use_legacy_codepoint(
   options : Object,
 ) -> Bool = "objc2_sec_protocol_options_get_quic_use_legacy_codepoint"
 
@@ -27129,7 +27118,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_add_tls_application_protocol(
 ///   A NULL-terminated string defining the application protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_add_tls_application_protocol(_:_:)
-pub fn sec_protocol_options_add_tls_application_protocol(
+fn sec_protocol_options_add_tls_application_protocol(
   options : Object,
   application_protocol : String,
 ) -> Unit {
@@ -27158,7 +27147,7 @@ extern "C" fn objc2_ffi_sec_protocol_options_set_tls_server_name(
 ///   A NULL-terminated string carrying the server name.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_server_name(_:_:)
-pub fn sec_protocol_options_set_tls_server_name(
+fn sec_protocol_options_set_tls_server_name(
   options : Object,
   server_name : String,
 ) -> Unit {
@@ -27180,7 +27169,7 @@ pub fn sec_protocol_options_set_tls_server_name(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_tickets_enabled(_:_:)
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_tls_tickets_enabled(
+extern "C" fn sec_protocol_options_set_tls_tickets_enabled(
   options : Object,
   tickets_enabled : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_tls_tickets_enabled"
@@ -27203,7 +27192,7 @@ pub extern "C" fn sec_protocol_options_set_tls_tickets_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_is_fallback_attempt(_:_:)
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_tls_is_fallback_attempt(
+extern "C" fn sec_protocol_options_set_tls_is_fallback_attempt(
   options : Object,
   is_fallback_attempt : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_tls_is_fallback_attempt"
@@ -27220,7 +27209,7 @@ pub extern "C" fn sec_protocol_options_set_tls_is_fallback_attempt(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_resumption_enabled(_:_:)
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_tls_resumption_enabled(
+extern "C" fn sec_protocol_options_set_tls_resumption_enabled(
   options : Object,
   resumption_enabled : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_tls_resumption_enabled"
@@ -27237,7 +27226,7 @@ pub extern "C" fn sec_protocol_options_set_tls_resumption_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_false_start_enabled(_:_:)
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_tls_false_start_enabled(
+extern "C" fn sec_protocol_options_set_tls_false_start_enabled(
   options : Object,
   false_start_enabled : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_tls_false_start_enabled"
@@ -27254,7 +27243,7 @@ pub extern "C" fn sec_protocol_options_set_tls_false_start_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_ocsp_enabled(_:_:)
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_tls_ocsp_enabled(
+extern "C" fn sec_protocol_options_set_tls_ocsp_enabled(
   options : Object,
   ocsp_enabled : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_tls_ocsp_enabled"
@@ -27271,7 +27260,7 @@ pub extern "C" fn sec_protocol_options_set_tls_ocsp_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_sct_enabled(_:_:)
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_tls_sct_enabled(
+extern "C" fn sec_protocol_options_set_tls_sct_enabled(
   options : Object,
   sct_enabled : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_tls_sct_enabled"
@@ -27288,7 +27277,7 @@ pub extern "C" fn sec_protocol_options_set_tls_sct_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_renegotiation_enabled(_:_:)
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_tls_renegotiation_enabled(
+extern "C" fn sec_protocol_options_set_tls_renegotiation_enabled(
   options : Object,
   renegotiation_enabled : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_tls_renegotiation_enabled"
@@ -27305,7 +27294,7 @@ pub extern "C" fn sec_protocol_options_set_tls_renegotiation_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_peer_authentication_required(_:_:)
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_peer_authentication_required(
+extern "C" fn sec_protocol_options_set_peer_authentication_required(
   options : Object,
   peer_authentication_required : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_peer_authentication_required"
@@ -27326,7 +27315,7 @@ pub extern "C" fn sec_protocol_options_set_peer_authentication_required(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_peer_authentication_optional
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_peer_authentication_optional(
+extern "C" fn sec_protocol_options_set_peer_authentication_optional(
   options : Object,
   peer_authentication_optional : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_peer_authentication_optional"
@@ -27344,7 +27333,7 @@ pub extern "C" fn sec_protocol_options_set_peer_authentication_optional(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_enable_encrypted_client_hello
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_enable_encrypted_client_hello(
+extern "C" fn sec_protocol_options_set_enable_encrypted_client_hello(
   options : Object,
   enable_encrypted_client_hello : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_enable_encrypted_client_hello"
@@ -27361,7 +27350,7 @@ pub extern "C" fn sec_protocol_options_set_enable_encrypted_client_hello(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_quic_use_legacy_codepoint
 #borrow(options)
-pub extern "C" fn sec_protocol_options_set_quic_use_legacy_codepoint(
+extern "C" fn sec_protocol_options_set_quic_use_legacy_codepoint(
   options : Object,
   quic_use_legacy_codepoint : Bool,
 ) -> Unit = "objc2_sec_protocol_options_set_quic_use_legacy_codepoint"
@@ -51692,6 +51681,528 @@ fn objc2_blk_ptr_of_void(f : () -> @Objc2Runtime.Ptr) -> @Objc2Runtime.Block? {
 }
 
 ///|
+/// `sec_trust_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SecTrustObject(Object)
+
+///|
+pub fn SecTrustObject::as_object(self : SecTrustObject) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `sec_trust_t`.
+pub fn SecTrustObject::from_object(obj : Object) -> SecTrustObject {
+  SecTrustObject(obj)
+}
+
+///|
+/// `sec_identity_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SecIdentityObject(Object)
+
+///|
+pub fn SecIdentityObject::as_object(self : SecIdentityObject) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `sec_identity_t`.
+pub fn SecIdentityObject::from_object(obj : Object) -> SecIdentityObject {
+  SecIdentityObject(obj)
+}
+
+///|
+/// `sec_protocol_options_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SecProtocolOptions(Object)
+
+///|
+pub fn SecProtocolOptions::as_object(self : SecProtocolOptions) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `sec_protocol_options_t`.
+pub fn SecProtocolOptions::from_object(obj : Object) -> SecProtocolOptions {
+  SecProtocolOptions(obj)
+}
+
+///|
+/// `sec_protocol_metadata_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SecProtocolMetadata(Object)
+
+///|
+pub fn SecProtocolMetadata::as_object(self : SecProtocolMetadata) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `sec_protocol_metadata_t`.
+pub fn SecProtocolMetadata::from_object(obj : Object) -> SecProtocolMetadata {
+  SecProtocolMetadata(obj)
+}
+
+///|
+/// `sec_certificate_t`: a distinct handle over the C API object
+/// (GC-retained like any `Object`).
+pub struct SecCertificateObject(Object)
+
+///|
+pub fn SecCertificateObject::as_object(self : SecCertificateObject) -> Object {
+  self.0
+}
+
+///|
+/// Unchecked: `obj` must be a `sec_certificate_t`.
+pub fn SecCertificateObject::from_object(obj : Object) -> SecCertificateObject {
+  SecCertificateObject(obj)
+}
+
+///|
+/// `sec_trust_create` as a method.
+pub fn SecTrustObject::new(trust : SecTrust) -> SecTrustObject? {
+  sec_trust_create(trust).map(fn(o) { SecTrustObject(o) })
+}
+
+///|
+/// `sec_trust_copy_ref` as a method.
+pub fn SecTrustObject::ref_(
+  self : SecTrustObject,
+) -> @Objc2Runtime.CFRetained[SecTrust]? {
+  sec_trust_copy_ref(self.0)
+}
+
+///|
+/// `sec_identity_create_with_certificates` as a method.
+pub fn[S : @CoreFoundation.AsCFArray] SecIdentityObject::with_certificates(
+  identity : SecIdentity,
+  certificates : S,
+) -> SecIdentityObject? {
+  let certificates = certificates.as_cfarray()
+  sec_identity_create_with_certificates(identity, certificates).map(fn(o) {
+    SecIdentityObject(o)
+  })
+}
+
+///|
+/// `sec_identity_access_certificates` as a method.
+pub fn SecIdentityObject::access_certificates(
+  self : SecIdentityObject,
+  handler : (SecCertificateObject) -> Unit,
+) -> Bool {
+  sec_identity_access_certificates(self.0, fn(a0) {
+    handler(SecCertificateObject(a0))
+  })
+}
+
+///|
+/// `sec_identity_copy_ref` as a method.
+pub fn SecIdentityObject::ref_(
+  self : SecIdentityObject,
+) -> @Objc2Runtime.CFRetained[SecIdentity]? {
+  sec_identity_copy_ref(self.0)
+}
+
+///|
+/// `sec_identity_copy_certificates_ref` as a method.
+pub fn SecIdentityObject::certificates_ref(
+  self : SecIdentityObject,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  sec_identity_copy_certificates_ref(self.0)
+}
+
+///|
+/// `sec_certificate_create` as a method.
+pub fn SecCertificateObject::new(
+  certificate : SecCertificate,
+) -> SecCertificateObject? {
+  sec_certificate_create(certificate).map(fn(o) { SecCertificateObject(o) })
+}
+
+///|
+/// `sec_certificate_copy_ref` as a method.
+pub fn SecCertificateObject::ref_(
+  self : SecCertificateObject,
+) -> @Objc2Runtime.CFRetained[SecCertificate]? {
+  sec_certificate_copy_ref(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_get_negotiated_protocol` as a method.
+pub fn SecProtocolMetadata::negotiated_protocol(
+  self : SecProtocolMetadata,
+) -> Bytes {
+  sec_protocol_metadata_get_negotiated_protocol(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_copy_negotiated_protocol` as a method.
+pub fn SecProtocolMetadata::copy_negotiated_protocol(
+  self : SecProtocolMetadata,
+) -> Bytes raise @Objc2Runtime.CocoaError {
+  sec_protocol_metadata_copy_negotiated_protocol(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_get_negotiated_tls_protocol_version` as a method.
+pub fn SecProtocolMetadata::negotiated_tls_protocol_version(
+  self : SecProtocolMetadata,
+) -> TlsProtocolVersion {
+  sec_protocol_metadata_get_negotiated_tls_protocol_version(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_get_negotiated_protocol_version` as a method.
+pub fn SecProtocolMetadata::negotiated_protocol_version(
+  self : SecProtocolMetadata,
+) -> SSLProtocol {
+  sec_protocol_metadata_get_negotiated_protocol_version(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_get_negotiated_tls_ciphersuite` as a method.
+pub fn SecProtocolMetadata::negotiated_tls_ciphersuite(
+  self : SecProtocolMetadata,
+) -> TlsCiphersuite {
+  sec_protocol_metadata_get_negotiated_tls_ciphersuite(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_get_negotiated_ciphersuite` as a method.
+pub fn SecProtocolMetadata::negotiated_ciphersuite(
+  self : SecProtocolMetadata,
+) -> UInt16 {
+  sec_protocol_metadata_get_negotiated_ciphersuite(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_get_early_data_accepted` as a method.
+pub fn SecProtocolMetadata::early_data_accepted(
+  self : SecProtocolMetadata,
+) -> Bool {
+  sec_protocol_metadata_get_early_data_accepted(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_access_peer_certificate_chain` as a method.
+pub fn SecProtocolMetadata::access_peer_certificate_chain(
+  self : SecProtocolMetadata,
+  handler : (SecCertificateObject) -> Unit,
+) -> Bool {
+  sec_protocol_metadata_access_peer_certificate_chain(self.0, fn(a0) {
+    handler(SecCertificateObject(a0))
+  })
+}
+
+///|
+/// `sec_protocol_metadata_access_supported_signature_algorithms` as a method.
+pub fn SecProtocolMetadata::access_supported_signature_algorithms(
+  self : SecProtocolMetadata,
+  handler : (UInt16) -> Unit,
+) -> Bool {
+  sec_protocol_metadata_access_supported_signature_algorithms(self.0, handler)
+}
+
+///|
+/// `sec_protocol_metadata_get_server_name` as a method.
+pub fn SecProtocolMetadata::server_name(self : SecProtocolMetadata) -> Bytes {
+  sec_protocol_metadata_get_server_name(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_copy_server_name` as a method.
+pub fn SecProtocolMetadata::copy_server_name(
+  self : SecProtocolMetadata,
+) -> Bytes raise @Objc2Runtime.CocoaError {
+  sec_protocol_metadata_copy_server_name(self.0)
+}
+
+///|
+/// `sec_protocol_metadata_peers_are_equal` as a method.
+pub fn SecProtocolMetadata::peers_are_equal(
+  self : SecProtocolMetadata,
+  metadata_b : SecProtocolMetadata,
+) -> Bool {
+  sec_protocol_metadata_peers_are_equal(self.0, metadata_b.0)
+}
+
+///|
+/// `sec_protocol_metadata_challenge_parameters_are_equal` as a method.
+pub fn SecProtocolMetadata::challenge_parameters_are_equal(
+  self : SecProtocolMetadata,
+  metadata_b : SecProtocolMetadata,
+) -> Bool {
+  sec_protocol_metadata_challenge_parameters_are_equal(self.0, metadata_b.0)
+}
+
+///|
+/// `sec_protocol_options_are_equal` as a method.
+pub fn SecProtocolOptions::are_equal(
+  self : SecProtocolOptions,
+  options_b : SecProtocolOptions,
+) -> Bool {
+  sec_protocol_options_are_equal(self.0, options_b.0)
+}
+
+///|
+/// `sec_protocol_options_set_local_identity` as a method.
+pub fn SecProtocolOptions::set_local_identity(
+  self : SecProtocolOptions,
+  identity : SecIdentityObject,
+) -> Unit {
+  sec_protocol_options_set_local_identity(self.0, identity.0)
+}
+
+///|
+/// `sec_protocol_options_append_tls_ciphersuite` as a method.
+pub fn SecProtocolOptions::append_tls_ciphersuite(
+  self : SecProtocolOptions,
+  ciphersuite : TlsCiphersuite,
+) -> Unit {
+  sec_protocol_options_append_tls_ciphersuite(self.0, ciphersuite)
+}
+
+///|
+/// `sec_protocol_options_add_tls_ciphersuite` as a method.
+pub fn SecProtocolOptions::add_tls_ciphersuite(
+  self : SecProtocolOptions,
+  ciphersuite : UInt16,
+) -> Unit {
+  sec_protocol_options_add_tls_ciphersuite(self.0, ciphersuite)
+}
+
+///|
+/// `sec_protocol_options_append_tls_ciphersuite_group` as a method.
+pub fn SecProtocolOptions::append_tls_ciphersuite_group(
+  self : SecProtocolOptions,
+  group : TlsCiphersuiteGroup,
+) -> Unit {
+  sec_protocol_options_append_tls_ciphersuite_group(self.0, group)
+}
+
+///|
+/// `sec_protocol_options_add_tls_ciphersuite_group` as a method.
+pub fn SecProtocolOptions::add_tls_ciphersuite_group(
+  self : SecProtocolOptions,
+  group : SSLCiphersuiteGroup,
+) -> Unit {
+  sec_protocol_options_add_tls_ciphersuite_group(self.0, group)
+}
+
+///|
+/// `sec_protocol_options_set_tls_min_version` as a method.
+pub fn SecProtocolOptions::set_tls_min_version(
+  self : SecProtocolOptions,
+  version : SSLProtocol,
+) -> Unit {
+  sec_protocol_options_set_tls_min_version(self.0, version)
+}
+
+///|
+/// `sec_protocol_options_set_min_tls_protocol_version` as a method.
+pub fn SecProtocolOptions::set_min_tls_protocol_version(
+  self : SecProtocolOptions,
+  version : TlsProtocolVersion,
+) -> Unit {
+  sec_protocol_options_set_min_tls_protocol_version(self.0, version)
+}
+
+///|
+/// `sec_protocol_options_get_default_min_tls_protocol_version` as a method.
+pub fn SecProtocolOptions::default_min_tls_protocol_version() -> TlsProtocolVersion {
+  sec_protocol_options_get_default_min_tls_protocol_version()
+}
+
+///|
+/// `sec_protocol_options_get_default_min_dtls_protocol_version` as a method.
+pub fn SecProtocolOptions::default_min_dtls_protocol_version() -> TlsProtocolVersion {
+  sec_protocol_options_get_default_min_dtls_protocol_version()
+}
+
+///|
+/// `sec_protocol_options_set_tls_max_version` as a method.
+pub fn SecProtocolOptions::set_tls_max_version(
+  self : SecProtocolOptions,
+  version : SSLProtocol,
+) -> Unit {
+  sec_protocol_options_set_tls_max_version(self.0, version)
+}
+
+///|
+/// `sec_protocol_options_set_max_tls_protocol_version` as a method.
+pub fn SecProtocolOptions::set_max_tls_protocol_version(
+  self : SecProtocolOptions,
+  version : TlsProtocolVersion,
+) -> Unit {
+  sec_protocol_options_set_max_tls_protocol_version(self.0, version)
+}
+
+///|
+/// `sec_protocol_options_get_default_max_tls_protocol_version` as a method.
+pub fn SecProtocolOptions::default_max_tls_protocol_version() -> TlsProtocolVersion {
+  sec_protocol_options_get_default_max_tls_protocol_version()
+}
+
+///|
+/// `sec_protocol_options_get_default_max_dtls_protocol_version` as a method.
+pub fn SecProtocolOptions::default_max_dtls_protocol_version() -> TlsProtocolVersion {
+  sec_protocol_options_get_default_max_dtls_protocol_version()
+}
+
+///|
+/// `sec_protocol_options_get_enable_encrypted_client_hello` as a method.
+pub fn SecProtocolOptions::enable_encrypted_client_hello(
+  self : SecProtocolOptions,
+) -> Bool {
+  sec_protocol_options_get_enable_encrypted_client_hello(self.0)
+}
+
+///|
+/// `sec_protocol_options_get_quic_use_legacy_codepoint` as a method.
+pub fn SecProtocolOptions::quic_use_legacy_codepoint(
+  self : SecProtocolOptions,
+) -> Bool {
+  sec_protocol_options_get_quic_use_legacy_codepoint(self.0)
+}
+
+///|
+/// `sec_protocol_options_add_tls_application_protocol` as a method.
+pub fn SecProtocolOptions::add_tls_application_protocol(
+  self : SecProtocolOptions,
+  application_protocol : String,
+) -> Unit {
+  sec_protocol_options_add_tls_application_protocol(
+    self.0,
+    application_protocol,
+  )
+}
+
+///|
+/// `sec_protocol_options_set_tls_server_name` as a method.
+pub fn SecProtocolOptions::set_tls_server_name(
+  self : SecProtocolOptions,
+  server_name : String,
+) -> Unit {
+  sec_protocol_options_set_tls_server_name(self.0, server_name)
+}
+
+///|
+/// `sec_protocol_options_set_tls_tickets_enabled` as a method.
+pub fn SecProtocolOptions::set_tls_tickets_enabled(
+  self : SecProtocolOptions,
+  tickets_enabled : Bool,
+) -> Unit {
+  sec_protocol_options_set_tls_tickets_enabled(self.0, tickets_enabled)
+}
+
+///|
+/// `sec_protocol_options_set_tls_is_fallback_attempt` as a method.
+pub fn SecProtocolOptions::set_tls_is_fallback_attempt(
+  self : SecProtocolOptions,
+  is_fallback_attempt : Bool,
+) -> Unit {
+  sec_protocol_options_set_tls_is_fallback_attempt(self.0, is_fallback_attempt)
+}
+
+///|
+/// `sec_protocol_options_set_tls_resumption_enabled` as a method.
+pub fn SecProtocolOptions::set_tls_resumption_enabled(
+  self : SecProtocolOptions,
+  resumption_enabled : Bool,
+) -> Unit {
+  sec_protocol_options_set_tls_resumption_enabled(self.0, resumption_enabled)
+}
+
+///|
+/// `sec_protocol_options_set_tls_false_start_enabled` as a method.
+pub fn SecProtocolOptions::set_tls_false_start_enabled(
+  self : SecProtocolOptions,
+  false_start_enabled : Bool,
+) -> Unit {
+  sec_protocol_options_set_tls_false_start_enabled(self.0, false_start_enabled)
+}
+
+///|
+/// `sec_protocol_options_set_tls_ocsp_enabled` as a method.
+pub fn SecProtocolOptions::set_tls_ocsp_enabled(
+  self : SecProtocolOptions,
+  ocsp_enabled : Bool,
+) -> Unit {
+  sec_protocol_options_set_tls_ocsp_enabled(self.0, ocsp_enabled)
+}
+
+///|
+/// `sec_protocol_options_set_tls_sct_enabled` as a method.
+pub fn SecProtocolOptions::set_tls_sct_enabled(
+  self : SecProtocolOptions,
+  sct_enabled : Bool,
+) -> Unit {
+  sec_protocol_options_set_tls_sct_enabled(self.0, sct_enabled)
+}
+
+///|
+/// `sec_protocol_options_set_tls_renegotiation_enabled` as a method.
+pub fn SecProtocolOptions::set_tls_renegotiation_enabled(
+  self : SecProtocolOptions,
+  renegotiation_enabled : Bool,
+) -> Unit {
+  sec_protocol_options_set_tls_renegotiation_enabled(
+    self.0,
+    renegotiation_enabled,
+  )
+}
+
+///|
+/// `sec_protocol_options_set_peer_authentication_required` as a method.
+pub fn SecProtocolOptions::set_peer_authentication_required(
+  self : SecProtocolOptions,
+  peer_authentication_required : Bool,
+) -> Unit {
+  sec_protocol_options_set_peer_authentication_required(
+    self.0,
+    peer_authentication_required,
+  )
+}
+
+///|
+/// `sec_protocol_options_set_peer_authentication_optional` as a method.
+pub fn SecProtocolOptions::set_peer_authentication_optional(
+  self : SecProtocolOptions,
+  peer_authentication_optional : Bool,
+) -> Unit {
+  sec_protocol_options_set_peer_authentication_optional(
+    self.0,
+    peer_authentication_optional,
+  )
+}
+
+///|
+/// `sec_protocol_options_set_enable_encrypted_client_hello` as a method.
+pub fn SecProtocolOptions::set_enable_encrypted_client_hello(
+  self : SecProtocolOptions,
+  enable_encrypted_client_hello : Bool,
+) -> Unit {
+  sec_protocol_options_set_enable_encrypted_client_hello(
+    self.0,
+    enable_encrypted_client_hello,
+  )
+}
+
+///|
+/// `sec_protocol_options_set_quic_use_legacy_codepoint` as a method.
+pub fn SecProtocolOptions::set_quic_use_legacy_codepoint(
+  self : SecProtocolOptions,
+  quic_use_legacy_codepoint : Bool,
+) -> Unit {
+  sec_protocol_options_set_quic_use_legacy_codepoint(
+    self.0,
+    quic_use_legacy_codepoint,
+  )
+}
+
+///|
 /// Method form of `sec_certificate_copy_data`.
 /// Return the DER representation of an X.509 certificate.
 ///
@@ -53848,21 +54359,6 @@ pub fn SecTrust::tp_handle(self : SecTrust, handle : Ref[Int64]) -> Unit raise {
 }
 
 ///|
-/// Method form of `sec_trust_create`.
-///      Create an ARC-able `sec_trust_t` instance from a `SecTrustRef`.
-///
-/// Parameters:
-/// - `trust`
-///   A `SecTrustRef` instance.
-///
-/// Returns: a `sec_trust_t` instance.
-///
-/// Docs: https://developer.apple.com/documentation/security/sec_trust_create(_:)
-pub fn SecTrust::create(self : SecTrust) -> Object? {
-  sec_trust_create(self)
-}
-
-///|
 /// Method form of `sec_identity_create_2`.
 ///      Create an ARC-able `sec_identity_t` instance from a `SecIdentityRef`.
 ///
@@ -53875,44 +54371,6 @@ pub fn SecTrust::create(self : SecTrust) -> Object? {
 /// Docs: https://developer.apple.com/documentation/security/sec_identity_create(_:)
 pub fn SecIdentity::create_2(self : SecIdentity) -> Object? {
   sec_identity_create_2(self)
-}
-
-///|
-/// Method form of `sec_identity_create_with_certificates`.
-///      Create an ARC-able `sec_identity_t` instance from a `SecIdentityRef` and
-///      array of SecCertificateRef instances.
-///
-/// Parameters:
-/// - `identity`
-///   A `SecIdentityRef` instance.
-///
-/// - `certificates`
-///   An array of `SecCertificateRef` instances.
-///
-/// Returns: a `sec_identity_t` instance.
-///
-/// Docs: https://developer.apple.com/documentation/security/sec_identity_create_with_certificates(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] SecIdentity::create_with_certificates(
-  self : SecIdentity,
-  certificates : S,
-) -> Object? {
-  let certificates = certificates.as_cfarray()
-  sec_identity_create_with_certificates(self, certificates)
-}
-
-///|
-/// Method form of `sec_certificate_create`.
-///      Create an ARC-able `sec_certificate_t` instance from a `SecCertificateRef`.
-///
-/// Parameters:
-/// - `certificate`
-///   A `SecCertificateRef` instance.
-///
-/// Returns: a `sec_certificate_t` instance.
-///
-/// Docs: https://developer.apple.com/documentation/security/sec_certificate_create(_:)
-pub fn SecCertificate::create(self : SecCertificate) -> Object? {
-  sec_certificate_create(self)
 }
 
 ///|
@@ -56728,22 +57186,6 @@ pub fn sec_request_shared_web_credential_raw_available() -> Bool {
 /// Whether `sec_create_shared_web_credential_password` is available on the running OS.
 pub fn sec_create_shared_web_credential_password_available() -> Bool {
   @Objc2Runtime.symbol_available(b"SecCreateSharedWebCredentialPassword")
-}
-
-///|
-/// Whether `sec_protocol_metadata_copy_negotiated_protocol` is available on the running OS.
-pub fn sec_protocol_metadata_copy_negotiated_protocol_available() -> Bool {
-  @Objc2Runtime.os_available(150500, 180500, 180500, 110500, 20500, 180500) &&
-  @Objc2Runtime.symbol_available(
-    b"sec_protocol_metadata_copy_negotiated_protocol",
-  )
-}
-
-///|
-/// Whether `sec_protocol_metadata_copy_server_name` is available on the running OS.
-pub fn sec_protocol_metadata_copy_server_name_available() -> Bool {
-  @Objc2Runtime.os_available(150500, 180500, 180500, 110500, 20500, 180500) &&
-  @Objc2Runtime.symbol_available(b"sec_protocol_metadata_copy_server_name")
 }
 
 ///|
